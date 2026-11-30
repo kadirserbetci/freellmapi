@@ -133,7 +133,7 @@ export function ModelCombobox({
             filtered.map((o, i) => (
               <Fragment key={o.value}>
                 {o.group && o.group !== filtered[i - 1]?.group && (
-                  <div className="px-2 pt-2 pb-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <div className="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">
                     {o.group}
                   </div>
                 )}

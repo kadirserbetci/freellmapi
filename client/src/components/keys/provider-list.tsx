@@ -514,7 +514,7 @@ export function ProviderList({ onAddKey }: { onAddKey: (platform?: Platform) => 
               <div key={group.value}>
                 {sectionStart && (
                   <div className={`pb-2 ${i === 0 ? '' : 'pt-4'}`}>
-                    <h2 className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                    <h2 className="text-[13px] font-semibold text-muted-foreground">
                       {group.search ? t('search.keysSection') : t('search.keysModelsSection')}
                     </h2>
                     {group.search && <p className="text-xs text-muted-foreground">{t('search.keysSectionHint')}</p>}

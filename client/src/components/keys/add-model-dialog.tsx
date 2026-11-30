@@ -183,7 +183,7 @@ function AddModelForm({ open, onOpenChange, initialPlatform, initialKeyId }: Add
                 <option value="">{t('keys.selectKey')}</option>
                 {endpointKeys.map(key => <option key={key.id} value={String(key.id)}>{key.label || key.baseUrl} ({key.baseUrl})</option>)}
               </select>
-              {endpointKeys.length === 0 && <Link to="/keys" className="text-sm text-primary underline">{t('keys.addCustom')}</Link>}
+              {endpointKeys.length === 0 && <Link to="/keys" className="text-sm underline decoration-primary/60 decoration-2 underline-offset-4 hover:decoration-primary">{t('keys.addCustom')}</Link>}
               {submitted && !selectedKey && <FieldError error={t('keys.selectKey')} />}
             </div>
           )}
@@ -242,7 +242,7 @@ function AddModelForm({ open, onOpenChange, initialPlatform, initialKeyId }: Add
 
           {/* Rate Limits Grid */}
           <div className="space-y-1.5 pt-1">
-            <Label className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            <Label className="text-sm font-semibold">
               {t('keys.modelRateLimits')}
             </Label>
             <div className="grid grid-cols-2 gap-3">

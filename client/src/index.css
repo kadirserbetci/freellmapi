@@ -1,15 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/overpass";
+@import "@fontsource-variable/overpass-mono";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: 'Overpass Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'Overpass Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -41,84 +41,97 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    /* --radius is 0.5rem, so: sm 4px · md 6px · lg 8px (buttons/inputs)
-       · xl 12px · 2xl 16px (tables/lists) · 3xl 24px (cards) · 4xl 32px */
+    /* --radius is 0.375rem. Corners grow with the size of the surface, but
+       stay close to a road sign's tight radius rather than a soft bubble:
+       sm 3px · md 4px · lg 6px (buttons/inputs) · xl 8px · 2xl 10px
+       (tables/lists) · 3xl 12px (cards, dialogs) · 4xl 16px */
     --radius-sm: calc(var(--radius) * 0.5);
-    --radius-md: calc(var(--radius) * 0.75);
+    --radius-md: calc(var(--radius) * 0.6667);
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.5);
-    --radius-2xl: calc(var(--radius) * 2);
-    --radius-3xl: calc(var(--radius) * 3);
-    --radius-4xl: calc(var(--radius) * 4);
+    --radius-xl: calc(var(--radius) * 1.3333);
+    --radius-2xl: calc(var(--radius) * 1.6667);
+    --radius-3xl: calc(var(--radius) * 2);
+    --radius-4xl: calc(var(--radius) * 2.6667);
 }
 
+/* Palette: road signage. A router's job is wayfinding (pick a route, detour
+   when one is closed), so the one colour with meaning is sign green, used for
+   the brand plate, primary actions and the selected tab. Everything else is a
+   cool, faintly green neutral so the green reads as a signal, not a theme.
+     enamel  #F1F4F2   page ground
+     ink     #15201B   text
+     sign    #00664A   primary (white on it: 7:1)
+     slate   #56655E   secondary text
+     rule    #D6DED9   borders */
 :root {
-    --background: oklch(0.995 0 0);
-    --foreground: oklch(0.18 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.18 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.18 0 0);
-    --primary: oklch(0.22 0 0);
-    --primary-foreground: oklch(0.98 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.22 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.52 0 0);
-    --accent: oklch(0.96 0 0);
-    --accent-foreground: oklch(0.22 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.92 0 0);
-    --input: oklch(0.92 0 0);
-    --ring: oklch(0.55 0 0);
-    --chart-1: oklch(0.28 0 0);
-    --chart-2: oklch(0.45 0 0);
-    --chart-3: oklch(0.6 0 0);
-    --chart-4: oklch(0.75 0 0);
-    --chart-5: oklch(0.87 0 0);
-    --radius: 0.5rem;
-    --sidebar: oklch(0.98 0 0);
-    --sidebar-foreground: oklch(0.18 0 0);
-    --sidebar-primary: oklch(0.22 0 0);
-    --sidebar-primary-foreground: oklch(0.98 0 0);
-    --sidebar-accent: oklch(0.96 0 0);
-    --sidebar-accent-foreground: oklch(0.22 0 0);
-    --sidebar-border: oklch(0.92 0 0);
-    --sidebar-ring: oklch(0.55 0 0);
+    --background: #f1f4f2;
+    --foreground: #15201b;
+    --card: #ffffff;
+    --card-foreground: #15201b;
+    --popover: #ffffff;
+    --popover-foreground: #15201b;
+    --primary: #00664a;
+    --primary-foreground: #ffffff;
+    --secondary: #e4eae6;
+    --secondary-foreground: #15201b;
+    --muted: #e8ede9;
+    --muted-foreground: #56655e;
+    --accent: #e2e9e5;
+    --accent-foreground: #15201b;
+    --destructive: #c0341d;
+    --border: #d6ded9;
+    --input: #c9d3cd;
+    --ring: #00664a;
+    --chart-1: #1f2c26;
+    --chart-2: #3f4e47;
+    --chart-3: #66756e;
+    --chart-4: #94a19b;
+    --chart-5: #c3ccc7;
+    --radius: 0.375rem;
+    --sidebar: #e9eeeb;
+    --sidebar-foreground: #15201b;
+    --sidebar-primary: #00664a;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #dde5e0;
+    --sidebar-accent-foreground: #15201b;
+    --sidebar-border: #d6ded9;
+    --sidebar-ring: #00664a;
 }
 
+/* Night driving: the same sign, lit. Surfaces step up in lightness, the green
+   stays a deep plate that still carries white text. */
 .dark {
-    --background: oklch(0.135 0 0);
-    --foreground: oklch(0.98 0 0);
-    --card: oklch(0.175 0 0);
-    --card-foreground: oklch(0.98 0 0);
-    --popover: oklch(0.175 0 0);
-    --popover-foreground: oklch(0.98 0 0);
-    --primary: oklch(0.93 0 0);
-    --primary-foreground: oklch(0.18 0 0);
-    --secondary: oklch(0.24 0 0);
-    --secondary-foreground: oklch(0.98 0 0);
-    --muted: oklch(0.22 0 0);
-    --muted-foreground: oklch(0.68 0 0);
-    --accent: oklch(0.24 0 0);
-    --accent-foreground: oklch(0.98 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 14%);
-    --ring: oklch(0.6 0 0);
-    --chart-1: oklch(0.92 0 0);
-    --chart-2: oklch(0.78 0 0);
-    --chart-3: oklch(0.6 0 0);
-    --chart-4: oklch(0.45 0 0);
-    --chart-5: oklch(0.32 0 0);
-    --sidebar: oklch(0.175 0 0);
-    --sidebar-foreground: oklch(0.98 0 0);
-    --sidebar-primary: oklch(0.93 0 0);
-    --sidebar-primary-foreground: oklch(0.18 0 0);
-    --sidebar-accent: oklch(0.24 0 0);
-    --sidebar-accent-foreground: oklch(0.98 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.6 0 0);
+    --background: #0d1411;
+    --foreground: #e6ede9;
+    --card: #141d19;
+    --card-foreground: #e6ede9;
+    --popover: #17211c;
+    --popover-foreground: #e6ede9;
+    --primary: #137a56;
+    --primary-foreground: #ffffff;
+    --secondary: #1e2a25;
+    --secondary-foreground: #e6ede9;
+    --muted: #1b2621;
+    --muted-foreground: #95a59e;
+    --accent: #202d27;
+    --accent-foreground: #e6ede9;
+    --destructive: #ef6a52;
+    --border: rgb(214 235 224 / 11%);
+    --input: rgb(214 235 224 / 16%);
+    --ring: #3fae85;
+    --chart-1: #e2eae6;
+    --chart-2: #b9c6c0;
+    --chart-3: #8c9b94;
+    --chart-4: #64726c;
+    --chart-5: #3f4b46;
+    --sidebar: #111a16;
+    --sidebar-foreground: #e6ede9;
+    --sidebar-primary: #137a56;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #202d27;
+    --sidebar-accent-foreground: #e6ede9;
+    --sidebar-border: rgb(214 235 224 / 11%);
+    --sidebar-ring: #3fae85;
 }
 
 @layer base {
@@ -127,14 +140,23 @@
     }
     html {
         @apply font-sans antialiased;
-        font-feature-settings: 'ss01', 'cv11';
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
+    ::selection {
+        background-color: color-mix(in oklab, var(--primary) 22%, transparent);
+    }
+    /* The brand plate: white text on sign green, with the white inset rule a
+       real guide sign has a few millimetres in from its edge. */
+    .sign-plate {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 3.5px var(--primary-foreground);
+    }
     body {
         @apply bg-background text-foreground;
-        font-feature-settings: 'ss01', 'cv11', 'tnum';
+        font-variant-numeric: tabular-nums;
     }
     /* Desktop shell: on macOS where the window has native sidebar vibrancy,
        let the vibrancy show through a translucent backdrop so the
@@ -149,15 +171,13 @@
     }
     code, pre, kbd, samp {
         font-family: var(--font-mono);
-        font-feature-settings: 'ss02', 'ss03';
     }
     /* Tabular numerals on any element that opts in */
     .tabular-nums {
         font-variant-numeric: tabular-nums;
     }
-    /* Tighter focus ring across inputs */
-    input, textarea, select {
-        font-feature-settings: 'ss01';
+    h1, h2, h3 {
+        text-wrap: balance;
     }
 }
 
