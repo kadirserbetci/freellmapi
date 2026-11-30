@@ -1,0 +1,15 @@
+{
+  "name": "freellmapi-whatsapp-business-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WhatsApp Business (Cloud API) chat agent that answers customers through a FreeLLMAPI router.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.18.0"
+  }
+}
