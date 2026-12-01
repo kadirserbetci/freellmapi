@@ -33,11 +33,23 @@ Son güncelleme: 2026-12-01
 
 ## Kalan işler
 
-### Faz B: 7 markanın hata kodları
-Markalar: E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel ve Alarko.
+### Faz B: 7 markanın hata kodları (kısmen tamamlandı)
 
-- Üretici kılavuzlarından doğrulanmış kodlar `content/hata-kodlari.mjs` dosyasına eklenecek. Kod formatı mevcut 5 markadakiyle aynı: `code`, `meaning`, `causes`, `user`, `part`, `source` ve `models`.
-- Kodlar doğrulanana kadar bu sayfalar kılavuz rehberi gösteriyor; kod uydurulmuyor.
+Yalnızca üretici belgelerinden doğrulanan kodlar eklendi:
+
+| Marka | Kod sayısı | Kaynak |
+| --- | --- | --- |
+| Alarko | 11 | Alarko Carrier, Smart Fit 25/30/35 kılavuzu |
+| Protherm | 26 | Lynx Condens 24/28 kW Türkçe montaj ve bakım kılavuzu |
+| Viessmann | 25 | Viessmann Türkiye “Vitodens 200-W ve 300-W arıza kodları” sayfası |
+| Ariston | 36 | E-Combi ONE montaj ve bakım kılavuzu (Ariston One ailesi) |
+
+**Kalanlar:** E.C.A., Ferroli ve Airfel.
+- E.C.A.: Confeo Premix Türkçe kılavuzu `eca.com.tr` adresinde duruyor, ama bu adrese bu ortamdan erişilemiyor.
+- Airfel: Maestro kılavuzları `airfel.com` adresinde, bu adrese de erişilemiyor.
+- Ferroli: Türkiye sitesinde kombi kılavuzu yok.
+- Bu üç markanın sayfalarında kod uydurulmuyor; kılavuz rehberi gösteriliyor.
+- Kodları eklemek için ortamın ağ izinlerine `eca.com.tr` ve `airfel.com` eklenmeli.
 
 ### Faz C: Yapay zekâ görselleri (Google Gemini/Imagen)
 Bu faz Gemini API anahtarını bekliyor.
