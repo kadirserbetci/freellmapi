@@ -1,5 +1,7 @@
 // Ortak bileşenler: üst bilgi, menü, CTA alanları, kartlar, form, SSS, footer.
 import { BRANDS, brandPath } from '../content/markalar.mjs';
+import { mahalleSayisi } from '../content/mahalleler.mjs';
+import areaMeta from '../assets/harita/bolge-haritasi.json' with { type: 'json' };
 import { site, brands, districtOrder } from '../config.mjs';
 import { services, formServiceOptions, formDistricts, formBrands } from '../content/services.mjs';
 import { districts, districtBySlug } from '../content/districts.mjs';
@@ -267,6 +269,7 @@ export const districtGrid = ({ headingLevel = 3 } = {}) => html`<ul class="distr
     (d) => html`<li><a class="district" href="/bolgeler/${d.path}/">
       <h${headingLevel} class="district__name">${d.name}<span class="sr-only"> kombi servisi</span></h${headingLevel}>
       <span class="district__areas">${d.neighborhoods.slice(0, 4).join(', ')}</span>
+      ${mahalleSayisi(d.slug) ? html`<span class="district__count">${mahalleSayisi(d.slug)} mahalle${icon('chev-r', 'ico ico--sm')}</span>` : ''}
       ${d.slug === 'kecioren' ? html`<span class="badge">Merkezimiz</span>` : ''}
     </a></li>`
   )}
@@ -536,4 +539,29 @@ export const mapEmbed = () => html`<figure class="mapbox">
     <iframe class="mapbox__frame" src="https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&amp;z=16&amp;hl=tr&amp;output=embed" title="Kombi 7/24 Ankara konumu – Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   </div>
   <figcaption class="mapbox__cap">${icon('pin', 'ico ico--sm')}<span>${site.address.street}, ${site.address.postalCode} ${site.address.district} / ${site.address.city}</span><small>Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar · Google Haritalar</small></figcaption>
+</figure>`;
+
+// Hizmet bölgesi haritası (OpenStreetMap, scripts/bolge-haritasi.py). Pin konumları CSP gereği satır içi stil yerine
+// derlemede stil dosyasına eklenen sınıf kurallarıyla verilir (areaMapCss).
+const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+const areaPos = ([lat, lng]) => ({
+  x: (((lng - areaMeta.west) / (areaMeta.east - areaMeta.west)) * 100).toFixed(2),
+  y: (((mercY(areaMeta.north) - mercY(lat)) / (mercY(areaMeta.north) - mercY(areaMeta.south))) * 100).toFixed(2),
+});
+const SHOP = 'merkez';
+// Komşu etiketlerle çakışmaması için etiketi noktanın soluna yazılan ilçeler
+const LABEL_LEFT = new Set(['yenimahalle', 'altindag', 'pursaklar']);
+export const areaMapCss = () =>
+  [...orderedDistricts.map((d) => [d.slug, areaPos(d.geo)]), [SHOP, areaPos([site.geo.lat, site.geo.lng])]]
+    .map(([k, p]) => `.areamap__pin--${k}{left:${p.x}%;top:${p.y}%}`).join('');
+
+export const serviceAreaMap = () => html`<figure class="areamap">
+  <div class="areamap__map">
+    <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" width="${areaMeta.width}" height="${areaMeta.height}" loading="lazy" decoding="async" alt="Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçeyi ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası">
+    <ul class="areamap__pins">
+      ${orderedDistricts.map((d) => html`<li class="areamap__pin areamap__pin--${d.slug}${LABEL_LEFT.has(d.slug) ? ' areamap__pin--left' : ''}"><a href="/bolgeler/${d.path}/"><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">${d.name}<span class="sr-only"> kombi servisi</span></span></a></li>`)}
+      <li class="areamap__pin areamap__pin--${SHOP} areamap__pin--home"><a href="/iletisim/"><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">Merkezimiz</span></a></li>
+    </ul>
+  </div>
+  <figcaption class="areamap__cap">${icon('pin', 'ico ico--sm')}<span>Noktalar ilçe merkezlerini gösterir; her ilçenin tüm mahallelerine hizmet veriyoruz. Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar.</span></figcaption>
 </figure>`;

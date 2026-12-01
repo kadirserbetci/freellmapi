@@ -32,7 +32,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
 };
 import {
   telHref, waHref, waServiceMsg, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
-  chipLinks, processSteps, districtGrid, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
+  chipLinks, processSteps, districtGrid, serviceAreaMap, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
 } from './components.mjs';
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
@@ -279,6 +279,9 @@ export function servicesHub() {
     ctas: ctaTrio({ loc: 'hizmetler-hero' }),
   })}
   ${group('Ana hizmetler', '', byGroup('ana'), 'cards')}
+  ${section({ cls: 'section--alt', title: 'Hizmet sürecimiz', headId: 'surec', intro: 'Servis talebinden teslime kadar süreç dört adımda ilerler.', body: processSteps() })}
+  ${section({ title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}
+  ${section({ cls: 'section--alt', title: 'Hizmet bölgelerimiz', headId: 'bolgeler', intro: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine hizmet veriyoruz.', body: districtGrid({ headingLevel: 3 }) })}
   ${finalCta()}`;
   return page({
     path: '/hizmetler/',
@@ -382,9 +385,9 @@ export function districtsHub() {
     lead: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine kombi arıza, bakım ve petek temizliği hizmeti veriyoruz. İlçenizi seçerek bölgeye özel bilgileri görebilirsiniz.',
     ctas: ctaTrio({ loc: 'bolgeler-hero' }),
   })}
-  ${section({ title: 'İlçenizi seçin', headId: 'ilce-sec', body: districtGrid({ headingLevel: 3 }) })}
+  ${section({ title: 'Hizmet bölgesi haritası', headId: 'harita', intro: 'İlçenizin üzerine dokunun; o ilçenin semtleri, mahalleleri ve servis bilgileri açılır.', body: serviceAreaMap() })}
+  ${section({ cls: 'section--alt', title: 'İlçenizi seçin', headId: 'ilce-sec', body: districtGrid({ headingLevel: 3 }) })}
   ${section({
-    cls: 'section--alt',
     title: 'Listede olmayan bir bölgedeyseniz',
     headId: 'diger-bolge',
     body: html`<p class="narrow">Şu anda yukarıdaki 9 ilçede düzenli hizmet veriyoruz. Farklı bir ilçedeyseniz telefonla ya da WhatsApp üzerinden sorabilirsiniz; uygunluk durumunu size açıkça bildiririz.</p>`,
@@ -606,7 +609,7 @@ export function contactPage() {
         <li>Gaz kokusu gibi acil durumlarda önce 187 Doğal Gaz Acil hattını arayın.</li>
       </ul>
     </div>
-    <div class="wrap">${mapEmbed()}</div>
+    <div class="contact-map">${mapEmbed()}</div>
 </section>
 </div>
 <section class="section section--form" id="servis-kaydi" aria-label="Servis kayıt formu">
@@ -685,8 +688,8 @@ export function creditsPage() {
   <ul class="credits__grid">${own.map(([f, t]) => html`<li id="${f}"><figure>${img(f, t, { sizes: '220px' })}<figcaption><strong>${t}</strong><span>Kombi 7/24 Ankara saha fotoğrafı</span></figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group" id="marka-logolari">Marka logoları</h2>
   <p class="muted">Kombi markalarının logoları, üreticilerin resmî internet sitelerinden alınmıştır (Bosch logosu: Wikimedia Commons). Logolar ve marka adları sahiplerine aittir ve yalnızca cihazın markasını tanımlamak için kullanılır. Kombi 7/24 Ankara bu üreticilerin yetkili servisi değildir. Bir üretici logosunun kaldırılmasını isterse sitedeki iletişim bilgilerinden bize ulaşabilir.</p>
-  <h2 class="kb-cat__group" id="harita">Konum haritası</h2>
-  <p class="muted">Statik konum haritası OpenStreetMap verilerinden üretilmiştir: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar (ODbL). Etkileşimli harita Google Haritalar’dan yüklenir.</p>
+  <h2 class="kb-cat__group" id="harita">Konum ve hizmet bölgesi haritaları</h2>
+  <p class="muted">Statik konum haritası ve hizmet bölgesi haritası OpenStreetMap verilerinden üretilmiştir: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar (ODbL). Etkileşimli harita Google Haritalar’dan yüklenir.</p>
   <h2 class="kb-cat__group">Teknik şemalar</h2>
   <p class="muted">Kombi kesit şeması ve parça vurguları bu site için özgün olarak çizilmiştir (SVG). Gerçek bir modelin çizimi değildir; parçaların genel konumunu gösterir.</p>
 </div>`;

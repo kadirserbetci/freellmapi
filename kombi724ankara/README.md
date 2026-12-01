@@ -38,6 +38,7 @@ node tests/check.mjs                # bağlantı/çapa, SEO, içerik kuralları,
 node tests/e2e.mjs                  # tarayıcı testleri (Playwright): tüm sayfalar x telefon/masaüstü + iPad, form, arama
 node scripts/editorial-calendar.mjs # content/editorial-calendar.md dosyasını yeniden üretir
 python3 scripts/images.py           # fotoğrafları kırpar ve AVIF/WebP üretir (Pillow)
+python3 scripts/bolge-haritasi.py   # hizmet bölgesi haritasını OpenStreetMap karolarından üretir (tek seferlik)
 python3 research/tools/credits.py   # görsel lisans kaydını (research/gorsel-kaynaklari.md, credits.json) üretir
 python3 scripts/logo.py && node scripts/brand.mjs   # logo SVG'leri ve PNG/favicon/paylaşım görselleri
 ```

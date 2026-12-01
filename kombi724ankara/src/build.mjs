@@ -21,6 +21,7 @@ import * as P from './templates/pages.mjs';
 import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
+import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
 import { kb, KB_ROOT, CODES_ROOT, setBlogIndex } from '../content/bilgi-merkezi.mjs';
@@ -57,6 +58,7 @@ const minCss = (s) =>
     .replace(/;}/g, '}')
     .trim();
 let css = minCss(readFileSync(join(SRC, 'assets/css/site.css'), 'utf8'));
+css += areaMapCss(); // hizmet bölgesi haritası pin konumları (CSP: satır içi stil yok)
 const js = readFileSync(join(SRC, 'assets/js/site.js'), 'utf8');
 const fonts = { latin: 'archivo-tr-latin.woff2', ext: 'archivo-tr-ext.woff2' };
 
@@ -111,7 +113,7 @@ copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
 // statik konum haritası (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
 for (const dir of ['markalar', 'harita']) {
   for (const f of readdirSync(join(SRC, 'assets', dir))) {
-    if (PREVIEW && f.endsWith('-800.webp')) continue;
+    if (f.endsWith('.json') || (PREVIEW && f.endsWith('-800.webp'))) continue;
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
   }
 }

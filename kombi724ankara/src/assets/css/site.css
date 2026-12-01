@@ -1296,3 +1296,34 @@ h1, h2, h3 { letter-spacing: .01em; overflow-wrap: break-word; hyphens: manual; 
 .brandcard--logo .ico { grid-column: 3; }
 @media (prefers-reduced-motion: reduce) { .logorow__item, .logorow__item .brandlogo { transition: none; } }
 .brandstrip__head .link-strong { white-space: nowrap; flex: none; }
+
+/* Hizmet bölgesi haritası */
+.areamap { margin: 0; }
+.areamap__map { position: relative; border-radius: var(--radius-l); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 22px 48px rgba(11, 37, 69, .12); background: #e9eef3; }
+.areamap__img { display: block; width: 100%; height: auto; filter: grayscale(.85) contrast(1.05) brightness(1.04); }
+.areamap__map::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 37, 69, .06), rgba(11, 37, 69, .14)); pointer-events: none; }
+.areamap__pins { list-style: none; margin: 0; padding: 0; }
+.areamap__pin { position: absolute; z-index: 2; transform: translate(-50%, -50%); }
+.areamap__pin a { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+.areamap__dot { width: 18px; height: 18px; border-radius: 50%; background: var(--navy); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(11, 37, 69, .35); flex: none; transition: transform .2s ease; }
+.areamap__label { position: absolute; left: calc(100% - 4px); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--navy); font-weight: 800; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 6px 16px rgba(11, 37, 69, .18); transition: background .2s ease, color .2s ease; }
+.areamap__pin a:hover .areamap__dot, .areamap__pin a:focus-visible .areamap__dot { transform: scale(1.25); background: var(--ember); }
+.areamap__pin a:hover .areamap__label, .areamap__pin a:focus-visible .areamap__label { background: var(--navy); color: #fff; }
+.areamap__pin--home .areamap__dot { background: var(--ember); width: 22px; height: 22px; animation: pulse-ring-dot 2.4s ease-out infinite; }
+.areamap__pin--home .areamap__label { background: var(--ember); color: #fff; }
+@keyframes pulse-ring-dot { 0% { box-shadow: 0 0 0 0 rgba(210, 64, 28, .55); } 100% { box-shadow: 0 0 0 18px rgba(210, 64, 28, 0); } }
+.areamap__cap { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; color: var(--muted); font-size: .88rem; }
+.areamap__cap .ico { color: var(--ember); flex: none; margin-top: 2px; }
+.areamap__cap a { color: inherit; }
+@media (max-width: 640px) {
+  .areamap__dot { width: 12px; height: 12px; border-width: 2px; }
+  .areamap__pin--home .areamap__dot { width: 14px; height: 14px; }
+  .areamap__label { font-size: .62rem; padding: 2px 6px; left: calc(100% - 2px); }
+}
+@media (prefers-reduced-motion: reduce) { .areamap__pin--home .areamap__dot { animation: none; } }
+.district__count { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; color: var(--ember-strong); font-weight: 700; font-size: .85rem; }
+/* Sayfa sonunda kapanış çağrısı varsa alt bilgideki ikinci çağrı bandı gösterilmez */
+body:has(.final-cta) .footer__cta { display: none; }
+.contact-map { grid-column: 1 / -1; min-width: 0; }
+.areamap__pin--left .areamap__label { left: auto; right: calc(100% - 4px); }
+@media (max-width: 640px) { .areamap__label { font-size: .56rem; letter-spacing: .02em; } .areamap__pin--left .areamap__label { right: calc(100% - 2px); } }

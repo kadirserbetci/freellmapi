@@ -5,6 +5,7 @@
 export const districts = [
   {
     slug: 'kecioren',
+    geo: [39.979, 32.866], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'kecioren-kombi-servisi',
     name: 'Keçiören',
     locative: 'Keçiören’de',
@@ -31,6 +32,7 @@ export const districts = [
   },
   {
     slug: 'cankaya',
+    geo: [39.9, 32.862], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'cankaya-kombi-servisi',
     name: 'Çankaya',
     locative: 'Çankaya’da',
@@ -57,6 +59,7 @@ export const districts = [
   },
   {
     slug: 'yenimahalle',
+    geo: [39.966, 32.808], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'yenimahalle-kombi-servisi',
     name: 'Yenimahalle',
     locative: 'Yenimahalle’de',
@@ -83,6 +86,7 @@ export const districts = [
   },
   {
     slug: 'etimesgut',
+    geo: [39.946, 32.669], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'etimesgut-kombi-servisi',
     name: 'Etimesgut',
     locative: 'Etimesgut’ta',
@@ -109,6 +113,7 @@ export const districts = [
   },
   {
     slug: 'mamak',
+    geo: [39.927, 32.912], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'mamak-kombi-servisi',
     name: 'Mamak',
     locative: 'Mamak’ta',
@@ -135,6 +140,7 @@ export const districts = [
   },
   {
     slug: 'sincan',
+    geo: [39.969, 32.582], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'sincan-kombi-servisi',
     name: 'Sincan',
     locative: 'Sincan’da',
@@ -161,6 +167,7 @@ export const districts = [
   },
   {
     slug: 'altindag',
+    geo: [39.946, 32.878], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'altindag-kombi-servisi',
     name: 'Altındağ',
     locative: 'Altındağ’da',
@@ -187,6 +194,7 @@ export const districts = [
   },
   {
     slug: 'pursaklar',
+    geo: [40.037, 32.897], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'pursaklar-kombi-servisi',
     name: 'Pursaklar',
     locative: 'Pursaklar’da',
@@ -213,6 +221,7 @@ export const districts = [
   },
   {
     slug: 'golbasi',
+    geo: [39.788, 32.806], // ilçe merkezi (hizmet bölgesi haritası)
     path: 'golbasi-kombi-servisi',
     name: 'Gölbaşı',
     locative: 'Gölbaşı’nda',
