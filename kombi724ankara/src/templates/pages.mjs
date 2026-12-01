@@ -1,3 +1,4 @@
+import aiImages from '../content/ai-gorseller.json' with { type: 'json' };
 // Sayfa şablonları.
 import { site } from '../config.mjs';
 import { services, serviceBySlug, formServiceOptions, formDistricts } from '../content/services.mjs';
@@ -51,7 +52,6 @@ export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'li
 // ANA SAYFA
 export function homePage(posts = []) {
   const ana = byGroup('ana');
-  const heroCredit = creditByImage['kombi-teknisyen-ayar'];
   const latest = posts.slice(0, 3);
   const body = html`
 <section class="hero" aria-labelledby="hero-baslik">
@@ -74,13 +74,13 @@ export function homePage(posts = []) {
     </div>
     <div class="hero__side">
       <figure class="hero__media">
-        ${img('kombi-teknisyen-ayar', 'Teknisyen, duvara monte bir kombinin kontrol panelinde ayar yapıyor', { loading: 'eager', sizes: '(min-width: 1100px) 520px, (min-width: 760px) 44vw, 92vw', cls: 'hero__img' })}
+        ${img('ai-ankara-kombi-servisi', 'Mutfak duvarındaki kombinin kontrol panelini ayarlayan teknisyen', { loading: 'eager', sizes: '(min-width: 1100px) 520px, (min-width: 760px) 44vw, 92vw', cls: 'hero__img' })}
         <figcaption class="hero__readout">
           <span class="hero__gauge">${gaugeSvg({ value: 1.5, size: 'sm', title: 'Basınç göstergesi' })}</span>
           <span><strong>Basınç 1–1,5 bar arasında mı?</strong> Kombi soğukken olması gereken değer budur. <a href="/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/">Basınç rehberi</a></span>
         </figcaption>
       </figure>
-      ${heroCredit ? html`<p class="credit hero__credit">Fotoğraf: ${esc(heroCredit.creator)} · <a href="/gorsel-kaynaklari/#kombi-teknisyen-ayar">${esc(heroCredit.license)}</a></p>` : ''}
+      <p class="credit hero__credit">Görsel yapay zekâ ile üretilmiştir · <a href="/gorsel-kaynaklari/#yapay-zeka">Görsel kaynakları</a></p>
     </div>
   </div>
   <div class="wrap">
@@ -649,6 +649,9 @@ export function creditsPage() {
     <p>Fotoğraflar üç gruptan oluşur: işletmemize ait saha fotoğrafları, ticari kullanıma ve uyarlamaya izin veren Creative Commons lisanslı fotoğraflar (CC BY, CC BY-SA) ve bu site için özgün olarak çizilen teknik şemalar. Rakip veya üretici sitelerinden fotoğraf kullanılmamıştır. Fotoğraflarda görünen kişiler, fotoğrafı yayımlayan kaynakların çekimlerindeki kişilerdir ve işletmemizin çalışanı olarak tanıtılmaz.</p>
     <p>CC BY-SA lisanslı fotoğraflarda yaptığımız değişiklikler (kırpma, ölçekleme, biçim dönüşümü) aynı lisansla paylaşılır.</p>
   </div>
+  <h2 class="kb-cat__group" id="yapay-zeka">Yapay zekâ ile üretilen görseller (${aiImages.length})</h2>
+  <p class="muted">Bu görseller Google Gemini ile bu site için özgün olarak üretilmiştir; gerçek bir kişi, marka veya ürünü göstermez.</p>
+  <ul class="credits__grid">${aiImages.map((g) => html`<li id="${g.name}"><figure>${img(g.name, g.title, { sizes: '220px' })}<figcaption><strong>${esc(g.title)}</strong><span>${esc(g.where)} · Google Gemini</span></figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group">İşletmeye ait fotoğraflar</h2>
   <ul class="credits__grid">${own.map(([f, t]) => html`<li id="${f}"><figure>${img(f, t, { sizes: '220px' })}<figcaption><strong>${t}</strong><span>Kombi 7/24 Ankara saha fotoğrafı</span></figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group">Creative Commons lisanslı fotoğraflar (${list.length})</h2>

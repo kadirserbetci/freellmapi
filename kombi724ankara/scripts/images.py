@@ -96,9 +96,13 @@ def prepare(path, own):
     return img
 
 
+# Yapay zekâ ile üretilen görseller (Google Gemini): src/content/ai-gorseller.json
+AI = {g['name']: (g['src'], g.get('box'), [], tuple(g.get('widths', (480, 800, 1200)))) for g in json.load(open(os.path.join(ROOT, 'src', 'content', 'ai-gorseller.json'), encoding='utf8'))}
+
+
 def main():
     manifest = {}
-    for name, (src, box, rects, widths), own in [(k, v, True) for k, v in OWN.items()] + [(k, v, False) for k, v in CC.items()]:
+    for name, (src, box, rects, widths), own in [(k, v, True) for k, v in OWN.items()] + [(k, v, False) for k, v in CC.items()] + [(k, v, False) for k, v in AI.items()]:
         img = prepare(os.path.join(SRC, src), own)
         if rects:
             img = retouch(img, rects)
