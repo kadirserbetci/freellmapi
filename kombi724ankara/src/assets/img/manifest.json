@@ -3,8 +3,8 @@
   "w": 960,
   "h": 1130,
   "widths": [
-   420,
-   640,
+   480,
+   720,
    960
   ]
  },
@@ -12,8 +12,8 @@
   "w": 1000,
   "h": 960,
   "widths": [
-   420,
-   640,
+   480,
+   720,
    1000
   ]
  },
@@ -21,8 +21,8 @@
   "w": 1000,
   "h": 880,
   "widths": [
-   420,
-   640,
+   480,
+   720,
    1000
   ]
  },
@@ -30,7 +30,7 @@
   "w": 720,
   "h": 790,
   "widths": [
-   420,
+   480,
    720
   ]
  },
@@ -42,6 +42,376 @@
    800,
    1200,
    1600
+  ]
+ },
+ "kombi-teknisyen-ayar": {
+  "w": 1024,
+  "h": 612,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kombi-teknisyen-kontrol": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kombi-modern-duvar": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kombi-yakin-teknisyen": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kombi-mutfak-genis": {
+  "w": 1023,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "kombi-alt-kontrol": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "baca-kontrol": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kondens-borusu-donma": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "kondens-borusu": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "kondens-isitici-kablo": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "servis-ziyareti": {
+  "w": 1023,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "petek-hava-alma": {
+  "w": 1023,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "petek-hava-alma-teknisyen": {
+  "w": 1023,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "petek-teknisyen": {
+  "w": 681,
+  "h": 1023,
+  "widths": [
+   480,
+   681
+  ]
+ },
+ "petek-teknisyen-vana": {
+  "w": 682,
+  "h": 1024,
+  "widths": [
+   480,
+   682
+  ]
+ },
+ "petek-anahtari": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "petek-bosaltma": {
+  "w": 687,
+  "h": 1023,
+  "widths": [
+   480,
+   687
+  ]
+ },
+ "kombi-reset-dugmesi": {
+  "w": 1023,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "kombi-panel-ekran": {
+  "w": 681,
+  "h": 1023,
+  "widths": [
+   480,
+   681
+  ]
+ },
+ "termomanometre": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "manometre-bar": {
+  "w": 1023,
+  "h": 682,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "termostatik-vana": {
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "termostatik-vana-hesap": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "akilli-termostat": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "termostat-ayari": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kart-tamiri-lehim": {
+  "w": 1023,
+  "h": 685,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "devre-karti": {
+  "w": 1023,
+  "h": 602,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "devre-karti-yakin": {
+  "w": 1023,
+  "h": 731,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "lehim-calismasi": {
+  "w": 1024,
+  "h": 752,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "sirkulasyon-pompasi": {
+  "w": 1024,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "gaz-alevi": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "gaz-alevi-koyu": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "gaz-alevi-halka": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "alev-yakin": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "bakir-tesisat": {
+  "w": 1023,
+  "h": 604,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "tesisat-baglantilari": {
+  "w": 972,
+  "h": 729,
+  "widths": [
+   480,
+   800,
+   972
+  ]
+ },
+ "dus-sicak-su": {
+  "w": 1024,
+  "h": 685,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "isinma-maliyeti": {
+  "w": 1024,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "donmus-boru": {
+  "w": 1024,
+  "h": 679,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "buzlanmis-tesisat": {
+  "w": 1024,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kis-apartman": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "karli-ev": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
   ]
  }
 }

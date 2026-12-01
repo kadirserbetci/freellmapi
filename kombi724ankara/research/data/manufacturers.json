@@ -1,0 +1,3445 @@
+[
+ {
+  "city": "Üretici",
+  "name": "Bosch Home Comfort",
+  "url": "https://www.bosch-homecomfort.com/tr/tr/residential/",
+  "ok": true,
+  "pages": [
+   "https://www.bosch-homecomfort.com/tr/tr/residential/ana-sayfa/",
+   "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/satis-noktalarimiz/",
+   "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/"
+  ],
+  "loadMs": 3142,
+  "status": 200,
+  "home": {
+   "url": "https://www.bosch-homecomfort.com/tr/tr/residential/ana-sayfa/",
+   "title": "Bosch I Yaşam İçin Teknoloji | Bosch Home Comfort Türkiye",
+   "description": "Yoğuşmalı kombinin lideri Bosch Home Comfort Türkiye'nin ısıtma ve soğutma dünyasına hoşgeldiniz. ",
+   "ogImage": "https://www.bosch-homecomfort.com/tr/media/country_pool/logo/bosch_tr_lv_2c_rgb.png",
+   "h1": [
+    "Üstün kaliteyle çalışan bir ev ısıtma sistemi #TamBiBosch"
+   ],
+   "h2": [
+    "Ürünler",
+    "Hizmetlerimiz",
+    "Kombi Seçim Programı",
+    "Isı Pompası Seçim Programı",
+    "Müşteri Hizmetleri",
+    "Önemli Bilgiler",
+    "RenewTogether",
+    "Bosch Home Comfort Müşteri Hizmetleri",
+    "İletişim Formu",
+    "Aradığınızı bulamadınız mı?"
+   ],
+   "nav": [
+    "Ana içeriğe geç",
+    "Ürünlerimiz",
+    "Kombi Modelleri",
+    "Condens 2200i W",
+    "Condens 5700i W",
+    "Condens 1200 W",
+    "Kumanda Modelleri",
+    "Oda Kumandaları",
+    "Sistem Kumandaları",
+    "Klima Modelleri",
+    "Split Klimalar",
+    "Portatif & Mobil Klimalar",
+    "Multi Split Klimalar",
+    "Ticari Split Klimalar",
+    "Havalandırma Fanları Modelleri",
+    "Duvar Tipi Aksiyal Fanlar",
+    "Kanal Tipi Aksiyal Fanlar",
+    "Isıtma Ürünleri Modelleri",
+    "Gazlı Şofbenler",
+    "Elektrikli Konvektörler",
+    "Radyatörler",
+    "Karbon Monoksit Dedektörü",
+    "Aksesuarlar",
+    "Hava Temizleyici Modelleri",
+    "Air 500"
+   ],
+   "tel": [
+    "tel:4442474"
+   ],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "Organization",
+    "WebSite",
+    "SearchAction"
+   ],
+   "imgCount": 28,
+   "webp": 27,
+   "lazy": 18,
+   "words": 279,
+   "fonts": [
+    "BoschSans"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1.0",
+   "internal": [
+    "https://www.bosch-homecomfort.com/tr/tr/residential/ana-sayfa/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/urunler-754579-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/kombiler-754580-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/condens-2200i-w-20526808-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/condens-5700i-w-20234716-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/condens-1200-w-19601186-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/kumandalar-754592-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/oda-kumandalari-754596-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/sistem-kumandalari-754593-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/klimalar-754604-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/split-klimalar-754605-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/portatif-mobil-klimalar-22072171-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/multi-split-klimalar-754608-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/ticari-split-klimalar-21170895-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/havalandirma-fanlari-754614-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/duvar-tipi-aksiyal-fanlar-754615-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/kanal-tipi-aksiyal-fanlar-754620-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/isitma-urunleri-ve-aksesuarlar-10754210-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/gazli-sofbenler-21099305-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/elektrikli-konvektorler-18416093-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/radyatorler-18569312-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/karbon-monoksit-dedektoru-19893863-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/aksesuarlar-21165219-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/hava-temizleyiciler-19297700-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/air-500-22127979-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/air-1000-22127991-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/air-2000-19627370-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/air-2000i-22127983-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/air-4000-19297701-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/air-4000i-22127993-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/air-6000i-22127992-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/nem-alma-cihazlari-22072175-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/dry-1000-22072178-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/dry-2000-22072177-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/dry-4000-22072176-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/elektrikli-sistem-cozumleri-20952648-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/duvar-tipi-sarj-unitesi-21806534-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/isi-pompalari-19616910-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/isi-pompasi-boylerleri-20952850-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/fotovoltaik-gunes-panelleri-21138153-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/enerji-depolama-sistemleri-21138146-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/i%CC%87nvertorler-21138148-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/kule-tipi-fanlar-22369983-c/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/tower-fan-4000-22369985-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/ocs/residential/tower-fan-6000-22369984-p/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/nasil-satin-alirim/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/satis-noktalarimiz/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/bize-ulasin/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/nasil-satin-alirim/kombi-secim-programi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/nasil-satin-alirim/isi-pompasi-secim-programi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/nasil-satin-alirim/klima-secim-programi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/musteri-hizmetleri/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/urun-bakimi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/urun-bakimi/kombi-bakimi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/urun-bakimi/klima-bakimi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/garanti/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/garanti/genis-kapsamli-garanti/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/garanti/ek-garanti-ve-bakim/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/garanti/3+2-ek-garanti-kampanyasi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/ariza-kodlari-ve-cozumleri/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/yetkili-servislerimiz/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/bosch-kombim/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/sikca-sorulan-sorular/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/sikca-sorulan-sorular/kombi-ve-kombi-kullanimi-hakkinda/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/sikca-sorulan-sorular/servis-hizmetleri-hakkinda/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/sikca-sorulan-sorular/oda-termostatlari-hakkinda/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/bize-ulasin/i%CC%87letisim-formu/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/mobil-uygulamalar/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/bosch-homecom-easy-mobil-uygulamasi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/bosch-easycontrol/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/dogalgaz-tasarrufu-icin-i%CC%87puclari/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/kombi-geri-donusumu/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/yogusmali-kombi-montaji-nasil-yapilmali/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/kombi-bakimi-neden-onemlidir/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/kombi-fiyatlarini-etkileyen-unsurlar-nelerdir/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/kombi-kac-derecede-yanmalidir/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/neden-tam-yogusmali-kombi-almaliyim/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/tam-yogusmali-kombi-fiyatlarini-etkileyen-5-madde/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/bosch-marka-kombinizin-bakimi-esnasinda-dikkat-etmeniz-gerekenler/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/klima-rehberi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/klima-rehberi/split-klima/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/klima-rehberi/portatifklima/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/klima-rehberi/inverterklima/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/klima-rehberi/multi-split-klima/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/klima-rehberi/klimafiyatlarinietkileyenbesonemlifaktor/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/klima-rehberi/klima-bakimi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/klima-rehberi/3d-klima-simulasyonu/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/isi-pompasi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/hava-kaynakli-isi-pompasi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/isi-pompasi/hacimli-isi-pompasi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/3d-isi-pompasi-simulasyonu/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/bosch-termoteknoloji-iklimlendirme-ailesi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/likeabosch/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/baglanabilirlik/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/erp-yonetmeligi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/boschhomecomfortgroup/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/i%CC%87s-ortaklarimiza-ozel/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/i%CC%87s-ortaklarimiza-ozel/bosch-termoteknoloji-i%CC%87s-ortaklari-portali/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bosch-termoteknoloji-hakkinda/i%CC%87letisim-adresleri/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/i%CC%87s-ortaklarimiza-ozel/bosch-termoteknoloji-toptancilari/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/renewtogether/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/i%CC%87s-ortaklarimiza-ozel/sikca-sorulan-sorular/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/i%CC%87s-ortaklarimiza-ozel/dijital-partner/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/yetkili-servislerimiz/kombi-yetkili-servislerimiz/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bosch-termoteknoloji-hakkinda/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/kullanim-kosullari/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/kisisel-verilerin-korunmasi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/gizlilik-bildirimi/"
+   ],
+   "blogLinks": [
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/dogalgaz-tasarrufu-icin-i%CC%87puclari/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/kombi-geri-donusumu/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/kombi-bakimi-neden-onemlidir/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/kombi-fiyatlarini-etkileyen-unsurlar-nelerdir/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/kombi-kac-derecede-yanmalidir/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/neden-tam-yogusmali-kombi-almaliyim/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/tam-yogusmali-kombi-fiyatlarini-etkileyen-5-madde/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/kombi-rehberi/bosch-marka-kombinizin-bakimi-esnasinda-dikkat-etmeniz-gerekenler/"
+   ],
+   "serviceLinks": [
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/satis-noktalarimiz/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/bize-ulasin/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/musteri-hizmetleri/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/urun-bakimi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/urun-bakimi/kombi-bakimi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/urun-bakimi/klima-bakimi/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/garanti/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/garanti/genis-kapsamli-garanti/",
+    "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/garanti/ek-garanti-ve-bakim/"
+   ],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [
+    " "
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 46
+   },
+   {
+    "hex": "#171a1b",
+    "share": 14
+   },
+   {
+    "hex": "#41342d",
+    "share": 13
+   },
+   {
+    "hex": "#c29e84",
+    "share": 12
+   },
+   {
+    "hex": "#6e6c66",
+    "share": 11
+   },
+   {
+    "hex": "#e7e3db",
+    "share": 4
+   },
+   {
+    "hex": "#feffff",
+    "share": 1
+   },
+   {
+    "hex": "#ffffc5",
+    "share": 0
+   }
+  ],
+  "transferKB": 1380,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/satis-noktalarimiz/",
+    "title": "Yetkili Satış Noktalarımız | Bosch Home Comfort Türkiye",
+    "h1": [
+     "Yetkili Satış Noktalarımız"
+    ],
+    "h2": [
+     "Aradığınızı bulamadınız mı?"
+    ],
+    "words": 89,
+    "forms": [],
+    "schemaTypes": [
+     "BreadcrumbList",
+     "ListItem"
+    ],
+    "imgCount": 1
+   },
+   "blog": {
+    "url": "https://www.bosch-homecomfort.com/tr/tr/residential/bilgiler/",
+    "title": "Bilgiler | Bosch Hakkında I Bosch Home Comfort Türkiye",
+    "h1": [
+     "Bilgiler"
+    ],
+    "h2": [
+     "Bosch Home Comfort İklimlendirme Ailesi",
+     "ErP Uygulaması",
+     "Bağlanabilirlik",
+     "Enerji Tasarrufu için İpuçları",
+     "İklim ve Enerji",
+     "Online Satışa Özel",
+     "Kombi Rehberi",
+     "Klima Rehberi"
+    ],
+    "words": 178,
+    "forms": [],
+    "schemaTypes": [
+     "BreadcrumbList",
+     "Article",
+     "Organization",
+     "Brand"
+    ],
+    "imgCount": 13
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Buderus",
+  "url": "https://www.buderus.com/tr/tr/",
+  "ok": true,
+  "pages": [
+   "https://www.buderus.com/tr/tr/",
+   "https://www.buderus.com/tr/tr/hizmetler/bize-ulasin/",
+   "https://www.buderus.com/tr/tr/bilgiler/"
+  ],
+  "loadMs": 4825,
+  "status": 200,
+  "home": {
+   "url": "https://www.buderus.com/tr/tr/",
+   "title": "Buderus | Geleceğin Isıtma Sistemleri I Buderus Türkiye",
+   "description": "1731'den beri ısıtmanın uzmanı olan Buderus'un kombi, kazan, kaskad ve güneş enerjisi sistemlerini kapsayan geniş ürün gamını incelemek için tıklayın!",
+   "ogImage": "",
+   "h1": [
+    "Bu Buderus. Bu uzmanlık başka kimde var?"
+   ],
+   "h2": [
+    "GELECEĞİN HAREKETE İHTİYACI VAR",
+    "Yüksek Verimli",
+    "Dayanıklı",
+    "Teknolojik",
+    "Önemli Bilgiler",
+    "Buderus Kombi Seçim Programı",
+    "Bize Ulaşın",
+    "Buderus Yetkili Servisleri",
+    "Daha fazla bilgi için iletişim seçenekleri",
+    "Hizmetler",
+    "İletişim",
+    "Hakkımızda"
+   ],
+   "nav": [
+    "Ana içeriğe atla",
+    "Bize Ulaşın",
+    "Yetkili Servisler",
+    "Yetkili Bayiler",
+    "Buderus Star Club Giriş",
+    "Ürün Portföyümüz",
+    "Bireysel Ürünler",
+    "Yoğuşmalı Kombiler",
+    "Isı Pompaları",
+    "Oda Kumandaları",
+    "Radyatörler",
+    "Aksesuarlar",
+    "Ticari Ürünler",
+    "Yer Tipi Kazanlar",
+    "Boylerler",
+    "Güneş Enerjisi Sistemleri",
+    "Kumanda Panelleri ve Modülleri",
+    "Isıtma Yan Ekipmanları",
+    "Yerden Isıtma Sistemleri",
+    "Buderus Ürünlerini Nasıl Satın Alırım",
+    "Kombi Seçim Programı",
+    "Isı Pompası Seçim Programı",
+    "Hizmetlerimiz",
+    "Kombi Bakımı",
+    "Garanti"
+   ],
+   "tel": [
+    "tel:4445474",
+    "tel:444 5 474"
+   ],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "Organization",
+    "WebSite",
+    "SearchAction"
+   ],
+   "imgCount": 10,
+   "webp": 8,
+   "lazy": 10,
+   "words": 360,
+   "fonts": [
+    "BuderusSansWeb"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1.0",
+   "internal": [
+    "https://www.buderus.com/tr/tr/",
+    "https://www.buderus.com/tr/tr/hizmetler/bize-ulasin/",
+    "https://www.buderus.com/tr/tr/hizmetler/yetkili-servisler/",
+    "https://www.buderus.com/tr/tr/hizmetler/yetkili-bayiler/",
+    "https://www.buderus.com/tr/tr/ocs/urunler-735150-c/",
+    "https://www.buderus.com/tr/tr/ocs/bireysel-urunler/bireysel-urunler-735151-c/",
+    "https://www.buderus.com/tr/tr/ocs/bireysel-urunler/yogusmali-kombiler-735153-c/",
+    "https://www.buderus.com/tr/tr/ocs/bireysel-urunler/isi-pompalari-735253-c/",
+    "https://www.buderus.com/tr/tr/ocs/bireysel-urunler/oda-kumandalari-735478-c/",
+    "https://www.buderus.com/tr/tr/ocs/bireysel-urunler/radyatorler-19600281-c/",
+    "https://www.buderus.com/tr/tr/ocs/bireysel-urunler/aksesuarlar-21165221-c/",
+    "https://www.buderus.com/tr/tr/ocs/ticari-urunler/ticari-urunler-735581-c/",
+    "https://www.buderus.com/tr/tr/ocs/ticari-urunler/duvar-tipi-yogusmali-kazan-ve-kaskad-sistemler-735583-c/",
+    "https://www.buderus.com/tr/tr/ocs/ticari-urunler/yer-tipi-kazanlar-735593-c/",
+    "https://www.buderus.com/tr/tr/ocs/ticari-urunler/boylerler-735647-c/",
+    "https://www.buderus.com/tr/tr/ocs/ticari-urunler/gunes-enerjisi-sistemleri-735653-c/",
+    "https://www.buderus.com/tr/tr/ocs/ticari-urunler/kumanda-panelleri-ve-modulleri-735737-c/",
+    "https://www.buderus.com/tr/tr/ocs/ticari-urunler/isitma-yan-ekipmanlari-735829-c/",
+    "https://www.buderus.com/tr/tr/ocs/ticari-urunler/yerden-isitma-sistemleri-22493124-c/",
+    "https://www.buderus.com/tr/tr/nasil-satin-alirim/",
+    "https://www.buderus.com/tr/tr/nasil-satin-alirim/kombi-secim-programi/",
+    "https://www.buderus.com/tr/tr/nasil-satin-alirim/yetkili-bayiler/",
+    "https://www.buderus.com/tr/tr/nasil-satin-alirim/buderus-isi-pompasi-secim-programi/",
+    "https://www.buderus.com/tr/tr/hizmetler/",
+    "https://www.buderus.com/tr/tr/hizmetler/kombi-bakimi/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/garanti-kosullari/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/ek-garanti-ve-bakim/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/3+2-ek-garanti-kampanyasi/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/3+1-ek-garanti-kampanyasi/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/garanti-ekstra/",
+    "https://www.buderus.com/tr/tr/hizmetler/ariza-kodlari-ve-cozumleri/",
+    "https://www.buderus.com/tr/tr/hizmetler/ariza-kodlari-ve-coezuemleri/0y-ariza-kodu/",
+    "https://www.buderus.com/tr/tr/hizmetler/ariza-kodlari-ve-coezuemleri/1017-ariza-kodu/",
+    "https://www.buderus.com/tr/tr/hizmetler/ariza-kodlari-ve-coezuemleri/227-ariza-kodu/",
+    "https://www.buderus.com/tr/tr/hizmetler/ariza-kodlari-ve-coezuemleri/2971-ariza-kodu/",
+    "https://www.buderus.com/tr/tr/hizmetler/ariza-kodlari-ve-coezuemleri/2972-ariza-kodu/",
+    "https://www.buderus.com/tr/tr/hizmetler/ariza-kodlari-ve-coezuemleri/2-e-y-ariza-kodu/",
+    "https://www.buderus.com/tr/tr/hizmetler/mobil-uygulamalar/",
+    "https://www.buderus.com/tr/tr/hizmetler/buderusmobiluygulamamybuderus/",
+    "https://www.buderus.com/tr/tr/hizmetler/buderus-logamatic-tc100-mobil-uygulama-mymode/",
+    "https://www.buderus.com/tr/tr/hizmetler/muesteri-kilavuzu/",
+    "https://www.buderus.com/tr/tr/bilgiler/",
+    "https://www.buderus.com/tr/tr/bilgiler/kombi-rehberi/",
+    "https://www.buderus.com/tr/tr/bilgiler/enerji-tasarrufu-icin-ipuclari/",
+    "https://www.buderus.com/tr/tr/bilgiler/erp-uygulamasi/",
+    "https://www.buderus.com/tr/tr/bilgiler/mavi-gezegen/",
+    "https://www.buderus.com/tr/tr/bilgiler/sikca-sorulan-sorular/",
+    "https://www.buderus.com/tr/tr/bilgiler/basin-bueltenleri/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/i%CC%87s-ortaklarina-oezel-portallar-/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/servis-basvuru-formu/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/buderus-toptancilari/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/i%CC%87s-ortagi-kilavuzu/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/i%CC%87letisim-adresleri/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/online-kumanda-paneli/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/dijital-partnerler/",
+    "https://www.buderus.com/tr/tr/i%CC%87s-ortaklarimiza-oezel/sikca-sorulan-sorular/",
+    "https://www.buderus.com/tr/tr/hizmetler/3+2-ek-garanti-kampanyasi/",
+    "https://www.buderus.com/tr/tr/hizmetler/hizmetlerimiz/",
+    "https://www.buderus.com/tr/tr/buderus/",
+    "https://www.buderus.com/tr/tr/buderus/tarihce/",
+    "https://www.buderus.com/tr/tr/duzenleyen/",
+    "https://www.buderus.com/tr/tr/kisisel-verileri-koruma-kanunu/",
+    "https://www.buderus.com/tr/tr/gizlilik-bildirimi/"
+   ],
+   "blogLinks": [
+    "https://www.buderus.com/tr/tr/bilgiler/",
+    "https://www.buderus.com/tr/tr/bilgiler/kombi-rehberi/",
+    "https://www.buderus.com/tr/tr/bilgiler/enerji-tasarrufu-icin-ipuclari/",
+    "https://www.buderus.com/tr/tr/bilgiler/erp-uygulamasi/",
+    "https://www.buderus.com/tr/tr/bilgiler/mavi-gezegen/",
+    "https://www.buderus.com/tr/tr/bilgiler/sikca-sorulan-sorular/",
+    "https://www.buderus.com/tr/tr/bilgiler/basin-bueltenleri/"
+   ],
+   "serviceLinks": [
+    "https://www.buderus.com/tr/tr/hizmetler/bize-ulasin/",
+    "https://www.buderus.com/tr/tr/hizmetler/yetkili-servisler/",
+    "https://www.buderus.com/tr/tr/hizmetler/yetkili-bayiler/",
+    "https://www.buderus.com/tr/tr/hizmetler/",
+    "https://www.buderus.com/tr/tr/hizmetler/kombi-bakimi/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/garanti-kosullari/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/ek-garanti-ve-bakim/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/3+2-ek-garanti-kampanyasi/",
+    "https://www.buderus.com/tr/tr/hizmetler/garanti/3+1-ek-garanti-kampanyasi/"
+   ],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": true,
+   "yetkili": true,
+   "ozel": false,
+   "fixedEls": [
+    " "
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#28292a",
+    "share": 23
+   },
+   {
+    "hex": "#ffffff",
+    "share": 20
+   },
+   {
+    "hex": "#5d5c5a",
+    "share": 17
+   },
+   {
+    "hex": "#3d3e3e",
+    "share": 10
+   },
+   {
+    "hex": "#121415",
+    "share": 8
+   },
+   {
+    "hex": "#998c83",
+    "share": 8
+   },
+   {
+    "hex": "#1d262f",
+    "share": 7
+   },
+   {
+    "hex": "#e4e2e1",
+    "share": 7
+   }
+  ],
+  "transferKB": 1217,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.buderus.com/tr/tr/hizmetler/bize-ulasin/",
+    "title": "Bize Ulaşın | Buderus Türkiye",
+    "h1": [
+     "Buderus İletişim"
+    ],
+    "h2": [
+     "Buderus Kombi Arıza Kodları ve Çözümleri",
+     "Buderus Servis",
+     "Kombi Seçim Programı",
+     "Buderus Müşteri İletişim Merkezine tüm öneri, görüş, şikayet ve talepleriniz için ulaşabilirsiniz.",
+     "Daha fazla bilgi için iletişim seçenekleri",
+     "Hizmetler",
+     "İletişim",
+     "Hakkımızda"
+    ],
+    "words": 324,
+    "forms": [],
+    "schemaTypes": [
+     "BreadcrumbList",
+     "ListItem"
+    ],
+    "imgCount": 3
+   },
+   "blog": {
+    "url": "https://www.buderus.com/tr/tr/bilgiler/",
+    "title": "Geleceğin Isıtma Sistemleri | Bilgiler I Buderus Türkiye",
+    "h1": [
+     "Bilgiler"
+    ],
+    "h2": [
+     "Basın Bültenleri",
+     "Blog",
+     "Daha fazla bilgi için iletişim seçenekleri",
+     "Hizmetler",
+     "İletişim",
+     "Hakkımızda",
+     "Sosyal Medyada Buderus"
+    ],
+    "words": 147,
+    "forms": [],
+    "schemaTypes": [
+     "BreadcrumbList",
+     "ListItem",
+     "Article",
+     "Organization",
+     "Brand"
+    ],
+    "imgCount": 12
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Vaillant",
+  "url": "https://www.vaillant.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.vaillant.com.tr/",
+   "https://www.vaillant.com.tr/servis-hizmetleri/",
+   "https://www.vaillant.com.tr/faydali-bilgiler/",
+   "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/self-servis-ile-randevu-olustur/"
+  ],
+  "loadMs": 5217,
+  "status": 200,
+  "home": {
+   "url": "https://www.vaillant.com.tr/",
+   "title": "Verimli Isıtma ve İklimlendirme Çözümleri | Vaillant",
+   "description": "Vaillant’ın güvenilir ısıtma ve iklimlendirme çözümlerini keşfedin. Isı pompası, kombi, klima ve havalandırma sistemleriyle dünya çapında milyonlarca müşteriye katılın.",
+   "ogImage": "",
+   "h1": [
+    "Yeni nesil ısıtma çözümlerinde Vaillant ayrıcalığını yaşayın."
+   ],
+   "h2": [
+    "Yenilikler ve güncel avantajlar",
+    "aroTHERM pro ısı pompası sistemlerini keşfedin.",
+    "Güvenin tam karşılığı: Vaillant.",
+    "Vaillant dünyasını keşfedin."
+   ],
+   "nav": [
+    "Faydalı Bilgiler",
+    "Teknolojiyi anlamak",
+    "Kombiler",
+    "Isı pompaları",
+    "Klimalar",
+    "Oda termostatları",
+    "Elektrikli Kombiler",
+    "Fan coil",
+    "Boyler",
+    "Güneş enerjisi teknolojisi",
+    "Fotovoltaik",
+    "Isıtma sisteminizi yenileme rehberi",
+    "Kombi yenileme rehberi",
+    "Isı pompası teknolojisi",
+    "Entegre ısıtma çözümleri",
+    "Yeni inşaat projeniz için bize güvenin",
+    "Ürünler",
+    "Kombiler - Kazanlar",
+    "Isı Pompaları",
+    "Oda Termostatları",
+    "Şofbenler",
+    "Elektrikli Ani Su Isıtıcıları",
+    "Elektrikli Isıtıcılar",
+    "Fancoil",
+    "Yer Tipi Kazanlar"
+   ],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [
+    "Corporation",
+    "PropertyValue",
+    "PostalAddress",
+    "ContactPoint",
+    "Person"
+   ],
+   "imgCount": 37,
+   "webp": 0,
+   "lazy": 35,
+   "words": 877,
+   "fonts": [
+    "Vaillant"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "initial-scale=1.0, width=device-width, viewport-fit=cover",
+   "internal": [
+    "https://www.vaillant.com.tr/faydali-bilgiler/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/eviniz-icin-en-uygun-isitma-sistemini-bulun/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/kombiler/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/isi-pompalari/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/klimalar/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/oda-termostatlari/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/elektrikli-kombiler/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/fan-coil/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/boyler/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/gunes-enerjisi-teknolojisi/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/fotovoltaik/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/isitma-sisteminizi-yenileme-rehberi/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/isitma-sisteminizi-yenileme-rehberi/kombi-yenileme-rehberi/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/isitma-sisteminizi-yenileme-rehberi/isi-pompasi-teknolojisi/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/isitma-sisteminizi-yenileme-rehberi/entegre-isitma-cozumleri/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/yeni-insaat-projeniz-icin-bize-guvenin/",
+    "https://www.vaillant.com.tr/urunler/",
+    "https://www.vaillant.com.tr/urunler/kombiler-kazanlar/",
+    "https://www.vaillant.com.tr/urunler/isi-pompalari/",
+    "https://www.vaillant.com.tr/urunler/klimalar/",
+    "https://www.vaillant.com.tr/urunler/oda-termostatlari/",
+    "https://www.vaillant.com.tr/urunler/sofbenler/",
+    "https://www.vaillant.com.tr/urunler/elektrikli-ani-su-isiticilari/",
+    "https://www.vaillant.com.tr/urunler/elektrikli-isiticilar/",
+    "https://www.vaillant.com.tr/urunler/fancoil/",
+    "https://www.vaillant.com.tr/urunler/boyler/",
+    "https://www.vaillant.com.tr/urunler/yer-tipi-kazanlar/",
+    "https://www.vaillant.com.tr/urunler/radyator/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-yetkili-servisinin-avantajlari/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-cozum-merkezi/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/akilli-servis-sozlesmesi/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/self-servis-ile-randevu-olustur/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/goruntulu-gorusme/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/bakim-ve-garanti/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/bakim-ve-garanti/garanti-suresi-sartlari/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/bakim-ve-garanti/garantinizi-uzatin/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/bakim-ve-garanti/yillik-bakimin-avantajlarini-kesfedin/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/bakim-ve-garanti/isi-pompasi-tek-bakim-sozlesmesi/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/sikca-sorulan-sorular/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-club/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-club/vaillant-club-a-nasil-uye-olabilirim/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-club/ayricaliklar-dunyasi/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-club/bildir-kazan/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-club/nasil-puan-kazanirim/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-club/sikca-sorulan-sorular/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-club/bizden-haberler/",
+    "https://www.vaillant.com.tr/iletisim/",
+    "https://www.vaillant.com.tr/kampanyalar/",
+    "https://www.vaillant.com.tr/kampanyalar/bonusta-12-aya-varan-taksit-firsati/",
+    "https://www.vaillant.com.tr/kampanyalar/paraf-ile-vaillantta-9-aya-varan-taksit/",
+    "https://www.vaillant.com.tr/kampanyalar/12-aya-varan-taksit-veya-36-aya-varan-kredi-imkani/",
+    "https://www.vaillant.com.tr/iletisim/kampanyalar/kuveyt-turk-ile-vaillant-ta-2.000-mil-ve-12-aya-varan-taksit-firsati/",
+    "https://www.vaillant.com.tr/iletisim/kampanyalar/ziraat-bankasi-ile-vaillant-ta-1000tl-jest-lira-kazanma-firsati/",
+    "https://www.vaillant.com.tr/kampanyalar/reklam-filmleri/",
+    "https://www.vaillant.com.tr/iletisim/yetkili-saticilar/",
+    "https://www.vaillant.com.tr/iletisim/yetkili-servisler/",
+    "https://www.vaillant.com.tr/iletisim/ucretsiz-kombi-kesif-firsati/",
+    "https://www.vaillant.com.tr/hakkimizda/",
+    "https://www.vaillant.com.tr/hakkimizda/misyonumuz/",
+    "https://www.vaillant.com.tr/hakkimizda/kalite-taahhudumuz/",
+    "https://www.vaillant.com.tr/hakkimizda/vaillant-ta-surdurulebilirlik/",
+    "https://www.vaillant.com.tr/hakkimizda/kariyer/",
+    "https://www.vaillant.com.tr/",
+    "https://www.vaillant.com.tr/iletisim/kampanyalar/kuveyt-turk-ile-vaillant-ta-2.000-mil-ve-12-aya-varan-taksit-firsati",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/isi-pompalari/isi-pompasi-nasil-calisir/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/isi-pompalari/isi-pompasiyla-sogutma/",
+    "https://www.vaillant.com.tr/iletisim/yardima-mi-ihtiyaciniz-var-iletisim-formumuzu-kullanin/",
+    "https://www.vaillant.com.tr/hakkimizda/inovasyonun-donum-noktalari/",
+    "https://www.vaillant.com.tr/hakkimizda/vaillant-tavsani/",
+    "https://www.vaillant.com.tr/urunler/arothermpro/",
+    "https://www.vaillant.com.tr/urunler/sensohome/",
+    "https://www.vaillant.com.tr/urunler/unistor-plus-vih-rw-200-250/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/isi-pompalari/isi-pompasi-sistemleri/",
+    "https://www.vaillant.com.tr/urunler/kazanlar/",
+    "https://www.vaillant.com.tr/hakkimizda/vaillant-turkiye/",
+    "https://www.vaillant.com.tr/hakkimizda/vaillant-uluslararasi-agimiz/",
+    "https://www.vaillant.com.tr/hakkimizda/sirket-bilgileri/",
+    "https://www.vaillant.com.tr/hakkimizda/kisisel-verilerin-korunmasi/kisisel-verilerin-korunmasi-ve-islenmesi-politikasi/",
+    "https://www.vaillant.com.tr/hakkimizda/kisisel-verilerin-korunmasi/aydinlatma-metni/",
+    "https://www.vaillant.com.tr/hakkimizda/kisisel-verilerin-korunmasi/basvuru-formu/",
+    "https://www.vaillant.com.tr/hakkimizda/vaillant-site-ilkeleri-yasal-uyari/",
+    "https://www.vaillant.com.tr/sitemap/",
+    "https://www.vaillant.com.tr/urun-guvenligi-yonetmeligi/",
+    "https://www.vaillant.com.tr/urun-guvenligi-kaydi/"
+   ],
+   "blogLinks": [
+    "https://www.vaillant.com.tr/faydali-bilgiler/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/eviniz-icin-en-uygun-isitma-sistemini-bulun/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/kombiler/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/isi-pompalari/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/klimalar/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/oda-termostatlari/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/elektrikli-kombiler/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/fan-coil/",
+    "https://www.vaillant.com.tr/faydali-bilgiler/teknolojiyi-anlamak/boyler/"
+   ],
+   "serviceLinks": [
+    "https://www.vaillant.com.tr/servis-hizmetleri/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-yetkili-servisinin-avantajlari/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/vaillant-cozum-merkezi/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/akilli-servis-sozlesmesi/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/self-servis-ile-randevu-olustur/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/goruntulu-gorusme/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/bakim-ve-garanti/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/bakim-ve-garanti/garanti-suresi-sartlari/",
+    "https://www.vaillant.com.tr/servis-hizmetleri/bakim-ve-garanti/garantinizi-uzatin/"
+   ],
+   "contactLinks": [
+    "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/self-servis-ile-randevu-olustur/",
+    "https://www.vaillant.com.tr/iletisim/",
+    "https://www.vaillant.com.tr/iletisim/kampanyalar/kuveyt-turk-ile-vaillant-ta-2.000-mil-ve-12-aya-varan-taksit-firsati/",
+    "https://www.vaillant.com.tr/iletisim/kampanyalar/ziraat-bankasi-ile-vaillant-ta-1000tl-jest-lira-kazanma-firsati/",
+    "https://www.vaillant.com.tr/iletisim/yetkili-saticilar/"
+   ],
+   "reviews": false,
+   "prices": true,
+   "errorCodes": false,
+   "yetkili": true,
+   "ozel": false,
+   "fixedEls": [
+    " Ücretsiz teklifinizi alın"
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#fcfcfc",
+    "share": 29
+   },
+   {
+    "hex": "#e1d5c5",
+    "share": 24
+   },
+   {
+    "hex": "#8b7260",
+    "share": 20
+   },
+   {
+    "hex": "#f6f7f7",
+    "share": 10
+   },
+   {
+    "hex": "#fefefe",
+    "share": 10
+   },
+   {
+    "hex": "#fef5e5",
+    "share": 5
+   },
+   {
+    "hex": "#fdfcfc",
+    "share": 3
+   },
+   {
+    "hex": "#fefcf5",
+    "share": 0
+   }
+  ],
+  "transferKB": 2220,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.vaillant.com.tr/servis-hizmetleri/",
+    "title": "Servis, Bakım ve Destek Hizmetleri | Vaillant",
+    "h1": [
+     "Hizmet"
+    ],
+    "h2": [
+     "İhtiyacınız ne olursa olsun, yetkili servis ekibimiz sisteminizin sorunsuz ve kesintisiz çalışmasını sağlamak için yardıma hazır."
+    ],
+    "words": 270,
+    "forms": [],
+    "schemaTypes": [
+     "Corporation",
+     "PropertyValue",
+     "PostalAddress",
+     "ContactPoint",
+     "Person"
+    ],
+    "imgCount": 13
+   },
+   "blog": {
+    "url": "https://www.vaillant.com.tr/faydali-bilgiler/",
+    "title": "Faydalı Bilgiler ve Isıtma Çözümleri Rehberi | Vaillant",
+    "h1": [
+     "Uzman tavsiyeleri ve pratik bilgiler"
+    ],
+    "h2": [
+     "Uzun yıllar konforunuzu sağlayacak, doğru ısıtma çözümlerini tercih edin."
+    ],
+    "words": 269,
+    "forms": [],
+    "schemaTypes": [
+     "Corporation",
+     "PropertyValue",
+     "PostalAddress",
+     "ContactPoint",
+     "Person"
+    ],
+    "imgCount": 13
+   },
+   "iletisim": {
+    "url": "https://www.vaillant.com.tr/servis-hizmetleri/ayricalikli-vaillant-servis-hizmetleri/self-servis-ile-randevu-olustur/",
+    "title": "Online Servis Randevusu Oluşturun | Vaillant",
+    "h1": [
+     "Self Servis ile Randevu"
+    ],
+    "h2": [
+     "Self Servis ile Randevu Oluştur",
+     "Yetkili servisin önemi"
+    ],
+    "words": 176,
+    "forms": [],
+    "schemaTypes": [
+     "Corporation",
+     "PropertyValue",
+     "PostalAddress",
+     "ContactPoint",
+     "Person"
+    ],
+    "imgCount": 10
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "Ücretsiz teklifinizi alın",
+   "Faydalı Bilgiler Ürünler Servis Hizmetle"
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Viessmann",
+  "url": "https://www.viessmann.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.viessmann.com.tr/",
+   "https://www.viessmann.com.tr/tr/hizmetler-ve-destek.html",
+   "https://www.viessmann.com.tr/tr/bilgi.html",
+   "https://www.viessmann.com.tr/tr/iletisim.html"
+  ],
+  "loadMs": 3303,
+  "status": 200,
+  "home": {
+   "url": "https://www.viessmann.com.tr/",
+   "title": "İklim çözümleri: verimli ısıtma, soğutma, havalandırma | Viessmann Türkiye",
+   "description": "Yaşam alanlarını şekillendiren ve iklimi koruyan ısıtma, soğutma ve havalandırma teknolojisi. Viessmann'ın kapsamlı çözümlerini keşfedin.",
+   "ogImage": "https://www.viessmann.com.tr/content/dam/public-brands/master/general/viessmann-flags-allendorf.jpg/_jcr_content/renditions/original./viessmann-flags-allendorf.jpg",
+   "h1": [
+    "Gelecek Nesiller İçin Yaşam Alanları Tasarlıyoruz"
+   ],
+   "h2": [
+    "Viessmann: İklimimiz için",
+    "Bir bakışta Viessmann ürünleri",
+    "Sizin İçin",
+    "Sadece bir kaç adımda doğru sisteme kavuşabilirsiniz",
+    "Ticari ortaklar için"
+   ],
+   "nav": [
+    "Ürünlerimiz",
+    "Çözümlerimiz",
+    "Bayi ve Servis",
+    "Bilgi ve İpuçları",
+    "Referanslar",
+    "Şirket",
+    "İletişim",
+    "Ürün Grupları",
+    "Kombiler",
+    "Klimalar",
+    "Gaz Yakıtlı Kazanlar",
+    "Su Isıtıcıları (Boyler)",
+    "Güneş Termal Sistemleri",
+    "Fotovoltaik",
+    "İçme Suyu Arıtıcıları",
+    "Isı Pompaları",
+    "Elektrikle Isınma",
+    "Yakıt Hücresi",
+    "Büyük Kazanlar",
+    "Aksesuarlar",
+    "Ürün bulucu",
+    "Genel bakış",
+    "Yenilenebilir Enerji",
+    "Sistem Teknolojileri",
+    "Akıllı Teknolojiler"
+   ],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [
+    "Corporation",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "imgCount": 19,
+   "webp": 0,
+   "lazy": 19,
+   "words": 740,
+   "fonts": [
+    "Viessmann Web",
+    "Arial"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1",
+   "internal": [
+    "https://www.viessmann.com.tr/",
+    "https://www.viessmann.com.tr/tr/urunlerimiz.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek.html",
+    "https://www.viessmann.com.tr/tr/bilgi.html",
+    "https://www.viessmann.com.tr/tr/referanslar.html",
+    "https://www.viessmann.com.tr/tr/sirket.html",
+    "https://www.viessmann.com.tr/tr/iletisim.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/urun-gruplari.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/gaz-yakitli-kazanlar-ve-kombiler/vitodens-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/klimalar/vitoclima-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/gaz-yakitli-kazanlar-ve-kombiler/vitocrossal-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/su-isiticisi/vitocell-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/gunes-enerji-sistemleri/vitosol-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/fotovoltaik-sistemler/vitovolt-300.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/su-aritma-sistemleri/vitopure-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/isi-pompalari/vitocal-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/elektrikli-isitma-sistemleri/vitoplanar-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/enerji-yonetimi/vitocharge-vx3.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/buyuk-kazanlar/vitomax-ailesi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/aksesuarlar/vitoset-aksesuar-urunleri.html",
+    "https://www.viessmann.com.tr/tr/urun-bulucu.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/yenilenebilir-enerjiler.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/sistem-teknolojileri.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/akilli-teknolojiler.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/sistemler/isitma-modernizasyonu.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/sistemler/entegre-enerji-cozumleri.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/sistemler/isitma-sistemleri.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/sistemler/yeni-konut.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/ticari-ve-endustriyel.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/endustriyel-enerji-cozumleri.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/ticari-ve-endustriyel/orta-olcekli-endustriyel-ticari-kazanlar-icin-kontrol-teknolojisi.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/uzman-tavsiyesi.html",
+    "https://www.viessmann.com.tr/tr/bilgi/bakim-ve-onarim/isitma-bakim.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/kilavuzlar.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/indirilenler.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/cevrimici-araclar.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/cevrimici-araclar/bina-enerji-tasarruf-kontrolu.html",
+    "https://www.viessmann.com.tr/tr/bilgi/yasalar-ve-yonetmelikler.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/sss.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/kontrol-sistemi-ve-baglanti/vi-guide.html",
+    "https://www.viessmann.com.tr/tr/installer-finder.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/connect-me.html",
+    "https://www.viessmann.com.tr/tr/bilgi/teknoloji-ve-sistemler.html",
+    "https://www.viessmann.com.tr/tr/bilgi/ipuclari-ve-tuyolar.html",
+    "https://www.viessmann.com.tr/tr/bilgi/bakim-ve-onarim.html",
+    "https://www.viessmann.com.tr/tr/bilgi/satin-alma-hakkinda-bilgi-ve-tuyolar.html",
+    "https://www.viessmann.com.tr/tr/bilgi/isitma-ansiklopedisi.html",
+    "https://www.viessmann.com.tr/tr/bilgi/enerji-ve-iklim.html",
+    "https://www.viessmann.com.tr/tr/referanslar/elazig-fethi-sekin-sehir-hastanesi.html",
+    "https://www.viessmann.com.tr/tr/referanslar/istanbul-3-hastane.html",
+    "https://www.viessmann.com.tr/tr/referanslar/diger-referanslar.html",
+    "https://www.viessmann.com.tr/tr/referanslar/fotovoltaik-sistem-referanslari.html",
+    "https://www.viessmann.com.tr/tr/referanslar/hastane-referanslari.html",
+    "https://www.viessmann.com.tr/tr/referanslar/konut-referanslari.html",
+    "https://www.viessmann.com.tr/tr/referanslar/istanbul-universitesi-fen-fakultesi-kazan-dairesi.html",
+    "https://www.viessmann.com.tr/tr/referanslar/uludag-universitesi-tip-fakultesi-kazan-dairesi.html",
+    "https://www.viessmann.com.tr/tr/referanslar/world-medicine-ilac.html",
+    "https://www.viessmann.com.tr/tr/sirket/kariyer.html",
+    "https://www.viessmann.com.tr/tr/sirket/viessmann-akademi.html",
+    "https://www.viessmann.com.tr/tr/sirket/viessmann-talks.html",
+    "https://www.viessmann.com.tr/tr/sirket/spor-sponsorlugu.html",
+    "https://www.viessmann.com.tr/tr/sirket/surdurebilirlik.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/akilli-teknolojiler/akilli-ev-sistemleri.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/akilli-teknolojiler/viessmann-apps.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/kontrol-sistemi-ve-baglanti/vicare-uygulamasi.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/akilli-teknolojiler/viessmann-tabanli.html",
+    "https://www.viessmann.com.tr/tr/anlasmali-finans-kuruluslari.html",
+    "https://www.viessmann.com.tr/tr/iletisim/teklif-al.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/gaz-yakitli-kazanlar-ve-kombiler/vitodens-100-w-vitodens-111-w.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/klimalar/vitoclima-200-s-he-trend-seri.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/kontrol-sistemi-ve-baglanti/vitoconnect.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/su-aritma-sistemleri/vitopure-s4.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/buyuk-kazanlar/vitomax-hw.html",
+    "https://www.viessmann.com.tr/tr/kampanyalar.html",
+    "https://www.viessmann.com.tr/tr/iletisim/bize-ulasin.html",
+    "https://www.viessmann.com.tr/tr/kampanyalar/gelecek-icin-gunes.html",
+    "https://www.viessmann.com.tr/tr/enerji-cozumleri/sistemler.html",
+    "https://www.viessmann.com.tr/tr/bilgi/ipuclari-ve-tuyolar/evinizde-enerji-tasarrufu-icin-basit-ipuclari.html",
+    "https://www.viessmann.com.tr/tr/profesyoneller.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/klimalar/vitoclima-100-s-he-pro-max-seri.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/isi-pompalari/vitocal-200-a-ie.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/isi-pompalari/gchv-isi-pompasi.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/isi-pompalari/energypool-havuz-isi-pompalari.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/enerji-yonetimi/ev-charger-vec04.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/kontrol-sistemi-ve-baglanti/vitotrol-100-e.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/isi-pompalari/vitocal-060-a.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/enerji-yonetimi/vitopure-mobil-hava-temizleyici.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/klimalar/vitoclima-335-s-vrf-sistemleri.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/klimalar/vitoclima-100-s.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/klimalar/vitoclima-100-s-pro.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/kontrol-sistemi-ve-baglanti/vicare-uygulamasi/faq.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/kontrol-sistemi-ve-baglanti/vicare-uygulamasi/vicare-bilesenleri.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/klimalar/vitoclima-050-s-he-pro-plus-seri.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/klimalar/vitoclima-200-s-he-trend-black-seri.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/kontrol-sistemi-ve-baglanti/vitotrol-200-e.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/buyuk-kazanlar/vitomax-hs.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/gaz-yakitli-kazanlar-ve-kombiler/vitocrossal-300-ci3.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/isi-pompalari/vitocal-350-ht-pro.html",
+    "https://www.viessmann.com.tr/tr/urunlerimiz/buyuk-kazanlar/vitomax-lw.html",
+    "https://www.viessmann.com.tr/tr/sirket/fc-bayern-munih-viessmann-ortakligi.html",
+    "https://www.viessmann.com.tr/tr/fiyat-listesi.html",
+    "https://www.viessmann.com.tr/tr/kunye.html",
+    "https://www.viessmann.com.tr/tr/bilgi/yasalar-ve-yonetmelikler/kisisel-verilerin-koruma-kanunu.html",
+    "https://www.viessmann.com.tr/tr/kullanim-kosullari.html",
+    "https://www.viessmann.com.tr/tr/viessmann-web-siteleri.html"
+   ],
+   "blogLinks": [
+    "https://www.viessmann.com.tr/tr/bilgi.html",
+    "https://www.viessmann.com.tr/tr/bilgi/bakim-ve-onarim/isitma-bakim.html",
+    "https://www.viessmann.com.tr/tr/bilgi/yasalar-ve-yonetmelikler.html",
+    "https://www.viessmann.com.tr/tr/bilgi/teknoloji-ve-sistemler.html",
+    "https://www.viessmann.com.tr/tr/bilgi/ipuclari-ve-tuyolar.html",
+    "https://www.viessmann.com.tr/tr/bilgi/bakim-ve-onarim.html",
+    "https://www.viessmann.com.tr/tr/bilgi/satin-alma-hakkinda-bilgi-ve-tuyolar.html",
+    "https://www.viessmann.com.tr/tr/bilgi/isitma-ansiklopedisi.html",
+    "https://www.viessmann.com.tr/tr/bilgi/enerji-ve-iklim.html",
+    "https://www.viessmann.com.tr/tr/bilgi/ipuclari-ve-tuyolar/evinizde-enerji-tasarrufu-icin-basit-ipuclari.html"
+   ],
+   "serviceLinks": [
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/uzman-tavsiyesi.html",
+    "https://www.viessmann.com.tr/tr/bilgi/bakim-ve-onarim/isitma-bakim.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/kilavuzlar.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/indirilenler.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/cevrimici-araclar.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/cevrimici-araclar/bina-enerji-tasarruf-kontrolu.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/sss.html",
+    "https://www.viessmann.com.tr/tr/hizmetler-ve-destek/connect-me.html",
+    "https://www.viessmann.com.tr/tr/bilgi/bakim-ve-onarim.html"
+   ],
+   "contactLinks": [
+    "https://www.viessmann.com.tr/tr/iletisim.html",
+    "https://www.viessmann.com.tr/tr/iletisim/teklif-al.html",
+    "https://www.viessmann.com.tr/tr/iletisim/bize-ulasin.html"
+   ],
+   "reviews": true,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": true
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 24
+   },
+   {
+    "hex": "#868a8e",
+    "share": 18
+   },
+   {
+    "hex": "#9da0a2",
+    "share": 18
+   },
+   {
+    "hex": "#a5a8aa",
+    "share": 14
+   },
+   {
+    "hex": "#93989a",
+    "share": 10
+   },
+   {
+    "hex": "#64676d",
+    "share": 6
+   },
+   {
+    "hex": "#f8f8f8",
+    "share": 5
+   },
+   {
+    "hex": "#cacbcc",
+    "share": 5
+   }
+  ],
+  "transferKB": 592,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.viessmann.com.tr/tr/hizmetler-ve-destek.html",
+    "title": "Hizmetler ve Destek | Viessmann Türkiye",
+    "h1": [
+     "Viessmann servisi: Isıtma hakkında bilmeniz gereken her şey"
+    ],
+    "h2": [
+     "İlgili Makaleler"
+    ],
+    "words": 625,
+    "forms": [],
+    "schemaTypes": [
+     "BreadcrumbList",
+     "ListItem"
+    ],
+    "imgCount": 18
+   },
+   "blog": {
+    "url": "https://www.viessmann.com.tr/tr/bilgi.html",
+    "title": "Isıtma, Enerji ve İklim Çözümleri | Viessmann Türkiye",
+    "h1": [
+     "Viessmann; ısıtma, iklimlendirme çözümleri ve enerji tasarrufunun tüm yönleri için bir rehberdir."
+    ],
+    "h2": [
+     "Diğer konular",
+     "Ürün belgeleri",
+     "İlgili Makaleler"
+    ],
+    "words": 986,
+    "forms": [],
+    "schemaTypes": [
+     "BreadcrumbList",
+     "ListItem"
+    ],
+    "imgCount": 15
+   },
+   "iletisim": {
+    "url": "https://www.viessmann.com.tr/tr/iletisim.html",
+    "title": "Viessmann İletişim Bilgileri | Viessmann Türkiye",
+    "h1": [
+     "Viessmann Türkiye İletişim"
+    ],
+    "h2": [
+     "Bölge Müdürlükleri"
+    ],
+    "words": 506,
+    "forms": [],
+    "schemaTypes": [
+     "BreadcrumbList",
+     "ListItem"
+    ],
+    "imgCount": 2
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "DemirDöküm",
+  "url": "https://www.demirdokum.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.demirdokum.com.tr/anasayfa/",
+   "https://www.demirdokum.com.tr/tuketici-destek/servis-hizmetlerimiz/",
+   "https://www.demirdokum.com.tr/iletisim/iletisim-bilgileri/",
+   "https://www.demirdokum.com.tr/iletisim/iletisim-bilgileri/"
+  ],
+  "loadMs": 2109,
+  "status": 200,
+  "home": {
+   "url": "https://www.demirdokum.com.tr/anasayfa/",
+   "title": "DemirDöküm Doğru Seçim | Servis için 0850 222 1 833 | DemirDöküm",
+   "description": "Tasarım Ödüllü DemirDöküm Ürünlerimizi İnceleyin. %30'a varan tasarruf imkanı için inceleyin. Ödüllü Tasarım ✔ Yüksek Verim ✔ Maksimum Tasarruf ✔ | DemirDöküm Tabiiki!",
+   "ogImage": "",
+   "h1": [],
+   "h2": [
+    "Türkiye’nin en çok tercih edilen markası DemirDöküm*"
+   ],
+   "nav": [
+    "Anasayfa",
+    "Ürünler",
+    "Kampanyalar",
+    "Tüketici Destek",
+    "Kurumsal",
+    "İletişim",
+    "Isı Pompası",
+    "EN",
+    "Bul"
+   ],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 1,
+   "webp": 0,
+   "lazy": 0,
+   "words": 442,
+   "fonts": [
+    "Times New Roman",
+    "Arial"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width,initial-scale=1",
+   "internal": [
+    "https://www.demirdokum.com.tr/anasayfa/",
+    "https://www.demirdokum.com.tr/urunler/",
+    "https://www.demirdokum.com.tr/kampanyalar/",
+    "https://www.demirdokum.com.tr/tuketici-destek/",
+    "https://www.demirdokum.com.tr/kurumsal/demirdokum-hakk-nda/sirket-profili/",
+    "https://www.demirdokum.com.tr/iletisim/iletisim-bilgileri/",
+    "https://www.demirdokum.com.tr/s-pompas/",
+    "https://www.demirdokum.com.tr/homepage/",
+    "https://www.demirdokum.com.tr/urunler/search-result-page-224921.html",
+    "https://www.demirdokum.com.tr/urunler/kombi-rehberi/",
+    "https://www.demirdokum.com.tr/urunler/yeni-ademix-yogusmal-kombi-35520.html",
+    "https://www.demirdokum.com.tr/urunler/demirdokum-nitromix-ioni-duvar-tipi-yogusmal-kombi-46533.html",
+    "https://www.demirdokum.com.tr/tuketici-destek/yetkili-sat-c-lar/",
+    "https://www.demirdokum.com.tr/tuketici-destek/servis-hizmetlerimiz/",
+    "https://www.demirdokum.com.tr/urunler/kombiler",
+    "https://www.demirdokum.com.tr/urunler/kazanlar/",
+    "https://www.demirdokum.com.tr/urunler/klimalar/",
+    "https://www.demirdokum.com.tr/urunler/termosifonlar/",
+    "https://www.demirdokum.com.tr/urunler/radyatorler",
+    "https://www.demirdokum.com.tr/urunler/s-pompalar/",
+    "https://www.demirdokum.com.tr/iletisim/musteri-iletisim-merkezi/",
+    "https://www.demirdokum.com.tr/tuketici-destek/sikayet-geribildirim-ve-tesekkur/",
+    "https://www.demirdokum.com.tr/tuketici-destek/planlama-dokumanlari-2983702.html",
+    "https://www.demirdokum.com.tr/tuketici-destek/s-kca-sorulan-sorular/startpage-436056.html",
+    "https://www.demirdokum.com.tr/tuketici-destek/urun-guvenligi-kayd/",
+    "https://www.demirdokum.com.tr/kurumsal/demirdokum-hakk-nda/tarihce/",
+    "https://www.demirdokum.com.tr/kurumsal/politikalar/ucretlendirme-politikas/",
+    "https://www.demirdokum.com.tr/kurumsal/politikalar/bilgi-toplumu-hizmetleri/",
+    "https://www.demirdokum.com.tr/kurumsal/insan-kaynaklar/",
+    "https://www.demirdokum.com.tr/urunler/content-detail-page-224937.html",
+    "https://www.demirdokum.com.tr/kurumsal/kisisel-verilerin-korunmas/"
+   ],
+   "blogLinks": [
+    "https://www.demirdokum.com.tr/iletisim/iletisim-bilgileri/",
+    "https://www.demirdokum.com.tr/urunler/kombi-rehberi/",
+    "https://www.demirdokum.com.tr/kurumsal/politikalar/bilgi-toplumu-hizmetleri/"
+   ],
+   "serviceLinks": [
+    "https://www.demirdokum.com.tr/tuketici-destek/servis-hizmetlerimiz/",
+    "https://www.demirdokum.com.tr/kurumsal/politikalar/bilgi-toplumu-hizmetleri/"
+   ],
+   "contactLinks": [
+    "https://www.demirdokum.com.tr/iletisim/iletisim-bilgileri/",
+    "https://www.demirdokum.com.tr/iletisim/musteri-iletisim-merkezi/"
+   ],
+   "reviews": false,
+   "prices": true,
+   "errorCodes": false,
+   "yetkili": true,
+   "ozel": true,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 91
+   },
+   {
+    "hex": "#dcddeb",
+    "share": 2
+   },
+   {
+    "hex": "#b5b9de",
+    "share": 2
+   },
+   {
+    "hex": "#7887a2",
+    "share": 2
+   },
+   {
+    "hex": "#c8c8dd",
+    "share": 1
+   },
+   {
+    "hex": "#f0f0f4",
+    "share": 1
+   },
+   {
+    "hex": "#fbfcfd",
+    "share": 1
+   },
+   {
+    "hex": "#fffffe",
+    "share": 0
+   }
+  ],
+  "transferKB": 22,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.demirdokum.com.tr/tuketici-destek/servis-hizmetlerimiz/",
+    "title": "DemirDöküm Yetkili Servis | 0 850 222 1 833",
+    "h1": [
+     "DemirDöküm Servis Hizmetlerimiz"
+    ],
+    "h2": [],
+    "words": 140,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 2
+   },
+   "blog": {
+    "url": "https://www.demirdokum.com.tr/iletisim/iletisim-bilgileri/",
+    "title": "İletişim Bilgileri | Hakkımızda| DemirDöküm",
+    "h1": [
+     "Adres ve Telefonlar"
+    ],
+    "h2": [],
+    "words": 398,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 2
+   },
+   "iletisim": {
+    "url": "https://www.demirdokum.com.tr/iletisim/iletisim-bilgileri/",
+    "title": "İletişim Bilgileri | Hakkımızda| DemirDöküm",
+    "h1": [
+     "Adres ve Telefonlar"
+    ],
+    "h2": [],
+    "words": 398,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 2
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Baymak",
+  "url": "https://www.baymak.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.baymak.com.tr/ana-sayfa",
+   "https://www.baymak.com.tr/ek-hizmetler",
+   "https://www.baymak.com.tr/bizden-haberler",
+   "https://www.baymak.com.tr/urun-talep-formu"
+  ],
+  "loadMs": 5699,
+  "status": 200,
+  "home": {
+   "url": "https://www.baymak.com.tr/ana-sayfa",
+   "title": "Kombi, Klima, Isı Pompası, Şofben, Isıtma ve Soğutma Sistemleri | BAYMAK",
+   "description": "Baymak kombi, klima, ısıtma, soğutma, su ısıtıcıları, su teknolojisi ve yenilenebilir enerji kategorilerinde üretim, ihracat ve ithalat yapmaktadır.",
+   "ogImage": "https://cdn.baymak.com.tr/media/6665/baymak-og-share.jpg",
+   "h1": [
+    "Baymak Kombi, Klima ve Isı Pompası Çözümleri"
+   ],
+   "h2": [],
+   "nav": [
+    "MÜŞTERİLERİMİZE ÖZEL",
+    "BAYİ ve SERVİSLERİMİZE ÖZEL",
+    "TİCARİ MÜŞTERİLERİMİZE ÖZEL",
+    "ÜRÜN TALEBİ",
+    "SERVİS TALEBİ",
+    "ÜRÜNLER",
+    "ISITMA SİSTEMLERİ",
+    "KLİMALAR",
+    "YENİLENEBİLİR ENERJİ SİSTEMLERİ",
+    "SU ISITICILARI",
+    "SU TEKNOLOJİLERİ",
+    "KONTROL EKİPMANLARI",
+    "EK HİZMETLER",
+    "KAMPANYALAR",
+    "BAYİLER",
+    "SERVİSLER",
+    "SÜRDÜRÜLEBİLİRLİK",
+    "SÜRDÜRÜLEBİLİRLİK YOLCULUĞU",
+    "POLİTİKALARIMIZ",
+    "KURUMSAL SOSYAL SORUMLULUK",
+    "SÜRDÜRÜLEBİLİRLİK SÖZLÜĞÜ",
+    "SÜRDÜRÜLEBİLİRLİK RAPORU",
+    "HAKKIMIZDA",
+    "BAYMAK HAKKINDA",
+    "KİLOMETRE TAŞLARI"
+   ],
+   "tel": [],
+   "wa": true,
+   "forms": [
+    {
+     "fields": [
+      "filterServiceCity",
+      "filterServiceDistrict"
+     ]
+    },
+    {
+     "fields": [
+      "filterDealerCity",
+      "filterDealerDistrict"
+     ]
+    }
+   ],
+   "schemaTypes": [
+    "Organization",
+    "PostalAddress",
+    "ContactPoint",
+    "WebSite",
+    "SearchAction"
+   ],
+   "imgCount": 43,
+   "webp": 0,
+   "lazy": 0,
+   "words": 379,
+   "fonts": [
+    "Montserrat",
+    "Arial"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, user-scalable=yes",
+   "internal": [
+    "https://www.baymak.com.tr/",
+    "https://www.baymak.com.tr/bayi-ve-servislerimize-ozel",
+    "https://www.baymak.com.tr/ticari-musterilerimize-ozel",
+    "https://www.baymak.com.tr/urun-talep-formu",
+    "https://www.baymak.com.tr/servis-talebi",
+    "https://www.baymak.com.tr/urunler",
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri",
+    "https://www.baymak.com.tr/klimalar",
+    "https://www.baymak.com.tr/urunler/yenilenebilir-enerji-sistemleri",
+    "https://www.baymak.com.tr/urunler/su-isiticilari",
+    "https://www.baymak.com.tr/urunler/su-teknolojileri",
+    "https://www.baymak.com.tr/urunler/kontrol-ekipmanlari",
+    "https://www.baymak.com.tr/ek-hizmetler",
+    "https://www.baymak.com.tr/kampanyalar",
+    "https://www.baymak.com.tr/bayiler",
+    "https://www.baymak.com.tr/servisler",
+    "https://www.baymak.com.tr/ana-sayfa",
+    "https://www.baymak.com.tr/surdurulebilirlik/surdurulebilirlik-yolculugu",
+    "https://www.baymak.com.tr/surdurulebilirlik/politikalarimiz",
+    "https://www.baymak.com.tr/surdurulebilirlik/kurumsal-sosyal-sorumluluk",
+    "https://www.baymak.com.tr/surdurulebilirlik-sozlugu",
+    "https://www.baymak.com.tr/surdurulebilirlik/surdurulebilirlik-raporlari",
+    "https://www.baymak.com.tr/hakkimizda",
+    "https://www.baymak.com.tr/hakkimizda/baymak-hakkinda",
+    "https://www.baymak.com.tr/hakkimizda/kilometre-taslari",
+    "https://www.baymak.com.tr/hakkimizda/bdr-thermea-group-hakkinda",
+    "https://www.baymak.com.tr/hakkimizda/baymak-akademi",
+    "https://www.baymak.com.tr/kisisel-verilerin-korunmasi-ve-gizlilik",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu",
+    "https://www.baymak.com.tr/medya",
+    "https://www.baymak.com.tr/medya/bizden-haberler",
+    "https://www.baymak.com.tr/medya/reklamlarimiz",
+    "https://www.baymak.com.tr/medya/logolar",
+    "https://www.baymak.com.tr/kariyer",
+    "https://www.baymak.com.tr/iletisim",
+    "https://www.baymak.com.tr/en",
+    "https://www.baymak.com.tr/kombi",
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/merkezi-sistemler",
+    "https://www.baymak.com.tr/klimalar/duvar-tipi-klima-sistemleri",
+    "https://www.baymak.com.tr/klimalar/salon-tipi-klima-sistemleri",
+    "https://www.baymak.com.tr/klimalar/multi-split-klima-sistemleri",
+    "https://www.baymak.com.tr/klimalar/klima-temizlik-kiti",
+    "https://www.baymak.com.tr/urunler/yenilenebilir-enerji-sistemleri/isi-pompalari",
+    "https://www.baymak.com.tr/urunler/su-isiticilari/termosifonlar",
+    "https://www.baymak.com.tr/urunler/su-isiticilari/sofbenler",
+    "https://www.baymak.com.tr/urunler/su-isiticilari/boylerler",
+    "https://www.baymak.com.tr/urunler/su-isiticilari/termoboylerler",
+    "https://www.baymak.com.tr/urunler/su-teknolojileri/hidroforlar",
+    "https://www.baymak.com.tr/urunler/su-teknolojileri/sirkulasyon-pompalari",
+    "https://www.baymak.com.tr/urunler/su-teknolojileri/dalgic-pompalar",
+    "https://www.baymak.com.tr/urunler/kontrol-ekipmanlari/oda-termostatlari",
+    "https://www.baymak.com.tr/urunler/kontrol-ekipmanlari/klima-kontrol-aksesuarlari",
+    "https://www.baymak.com.tr/isi-pompasi-nedir",
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/kombiler/baymak-duotec-plus-kombi",
+    "https://www.baymak.com.tr/servis-kontrati-kampanyasi",
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/kombiler/baymak-lunatec-tam-yogusmali-kombi",
+    "https://www.baymak.com.tr/urunler/su-isiticilari/boylerler/aqua-buffer-tanki",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/ek-garanti-neden-bu-kadar-onemli",
+    "https://www.baymak.com.tr/sana-en-uygun-baymak-klima-hangisi",
+    "https://www.baymak.com.tr/neden-baymak-klima-tercih-etmelisiniz",
+    "https://www.baymak.com.tr/neden-tam-yogusmali-kombi-almaliyim",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/kombi-neden-suyu-isitmaz",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/arama?tag=Kombi",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/boyler-nasil-kullanilir",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/arama?tag=Boyler",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/yogusmali-kazan-ile-tasarruf-etmek-mumkun-mu",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/arama?tag=Kazan",
+    "https://www.baymak.com.tr/urunler/dolce-vita",
+    "https://www.baymak.com.tr/kombi?filters=2664,2675|",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/klima-btu-hesaplama-hangi-kapasitede-klima-almalisiniz",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/kombi-kullanim-onerileri-dogru-kombi-kullanimi",
+    "https://www.baymak.com.tr/kullanici-konfor-kilavuzu/oda-termostati-nedir-oda-termostati-nasil-kullanilmalidir",
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/radyatorler",
+    "https://www.baymak.com.tr/sss",
+    "https://www.baymak.com.tr/cihaz-guvenlik-sorgulama-ekrani",
+    "https://www.baymak.com.tr/klimalar/duvar-tipi-klima/elegant-pluss-duvar-tipi-split-klima",
+    "https://www.baymak.com.tr/urunler/yenilenebilir-enerji-sistemleri/isi-pompalari/iotherm-hava-kaynakli-monoblok-inverter-isi-pompasi",
+    "https://www.baymak.com.tr/bizden-haberler",
+    "https://www.baymak.com.tr/cerez-politikasi"
+   ],
+   "blogLinks": [
+    "https://www.baymak.com.tr/medya/bizden-haberler",
+    "https://www.baymak.com.tr/bizden-haberler"
+   ],
+   "serviceLinks": [
+    "https://www.baymak.com.tr/ek-hizmetler"
+   ],
+   "contactLinks": [
+    "https://www.baymak.com.tr/urun-talep-formu",
+    "https://www.baymak.com.tr/iletisim"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [
+    " ",
+    " En Yakın Satış Noktası En Yakın Servis Destek Hattı"
+   ],
+   "cookieBanner": true
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 68
+   },
+   {
+    "hex": "#eaf8e9",
+    "share": 18
+   },
+   {
+    "hex": "#acc5bb",
+    "share": 6
+   },
+   {
+    "hex": "#f7fbf7",
+    "share": 4
+   },
+   {
+    "hex": "#e7f8e6",
+    "share": 3
+   },
+   {
+    "hex": "#eaf8e8",
+    "share": 1
+   },
+   {
+    "hex": "#f3fff2",
+    "share": 1
+   },
+   {
+    "hex": "#eaf9e8",
+    "share": 0
+   }
+  ],
+  "transferKB": 407,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.baymak.com.tr/ek-hizmetler",
+    "title": "Ek Hizmet Paketleri | BAYMAK",
+    "h1": [],
+    "h2": [
+     "Ek Hizmet Paketleri",
+     "Ürün Grubu Seçiniz",
+     "Size Özel Teklifimiz"
+    ],
+    "words": 508,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 15
+   },
+   "blog": {
+    "url": "https://www.baymak.com.tr/bizden-haberler",
+    "title": "BİZDEN HABERLER | BAYMAK",
+    "h1": [],
+    "h2": [],
+    "words": 265,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 40
+   },
+   "iletisim": {
+    "url": "https://www.baymak.com.tr/urun-talep-formu",
+    "title": "ÜRÜN TALEP FORMU | BAYMAK",
+    "h1": [
+     "Ürün Talep Formu"
+    ],
+    "h2": [
+     "Hangi ürünle ilgileniyorsunuz?",
+     "Ne yapmak istiyorsunuz?"
+    ],
+    "words": 291,
+    "forms": [
+     {
+      "fields": [
+       "filterDealerCity",
+       "filterDealerDistrict"
+      ]
+     }
+    ],
+    "schemaTypes": [],
+    "imgCount": 16
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   ""
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "E.C.A.",
+  "url": "https://www.eca.com.tr/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.eca.com.tr/"
+ },
+ {
+  "city": "Üretici",
+  "name": "Ariston",
+  "url": "https://www.ariston.com/tr-tr/",
+  "ok": true,
+  "pages": [
+   "https://www.ariston.com/tr-tr/"
+  ],
+  "loadMs": 2298,
+  "status": 200,
+  "home": {
+   "url": "https://www.ariston.com/tr-tr/",
+   "title": "Ariston Group",
+   "description": "",
+   "ogImage": "https://ariston.kleecks-cdn.com/imgix/logo-ariston-social.jpg",
+   "h1": [
+    "TÜM TÜRKİYE’DE YAYGIN SERVİS AĞI"
+   ],
+   "h2": [
+    "Daha sürdürülebilir bir dünya evde başlar"
+   ],
+   "nav": [
+    "Ariston Group",
+    "Ariston markası",
+    "Grup",
+    "Bize katılın",
+    "ziyaret etmek",
+    "Tüm ürünler",
+    "YOĞUŞMALI DUVAR TİPİ KOMBİLER",
+    "tüm modelleri KOMBİLER",
+    "ELEKTRIKLI TERMOSIFONLAR",
+    "tüm modelleri SU ISITICILAR",
+    "tüm modelleri KAZANLAR",
+    "Destek"
+   ],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 7,
+   "webp": 0,
+   "lazy": 5,
+   "words": 167,
+   "fonts": [
+    "Times New Roman",
+    "Arial"
+   ],
+   "generator": "Kleecks",
+   "wordpress": false,
+   "viewport": "width=device-width,minimum-scale=1,initial-scale=1",
+   "internal": [
+    "https://www.ariston.com/tr-tr/",
+    "https://www.ariston.com/tr-tr/hakkimizda/",
+    "https://www.ariston.com/tr-tr/%C3%BCr%C3%BCnler/kombiler/yogusmali-duvar-tipi-kombi/",
+    "https://www.ariston.com/tr-tr/%C3%BCr%C3%BCnler/kombiler/",
+    "https://www.ariston.com/tr-tr/%C3%BCr%C3%BCnler/su-isiticilar/elektrikli-termosifonlar/",
+    "https://www.ariston.com/tr-tr/%C3%BCr%C3%BCnler/su-isiticilar/",
+    "https://www.ariston.com/tr-tr/%C3%BCr%C3%BCnler/kazanlar/yogusmali-duvar-tipi-yuksek-kapasiteli-kazanlar/",
+    "https://www.ariston.com/tr-tr/%C3%BCr%C3%BCnler/kazanlar/yogusmali-duvar-tipi-dusuk-kapasiteli-kazanlar/",
+    "https://www.ariston.com/tr-tr/%C3%BCr%C3%BCnler/kazanlar/",
+    "https://www.ariston.com/tr-tr/destek/",
+    "https://www.ariston.com/tr-tr/search/",
+    "https://www.ariston.com/tr-tr/ariston-kisisel-verilerin-korunmasi-ve-islenmesi-politikamiz/",
+    "https://www.ariston.com/tr-tr/isitma-ve-sogutma-sistemleri-kisisel-verilerin-korunmasi/",
+    "https://www.ariston.com/tr-tr/cookies/"
+   ],
+   "blogLinks": [],
+   "serviceLinks": [],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": true
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 87
+   },
+   {
+    "hex": "#dddeea",
+    "share": 3
+   },
+   {
+    "hex": "#c3c4db",
+    "share": 2
+   },
+   {
+    "hex": "#cfcee4",
+    "share": 2
+   },
+   {
+    "hex": "#adadc6",
+    "share": 2
+   },
+   {
+    "hex": "#f1f1f7",
+    "share": 2
+   },
+   {
+    "hex": "#fbfbfb",
+    "share": 2
+   },
+   {
+    "hex": "#fffffe",
+    "share": 0
+   }
+  ],
+  "transferKB": 791,
+  "inner": {},
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Alarko Carrier",
+  "url": "https://www.alarko-carrier.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.alarko-carrier.com.tr/",
+   "https://www.alarko-carrier.com.tr/urun/muhendislik-hizmetleri/bina-yonetim-sistemi",
+   "https://www.alarko-carrier.com.tr/yararli-bilgiler",
+   "https://www.alarko-carrier.com.tr/iletisim/iletisim-bilgileri"
+  ],
+  "loadMs": 7327,
+  "status": 200,
+  "home": {
+   "url": "https://www.alarko-carrier.com.tr/",
+   "title": "Alarko Carrier - Klima, Kombi, Isıtma ve Soğutma Sistemleri",
+   "description": "Isıtma, soğutma, su basınçlandırma hizmetleri Alarko Carrier’da! İhtiyacınıza en uygun kombi, klima ve diğer ısıtma & soğutma sistemleri için hemen tıklayın!",
+   "ogImage": "https://www.alarko-carrier.com.tr/assets/img/system/alarko-logo-01.svg",
+   "h1": [
+    "Klima, Kombi, Isıtma ve Soğutma Sistemleri"
+   ],
+   "h2": [
+    "Klima",
+    "Kombi",
+    "Isı Pompası",
+    "Multi Klima",
+    "VRF Sistemleri",
+    "Popüler Ürünlere Göz Atın!",
+    "Size En Uygun Ürünü Birlikte Seçelim",
+    "SEÇİLİ ÜRÜN",
+    "Alarko Kombiler",
+    "Alarko Carrier, Hayatı Kolaylaştıran Teknolojiler",
+    "Bizden Haberler",
+    "Markalarımız"
+   ],
+   "nav": [
+    "Yardım Merkezi",
+    "Yararlı Bilgiler",
+    "Ürün Seçim Rehberi",
+    "E-Ticaret Rehberi",
+    "E-sözlük",
+    "Bayilerimiz & Servislerimiz",
+    "İletişim",
+    "TR",
+    "EN",
+    "KLİMA",
+    "Kombi",
+    "Isı Pompası",
+    "ISITMA",
+    "MERKEZİ İKLİMLENDİRME",
+    "SU BASINÇLANDIRMA",
+    "YENİLENEBİLİR ENERJİ",
+    "Mühendislik Hizmetleri",
+    "Fiyat Listeleri",
+    "Ürün Doküman & Belgeleri",
+    "Yedek Parça",
+    "GÖRÜNTÜLÜ / ÜCRETSİZ KEŞİF",
+    "ÜRÜN SİHİRBAZLARI",
+    "BAYİLERİMİZ & SERVİSLERİMİZ",
+    "İLETİŞİM",
+    "Kazan"
+   ],
+   "tel": [
+    "tel:4440128"
+   ],
+   "wa": false,
+   "forms": [
+    {
+     "fields": [
+      "Ad",
+      "Soyad",
+      "Email",
+      "Telefon",
+      "Kvkk",
+      "TicaretMetniIzni"
+     ]
+    },
+    {
+     "fields": [
+      "LoginVM.Email",
+      "LoginVM.Sifre",
+      "LoginVM.BeniHatirla"
+     ]
+    },
+    {
+     "fields": [
+      "RegisterVM.Ad",
+      "RegisterVM.Soyad",
+      "RegisterVM.Email",
+      "RegisterVM.Gsm",
+      "RegisterVM.Sifre",
+      "RegisterVM.Tckn",
+      "RegisterVM.AdresRegisterVM.SehirId",
+      "RegisterVM.AdresRegisterVM.IlceId",
+      "RegisterVM.AdresRegisterVM.MahalleId",
+      "RegisterVM.AdresRegisterVM.CsbmId",
+      "RegisterVM.AdresRegisterVM.BinaAdi",
+      "RegisterVM.AdresRegisterVM.BinaNo",
+      "RegisterVM.AdresRegisterVM.DaireNo",
+      "RegisterVM.AdresRegisterVM.PostaKodu",
+      "RegisterVM.DogumTarihi",
+      "RegisterVM.Cinsiyet",
+      "RegisterVM.Cinsiyet",
+      "RegisterVM.UyelikSozlesmeOnayi",
+      "RegisterVM.Kvkk",
+      "RegisterVM.AydinlatmaMetniOnayi"
+     ]
+    },
+    {
+     "fields": [
+      "Ad",
+      "Soyad",
+      "Eposta",
+      "Telefon",
+      "Kvkk",
+      "TicaretMetniIzni"
+     ]
+    },
+    {
+     "fields": [
+      "InfoModalAd",
+      "InfoModalSoyad",
+      "InfoModalEposta",
+      "InfoModalTelefon",
+      "InfoModalIlId",
+      "InfoModalIlceId",
+      "DogumTarihi",
+      "CinsiyetId",
+      "CinsiyetId",
+      "InfoModalKvkk",
+      "InfoModalTicaretMetniIzni"
+     ]
+    },
+    {
+     "fields": [
+      "Ad",
+      "Soyad",
+      "Telefon",
+      "Email",
+      "Kvkk",
+      "TicaretMetniIzni"
+     ]
+    },
+    {
+     "fields": [
+      "Ad",
+      "Soyad",
+      "Telefon",
+      "Email",
+      "Kvkk",
+      "TicaretMetniIzni"
+     ]
+    }
+   ],
+   "schemaTypes": [
+    "WebSite",
+    "Organization",
+    "PostalAddress",
+    "ContactPoint",
+    "Person",
+    "Place",
+    "SearchAction",
+    "PropertyValueSpecification"
+   ],
+   "imgCount": 117,
+   "webp": 59,
+   "lazy": 112,
+   "words": 681,
+   "fonts": [
+    "Proxima Nova"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, maximum-scale=5.0, user-scalable=yes",
+   "internal": [
+    "https://www.alarko-carrier.com.tr/yararli-bilgiler",
+    "https://www.alarko-carrier.com.tr/urun-secimi",
+    "https://www.alarko-carrier.com.tr/e-ticaret-destek",
+    "https://www.alarko-carrier.com.tr/sozluk",
+    "https://www.alarko-carrier.com.tr/yetkili-saticilar",
+    "https://www.alarko-carrier.com.tr/iletisim/iletisim-bilgileri",
+    "https://www.alarko-carrier.com.tr/",
+    "https://www.alarko-carrier.com.tr/en",
+    "https://www.alarko-carrier.com.tr/kombi",
+    "https://www.alarko-carrier.com.tr/isi-pompasi",
+    "https://www.alarko-carrier.com.tr/fiyat-listesi",
+    "https://www.alarko-carrier.com.tr/urun-dokumanlari",
+    "https://www.alarko-carrier.com.tr/goruntulu-kesif",
+    "https://www.alarko-carrier.com.tr/kazan",
+    "https://www.alarko-carrier.com.tr/yerden-isitma-sistemleri",
+    "https://www.alarko-carrier.com.tr/genlesme-tanki",
+    "https://www.alarko-carrier.com.tr/isitma-kontrol-ekipmanlari",
+    "https://www.alarko-carrier.com.tr/klima",
+    "https://www.alarko-carrier.com.tr/multi-klima",
+    "https://www.alarko-carrier.com.tr/ticari-klima",
+    "https://www.alarko-carrier.com.tr/klima-kontrol-ekipmanlari",
+    "https://www.alarko-carrier.com.tr/klima-aksesuarlari",
+    "https://www.alarko-carrier.com.tr/klima-santrali",
+    "https://www.alarko-carrier.com.tr/cati-tipi-klima",
+    "https://www.alarko-carrier.com.tr/sogutma-grubu",
+    "https://www.alarko-carrier.com.tr/vrf-sistemleri",
+    "https://www.alarko-carrier.com.tr/fancoil",
+    "https://www.alarko-carrier.com.tr/ameliyathane-cihazlari",
+    "https://www.alarko-carrier.com.tr/dalgic-pompa",
+    "https://www.alarko-carrier.com.tr/santrifuj-pompa",
+    "https://www.alarko-carrier.com.tr/dalgic-pompa-motorlari",
+    "https://www.alarko-carrier.com.tr/hidrofor",
+    "https://www.alarko-carrier.com.tr/sirkulasyon-pompasi",
+    "https://www.alarko-carrier.com.tr/pompa-kontrol-ekipmanlari",
+    "https://www.alarko-carrier.com.tr/urun/muhendislik-hizmetleri/bina-yonetim-sistemi",
+    "https://www.alarko-carrier.com.tr/urun/muhendislik-hizmetleri/kurumsal-bakim-hizmetleri",
+    "https://www.alarko-carrier.com.tr/klima-sihirbazi",
+    "https://www.alarko-carrier.com.tr/kombi-sihirbazi",
+    "https://www.alarko-carrier.com.tr/sepet",
+    "https://www.alarko-carrier.com.tr/multi-klima?marka=toshiba",
+    "https://www.alarko-carrier.com.tr/kampanyalar",
+    "https://www.alarko-carrier.com.tr/klima?marka=toshiba",
+    "https://www.alarko-carrier.com.tr/klima?marka=carrier",
+    "https://www.alarko-carrier.com.tr/kombi?marka=alarko",
+    "https://www.alarko-carrier.com.tr/klima?marka=toshiba&model=haori",
+    "https://www.alarko-carrier.com.tr/multi-klima?marka=alarko",
+    "https://www.alarko-carrier.com.tr/klima?marka=alarko",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/brosur/erp-smartfit-25.pdf",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/brosur/urun-fis-smartfit.pdf",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-smart-fit--25-premiks-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/alarko-flair-multi-erp-2025-new.pdf",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/urun-bilgi-formu-2025.jpg",
+    "https://www.alarko-carrier.com.tr/urun/multi-klima/alarko-flair-2m-multi-split-klima-9000-9000-btuh",
+    "https://www.alarko-carrier.com.tr/urun/dalgic-pompa/alarko-diamond-ec-tds1000-multi-inox-serisi-keson-kuyu-ve-sarniclar-icin-dalgic-pompa",
+    "https://www.alarko-carrier.com.tr/urun/multi-klima/toshiba-2m-multi-split-klima-9000-9000-btuh",
+    "https://www.alarko-carrier.com.tr/urun/isi-pompasi/toshiba-estia-r32-isi-pompasi",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/kombi-alarko-suf24-erp.png",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/kombi-alarko-suf24-uf.pdf",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-super-fit-suf-24-premiks-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/kombi-alarko-srs20-erp-1.jpg",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/kombi-alarko-srs20-uf.pdf",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-seradens-super-srs-20-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/kombi-alarko-ssp20-erp-1.jpg",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/kombi-alarko-ssp20-uf.pdf",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-seradens-super-plus-ssp-20-cift-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/urun/isitma-kontrol-ekipmanlari/alarko-akilli-oda-termostati-kablosuz-kombi-kontrolu",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/FLR-BSP0902HWI-HW8-ERP.pdf",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/FLR-BSP0902HWI-HW8-UF.pdf",
+    "https://www.alarko-carrier.com.tr/urun/klima/alarko-flair-split-klima-9000-btuh",
+    "https://www.alarko-carrier.com.tr/urun/klima/carrier-premium-split-klima-9000-btuh",
+    "https://www.alarko-carrier.com.tr/urun/klima/toshiba-haori-split-klima-9000-btuh-yesil",
+    "https://www.alarko-carrier.com.tr/urun/sirkulasyon-pompasi/alarko-optima-degisken-devirli-sirkulasyon-pompalari",
+    "https://www.alarko-carrier.com.tr/urun/dalgic-pompa/alarko-4-dmd-p2-serisi-dalgic-pompalar",
+    "https://www.alarko-carrier.com.tr/urun/hidrofor/alarko-diamond-pz-serisi-kabinli-sessiz-tip-domestik-paket-hidroforlar",
+    "https://www.alarko-carrier.com.tr/urun/dalgic-pompa-motorlari/alarko-4-diamond-performance-serisi-dalgic-pompa-motorlari",
+    "https://www.alarko-carrier.com.tr/urun/santrifuj-pompa/alarko-diamond-pl--pld-serisi-paslanmaz-govdeli-dikey-milli-cok-kademeli-santrifuj-pompa",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-ihracatta-ust-uste-13-kez-zirvede",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-yetkili-saticilarini-batumda-agirladi",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-okullarin-havasi-degisiyor-projesini-hataya-tasidi",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-yetkili-saticilariyla-cape-townda-kisa-bir-mola",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-azerbaycandaki-ikinci-urun-lansmanini-qusarda-gerceklestirdi",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-su-grubu-teknik-egitiminde-yetkili-saticilarla-bulustu",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/toshiba-haori-split-klima-kampanyasi",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/dogal-gazli-cihazlarda-baca-ve-kullanim-guvenligi",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrierdan-fan-coil-performans-tahmininde-yapay-zek-destekli-calisma",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-sanliurfada-toshiba-vrf-sistemlerini-tanitti",
+    "https://www.alarko-carrier.com.tr/marka/alarko",
+    "https://www.alarko-carrier.com.tr/marka/carrier",
+    "https://www.alarko-carrier.com.tr/marka/toshiba",
+    "https://www.alarko-carrier.com.tr/marka/wolf",
+    "https://www.alarko-carrier.com.tr/kisisel-verilerin-korunmasi",
+    "https://www.alarko-carrier.com.tr/ticari-ileti-aydinlatma-metni",
+    "https://www.alarko-carrier.com.tr/gercek-konfor-kulubu",
+    "https://www.alarko-carrier.com.tr/uyelik-sozlesmesi",
+    "https://www.alarko-carrier.com.tr/tarihce",
+    "https://www.alarko-carrier.com.tr/faaliyetler",
+    "https://www.alarko-carrier.com.tr/referanslar",
+    "https://www.alarko-carrier.com.tr/medya",
+    "https://www.alarko-carrier.com.tr/insan-kaynaklari",
+    "https://www.alarko-carrier.com.tr/yatirimci-iliskileri/genel-bakis",
+    "https://www.alarko-carrier.com.tr/surdurulebilirlik",
+    "https://www.alarko-carrier.com.tr/yetkili-servisler",
+    "https://www.alarko-carrier.com.tr/yetkili-servis-basvuru-formu",
+    "https://www.alarko-carrier.com.tr/yetkili-satici-basvuru-formu",
+    "https://www.alarko-carrier.com.tr/tedarikci-formu",
+    "https://www.alarko-carrier.com.tr/yerinde-kesif",
+    "https://www.alarko-carrier.com.tr/gizlilik-sozlesmesi",
+    "https://www.alarko-carrier.com.tr/kullanim-kosullari"
+   ],
+   "blogLinks": [
+    "https://www.alarko-carrier.com.tr/yararli-bilgiler",
+    "https://www.alarko-carrier.com.tr/iletisim/iletisim-bilgileri",
+    "https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/teknik-veri/urun-bilgi-formu-2025.jpg",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-ihracatta-ust-uste-13-kez-zirvede",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-yetkili-saticilarini-batumda-agirladi",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-okullarin-havasi-degisiyor-projesini-hataya-tasidi",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-yetkili-saticilariyla-cape-townda-kisa-bir-mola",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-carrier-azerbaycandaki-ikinci-urun-lansmanini-qusarda-gerceklestirdi",
+    "https://www.alarko-carrier.com.tr/medya/bizden-haberler/alarko-su-grubu-teknik-egitiminde-yetkili-saticilarla-bulustu"
+   ],
+   "serviceLinks": [
+    "https://www.alarko-carrier.com.tr/urun/muhendislik-hizmetleri/bina-yonetim-sistemi",
+    "https://www.alarko-carrier.com.tr/urun/muhendislik-hizmetleri/kurumsal-bakim-hizmetleri"
+   ],
+   "contactLinks": [
+    "https://www.alarko-carrier.com.tr/iletisim/iletisim-bilgileri"
+   ],
+   "reviews": true,
+   "prices": true,
+   "errorCodes": false,
+   "yetkili": true,
+   "ozel": false,
+   "fixedEls": [
+    " Yardım Merkezi Yararlı Bilgiler Ürün Seçim Rehberi E-Ticaret Rehberi E-sözlük Bayilerimiz & Servislerimiz İletişim TR TR EN document.addEventListener(\"LayoutInitialized\", function () { jsSequentialLoading([ \"/assets/comp/Anasayfa/viewHeaderTop.js\" ], \"\", () => { var vHeaderTop = viewHeaderTop(); vHeaderTop.prepare(); }); }); KLİMA Kombi Isı Pompası ISITMA MERKEZİ İKLİMLENDİRME SU BASINÇLANDIRMA YENİLENEBİLİR ENERJİ Mühendislik Hizmetleri Fiyat Listeleri Ürün Doküman & Belgeleri Yedek Parça GÖRÜNTÜLÜ / ÜCRETSİZ KEŞİF ÜRÜN SİHİRBAZLARI BAYİLERİMİZ & SERVİSLERİMİZ İLETİŞİM ‹ ISITMA Kombi Kazan Yerden Isıtma Sistemleri Genleşme Tankı Isıtma Kontrol Ekipmanları ‹ KLİMA Klima Multi Klima Ticari Klima Klima Kontrol Ekipmanları Klima Aksesuarları ‹ MERKEZİ İKLİMLENDİRME Klima Santrali Çatı Tipi Klima Soğutma Grubu VRF Sistemleri Fancoil Ameliyathane Cihazları ‹ SU BASINÇLANDIRMA Dalgıç Pompa Santrifüj Pompa Dalgıç Pompa Motorları Hidrofor Sirkülasyon Pompası Pompa Kontrol Ekipmanları ‹ YENİLENEBİLİR ENERJİ Isı Pompası ‹ Mühendislik Hizmetleri Bina Yönetim Sistemi Kurumsal Bakım Hizmetleri ‹ ÜRÜN SİHİRBAZLARI Klima Sihirbazı Kombi Sihirbazı Klima Kombi Isı Pompası Tüm Ürünler ISITMA Kombi Kazan Yerden Isıtma Sistemleri Genleşme Tankı Isıtma Kontrol Ekipmanları KLİMA Klima Multi Klima Ticari Klima Klima Kontrol Ekipmanları Klima Aksesuarları MERKEZİ İKLİMLENDİRME Klima Santrali Çatı Tipi Klima Soğutma Grubu VRF Sistemleri Fancoil Ameliyathane Cihazları SU BASINÇLANDIRMA Dalgıç Pompa Santrifüj Pompa Dalgıç Pompa Motorları Hidrofor Sirkülasyon Pompası Pompa Kontrol Ekipmanları YENİLENEBİLİR ENERJİ Isı Pompası FİYAT LİSTELERİ ÜRÜN DOKÜMAN & BELGELERİ YEDEK PARÇA Mühendislik Hizmetleri Bina Yönetim Sistemi Kurumsal Bakım Hizmetleri Sepetim (0 Ürün) Sepete Git Giriş Yap Üye Ol document.addEventListener(\"LayoutInitialized\", function () { jsSequentialLoading([ \"/assets/comp/Anasayfa/viewHeaderBottom.js\" ], \"\", () => { var vHeaderBottom = viewHeaderBottom(); vHeaderBottom.prepare(); }); });",
+    " ",
+    " Giriş Yap Üye Ol Hoşgeldiniz! Üye olduğunuz e-posta ve şifrenizi yazarak giriş yapabilirsiniz E-posta Şifre Şifremi unuttum Beni hatırla Giriş Yap Hoşgeldiniz! Ad* Soyad* E-mail* Telefon Numarası* Şifre* Şifreniz en az 8 karakterden oluşmalı, 1 küçük harf, 1 büyük harf, 1 özel karakter içermelidir. Gerçek Konfor Kulübü'ne dahil ürünlerdeki indirim ve ayrıcalıklardan faydalanmak için aşağıdaki bilgileri girerek üyeliğinizi tamamlamalısınız. Tc Kimlik No* Şehir* Seçiniz ADANA ADIYAMAN AFYONKARAHİSAR AĞRI AKSARAY AMASYA ANKARA ANTALYA ARDAHAN ARTVİN AYDIN BALIKESİR BARTIN BATMAN BAYBURT BİLECİK BİNGÖL BİTLİS BOLU BURDUR BURSA ÇANAKKALE ÇANKIRI ÇORUM DENİZLİ DİYARBAKIR DÜZCE EDİRNE ELAZIĞ ERZİNCAN ERZURUM ESKİŞEHİR GAZİANTEP GİRESUN GÜMÜŞHANE HAKKARİ HATAY IĞDIR ISPARTA İSTANBUL İZMİR KAHRAMANMARAŞ KARABÜK KARAMAN KARS KASTAMONU KAYSERİ KIRIKKALE KIRKLARELİ KIRŞEHİR KİLİS KOCAELİ KONYA KÜTAHYA MALATYA MANİSA MARDİN MERSİN MUĞLA MUŞ NEVŞEHİR NİĞDE ORDU OSMANİYE RİZE SAKARYA SAMSUN SİİRT SİNOP SİVAS ŞANLIURFA ŞIRNAK TEKİRDAĞ TOKAT TRABZON TUNCELİ UŞAK VAN YALOVA YOZGAT ZONGULDAK Seçiniz İlçe* Seçiniz Seçiniz Mahalle/Köy* Seçiniz Seçiniz Cadde/Sokak/Bulvar/Küme Evler* Seçiniz Seçiniz Bina Adı Bina No* Seçiniz Seçiniz Daire No Posta Kodu* Doğum Tarihi* Cinsiyet Kadın Erkek Üyelik Sözleşmesini okudum, kabul ediyorum. KVKK Aydınlatma Metnini okudum, kabul ediyorum. Ticari İleti İzni metnini okudum, kabul ediyorum. Beni hatırla Üye Ol Şifre Yenileme Şifre yenileme bağlantısı gönderebilmemiz için e-posta adresinize ihtiyacımız var. Email* Önceki Sayfaya Dön Gönder Tebrikler Şifre yenileme bağlantısı adresine gönderilmiştir. Önceki Sayfaya Dön Şifre Yenileme Lütfen yeni oluşturacağınız şifreyi giriniz. Şifre Şifreniz en az 8 karakterden oluşmalı, 1 küçük harf, 1 büyük harf, 1 özel karakter içermelidir. Şifremi Kaydet Tebrikler şifreniz başarıyla değiştirildi! Şimdi güvenliğiniz için lütfen yeni şifreniz ile tekrar giriş yapınız. Giriş Yap",
+    " ",
+    " ",
+    " Size en uygun kombiyi 3 adımda beraber seçelim! Birkaç basit soruya cevap vererek size en uygun kombiyi pratik ısı hesabı ile seçebilirsiniz ve evinizin her köşesinde konforla ısınıp kesintisiz sıcak su kullanırken doğal gaz ve elektrik giderlerinizden tasarruf edebilirsiniz. Ad* Soyad* Telefon Numarası* E-mail* KVKK Aydınlatma Metnini okudum, kabul ediyorum. Ticari İleti İzni metnini okudum, kabul ediyorum. Vazgeç Kombi Seçimine Başla Size en uygun klimayı 3 adımda beraber seçelim! Birkaç basit soruya cevap vererek doğru klimayı seçip konforunuzu arttırabilir, elektrik giderlerinizden tasarruf edebilirsiniz. Ad* Soyad* Telefon Numarası* E-mail* KVKK Aydınlatma Metnini okudum, kabul ediyorum. Ticari İleti İzni metnini okudum, kabul ediyorum. Vazgeç Klima Seçimine Başla",
+    " ",
+    " "
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 20
+   },
+   {
+    "hex": "#fc7364",
+    "share": 18
+   },
+   {
+    "hex": "#d44741",
+    "share": 18
+   },
+   {
+    "hex": "#f38d7e",
+    "share": 11
+   },
+   {
+    "hex": "#f8fafb",
+    "share": 10
+   },
+   {
+    "hex": "#e16056",
+    "share": 8
+   },
+   {
+    "hex": "#963435",
+    "share": 8
+   },
+   {
+    "hex": "#e9d6d5",
+    "share": 7
+   }
+  ],
+  "transferKB": 1934,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.alarko-carrier.com.tr/urun/muhendislik-hizmetleri/bina-yonetim-sistemi",
+    "title": "Bina Yönetim Sistemi - Alarko Carrier Çözümleri",
+    "h1": [
+     "Bina Yönetim Sistemi"
+    ],
+    "h2": [
+     "Alarko Carrier Bina Yönetim Sistemleri",
+     "Alarko Carrier Bina Yönetim Sistemleriyle Konfor ve Güvenliğe Ulaşın",
+     "Farklı Yönleriyle Alarko Carrier Bina Yönetim Sistemleri",
+     "Alarko Carrier Bina Yönetim Sistemleri Fiyatları"
+    ],
+    "words": 1267,
+    "forms": [
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Email",
+       "Telefon",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "LoginVM.Email",
+       "LoginVM.Sifre",
+       "LoginVM.BeniHatirla"
+      ]
+     },
+     {
+      "fields": [
+       "RegisterVM.Ad",
+       "RegisterVM.Soyad",
+       "RegisterVM.Email",
+       "RegisterVM.Gsm",
+       "RegisterVM.Sifre",
+       "RegisterVM.Tckn",
+       "RegisterVM.AdresRegisterVM.SehirId",
+       "RegisterVM.AdresRegisterVM.IlceId",
+       "RegisterVM.AdresRegisterVM.MahalleId",
+       "RegisterVM.AdresRegisterVM.CsbmId",
+       "RegisterVM.AdresRegisterVM.BinaAdi",
+       "RegisterVM.AdresRegisterVM.BinaNo",
+       "RegisterVM.AdresRegisterVM.DaireNo",
+       "RegisterVM.AdresRegisterVM.PostaKodu",
+       "RegisterVM.DogumTarihi",
+       "RegisterVM.Cinsiyet",
+       "RegisterVM.Cinsiyet",
+       "RegisterVM.UyelikSozlesmeOnayi",
+       "RegisterVM.Kvkk",
+       "RegisterVM.AydinlatmaMetniOnayi"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Eposta",
+       "Telefon",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "InfoModalAd",
+       "InfoModalSoyad",
+       "InfoModalEposta",
+       "InfoModalTelefon",
+       "InfoModalIlId",
+       "InfoModalIlceId",
+       "DogumTarihi",
+       "CinsiyetId",
+       "CinsiyetId",
+       "InfoModalKvkk",
+       "InfoModalTicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Telefon",
+       "Email",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Telefon",
+       "Email",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     }
+    ],
+    "schemaTypes": [
+     "WebPage",
+     "BreadcrumbList",
+     "ListItem",
+     "Product",
+     "Brand",
+     "Offer",
+     "OfferShippingDetails",
+     "DefinedRegion",
+     "WebSite",
+     "Organization",
+     "PostalAddress",
+     "ContactPoint",
+     "Person",
+     "Place",
+     "SearchAction",
+     "PropertyValueSpecification"
+    ],
+    "imgCount": 33
+   },
+   "blog": {
+    "url": "https://www.alarko-carrier.com.tr/yararli-bilgiler",
+    "title": "Yararlı Bilgiler | Klima, Kombi ve Isıtma–Soğutma Yardım Merkezi",
+    "h1": [
+     "Yararlı Bilgiler"
+    ],
+    "h2": [
+     "Sıkça Sorulan Sorular"
+    ],
+    "words": 167,
+    "forms": [
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Email",
+       "Telefon",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Email",
+       "Telefon",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "LoginVM.Email",
+       "LoginVM.Sifre",
+       "LoginVM.BeniHatirla"
+      ]
+     },
+     {
+      "fields": [
+       "RegisterVM.Ad",
+       "RegisterVM.Soyad",
+       "RegisterVM.Email",
+       "RegisterVM.Gsm",
+       "RegisterVM.Sifre",
+       "RegisterVM.Tckn",
+       "RegisterVM.AdresRegisterVM.SehirId",
+       "RegisterVM.AdresRegisterVM.IlceId",
+       "RegisterVM.AdresRegisterVM.MahalleId",
+       "RegisterVM.AdresRegisterVM.CsbmId",
+       "RegisterVM.AdresRegisterVM.BinaAdi",
+       "RegisterVM.AdresRegisterVM.BinaNo",
+       "RegisterVM.AdresRegisterVM.DaireNo",
+       "RegisterVM.AdresRegisterVM.PostaKodu",
+       "RegisterVM.DogumTarihi",
+       "RegisterVM.Cinsiyet",
+       "RegisterVM.Cinsiyet",
+       "RegisterVM.UyelikSozlesmeOnayi",
+       "RegisterVM.Kvkk",
+       "RegisterVM.AydinlatmaMetniOnayi"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Eposta",
+       "Telefon",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "InfoModalAd",
+       "InfoModalSoyad",
+       "InfoModalEposta",
+       "InfoModalTelefon",
+       "InfoModalIlId",
+       "InfoModalIlceId",
+       "DogumTarihi",
+       "CinsiyetId",
+       "CinsiyetId",
+       "InfoModalKvkk",
+       "InfoModalTicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Telefon",
+       "Email",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Telefon",
+       "Email",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     }
+    ],
+    "schemaTypes": [
+     "WebSite",
+     "Organization",
+     "PostalAddress",
+     "ContactPoint",
+     "Person",
+     "Place",
+     "SearchAction",
+     "PropertyValueSpecification"
+    ],
+    "imgCount": 28
+   },
+   "iletisim": {
+    "url": "https://www.alarko-carrier.com.tr/iletisim/iletisim-bilgileri",
+    "title": "Alarko Carrier İletişim Bilgileri",
+    "h1": [
+     "İletişim Bilgileri"
+    ],
+    "h2": [],
+    "words": 214,
+    "forms": [
+     {
+      "fields": [
+       "BizeYazinVM.Ad",
+       "BizeYazinVM.Soyad",
+       "BizeYazinVM.Email",
+       "BizeYazinVM.Telefon",
+       "BizeYazinVM.Konu",
+       "BizeYazinVM.Mesaj",
+       "BizeYazinVM.Kvkk",
+       "BizeYazinVM.TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Email",
+       "Telefon",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "LoginVM.Email",
+       "LoginVM.Sifre",
+       "LoginVM.BeniHatirla"
+      ]
+     },
+     {
+      "fields": [
+       "RegisterVM.Ad",
+       "RegisterVM.Soyad",
+       "RegisterVM.Email",
+       "RegisterVM.Gsm",
+       "RegisterVM.Sifre",
+       "RegisterVM.Tckn",
+       "RegisterVM.AdresRegisterVM.SehirId",
+       "RegisterVM.AdresRegisterVM.IlceId",
+       "RegisterVM.AdresRegisterVM.MahalleId",
+       "RegisterVM.AdresRegisterVM.CsbmId",
+       "RegisterVM.AdresRegisterVM.BinaAdi",
+       "RegisterVM.AdresRegisterVM.BinaNo",
+       "RegisterVM.AdresRegisterVM.DaireNo",
+       "RegisterVM.AdresRegisterVM.PostaKodu",
+       "RegisterVM.DogumTarihi",
+       "RegisterVM.Cinsiyet",
+       "RegisterVM.Cinsiyet",
+       "RegisterVM.UyelikSozlesmeOnayi",
+       "RegisterVM.Kvkk",
+       "RegisterVM.AydinlatmaMetniOnayi"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Eposta",
+       "Telefon",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "InfoModalAd",
+       "InfoModalSoyad",
+       "InfoModalEposta",
+       "InfoModalTelefon",
+       "InfoModalIlId",
+       "InfoModalIlceId",
+       "DogumTarihi",
+       "CinsiyetId",
+       "CinsiyetId",
+       "InfoModalKvkk",
+       "InfoModalTicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Telefon",
+       "Email",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     },
+     {
+      "fields": [
+       "Ad",
+       "Soyad",
+       "Telefon",
+       "Email",
+       "Kvkk",
+       "TicaretMetniIzni"
+      ]
+     }
+    ],
+    "schemaTypes": [
+     "WebSite",
+     "Organization",
+     "PostalAddress",
+     "ContactPoint",
+     "Person",
+     "Place",
+     "SearchAction",
+     "PropertyValueSpecification"
+    ],
+    "imgCount": 28
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Warmhaus",
+  "url": "https://www.warmhaus.com.tr/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.warmhaus.com.tr/"
+ },
+ {
+  "city": "Üretici",
+  "name": "Airfel",
+  "url": "https://www.airfel.com.tr/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.airfel.com.tr/"
+ },
+ {
+  "city": "Üretici",
+  "name": "Daikin",
+  "url": "https://www.daikin.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.daikin.com.tr/",
+   "https://www.daikin.com.tr/bilgi-ve-ipuclari/peteklerin-hangi-durumlarda-isinmamasi-normaldir",
+   "https://www.daikin.com.tr/daikin-blog",
+   "https://www.daikin.com.tr/daikin-iletisim"
+  ],
+  "loadMs": 2680,
+  "status": 200,
+  "home": {
+   "url": "https://www.daikin.com.tr/",
+   "title": "Daikin | Doğru Hava Uzmanı",
+   "description": "Dünyada en çok tercih edilen Klima. Türkiye’nin dört mevsim enerji tasarrufu sağlayan gerçek çevreci Kliması Daikin.",
+   "ogImage": " ~ /Content/img/facebook_ogp.jpg",
+   "h1": [
+    "Daikin"
+   ],
+   "h2": [],
+   "nav": [
+    "Klima",
+    "Tüm Ürünler",
+    "7.000 BTU/h Duvar Tipi Split Klima",
+    "9.000 BTU/h Duvar Tipi Split Klima",
+    "12.000 BTU/h Duvar Tipi Split Klima",
+    "18.000 BTU/h Duvar Tipi Split Klima",
+    "24.000 BTU/h Duvar Tipi Split Klima",
+    "Ururu Sarara Klima",
+    "Perfera Klima",
+    "Emura Klima",
+    "Stylish Klima",
+    "Zeta Shira Plus Klima",
+    "Shira Eco Klima",
+    "Sensira Klima",
+    "Siesta Sensira Klima",
+    "Multi Split Klimalar",
+    "Online Controller",
+    "Önceki Modeller",
+    "Kombi",
+    "24 kW Kombi",
+    "28 kW Kombi",
+    "35 kW Kombi",
+    "NDJ Smart Premix Kombi",
+    "NDJ Premix Kombi",
+    "NDJ-T Premix Kombi"
+   ],
+   "tel": [
+    "tel:4449990"
+   ],
+   "wa": false,
+   "forms": [
+    {
+     "fields": [
+      "newsletterEmail",
+      "chkSubscribe",
+      "chkPrivacy",
+      "chkPrivacy2"
+     ]
+    }
+   ],
+   "schemaTypes": [
+    "Organization",
+    "PostalAddress",
+    "ContactPoint",
+    "Language",
+    "WebSite",
+    "SearchAction",
+    "EntryPoint"
+   ],
+   "imgCount": 31,
+   "webp": 5,
+   "lazy": 30,
+   "words": 1323,
+   "fonts": [
+    "Times New Roman",
+    "Arial"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no",
+   "internal": [
+    "https://www.daikin.com.tr/",
+    "https://www.daikin.com.tr/Uye/Favorilerim",
+    "https://www.daikin.com.tr/uye",
+    "https://www.daikin.com.tr/sepet",
+    "https://www.daikin.com.tr/klima",
+    "https://www.daikin.com.tr/klima/7000-btu-klima",
+    "https://www.daikin.com.tr/klima/9000-btu-klima",
+    "https://www.daikin.com.tr/klima/12000-btu-klima",
+    "https://www.daikin.com.tr/klima/18000-btu-klima",
+    "https://www.daikin.com.tr/klima/24000-btu-klima",
+    "https://www.daikin.com.tr/klima/ururu-sarara-klimalar",
+    "https://www.daikin.com.tr/klima/perfera-klimalar",
+    "https://www.daikin.com.tr/klima/emura-iii-klimalar",
+    "https://www.daikin.com.tr/klima/stylish-klimalar",
+    "https://www.daikin.com.tr/klima/zeta-shira-plus-klimalar",
+    "https://www.daikin.com.tr/klima/shira-eco-klimalar",
+    "https://www.daikin.com.tr/klima/sensira-klimalar",
+    "https://www.daikin.com.tr/klima/siesta-sensira-klimalar",
+    "https://www.daikin.com.tr/multi-split-klimalar-11884",
+    "https://www.daikin.com.tr/onecta-11933",
+    "https://www.daikin.com.tr/onceki-modeller",
+    "https://www.daikin.com.tr/kombi",
+    "https://www.daikin.com.tr/kombi/24-kw-kombi",
+    "https://www.daikin.com.tr/kombi/28-kw-kombi",
+    "https://www.daikin.com.tr/kombi/35-kw-kombi",
+    "https://www.daikin.com.tr/kombi/tam-yogusmali-kombi-smart-premix-ndj",
+    "https://www.daikin.com.tr/kombi/tam-yogusmali-kombi-premix-ndj",
+    "https://www.daikin.com.tr/kombi/tam-yogusmali-kombi-premix-ndj-t",
+    "https://www.daikin.com.tr/kombi/tam-yogusmali-kombi-premix-vz",
+    "https://www.daikin.com.tr/kombi/tam-yogusmali-kombi-icon-premix",
+    "https://www.daikin.com.tr/kombi/termostat",
+    "https://www.daikin.com.tr/hava-temizleyici",
+    "https://www.daikin.com.tr/hava-temizleme-cihazi-mc30y_183269?d=11713",
+    "https://www.daikin.com.tr/hava-temizleme-cihazi-nemlendirmeli-mck555aw_183418?d=11972",
+    "https://www.daikin.com.tr/hava-temizleme-cihazi-mc55w_183186?d=11713",
+    "https://www.daikin.com.tr/mck70z-hava-temizleme-cihazi-11936",
+    "https://www.daikin.com.tr/hava-temizleme-cihazi-mc80z_183298?d=11713",
+    "https://www.daikin.com.tr/vrv-sistem-klimalar",
+    "https://www.daikin.com.tr/vrv-iv-isi-pompasi",
+    "https://www.daikin.com.tr/vrv-iv-isi-geri-kazanimi",
+    "https://www.daikin.com.tr/vrv-iv-su-sogutmali",
+    "https://www.daikin.com.tr/vrv-iv-mini",
+    "https://www.daikin.com.tr/vrv-iv-c-serisi-11845",
+    "https://www.daikin.com.tr/vrv-iv-i-serisi-11848",
+    "https://www.daikin.com.tr/vrv-5-mini",
+    "https://www.daikin.com.tr/vrv-hxy-ab",
+    "https://www.daikin.com.tr/vrv-hxhd-a8",
+    "https://www.daikin.com.tr/klima/ticari-klimalar",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/dort-yone-uflemeli",
+    "https://www.daikin.com.tr/klimalar/ticari-klimalar/dort-yone-uflemeli/advance",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/dort-yone-uflemeli/alpha",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/tavan-tipi",
+    "https://www.daikin.com.tr/klimalar/ticari-klimalar/kucuk-ticari-klimalar/tavan-tipi",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/asili-tavan-tipi/advance",
+    "https://www.daikin.com.tr/klimalar/ticari-klimalar/asili-tavan-tipi/alpha",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/duvar-tipi",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/duvar-tipi/advance",
+    "https://www.daikin.com.tr/klimalar/ticari-klimalar/duvar-tipi/alpha",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/gizli-tavan-tipi",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/gizli-tavan-tipi/advance-orta-statik-basincli",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/gizli-tavan-tipi/alpha-orta-statik-basincli",
+    "https://www.daikin.com.tr/klimalar/ticari-klimalar/kucuk-ticari-klimalar/gizli-tavan-klimalar",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/gizli-tavan-tipi/advance-yuksek-statik-basincli",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/kaset-tipi",
+    "https://www.daikin.com.tr/klimalar/ticari-klimalar/kaset-tipi/advance",
+    "https://www.daikin.com.tr/klimalar/ticari-klimalar/kaset-tipi/alpha",
+    "https://www.daikin.com.tr/klimalar/ticari-klimalar/kucuk-ticari-klimalar/kaset-tipi-klimalar",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/salon-tipi",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/salon-tipi/advance",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/salon-tipi/alpha",
+    "https://www.daikin.com.tr/klima/ticari-klimalar/alpha-sky-air-serisi/asili-tavan-klimalar",
+    "https://www.daikin.com.tr/daikin-chiller",
+    "https://www.daikin.com.tr/daikin-fancoill",
+    "https://www.daikin.com.tr/daikin-klima-santrali",
+    "https://www.daikin.com.tr/daikin-havalandirma",
+    "https://www.daikin.com.tr/endustriyel-sogutma",
+    "https://www.daikin.com.tr/endustriyel-sogutma/gida-perakendesi",
+    "https://www.daikin.com.tr/endustriyel-sogutma/gida-uretim-tesisleri",
+    "https://www.daikin.com.tr/endustriyel-sogutma/transpot-sogutma",
+    "https://www.daikin.com.tr/altherma-isi-pompasi",
+    "https://www.daikin.com.tr/altherma-hybrid",
+    "https://www.daikin.com.tr/altherma-toprak-kaynagi",
+    "https://www.daikin.com.tr/evsel-isi-pompalari",
+    "https://www.daikin.com.tr/altherma-yuksek-sicaklik",
+    "https://www.daikin.com.tr/sensei-duvar-tipi-kazan",
+    "https://www.daikin.com.tr/daikin-iletisim",
+    "https://www.daikin.com.tr/daikin-kampanyalar",
+    "https://www.daikin.com.tr/daikin-blog",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari",
+    "https://www.daikin.com.tr/urun-bulucu",
+    "https://www.daikin.com.tr/daikin-bayi-ve-servisler",
+    "https://www.daikin.com.tr/sensira-12000-btuh-inverter-klima_183395",
+    "https://www.daikin.com.tr/stylish-12000-btuh-inverter-klima_183278",
+    "https://www.daikin.com.tr/shira-eco-12000-btuh-inverter-klima_182896",
+    "https://www.daikin.com.tr/zeta-shira-plus-12000-btuh-inverter-klima_183317",
+    "https://www.daikin.com.tr/perfera-12000-btuh-inverter-klima_183416",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/peteklerin-hangi-durumlarda-isinmamasi-normaldir",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/peteklerin-tam-verimli-isinmasi-icin-yapilmasi-gerekenler",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/klima-calismama-sorunu-ve-cozumleri",
+    "https://www.daikin.com.tr/daikin-kesif-formu",
+    "https://www.daikin.com.tr/fuha-istanbul-11939",
+    "https://www.daikin.com.tr/haberler-etkinlikler",
+    "https://www.daikin.com.tr/daikin-uyurken-klima-kac-derece-olmali",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/klima-kendiliginden-kapanma-nedenleri",
+    "https://www.daikin.com.tr/experience-center",
+    "https://www.daikin.com.tr/daikin-turkiye-hakkinda",
+    "https://www.daikin.com.tr/daikin-kilometre-taslari",
+    "https://www.daikin.com.tr/daikin-tanitim",
+    "https://www.daikin.com.tr/daikin-100-years",
+    "https://www.daikin.com.tr/grup-felsefesi",
+    "https://www.daikin.com.tr/one-cikan-urunler-11805",
+    "https://www.daikin.com.tr/daikin-klima-kullanim",
+    "https://www.daikin.com.tr/daikin-urun-kataloglari",
+    "https://www.daikin.com.tr/daikin-kullanim-kilavuzlari",
+    "https://www.daikin.com.tr/daikin-bildiriler",
+    "https://www.daikin.com.tr/daikin-enerji-etiketleri",
+    "https://www.daikin.com.tr/daikin-kombi-kullanim",
+    "https://www.daikin.com.tr/daikin-sss",
+    "https://www.daikin.com.tr/uye/ordertracker",
+    "https://www.daikin.com.tr/daikin-cevre-politikasi",
+    "https://www.daikin.com.tr/daikin-surdurulebilirlik",
+    "https://www.daikin.com.tr/daikin-enerji-politikasi",
+    "https://www.daikin.com.tr/daikin-sertifikalarimiz",
+    "https://www.daikin.com.tr/daikin-is-sagligi-ve-guvenligi-politikasi",
+    "https://www.daikin.com.tr/daikin-kalite-politikasi",
+    "https://www.daikin.com.tr/daikin-bilgi-guvenligi-politikasi",
+    "https://www.daikin.com.tr/daikin-kisisel-verilerin-korunmasi",
+    "https://www.daikin.com.tr/daikin-etik-kurallari",
+    "https://www.daikin.com.tr/daikin-satin-alma-tedarik-politikasi",
+    "https://www.daikin.com.tr/daikin-tedarikci-gizlilik-taahhudu",
+    "https://www.daikin.com.tr/daikin-kamunun-bilgilendirilmesi",
+    "https://www.daikin.com.tr/daikin-hava-temizleme-cihaz-ve-klima-arasndaki-fark-nelerdir",
+    "https://www.daikin.com.tr/daikin-hava-temizleyici-kullanirken-yapilan-yaygin-hatalar-nelerdir",
+    "https://www.daikin.com.tr/daikin-hava-temizleyici-nasil-kullanilir",
+    "https://www.daikin.com.tr/daikin-standart-iyon-teknolojisi-nedir",
+    "https://www.daikin.com.tr/daikin-hava-temizleyici-filtre-turleri-ve-bakimi",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/petekler-neden-kendi-kendine-isinir",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/klima-arizalarinda-yapilmasi-gerekenler-nelerdir",
+    "https://www.daikin.com.tr/comparelist"
+   ],
+   "blogLinks": [
+    "https://www.daikin.com.tr/daikin-blog",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/peteklerin-hangi-durumlarda-isinmamasi-normaldir",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/peteklerin-tam-verimli-isinmasi-icin-yapilmasi-gerekenler",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/klima-calismama-sorunu-ve-cozumleri",
+    "https://www.daikin.com.tr/haberler-etkinlikler",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/klima-kendiliginden-kapanma-nedenleri",
+    "https://www.daikin.com.tr/daikin-bilgi-guvenligi-politikasi",
+    "https://www.daikin.com.tr/daikin-kamunun-bilgilendirilmesi",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/petekler-neden-kendi-kendine-isinir"
+   ],
+   "serviceLinks": [
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/peteklerin-hangi-durumlarda-isinmamasi-normaldir",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/peteklerin-tam-verimli-isinmasi-icin-yapilmasi-gerekenler",
+    "https://www.daikin.com.tr/daikin-hava-temizleyici-filtre-turleri-ve-bakimi",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/petekler-neden-kendi-kendine-isinir",
+    "https://www.daikin.com.tr/bilgi-ve-ipuclari/klima-arizalarinda-yapilmasi-gerekenler-nelerdir"
+   ],
+   "contactLinks": [
+    "https://www.daikin.com.tr/daikin-iletisim"
+   ],
+   "reviews": true,
+   "prices": true,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": true
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 90
+   },
+   {
+    "hex": "#b5b6f8",
+    "share": 2
+   },
+   {
+    "hex": "#ddddfa",
+    "share": 2
+   },
+   {
+    "hex": "#d1d1fa",
+    "share": 2
+   },
+   {
+    "hex": "#f8f9fd",
+    "share": 1
+   },
+   {
+    "hex": "#d6d8f9",
+    "share": 1
+   },
+   {
+    "hex": "#c1c4f7",
+    "share": 1
+   },
+   {
+    "hex": "#e9e9f5",
+    "share": 1
+   }
+  ],
+  "transferKB": 117,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.daikin.com.tr/bilgi-ve-ipuclari/peteklerin-hangi-durumlarda-isinmamasi-normaldir",
+    "title": "Peteklerin Hangi Durumda Isınmaması Normaldir? - Daikin",
+    "h1": [
+     ""
+    ],
+    "h2": [
+     "Peteklerin Hangi Durumda Isınmaması Normaldir?",
+     "1. Kombi Sıcak Su Modundayken",
+     "2. Oda Termostatı Sıcaklık Hedefine Ulaştığında",
+     "3. Donma Koruma Modunda",
+     "4. Bazı Peteklerin Kapalı Olması veya Kısılarak Ayarlanması",
+     "5. Kombi Isıtma Moduna Yeni Geçtiğinde",
+     "Sonuç: Her Soğuk Petek Arıza Değildir"
+    ],
+    "words": 1317,
+    "forms": [
+     {
+      "fields": [
+       "newsletterEmail",
+       "chkSubscribe",
+       "chkPrivacy",
+       "chkPrivacy2"
+      ]
+     }
+    ],
+    "schemaTypes": [],
+    "imgCount": 2
+   },
+   "blog": {
+    "url": "https://www.daikin.com.tr/daikin-blog",
+    "title": "Blog - Daikin",
+    "h1": [
+     "Haberler & Etkinlikler"
+    ],
+    "h2": [],
+    "words": 3969,
+    "forms": [
+     {
+      "fields": [
+       "newsletterEmail",
+       "chkSubscribe",
+       "chkPrivacy",
+       "chkPrivacy2"
+      ]
+     }
+    ],
+    "schemaTypes": [],
+    "imgCount": 65
+   },
+   "iletisim": {
+    "url": "https://www.daikin.com.tr/daikin-iletisim",
+    "title": "İletişim - Daikin",
+    "h1": [],
+    "h2": [
+     "İletişim Bilgileri"
+    ],
+    "words": 957,
+    "forms": [
+     {
+      "fields": [
+       "newsletterEmail",
+       "chkSubscribe",
+       "chkPrivacy",
+       "chkPrivacy2"
+      ]
+     }
+    ],
+    "schemaTypes": [],
+    "imgCount": 7
+   }
+  },
+  "mobileOverflow": 1058,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Ferroli",
+  "url": "https://www.ferroli.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.ferroli.com.tr/",
+   "https://www.ferroli.com.tr/blog",
+   "https://www.ferroli.com.tr/iletisim"
+  ],
+  "loadMs": 6283,
+  "status": 200,
+  "home": {
+   "url": "https://www.ferroli.com.tr/",
+   "title": "Ferroli Türkiye",
+   "description": "",
+   "ogImage": "https://www.ferroli.com.tr/smart-tema/images/logo.png",
+   "h1": [],
+   "h2": [
+    "ÜRÜN GRUPLARI"
+   ],
+   "nav": [
+    "KURUMSAL",
+    "Dünyada Ferroli",
+    "Ferroli Türkiye",
+    "Misyon & Vizyon",
+    "ÜRÜNLER",
+    "Kombiler",
+    "Kazanlar",
+    "Panel Radyatörler",
+    "BLOG",
+    "İLETİŞİM"
+   ],
+   "tel": [
+    "tel:4445408",
+    "tel:02243247400"
+   ],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 7,
+   "webp": 0,
+   "lazy": 0,
+   "words": 211,
+   "fonts": [
+    "Montserrat"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1",
+   "internal": [
+    "https://www.ferroli.com.tr/",
+    "https://www.ferroli.com.tr/dunya",
+    "https://www.ferroli.com.tr/ferroli-turkiye",
+    "https://www.ferroli.com.tr/misyon-vizyon",
+    "https://www.ferroli.com.tr/kombiler-F2771",
+    "https://www.ferroli.com.tr/kazanlar-4E583",
+    "https://www.ferroli.com.tr/panel-radyatorler-2G28D",
+    "https://www.ferroli.com.tr/blog",
+    "https://www.ferroli.com.tr/iletisim",
+    "https://www.ferroli.com.tr/yetkili-servis-isitma",
+    "https://www.ferroli.com.tr/sikca-sorulan-sorular",
+    "https://www.ferroli.com.tr/bayi-basvuru-formu",
+    "https://www.ferroli.com.tr/yetkili-servis-basvuru-formu",
+    "https://www.ferroli.com.tr/servis-talep-formu",
+    "https://www.ferroli.com.tr/sartlar-ve-kosullar",
+    "https://www.ferroli.com.tr/gizlilik-politikasi"
+   ],
+   "blogLinks": [
+    "https://www.ferroli.com.tr/blog"
+   ],
+   "serviceLinks": [],
+   "contactLinks": [
+    "https://www.ferroli.com.tr/iletisim",
+    "https://www.ferroli.com.tr/servis-talep-formu"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": true,
+   "ozel": false,
+   "fixedEls": [
+    " ",
+    " ",
+    " "
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 24
+   },
+   {
+    "hex": "#bfb3a2",
+    "share": 16
+   },
+   {
+    "hex": "#f6b666",
+    "share": 16
+   },
+   {
+    "hex": "#fdfdfd",
+    "share": 15
+   },
+   {
+    "hex": "#e59627",
+    "share": 12
+   },
+   {
+    "hex": "#6d5d46",
+    "share": 10
+   },
+   {
+    "hex": "#f3e7d9",
+    "share": 7
+   },
+   {
+    "hex": "#fbfeff",
+    "share": 0
+   }
+  ],
+  "transferKB": 1994,
+  "inner": {
+   "blog": {
+    "url": "https://www.ferroli.com.tr/blog",
+    "title": "Ferroli Türkiye",
+    "h1": [
+     "BLOG"
+    ],
+    "h2": [],
+    "words": 70,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 3
+   },
+   "iletisim": {
+    "url": "https://www.ferroli.com.tr/iletisim",
+    "title": "Ferroli Türkiye",
+    "h1": [
+     "İletişim"
+    ],
+    "h2": [],
+    "words": 207,
+    "forms": [
+     {
+      "fields": [
+       "form-ad",
+       "form-telefon",
+       "form-eposta",
+       "form-mesaj"
+      ]
+     }
+    ],
+    "schemaTypes": [],
+    "imgCount": 3
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "KURUMSAL ÜRÜNLER BLOG İLETİŞİM",
+   ""
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Protherm",
+  "url": "https://www.protherm.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.protherm.com.tr/",
+   "https://www.protherm.com.tr/musteri-hizmetleri",
+   "https://www.protherm.com.tr/iletisim"
+  ],
+  "loadMs": 3632,
+  "status": 200,
+  "home": {
+   "url": "https://www.protherm.com.tr/",
+   "title": "Protherm | Kombi, Kazan, Şofben, Termosifon, Radyatör Sistemleri",
+   "description": "",
+   "ogImage": "",
+   "h1": [],
+   "h2": [],
+   "nav": [
+    "0850 222 89 89",
+    "bilgi@protherm.com.tr",
+    "Ürünler",
+    "Yoğuşmalı Kombiler",
+    "Kontrol Cihazları",
+    "Tüm Ürünler",
+    "Protherm İle Değişim",
+    "Ürün Fiyat Listesi",
+    "Servis",
+    "Müşteri Hizmetleri",
+    "Merak Ettikleriniz",
+    "İletişim",
+    "İlk Çalıştırma Bildirimi",
+    "Yeni Bayi Formu",
+    "Teknik Eğitim",
+    "ErP",
+    "Hakkımızda",
+    "Neden Protherm?"
+   ],
+   "tel": [
+    "tel:0850 222 89 89"
+   ],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 9,
+   "webp": 0,
+   "lazy": 0,
+   "words": 626,
+   "fonts": [
+    "MetaPro-Normal",
+    "MetaPro-Medium"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, maximum-scale=1,user-scalable=0",
+   "internal": [
+    "https://www.protherm.com.tr/",
+    "https://www.protherm.com.tr/yogusmali-kombiler",
+    "https://www.protherm.com.tr/kontrol-cihazlari",
+    "https://www.protherm.com.tr/tum-urunler",
+    "https://www.protherm.com.tr/protherm-ile-degisim-zamani",
+    "https://www.protherm.com.tr/urun-fiyat-listesi",
+    "https://www.protherm.com.tr/servis",
+    "https://www.protherm.com.tr/musteri-hizmetleri",
+    "https://www.protherm.com.tr/merak-ettikleriniz",
+    "https://www.protherm.com.tr/iletisim",
+    "https://www.protherm.com.tr/yeni-bayi-formu",
+    "https://www.protherm.com.tr/teknik-egitim",
+    "https://www.protherm.com.tr/protherm-hakkinda",
+    "https://www.protherm.com.tr/neden-protherm",
+    "https://www.protherm.com.tr/ucretsiz-kesif-formu",
+    "https://www.protherm.com.tr/yogusmali-kombiler/gepard-condens",
+    "https://www.protherm.com.tr/teklif-talep-formu",
+    "https://www.protherm.com.tr/protherm-dogalgazcilar-kulubu"
+   ],
+   "blogLinks": [],
+   "serviceLinks": [
+    "https://www.protherm.com.tr/musteri-hizmetleri"
+   ],
+   "contactLinks": [
+    "https://www.protherm.com.tr/iletisim",
+    "https://www.protherm.com.tr/teklif-talep-formu"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": true,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 22
+   },
+   {
+    "hex": "#cc0134",
+    "share": 21
+   },
+   {
+    "hex": "#e7e5e2",
+    "share": 12
+   },
+   {
+    "hex": "#d8cec7",
+    "share": 12
+   },
+   {
+    "hex": "#a9877f",
+    "share": 9
+   },
+   {
+    "hex": "#62343a",
+    "share": 9
+   },
+   {
+    "hex": "#4e0c1b",
+    "share": 9
+   },
+   {
+    "hex": "#f9f9f9",
+    "share": 7
+   }
+  ],
+  "transferKB": 1053,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.protherm.com.tr/musteri-hizmetleri",
+    "title": "Müşteri Hizmetleri",
+    "h1": [],
+    "h2": [
+     "Müşteri Hizmetleri"
+    ],
+    "words": 315,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 3
+   },
+   "iletisim": {
+    "url": "https://www.protherm.com.tr/iletisim",
+    "title": "İletişim",
+    "h1": [],
+    "h2": [
+     "İletişim"
+    ],
+    "words": 340,
+    "forms": [
+     {
+      "fields": [
+       "Subject",
+       "Question",
+       "NameSurname",
+       "Email",
+       "Phone",
+       "City",
+       "District",
+       "SecureCode",
+       "IsAccessPermission"
+      ]
+     }
+    ],
+    "schemaTypes": [],
+    "imgCount": 3
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Üretici",
+  "name": "Immergas",
+  "url": "https://www.immergas.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.immergas.com.tr/",
+   "https://www.immergas.com.tr/urun-ariza-kodlari/",
+   "https://www.immergas.com.tr/iletisim/"
+  ],
+  "loadMs": 10161,
+  "status": 200,
+  "home": {
+   "url": "https://www.immergas.com.tr/",
+   "title": "Immergas – Evimi Yuvaya Dönüştüren Sıcaklık",
+   "description": "",
+   "ogImage": "",
+   "h1": [],
+   "h2": [
+    "Konutunuza En Uygun İklimlendirme",
+    "TEKLİFİNİ ALMAK İÇİN",
+    "İletişimde Kalalım!",
+    "Kurumsal",
+    "Destek",
+    "İletişim"
+   ],
+   "nav": [
+    "444 88 22",
+    "info@immergas.com.tr",
+    "Ürünlerimiz +",
+    "Ürünlerimiz",
+    "Aksesuarlar",
+    "Boylerler",
+    "Fan Coil",
+    "Hibrit Sistemler",
+    "Isı Pompaları",
+    "Klimalar",
+    "Termal Güneş Enerji Sistemleri",
+    "Yardımcı Ürünler",
+    "Yoğuşmalı Kazanlar",
+    "Yoğuşmalı Kombiler",
+    "Kurumsal +",
+    "Kurumsal",
+    "Hakkımızda",
+    "Tarihçemiz",
+    "Dünya’da Immergas",
+    "Türkiye’de Immergas",
+    "Caius Camillus Kimdir?",
+    "KVKK Aydınlatma Metni",
+    "Destek +",
+    "Destek",
+    "SSS"
+   ],
+   "tel": [
+    "tel:4448822"
+   ],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 46,
+   "webp": 0,
+   "lazy": 15,
+   "words": 1338,
+   "fonts": [
+    "-apple-system",
+    "Source Sans Pro"
+   ],
+   "generator": "WordPress 6.6.11",
+   "wordpress": true,
+   "viewport": "width=device-width, initial-scale=1",
+   "internal": [
+    "https://www.immergas.com.tr/",
+    "https://www.immergas.com.tr/urunlerimiz/",
+    "https://www.immergas.com.tr/urunlerimiz/aksesuarlar/",
+    "https://www.immergas.com.tr/urunlerimiz/boylerler/",
+    "https://www.immergas.com.tr/urunlerimiz/fan-coil/",
+    "https://www.immergas.com.tr/urunlerimiz/hibrit-sistemler/",
+    "https://www.immergas.com.tr/urunlerimiz/isi-pompalari/",
+    "https://www.immergas.com.tr/urunlerimiz/klimalar/",
+    "https://www.immergas.com.tr/urunlerimiz/termal-gunes-enerji-sistemleri/",
+    "https://www.immergas.com.tr/urunlerimiz/yardimci-urunler/",
+    "https://www.immergas.com.tr/urunlerimiz/yogusmali-kazanlar/",
+    "https://www.immergas.com.tr/urunlerimiz/yogusmali-kombiler/",
+    "https://www.immergas.com.tr/hakkimizda/",
+    "https://www.immergas.com.tr/tarihce/",
+    "https://www.immergas.com.tr/dunyada-immergas/",
+    "https://www.immergas.com.tr/turkiyede-immergas/",
+    "https://www.immergas.com.tr/caius-camillus/",
+    "https://www.immergas.com.tr/kvkk/",
+    "https://www.immergas.com.tr/sss/",
+    "https://www.immergas.com.tr/urun-ariza-kodlari/",
+    "https://www.immergas.com.tr/satis-sonrasi-hizmetler/",
+    "https://www.immergas.com.tr/10-yil-garanti/",
+    "https://www.immergas.com.tr/bayilerimiz/",
+    "https://www.immergas.com.tr/servisler/",
+    "https://www.immergas.com.tr/iletisim/",
+    "https://www.immergas.com.tr/insan-kaynaklari-on-basvuru-formu/",
+    "https://www.immergas.com.tr/yetkili-servis-basvuru-formu/",
+    "https://www.immergas.com.tr/bayi-basvuru-formu/",
+    "https://www.immergas.com.tr/?page_id=2747",
+    "https://www.immergas.com.tr/service/kombi-sistemleri/",
+    "https://www.immergas.com.tr/service/klima-cozumleri/",
+    "https://www.immergas.com.tr/service/bakim-ve-satis-sonrasi-servis/",
+    "https://www.immergas.com.tr/urun/thor-24-klima/",
+    "https://www.immergas.com.tr/urun/thor-18-klima/",
+    "https://www.immergas.com.tr/urun/thor-12-klima/",
+    "https://www.immergas.com.tr/urun/thor-9-klima/",
+    "https://www.immergas.com.tr/urun/gotha-12-klima/",
+    "https://www.immergas.com.tr/urun/gtoha-9-klima/",
+    "https://www.immergas.com.tr/service/business-strategy/",
+    "https://www.immergas.com.tr/category/uncategorized/",
+    "https://www.immergas.com.tr/neden-yetkili-servis/",
+    "https://www.immergas.com.tr/yogusmali-kombi/",
+    "https://www.immergas.com.tr/caius_camillus/"
+   ],
+   "blogLinks": [],
+   "serviceLinks": [
+    "https://www.immergas.com.tr/urun-ariza-kodlari/",
+    "https://www.immergas.com.tr/satis-sonrasi-hizmetler/",
+    "https://www.immergas.com.tr/service/bakim-ve-satis-sonrasi-servis/"
+   ],
+   "contactLinks": [
+    "https://www.immergas.com.tr/iletisim/"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": true,
+   "yetkili": true,
+   "ozel": false,
+   "fixedEls": [
+    " "
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 35
+   },
+   {
+    "hex": "#efefef",
+    "share": 22
+   },
+   {
+    "hex": "#a78372",
+    "share": 16
+   },
+   {
+    "hex": "#d3dbcc",
+    "share": 15
+   },
+   {
+    "hex": "#ecefec",
+    "share": 5
+   },
+   {
+    "hex": "#f5f5f5",
+    "share": 3
+   },
+   {
+    "hex": "#f1eff0",
+    "share": 2
+   },
+   {
+    "hex": "#feffff",
+    "share": 2
+   }
+  ],
+  "transferKB": 1915,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.immergas.com.tr/urun-ariza-kodlari/",
+    "title": "Ürün Arıza Kodları – Immergas",
+    "h1": [],
+    "h2": [
+     "Ürün Arıza Kodlarının Tanımları",
+     "İletişimde Kalalım!",
+     "Kurumsal",
+     "Destek",
+     "İletişim"
+    ],
+    "words": 2095,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 3
+   },
+   "iletisim": {
+    "url": "https://www.immergas.com.tr/iletisim/",
+    "title": "İletişim – Immergas",
+    "h1": [],
+    "h2": [
+     "İletişimde Kalalım!",
+     "Kurumsal",
+     "Destek",
+     "İletişim"
+    ],
+    "words": 112,
+    "forms": [
+     {
+      "fields": [
+       "FirstName",
+       "email-129",
+       "menu-765",
+       "textarea-693"
+      ]
+     }
+    ],
+    "schemaTypes": [],
+    "imgCount": 4
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ }
+]
