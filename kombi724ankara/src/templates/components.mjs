@@ -1,4 +1,5 @@
 // Ortak bileşenler: üst bilgi, menü, CTA alanları, kartlar, form, SSS, footer.
+import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { site, brands, districtOrder } from '../config.mjs';
 import { services, formServiceOptions, formDistricts, formBrands } from '../content/services.mjs';
 import { districts, districtBySlug } from '../content/districts.mjs';
@@ -41,6 +42,7 @@ export const topbar = () => html`<div class="topbar">
     <p class="topbar__meta">${icon('pin')}Keçiören merkezli, Ankara’nın 9 ilçesinde profesyonel kombi servisi</p>
     <p class="topbar__links">
       <a href="/kombi-hata-kodlari/">${icon('code')}Hata kodları</a>
+      <a href="/markalar/">${icon('tag')}Markalar</a>
       <a href="/bolgeler/">${icon('map')}Hizmet bölgeleri</a>
       <a href="/sss/">${icon('info')}SSS</a>
     </p>
@@ -121,6 +123,7 @@ export const header = (current = '') => {
   { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/', text: 'Tüm kombi arızaları', icon: 'chev-r' },
 ])}
               ${megaCol('Diğer', [
+                { href: '/markalar/', text: 'Hizmet verdiğimiz markalar', icon: 'tag' },
                 { href: '/bolgeler/', text: 'Hizmet bölgeleri', icon: 'pin' },
                 { href: '/hakkimizda/', text: 'Hakkımızda', icon: 'shield' },
                 { href: '/sss/', text: 'Sıkça sorulan sorular', icon: 'info' },
@@ -484,7 +487,10 @@ export const footer = () => {
         <li>${icon('clock')}<span>Servis talepleri: ${site.hours.label}</span></li>
       </ul>
     </div>
-    ${col('Hizmetler', [...byGroup('ana').map((s) => [`/hizmetler/${s.slug}/`, s.name]), ['/hizmetler/', 'Tüm hizmetler'], ['/servis-kaydi/', 'Servis kaydı oluştur']])}
+    <div class="footer__col">
+      ${col('Hizmetler', [...byGroup('ana').map((s) => [`/hizmetler/${s.slug}/`, s.name]), ['/hizmetler/', 'Tüm hizmetler'], ['/servis-kaydi/', 'Servis kaydı oluştur']])}
+      ${col('Kombi markaları', [...BRANDS.map((b) => [brandPath(b.slug), b.name]), ['/markalar/', 'Tüm markalar']])}
+    </div>
     ${col('Teknik Bilgi Merkezi', KB_MENU.map(([href, text]) => [href, text]))}
     ${col('Blog', [['/blog/', 'Tüm yazılar'], ...blogCategories.map((c) => [`/blog/kategori/${c.slug}/`, c.name])], 'Blog kategorileri')}
     <div class="footer__col">
@@ -520,3 +526,14 @@ export const consentBanner = () => html`<div class="consent-bar" role="region" a
 </div>`;
 
 export { orderedDistricts, byGroup };
+
+// Konum haritası: Google Haritalar doğrudan yüklenir. Altında OpenStreetMap'ten üretilmiş statik harita
+// bulunur; Google haritası yüklenene kadar (veya engellenirse) konum yine görünür.
+export const mapEmbed = () => html`<figure class="mapbox">
+  <div class="mapbox__map">
+    <img class="mapbox__img" src="/images/harita/konum-haritasi.webp" srcset="/images/harita/konum-haritasi-800.webp 800w, /images/harita/konum-haritasi.webp 1200w" sizes="(min-width: 1200px) 1140px, 100vw" width="1200" height="600" loading="lazy" decoding="async" alt="Kombi 7/24 Ankara’nın Keçiören Osmangazi Mahallesi Aşıkpaşa Caddesi’ndeki konumunu gösteren harita">
+    <span class="mapbox__marker" aria-hidden="true"><span class="mapbox__pulse"></span>${icon('pin', 'ico ico--xl')}<b>KOMBİ 7/24 ANKARA</b></span>
+    <iframe class="mapbox__frame" src="https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&amp;z=16&amp;hl=tr&amp;output=embed" title="Kombi 7/24 Ankara konumu – Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <figcaption class="mapbox__cap">${icon('pin', 'ico ico--sm')}<span>${site.address.street}, ${site.address.postalCode} ${site.address.district} / ${site.address.city}</span><small>Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar · Google Haritalar</small></figcaption>
+</figure>`;

@@ -3,13 +3,16 @@ import { aiImages, aiFor } from '../content/ai-hedefler.mjs';
 import { site } from '../config.mjs';
 import { services, serviceBySlug, formServiceOptions, formDistricts } from '../content/services.mjs';
 import { districts } from '../content/districts.mjs';
+import { mahalleler, mahalleSayisi } from '../content/mahalleler.mjs';
+import { semtler, ilceIlgi } from '../content/semtler.mjs';
 import { generalFaq, homeFaq } from '../content/faq.mjs';
 import { legalPages, about } from '../content/pages.mjs';
 import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { icon, gaugeSvg, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
-import { brandChips, searchBox as kbSearchBox } from './kb.mjs';
+import { searchBox as kbSearchBox } from './kb.mjs';
+import { brandLogoWall, allBrandsNote, DISCLAIMER as BRAND_DISCLAIMER } from './markalar.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -27,7 +30,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   </article></li>`;
 };
 import {
-  telHref, waHref, waServiceMsg, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
+  telHref, waHref, waServiceMsg, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
 } from './components.mjs';
 
@@ -199,9 +202,9 @@ ${section({
 ${section({
   id: 'hata-kodlari',
   cls: 'section--alt',
-  title: 'Markalara göre kombi hata kodları',
-  intro: 'Ekranda gördüğünüz kodun anlamını markanıza göre bulun. Kodlar yalnızca üreticilerin yayımladığı belgelerden alınır.',
-  body: html`${brandChips()}<p class="center-link"><a class="link-strong" href="/kombi-hata-kodlari/">Tüm hata kodu sayfaları${icon('chev-r', 'ico ico--sm')}</a></p>`,
+  title: 'Hizmet verdiğimiz kombi markaları',
+  intro: 'Aşağıdaki markalar dahil tüm marka kombilere bakım, onarım ve arıza tespiti hizmeti veriyoruz. Markanıza tıklayın; o markanın servis sayfasını ve doğrulanmış hata kodlarını görün.',
+  body: html`${brandLogoWall()}${allBrandsNote()}<p class="brandwall__note">${BRAND_DISCLAIMER}</p><p class="center-link"><a class="link-strong" href="/markalar/">Tüm kombi markaları${icon('chev-r', 'ico ico--sm')}</a> · <a class="link-strong" href="/kombi-hata-kodlari/">Tüm hata kodu sayfaları${icon('chev-r', 'ico ico--sm')}</a></p>`,
 })}
 
 ${latest.length ? section({
@@ -234,7 +237,8 @@ ${section({
         <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener">${icon('route')}<span>Yol tarifi al</span></a>
         <a class="btn btn--outline" href="/iletisim/">${icon('mail')}<span>İletişim sayfası</span></a>
       </div>
-    </div>`,
+    </div>
+    ${mapEmbed()}`,
 })}
 
 ${selfCheck()}
@@ -407,6 +411,8 @@ export function districtPage(d) {
   <article class="prose">
     <h2>${d.locative} kombi servisi</h2>
     ${d.local.map((p) => html`<p>${p}</p>`)}
+    ${semtler[d.slug] ? html`<h2>Semt semt ${d.name}</h2>
+    ${semtler[d.slug].map((x) => html`<h3>${x.ad}</h3><p>${x.metin}</p>`)}` : ''}
     <h2>${d.locative} verdiğimiz hizmetler</h2>
     <ul class="service-rows service-rows--compact">${services.map(
       (s) => html`<li><a class="service-row" href="/hizmetler/${s.slug}/"><span class="service-row__icon">${icon(s.icon)}</span><span><strong>${s.name}</strong></span>${icon('chev-r', 'ico')}</a></li>`
@@ -422,6 +428,17 @@ export function districtPage(d) {
   </article>
   <div class="content-grid__side">${sideCard({ waMsg, formHref, loc: 'ilce-yan' })}</div>
 </div>
+${mahalleler[d.slug] ? section({
+  title: `${d.name} mahalleleri`,
+  headId: 'mahalleler',
+  intro: `${ilceIlgi[d.slug] || d.name} ${mahalleSayisi(d.slug)} mahallesinin tamamında kombi bakım ve onarım hizmeti veriyoruz. Mahallenizi seçin; servis kaydı formu ilçe ve mahalle bilgisi dolu olarak açılır.`,
+  body: html`<div class="mahalle" data-mahalle>
+    <label class="mahalle__search">${icon('search', 'ico ico--sm')}<span class="sr-only">Mahalle ara</span><input type="search" placeholder="Mahallenizi yazın (ör. ${esc(mahalleler[d.slug].gruplar[0].liste[0])})" autocomplete="off" data-mahalle-input></label>
+    ${mahalleler[d.slug].gruplar.filter((g) => g.liste.length).map((g) => html`<div class="mahalle__grp">${mahalleler[d.slug].gruplar.length > 1 ? html`<h3>${esc(g.ad)}</h3>` : ''}<ul class="mahalle__list">${g.liste.map((m) => html`<li><a href="/servis-kaydi/?ilce=${encodeURIComponent(d.name)}&amp;mahalle=${encodeURIComponent(m)}">${esc(m)}</a></li>`)}</ul></div>`)}
+    <p class="mahalle__empty" hidden data-mahalle-empty>Bu adla bir mahalle bulamadık. Mahallenizi servis kaydında yazabilir ya da bizi arayabilirsiniz.</p>
+    <p class="mahalle__src">Mahalle listesi Türkçe Vikipedi’deki ilçe maddelerinden derlenmiştir; resmî ve güncel liste için e-Devlet adres bilgileri esas alınır.</p>
+  </div>`,
+}) : ''}
 ${section({
   cls: 'section--alt',
   title: 'Diğer hizmet bölgelerimiz',
@@ -576,7 +593,8 @@ export function contactPage() {
         <li>Gaz kokusu gibi acil durumlarda önce 187 Doğal Gaz Acil hattını arayın.</li>
       </ul>
     </div>
-  </section>
+    <div class="wrap">${mapEmbed()}</div>
+</section>
 </div>
 <section class="section section--form" id="servis-kaydi" aria-label="Servis kayıt formu">
   <span id="kayit" class="anchor-alias" aria-hidden="true"></span>
@@ -652,6 +670,10 @@ export function creditsPage() {
   <ul class="credits__grid">${aiImages.map((g) => html`<li id="${g.name}"><figure>${img(g.name, g.title, { sizes: '220px' })}<figcaption><strong>${esc(g.title)}</strong><span>${esc(g.where)} · Google Gemini</span></figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group">İşletmeye ait fotoğraflar</h2>
   <ul class="credits__grid">${own.map(([f, t]) => html`<li id="${f}"><figure>${img(f, t, { sizes: '220px' })}<figcaption><strong>${t}</strong><span>Kombi 7/24 Ankara saha fotoğrafı</span></figcaption></figure></li>`)}</ul>
+  <h2 class="kb-cat__group" id="marka-logolari">Marka logoları</h2>
+  <p class="muted">Kombi markalarının logoları, üreticilerin resmî internet sitelerinden alınmıştır (Bosch logosu: Wikimedia Commons). Logolar ve marka adları sahiplerine aittir ve yalnızca cihazın markasını tanımlamak için kullanılır. Kombi 7/24 Ankara bu üreticilerin yetkili servisi değildir. Bir üretici logosunun kaldırılmasını isterse sitedeki iletişim bilgilerinden bize ulaşabilir.</p>
+  <h2 class="kb-cat__group" id="harita">Konum haritası</h2>
+  <p class="muted">Statik konum haritası OpenStreetMap verilerinden üretilmiştir: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar (ODbL). Etkileşimli harita Google Haritalar’dan yüklenir.</p>
   <h2 class="kb-cat__group">Teknik şemalar</h2>
   <p class="muted">Kombi kesit şeması ve parça vurguları bu site için özgün olarak çizilmiştir (SVG). Gerçek bir modelin çizimi değildir; parçaların genel konumunu gösterir.</p>
 </div>`;

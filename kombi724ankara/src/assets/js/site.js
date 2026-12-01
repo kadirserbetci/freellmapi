@@ -257,6 +257,8 @@
       };
       setSel('ariza', qs.get('hizmet'));
       setSel('ilce', qs.get('ilce'));
+      setSel('marka', qs.get('marka'));
+      if (qs.get('mahalle') && form.elements.mahalle && !form.elements.mahalle.value) form.elements.mahalle.value = qs.get('mahalle').slice(0, 80);
       if (qs.get('telefon') && form.elements.telefon) form.elements.telefon.value = qs.get('telefon').slice(0, 20);
       if (qs.get('konu') && form.elements.aciklama && !form.elements.aciklama.value) form.elements.aciklama.value = 'Konu: ' + qs.get('konu').slice(0, 120);
     } catch (e) { /* eski tarayıcılar */ }
@@ -539,6 +541,20 @@
       io.observe(el);
     });
   })();
+
+  // Google Haritalar: düğmeye basılınca yüklenir
+  // İlçe sayfası: mahalle arama (Türkçe harf duyarsız)
+  $$('[data-mahalle]').forEach(function (box) {
+    var input = box.querySelector('[data-mahalle-input]'), empty = box.querySelector('[data-mahalle-empty]');
+    if (!input) return;
+    var norm = function (v) { return v.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); };
+    input.addEventListener('input', function () {
+      var q = norm(input.value.trim()), shown = 0;
+      box.querySelectorAll('.mahalle__list li').forEach(function (li) { var ok = !q || norm(li.textContent).indexOf(q) !== -1; li.hidden = !ok; if (ok) shown++; });
+      box.querySelectorAll('.mahalle__grp').forEach(function (g) { g.hidden = !g.querySelector('li:not([hidden])'); });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
 
   setupConsent();
 })();

@@ -20,6 +20,8 @@ import { setAssets } from './templates/layout.mjs';
 import * as P from './templates/pages.mjs';
 import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
+import * as MT from './templates/markalar.mjs';
+import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
 import { kb, KB_ROOT, CODES_ROOT, setBlogIndex } from '../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../content/hata-kodlari.mjs';
@@ -105,6 +107,14 @@ for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple
 if (existsSync(join(brandDir, 'favicon.ico'))) copy(join(brandDir, 'favicon.ico'), 'favicon.ico');
 if (existsSync(join(brandDir, 'og-kapak.jpg'))) copy(join(brandDir, 'og-kapak.jpg'), 'images/og-kapak.jpg');
 copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
+// Marka logoları (üreticilerin resmî sitelerinden; yalnızca cihaz markasını tanımlamak için) ve
+// statik konum haritası (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
+for (const dir of ['markalar', 'harita']) {
+  for (const f of readdirSync(join(SRC, 'assets', dir))) {
+    if (PREVIEW && f.endsWith('-800.webp')) continue;
+    copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
+  }
+}
 // Kesit şemaları (özgün SVG)
 for (const [name, svg] of Object.entries(KBT.diagramFiles(boilerDiagram))) write(`images/sema/${name}.svg`, svg);
 
@@ -144,6 +154,8 @@ add('/hizmetler/', P.servicesHub(), { priority: 0.9, changefreq: 'weekly' });
 for (const s of services) add(`/hizmetler/${s.slug}/`, P.servicePage(s), { priority: s.group === 'ana' ? 0.9 : 0.8 });
 add('/bolgeler/', P.districtsHub(), { priority: 0.8, changefreq: 'weekly' });
 for (const d of districts) add(`/bolgeler/${d.path}/`, P.districtPage(d), { priority: 0.7 });
+add('/markalar/', MT.brandHubPage(), { priority: 0.7 });
+for (const b of BRANDS) add(`/markalar/${b.slug}-kombi-servisi/`, MT.brandPage(b), { priority: 0.7 });
 setBlogIndex(posts);
 // Teknik bilgi merkezi
 add(KB_ROOT, KBT.kbHub(), { priority: 0.9, changefreq: 'weekly' });
@@ -199,8 +211,15 @@ function relativize(html, fromPath) {
   );
 }
 
+// Yabancı marka adları büyük harfe çevrilen başlık ve düğmelerde Türkçe kurala göre “VAİLLANT” olmasın diye
+// yalnızca metin düğümlerinde lang="en" ile işaretlenir (ekran okuyucular da adı doğru telaffuz eder).
+const FOREIGN_BRANDS = /\b(Vaillant|Bosch|Buderus|Viessmann|Ariston|Protherm|Ferroli)\b/g;
+const markForeign = (s) => s.replace(/<(h[1-3]|strong|a class="btn[^"]*"|span class="logocard__name")([^>]*)>([\s\S]*?)<\/(h[1-3]|strong|a|span)>/g, (m, open, attrs, inner, close) =>
+  /<(h[1-3]|strong|a|span)\b/.test(inner) && open.startsWith('h') === false ? m
+    : `<${open}${attrs}>${inner.replace(/(^|>)([^<]+)/g, (mm, gt, text) => gt + text.replace(FOREIGN_BRANDS, '<span lang="en">$1</span>'))}</${close}>`);
+
 for (const p of pages) {
-  let html = p.html;
+  let html = markForeign(p.html);
   if (PREVIEW) {
     html = html
       .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
@@ -210,7 +229,9 @@ for (const p of pages) {
       .replace('<html lang="tr"', '<html lang="tr" data-env="preview"')
       .replace(/<source type="image\/avif"[^>]*>/g, '')
       .replace(/ srcset="[^"]*"/g, '')
-      .replace(/ sizes="[^"]*"/g, '');
+      .replace(/ sizes="[^"]*"/g, '')
+      // Önizleme penceresi dış çerçeveleri engeller: Google haritası yerine statik konum haritası görünür
+      .replace(/<iframe class="mapbox__frame"[^>]*><\/iframe>/g, '');
     html = relativize(html, p.path);
   }
   write(pageFile(p.path), html);
@@ -329,7 +350,7 @@ if (!PREVIEW) {
     "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
     "font-src 'self'",
     "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-    "frame-src 'none'",
+    "frame-src https://www.google.com",
     "frame-ancestors 'self'",
     "form-action 'self' https://wa.me https://api.whatsapp.com",
     "base-uri 'self'",

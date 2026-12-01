@@ -1,6 +1,6 @@
 import { BRAND_SLUGS } from '../src/content/markalar.mjs';
 // Kombi marka rehberleri. Marka adları yalnızca cihazları tanımlamak ve bilgilendirmek amacıyla kullanılır.
-// Kombi 7/24 Ankara bu markaların yetkili servisi veya temsilcisi değildir. Logo ve marka görseli kullanılmaz.
+// Kombi 7/24 Ankara bu markaların yetkili servisi veya temsilcisi değildir. Logolar yalnızca marka sayfalarında, markayı tanımlamak için kullanılır.
 // Model adları yalnızca incelenen üretici belgelerinde geçtiği şekilde anılır; ürün gamı zamanla değişebilir.
 
 const IDENTIFY = `## Kombinizin modelini nasıl bulursunuz?
@@ -10,7 +10,7 @@ Model adı ve seri numarası, kombinin ön yüzünde, alt kısmında veya ön ka
 const RANGE_NOTE = '> [!bilgi] Üreticilerin ürün gamı ve model adları dönemden döneme değişir. Güncel ürünler ve teknik belgeler için üreticinin resmi internet sitesini esas alın.';
 
 const g = (slug, name, about, groups, notes, faq = [], codeSlug) => ({
-  slug, name, codeSlug,
+  slug, name, codeSlug, about,
   desc: `${name} kombiler hakkında genel bilgiler, kombi ürün grupları, model bilgisinin bulunması, bakım notları, arıza belirtileri ve hata kodu kaynakları.`,
   body: `## ${name} hakkında\n\n${about}\n\n## Kombi ürün grupları\n\n${groups}\n\n${RANGE_NOTE}\n\n${IDENTIFY}\n\n## Kullanım ve servis notları\n\n${notes}`,
   faq: [

@@ -3,10 +3,8 @@
   "name": "ai-ankara-kombi-servisi",
   "src": "ai/hero/ankara-kombi-servisi.webp",
   "title": "Mutfaktaki kombinin kontrol panelini ayarlayan teknisyen",
-  "where": "Ana sayfa",
-  "targets": [
-   "hero"
-  ]
+  "where": "Yedek (kullanılmıyor)",
+  "targets": []
  },
  {
   "name": "ai-kombi-tamiri",
@@ -21,8 +19,9 @@
   "name": "ai-kombi-bakimi",
   "src": "ai/kombi-bakimi/kombi-bakimi.webp",
   "title": "Kapağı açık kombinin brülör bölümünü fırçayla temizleyen teknisyen",
-  "where": "Kombi Bakımı",
+  "where": "Ana sayfa, Kombi Bakımı ve blog",
   "targets": [
+   "hero",
    "hizmet:kombi-bakimi",
    "blog:kombi-bakimi-ne-siklikla-yapilmali",
    "blog:kombi-bakim-ucretini-etkileyen-faktorler"
