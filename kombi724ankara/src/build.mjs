@@ -84,7 +84,8 @@ if (PREVIEW) {
 // Görseller
 const imgDir = join(SRC, 'assets/img');
 setImageManifest(JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8')));
-for (const f of readdirSync(imgDir)) if (!f.endsWith('.json')) copy(join(imgDir, f), `images/${f}`);
+// Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede yalnızca WebP kullanılır.
+for (const f of readdirSync(imgDir)) if (!f.endsWith('.json') && !(PREVIEW && f.endsWith('.avif'))) copy(join(imgDir, f), `images/${f}`);
 const brandDir = join(SRC, 'assets/brand');
 for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'logo.svg']) {
   if (existsSync(join(brandDir, f))) copy(join(brandDir, f), `icons/${f}`);
@@ -183,7 +184,8 @@ for (const p of pages) {
       .replace(/<script src="[^"]+" defer><\/script>/, () => jsTag)
       .replace(/<link rel="preload"[^>]+>\n?/, '')
       .replace(/<link rel="manifest"[^>]+>\n?/, '')
-      .replace('<html lang="tr"', '<html lang="tr" data-env="preview"');
+      .replace('<html lang="tr"', '<html lang="tr" data-env="preview"')
+      .replace(/<source type="image\/avif"[^>]*>/g, '');
     html = relativize(html, p.path);
   }
   write(outFile(p.path), html);
@@ -197,13 +199,15 @@ if (PREVIEW) {
   const head = home.match(/<head>([\s\S]*?)<\/head>/)[1]
     .replace(/<meta charset[^>]*>\n?/, '')
     .replace(/<meta name="viewport"[^>]*>\n?/, '')
-    .replace(/<title>[^<]*<\/title>/, '<title>Kombi 7/24 Ankara Önizleme</title>\n<meta name="claude:viewport-fit-sides" content="cover">');
+    .replace(/<title>[^<]*<\/title>/, '<title>Kombi 7/24 Ankara Önizleme</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="artifact-thumbnail" href="thumb.jpg">');
+  // Galeri kartı için küçük resim: marka paylaşım görseli (1200x630)
+  copy(join(ROOT, 'public/brand/png/og-kapak-1200x630.jpg'), 'thumb.jpg');
   const body = home.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1];
   const boot = `<script>(function(){var r=document.documentElement;${htmlAttrs
     .map(([k, v]) => `r.setAttribute(${JSON.stringify(k)},${JSON.stringify(v)});`)
     .join('')}var b=function(){document.body.className=${JSON.stringify(bodyClass)};};if(document.body)b();else document.addEventListener('DOMContentLoaded',b);})();</script>`;
   // <title> ilk satırda olmalı (yayın aracı ilk 8 KB'ta arar)
-  const titleTag = head.match(/<title>[^<]*<\/title>\n<meta name="claude:viewport-fit-sides"[^>]*>/)[0];
+  const titleTag = head.match(/<title>[^<]*<\/title>\n<meta name="claude:viewport-fit-sides"[^>]*>\n<link rel="artifact-thumbnail"[^>]*>/)[0];
   write('_artifact-main.html', `${titleTag}\n${head.replace(titleTag, '')}\n${boot}\n${body}`);
 }
 
