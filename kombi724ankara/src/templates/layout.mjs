@@ -19,7 +19,7 @@ export function businessSchema() {
     '@id': businessId,
     name: site.name,
     description:
-      'Ankara’nın 9 ilçesinde kombi arıza tamiri, periyodik bakım, petek temizliği ve kombi teknik servis hizmeti veren bağımsız özel servis.',
+      'Ankara’nın 9 ilçesinde kombi arıza tamiri, periyodik bakım, petek temizliği ve kombi teknik servis hizmeti veren profesyonel kombi teknik servisi.',
     url: site.url + '/',
     telephone: site.phone.e164,
     image: [abs('/images/saha-kontrol.jpg'), abs('/images/saha-petek.jpg')],

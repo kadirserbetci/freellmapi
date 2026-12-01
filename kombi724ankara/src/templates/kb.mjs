@@ -1,0 +1,508 @@
+// Kombi Teknik Bilgi Merkezi, hata kodu kütüphanesi ve marka rehberi şablonları.
+import { site } from '../config.mjs';
+import { serviceBySlug } from '../content/services.mjs';
+import { esc, html, stripTags, trDate } from '../lib/html.mjs';
+import { markdown } from '../lib/markdown.mjs';
+import { icon } from './icons.mjs';
+import { page, abs, businessId, faqSchema } from './layout.mjs';
+import { waHref, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest } from './components.mjs';
+import { pageHero, HOME } from './pages.mjs';
+import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor } from '../../content/bilgi-merkezi.mjs';
+import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
+import { diagramParts } from './diagram.mjs';
+
+const KB = { name: 'Teknik Bilgi Merkezi', path: KB_ROOT };
+const CODES = { name: 'Kombi Hata Kodları', path: CODES_ROOT };
+const md = (s) => markdown(s || '').html;
+const list = (items, cls = 'dotlist') => (items?.length ? html`<ul class="${cls}">${items.map((t) => html`<li>${md(t).replace(/^<p>|<\/p>$/g, '')}</li>`)}</ul>` : '');
+const waMsgFor = (phrase) => `Merhaba, Kombi 7/24 Ankara. ${phrase} Servis talebi oluşturmak istiyorum.`;
+const formHrefFor = (svc, note) => `/servis-kaydi/?hizmet=${encodeURIComponent(svc)}${note ? `&konu=${encodeURIComponent(note)}` : ''}`;
+
+// Görsel: fotoğraf veya şema
+export const diagramSrc = (name) => `/images/sema/${name}.svg`;
+export const mediaFor = (a, { eager = false, sizes = '(min-width: 1000px) 460px, 92vw' } = {}) => {
+  if (a.image && imageManifest[a.image]) {
+    return html`<figure class="kb-fig">${img(a.image, a.imageAlt || a.title, { loading: eager ? 'eager' : 'lazy', sizes })}${
+      a.credit ? html`<figcaption>${a.imageCaption ? esc(a.imageCaption) + ' · ' : ''}${a.credit}</figcaption>` : a.imageCaption ? html`<figcaption>${esc(a.imageCaption)}</figcaption>` : ''
+    }</figure>`;
+  }
+  if (a.diagram) {
+    return html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(a.diagram)}" width="400" height="650" alt="${esc(a.diagramAlt || `Kombi kesit şeması: ${a.title}`)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><figcaption>Özgün şematik çizim · genel yerleşimi gösterir, modele göre değişir.</figcaption></figure>`;
+  }
+  return '';
+};
+
+const thumb = (a) => {
+  if (a.image && imageManifest[a.image]) return img(a.image, '', { sizes: '(min-width: 1000px) 300px, (min-width: 700px) 45vw, 92vw' });
+  if (a.thumbDiagram || a.diagram) return html`<img class="kcard__diagram" src="${diagramSrc(a.thumbDiagram || a.diagram)}" alt="" width="300" height="300" loading="lazy" decoding="async">`;
+  return html`<span class="kcard__icon">${icon(a.icon || 'info', 'ico ico--xl')}</span>`;
+};
+
+export const kbCard = (a, { headingLevel = 3, showCat = false } = {}) => html`<li><article class="kcard">
+  <a class="kcard__media" href="${a.path}" tabindex="-1" aria-hidden="true">${thumb(a)}</a>
+  <div class="kcard__body">
+    ${showCat ? html`<p class="kcard__cat">${esc(a.catName)}</p>` : ''}
+    <h${headingLevel} class="kcard__title"><a href="${a.path}">${esc(a.title)}</a></h${headingLevel}>
+    <p>${esc(a.cardText || a.description)}</p>
+  </div>
+</article></li>`;
+
+const searchBox = ({ id = 'kb-ara', scope = 'tum', placeholder = 'Örn. basınç düşüyor, F.28, genleşme tankı' } = {}) => html`<form class="search" role="search" action="${KB_ROOT}arama/" data-search="${scope}">
+  <label class="sr-only" for="${id}">Bilgi merkezinde ara</label>
+  <span class="search__ico">${icon('search')}</span>
+  <input id="${id}" name="q" type="search" placeholder="${placeholder}" autocomplete="off" enterkeyhint="search" data-search-input>
+  <button class="btn btn--navy btn--sm" type="submit">Ara</button>
+  <div class="search__results" data-search-results hidden></div>
+</form>`;
+
+// Makale sonu: kaynak + güncelleme
+const sourcesBlock = (sources, updated) => html`<section class="kb-sources" aria-labelledby="kaynaklar">
+  <h2 id="kaynaklar">Kaynaklar ve inceleme notu</h2>
+  ${sources?.length ? html`<ul class="dotlist">${sources.map((s) => html`<li>${s.url ? html`<a href="${s.url}" rel="noopener nofollow" target="_blank">${esc(s.title)}</a>` : esc(s.title)}${s.note ? html` — ${esc(s.note)}` : ''}</li>`)}</ul>` : ''}
+  <p class="kb-sources__note">İçerik, üretici kullanma ve montaj kılavuzlarında yer alan genel bilgiler ile ısıtma tekniğinin genel ilkeleri esas alınarak özgün olarak hazırlanmıştır. Değerler modele göre değişebilir; cihazınızın kılavuzu esastır.</p>
+  <p class="kb-sources__date">Son güncelleme: <time datetime="${updated}">${trDate(updated)}</time></p>
+</section>`;
+
+const safetyNote = () => html`<aside class="note note--tehlike"><p class="note__title">Güvenlik</p><p>Gaz tesisatı, gaz valfi, baca, yanma odası, elektronik kart ve emniyet düzeneklerine kullanıcı müdahalesi yapılmamalıdır. Gaz kokusu alırsanız cihazı ve elektrik anahtarlarını çalıştırmayın, ana gaz vanasını kapatın, ortamı havalandırın ve <a href="tel:187">187 Doğal Gaz Acil</a> hattını arayın.</p></aside>`;
+
+const relatedLinks = (title, items) => (items?.length ? html`<nav class="side-links" aria-label="${title}"><p class="side-links__title">${title}</p><ul>${items.map(
+  (a) => html`<li><a href="${a.path}">${icon(a.icon || 'chev-r')}<span>${esc(a.shortTitle || a.title)}</span></a></li>`
+)}</ul></nav>` : '');
+
+const resolve = (keys) => (keys || []).map((k) => articleByKey[k]).filter(Boolean);
+const svcLink = (slug) => {
+  const s = serviceBySlug[slug];
+  return s ? { path: `/hizmetler/${s.slug}/`, title: s.name, icon: s.icon } : null;
+};
+
+function articleSchema(a, path) {
+  return {
+    '@type': 'TechArticle',
+    '@id': abs(path) + '#article',
+    headline: a.title,
+    description: a.description,
+    inLanguage: 'tr-TR',
+    dateModified: a.updated,
+    datePublished: a.published || a.updated,
+    mainEntityOfPage: abs(path),
+    author: { '@type': 'Organization', '@id': businessId, name: site.name },
+    publisher: { '@id': businessId },
+    image: a.image ? abs(`/images/${a.image}.jpg`) : abs('/images/og-kapak.jpg'),
+    ...(a.about ? { about: a.about } : {}),
+  };
+}
+
+// Ortak makale iskeleti
+function articleShell(a, { lead, mainHtml, toc, aside = '', after = '', schema = [] }) {
+  const cat = kb.byCat[a.cat];
+  const crumbs = [HOME, KB, { name: cat.name, path: cat.path }, { name: a.shortTitle || a.title, path: a.path }];
+  const svc = serviceBySlug[a.service] || serviceBySlug['kombi-tamirati'];
+  const waMsg = waMsgFor(a.wa || `${a.shortTitle || a.title} konusunda destek almak istiyorum.`);
+  const formHref = formHrefFor(svc.formValue, a.shortTitle || a.title);
+  const body = html`${pageHero({
+    crumbs,
+    h1: esc(a.h1 || a.title),
+    lead: esc(lead || a.lead || a.description),
+    media: mediaFor(a, { eager: true }),
+    extra: html`<p class="phero__meta">${icon('book', 'ico ico--sm')}<a href="${cat.path}">${esc(cat.name)}</a> · Güncelleme: <time datetime="${a.updated}">${trDate(a.updated)}</time></p>`,
+  })}
+<div class="wrap content-grid">
+  <article class="prose kb-article">
+    ${toc?.length > 2 ? html`<nav class="toc" aria-label="Bu sayfada"><p class="toc__title">Bu sayfada</p><ol>${toc.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}</ol></nav>` : ''}
+    ${mainHtml}
+    <div class="kb-cta">
+      <div><p class="kb-cta__title">Bu sorunu yerinde inceleyelim</p><p>Ankara’nın 9 ilçesinde kombi servisi. Talepler ${site.hours.label} alınır.</p></div>
+      <div class="kb-cta__actions">${formBtn({ href: formHref, loc: `kb-${a.cat}` })}${waBtn({ msg: waMsg, loc: `kb-${a.cat}`, label: 'WhatsApp' })}</div>
+    </div>
+    ${a.faq?.length ? html`<section aria-labelledby="sss"><h2 id="sss">Sık sorulan sorular</h2>${faqList(a.faq.map(([q, ans]) => ({ q, a: ans })), { idPrefix: 'k' })}</section>` : ''}
+    ${sourcesBlock(a.sources, a.updated)}
+  </article>
+  <div class="content-grid__side">
+    ${sideCard({ waMsg, formHref, loc: `kb-yan-${a.cat}` })}
+    ${aside}
+    ${relatedLinks('İlgili hizmet', [svcLink(a.service)].filter(Boolean))}
+  </div>
+</div>
+${after}
+${finalCta({ waMsg, formHref, title: 'Kombinizle ilgili teknik destek mi gerekiyor?' })}`;
+  return page({
+    path: a.path,
+    title: a.seoTitle || `${a.title} | Kombi 7/24 Ankara`,
+    description: a.description,
+    body,
+    crumbs,
+    waMsg,
+    ogType: 'article',
+    pageType: 'kb',
+    pageKey: `${a.cat}/${a.slug}`,
+    schema: [articleSchema(a, a.path), ...(a.faq?.length ? [faqSchema(a.faq.map(([q, ans]) => ({ q, a: ans })))] : []), ...schema],
+  });
+}
+
+const relatedSection = (title, items, id) => (items.length ? section({
+  cls: 'section--alt',
+  title,
+  headId: id,
+  body: html`<ul class="kcards kcards--4">${items.slice(0, 8).map((x) => kbCard(x, { showCat: true }))}</ul>`,
+}) : '');
+
+// ---------------------------------------------------------------------------
+// Genel makale (çalışma sistemi, kullanım, petek, bakım, enerji)
+export function articlePage(a) {
+  const { html: bodyHtml, headings } = markdown(a.body || '');
+  const extra = a.modes ? html`<figure class="kb-modes" aria-label="Devre akış şeması">
+    <div class="kb-modes__grid">${a.modes.map((m) => html`<div><img src="${diagramSrc('mod-' + m)}" alt="${m === 'isitma' ? 'Kalorifer (ısıtma) modunda su akışı' : 'Sıcak su modunda su akışı'}" width="400" height="650" loading="lazy"><p>${m === 'isitma' ? 'Isıtma modu' : 'Sıcak su modu'}</p></div>`)}</div>
+    <figcaption>Turuncu: sıcak su/ısıtma gidişi · Mavi: dönüş ve şebeke suyu · Sarı kesikli: gaz hattı. Özgün şematik çizimdir.</figcaption></figure>` : '';
+  const toc = [...headings, ...(a.faq?.length ? [{ id: 'sss', text: 'Sık sorulan sorular' }] : [])];
+  const related = resolve(a.related);
+  const parts = resolve((a.parts || []).map((s) => `kombi-parcalari/${s}`));
+  const faults = resolve((a.faults || []).map((s) => `kombi-arizalari/${s}`));
+  return articleShell(a, {
+    toc,
+    mainHtml: html`${extra}${bodyHtml}${a.safety === false ? '' : safetyNote()}`,
+    aside: html`${relatedLinks('İlgili parçalar', parts)}${relatedLinks('İlgili arızalar', faults)}`,
+    after: relatedSection('Bu konuyla ilgili diğer içerikler', related.length ? related : kb.byCat[a.cat].items.filter((x) => x !== a).slice(0, 4), 'ilgili-icerik'),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Parça sayfası
+export function partPage(p) {
+  const codes = codeRefsForPart(p.slug);
+  const connected = resolve((p.connected || []).map((s) => `kombi-parcalari/${s}`));
+  const faults = resolve((p.faults || []).map((s) => `kombi-arizalari/${s}`));
+  const blocks = [
+    ['gorevi', 'Görevi', md(p.task)],
+    ['yeri', 'Kombideki yeri', html`${md(p.location)}${p.diagram ? html`<figure class="kb-zoom"><img src="${diagramSrc(p.slug + '-yakin')}" width="300" height="300" alt="${esc(p.name)} yakın görünüm (şematik)" loading="lazy"><figcaption>${esc(p.name)}: yakın görünüm (şematik)</figcaption></figure>` : ''}`],
+    ['calisma', 'Çalışma prensibi', md(p.principle)],
+    ['baglantili', 'Bağlantılı olduğu parçalar', connected.length ? html`<ul class="pill-links">${connected.map((c) => html`<li><a href="${c.path}">${esc(c.shortTitle)}</a></li>`)}</ul>${p.connectedNote ? md(p.connectedNote) : ''}` : md(p.connectedNote)],
+    ['belirtiler', 'Arızalandığında görülebilecek belirtiler', list(p.symptoms)],
+    ['nedenler', 'Arıza nedenleri', list(p.causes)],
+    ['sonuclar', 'Arıza durumunda oluşabilecek sonuçlar', list(p.results)],
+    ['kontroller', 'Teknik servisin kontrol ettiği noktalar', list(p.checks, 'checklist')],
+    ['kullanici', 'Kullanıcı olarak ne yapabilirsiniz?', html`${p.user ? html`<aside class="note note--guvenli"><p class="note__title">Güvenle yapabilirsiniz</p>${md(p.user)}</aside>` : ''}${safetyNote()}`],
+  ];
+  if (faults.length) blocks.push(['arizalar', 'İlgili kombi arızaları', html`<ul class="pill-links">${faults.map((f) => html`<li><a href="${f.path}">${esc(f.title)}</a></li>`)}</ul>`]);
+  blocks.push(['kodlar', 'İlgili hata kodları', codes.length ? codesMini(codes) : html`<p>Bu parçayla doğrudan eşleşen, üretici belgesinden doğrulanmış bir hata kodu kütüphanemizde henüz yok. Kombinizin ekranında bir kod görüyorsanız <a href="${CODES_ROOT}">marka bazında hata kodları</a> sayfasına bakabilirsiniz.</p>`]);
+  return articleShell(p, {
+    toc: [...blocks.map(([id, t]) => ({ id, text: t })), ...(p.faq?.length ? [{ id: 'sss', text: 'Sık sorulan sorular' }] : [])],
+    mainHtml: blocks.map(([id, t, h]) => html`<section aria-labelledby="${id}"><h2 id="${id}">${t}</h2>${h}</section>`).join(''),
+    aside: relatedLinks('Bağlantılı parçalar', connected.slice(0, 6)),
+    after: relatedSection('Diğer kombi parçaları', kb.byCat['kombi-parcalari'].items.filter((x) => x.slug !== p.slug && !(p.connected || []).includes(x.slug)).slice(0, 4).concat(connected).slice(0, 8), 'diger-parcalar'),
+    schema: [],
+  });
+}
+
+const codesMini = (codes) => html`<div class="table-wrap"><table class="codes-mini"><thead><tr><th scope="col">Marka / kod</th><th scope="col">Kaynaktaki anlamı</th></tr></thead><tbody>${codes.slice(0, 12).map(
+  (c) => html`<tr><th scope="row"><a href="${CODES_ROOT}${c.brand}/#kod-${c.anchor}">${esc(c.brandName)} ${esc(c.code)}</a>${c.group ? html`<span class="codes-mini__model">${esc(c.group)}</span>` : ''}</th><td>${esc(c.meaning)}</td></tr>`
+)}</tbody></table></div>${codes.length > 12 ? html`<p class="muted">Bu parçayla ilişkili ${codes.length} kod var; tamamı marka sayfalarında.</p>` : ''}<p class="muted">Kodların anlamı model ve yazılım sürümüne göre değişebilir. Tablolar yalnızca kaynağı gösterilen modeller için geçerlidir.</p>`;
+
+// ---------------------------------------------------------------------------
+// Arıza sayfası
+export function faultPage(f) {
+  const parts = resolve((f.parts || []).map((s) => `kombi-parcalari/${s}`));
+  const related = resolve(f.related);
+  const blog = (f.blog || []).map((s) => kb.blogBySlug?.[s]).filter(Boolean);
+  const blocks = [
+    ['aciklama', 'Arızanın açıklaması', md(f.what)],
+    ['belirtiler', 'Belirtiler', list(f.symptoms)],
+    ['nedenler', 'Olası nedenler', html`<ol class="causes">${(f.causes || []).map(([t, d]) => html`<li><strong>${esc(t)}</strong>${md(d)}</li>`)}</ol>`],
+    ['parcalar', 'Arızayla ilişkili parçalar', html`<ul class="pill-links">${parts.map((c) => html`<li><a href="${c.path}">${esc(c.shortTitle)}</a></li>`)}</ul>`],
+    ['markalar', 'Markaya ve modele göre farklılıklar', md(f.brands || 'Belirtinin ekranda nasıl gösterildiği (hata kodu, yanıp sönen simge veya ışık) markaya ve modele göre değişir. Kombinizin kullanma kılavuzundaki arıza tablosu esas alınmalıdır.')],
+    ['kontroller', 'Güvenle yapabileceğiniz kontroller', html`<aside class="note note--guvenli"><p class="note__title">Güvenle yapabilirsiniz</p>${list(f.safe, 'checklist')}</aside>`],
+    ['servis', 'Teknik servis gerektiren durumlar', html`${list(f.service)}${safetyNote()}`],
+  ];
+  if (blog.length) blocks.push(['yazilar', 'İlgili blog yazıları', html`<ul class="pill-links">${blog.map((b) => html`<li><a href="/blog/${b.slug}/">${esc(b.title)}</a></li>`)}</ul>`]);
+  return articleShell(f, {
+    toc: [...blocks.map(([id, t]) => ({ id, text: t })), ...(f.faq?.length ? [{ id: 'sss', text: 'Sık sorulan sorular' }] : [])],
+    mainHtml: blocks.map(([id, t, h]) => html`<section aria-labelledby="${id}"><h2 id="${id}">${t}</h2>${h}</section>`).join(''),
+    aside: relatedLinks('İlgili parçalar', parts.slice(0, 6)),
+    after: relatedSection('Benzer arızalar', related.length ? related : kb.byCat['kombi-arizalari'].items.filter((x) => x !== f).slice(0, 4), 'benzer'),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Bilgi merkezi ana sayfası
+export function kbHub() {
+  const crumbs = [HOME, KB];
+  const total = kb.all.length + codeBrands.length;
+  const body = html`<section class="kb-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa konumu"><ol><li><a href="/">Ana Sayfa</a>${icon('chev-r', 'ico ico--xs')}</li><li><span aria-current="page">Teknik Bilgi Merkezi</span></li></ol></nav>
+    <div class="kb-hero__grid">
+      <div>
+        <p class="eyebrow eyebrow--light">Kombi Teknik Bilgi Merkezi</p>
+        <h1>Kombiniz hakkında bilmeniz gereken her şey</h1>
+        <p class="kb-hero__lead">Kombinin nasıl çalıştığı, parçaların görevleri, arıza belirtileri, markalara göre hata kodları ve günlük kullanım rehberleri. ${total} sayfalık, kaynağı belirtilmiş ve sade Türkçe bir teknik kütüphane.</p>
+        ${searchBox({ id: 'kb-ara-hero' })}
+        <p class="kb-hero__quick">Sık arananlar: <a href="${KB_ROOT}kombi-arizalari/kombi-basinc-dusuruyor/">Basınç düşüyor</a> · <a href="${CODES_ROOT}vaillant/#kod-f-28">F.28</a> · <a href="${KB_ROOT}kombi-arizalari/kombi-sicak-su-vermiyor/">Sıcak su yok</a> · <a href="${KB_ROOT}petek-ve-kalorifer-tesisati/petek-neden-isinmaz/">Petek ısınmıyor</a></p>
+      </div>
+      <figure class="kb-hero__diagram"><img src="${diagramSrc('genel-numarali')}" width="400" height="650" alt="Duvar tipi kombinin numaralı şematik kesit görünümü" fetchpriority="high"></figure>
+    </div>
+  </div>
+</section>
+${section({
+  id: 'kategoriler',
+  title: 'Kategoriler',
+  intro: 'Sorununuzu bir belirtiden, bir parçadan ya da ekrandaki koddan başlayarak bulabilirsiniz.',
+  body: html`<ul class="catgrid">${kb.categories.map((c, i) => html`<li><a class="catcard" href="${c.path}">
+    <span class="catcard__num">${String(i + 1).padStart(2, '0')}</span>
+    <span class="catcard__icon">${icon(c.icon, 'ico ico--lg')}</span>
+    <span class="catcard__name">${esc(c.name)}</span>
+    <span class="catcard__text">${esc(c.short)}</span>
+    <span class="catcard__count">${c.count} içerik${icon('chev-r', 'ico ico--sm')}</span>
+  </a></li>`)}</ul>`,
+})}
+${section({
+  cls: 'section--alt',
+  id: 'kesit',
+  title: 'Kombinin içinde neler var?',
+  intro: 'Şemadaki numaralar, kombinin ana parçalarını gösterir. Her parçanın görevini, arıza belirtilerini ve ilgili hata kodlarını kendi sayfasında anlattık.',
+  body: html`<div class="legend-grid"><figure class="legend-grid__fig"><img src="${diagramSrc('genel-numarali')}" width="400" height="650" alt="Numaralı kombi kesit şeması" loading="lazy"></figure>
+  <ol class="legend">${kb.legend.map((l) => html`<li>${l.path ? html`<a href="${l.path}">${esc(l.name)}</a>` : esc(l.name)}</li>`)}</ol></div>`,
+})}
+${section({
+  id: 'one-cikan',
+  title: 'En çok ihtiyaç duyulan rehberler',
+  body: html`<ul class="kcards kcards--4">${kb.featured.map((a) => kbCard(a, { showCat: true }))}</ul>`,
+})}
+${section({
+  cls: 'section--alt',
+  id: 'hata-kodlari-ozet',
+  title: 'Markalara göre kombi hata kodları',
+  intro: 'Kodlar yalnızca üreticinin yayımladığı belgelerden alınır; her tabloda kaynak belge ve kapsadığı modeller belirtilir.',
+  body: brandChips(),
+})}
+${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde tespit edelim. Servis talebinizi oluşturun ya da hemen arayın.' })}`;
+  return page({
+    path: KB_ROOT,
+    title: 'Kombi Teknik Bilgi Merkezi: Parçalar, Arızalar, Hata Kodları | Kombi 7/24 Ankara',
+    description: 'Kombi nasıl çalışır, parçalar ne işe yarar, arızaların nedenleri ve markalara göre hata kodları. Kaynaklı ve sade Türkçe kombi bilgi kütüphanesi.',
+    body,
+    crumbs,
+    pageType: 'kb-hub',
+    schema: [{ '@type': 'CollectionPage', '@id': abs(KB_ROOT) + '#collection', name: 'Kombi Teknik Bilgi Merkezi', hasPart: kb.categories.map((c) => ({ '@type': 'CollectionPage', name: c.name, url: abs(c.path) })) }],
+  });
+}
+
+const brandChips = () => html`<ul class="brandchips">${codeBrands.map((b) => html`<li><a class="brandchip${b.verified ? '' : ' brandchip--pending'}" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>${b.verified ? `${countCodes(b)} doğrulanmış kod` : 'Kaynak bekleniyor'}</span></a></li>`)}</ul>`;
+const countCodes = (b) => (b.groups ? b.groups.reduce((n, g) => n + g.codes.length, 0) : b.codes.length);
+
+// ---------------------------------------------------------------------------
+// Kategori sayfası
+export function kbCategoryPage(cat) {
+  const crumbs = [HOME, KB, { name: cat.name, path: cat.path }];
+  const groups = cat.groups || [{ title: '', items: cat.items }];
+  const body = html`${pageHero({
+    crumbs,
+    h1: esc(cat.h1 || cat.name),
+    lead: esc(cat.lead),
+    media: cat.diagram ? html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(cat.diagram)}" width="400" height="650" alt="${esc(cat.name)} şeması" fetchpriority="high"></figure>` : cat.image ? html`<figure class="kb-fig">${img(cat.image, cat.imageAlt || cat.name, { loading: 'eager' })}</figure>` : '',
+    extra: searchBox({ id: `ara-${cat.slug}` }),
+  })}
+<div class="wrap section kb-cat">
+  ${cat.intro ? html`<div class="prose kb-cat__intro">${md(cat.intro)}</div>` : ''}
+  ${groups.map((g, gi) => html`${g.title ? html`<h2 class="kb-cat__group" id="grup-${gi + 1}">${esc(g.title)}</h2>` : ''}<ul class="kcards kcards--4">${g.items.map((a) => kbCard(a, { headingLevel: g.title ? 3 : 2 }))}</ul>`)}
+</div>
+${section({ cls: 'section--alt', title: 'Diğer kategoriler', headId: 'diger-kat', body: html`<ul class="chips">${kb.categories.filter((c) => c !== cat).map((c) => html`<li><a class="chip" href="${c.path}">${icon(c.icon, 'ico ico--sm')}${esc(c.name)}</a></li>`)}</ul>` })}
+${finalCta()}`;
+  return page({
+    path: cat.path,
+    title: cat.seoTitle || `${cat.name} | Kombi Teknik Bilgi Merkezi`,
+    description: cat.description,
+    body,
+    crumbs,
+    pageType: 'kb-cat',
+    pageKey: cat.slug,
+    schema: [{ '@type': 'CollectionPage', '@id': abs(cat.path) + '#collection', name: cat.name, mainEntity: { '@type': 'ItemList', itemListElement: cat.items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(a.path), name: a.title })) } }],
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Arama sayfası (istemci tarafı)
+export function searchPage() {
+  const crumbs = [HOME, KB, { name: 'Arama', path: `${KB_ROOT}arama/` }];
+  const body = html`${pageHero({ crumbs, h1: 'Bilgi merkezinde arama', lead: 'Belirti, parça adı, hata kodu ya da marka yazın.', extra: searchBox({ id: 'ara-sayfa', scope: 'sayfa' }) })}
+<div class="wrap section"><div class="search-page" data-search-page><p class="muted" data-search-status>Aramak istediğiniz kelimeyi yukarıya yazın.</p><ul class="search-list" data-search-list></ul></div></div>`;
+  return page({ path: `${KB_ROOT}arama/`, title: 'Arama | Kombi Teknik Bilgi Merkezi', description: 'Kombi 7/24 Ankara bilgi merkezi ve blogunda arama yapın.', body, crumbs, noindex: true, pageType: 'search' });
+}
+
+export function searchIndex(blogPosts, services) {
+  const norm = (s) => stripTags(s || '');
+  return [
+    ...kb.all.map((a) => ({ t: a.title, d: norm(a.description), u: a.path, c: a.catName, k: (a.keywords || []).join(' ') })),
+    ...codeBrands.flatMap((b) => [
+      { t: `${b.name} kombi hata kodları`, d: b.verified ? `${countCodes(b)} doğrulanmış kod ve anlamları` : 'Kaynak doğrulaması bekleniyor', u: `${CODES_ROOT}${b.slug}/`, c: 'Hata kodları' },
+      ...(b.groups ? b.groups.flatMap((g) => g.codes.map((c) => ({ ...c, g: g.title }))) : (b.codes || [])).map((c) => ({
+        t: `${b.name} ${c.code}`, d: c.meaning, u: `${CODES_ROOT}${b.slug}/#kod-${anchor(c.code, c.g)}`, c: `Hata kodu${c.g ? ' · ' + c.g : ''}`,
+      })),
+    ]),
+    ...blogPosts.map((p) => ({ t: p.title, d: p.description, u: `/blog/${p.slug}/`, c: 'Blog' })),
+    ...services.map((s) => ({ t: s.name, d: s.short, u: `/hizmetler/${s.slug}/`, c: 'Hizmet' })),
+  ];
+}
+
+export const anchor = codeAnchor;
+
+// ---------------------------------------------------------------------------
+// Hata kodları
+export function codesHub() {
+  const crumbs = [HOME, CODES];
+  const verified = codeBrands.filter((b) => b.verified);
+  const body = html`${pageHero({
+    crumbs,
+    h1: 'Kombi hata kodları ve anlamları',
+    lead: 'Ekranda gördüğünüz kodun anlamını markanıza göre bulun. Kodları yalnızca üreticilerin yayımladığı kılavuz ve resmi destek sayfalarından aldık; her tabloda kaynağı ve kapsadığı modelleri belirttik.',
+    extra: searchBox({ id: 'kod-ara', placeholder: 'Kodu yazın: F.28, E01, 6A, EA…' }),
+  })}
+<div class="wrap section">
+  <div class="prose prose--wide">
+    <aside class="note note--dikkat"><p class="note__title">Önemli</p><p>Aynı kod, aynı markanın farklı modellerinde farklı anlama gelebilir. Kodun sizin cihazınızdaki anlamı için cihazın kullanma kılavuzunu esas alın. Kod reset sonrası tekrar ediyorsa kombiyi zorlamayın ve servis talebi oluşturun.</p></aside>
+  </div>
+  <h2 class="kb-cat__group">Doğrulanmış kod tablosu bulunan markalar</h2>
+  <ul class="brandcards">${verified.map((b) => html`<li><a class="brandcard" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>${countCodes(b)} kod · ${esc(b.sources.map((s) => s.models).join(', '))}</span>${icon('chev-r', 'ico')}</a></li>`)}</ul>
+  <h2 class="kb-cat__group">Kaynak doğrulaması devam eden markalar</h2>
+  <p class="muted">Bu markalar için üreticinin yayımladığı Türkçe bir kod tablosuna ulaşılamadığından kod listesi yayımlamıyoruz. Sayfalarda kodun nasıl yorumlanacağını ve güvenli kontrolleri anlattık.</p>
+  <ul class="brandchips">${codeBrands.filter((b) => !b.verified).map((b) => html`<li><a class="brandchip brandchip--pending" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>Kılavuz rehberi</span></a></li>`)}</ul>
+</div>
+${section({ cls: 'section--alt', title: 'Hata kodu görünce ne yapmalı?', headId: 'kod-gorunce', body: html`<div class="steps-inline">
+  <ol class="process process--compact">
+    <li class="process__step"><span class="process__num">1</span><h3>Kodu not edin</h3><p>Harf ve rakamları noktalarıyla yazın (F.28 ile F28 farklı markalarda farklı olabilir).</p></li>
+    <li class="process__step"><span class="process__num">2</span><h3>Basıncı ve gazı kontrol edin</h3><p>Manometrede 1–1,5 bar arası olmalı; gaz vanası açık olmalı.</p></li>
+    <li class="process__step"><span class="process__num">3</span><h3>Bir kez reset deneyin</h3><p>Kod tekrar ediyorsa art arda reset yapmayın; kilitlenme bir korumadır.</p></li>
+    <li class="process__step"><span class="process__num">4</span><h3>Servis talebi oluşturun</h3><p>Formda kodu ve modeli yazın; mümkünse ekranın fotoğrafını ekleyin.</p></li>
+  </ol></div>` })}
+${finalCta({ title: 'Kombiniz hata kodu mu veriyor?', text: 'Kodu ve kombi modelinizi iletin, arızayı yerinde tespit edelim.', waMsg: waMsgFor('Kombim ekranda hata kodu veriyor.') })}`;
+  return page({
+    path: CODES_ROOT,
+    title: 'Kombi Hata Kodları: Markalara Göre Anlamları | Kombi 7/24 Ankara',
+    description: 'Vaillant, DemirDöküm, Baymak, Bosch, Buderus ve diğer markaların kombi hata kodları. Üretici kaynaklı tablolar, olası nedenler ve güvenli kontroller.',
+    body,
+    crumbs,
+    pageType: 'codes-hub',
+  });
+}
+
+export function codesBrandPage(b) {
+  const path = `${CODES_ROOT}${b.slug}/`;
+  const crumbs = [HOME, CODES, { name: `${b.name} hata kodları`, path }];
+  const waMsg = waMsgFor(`${b.name} kombim hata kodu veriyor.`);
+  const formHref = formHrefFor('Kombi arıza tespiti', `${b.name} hata kodu`);
+  const groups = b.groups || (b.codes?.length ? [{ title: '', codes: b.codes }] : []);
+  const guide = kb.brandGuides?.[b.slug];
+  const table = (g) => html`<div class="codes-wrap"><table class="codes" data-codes><thead><tr><th scope="col">Kod</th><th scope="col">Anlamı</th><th scope="col">Olası nedenler</th><th scope="col">Ne yapabilirsiniz?</th><th scope="col">İlgili parça</th></tr></thead><tbody>${g.codes.map((c) => {
+    const part = articleByKey[`kombi-parcalari/${c.part}`];
+    return html`<tr id="kod-${anchor(c.code, b.groups ? g.title : '')}"><th scope="row" data-label="Kod"><span class="code-pill">${esc(c.code)}</span></th><td data-label="Anlamı">${esc(c.meaning)}</td><td data-label="Olası nedenler">${esc(c.causes)}</td><td data-label="Ne yapabilirsiniz?">${esc(c.user)}</td><td data-label="İlgili parça">${part ? html`<a href="${part.path}">${esc(part.shortTitle)}</a>` : '—'}</td></tr>`;
+  })}</tbody></table></div>`;
+  const body = html`${pageHero({
+    crumbs,
+    h1: `${esc(b.name)} kombi hata kodları`,
+    lead: b.verified ? esc(b.intro) : `${esc(b.name)} kombiler için üreticinin yayımladığı, doğrulayabildiğimiz Türkçe bir hata kodu tablosu henüz bulunmuyor. Yanlış bilgi vermemek için kod listesi yayımlamıyoruz; aşağıda kodu nasıl yorumlayacağınızı ve güvenle yapabileceğiniz kontrolleri anlattık.`,
+    extra: b.verified ? searchBox({ id: 'kod-filtre', scope: 'tablo', placeholder: `${b.name} kodunu yazın` }) : '',
+  })}
+<div class="wrap section">
+  ${b.verified ? html`
+  <aside class="note note--kaynak"><p class="note__title">Kaynak belgeler</p><ul class="dotlist">${b.sources.map((s) => html`<li><a href="${s.url}" rel="noopener nofollow" target="_blank">${esc(s.title)}</a> — <strong>Kapsam:</strong> ${esc(s.models)}</li>`)}</ul><p>Tablodaki açıklamalar kaynak belgedeki tanımların sadeleştirilmiş Türkçe ifadesidir. Kodun anlamı başka modellerde farklı olabilir.</p></aside>
+  ${groups.map((g, i) => html`${g.title ? html`<h2 class="kb-cat__group" id="model-${i + 1}">${esc(g.title)} hata kodları</h2>` : html`<h2 class="sr-only">Hata kodu tablosu</h2>`}${table(g)}`)}
+  <p class="muted" data-codes-empty hidden>Aradığınız kod bu tabloda yok. Kodun yazılışını kontrol edin ya da modelinizin kılavuzuna bakın.</p>` : unverifiedBrand(b)}
+  <div class="prose prose--wide">${safetyNote()}</div>
+</div>
+${guide ? section({ cls: 'section--alt', title: `${b.name} kombiler hakkında`, headId: 'marka-rehberi', body: html`<p class="section__intro">${esc(guide.description)}</p><p><a class="link-strong" href="${guide.path}">${esc(b.name)} kombi rehberini okuyun${icon('chev-r', 'ico ico--sm')}</a></p>` }) : ''}
+${section({ title: 'Diğer markalar', headId: 'diger-markalar', body: brandChips() })}
+<p class="wrap brand-note">${esc(BRAND_NOTE)}</p>
+${finalCta({ waMsg, formHref, title: `${b.name} kombiniz hata mı veriyor?`, text: 'Kodu ve modeli iletin; arızayı yerinde tespit edip işlemden önce bilgi verelim.' })}`;
+  return page({
+    path,
+    title: `${b.name} Kombi Hata Kodları ve Anlamları | Kombi 7/24 Ankara`,
+    description: b.verified
+      ? `${b.name} kombi hata kodları: ${countCodes(b)} kodun anlamı, olası nedenleri ve güvenli kontroller. Kaynak: ${b.sources.map((s) => s.models).join(', ')} üretici belgeleri.`
+      : `${b.name} kombi hata kodu nasıl yorumlanır? Kılavuzu bulma, güvenli kontroller ve servis gerektiren durumlar. Doğrulanmamış kod listesi yayımlanmaz.`,
+    body,
+    crumbs,
+    waMsg,
+    pageType: 'codes',
+    pageKey: b.slug,
+    schema: b.verified ? [{ '@type': 'TechArticle', '@id': abs(path) + '#article', headline: `${b.name} kombi hata kodları`, inLanguage: 'tr-TR', dateModified: kb.updated, author: { '@id': businessId }, publisher: { '@id': businessId }, citation: b.sources.map((s) => s.url) }] : [],
+  });
+}
+
+export const BRAND_NOTE = 'Marka adları cihazları tanımlamak ve bilgilendirmek amacıyla kullanılmıştır. Kombi 7/24 Ankara, adı geçen üreticilerin yetkili servisi veya temsilcisi değildir. Garanti kapsamındaki işlemler için üreticinin yetkili servisine başvurun.';
+
+const unverifiedBrand = (b) => html`<div class="prose prose--wide">
+  <h2>Kodun anlamını nasıl öğrenirsiniz?</h2>
+  <ol>
+    <li>Kombinin alt kısmındaki veya ön kapak arkasındaki <strong>bilgi etiketinden</strong> model adını ve seri numarasını not edin.</li>
+    <li>Cihazla birlikte verilen <strong>kullanma kılavuzunda</strong> “arıza kodları” ya da “hata mesajları” bölümüne bakın.</li>
+    <li>Kılavuz yoksa üreticinin resmi internet sitesindeki <strong>doküman/indirme</strong> bölümünde model adıyla arayın.</li>
+    <li>Kodun yazılışını ekranda göründüğü gibi (nokta, harf, rakam) not edin; benzer görünen kodlar farklı anlam taşıyabilir.</li>
+  </ol>
+  <h2>Kodlar genellikle hangi gruplara ayrılır?</h2>
+  <p>Markadan bağımsız olarak kombi arıza kodları çoğunlukla şu sistemleri işaret eder. Bu gruplama yalnızca yön göstermek içindir; kodun sizin cihazınızdaki anlamı kılavuzdan doğrulanmalıdır.</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Sistem</th><th scope="col">Genellikle ne anlatır?</th><th scope="col">İlgili rehber</th></tr></thead><tbody>
+    <tr><th scope="row">Ateşleme / alev</th><td>Brülör yanmadı ya da alev algılanamadı.</td><td><a href="${KB_ROOT}kombi-arizalari/kombi-atesleme-yapmiyor/">Kombi neden ateşleme yapmaz?</a></td></tr>
+    <tr><th scope="row">Su basıncı</th><td>Tesisat basıncı düşük ya da basınç sensöründe sorun var.</td><td><a href="${KB_ROOT}kombi-arizalari/kombi-basinc-dusuruyor/">Kombi neden basınç düşürür?</a></td></tr>
+    <tr><th scope="row">Aşırı ısınma</th><td>Su dolaşmıyor ya da limit termostat devreye girdi.</td><td><a href="${KB_ROOT}kombi-arizalari/kombi-asiri-isiniyor/">Kombi neden aşırı ısınır?</a></td></tr>
+    <tr><th scope="row">Fan / baca</th><td>Atık gaz atımında veya hava beslemesinde sorun var.</td><td><a href="${KB_ROOT}kombi-parcalari/fan-motoru/">Fan motoru</a></td></tr>
+    <tr><th scope="row">Sensör</th><td>Sıcaklık ya da basınç sensöründen anlamsız değer geliyor.</td><td><a href="${KB_ROOT}kombi-parcalari/ntc-sensoru/">NTC sensörü</a></td></tr>
+    <tr><th scope="row">Elektronik</th><td>Kart, bellek veya iletişim hatası.</td><td><a href="${KB_ROOT}kombi-parcalari/elektronik-ana-kart/">Elektronik ana kart</a></td></tr>
+  </tbody></table></div>
+  <aside class="note note--guvenli"><p class="note__title">Güvenle yapabilirsiniz</p><ul class="checklist"><li>Manometrede basıncın 1–1,5 bar aralığında olup olmadığına bakın.</li><li>Kombinin gaz vanasının açık olduğundan emin olun.</li><li>Kombiyi bir kez reset edin; kod tekrar ediyorsa zorlamayın.</li><li>Kodu, model adını ve ekranın fotoğrafını servis talebinize ekleyin.</li></ul></aside>
+</div>`;
+
+// ---------------------------------------------------------------------------
+// Marka rehberi
+export function brandGuidePage(g) {
+  const codes = codeBrands.find((b) => b.slug === g.codeSlug || b.slug === g.slug);
+  const { html: bodyHtml, headings } = markdown(g.body || '');
+  const blocks = html`${bodyHtml}
+  <h2 id="hata-kodlari">${esc(g.name)} hata kodları</h2>
+  ${codes?.verified ? html`<p>${esc(g.name)} için ${countCodes(codes)} kodu, üreticinin belgelerindeki model kapsamıyla birlikte listeledik.</p><p><a class="btn btn--navy" href="${CODES_ROOT}${codes.slug}/">${esc(g.name)} hata kodları tablosu${icon('chev-r', 'ico ico--sm')}</a></p>` : html`<p>${esc(g.name)} için doğrulanmış bir Türkçe kod tablosuna henüz ulaşamadık; bu nedenle kod listesi yayımlamıyoruz. <a href="${CODES_ROOT}${g.slug}/">Kodun nasıl yorumlanacağını anlatan rehber</a> sayfasına bakabilirsiniz.</p>`}
+  <h2 id="bakim">Bakım ve kullanım</h2>
+  <p>Marka fark etmeksizin kombilerin ısıtma sezonu öncesi yılda bir kez bakımdan geçirilmesi, basıncın düzenli izlenmesi ve yoğuşmalı modellerde yoğuşma giderinin açık tutulması önerilir. Garanti süresi devam eden cihazlarda bakım şartları için garanti belgesine bakılmalıdır.</p>
+  <ul class="pill-links"><li><a href="${KB_ROOT}kombi-bakimi/kombi-bakimi-nasil-yapilir/">Kombi bakımı nasıl yapılır?</a></li><li><a href="${KB_ROOT}kombi-kullanimi/kombi-basinci-nasil-ayarlanir/">Basınç nasıl ayarlanır?</a></li><li><a href="${KB_ROOT}kombi-kullanimi/kombi-ekranindaki-semboller/">Ekrandaki semboller</a></li></ul>
+  <h2 id="ariza-belirtileri">Sık görülen arıza belirtileri</h2>
+  <ul class="pill-links">${resolve(['kombi-arizalari/kombi-sicak-su-vermiyor', 'kombi-arizalari/kombi-petekleri-isitmiyor', 'kombi-arizalari/kombi-basinc-dusuruyor', 'kombi-arizalari/kombi-atesleme-yapmiyor', 'kombi-arizalari/kombi-ses-yapiyor']).map((a) => html`<li><a href="${a.path}">${esc(a.title)}</a></li>`)}</ul>
+  <aside class="note note--bilgi"><p class="note__title">Bilgi notu</p><p>${esc(BRAND_NOTE)}</p></aside>`;
+  return articleShell({ ...g, faq: g.faq }, {
+    toc: [...headings, { id: 'hata-kodlari', text: 'Hata kodları' }, { id: 'bakim', text: 'Bakım ve kullanım' }, { id: 'ariza-belirtileri', text: 'Arıza belirtileri' }, ...(g.faq?.length ? [{ id: 'sss', text: 'Sık sorulan sorular' }] : [])],
+    mainHtml: blocks,
+    after: section({ cls: 'section--alt', title: 'Diğer markalar', headId: 'diger-markalar', body: html`<ul class="chips">${kb.byCat['kombi-markalari'].items.filter((x) => x !== g).map((x) => html`<li><a class="chip" href="${x.path}">${esc(x.name)}</a></li>`)}</ul>` }),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Teknik sözlük
+export function glossaryPage(cat) {
+  const terms = cat.terms;
+  const letters = [...new Set(terms.map((t) => t.term[0].toLocaleUpperCase('tr')))];
+  const crumbs = [HOME, KB, { name: cat.name, path: cat.path }];
+  const tid = (t) => 'terim-' + t.toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const body = html`${pageHero({ crumbs, h1: 'Kombi teknik sözlüğü', lead: esc(cat.lead), extra: searchBox({ id: 'sozluk-ara', scope: 'sozluk', placeholder: 'Terim arayın: by-pass, NTC, modülasyon…' }) })}
+<div class="wrap section">
+  <nav class="az" aria-label="Harf dizini">${letters.map((l) => html`<a href="#harf-${l}">${l}</a>`)}</nav>
+  ${letters.map((l) => html`<section class="gloss" aria-labelledby="harf-${l}"><h2 id="harf-${l}" class="gloss__letter">${l}</h2><dl>${terms.filter((t) => t.term[0].toLocaleUpperCase('tr') === l).map((t) => html`<div class="gloss__item" id="${tid(t.term)}" data-term><dt>${esc(t.term)}${t.en ? html` <span lang="en">(${esc(t.en)})</span>` : ''}</dt><dd>${md(t.def)}${t.link ? html`<p><a class="link-strong" href="${t.link}">Ayrıntılı bilgi${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}</dd></div>`)}</dl></section>`)}
+</div>
+${finalCta()}`;
+  return page({
+    path: cat.path,
+    title: 'Kombi Teknik Sözlüğü: Terimler ve Anlamları | Kombi 7/24 Ankara',
+    description: cat.description,
+    body,
+    crumbs,
+    pageType: 'kb-glossary',
+    schema: [{ '@type': 'DefinedTermSet', '@id': abs(cat.path) + '#terms', name: 'Kombi teknik sözlüğü', hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: stripTags(md(t.def)), url: abs(cat.path) + '#' + tid(t.term) })) }],
+  });
+}
+
+// Şema dosyaları (build sırasında /images/sema/ altına yazılır)
+export function diagramFiles(boilerDiagram) {
+  const files = { 'genel-numarali': boilerDiagram({ numbered: true }), 'genel': boilerDiagram({}), 'mod-isitma': boilerDiagram({ mode: 'isitma' }), 'mod-sicak-su': boilerDiagram({ mode: 'sicak-su' }) };
+  for (const a of kb.all) {
+    if (a.diagramSpec) files[a.diagram] = boilerDiagram(a.diagramSpec);
+    if (a.cat === 'kombi-parcalari' && a.diagramSpec) files[a.slug + '-yakin'] = boilerDiagram({ ...a.diagramSpec, zoom: true });
+  }
+  for (const c of kb.categories) if (c.diagramSpec) files[c.diagram] = boilerDiagram(c.diagramSpec);
+  return files;
+}
+
+export { diagramParts };

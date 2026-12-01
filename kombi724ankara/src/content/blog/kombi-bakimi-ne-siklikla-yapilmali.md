@@ -40,7 +40,7 @@ Standart bir periyodik bakımda yanma odası ve brülör temizlenir; fan, elektr
 
 ## Garanti süresindeki kombiler
 
-Bazı üreticiler, garantinin devamı için yıllık bakımın kendi yetkili servisleri tarafından yapılmasını şart koşar. Kombiniz garanti süresi içindeyse garanti belgenizdeki bakım şartlarını kontrol etmenizi öneririz. Kombi 7/24 Ankara bağımsız bir özel servistir.
+Bazı üreticiler, garantinin devamı için yıllık bakımın kendi yetkili servisleri tarafından yapılmasını şart koşar. Kombiniz garanti süresi içindeyse garanti belgenizdeki bakım şartlarını kontrol etmenizi öneririz. Kombi 7/24 Ankara, kombi üreticilerinin yetkili servisi değildir.
 
 ## Özet
 

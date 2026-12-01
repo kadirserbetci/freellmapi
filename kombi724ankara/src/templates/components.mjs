@@ -15,7 +15,7 @@ const byGroup = (g) => services.filter((s) => s.group === g);
 
 // ---------------------------------------------------------------------------
 // İletişim düğmeleri
-export const callBtn = ({ cls = 'btn btn--ink', label = 'Hemen Ara', showNumber = true, loc = 'genel' } = {}) =>
+export const callBtn = ({ cls = 'btn btn--navy', label = 'Hemen Ara', showNumber = true, loc = 'genel' } = {}) =>
   html`<a class="${cls}" href="${telHref}" data-track="phone_click" data-loc="${loc}">${icon('phone')}<span>${label}${
     showNumber ? html`<span class="btn__num">${site.phone.display}</span>` : ''
   }</span></a>`;
@@ -23,12 +23,12 @@ export const callBtn = ({ cls = 'btn btn--ink', label = 'Hemen Ara', showNumber 
 export const waBtn = ({ cls = 'btn btn--wa', label = 'WhatsApp’tan Yazın', msg, loc = 'genel' } = {}) =>
   html`<a class="${cls}" href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}">${icon('whatsapp')}<span>${label}</span></a>`;
 
-export const formBtn = ({ cls = 'btn btn--flame', label = 'Servis Kaydı Oluştur', href = '/servis-kaydi/', loc = 'genel' } = {}) =>
+export const formBtn = ({ cls = 'btn btn--ember', label = 'Servis Kaydı Oluştur', href = '/servis-kaydi/', loc = 'genel' } = {}) =>
   html`<a class="${cls}" href="${href}" data-track="form_cta_click" data-loc="${loc}">${icon('form')}<span>${label}</span></a>`;
 
 export const ctaTrio = ({ loc, waMsg, formHref, theme = 'light' } = {}) => html`<div class="cta-row">
   ${formBtn({ href: formHref, loc })}
-  ${callBtn({ cls: theme === 'dark' ? 'btn btn--light' : 'btn btn--ink', loc })}
+  ${callBtn({ cls: theme === 'dark' ? 'btn btn--light' : 'btn btn--navy', loc })}
   ${waBtn({ msg: waMsg, loc })}
 </div>`;
 
@@ -89,15 +89,15 @@ export const header = (current = '') => {
         <li class="nav__item nav__item--mobile"><a href="/blog/"${isCur('/blog/')}>Kombi Rehberi</a></li>
       </ul>
       <div class="nav__mobile-cta">
-        ${formBtn({ cls: 'btn btn--flame btn--block', loc: 'menu' })}
-        ${callBtn({ cls: 'btn btn--ink btn--block', loc: 'menu' })}
+        ${formBtn({ cls: 'btn btn--ember btn--block', loc: 'menu' })}
+        ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'menu' })}
         ${waBtn({ cls: 'btn btn--wa btn--block', loc: 'menu' })}
         <p class="nav__note">${icon('clock')}Servis talepleri ${site.hours.label} alınır.</p>
       </div>
     </nav>
     <div class="header__actions">
       <a class="header__phone" href="${telHref}" data-track="phone_click" data-loc="header" aria-label="Telefon et: ${site.phone.display}">${icon('phone')}<span>${site.phone.display}</span></a>
-      ${formBtn({ cls: 'btn btn--flame header__cta', loc: 'header' })}
+      ${formBtn({ cls: 'btn btn--ember header__cta', loc: 'header' })}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
         <span class="menu-btn__open">${icon('menu')}<span class="sr-only">Menüyü aç</span></span>
         <span class="menu-btn__close">${icon('close')}<span class="sr-only">Menüyü kapat</span></span>
@@ -135,7 +135,7 @@ export const trustStrip = () => {
     ['pin', 'Ankara’nın 9 ilçesi', 'Keçiören merkezli; Çankaya’dan Gölbaşı’na'],
     ['clock', '7/24 servis talebi', 'Gece, hafta sonu ve bayram dahil'],
     ['shield', 'Önce bilgi, sonra işlem', 'Ücret paylaşılır, onayınız alınır'],
-    ['gear', 'Tüm marka kombiler', 'Bağımsız özel teknik servis'],
+    ['gear', 'Tüm marka kombiler', 'Profesyonel teknik servis hizmeti'],
   ];
   return html`<section class="trust" aria-label="Çalışma ilkelerimiz">
   <div class="wrap"><ul class="trust__list">
@@ -144,12 +144,12 @@ export const trustStrip = () => {
 </section>`;
 };
 
-const picture = (name, alt, { sizes = '(min-width: 1024px) 40vw, 100vw', widths, w, h, loading = 'lazy', cls = '' } = {}) =>
-  html`<img class="${cls}" src="/images/${name}-${widths[widths.length - 1]}.webp" srcset="${widths
-    .map((x) => `/images/${name}-${x}.webp ${x}w`)
-    .join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="${loading}" decoding="async"${
+const picture = (name, alt, { sizes = '(min-width: 1024px) 40vw, 100vw', widths, w, h, loading = 'lazy', cls = '' } = {}) => {
+  const set = (ext) => widths.map((x) => `/images/${name}-${x}.${ext} ${x}w`).join(', ');
+  return html`<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img class="${cls}" src="/images/${name}-${widths[widths.length - 1]}.webp" srcset="${set('webp')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="${loading}" decoding="async"${
     loading === 'eager' ? ' fetchpriority="high"' : ''
-  }>`;
+  }></picture>`;
+};
 
 export let imageManifest = {};
 export const setImageManifest = (m) => (imageManifest = m);
@@ -274,8 +274,8 @@ export const sideCard = ({ waMsg, formHref = '/servis-kaydi/', loc = 'yan' } = {
   <p class="side-card__title">Servis talebi oluşturun</p>
   <p class="side-card__text">Talepler ${site.hours.label} alınır. Size seçtiğiniz yoldan dönüş yaparız.</p>
   <div class="side-card__actions">
-    ${formBtn({ cls: 'btn btn--flame btn--block', href: formHref, loc })}
-    ${callBtn({ cls: 'btn btn--ink btn--block', loc })}
+    ${formBtn({ cls: 'btn btn--ember btn--block', href: formHref, loc })}
+    ${callBtn({ cls: 'btn btn--navy btn--block', loc })}
     ${waBtn({ cls: 'btn btn--wa btn--block', msg: waMsg, loc })}
   </div>
   <p class="side-card__note">${icon('shield', 'ico ico--sm')}Ücret bilgisi işlemden önce paylaşılır; onayınız olmadan parça değiştirilmez.</p>
@@ -386,7 +386,7 @@ export const serviceForm = ({ id = 'servis-formu', page = '/', presetService = '
     </div>
 
     <div class="sform__actions">
-      <button class="btn btn--flame btn--lg" type="submit" data-submit>${icon('form')}<span data-submit-label>Servis Kaydını Gönder</span></button>
+      <button class="btn btn--ember btn--lg" type="submit" data-submit>${icon('form')}<span data-submit-label>Servis Kaydını Gönder</span></button>
       <button class="btn btn--wa-outline btn--lg" type="button" data-wa-send>${icon('whatsapp')}<span>WhatsApp ile Gönder</span></button>
     </div>
     <p class="sform__note">${icon('shield', 'ico ico--sm')}<span><strong>Servis Kaydını Gönder</strong> seçeneğinde bilgileriniz şifreli bağlantıyla yalnızca Kombi 7/24 Ankara’ya iletilir. <strong>WhatsApp ile Gönder</strong> seçeneğinde mesaj WhatsApp uygulamanızda hazır olarak açılır; göndermek size kalır.</span></p>
@@ -414,7 +414,7 @@ export const footer = () => {
   <div class="wrap footer__grid">
     <div class="footer__brand">
       <a class="brand brand--light" href="/">${logoMark(44)}<span class="brand__text"><span class="brand__name">Kombi 7/24 Ankara</span><span class="brand__tag">Kombi teknik servisi</span></span></a>
-      <p>Keçiören merkezli bağımsız özel kombi teknik servisi. Ankara’nın 9 ilçesinde kombi arıza tamiri, bakım ve petek temizliği hizmeti veriyoruz.</p>
+      <p>Keçiören merkezli profesyonel kombi teknik servisi. Ankara’nın 9 ilçesinde kombi arıza tamiri, bakım ve petek temizliği hizmeti veriyoruz.</p>
       <ul class="footer__contact">
         <li>${icon('phone')}<a href="${telHref}" data-track="phone_click" data-loc="footer">${site.phone.display}</a></li>
         <li>${icon('whatsapp')}<a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="footer">WhatsApp ile yazın</a></li>
@@ -451,7 +451,7 @@ export const footer = () => {
   </div>
   <div class="wrap footer__legal">
     <p>© ${y} Kombi 7/24 Ankara. Tüm hakları saklıdır.</p>
-    <p>Kombi 7/24 Ankara bağımsız bir özel teknik servistir; sitede geçen marka adları yalnızca hizmet verilen cihazları belirtir ve ilgili markaların yetkili servisi olduğumuz anlamına gelmez.</p>
+    <p>Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; sitede geçen marka adları yalnızca hizmet verilen cihazları belirtir ve ilgili markaların yetkili servisi olduğumuz anlamına gelmez.</p>
   </div>
 </footer>`;
 };
@@ -466,7 +466,7 @@ export const actionBar = (waMsg) => html`<nav class="action-bar" aria-label="Hı
 
 export const consentBanner = () => html`<div class="consent-bar" role="region" aria-label="Çerez tercihi" hidden data-consent>
   <p>Sitenin nasıl kullanıldığını anlamak için analitik çerezleri kullanmak istiyoruz. Form içeriğiniz analitik araçlarına gönderilmez. <a href="/cerez-politikasi/">Çerez Politikası</a></p>
-  <div class="consent-bar__actions"><button class="btn btn--outline btn--sm" type="button" data-consent-no>Reddet</button><button class="btn btn--ink btn--sm" type="button" data-consent-yes>Kabul et</button></div>
+  <div class="consent-bar__actions"><button class="btn btn--outline btn--sm" type="button" data-consent-no>Reddet</button><button class="btn btn--navy btn--sm" type="button" data-consent-yes>Kabul et</button></div>
 </div>`;
 
 export { orderedDistricts, byGroup };

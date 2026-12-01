@@ -92,7 +92,7 @@ export const services = [
       },
       {
         q: 'Hangi marka kombilerin arızalarına bakıyorsunuz?',
-        a: 'DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Airfel, Protherm, Ferroli, Alarko ve Daikin başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara bağımsız bir özel servistir; bu markaların yetkili servisi değildir.',
+        a: 'DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Airfel, Protherm, Ferroli, Alarko ve Daikin başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; bu markaların yetkili servisi değildir.',
       },
     ],
     related: ['kombi-teknik-kontrol', 'parca-degisimi', 'acil-kombi-servisi'],
@@ -159,7 +159,7 @@ export const services = [
       },
       {
         q: 'Garanti süresi devam eden kombime bakım yaptırabilir miyim?',
-        a: 'Bazı üreticiler garantinin devamı için bakımın kendi yetkili servisleri tarafından yapılmasını şart koşar. Kombi 7/24 Ankara bağımsız bir özel servistir; garanti süresi devam eden cihazlar için garanti belgenizdeki şartları kontrol etmenizi öneririz.',
+        a: 'Bazı üreticiler garantinin devamı için bakımın kendi yetkili servisleri tarafından yapılmasını şart koşar. Kombi 7/24 Ankara üreticilerin yetkili servisi değildir; garanti süresi devam eden cihazlar için garanti belgenizdeki şartları kontrol etmenizi öneririz.',
       },
       {
         q: 'Bakım gaz tüketimini azaltır mı?',

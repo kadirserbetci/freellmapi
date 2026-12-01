@@ -82,7 +82,12 @@ export function markdown(src) {
     if (line.startsWith('>')) {
       const parts = [];
       while (i < lines.length && lines[i].startsWith('>')) { parts.push(lines[i].replace(/^>\s?/, '')); i++; }
-      out.push(`<aside class="callout callout--info"><p>${inline(parts.join(' '))}</p></aside>`);
+      let text = parts.join(' ');
+      const t = text.match(/^\[!(bilgi|guvenli|dikkat|tehlike|kaynak)\]\s*/);
+      const type = t ? t[1] : 'bilgi';
+      if (t) text = text.slice(t[0].length);
+      const titles = { bilgi: 'Bilgi', guvenli: 'Güvenle yapabilirsiniz', dikkat: 'Dikkat', tehlike: 'Yapmayın', kaynak: 'Kaynak' };
+      out.push(`<aside class="note note--${type}"><p class="note__title">${titles[type]}</p><p>${inline(text)}</p></aside>`);
       continue;
     }
 

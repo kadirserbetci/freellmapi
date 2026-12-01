@@ -7,7 +7,7 @@ Yazı: Archivo (OFL) geniş/kalın kesimden glif konturlarına dönüştürülü
 Çıktı: public/brand/*.svg  (yatay, dikey, sembol; açık ve koyu zemin)
 Kullanım: python3 scripts/logo.py
 """
-import math, os
+import re, math, os
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -84,6 +84,7 @@ reg = Typesetter(500, 100)
 
 
 def write(name, w, h, body):
+    body = re.sub(r'-?\d+\.\d+', lambda m: (f'{float(m.group()):.2f}').rstrip('0').rstrip('.'), body)
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}" role="img" aria-label="Kombi 7/24 Ankara">{body}</svg>\n'
     open(os.path.join(OUT, name), 'w').write(svg)
     return svg

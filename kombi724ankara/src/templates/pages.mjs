@@ -12,9 +12,9 @@ import {
   chipLinks, processSteps, districtGrid, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
 } from './components.mjs';
 
-const HOME = { name: 'Ana Sayfa', path: '/' };
+export const HOME = { name: 'Ana Sayfa', path: '/' };
 
-const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'light' }) => html`<section class="phero phero--${tone}">
+export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'light' }) => html`<section class="phero phero--${tone}">
   <div class="wrap">
     ${breadcrumbs(crumbs)}
     <div class="phero__grid${media ? '' : ' phero__grid--solo'}">
@@ -42,7 +42,7 @@ export function homePage() {
       <p class="hero__sub">Kombi arıza, bakım ve teknik servis hizmetlerinde profesyonel çözümler.</p>
       <p class="hero__desc">Keçiören merkezli ekibimizle Ankara’nın 9 ilçesinde kombinizin arızasını yerinde tespit ediyor, yapılacak işlemi ve ücretini önceden paylaşıyoruz. Onayınız olmadan parça değiştirmiyoruz.</p>
       <div class="cta-row cta-row--hero">
-        ${formBtn({ cls: 'btn btn--flame btn--lg', href: '#servis-kaydi', loc: 'hero' })}
+        ${formBtn({ cls: 'btn btn--ember btn--lg', href: '#servis-kaydi', loc: 'hero' })}
         ${callBtn({ cls: 'btn btn--light btn--lg', label: 'Hemen Ara', loc: 'hero' })}
         ${waBtn({ cls: 'btn btn--wa btn--lg', label: 'WhatsApp’tan Ulaşın', loc: 'hero' })}
       </div>
@@ -133,7 +133,7 @@ ${section({
       </ul>
       <div class="aside-call">
         <p>Acil bir durum mu var?</p>
-        ${callBtn({ cls: 'btn btn--ink btn--block', loc: 'form-yan' })}
+        ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'form-yan' })}
       </div>
     </div>
     ${serviceForm({ id: 'servis-formu', page: '/', title: 'Servis kaydı oluşturun' })}
@@ -489,7 +489,7 @@ export function aboutPage() {
 <div class="wrap content-grid content-grid--wide">
   <article class="prose">
     <h2>Ne yapıyoruz?</h2>
-    <p>Kombi 7/24 Ankara; kombi arıza tespiti ve tamiri, periyodik bakım, makineli petek temizliği, kombi revizyonu ve parça değişimi hizmetleri veren bağımsız bir özel teknik servistir. Çalışma alanımız yalnızca kombi ve ısıtma sistemleridir.</p>
+    <p>Kombi 7/24 Ankara; kombi arıza tespiti ve tamiri, periyodik bakım, makineli petek temizliği, kombi revizyonu ve parça değişimi hizmetleri veren profesyonel bir kombi teknik servisidir. Çalışma alanımız yalnızca kombi ve ısıtma sistemleridir.</p>
     <p>Adresimiz Keçiören Osmangazi Mahallesi’ndedir. Çankaya, Keçiören, Yenimahalle, Etimesgut, Mamak, Sincan, Altındağ, Pursaklar ve Gölbaşı ilçelerinde hizmet veriyoruz.</p>
     <h2>Nasıl çalışırız?</h2>
     <ul class="checklist">
@@ -528,7 +528,7 @@ export function contactPage() {
       <h2>Telefon</h2>
       <p class="contact-card__value"><a href="${telHref}" data-track="phone_click" data-loc="iletisim">${site.phone.display}</a></p>
       <p>Servis talepleri ve acil arızalar için ${site.hours.label}.</p>
-      ${callBtn({ cls: 'btn btn--ink btn--block', label: 'Hemen Ara', showNumber: false, loc: 'iletisim' })}
+      ${callBtn({ cls: 'btn btn--navy btn--block', label: 'Hemen Ara', showNumber: false, loc: 'iletisim' })}
     </li>
     <li class="contact-card contact-card--wa">
       ${icon('whatsapp', 'ico ico--xl')}
@@ -542,7 +542,7 @@ export function contactPage() {
       <h2>Online servis kaydı</h2>
       <p class="contact-card__value">Yaklaşık 1 dakika</p>
       <p>Telefon açmadan talebinizi iletin, size dönüş yapalım.</p>
-      ${formBtn({ cls: 'btn btn--flame btn--block', label: 'Servis Kaydı Oluştur', loc: 'iletisim' })}
+      ${formBtn({ cls: 'btn btn--ember btn--block', label: 'Servis Kaydı Oluştur', loc: 'iletisim' })}
     </li>
   </ul>
   <div class="location location--page">
@@ -586,7 +586,7 @@ export function formPage() {
       ${processSteps()}
       <div class="aside-call">
         <p>Telefonla iletmek isterseniz</p>
-        ${callBtn({ cls: 'btn btn--ink btn--block', loc: 'servis-kaydi-yan' })}
+        ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'servis-kaydi-yan' })}
         ${waBtn({ cls: 'btn btn--wa btn--block', loc: 'servis-kaydi-yan' })}
       </div>
     </div>

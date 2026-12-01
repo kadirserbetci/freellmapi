@@ -53,7 +53,7 @@ export const generalFaq = [
   },
   {
     q: 'Hangi marka kombilere hizmet veriyorsunuz?',
-    a: 'DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Airfel, Protherm, Ferroli, Alarko ve Daikin başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara bağımsız bir özel servistir; bu markaların yetkili servisi değildir.',
+    a: 'DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Airfel, Protherm, Ferroli, Alarko ve Daikin başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; bu markaların yetkili servisi değildir.',
   },
   {
     q: 'Hangi ilçelere hizmet veriyorsunuz?',

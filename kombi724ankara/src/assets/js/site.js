@@ -331,7 +331,7 @@
       var msg = reason === 'rate'
         ? 'Kısa süre içinde çok sayıda gönderim yapıldı. Talebinizi telefonla ya da WhatsApp üzerinden iletebilirsiniz.'
         : 'Talebiniz şu anda iletilemedi; bağlantınızı kontrol edip yeniden deneyebilir ya da aşağıdaki yollardan birini kullanabilirsiniz.';
-      setStatus(form, 'error', '<p><strong>Gönderim tamamlanamadı.</strong> ' + msg + '</p><div class="cta-row"><a class="btn btn--wa" target="_blank" rel="noopener" href="' + waUrl(waMessage(d)) + '">WhatsApp ile gönder</a><a class="btn btn--ink" href="tel:+905357212190">' + PHONE_DISPLAY + '</a></div>');
+      setStatus(form, 'error', '<p><strong>Gönderim tamamlanamadı.</strong> ' + msg + '</p><div class="cta-row"><a class="btn btn--wa" target="_blank" rel="noopener" href="' + waUrl(waMessage(d)) + '">WhatsApp ile gönder</a><a class="btn btn--navy" href="tel:+905357212190">' + PHONE_DISPLAY + '</a></div>');
       analytics.track('form_submit_error', { reason: reason || 'network' });
     }
 

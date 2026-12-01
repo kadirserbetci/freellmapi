@@ -277,7 +277,7 @@ if (!PREVIEW) {
   const llms = [
     `# ${site.name}`,
     '',
-    '> Ankara’nın 9 ilçesinde kombi arıza tamiri, periyodik bakım, makineli petek temizliği ve kombi teknik servis hizmeti veren, Keçiören merkezli bağımsız özel servis.',
+    '> Ankara’nın 9 ilçesinde kombi arıza tamiri, periyodik bakım, makineli petek temizliği ve kombi teknik servis hizmeti veren, Keçiören merkezli profesyonel kombi teknik servisi.',
     '',
     '## İletişim',
     `- Telefon ve WhatsApp: ${site.phone.display} (${site.phone.e164})`,
@@ -296,7 +296,7 @@ if (!PREVIEW) {
     ...posts.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}/)`),
     '',
     '## Not',
-    'Kombi 7/24 Ankara bağımsız bir özel teknik servistir; kombi markalarının yetkili servisi değildir.',
+    'Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; kombi üreticilerinin yetkili servisi değildir.',
   ];
   write('llms.txt', llms.join('\n') + '\n');
 }

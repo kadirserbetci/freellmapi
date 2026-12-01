@@ -10,7 +10,7 @@ export const site = {
   url: 'https://kombi724ankara.com',
   lang: 'tr',
   locale: 'tr_TR',
-  themeColor: '#0f1e36',
+  themeColor: '#0b2545',
 
   phone: {
     display: '0535 721 21 90',

@@ -37,6 +37,16 @@ ${S('ext', '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7
 ${S('star', '<path d="m12 3.2 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1-4.4-4.3 6.1-.8Z"/>')}
 ${S('route', '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>')}
 ${S('flame', `<path fill="currentColor" stroke="none" fill-rule="evenodd" d="${flamePath}"/>`, '0 0 512 512')}
+${S('search', '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>')}
+${S('book', '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>')}
+${S('code', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m8 10-2 2 2 2m8-4 2 2-2 2m-5 3 2-8"/>')}
+${S('tag', '<path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>')}
+${S('leaf', '<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>')}
+${S('camera', '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}
+${S('lock', '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}
+${S('calendar', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/>')}
+${S('board', '<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="7" y="9" width="4" height="4"/><path d="M14 9h3m-3 3h3m-10 4h10"/>')}
+${S('pipe', '<path d="M3 8h8a3 3 0 0 1 3 3v10M3 12h7a0 0 0 0 1 0 0v9"/><path d="M14 4h7m-7 4h7"/>')}
 </defs>
 </svg>`;
 

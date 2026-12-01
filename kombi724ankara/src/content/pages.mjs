@@ -138,7 +138,7 @@ ${draftNotice}
 <h2>Bilgilendirme içerikleri</h2>
 <p>Sitedeki rehber ve blog yazıları genel bilgilendirme amaçlıdır. Kombinizle ilgili kesin teşhis yalnızca yerinde yapılan teknik kontrolle konulabilir. Gaz, elektrik ve cihazın iç aksamına yönelik işlemler yetkin teknik personel tarafından yapılmalıdır. Gaz kokusu gibi acil durumlarda 187 Doğal Gaz Acil hattını arayın.</p>
 <h2>Bağımsız servis bildirimi</h2>
-<p>Kombi 7/24 Ankara bağımsız bir özel teknik servistir. Sitede geçen kombi marka adları yalnızca hizmet verilen cihazları belirtmek amacıyla kullanılmıştır; bu markaların yetkili servisi olduğumuz anlamına gelmez. Marka adları ilgili sahiplerine aittir.</p>
+<p>Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir ve kombi üreticilerinin yetkili servisi değildir. Sitede geçen kombi marka adları yalnızca hizmet verilen cihazları belirtmek amacıyla kullanılmıştır; bu markaların yetkili servisi olduğumuz anlamına gelmez. Marka adları ilgili sahiplerine aittir.</p>
 <h2>Servis talepleri</h2>
 <p>Site üzerinden oluşturulan servis kaydı bir randevu talebidir; servis zamanı ve ücret bilgisi sizinle iletişime geçildikten sonra netleşir. Yanlış veya başkasına ait iletişim bilgisiyle talep oluşturulmamalıdır.</p>
 <h2>Fikri mülkiyet</h2>
@@ -152,7 +152,7 @@ ${draftNotice}
 export const about = {
   title: 'Hakkımızda | Kombi 7/24 Ankara',
   description:
-    'Kombi 7/24 Ankara; Keçiören merkezli, Ankara’nın 9 ilçesinde kombi arıza, bakım ve petek temizliği hizmeti veren bağımsız özel teknik servis. Çalışma ilkelerimiz.',
+    'Kombi 7/24 Ankara; Keçiören merkezli, Ankara’nın 9 ilçesinde kombi arıza, bakım ve petek temizliği hizmeti veren profesyonel teknik servis. Çalışma ilkelerimiz.',
   h1: 'Kombi 7/24 Ankara Hakkında',
   lead: 'Keçiören Osmangazi’deki adresimizden Ankara’nın 9 ilçesinde kombi arıza, bakım ve petek temizliği hizmeti veriyoruz. Servis taleplerini 7 gün 24 saat telefon, WhatsApp ve internet sitemiz üzerinden alıyoruz.',
 };
