@@ -68,5 +68,53 @@
    "blog:kombi-bakiminda-teknisyene-sorulacak-sorular",
    "blog:kombi-hata-kodu-dogru-nasil-okunur"
   ]
+ },
+ {
+  "name": "ai-kombi-manometre",
+  "src": "ai/kombi-parcalari/kombi-manometre.webp",
+  "title": "Kombinin alt panelindeki 0–4 bar ölçekli manometre (basınç göstergesi)",
+  "where": "Manometre ve basınç rehberleri",
+  "targets": [
+   "kb:kombi-parcalari/manometre",
+   "kb:kombi-kullanimi/kombide-basinc-nasil-okunur",
+   "kb:kombi-kullanimi/kombi-basinci-nasil-kontrol-edilir",
+   "blog:kis-ortasi-kombi-kontrol-listesi"
+  ]
+ },
+ {
+  "name": "ai-kombi-genlesme-tanki",
+  "src": "ai/kombi-parcalari/kombi-genlesme-tanki.webp",
+  "title": "Hava valfi ve su bağlantısı görünen kırmızı kombi genleşme tankı",
+  "where": "Genleşme Tankı",
+  "targets": [
+   "kb:kombi-parcalari/genlesme-tanki"
+  ]
+ },
+ {
+  "name": "ai-kombi-ana-esanjor",
+  "src": "ai/kombi-parcalari/kombi-ana-esanjor.webp",
+  "title": "Bakır boru bağlantılı, kanatçıklı kombi ana eşanjörü",
+  "where": "Ana Eşanjör",
+  "targets": [
+   "kb:kombi-parcalari/ana-esanjor"
+  ]
+ },
+ {
+  "name": "ai-kombi-plakali-esanjor",
+  "src": "ai/kombi-parcalari/kombi-plakali-esanjor.webp",
+  "title": "Dört bağlantı ağzı olan paslanmaz çelik plakalı eşanjör",
+  "where": "Plakalı Eşanjör",
+  "targets": [
+   "kb:kombi-parcalari/plakali-esanjor"
+  ]
+ },
+ {
+  "name": "ai-kombi-uc-yollu-vana",
+  "src": "ai/kombi-parcalari/kombi-uc-yollu-vana.webp",
+  "title": "Motorlu aktüatörü ve pirinç bağlantıları görünen üç yollu vana",
+  "where": "Üç Yollu Vana",
+  "targets": [
+   "kb:kombi-parcalari/uc-yollu-vana"
+  ]
  }
 ]
