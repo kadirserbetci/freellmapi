@@ -396,6 +396,7 @@
           if (isPreview) {
             var parts = u.split('#');
             var path = parts[0].charAt(0) === '/' ? parts[0].slice(1) : parts[0];
+            if (path === '') path = 'ana-sayfa/';
             u = base + path + (path.slice(-1) === '/' || path === '' ? 'index.html' : '') + (parts[1] ? '#' + parts[1] : '');
           }
           return { t: it.t, d: it.d, u: u, c: it.c, n: trNorm(it.t), m: trNorm(it.d + ' ' + (it.k || '') + ' ' + it.c) };

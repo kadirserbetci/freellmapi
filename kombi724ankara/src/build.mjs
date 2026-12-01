@@ -154,10 +154,13 @@ for (const slug of Object.keys(legalPages)) add(`/${slug}/`, P.legalPage(slug), 
 add('/404.html', P.notFoundPage(), { sitemap: false });
 
 const outFile = (path) => (path.endsWith('.html') ? path.slice(1) : posix.join(path.slice(1), 'index.html'));
+// Önizlemede ana sayfa ana-sayfa/ klasörüne yazılır; kök sayfa düzenleme ekranıdır.
+const PREVIEW_HOME = 'ana-sayfa/index.html';
+const pageFile = (path) => (PREVIEW && path === '/' ? PREVIEW_HOME : outFile(path));
 
 // Önizlemede kök-göreli bağlantıları dosya-göreli hale getirir (…/index.html).
 function relativize(html, fromPath) {
-  const fromDir = posix.dirname('/' + outFile(fromPath));
+  const fromDir = posix.dirname('/' + pageFile(fromPath));
   return html.replace(/(href|src|action)="(\/[^"]*)"/g, (m, attr, url) => {
     if (url.startsWith('//')) return m;
     let [p, hashPart] = url.split('#');
@@ -166,6 +169,7 @@ function relativize(html, fromPath) {
     if (p === '' && hashPart !== undefined) return m;
     let target = p.endsWith('/') ? p + 'index.html' : p;
     if (!/\.[a-z0-9]+$/i.test(target)) target += '/index.html';
+    if (target === '/index.html') target = '/' + PREVIEW_HOME;
     let rel = posix.relative(fromDir, target) || 'index.html';
     return `${attr}="${rel}${query ? '?' + query : ''}${hashPart !== undefined ? '#' + hashPart : ''}"`;
   }).replace(/srcset="([^"]+)"/g, (m, set) =>
@@ -188,27 +192,54 @@ for (const p of pages) {
       .replace(/<source type="image\/avif"[^>]*>/g, '');
     html = relativize(html, p.path);
   }
-  write(outFile(p.path), html);
+  write(pageFile(p.path), html);
 }
 
-// Önizleme yayını için ana sayfanın iskeletsiz sürümü (yayın aracı kendi <html>/<body> iskeletini ekler).
+// Önizleme yayınının ana sayfası: düzenleme ekranı (scripts/onizleme-duzenleyici.html).
+// Site sayfaları bir çerçevede açılır; yazı ve fotoğraf değişiklikleri önizlemenin kayıt deposunda tutulur.
 if (PREVIEW) {
-  const home = readFileSync(join(OUT, 'index.html'), 'utf8');
-  const htmlAttrs = [...home.match(/<html([^>]*)>/)[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v]);
-  const bodyClass = (home.match(/<body class="([^"]*)"/) || [])[1] || '';
-  const head = home.match(/<head>([\s\S]*?)<\/head>/)[1]
-    .replace(/<meta charset[^>]*>\n?/, '')
-    .replace(/<meta name="viewport"[^>]*>\n?/, '')
-    .replace(/<title>[^<]*<\/title>/, '<title>Kombi 7/24 Ankara Önizleme</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="artifact-thumbnail" href="thumb.jpg">');
-  // Galeri kartı için küçük resim: marka paylaşım görseli (1200x630)
-  copy(join(ROOT, 'public/brand/png/og-kapak-1200x630.jpg'), 'thumb.jpg');
-  const body = home.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1];
-  const boot = `<script>(function(){var r=document.documentElement;${htmlAttrs
-    .map(([k, v]) => `r.setAttribute(${JSON.stringify(k)},${JSON.stringify(v)});`)
-    .join('')}var b=function(){document.body.className=${JSON.stringify(bodyClass)};};if(document.body)b();else document.addEventListener('DOMContentLoaded',b);})();</script>`;
-  // <title> ilk satırda olmalı (yayın aracı ilk 8 KB'ta arar)
-  const titleTag = head.match(/<title>[^<]*<\/title>\n<meta name="claude:viewport-fit-sides"[^>]*>\n<link rel="artifact-thumbnail"[^>]*>/)[0];
-  write('_artifact-main.html', `${titleTag}\n${head.replace(titleTag, '')}\n${boot}\n${body}`);
+  copy(join(ROOT, 'public/brand/png/og-kapak-1200x630.jpg'), 'thumb.jpg'); // galeri kartı küçük resmi
+  const KB_GROUP = {};
+  for (const p of pages) {
+    const m = p.path.match(/^\/kombi-teknik-bilgi-merkezi\/([^/]+)\/$/);
+    if (m) KB_GROUP[m[1]] = (p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
+  }
+  const clean = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+  const groupOf = (path) => {
+    if (path === '/' || /^\/(hakkimizda|iletisim|servis-kaydi|sss)\//.test(path)) return 'Ana sayfa ve kurumsal';
+    if (path.startsWith('/hizmetler/')) return 'Hizmetler';
+    if (path.startsWith('/bolgeler/')) return 'Hizmet bölgeleri';
+    if (path.startsWith('/kombi-hata-kodlari/')) return 'Hata kodları';
+    if (path.startsWith('/blog/')) return 'Blog';
+    const kb = path.match(/^\/kombi-teknik-bilgi-merkezi\/([^/]+)\//);
+    if (kb && KB_GROUP[kb[1]]) return 'Bilgi merkezi · ' + clean(KB_GROUP[kb[1]]);
+    if (path.startsWith('/kombi-teknik-bilgi-merkezi/')) return 'Bilgi merkezi';
+    return 'Yasal ve diğer';
+  };
+  const list = pages
+    .filter((p) => p.path !== '/404.html' && p.path !== '/kombi-teknik-bilgi-merkezi/arama/')
+    .map((p) => {
+      const h1 = clean((p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]);
+      const t = p.path === '/' ? 'Ana sayfa' : h1 || clean((p.html.match(/<title>([^<]*)<\/title>/) || [])[1]).split(' | ')[0];
+      return { p: p.path, t, g: groupOf(p.path) };
+    });
+  const groups = [];
+  for (const it of list) {
+    let g = groups.find((x) => x.g === it.g);
+    if (!g) groups.push((g = { g: it.g, items: [] }));
+    g.items.push(it);
+  }
+  const escH = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const options = groups
+    .map((g) => `<optgroup label="${escH(g.g)}">${g.items.map((it) => `<option value="${escH(it.p)}">${escH(it.t)}</option>`).join('')}</optgroup>`)
+    .join('');
+  const pagesJson = JSON.stringify(list.map(({ p, t }) => ({ p, t }))).replace(/</g, '\\u003c');
+  const logo = readFileSync(join(ROOT, 'public/brand/sembol.svg'), 'utf8').replace(/<\?xml[^>]*>\s*/, '').replace(/ width="64" height="64"/, '').replace('role="img" aria-label="Kombi 7/24 Ankara"', 'aria-hidden="true"');
+  const shell = readFileSync(join(ROOT, 'scripts/onizleme-duzenleyici.html'), 'utf8')
+    .replace('__LOGO__', () => logo)
+    .replace('__SECENEKLER__', () => options)
+    .replace('__SAYFALAR__', () => pagesJson);
+  write('_artifact-main.html', shell);
 }
 
 // ---------------------------------------------------------------- SEO ve Netlify dosyaları

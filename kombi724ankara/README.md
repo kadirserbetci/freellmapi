@@ -59,6 +59,19 @@ python3 scripts/logo.py && node scripts/brand.mjs   # logo SVG'leri ve PNG/favic
 
 Yerelde denemek için: `npx decap-server` çalıştırıp `http://localhost:8888/yonetim/icerik/` adresini açın (`local_backend: true`).
 
+### Önizleme ve düzenleme ekranı (claude.ai)
+
+`node src/build.mjs --preview` ile üretilen önizlemenin ana sayfası bir düzenleme ekranıdır (`scripts/onizleme-duzenleyici.html`). Site, bir çerçevede telefon, tablet veya bilgisayar genişliğinde açılır. **Düzenle** modunda yazılara tıklayıp değiştirebilir, fotoğraflara tıklayıp yenisini yükleyebilirsiniz. Değişiklikler önizlemenin kayıt deposunda (`duzenlemeler` koleksiyonu) saklanır, canlı siteyi etkilemez.
+
+Kaynak dosyalara işlemek için kayıtlar JSON olarak indirilir ve:
+
+```bash
+node scripts/duzenlemeleri-uygula.mjs duzenlemeler.json        # önce rapor: hangi değişiklik hangi dosyada
+node scripts/duzenlemeleri-uygula.mjs duzenlemeler.json --yaz  # sonra uygula
+```
+
+Kaynakta bulunamayan yazılar raporda “ELLE YAPILACAK” olarak listelenir. Fotoğraflar önizlemenin dosya deposundan indirilip `src/images-src/` altına konur ve `python3 scripts/images.py` çalıştırılır.
+
 ## Servis kayıt formu nasıl çalışır?
 
 Form, orijinal sitedeki formun alanlarını ve “WhatsApp ile Gönder” davranışını korur. Eklenen alanlar: mahalle, kombi modeli, tercih edilen tarih ve saat, fotoğraf ve KVKK onayı. Tarayıcı formu doğrular ve `wa.me/905357212190` adresinde “Yeni Servis Talebi” mesajını hazırlar. **Veriler hiçbir sunucuya gönderilmez ve saklanmaz.** WhatsApp bağlantısı dosya taşıyamadığı için seçilen fotoğraflar sohbete kullanıcı tarafından eklenir; destekleyen telefonlarda bunun için bir paylaşım düğmesi gösterilir.
