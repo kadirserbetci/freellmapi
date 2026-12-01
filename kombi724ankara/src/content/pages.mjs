@@ -38,11 +38,13 @@ ${contactBlock()}
 
 <h2>2. İşlenen kişisel veriler</h2>
 <ul>
-  <li><strong>Kimlik ve iletişim:</strong> ad soyad, telefon numarası, iletişim tercihi</li>
-  <li><strong>Hizmet adresi bilgisi:</strong> ilçe ve mahalle; servis planlaması sırasında paylaşmanız halinde açık adres</li>
-  <li><strong>Talep bilgisi:</strong> hizmet türü, kombi markası ve modeli, arıza veya talep açıklaması</li>
-  <li><strong>İşlem güvenliği:</strong> form gönderim zamanı, IP adresi ve tarayıcı bilgisi gibi barındırma hizmeti sağlayıcısının tuttuğu teknik kayıtlar</li>
+  <li><strong>Kimlik ve iletişim:</strong> ad soyad, telefon numarası</li>
+  <li><strong>Hizmet adresi bilgisi:</strong> ilçe, mahalle ve açık adres</li>
+  <li><strong>Talep bilgisi:</strong> talep/arıza türü, kombi markası ve modeli, tercih ettiğiniz tarih ve saat aralığı, eklemek istediğiniz açıklama</li>
+  <li><strong>Görsel:</strong> kendi tercihinizle WhatsApp sohbetine eklediğiniz kombi veya arıza fotoğrafları</li>
+  <li><strong>İşlem güvenliği:</strong> internet sitesini ziyaretinize ait, barındırma hizmeti sağlayıcısının tuttuğu teknik kayıtlar (IP adresi, tarayıcı bilgisi, erişim zamanı)</li>
 </ul>
+<p><strong>Servis kayıt formu hakkında önemli not:</strong> Formdaki bilgiler sitemizde veya herhangi bir sunucuda <strong>saklanmaz</strong>. Form, girdiğiniz bilgileri cihazınızda bir WhatsApp mesajına dönüştürür; bilgiler ancak siz WhatsApp’ta mesajı göndermeyi onayladığınızda tarafımıza iletilir. Seçtiğiniz fotoğraflar siteye yüklenmez; WhatsApp sohbetine sizin tarafınızdan eklenir.</p>
 <p>Formda sağlık bilgisi, kimlik numarası veya özel nitelikli kişisel veri talep edilmez. Açıklama alanına bu tür bilgiler yazmamanızı rica ederiz.</p>
 
 <h2>3. İşleme amaçları</h2>
@@ -55,7 +57,7 @@ ${contactBlock()}
 </ul>
 
 <h2>4. Hukuki sebepler ve toplama yöntemi</h2>
-<p>Kişisel verileriniz; internet sitemizdeki servis kayıt formu, telefon görüşmeleri ve WhatsApp mesajları aracılığıyla, kısmen otomatik yollarla elektronik ortamda toplanır. Verileriniz KVKK md. 5/2 kapsamında;</p>
+<p>Kişisel verileriniz; internet sitemizdeki servis kayıt formu aracılığıyla hazırlanıp WhatsApp üzerinden gönderdiğiniz mesajlar, telefon görüşmeleri ve doğrudan WhatsApp yazışmaları yoluyla, kısmen otomatik yollarla elektronik ortamda toplanır. Verileriniz KVKK md. 5/2 kapsamında;</p>
 <ul>
   <li>(c) bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (servis talebinin alınması ve hizmetin verilmesi),</li>
   <li>(ç) veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması,</li>
@@ -66,13 +68,13 @@ ${contactBlock()}
 <h2>5. Aktarım</h2>
 <p>Kişisel verileriniz yalnızca yukarıdaki amaçlarla sınırlı olarak;</p>
 <ul>
-  <li>internet sitesinin barındırıldığı ve form gönderimlerinin saklandığı hizmet sağlayıcıya (Netlify, Inc., Amerika Birleşik Devletleri) KVKK md. 9’da öngörülen güvencelerle,</li>
+  <li>internet sitesinin barındırıldığı hizmet sağlayıcıya (site ziyaretine ait teknik kayıtlar bakımından) KVKK md. 9’da öngörülen güvencelerle,</li>
   <li>talep etmeniz halinde mevzuat gereği yetkili kamu kurum ve kuruluşlarına</li>
 </ul>
-<p>aktarılabilir. Servis talebinizi kendi tercihinizle WhatsApp üzerinden göndermeniz halinde mesajınız WhatsApp hizmet sağlayıcısının altyapısı üzerinden iletilir. Kişisel verileriniz pazarlama amacıyla üçüncü kişilerle paylaşılmaz.</p>
+<p>aktarılabilir. Servis talebiniz WhatsApp üzerinden iletildiği için mesajınız ve eklediğiniz fotoğraflar, WhatsApp hizmet sağlayıcısının (WhatsApp/Meta) altyapısı üzerinden iletilir ve bu sağlayıcının kendi gizlilik koşullarına tabidir. Servis kaydını WhatsApp yerine telefonla da iletebilirsiniz. Kişisel verileriniz pazarlama amacıyla üçüncü kişilerle paylaşılmaz.</p>
 
 <h2>6. Saklama süresi</h2>
-<p>Servis talebi kayıtları, talebin sonuçlanmasından itibaren ${fill('', 'saklama süresi, ör. 2 yıl')} süreyle; fatura ve muhasebe kayıtları ilgili mevzuatta öngörülen süre boyunca saklanır. Süre sonunda veriler silinir, yok edilir veya anonim hale getirilir.</p>
+<p>WhatsApp üzerinden iletilen servis talepleri ve yazışmalar, talebin sonuçlanmasından itibaren ${fill('', 'saklama süresi, ör. 2 yıl')} süreyle; fatura ve muhasebe kayıtları ilgili mevzuatta öngörülen süre boyunca saklanır. Süre sonunda veriler silinir, yok edilir veya anonim hale getirilir.</p>
 
 <h2>7. KVKK md. 11 kapsamındaki haklarınız</h2>
 <p>Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK md. 7 çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
@@ -90,12 +92,12 @@ ${contactBlock()}
 ${draftNotice}
 <p>Bu politika, ${site.domain} internet sitesini ziyaret ettiğinizde ve servis talebi oluşturduğunuzda bilgilerinizin nasıl ele alındığını açıklar. Kişisel verilerin işlenmesine ilişkin ayrıntılı bilgi için <a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a>’ni inceleyebilirsiniz.</p>
 <h2>Topladığımız bilgiler</h2>
-<p>Siteyi yalnızca ziyaret ettiğinizde sizden kişisel bilgi istenmez. Servis kayıt formunu doldurduğunuzda yalnızca talebinizi değerlendirmek ve sizinle iletişime geçmek için gereken bilgileri isteriz: ad soyad, telefon, ilçe ve mahalle, kombi bilgisi ve talep açıklaması.</p>
+<p>Siteyi yalnızca ziyaret ettiğinizde sizden kişisel bilgi istenmez. Servis kayıt formu; ad soyad, telefon, ilçe, mahalle, adres, kombi bilgisi, talep türü ve isteğe bağlı tarih, saat ve açıklama alanlarından oluşur. <strong>Form bu bilgileri sitemizde saklamaz ve hiçbir sunucuya göndermez;</strong> girdiğiniz bilgiler cihazınızda bir WhatsApp mesajına dönüştürülür ve yalnızca siz WhatsApp’ta mesajı gönderdiğinizde bize ulaşır.</p>
 <h2>Bilgileri nasıl koruyoruz?</h2>
 <ul>
   <li>Site yalnızca şifreli bağlantı (HTTPS) üzerinden yayınlanır.</li>
-  <li>Form gönderimleri doğrulanır; otomatik (spam) gönderimlere karşı bal küpü alanı, gönderim sıklığı sınırı ve Netlify spam filtresi uygulanır.</li>
-  <li>Form verileri yalnızca servis talebini değerlendiren kişiler tarafından görüntülenir.</li>
+  <li>Form verileri sitede veya bir veritabanında tutulmaz; seçtiğiniz fotoğraflar siteye yüklenmez.</li>
+  <li>WhatsApp üzerinden gelen talepler yalnızca servis talebini değerlendiren kişiler tarafından görüntülenir.</li>
   <li>Sitede reklam veya üçüncü taraf izleme kodu bulunmaz.</li>
 </ul>
 <h2>Analitik</h2>
