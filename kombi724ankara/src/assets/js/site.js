@@ -556,5 +556,10 @@
     });
   });
 
+  // Alt bilgi: telefonda bağlantı grupları kapalı başlar (geniş ekranda her zaman açık)
+  if (window.matchMedia && window.matchMedia('(max-width: 699px)').matches) {
+    $$('.footer__acc').forEach(function (d) { d.removeAttribute('open'); });
+  }
+
   setupConsent();
 })();

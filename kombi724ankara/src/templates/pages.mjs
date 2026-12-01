@@ -415,6 +415,7 @@ export function districtPage(d) {
     h1: `${d.name} Kombi Servisi`,
     lead: d.intro,
     ctas: ctaTrio({ loc: 'ilce-hero', waMsg, formHref }),
+    media: serviceAreaMap({ active: d.slug, compact: true }),
     extra: html`<p class="phero__areas">${icon('pin', 'ico ico--sm')}<span>${d.neighborhoods.join(' · ')}</span></p>`,
   })}
 <div class="wrap content-grid">

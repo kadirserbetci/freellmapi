@@ -462,9 +462,12 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
 // Footer
 export const footer = () => {
   const y = new Date().getFullYear();
+  // Telefonda sütunlar açılır-kapanır başlık olur (site.js kapatır); JS yoksa ve geniş ekranda hepsi açık kalır
   const col = (title, items, label = title) => html`<nav class="footer__col" aria-label="${label}">
-      <p class="footer__title">${title}</p>
-      <ul>${items.map(([href, text]) => html`<li><a href="${href}">${text}</a></li>`)}</ul>
+      <details class="footer__acc" open>
+        <summary class="footer__title">${title}${icon('chev-d', 'ico ico--sm footer__chev')}</summary>
+        <ul>${items.map(([href, text]) => html`<li><a href="${href}">${text}</a></li>`)}</ul>
+      </details>
     </nav>`;
   return html`<footer class="site-footer">
   <div class="wrap footer__cta">
@@ -490,10 +493,7 @@ export const footer = () => {
         <li>${icon('clock')}<span>Servis talepleri: ${site.hours.label}</span></li>
       </ul>
     </div>
-    <div class="footer__col">
-      ${col('Hizmetler', [...byGroup('ana').map((s) => [`/hizmetler/${s.slug}/`, s.name]), ['/hizmetler/', 'Tüm hizmetler'], ['/servis-kaydi/', 'Servis kaydı oluştur']])}
-      ${col('Kombi markaları', [...BRANDS.map((b) => [brandPath(b.slug), b.name]), ['/markalar/', 'Tüm markalar']])}
-    </div>
+    ${col('Hizmetler', [...byGroup('ana').map((s) => [`/hizmetler/${s.slug}/`, s.name]), ['/hizmetler/', 'Tüm hizmetler'], ['/servis-kaydi/', 'Servis kaydı oluştur']])}
     ${col('Teknik Bilgi Merkezi', KB_MENU.map(([href, text]) => [href, text]))}
     ${col('Blog', [['/blog/', 'Tüm yazılar'], ...blogCategories.map((c) => [`/blog/kategori/${c.slug}/`, c.name])], 'Blog kategorileri')}
     <div class="footer__col">
@@ -501,6 +501,10 @@ export const footer = () => {
       ${col('Kurumsal', [['/hakkimizda/', 'Hakkımızda'], ['/iletisim/', 'İletişim'], ['/sss/', 'Sıkça sorulan sorular'], ['/gorsel-kaynaklari/', 'Görsel kaynakları']])}
     </div>
   </div>
+  <nav class="wrap footer__brands" aria-label="Hizmet verdiğimiz kombi markaları">
+    <p class="footer__brands-title">Hizmet verdiğimiz markalar</p>
+    <ul>${BRANDS.map((b) => html`<li><a href="${brandPath(b.slug)}">${b.name}</a></li>`)}<li><a class="footer__brands-all" href="/markalar/">Tüm markalar</a></li></ul>
+  </nav>
   <div class="wrap footer__legal">
     <ul class="footer__legal-links">
       <li><a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a></li>
@@ -555,13 +559,19 @@ export const areaMapCss = () =>
   [...orderedDistricts.map((d) => [d.slug, areaPos(d.geo)]), [SHOP, areaPos([site.geo.lat, site.geo.lng])]]
     .map(([k, p]) => `.areamap__pin--${k}{left:${p.x}%;top:${p.y}%}`).join('');
 
-export const serviceAreaMap = () => html`<figure class="areamap">
+export const serviceAreaMap = ({ active, compact = false } = {}) => {
+  const act = orderedDistricts.find((d) => d.slug === active);
+  const alt = act
+    ? `${act.name} ilçesinin Ankara’daki konumunu ve Kombi 7/24 Ankara’nın Keçiören Osmangazi’deki merkezini gösteren harita`
+    : 'Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçeyi ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası';
+  return html`<figure class="areamap${act ? ' areamap--focus' : ''}${compact ? ' areamap--compact' : ''}">
   <div class="areamap__map">
-    <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" width="${areaMeta.width}" height="${areaMeta.height}" loading="lazy" decoding="async" alt="Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçeyi ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası">
+    <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" width="${areaMeta.width}" height="${areaMeta.height}" loading="${compact ? 'eager' : 'lazy'}" decoding="async" alt="${alt}">
     <ul class="areamap__pins">
-      ${orderedDistricts.map((d) => html`<li class="areamap__pin areamap__pin--${d.slug}${LABEL_LEFT.has(d.slug) ? ' areamap__pin--left' : ''}"><a href="/bolgeler/${d.path}/"><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">${d.name}<span class="sr-only"> kombi servisi</span></span></a></li>`)}
+      ${orderedDistricts.map((d) => html`<li class="areamap__pin areamap__pin--${d.slug}${LABEL_LEFT.has(d.slug) ? ' areamap__pin--left' : ''}${d.slug === active ? ' areamap__pin--active' : ''}"><a href="/bolgeler/${d.path}/"${d.slug === active ? ' aria-current="page"' : ''}><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">${d.name}<span class="sr-only"> kombi servisi</span></span></a></li>`)}
       <li class="areamap__pin areamap__pin--${SHOP} areamap__pin--home"><a href="/iletisim/"><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">Merkezimiz</span></a></li>
     </ul>
   </div>
-  <figcaption class="areamap__cap">${icon('pin', 'ico ico--sm')}<span>Noktalar ilçe merkezlerini gösterir; her ilçenin tüm mahallelerine hizmet veriyoruz. Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar.</span></figcaption>
+  <figcaption class="areamap__cap">${icon('pin', 'ico ico--sm')}<span>${compact ? '' : 'Noktalar ilçe merkezlerini gösterir; her ilçenin tüm mahallelerine hizmet veriyoruz. '}Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar.</span></figcaption>
 </figure>`;
+};
