@@ -72,6 +72,22 @@ node scripts/duzenlemeleri-uygula.mjs duzenlemeler.json --yaz  # sonra uygula
 
 Kaynakta bulunamayan yazılar raporda “ELLE YAPILACAK” olarak listelenir. Fotoğraflar önizlemenin dosya deposundan indirilip `src/images-src/` altına konur ve `python3 scripts/images.py` çalıştırılır.
 
+### Görselleri Gemini ile üretme
+
+`scripts/gorsel-uret.mjs`, `content/gorsel-plani.json` dosyasındaki 59 görseli Google Gemini ile üretir ve `src/images-src/ai/<klasör>/<ad>.png` olarak kaydeder. İstemlerin okunabilir listesi `docs/gemini-gorsel-istemleri.md` dosyasındadır.
+
+```bash
+# macOS / Linux
+export GEMINI_API_KEY=...            # aistudio.google.com/apikey
+node scripts/gorsel-uret.mjs --sadece hero      # önce tek görselle deneyin
+node scripts/gorsel-uret.mjs                     # hepsi (var olanlar atlanır)
+node scripts/gorsel-uret.mjs --yeniden kombi-parcalari/kombi-manometre   # beğenilmeyeni yeniden üret
+```
+
+Windows PowerShell: `$env:GEMINI_API_KEY="..."; node scripts\gorsel-uret.mjs`
+
+Anahtar yalnızca kendi bilgisayarınızdaki ortam değişkeninde durur; depoya veya sohbete yazmayın. Görsel modelleri için Google hesabında faturalandırma gerekebilir. Üretilen görselleri kontrol edip `git add src/images-src/ai && git commit && git push` ile gönderin.
+
 ## Servis kayıt formu nasıl çalışır?
 
 Form, orijinal sitedeki formun alanlarını ve “WhatsApp ile Gönder” davranışını korur. Eklenen alanlar: mahalle, kombi modeli, tercih edilen tarih ve saat, fotoğraf ve KVKK onayı. Tarayıcı formu doğrular ve `wa.me/905357212190` adresinde “Yeni Servis Talebi” mesajını hazırlar. **Veriler hiçbir sunucuya gönderilmez ve saklanmaz.** WhatsApp bağlantısı dosya taşıyamadığı için seçilen fotoğraflar sohbete kullanıcı tarafından eklenir; destekleyen telefonlarda bunun için bir paylaşım düğmesi gösterilir.
