@@ -1,7 +1,7 @@
 ---
 title: Ankara’nın Kış Koşullarında Kombiyle Verimli Isınma Rehberi
 seoTitle: Ankara’da Kombiyle Verimli Isınma Rehberi | Kombi 7/24 Ankara
-description: Ankara’nın soğuk ve kuru kışlarında kombiyle konforlu ve verimli ısınmak için sıcaklık ayarları, termostat programı, nem, balkondaki kombiler, yoğuşma gideri ve tesisat önerileri.
+description: Ankara’nın soğuk ve kuru kışlarında kombiyle verimli ısınma: sıcaklık ayarları, termostat programı, nem, balkondaki kombiler ve yoğuşma gideri önerileri.
 date: 2026-11-28
 updated: 2026-12-01
 featured: true

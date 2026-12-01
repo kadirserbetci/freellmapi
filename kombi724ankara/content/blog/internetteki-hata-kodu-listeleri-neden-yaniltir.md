@@ -1,7 +1,7 @@
 ---
 title: İnternetteki Kombi Hata Kodu Listeleri Neden Yanıltabilir?
 seoTitle: Kombi Hata Kodu Listeleri Neden Yanıltır? | Kombi 7/24 Ankara
-description: Aynı kodun farklı modellerde farklı anlam taşıması, kaynağı belirsiz listeler ve yanlış yönlendirmeler. Bir hata kodu tablosunun güvenilir olup olmadığını anlamak için 5 ölçüt.
+description: Aynı kod farklı modellerde farklı anlam taşıyabilir. Bir hata kodu tablosunun güvenilir olup olmadığını anlamak için 5 ölçüt.
 date: 2026-10-01
 updated: 2026-12-01
 category: kombi-hata-kodlari

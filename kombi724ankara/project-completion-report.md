@@ -10,14 +10,16 @@
 
 | Alan | Sonuç |
 | --- | --- |
-| Toplam sayfa | **256 HTML sayfa** (254’ü sitemap’te; 404 ve arama sayfası hariç) |
-| Hizmet sayfaları | 13 (6 ana hizmet + 5 belirtiye göre + 2 diğer) |
+| Toplam sayfa | **256 HTML sayfa** (253’ü sitemap’te; 404, arama ve yönetim sayfaları hariç) |
+| Hizmet sayfaları | 6 ana hizmet (v3’te sadeleştirildi; kaldırılan adresler 301 ile yönlendiriliyor) |
+| Marka sayfaları | 12 marka servis sayfası + `/markalar/`; üreticilerin resmî logoları, “yetkili servis değildir” notuyla |
+| İlçe sayfaları | 9 ilçe; semt notları ve aranabilir 490 mahalle (mahalleye tıklayınca servis kaydı ön doldurulur) |
 | Teknik Bilgi Merkezi | 148 makale, 10 kategori, 62 terimlik sözlük, özgün kombi kesit şeması (124 şema dosyası) |
-| Hata kodu kütüphanesi | 16 marka sayfası; 5 markada üretici belgesinden doğrulanmış **154 kod** |
+| Hata kodu kütüphanesi | 12 markanın tamamında üretici belgesinden doğrulanmış **332 kod** |
 | Blog | 30 yazı, 12 kategori, kategori sayfaları, sayfalama, arama |
 | İçerik takvimi | 143 konu (`content/editorial-calendar.md`) |
 | Servis kaydı | Orijinal formun yapısında, **yalnızca WhatsApp** ile gönderim + mahalle, model, tarih/saat, fotoğraf, KVKK |
-| Görseller | 47 fotoğraf (5 işletme + 42 Creative Commons), AVIF + WebP, lisans kaydı ve atıf sayfası |
+| Görseller | Google Gemini ile üretilen görseller + işletme fotoğrafları (stok fotoğraf yok); özgün blog kapakları; OpenStreetMap statik konum haritası |
 | Testler | Statik denetim: 33.000+ iç bağlantı, 0 hata · Tarayıcı testleri: 21/21 geçti |
 | Lighthouse | Masaüstü 4×100; mobil performans 94–100, erişilebilirlik/en iyi uygulamalar/SEO 100 |
 
@@ -54,7 +56,7 @@
 - **Logo:** Lacivert karo içinde basınç göstergesi yayı ve alev/su damlası simgesi; “KOMBİ 7/24 · ANKARA · Profesyonel Teknik Servis” kelime markası.
 - **Sürümler:** yatay, kompakt, dikey, sembol, favicon, uygulama simgesi, açık/koyu, sosyal profil (1080×1080), sosyal kapak (1640×624), paylaşım görseli (1200×630). SVG’ler `public/brand/`, PNG’ler `public/brand/png/`.
 - **Belgeler:** `design/brand-guidelines.md`, `design/logo-usage.md`, `design/design-system.md`, `design/responsive-guidelines.md`.
-- **Kurallar:** “Özel teknik servis” ifadesi **hiçbir yerde** yok (otomatik testle denetlenir). Yetkili servis iddiası, üretici logosu ve sertifikası yok. Marka adları yalnızca cihazı tanımlamak için kullanılır ve sayfalarda “yetkili servis değildir” notu yer alır.
+- **Kurallar:** “Özel teknik servis” ifadesi **hiçbir yerde** yok (otomatik testle denetlenir). Yetkili servis iddiası ve sertifika yok. Üretici logoları işletmenin isteğiyle yalnızca cihazın markasını tanımlamak için kullanılır (kaynak: üreticilerin resmî siteleri; Bosch: Wikimedia Commons) ve logoların bulunduğu her yerde “yetkili servis değildir” notu yer alır. Bir üretici itiraz ederse logolar `src/assets/markalar/` ve `src/content/markalar.mjs` üzerinden tek yerden kaldırılabilir.
 
 ## 5. Kullanılan teknoloji
 
@@ -146,11 +148,14 @@ E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel, Alarko, Warmhaus, Daikin,
 
 ## 11. Görsel kaynakları
 
-- **İşletme fotoğrafları (5):** Mevcut siteden; ana hizmet sayfalarında kullanıldı.
-- **Creative Commons fotoğraflar (42):** Openverse üzerinden. Yalnızca CC BY / CC BY-SA lisanslılar kullanıldı; NC ve ND lisanslar elendi. Üretici logosu belirgin olanlar elendi; küçük logolar rötuşla kaldırıldı veya kırpıldı.
-- **Atıf:** Her lisanslı fotoğrafın altında yazar ve lisans bilgisi var; tam liste `/gorsel-kaynaklari/` sayfasında ve `research/gorsel-kaynaklari.md` dosyasında.
-- **Kullanılmayan kaynaklar:** Rakip ve üretici sitelerinin fotoğrafları, telif ve marka hakları nedeniyle **kullanılmadı**.
-- **Teknik şemalar:** Bu proje için özgün olarak çizildi (SVG). Fotoğrafı bulunmayan parçalarda yanıltıcı fotoğraf yerine vurgulu şema kullanıldı.
+- **Gemini görselleri:** Türkiye tipi kombi ve servis sahneleri Google Gemini ile üretildi; görsellerde yazı ve logo yok. Hedefleri `src/content/ai-gorseller.json`, istemleri `docs/gemini-gorsel-istemleri.md` dosyasında.
+- **İşletme fotoğrafları:** Mevcut siteden alındı.
+- **Stok fotoğraflar:** v3 kararıyla Creative Commons fotoğrafları **kullanılmıyor**. Testler bunu denetliyor.
+- **Blog kapakları:** Kendi görseli olmayan yazılar için yazıya özel, özgün SVG kapak tasarımı kullanılıyor (`src/templates/kapak.mjs`).
+- **Marka logoları:** Üreticilerin resmî sitelerinden alındı (Bosch: Wikimedia Commons). Yalnızca marka tanımlama amacıyla kullanılıyor.
+- **Konum haritası:** © OpenStreetMap katkıda bulunanlar (ODbL).
+- **Teknik şemalar:** Bu proje için özgün olarak çizildi (SVG).
+- **Atıf:** Tüm kaynaklar `/gorsel-kaynaklari/` sayfasında listeleniyor.
 
 ## 12. SEO çalışmaları
 
@@ -248,9 +253,9 @@ Denetlenen noktalar:
 | KVKK ve yasal metinler | Taslak. Ticari unvan, e-posta, KEP ve saklama süresi “işletme tarafından doldurulacak” olarak işaretli; hukuki gözden geçirme gerekli. |
 | E-posta adresi | Mevcut sitede yayımlanmıyordu; sitede gösterilmiyor. |
 | Müşteri yorumları ve puan | Gerçek yorum verisi olmadığı için yorum veya puan **gösterilmiyor**; yalnızca Google profil bağlantısı var. |
-| 11 markanın hata kodları | Doğrulanmış kaynak bulunamadı; kod listesi yayımlanmadı. |
+| Hata kodları | 12 markanın tamamı üretici belgelerinden doğrulandı (v3). |
 | Google İşletme Profili | Profil adı “… BEYAZ EŞYA TEKNİK SERVİSİ” içeriyor. Site adıyla uyumlu hale getirilmesi önerilir; işletme sahibinin yapması gerekir. |
-| Harita | Gömülü harita yok (gizlilik ve CSP). Doğrulanmış konuma Google Haritalar ve yol tarifi bağlantıları var. |
+| Harita | Google Haritalar doğrudan gömülü (CSP `frame-src https://www.google.com`); altında OpenStreetMap statik haritası. Google Haritalar ve yol tarifi bağlantıları da var. |
 | Canlı yayın | **Yapılmadı.** Onay ve erişim gerekiyor. |
 
 ## 16. Gerekli kullanıcı erişimleri ve bilgiler
@@ -272,3 +277,18 @@ Ayrıntılı liste: `docs/gecis-plani.md`.
 4. Yasal metin bilgilerinin girilmesi ve onay.
 5. Canlıya alma; ilk 30 dakika kontrolleri; Search Console’a sitemap gönderimi.
 6. Sorun olursa Netlify’da önceki dağıtıma tek tıkla geri dönüş.
+
+## 18. v3 güncellemeleri (Aralık 2026)
+
+Ayrıntılı liste: `docs/v3-kalan-isler.md`.
+
+- **Markalar:** 12 marka listesi ve 12 markanın tamamında doğrulanmış hata kodları.
+- **Logolar ve marka sayfaları:** Ana sayfada kayan marka şeridi; hata kodu sayfaları, rehberler, hizmet ve ilçe sayfalarında logolar.
+- **İlçeler:** Semt notları ve mahalle listeleri.
+- **Harita:** Gömülü konum haritası.
+- **Görsel düzen:** Hareket sistemi (sayfa geçişleri, kaydırınca beliren bölümler). Özgün blog kapakları.
+- **Blog denetimi:** Her yazıda en az 2 SSS, hizmet ve bilgi merkezi bağlantısı ve servis çağrısı; otomatik testle denetleniyor.
+- **Bekleyenler:**
+  - Ana sayfaya özel Gemini görseli
+  - 6 parça görseli
+  - Canlıya geçiş onayı

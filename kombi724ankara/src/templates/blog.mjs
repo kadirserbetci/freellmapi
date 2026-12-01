@@ -1,4 +1,5 @@
 // Blog (Kombi Rehberi) şablonları: liste + öne çıkan yazı, kategori sayfaları, sayfalama ve yazı sayfası.
+import { coverArt } from './kapak.mjs';
 import { site } from '../config.mjs';
 import { serviceBySlug } from '../content/services.mjs';
 import { esc, html, stripTags, trDate } from '../lib/html.mjs';
@@ -74,7 +75,7 @@ const pager = (base, pageNo, total) => {
 const featuredCard = (p) => {
   const cat = blogCategoryBySlug[p.category];
   return html`<article class="feat-post">
-    <a class="feat-post__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${img(p.cover || 'kombi-modern-duvar', '', { loading: 'eager', sizes: '(min-width: 1000px) 640px, 92vw' })}</a>
+    <a class="feat-post__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${p.cover ? img(p.cover, '', { loading: 'eager', sizes: '(min-width: 1000px) 640px, 92vw' }) : coverArt(p, { uid: 'f' })}</a>
     <div class="feat-post__body">
       <p class="eyebrow">Öne çıkan · ${cat ? esc(cat.name) : ''}</p>
       <h2 class="feat-post__title"><a href="/blog/${p.slug}/">${esc(p.title)}</a></h2>
@@ -165,8 +166,8 @@ export function blogPost(p, all) {
   ].filter((x, i, arr) => x.slug !== p.slug && arr.indexOf(x) === i).slice(0, 3);
   const credit = creditByImage[p.cover];
   const toc = [...p.headings, ...(p.faq.length ? [{ id: 'sss', text: 'Sık sorulan sorular' }] : []), { id: 'kaynakca', text: 'Kaynakça' }];
-  const media = p.cover ? html`<figure class="phero__fig">${img(p.cover, p.coverAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${
-    credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${p.cover}">${esc(credit.license)}</a></figcaption>` : ''}</figure>` : '';
+  const media = !p.cover ? html`<figure class="phero__fig phero__fig--art">${coverArt(p, { label: `${p.title} – yazı kapağı`, uid: 'h' })}</figure>` : html`<figure class="phero__fig">${img(p.cover, p.coverAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${
+    credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${p.cover}">${esc(credit.license)}</a></figcaption>` : ''}</figure>`;
   const body = html`${pageHero({
     crumbs,
     h1: esc(p.title),

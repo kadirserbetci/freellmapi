@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 import { site, districtOrder } from './config.mjs';
 import { aiFor, aiImages } from './content/ai-hedefler.mjs';
-import { isCC, blogFallback, CC_IMAGES } from './content/gorsel-politika.mjs';
+import { isCC, CC_IMAGES } from './content/gorsel-politika.mjs';
 import { services } from './content/services.mjs';
 import { districts, districtBySlug } from './content/districts.mjs';
 import { legalPages } from './content/pages.mjs';
@@ -132,7 +132,8 @@ const posts = readdirSync(blogDir)
 for (const p of posts) {
   const g = aiFor('blog:' + p.slug);
   if (g) { p.cover = g.name; p.coverAlt = g.title; }
-  else if (isCC(p.cover) || !p.cover) { p.cover = blogFallback(p.category); p.coverAlt = (aiImages.find((x) => x.name === p.cover) || {}).title || p.title; }
+  // Kendi görseli olmayan yazılar aynı fotoğrafları tekrar etmesin: yazıya özel özgün kapak tasarımı (src/templates/kapak.mjs)
+  else if (isCC(p.cover) || !p.cover) { p.cover = undefined; p.coverArt = true; }
 }
 
 // İçerik yönetiminden gelen SEO üzerine yazmaları (content/seo.json)

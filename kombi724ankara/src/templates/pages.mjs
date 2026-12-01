@@ -1,4 +1,5 @@
 import { aiImages, aiFor } from '../content/ai-hedefler.mjs';
+import { coverArt } from './kapak.mjs';
 // Sayfa şablonları.
 import { site } from '../config.mjs';
 import { services, serviceBySlug, formServiceOptions, formDistricts } from '../content/services.mjs';
@@ -12,7 +13,7 @@ import { icon, gaugeSvg, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
-import { brandLogoWall, allBrandsNote, DISCLAIMER as BRAND_DISCLAIMER } from './markalar.mjs';
+import { brandLogoWall, brandLogoMarquee, brandLogoRow, allBrandsNote, DISCLAIMER as BRAND_DISCLAIMER } from './markalar.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -20,7 +21,7 @@ import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   const cat = blogCategoryBySlug[p.category];
   return html`<li><article class="post-card">
-    <a class="post-card__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${img(p.cover || 'kombi-modern-duvar', '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw', loading: eager ? 'eager' : 'lazy' })}</a>
+    <a class="post-card__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${p.cover ? img(p.cover, '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw', loading: eager ? 'eager' : 'lazy' }) : coverArt(p)}</a>
     <div class="post-card__body">
       ${cat ? html`<p class="post-card__cat"><a href="/blog/kategori/${cat.slug}/">${esc(cat.name)}</a></p>` : ''}
       <h${headingLevel} class="post-card__title"><a href="/blog/${p.slug}/">${esc(p.title)}</a></h${headingLevel}>
@@ -118,6 +119,7 @@ export function homePage(posts = []) {
 </section>
 
 ${trustStrip()}
+${brandLogoMarquee()}
 
 ${section({
   id: 'hizmetler',
@@ -202,7 +204,7 @@ ${section({
 ${section({
   id: 'hata-kodlari',
   cls: 'section--alt',
-  title: 'Hizmet verdiğimiz kombi markaları',
+  title: 'Markanıza göre servis ve hata kodları',
   intro: 'Aşağıdaki markalar dahil tüm marka kombilere bakım, onarım ve arıza tespiti hizmeti veriyoruz. Markanıza tıklayın; o markanın servis sayfasını ve doğrulanmış hata kodlarını görün.',
   body: html`${brandLogoWall()}${allBrandsNote()}<p class="brandwall__note">${BRAND_DISCLAIMER}</p><p class="center-link"><a class="link-strong" href="/markalar/">Tüm kombi markaları${icon('chev-r', 'ico ico--sm')}</a> · <a class="link-strong" href="/kombi-hata-kodlari/">Tüm hata kodu sayfaları${icon('chev-r', 'ico ico--sm')}</a></p>`,
 })}
@@ -332,6 +334,11 @@ ${section({
   )}</ul>`,
 })}
 ${section({
+  title: `${s.name}: hizmet verdiğimiz markalar`,
+  headId: 'markalar',
+  body: brandLogoRow(),
+})}
+${section({
   title: `${s.name} hizmet bölgeleri`,
   headId: 'bolgeler-baslik',
   intro: 'Bu hizmeti aşağıdaki ilçelerin tamamında veriyoruz.',
@@ -428,6 +435,12 @@ export function districtPage(d) {
   </article>
   <div class="content-grid__side">${sideCard({ waMsg, formHref, loc: 'ilce-yan' })}</div>
 </div>
+${section({
+  cls: 'section--alt',
+  title: `${d.locative} hizmet verdiğimiz markalar`,
+  headId: 'markalar',
+  body: brandLogoRow(),
+})}
 ${mahalleler[d.slug] ? section({
   title: `${d.name} mahalleleri`,
   headId: 'mahalleler',

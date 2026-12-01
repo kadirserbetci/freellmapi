@@ -1,7 +1,7 @@
 ---
 title: Kombi Parçası Değişirken Nelere Dikkat Edilmeli?
 seoTitle: Kombi Parça Değişiminde Dikkat Edilecekler | Kombi 7/24 Ankara
-description: Kombide parça değişimi öncesi doğru tespit, uyumlu parça seçimi, ücretin önceden bildirilmesi, eski parçanın gösterilmesi ve değişim sonrası test. Tüketici için kontrol listesi.
+description: Kombide parça değişimi öncesi doğru tespit, uyumlu parça, ücretin önceden bildirilmesi, eski parçanın gösterilmesi ve test: tüketici kontrol listesi.
 date: 2026-10-28
 updated: 2026-12-01
 category: kombi-parcalari

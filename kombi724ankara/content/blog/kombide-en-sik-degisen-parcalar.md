@@ -1,7 +1,7 @@
 ---
 title: Kombide En Sık Değişen Parçalar ve Nedenleri
 seoTitle: Kombide En Sık Değişen Parçalar | Kombi 7/24 Ankara
-description: Kombilerde en sık değişen parçalar: ateşleme elektrodu, sensörler, pompa, üç yollu vana, genleşme tankı, plakalı eşanjör ve kart. Neden yıprandıkları ve ömürlerini uzatmanın yolları.
+description: Kombide en sık değişen parçalar: ateşleme elektrodu, sensörler, pompa, üç yollu vana, genleşme tankı, plakalı eşanjör ve kart. Neden yıpranırlar?
 date: 2026-11-11
 updated: 2026-12-01
 category: kombi-parcalari

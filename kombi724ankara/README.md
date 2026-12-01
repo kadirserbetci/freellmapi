@@ -14,7 +14,7 @@ src/config.mjs              İşletme bilgileri (telefon, adres, saatler, GA4 / 
 src/content/                Hizmetler (services.mjs, services-new.mjs), ilçeler, SSS, yasal metinler, görsel atıfları
 src/templates/              Sayfa şablonları: pages (genel), kb (bilgi merkezi, hata kodları), blog, components, diagram (kesit şeması)
 src/assets/                 CSS, JS, fontlar (Archivo, OFL), işlenmiş fotoğraflar (AVIF/WebP), marka dosyaları
-src/images-src/             Fotoğraf kaynakları: işletme fotoğrafları ve cc/ altında lisanslı fotoğraflar
+src/images-src/             Fotoğraf kaynakları: işletme fotoğrafları ve ai/ altında Gemini görselleri (cc/ stok fotoğrafları kullanılmıyor)
 content/                    Bilgi merkezi içerikleri (parçalar, arızalar, çalışma sistemi, kullanım, petek, bakım, enerji,
                             marka rehberleri, sözlük), hata kodları, blog yazıları (blog/*.md), içerik takvimi, seo.json
 research/                   Rakip, üretici, SEO, görsel ve teknik kaynak araştırmaları
@@ -35,7 +35,7 @@ node src/build.mjs                  # dist/ klasörünü üretir
 node src/build.mjs --preview        # preview/ (göreli bağlantılı önizleme)
 node scripts/serve.mjs 8888         # Netlify benzeri yerel sunucu (yönlendirmeler + gzip): http://localhost:8888
 node tests/check.mjs                # bağlantı/çapa, SEO, içerik kuralları, iletişim numaraları, form, sitemap
-node tests/e2e.mjs                  # tarayıcı testleri (Playwright): 254 sayfa x telefon/masaüstü + iPad, form, arama
+node tests/e2e.mjs                  # tarayıcı testleri (Playwright): tüm sayfalar x telefon/masaüstü + iPad, form, arama
 node scripts/editorial-calendar.mjs # content/editorial-calendar.md dosyasını yeniden üretir
 python3 scripts/images.py           # fotoğrafları kırpar ve AVIF/WebP üretir (Pillow)
 python3 research/tools/credits.py   # görsel lisans kaydını (research/gorsel-kaynaklari.md, credits.json) üretir
@@ -87,6 +87,27 @@ node scripts/gorsel-uret.mjs --yeniden kombi-parcalari/kombi-manometre   # beğe
 Windows PowerShell: `$env:GEMINI_API_KEY="..."; node scripts\gorsel-uret.mjs`
 
 Anahtar yalnızca kendi bilgisayarınızdaki ortam değişkeninde durur; depoya veya sohbete yazmayın. Görsel modelleri için Google hesabında faturalandırma gerekebilir. Üretilen görselleri kontrol edip `git add src/images-src/ai && git commit && git push` ile gönderin.
+
+## Marka sayfaları ve logolar
+
+- **Marka listesi:** Tek kaynak `src/content/markalar.mjs` (ad, adres, logo dosyası ve ölçüleri). Form, hata kodları, rehberler ve marka sayfaları buradan beslenir.
+- **Logolar:** `src/assets/markalar/` altındadır; derlemede `images/markalar/` klasörüne kopyalanır. Üreticilerin resmî sitelerinden alınmıştır (Bosch: Wikimedia Commons).
+- **Şablonlar:** `src/templates/markalar.mjs`. İçindekiler:
+  - `/markalar/` ve `/markalar/<marka>-kombi-servisi/` sayfaları
+  - Ana sayfa kayan şeridi (`brandLogoMarquee`)
+  - Logo satırı (`brandLogoRow`)
+  - Hata kodu ve rehber sayfalarındaki logo kartı (`brandSideCard`)
+- **Logoları kaldırmak:** Bir üretici itiraz ederse logo dosyası silinir ve `logo` alanı kaldırılır.
+
+## İlçe semt ve mahalle verisi
+
+- **Mahalleler:** `src/content/mahalleler.mjs`. Türkçe Vikipedi'deki ilçe maddelerinden derlendi; sanayi (OSB) mahalleleri dahil değil. Resmî liste için e-Devlet / ADNKS esas alınır.
+- **Semt notları:** `src/content/semtler.mjs`. Doğrulanamayan sayı veya iddia yazılmaz.
+- **Servis kaydı ön doldurma:** Mahalle bağlantısı formu `?ilce=…&mahalle=…` ile açar. Marka sayfaları `?marka=…` kullanır.
+
+## Blog kapakları
+
+Kendi Gemini görseli olmayan yazılarda `src/templates/kapak.mjs` yazıya özel bir SVG kapak çizer: kategori rengi, simge, başlık ve çizgisel kombi deseni. Bir yazıya fotoğraf bağlamak için `src/content/ai-gorseller.json` içinde `blog:<slug>` hedefi eklenir.
 
 ## Servis kayıt formu nasıl çalışır?
 

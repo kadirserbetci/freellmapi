@@ -53,3 +53,14 @@ Bazı üreticiler, garantinin devamı için yıllık bakımın kendi yetkili ser
 - Bakım yılda bir kez yapılmalı, en uygun zaman Eylül–Ekim aylarıdır.
 - Arıza belirtisi, basınç kaybı veya bilinmeyen bakım geçmişi varsa yıl dolmadan kontrol yaptırın.
 - Garanti kapsamındaki cihazlarda üreticinin bakım şartlarını kontrol edin.
+
+## Sık sorulan sorular
+
+### Yeni kombi de her yıl bakım ister mi?
+Evet. Yeni kombilerde de bir ısıtma sezonu boyunca yanma odasında kurum, eşanjörde kireç birikir. Ayrıca bazı üreticiler garantinin devamı için yıllık bakımı şart koşar; garanti belgenizdeki bakım şartlarını kontrol edin.
+
+### Yaz aylarında bakım yaptırmak mantıklı mı?
+Evet. Yaz aylarında kombi yalnızca sıcak su için çalıştığından bakım sırasında evin ısınmadan kalması gibi bir sorun yaşanmaz; kış öncesi yoğunluktan önce planlama da kolaylaşır.
+
+### Kombinin son bakım tarihini bilmiyorsam ne yapmalıyım?
+Yeni taşındığınız evde kombinin bakım geçmişi bilinmiyorsa bir sonraki yılı beklemeden kontrol yaptırmanız önerilir. Böylece genleşme tankı ön basıncı, elektrotlar ve emniyet elemanları baştan kontrol edilmiş olur.

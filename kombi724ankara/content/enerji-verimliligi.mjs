@@ -4,7 +4,7 @@ export const energy = [
   {
     slug: 'kombi-dogal-gaz-tuketimi-nasil-azaltilir',
     title: 'Kombi doğal gaz tüketimi nasıl azaltılır?',
-    desc: 'Kombi doğal gaz tüketimini azaltmanın teknik yolları: sıcaklık ayarları, oda termostatı, termostatik vana, bakım, tesisat temizliği, havalandırma ve yalıtım; öncelik sırasıyla.',
+    desc: 'Kombi doğal gaz tüketimini azaltmanın yolları öncelik sırasıyla: sıcaklık ayarları, oda termostatı, termostatik vana, bakım, tesisat temizliği ve yalıtım.',
     image: 'isinma-maliyeti', imageAlt: 'Petek üzerinde banknotlar: ısınma maliyeti',
     service: 'kombi-bakimi',
     related: ['enerji-verimliligi/oda-termostati-tuketimi-nasil-etkiler', 'enerji-verimliligi/termostatik-vana-ile-oda-bazli-isitma', 'kombi-kullanimi/kombi-ekonomik-nasil-kullanilir'],

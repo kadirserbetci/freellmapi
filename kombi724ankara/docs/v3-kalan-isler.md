@@ -2,70 +2,66 @@
 
 Son güncelleme: 2026-12-01
 
-## Tamamlandı (Faz A, commit 853120f)
+## Tamamlandı
 
-### Markalar
-- Tek merkezi marka listesi kuruldu: `src/content/markalar.mjs`.
-- Listedeki 12 marka: Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel, Alarko.
-- Bu listeyi kullanan yerler: servis formu, hata kodları, marka rehberleri ve metinler.
-- Beko, Immergas, Daikin ve Warmhaus her yerden kaldırıldı. Eski adresleri 301 ile yönlendiriliyor.
-
-### Hizmetler
-- Hizmetler 6 ana hizmete indirildi: Kombi Tamiri, Kombi Bakımı, Kombi Revizyonu, Kombi Anakart Tamiri, Petek Temizliği ve Kombi Arıza Tespiti.
-- Kombi Arıza Tespiti'nin adresi `/hizmetler/kombi-ariza-tespiti/` oldu.
-- Kaldırılan sayfalar 301 ile yönlendiriliyor:
-  - Kalorifer tesisatı → petek temizliği
-  - Parça değişimi ve acil servis → kombi tamiri
-  - Belirti sayfaları → bilgi merkezindeki arıza sayfaları
-
-### Görünüm ve metin
-- Hero'da yalnızca "7/24 SERVİS TALEBİ" butonu var ve servis kaydına gidiyor.
-- "Gece, hafta sonu, bayram dahil" ifadesi kaldırıldı.
-- Başlıklar, menü ve butonlar büyük harf. Paragraflar, SSS soruları ve tablolar normal yazımda kalıyor.
-
-### Testler
-- `tests/check.mjs` dosyasına v3 kontrolleri eklendi:
-  - Yasak markalar ve ifadeler
-  - Formdaki marka listesinin merkezi listeyle aynı olması
-  - 6 hizmet sayfası
-  - 7/24 butonu
-- `tests/e2e.mjs`: 21 testin tamamı geçti (240 sayfa, telefon ve masaüstü).
-
-## Kalan işler
-
-### Faz B: 7 markanın hata kodları (kısmen tamamlandı)
-
-Yalnızca üretici belgelerinden doğrulanan kodlar eklendi:
+### Markalar ve hata kodları
+- Merkezi marka listesi: `src/content/markalar.mjs` (12 marka). Beko, Immergas, Daikin ve Warmhaus kaldırıldı; eski adresleri 301 ile yönlendiriliyor.
+- 12 markanın tamamında hata kodları üretici belgelerinden doğrulandı:
 
 | Marka | Kod sayısı | Kaynak |
 | --- | --- | --- |
-| Alarko | 11 | Alarko Carrier, Smart Fit 25/30/35 kılavuzu |
+| Vaillant | 36 | ecoTEC intro montaj ve bakım kılavuzu |
+| DemirDöküm | 34 | Nitromix P montaj ve bakım kılavuzu, Nitromix Ioni kullanma kılavuzu |
+| Baymak | 48 | Duotec ve Luna Avant 24 FX kullanma kılavuzları |
+| Bosch | 22 | Bosch Home Comfort Türkiye arıza kodu sayfaları |
+| Buderus | 14 | Logamax plus GB062-24 KD H V2 |
+| E.C.A. | 36 | Confeo Premix P 14–35 kW Türkçe kılavuzu |
+| Viessmann | 25 | Viessmann Türkiye Vitodens 200-W / 300-W sayfası |
+| Ariston | 34 | E-Combi ONE 24 ve 30 kW montaj ve bakım kılavuzu |
 | Protherm | 26 | Lynx Condens 24/28 kW Türkçe montaj ve bakım kılavuzu |
-| Viessmann | 25 | Viessmann Türkiye “Vitodens 200-W ve 300-W arıza kodları” sayfası |
-| Ariston | 36 | E-Combi ONE montaj ve bakım kılavuzu (Ariston One ailesi) |
+| Ferroli | 23 | BlueHelix Prima 24 C kılavuzu |
+| Airfel | 23 | Maestro Power 23/26/30/36 kW Türkçe kılavuzu |
+| Alarko | 11 | Smart Fit 25/30/35 kılavuzu |
 
-**Kalanlar:** E.C.A., Ferroli ve Airfel.
-- E.C.A.: Confeo Premix Türkçe kılavuzu `eca.com.tr` adresinde duruyor, ama bu adrese bu ortamdan erişilemiyor.
-- Airfel: Maestro kılavuzları `airfel.com` adresinde, bu adrese de erişilemiyor.
-- Ferroli: Türkiye sitesinde kombi kılavuzu yok.
-- Bu üç markanın sayfalarında kod uydurulmuyor; kılavuz rehberi gösteriliyor.
-- Kodları eklemek için ortamın ağ izinlerine `eca.com.tr` ve `airfel.com` eklenmeli.
+### Marka sayfaları ve logolar
+- `/markalar/` (logo duvarı) ve 12 marka sayfası: `/markalar/<marka>-kombi-servisi/`.
+  - Her marka sayfasında şunlar var: logo, hizmetler, sık görülen kodlar, SSS ve ilçeler.
+  - Her sayfada "yetkili servis değildir" açıklaması bulunuyor.
+- Logolar üreticilerin resmî sitelerinden alındı (Bosch: Wikimedia Commons). Dosyalar `src/assets/markalar/` altında.
+- Logoların kullanıldığı yerler:
+  - Ana sayfa: kayan marka şeridi ve marka kartları
+  - Hata kodu sayfaları ve hata kodları merkezi
+  - Marka rehberleri
+  - Hizmet ve ilçe sayfaları (kompakt logo satırı)
+  - Menü ve alt bilgi bağlantıları
 
-### Faz C: Yapay zekâ görselleri (Google Gemini/Imagen)
-Bu faz Gemini API anahtarını bekliyor.
+### Hizmetler ve görünüm
+- 6 ana hizmet var. Kaldırılan hizmetlerin adresleri 301 ile yönlendiriliyor.
+- Görünüm:
+  - "7/24 SERVİS TALEBİ" butonu
+  - Büyük harfli başlıklar; yabancı marka adları `lang="en"` ile doğru büyük harfe çevriliyor (VIESSMANN)
+  - Hareket sistemi: sayfa geçişleri, kaydırınca beliren bölümler
+- Görseller:
+  - Yalnızca Gemini ile üretilen görseller ve işletmenin kendi fotoğrafları kullanılıyor; stok fotoğraf yok.
+  - Kendi görseli olmayan blog yazıları için yazıya özel, özgün kapak tasarımı var (`src/templates/kapak.mjs`).
 
-**Anahtar nasıl eklenir:** Oturum başlığındaki bulut ortamı menüsü → Edit → Network secrets. Host `generativelanguage.googleapis.com`, Authorization: Bearer (OpenAI uyumlu uç nokta).
+### İlçeler ve konum
+- 9 ilçe sayfasında şunlar var:
+  - "Semt semt" notları (`src/content/semtler.mjs`)
+  - Aranabilir mahalle listesi (`src/content/mahalleler.mjs`, 490 mahalle, Türkçe Vikipedi)
+  - Mahalleye tıklayınca ilçe ve mahalle bilgisi dolu gelen servis kaydı
+- Konum haritası: Google Haritalar doğrudan yükleniyor. Altında OpenStreetMap'ten üretilmiş statik harita var; önizlemede ve Google yüklenene kadar bu görünür.
 
-**Yapılacaklar:**
-1. `content/gorsel-plani.json` hazırlanacak (yaklaşık 65 görsel). Kapsam: hero, 6 hizmet, 24 kombi parçası, tesisat ve baca sahneleri, 30 blog kapağı.
-2. İstemlerin ortak kuralları: Türkiye tipi duvar kombisi; yazı, logo ve etiket yok.
-3. `scripts/gorsel-uret.mjs` yazılacak. Çıktılar `src/images-src/ai/<klasör>/` altına kaydedilecek.
-4. Görseller temaslı sayfalarla (contact sheet) denetlenecek; hatalı olanlar yeniden üretilecek.
-5. `scripts/images.py` klasörlü WebP + AVIF çıktısı üretecek şekilde genişletilecek.
-6. Blog `cover` alanları ve hizmet görselleri yeni görsellere bağlanacak.
-7. `/gorsel-kaynaklari/` sayfası güncellenecek.
-8. Görsel envanteri dosyası yazılacak: `docs/gorsel-envanteri.md`.
+### Blog denetimi (Faz D)
+- `tests/check.mjs` her blog yazısını denetliyor:
+  - En az 2 SSS
+  - Hizmet sayfası bağlantısı
+  - Bilgi merkezi bağlantısı
+  - Yazı içi servis çağrısı
+- Eksik 3 yazıya SSS eklendi. Uzun açıklamalar kısaltıldı.
 
-### Faz D: Blog denetimi ve rapor
-- Her yazıda SSS, hizmet ve bilgi merkezi bağlantısı ile CTA olup olmadığı kontrol edilecek.
-- `project-completion-report.md` güncellenecek.
+## Kalan işler (kullanıcıdan beklenenler)
+- **Ana sayfa görseli:** Gemini istemi verildi. Görsel gelince `src/images-src/ai/hero/` klasörüne konacak ve `src/content/ai-gorseller.json` içinde `hero` hedefi yeni görsele taşınacak.
+- **6 parça görseli:** gaz valfi, fan motoru, hava prosestatı, NTC sensörü, akış türbini (debi sensörü sayfası dahil) ve doldurma musluğu. Hedefleri: `kb:kombi-parcalari/<slug>`.
+- **Diğer parça ve blog görselleri:** İstemler `docs/gemini-gorsel-istemleri.md` dosyasında. Görsel geldikçe yerleştirilecek.
+- **Canlıya geçiş:** Kullanıcı onayı bekleniyor (`docs/gecis-plani.md`).

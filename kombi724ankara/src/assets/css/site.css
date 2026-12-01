@@ -1248,3 +1248,51 @@ h1, h2, h3 { letter-spacing: .01em; overflow-wrap: break-word; hyphens: manual; 
 .mahalle__list a:hover, .mahalle__list a:focus-visible { border-color: var(--ember); color: var(--ember); transform: translateY(-2px); }
 .mahalle__src, .mahalle__empty { margin: 14px 0 0; color: var(--muted); font-size: .88rem; }
 .btn--wrap { white-space: normal; max-width: 100%; height: auto; min-height: 48px; text-align: left; }
+
+/* Ana sayfa: kayan marka logo şeridi */
+.brandstrip { padding: 34px 0 26px; background: #fff; border-block: 1px solid var(--line); }
+.brandstrip__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.brandstrip__title { margin: 0; font-size: clamp(1rem, 1.6vw, 1.2rem); letter-spacing: .1em; color: var(--muted); }
+.brandstrip__note { margin-top: 14px; margin-bottom: 0; color: var(--muted); font-size: .86rem; text-align: center; }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+.marquee__row { display: flex; align-items: center; gap: 14px; margin: 0; padding: 0 14px 0 0; list-style: none; }
+.marquee__item { display: grid; place-items: center; width: 190px; height: 84px; padding: 14px 22px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
+.marquee__item .brandlogo { max-height: 40px; max-width: 100%; min-height: 22px; filter: grayscale(1); opacity: .62; transition: filter .35s ease, opacity .35s ease; }
+.marquee__item:hover, .marquee__item:focus-visible { border-color: var(--ember); box-shadow: 0 12px 26px rgba(11, 37, 69, .1); transform: translateY(-2px); }
+.marquee__item:hover .brandlogo, .marquee__item:focus-visible .brandlogo { filter: none; opacity: 1; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .marquee__item { width: 150px; height: 70px; padding: 12px 16px; } .marquee__track { animation-duration: 36s; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { animation: none; }
+  .marquee__row[aria-hidden="true"] { display: none; }
+  .marquee__item .brandlogo { filter: none; opacity: 1; }
+}
+
+/* Blog: yazıya özel kapak tasarımları */
+.coverart { display: block; width: 100%; height: 100%; }
+.post-card__media .coverart, .feat-post__media .coverart { transition: transform .4s; }
+.post-card:hover .post-card__media .coverart { transform: scale(1.03); }
+.phero__fig--art .coverart { aspect-ratio: 4 / 3; height: auto; border-radius: var(--radius-l); box-shadow: 0 22px 48px rgba(11, 37, 69, .18); }
+@media (prefers-reduced-motion: reduce) { .post-card__media .coverart, .feat-post__media .coverart { transition: none; } }
+
+/* Kompakt logo satırı, küçük marka kartı ve logolu hata kodu kartları */
+.logorow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.logorow__item { display: grid; place-items: center; height: 68px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+.logorow__item .brandlogo { max-height: 32px; max-width: 100%; min-height: 18px; filter: grayscale(1); opacity: .7; transition: filter .3s ease, opacity .3s ease; }
+.logorow__item:hover, .logorow__item:focus-visible { border-color: var(--ember); box-shadow: 0 10px 24px rgba(11, 37, 69, .1); transform: translateY(-2px); }
+.logorow__item:hover .brandlogo, .logorow__item:focus-visible .brandlogo { filter: none; opacity: 1; }
+.logorow__note { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+.brandhero--sm { padding: 22px; gap: 12px; justify-items: stretch; text-align: center; }
+.brandhero--sm .brandhero__logo { min-height: 90px; }
+.brandhero--sm .btn { justify-content: center; }
+.prose > .brandhero--sm { max-width: 360px; margin: 0 0 28px; }
+.brandcard--logo { grid-template-columns: 112px minmax(0, 1fr) auto; }
+.brandcard--logo .brandcard__logo { grid-row: 1 / span 2; grid-column: 1; display: grid; place-items: center start; }
+.brandcard--logo .brandcard__logo .brandlogo { max-height: 34px; max-width: 104px; min-height: 18px; }
+.brandcard--logo strong, .brandcard--logo > span:not(.brandcard__logo) { grid-column: 2; }
+.brandcard--logo .ico { grid-column: 3; }
+@media (prefers-reduced-motion: reduce) { .logorow__item, .logorow__item .brandlogo { transition: none; } }
+.brandstrip__head .link-strong { white-space: nowrap; flex: none; }

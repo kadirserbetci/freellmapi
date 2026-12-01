@@ -183,6 +183,21 @@ const stats = {
   const ccRe = new RegExp(`/images/(${[...CC_IMAGES].join('|')})(-\\d+)?\\.(webp|avif|jpg)`);
   for (const f of files) { const m = readFileSync(f, 'utf8').match(ccRe); if (m) fail(f.replace(DIST, ''), `stok fotoğraf kullanılmış: ${m[1]}`); }
 }
+// Faz D: blog denetimi — her yazıda en az 2 SSS, hizmet ve bilgi merkezi bağlantısı, yazı içi servis çağrısı
+{
+  for (const [path, h] of pages) {
+    if (!/^\/blog\/[^/]+\/$/.test(path) || path.startsWith('/blog/kategori/') || path.startsWith('/blog/sayfa/')) continue;
+    const start = h.indexOf('<article class="prose blog-article">');
+    if (start < 0) continue;
+    const endCands = [h.indexOf('id="ilgili-yazilar"', start), h.indexOf('<footer', start)].filter((i) => i > 0);
+    const region = h.slice(start, Math.min(...endCands));
+    const faqN = (region.match(/class="faq__item"/g) || []).length;
+    if (faqN < 2) fail(path, `blog yazısında ${faqN} SSS var (en az 2 olmalı)`);
+    if (!region.includes('href="/hizmetler/')) fail(path, 'blog yazısında hizmet sayfası bağlantısı yok');
+    if (!region.includes('href="/kombi-teknik-bilgi-merkezi/')) fail(path, 'blog yazısında bilgi merkezi bağlantısı yok');
+    if (!region.includes('class="kb-cta"')) fail(path, 'blog yazısında servis çağrısı (CTA) yok');
+  }
+}
 console.log('Sayılar:', JSON.stringify(stats, null, 1));
 if (warn.length) console.log(`\nUyarılar (${warn.length}):\n` + warn.slice(0, 40).join('\n') + (warn.length > 40 ? `\n… +${warn.length - 40}` : ''));
 if (errors.length) {

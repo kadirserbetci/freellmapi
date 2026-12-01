@@ -52,3 +52,14 @@ Bu durumlarda [servis kaydı](/servis-kaydi/) oluşturarak kontrol isteyebilirsi
 ## Güvenlik notu
 
 Gaz kokusu alırsanız kombiyi çalıştırmayın, elektrik anahtarlarına dokunmayın, gaz vanasını kapatın, ortamı havalandırın ve 187 Doğal Gaz Acil hattını arayın.
+
+## Sık sorulan sorular
+
+### Kış öncesi kontrolleri kendim yapabilir miyim?
+Kapağı açmayı gerektirmeyen kontrolleri yapabilirsiniz: kombi soğukken basıncı okumak, ısıtmayı birkaç saat deneyip petekleri kontrol etmek, petek vanalarını açmak, termostat pillerini değiştirmek ve yoğuşma hortumunun tıkalı olmadığına bakmak. Yanma odası, fan ve elektrot kontrolleri servis bakımının parçasıdır.
+
+### Bakımı ısıtma sezonu başladıktan sonra yaptırırsam ne olur?
+Bakım sezon içinde de yapılabilir; ancak kış ortası arıza taleplerinin arttığı dönemdir. Eylül ve Ekim aylarında yaptırılan bakım, ilk soğuklarda kombinin hazır olmasını ve planlamanın daha kolay yapılmasını sağlar.
+
+### Kombi soğukken basınç kaç bar olmalı?
+Genellikle 1–1,5 bar arasında olmalıdır. Değer birkaç gün içinde düşüyorsa sistemde kaçak olabilir ve kontrol yaptırmanız önerilir. Kendi modelinizin değeri için kullanma kılavuzuna bakın.

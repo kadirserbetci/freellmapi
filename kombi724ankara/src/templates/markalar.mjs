@@ -18,6 +18,10 @@ const guideOf = (slug) => brandGuides.find((g) => g.slug === slug);
 const countCodes = (b) => (!b ? 0 : b.groups ? b.groups.reduce((n, g) => n + g.codes.length, 0) : b.codes.length);
 const allCodes = (b) => (!b ? [] : b.groups ? b.groups.flatMap((g) => g.codes) : b.codes);
 
+const FOREIGN = new Set(['vaillant', 'bosch', 'buderus', 'viessmann', 'ariston', 'protherm', 'ferroli']);
+/** Büyük harfe çevrilen düğmelerde yabancı marka adı Türkçe kurala göre “VİESSMANN” olmasın */
+export const brandNameHtml = (b) => (FOREIGN.has(b.slug) ? html`<span lang="en">${esc(b.name)}</span>` : esc(b.name));
+
 export const DISCLAIMER = 'Marka adları ve logoları yalnızca cihazın markasını tanımlamak için kullanılır. Kombi 7/24 Ankara bu üreticilerin yetkili servisi değildir; garanti kapsamındaki işlemler için üreticinin yetkili servisine başvurun.';
 
 export const brandLogo = (b, { eager = false } = {}) =>
@@ -32,6 +36,34 @@ export const brandLogoWall = ({ exclude } = {}) => html`<ul class="logowall">${B
     <span class="logocard__meta">${n ? `${n} hata kodu · servis` : 'Bakım ve onarım'}${icon('chev-r', 'ico ico--sm')}</span>
   </a></li>`;
 })}</ul>`;
+
+/** Ana sayfa: kesintisiz kayan marka logo şeridi (ikinci dizi yalnızca döngü içindir, ekran okuyuculardan gizlenir) */
+export const brandLogoMarquee = () => {
+  const row = (dup) => html`<ul class="marquee__row"${dup ? ' aria-hidden="true"' : ''}>${BRANDS.map((b) => html`<li><a class="marquee__item" href="${brandPath(b.slug)}"${dup ? ' tabindex="-1"' : ''} title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}</ul>`;
+  return html`<section class="brandstrip" aria-labelledby="markalar-serit">
+  <div class="wrap brandstrip__head">
+    <h2 id="markalar-serit" class="brandstrip__title">Hizmet verdiğimiz markalar</h2>
+    <a class="link-strong" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a>
+  </div>
+  <div class="marquee" data-marquee><div class="marquee__track">${row(false)}${row(true)}</div></div>
+  <p class="wrap brandstrip__note">Listede olmayan markalar dahil tüm marka kombilere hizmet veriyoruz. Yetkili servis değildir.</p>
+</section>`;
+};
+
+/** Kompakt logo satırı (hizmet ve ilçe sayfaları): her logo marka servis sayfasına gider */
+export const brandLogoRow = () => html`<ul class="logorow">${BRANDS.map((b) => html`<li><a class="logorow__item" href="${brandPath(b.slug)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}</ul>
+<p class="logorow__note">Listede olmayan markalar dahil tüm marka kombilere hizmet veriyoruz. Yetkili servis değildir. <a class="link-strong" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a></p>`;
+
+/** Hata kodu ve rehber sayfaları için logo kartı: marka servis sayfasına bağlanır */
+export const brandSideCard = (slug, { eager = true } = {}) => {
+  const b = BRANDS.find((x) => x.slug === slug);
+  if (!b) return '';
+  return html`<div class="brandhero brandhero--sm">
+    <span class="brandhero__logo">${brandLogo(b, { eager })}</span>
+    <a class="btn btn--ember btn--wrap" href="${brandPath(b.slug)}"><span>${brandNameHtml(b)} kombi servisi</span>${icon('chev-r', 'ico ico--sm')}</a>
+    <small class="brandhero__note">Bakım, arıza tespiti ve onarım. Yetkili servis değildir.</small>
+  </div>`;
+};
 
 export const allBrandsNote = () => html`<p class="logowall__all">${icon('check', 'ico ico--sm')}<span><strong>Listede olmayan markalar dahil tüm marka kombilere</strong> bakım ve onarım hizmeti veriyoruz. Servis kaydında “Diğer” seçeneğini işaretleyip marka ve modelinizi yazmanız yeterli.</span></p>`;
 
@@ -99,7 +131,7 @@ export function brandPage(b) {
     ${sample.length ? html`<h2>Sık görülen ${esc(b.name)} hata kodları</h2>
     <p>Aşağıdaki kodlar ${esc(codes.sources.map((s) => s.models).join(', '))} için üreticinin belgelerinden derlenmiştir. Aynı kod farklı modellerde farklı anlama gelebilir; tablonun tamamında model kapsamını görebilirsiniz.</p>
     <div class="table-scroll"><table class="codes-mini"><thead><tr><th>Kod</th><th>Anlamı</th></tr></thead><tbody>${sample.map((c) => html`<tr><td><strong>${esc(c.code)}</strong></td><td>${esc(c.meaning)}</td></tr>`)}</tbody></table></div>
-    <p><a class="btn btn--navy btn--wrap" href="${CODES_ROOT}${b.slug}/">Tüm ${esc(b.name)} hata kodları (${n})${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
+    <p><a class="btn btn--navy btn--wrap" href="${CODES_ROOT}${b.slug}/"><span>Tüm ${brandNameHtml(b)} hata kodları (${n})</span>${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
     <h2>Servis öncesi yapabilecekleriniz</h2>
     <ul class="checklist">
       <li>Ekranda bir hata kodu varsa kodu ve yanındaki işaretleri not edin.</li>

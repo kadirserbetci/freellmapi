@@ -49,3 +49,14 @@ Petek temizliği için en uygun zaman, ısıtma sezonu başlamadan önceki aylar
 Temizlik sonrasında sistemin basıncı ve peteklerin havası kontrol edilir. Sık su ekleme ihtiyacınız varsa kaçağın da bulunması gerekir; aksi halde tortu yeniden birikmeye başlar.
 
 Makineli temizliğin nasıl yapıldığını [petek temizliği](/hizmetler/petek-temizligi/) sayfamızda adım adım anlattık.
+
+## Sık sorulan sorular
+
+### Peteğin altı soğuk, üstü sıcaksa ne anlama gelir?
+Bu durum genellikle peteğin alt kısmında tortu biriktiğini gösterir ve petek temizliği gerekebilir. Peteğin üstünün soğuk olması ise çoğunlukla hava birikmesinden kaynaklanır ve havasının alınmasıyla düzelir.
+
+### Petek temizliğini her yıl yaptırmak gerekir mi?
+Hayır. Belirti yoksa düzenli aralıklarla temizlik gerekmez. Tesisatın yaşına, suyun sertliğine ve sisteme ne sıklıkla su eklendiğine bağlı olarak çoğu konutta birkaç yılda bir yeterli olur.
+
+### Temizlikten sonra sık su eklemem gerekiyorsa ne yapmalıyım?
+Sık su ekleme ihtiyacı tesisatta kaçak olabileceğini gösterir. Kaçak bulunup giderilmezse her yeni su beraberinde oksijen ve kireç getirir ve tortu yeniden birikmeye başlar; bu durumda kontrol yaptırın.

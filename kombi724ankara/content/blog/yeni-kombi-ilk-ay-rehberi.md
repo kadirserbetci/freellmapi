@@ -1,7 +1,7 @@
 ---
 title: Yeni Kombi Aldınız: İlk Ay Dikkat Etmeniz Gerekenler
 seoTitle: Yeni Kombi İlk Ay Rehberi | Kombi 7/24 Ankara
-description: Yeni takılan kombide ilk haftalarda basınç takibi, hava alma, ayarların öğrenilmesi, garanti belgeleri ve yoğuşmalı kombiye özgü noktalar. Yeni kombi sahipleri için pratik rehber.
+description: Yeni kombide ilk haftalar: basınç takibi, hava alma, ayarların öğrenilmesi, garanti belgeleri ve yoğuşmalı kombiye özgü noktalar.
 date: 2026-09-23
 updated: 2026-12-01
 category: kombi-kullanimi

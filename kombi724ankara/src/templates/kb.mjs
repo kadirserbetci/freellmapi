@@ -10,6 +10,8 @@ import { pageHero, HOME } from './pages.mjs';
 import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor } from '../../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
 import { diagramParts } from './diagram.mjs';
+import { brandLogo, brandSideCard, brandNameHtml } from './markalar.mjs';
+import { BRANDS } from '../content/markalar.mjs';
 
 const KB = { name: 'Teknik Bilgi Merkezi', path: KB_ROOT };
 const CODES = { name: 'Kombi Hata Kodları', path: CODES_ROOT };
@@ -361,7 +363,7 @@ export function codesHub() {
     <aside class="note note--dikkat"><p class="note__title">Önemli</p><p>Aynı kod, aynı markanın farklı modellerinde farklı anlama gelebilir. Kodun sizin cihazınızdaki anlamı için cihazın kullanma kılavuzunu esas alın. Kod reset sonrası tekrar ediyorsa kombiyi zorlamayın ve servis talebi oluşturun.</p></aside>
   </div>
   <h2 class="kb-cat__group">Doğrulanmış kod tablosu bulunan markalar</h2>
-  <ul class="brandcards">${verified.map((b) => html`<li><a class="brandcard" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>${countCodes(b)} kod · ${esc(b.sources.map((s) => s.models).join(', '))}</span>${icon('chev-r', 'ico')}</a></li>`)}</ul>
+  <ul class="brandcards">${verified.map((b) => html`<li><a class="brandcard brandcard--logo" href="${CODES_ROOT}${b.slug}/">${(() => { const L = BRANDS.find((x) => x.slug === b.slug); return L ? html`<span class="brandcard__logo">${brandLogo(L)}</span>` : ''; })()}<strong>${esc(b.name)}</strong><span>${countCodes(b)} kod · ${esc(b.sources.map((s) => s.models).join(', '))}</span>${icon('chev-r', 'ico')}</a></li>`)}</ul>
   <h2 class="kb-cat__group">Kaynak doğrulaması devam eden markalar</h2>
   <p class="muted">Bu markalar için üreticinin yayımladığı Türkçe bir kod tablosuna ulaşılamadığından kod listesi yayımlamıyoruz. Sayfalarda kodun nasıl yorumlanacağını ve güvenli kontrolleri anlattık.</p>
   <ul class="brandchips">${codeBrands.filter((b) => !b.verified).map((b) => html`<li><a class="brandchip brandchip--pending" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>Kılavuz rehberi</span></a></li>`)}</ul>
@@ -400,6 +402,7 @@ export function codesBrandPage(b) {
     h1: `${esc(b.name)} kombi hata kodları`,
     lead: b.verified ? esc(b.intro) : `${esc(b.name)} kombiler için üreticinin yayımladığı, doğrulayabildiğimiz Türkçe bir hata kodu tablosu henüz bulunmuyor. Yanlış bilgi vermemek için kod listesi yayımlamıyoruz; aşağıda kodu nasıl yorumlayacağınızı ve güvenle yapabileceğiniz kontrolleri anlattık.`,
     extra: b.verified ? searchBox({ id: 'kod-filtre', scope: 'tablo', placeholder: `${b.name} kodunu yazın` }) : '',
+    media: brandSideCard(b.slug),
   })}
 <div class="wrap section">
   ${b.verified ? html`
@@ -455,9 +458,9 @@ const unverifiedBrand = (b) => html`<div class="prose prose--wide">
 export function brandGuidePage(g) {
   const codes = codeBrands.find((b) => b.slug === g.codeSlug || b.slug === g.slug);
   const { html: bodyHtml, headings } = markdown(g.body || '');
-  const blocks = html`${bodyHtml}
+  const blocks = html`${brandSideCard(g.slug)}${bodyHtml}
   <h2 id="hata-kodlari">${esc(g.name)} hata kodları</h2>
-  ${codes?.verified ? html`<p>${esc(g.name)} için ${countCodes(codes)} kodu, üreticinin belgelerindeki model kapsamıyla birlikte listeledik.</p><p><a class="btn btn--navy" href="${CODES_ROOT}${codes.slug}/">${esc(g.name)} hata kodları tablosu${icon('chev-r', 'ico ico--sm')}</a></p>` : html`<p>${esc(g.name)} için doğrulanmış bir Türkçe kod tablosuna henüz ulaşamadık; bu nedenle kod listesi yayımlamıyoruz. <a href="${CODES_ROOT}${g.slug}/">Kodun nasıl yorumlanacağını anlatan rehber</a> sayfasına bakabilirsiniz.</p>`}
+  ${codes?.verified ? html`<p>${esc(g.name)} için ${countCodes(codes)} kodu, üreticinin belgelerindeki model kapsamıyla birlikte listeledik.</p><p><a class="btn btn--navy btn--wrap" href="${CODES_ROOT}${codes.slug}/"><span>${(() => { const L = BRANDS.find((x) => x.slug === codes.slug); return L ? brandNameHtml(L) : esc(g.name); })()} hata kodları tablosu</span>${icon('chev-r', 'ico ico--sm')}</a></p>` : html`<p>${esc(g.name)} için doğrulanmış bir Türkçe kod tablosuna henüz ulaşamadık; bu nedenle kod listesi yayımlamıyoruz. <a href="${CODES_ROOT}${g.slug}/">Kodun nasıl yorumlanacağını anlatan rehber</a> sayfasına bakabilirsiniz.</p>`}
   <h2 id="bakim">Bakım ve kullanım</h2>
   <p>Marka fark etmeksizin kombilerin ısıtma sezonu öncesi yılda bir kez bakımdan geçirilmesi, basıncın düzenli izlenmesi ve yoğuşmalı modellerde yoğuşma giderinin açık tutulması önerilir. Garanti süresi devam eden cihazlarda bakım şartları için garanti belgesine bakılmalıdır.</p>
   <ul class="pill-links"><li><a href="${KB_ROOT}kombi-bakimi/kombi-bakimi-nasil-yapilir/">Kombi bakımı nasıl yapılır?</a></li><li><a href="${KB_ROOT}kombi-kullanimi/kombi-basinci-nasil-ayarlanir/">Basınç nasıl ayarlanır?</a></li><li><a href="${KB_ROOT}kombi-kullanimi/kombi-ekranindaki-semboller/">Ekrandaki semboller</a></li></ul>
