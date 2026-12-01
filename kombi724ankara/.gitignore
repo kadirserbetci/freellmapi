@@ -1,0 +1,8 @@
+# Üst klasördeki "dist/" kuralını bu proje için geri al: dist/ yayına hazır sitedir.
+!dist/
+# iPad önizlemesi için üretilen kopya (gömülü CSS/JS) — her derlemede yeniden oluşur
+preview/
+# Yerel test sunucusunun form kayıtları
+tests/.submissions.jsonl
+node_modules/
+.netlify/

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tesekkurler/
+Disallow: /api/
+
+Sitemap: https://kombi724ankara.com/sitemap.xml
