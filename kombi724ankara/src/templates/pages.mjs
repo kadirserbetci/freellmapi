@@ -13,7 +13,7 @@ import { icon, gaugeSvg, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
-import { brandLogoWall, brandLogoMarquee, brandLogoRow, allBrandsNote, DISCLAIMER as BRAND_DISCLAIMER } from './markalar.mjs';
+import { brandLogoWall, brandLogoMarquee, brandLogoRow, allBrandsNote, factsBand, DISCLAIMER as BRAND_DISCLAIMER } from './markalar.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -136,6 +136,8 @@ ${section({
     </div>
 `,
 })}
+
+${factsBand()}
 
 ${section({
   id: 'neden-biz',
@@ -330,6 +332,12 @@ export function servicePage(s) {
 </div>
 ${section({
   cls: 'section--alt',
+  title: 'Hizmet sürecimiz',
+  headId: 'surec',
+  intro: 'Servis talebinden teslime kadar süreç dört adımda ilerler.',
+  body: processSteps(),
+})}
+${section({
   title: 'İlgili hizmetler',
   headId: 'ilgili',
   body: html`<ul class="service-rows service-rows--3">${related.map(
@@ -337,6 +345,7 @@ ${section({
   )}</ul>`,
 })}
 ${section({
+  cls: 'section--alt',
   title: `${s.name}: hizmet verdiğimiz markalar`,
   headId: 'markalar',
   body: brandLogoRow(),
@@ -740,6 +749,9 @@ export function notFoundPage() {
       { href: '/blog/', text: 'Kombi rehberi' },
       { href: '/iletisim/', text: 'İletişim' },
     ])}
-  </div></section>`;
+  </div></section>
+  ${section({ title: 'Aradığınızı bulun', headId: 'ara', intro: 'Arıza belirtisi, hata kodu ya da parça adıyla bilgi merkezinde arayın.', body: kbSearchBox({ id: 'notfound-ara' }) })}
+  ${section({ cls: 'section--alt', title: 'Kombi servisi hizmetleri', headId: 'hizmetler', body: html`<ul class="service-rows">${byGroup('ana').map((s) => html`<li><a class="service-row" href="/hizmetler/${s.slug}/"><span class="service-row__icon">${icon(s.icon, 'ico ico--lg')}</span><span><strong>${s.name}</strong><span>${s.short}</span></span>${icon('chev-r', 'ico')}</a></li>`)}</ul>` })}
+  ${section({ title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}`;
   return page({ path: '/404.html', title: 'Sayfa Bulunamadı | Kombi 7/24 Ankara', description: 'Aradığınız sayfa bulunamadı. Kombi servisi hizmetlerine, hizmet bölgelerine ve iletişim bilgilerine buradan ulaşabilirsiniz.', body, noindex: true, pageType: '404' });
 }

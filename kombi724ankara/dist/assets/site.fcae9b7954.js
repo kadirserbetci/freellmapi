@@ -570,5 +570,46 @@
     $$('.footer__acc').forEach(function (d) { d.removeAttribute('open'); });
   }
 
+  // Ana sayfa “Rakamlarla” bandı: görünür olunca sıfırdan son değere sayar (HTML'de son değer yazılıdır)
+  (function facts() {
+    var list = $('[data-facts]');
+    if (!list || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var nums = $$('[data-count]', list);
+    var fmt = function (n) { return String(n); };
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      var t0 = null, dur = 1200;
+      var step = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+        nums.forEach(function (el) { el.textContent = fmt(Math.round(+el.getAttribute('data-count') * ease)); });
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    io.observe(list);
+  })();
+
+  // Uzun yazılarda okuma ilerleme çubuğu (blog ve bilgi merkezi)
+  (function readbar() {
+    var art = $('[data-progress]');
+    if (!art) return;
+    var bar = document.createElement('div');
+    bar.className = 'readbar'; bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = art.getBoundingClientRect(), total = r.height - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    requestAnimationFrame(update);
+  })();
+
   setupConsent();
 })();

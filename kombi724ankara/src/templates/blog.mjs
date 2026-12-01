@@ -176,7 +176,7 @@ export function blogPost(p, all) {
     extra: html`<p class="phero__meta">${cat ? html`<a href="/blog/kategori/${cat.slug}/">${esc(cat.name)}</a> · ` : ''}Yayın: <time datetime="${p.date}">${trDate(p.date)}</time> · Güncelleme: <time datetime="${p.updated}">${trDate(p.updated)}</time> · ${p.readMin} dk okuma</p>`,
   })}
 <div class="wrap content-grid">
-  <article class="prose blog-article">
+  <article class="prose blog-article" data-progress>
     ${toc.length > 3 ? html`<nav class="toc" aria-label="Bu yazıda"><p class="toc__title">İçindekiler</p><ol>${toc.map((h) => html`<li><a href="#${h.id}">${h.text}</a></li>`)}</ol></nav>` : ''}
     ${p.html}
     <div class="kb-cta">

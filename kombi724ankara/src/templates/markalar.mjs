@@ -10,7 +10,8 @@ import { ctaTrio, section, faqList, finalCta, sideCard, chipLinks } from './comp
 import { pageHero, HOME } from './pages.mjs';
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
 import { brandGuides } from '../../content/marka-rehberleri.mjs';
-import { KB_ROOT, CODES_ROOT } from '../../content/bilgi-merkezi.mjs';
+import { kb, KB_ROOT, CODES_ROOT } from '../../content/bilgi-merkezi.mjs';
+import { mahalleSayisi } from '../content/mahalleler.mjs';
 
 const HUB = { name: 'Kombi Markaları', path: '/markalar/' };
 const codesOf = (slug) => codeBrands.find((b) => b.slug === slug);
@@ -183,3 +184,25 @@ ${finalCta({ waMsg, formHref, title: `${b.name} kombiniz için servis mi gerekiy
     ],
   });
 }
+
+/** Ana sayfa “Rakamlarla” bandı: yalnızca sitenin ölçülebilir kapsamı (derlemede veriden hesaplanır; işletme performansı iddiası yok) */
+export const factsBand = () => {
+  const codeTotal = codeBrands.reduce((n, b) => n + countCodes(b), 0);
+  const mahalle = districts.reduce((n, d) => n + mahalleSayisi(d.slug), 0);
+  const items = [
+    [BRANDS.length, 'Hizmet verilen kombi markası', '/markalar/', 'Listede olmayan markalar dahil'],
+    [codeTotal, 'Doğrulanmış hata kodu', CODES_ROOT, 'Üretici belgelerinden'],
+    [kb.all.length, 'Teknik rehber', KB_ROOT, 'Kombi Teknik Bilgi Merkezi'],
+    [mahalle, 'Mahallede servis', '/bolgeler/', `${districts.length} ilçe, Keçiören merkezli`],
+  ];
+  return html`<section class="facts" aria-labelledby="rakamlar-baslik">
+  <div class="wrap">
+    <h2 id="rakamlar-baslik" class="facts__title">Rakamlarla Kombi 7/24 Ankara</h2>
+    <ul class="facts__list" data-facts>${items.map(([n, label, href, note]) => html`<li><a class="facts__item" href="${href}">
+      <span class="facts__num" data-count="${n}">${n}</span>
+      <span class="facts__label">${label}</span>
+      <span class="facts__note">${note}</span>
+    </a></li>`)}</ul>
+  </div>
+</section>`;
+};

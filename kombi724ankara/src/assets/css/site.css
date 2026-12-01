@@ -1385,3 +1385,22 @@ body:has(.final-cta) .footer__cta { display: none; }
 .areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) .areamap__label { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 .areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) a:hover .areamap__label,
 .areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) a:focus-visible .areamap__label { opacity: 1; z-index: 4; }
+
+/* Ana sayfa: Rakamlarla bandı */
+.facts { background: radial-gradient(circle at 15% 0%, rgba(210, 64, 28, .22), transparent 45%), var(--navy); color: #fff; padding-block: clamp(40px, 6vw, 64px); }
+.facts__title { color: #fff; font-size: clamp(1.1rem, 1.5vw, 1.3rem); letter-spacing: .1em; margin: 0 0 22px; opacity: .85; }
+.facts__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 900px) { .facts__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+.facts__item { display: grid; gap: 4px; height: 100%; padding: 20px 18px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); color: #fff; text-decoration: none; transition: background .25s ease, border-color .25s ease, transform .25s ease; }
+.facts__item:hover, .facts__item:focus-visible { background: rgba(255, 255, 255, .09); border-color: var(--ember); transform: translateY(-3px); }
+.facts__num { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; font-stretch: 112%; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+.facts__num::after { content: ""; display: block; width: 36px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--ember); }
+.facts__label { margin-top: 6px; font-weight: 700; font-size: 1rem; }
+.facts__note { color: var(--muted-on-navy); font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { .facts__item { transition: none; } }
+
+/* Okuma ilerleme çubuğu */
+.readbar { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 3px; background: var(--ember); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+@media print { .readbar { display: none; } }
+.facts__item { align-content: start; }
+@media (max-width: 480px) { .facts__item { padding: 16px 14px; } .facts__note { font-size: .8rem; } }

@@ -112,7 +112,7 @@ function articleShell(a, { lead, mainHtml, toc, aside = '', after = '', schema =
     extra: html`<p class="phero__meta">${icon('book', 'ico ico--sm')}<a href="${cat.path}">${esc(cat.name)}</a> · Güncelleme: <time datetime="${a.updated}">${trDate(a.updated)}</time></p>`,
   })}
 <div class="wrap content-grid">
-  <article class="prose kb-article">
+  <article class="prose kb-article" data-progress>
     ${toc?.length > 2 ? html`<nav class="toc" aria-label="Bu sayfada"><p class="toc__title">Bu sayfada</p><ol>${toc.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}</ol></nav>` : ''}
     ${mainHtml}
     <div class="kb-cta">
