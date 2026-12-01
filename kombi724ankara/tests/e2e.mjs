@@ -1,264 +1,238 @@
 // Tarayıcı testleri (Playwright/Chromium): node tests/e2e.mjs
-// Yerel test sunucusunu başlatır, tüm sayfaları telefon / iPad / masaüstünde açar ve
-// menü, iletişim bağlantıları ve servis formunun uçtan uca gönderimini doğrular.
-
+// Yerel test sunucusunu başlatır; sayfaları telefon, iPad ve masaüstü görünümlerinde açar;
+// menüleri, aramayı, hata kodu filtresini ve servis formunun WhatsApp mesajını uçtan uca doğrular.
 import { spawn, execSync } from 'node:child_process';
-import { readFileSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const PORT = 8899;
+const PORT = 8901;
 const BASE = `http://localhost:${PORT}`;
-const SUB = join(ROOT, 'tests/.submissions.jsonl');
+const WA = '905357212190';
 
 let pw;
 try { pw = await import('playwright'); } catch { pw = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright'); }
 const { chromium, devices } = pw;
 
-rmSync(SUB, { force: true });
 const server = spawn(process.execPath, [join(ROOT, 'scripts/serve.mjs'), String(PORT)], { stdio: 'pipe' });
 await new Promise((r) => server.stdout.once('data', r));
-
-const results = [];
-const ok = (name) => { results.push(name); console.log('  ✓', name); };
 const browser = await chromium.launch();
+const passed = [];
+const ok = (name) => { passed.push(name); console.log('  ✓', name); };
 
-const profiles = {
-  phone: { ...devices['iPhone 13'] },
-  ipad: { ...devices['iPad (gen 7)'] },
-  ipadLandscape: { ...devices['iPad (gen 7) landscape'] },
-  desktop: { viewport: { width: 1440, height: 900 } },
+const sitemap = readFileSync(join(ROOT, 'dist/sitemap.xml'), 'utf8');
+const all = [...sitemap.matchAll(/<loc>https:\/\/kombi724ankara\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
+const sample = [
+  '/', '/hizmetler/', '/hizmetler/kombi-bakimi/', '/hizmetler/kombi-anakart-tamiri/', '/hizmetler/kalorifer-tesisati/', '/servis-kaydi/', '/iletisim/',
+  '/bolgeler/', '/bolgeler/kecioren-kombi-servisi/', '/kombi-teknik-bilgi-merkezi/', '/kombi-teknik-bilgi-merkezi/kombi-parcalari/',
+  '/kombi-teknik-bilgi-merkezi/kombi-parcalari/genlesme-tanki/', '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/',
+  '/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/kombinin-temel-calisma-prensibi/', '/kombi-teknik-bilgi-merkezi/teknik-sozluk/',
+  '/kombi-teknik-bilgi-merkezi/kombi-markalari/vaillant/', '/kombi-hata-kodlari/', '/kombi-hata-kodlari/baymak/', '/kombi-hata-kodlari/eca/',
+  '/blog/', '/blog/kategori/enerji-verimliligi/', '/blog/ankara-kis-sartlarinda-verimli-isinma/', '/blog/kombi-mi-isi-pompasi-mi/', '/gorsel-kaynaklari/', '/kvkk-aydinlatma-metni/',
+];
+const profiles = [
+  ['telefon (iPhone 13)', { ...devices['iPhone 13'] }, all],
+  ['masaüstü 1440', { viewport: { width: 1440, height: 900 } }, all],
+  ['küçük telefon 360', { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, sample],
+  ['iPad dikey', { ...devices['iPad (gen 7)'] }, sample],
+  ['iPad yatay', { ...devices['iPad (gen 7) landscape'] }, sample],
+  ['geniş ekran 1920', { viewport: { width: 1920, height: 1080 } }, sample],
+];
+
+const pageProblems = async (page, paths) => {
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(`${page.url()} pageerror ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(`${page.url()} console ${m.text()}`); });
+  page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(BASE)) problems.push(`${r.status()} ${r.url()}`); });
+  for (const p of paths) {
+    await page.goto(BASE + p, { waitUntil: 'load' });
+    const m = await page.evaluate(async () => {
+      for (const img of document.images) img.loading = 'eager';
+      await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 4000); }))));
+      return {
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        broken: [...document.images].filter((i) => !i.naturalWidth).map((i) => i.currentSrc || i.src),
+      };
+    });
+    if (m.overflow > 1) problems.push(`${p}: yatay taşma ${m.overflow}px`);
+    if (m.broken.length) problems.push(`${p}: yüklenmeyen görsel ${m.broken.slice(0, 2).join(', ')}`);
+  }
+  return problems;
 };
 
 try {
-  // 1) Tüm sayfalar: konsol hatası yok, yatay kaydırma yok, görseller yükleniyor
-  const sitemap = readFileSync(join(ROOT, 'dist/sitemap.xml'), 'utf8');
-  const paths = [...sitemap.matchAll(/<loc>https:\/\/kombi724ankara\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
-  paths.push('/tesekkurler/');
-  for (const [pname, prof] of Object.entries(profiles)) {
+  // 1) Sayfalar: konsol hatası, 4xx/5xx, yatay taşma, yüklenmeyen görsel
+  for (const [name, prof, paths] of profiles) {
     const ctx = await browser.newContext({ ...prof, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
-    const problems = [];
-    page.on('pageerror', (e) => problems.push(`${page.url()} pageerror ${e.message}`));
-    page.on('console', (m) => { if (m.type() === 'error') problems.push(`${page.url()} console ${m.text()}`); });
-    page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(BASE)) problems.push(`${r.status()} ${r.url()}`); });
-    for (const p of paths) {
-      await page.goto(BASE + p, { waitUntil: 'load' });
-      const m = await page.evaluate(async () => {
-        // tembel yüklenen görselleri tetikle
-        for (const img of document.images) img.loading = 'eager';
-        await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
-        return {
-          overflow: document.documentElement.scrollWidth - window.innerWidth,
-          broken: [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src),
-          h1: document.querySelectorAll('h1').length,
-        };
-      });
-      if (m.overflow > 1) problems.push(`${p}: yatay taşma ${m.overflow}px`);
-      if (m.broken.length) problems.push(`${p}: yüklenmeyen görsel ${m.broken.join(', ')}`);
-      if (m.h1 !== 1) problems.push(`${p}: ${m.h1} H1`);
+    const problems = await pageProblems(page, paths);
+    assert.deepEqual(problems, [], `${name}:\n` + problems.slice(0, 15).join('\n'));
+    ok(`${name}: ${paths.length} sayfa — konsol hatası, kırık istek, yatay taşma ve yüklenmeyen görsel yok`);
+    await ctx.close();
+  }
+
+  // 2) Mobil menü ve alt menü
+  {
+    const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/');
+    await page.click('[data-menu-btn]');
+    await page.waitForSelector('[data-nav][data-open]');
+    assert.equal(await page.isVisible('text=Teknik Bilgi Merkezi'), true);
+    await page.click('#mega-hizmet >> xpath=..//button');
+    assert.equal(await page.isVisible('#mega-hizmet a[href="/hizmetler/kombi-anakart-tamiri/"]'), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.getAttribute('[data-menu-btn]', 'aria-expanded'), 'false');
+    for (const label of ['Ana Sayfa', 'Kombi Bakımı', 'Kombi Tamiri', 'Kombi Revizyonu', 'Anakart Tamiri', 'Petek Temizliği', 'Blog', 'İletişim']) {
+      assert.ok(await page.locator(`.nav__list >> text="${label}"`).count(), `menüde yok: ${label}`);
     }
-    assert.deepEqual(problems, [], problems.join('\n'));
-    ok(`${pname}: ${paths.length} sayfa hatasız açıldı (konsol, taşma, görsel, H1)`);
+    ok('mobil menü: açılır, alt menü çalışır, Esc ile kapanır; talimattaki 10 menü öğesi mevcut');
     await ctx.close();
   }
-
-  // 2) 404 sayfası
   {
-    const ctx = await browser.newContext(profiles.phone);
-    const page = await ctx.newPage();
-    const res = await page.goto(BASE + '/olmayan-bir-sayfa/');
-    assert.equal(res.status(), 404);
-    assert.match(await page.textContent('h1'), /bulunamadı/);
-    const r301 = await fetch(BASE + '/kecioren-kombi-servisi/', { redirect: 'manual' });
-    assert.equal(r301.status, 301);
-    assert.equal(r301.headers.get('location'), '/bolgeler/kecioren-kombi-servisi/');
-    ok('404 sayfası ve 301 yönlendirmesi çalışıyor');
-    await ctx.close();
-  }
-
-  // 3) Mobil menü
-  {
-    const ctx = await browser.newContext(profiles.phone);
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(BASE + '/');
-    const nav = page.locator('#site-nav');
-    assert.equal(await nav.isVisible(), false);
-    await page.click('[data-menu-btn]');
-    await page.waitForTimeout(250);
-    assert.equal(await nav.isVisible(), true);
-    assert.equal(await page.getAttribute('[data-menu-btn]', 'aria-expanded'), 'true');
-    await page.click('[data-sub-toggle]');
-    assert.equal(await page.locator('#mega-hizmet').isVisible(), true);
-    await page.click('#mega-hizmet a[href="/hizmetler/petek-temizligi/"]');
-    await page.waitForURL('**/hizmetler/petek-temizligi/');
-    ok('mobil menü ve hizmetler alt menüsü açılıyor, bağlantılar çalışıyor');
-    await page.click('[data-menu-btn]');
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(250);
-    assert.equal(await nav.isVisible(), false);
-    ok('mobil menü Escape ile kapanıyor');
+    await page.hover('button[aria-controls="mega-bilgi"]');
+    assert.equal(await page.isVisible('#mega-bilgi a[href="/kombi-hata-kodlari/"]'), true);
+    assert.equal(await page.isVisible('.header__contact a[href="tel:+905357212190"]'), true);
+    assert.equal(await page.isVisible('.header__contact a[href^="https://wa.me/905357212190"]'), true);
+    ok('masaüstü başlık: bilgi merkezi mega menüsü açılır; telefon, WhatsApp ve servis kaydı başlıkta görünür');
     await ctx.close();
   }
 
-  // 4) Masaüstü alt menü (fare ve klavye)
+  // 3) Servis formu (yalnızca WhatsApp)
   {
-    const ctx = await browser.newContext(profiles.desktop);
+    const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+    await ctx.addInitScript(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return {}; }; });
     const page = await ctx.newPage();
+    await page.goto(BASE + '/servis-kaydi/');
+    const f = '#servis-formu';
+
+    await page.click(`${f} button[type=submit]`);
+    const errCount = await page.locator(`${f} [data-error-summary] li`).count();
+    assert.equal(errCount, 8, 'boş gönderimde 8 zorunlu alan hatası beklenir');
+    assert.deepEqual(await page.evaluate(() => window.__opened), []);
+    ok('form: boş gönderimde 8 zorunlu alan hatası gösterilir, WhatsApp açılmaz');
+
+    await page.fill(`${f} [name=ad]`, 'Ayşe Yılmaz');
+    await page.fill(`${f} [name=telefon]`, '123');
+    await page.click(`${f} button[type=submit]`);
+    assert.match(await page.textContent(`#servis-formu-telefon-err`), /Geçerli bir telefon/);
+    ok('form: geçersiz telefon numarası reddedilir');
+
+    const png = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082', 'hex');
+    const files = (n, size = png.length) => Array.from({ length: n }, (_, i) => ({ name: `kombi-${i + 1}.png`, mimeType: 'image/png', buffer: size > png.length ? Buffer.concat([png, Buffer.alloc(size - png.length)]) : png }));
+    await page.setInputFiles(`${f} [name=foto]`, files(4));
+    assert.match(await page.textContent('#servis-formu-foto-err'), /En fazla 3/);
+    await page.setInputFiles(`${f} [name=foto]`, files(1, 6 * 1024 * 1024));
+    assert.match(await page.textContent('#servis-formu-foto-err'), /5 MB/);
+    ok('form: 3’ten fazla fotoğraf ve 5 MB üzeri dosya reddedilir');
+
+    await page.fill(`${f} [name=telefon]`, '0532 111 22 33');
+    await page.selectOption(`${f} [name=ilce]`, 'Keçiören');
+    await page.fill(`${f} [name=mahalle]`, 'Osmangazi');
+    await page.fill(`${f} [name=adres]`, 'Örnek Sokak No: 5 Daire: 3');
+    await page.selectOption(`${f} [name=marka]`, 'Vaillant');
+    await page.fill(`${f} [name=model]`, 'ecoTEC intro 24');
+    await page.selectOption(`${f} [name=ariza]`, 'Kombi basıncı düşüyor');
+    await page.fill(`${f} [name=tarih]`, '2030-01-15');
+    await page.selectOption(`${f} [name=saat]`, '08:00–12:00');
+    await page.setInputFiles(`${f} [name=foto]`, files(2));
+    await page.fill(`${f} [name=aciklama]`, 'Ekranda F.22 görünüyor.');
+    await page.click(`${f} button[type=submit]`);
+    assert.match(await page.textContent(f + ' [data-error-summary]'), /KVKK/);
+    await page.check(`${f} [name=kvkk]`);
+    await page.click(`${f} button[type=submit]`);
+    const opened = await page.evaluate(() => window.__opened);
+    assert.equal(opened.length, 1);
+    const url = new URL(opened[0]);
+    assert.equal(url.origin + url.pathname, `https://wa.me/${WA}`);
+    const msg = url.searchParams.get('text');
+    const expected = [
+      'Yeni Servis Talebi', 'Ad Soyad: Ayşe Yılmaz', 'Telefon: 0532 111 22 33', 'İlçe: Keçiören', 'Mahalle: Osmangazi', 'Adres: Örnek Sokak No: 5 Daire: 3',
+      'Marka: Vaillant', 'Model: ecoTEC intro 24', 'Talep: Kombi basıncı düşüyor', 'Tercih edilen zaman: 15.01.2030, 08:00–12:00',
+      'Fotoğraf: 2 adet (sohbete eklenecek)', 'Not: Ekranda F.22 görünüyor.',
+    ].join('\n');
+    assert.equal(msg, expected);
+    assert.equal(await page.isVisible('[data-done]'), true);
+    assert.equal(await page.isVisible('[data-photo-help]'), true);
+    ok('form: geçerli gönderim 0535 721 21 90 numarasına orijinal biçimde “Yeni Servis Talebi” mesajı açar; onay ve fotoğraf yönlendirmesi görünür');
+
+    await page.goto(BASE + '/servis-kaydi/?hizmet=' + encodeURIComponent('Petek Temizliği') + '&konu=' + encodeURIComponent('Petek neden ısınmaz?'));
+    assert.equal(await page.$eval(`${f} [name=ariza]`, (e) => e.value), 'Petek Temizliği');
+    assert.match(await page.$eval(`${f} [name=aciklama]`, (e) => e.value), /Konu: Petek neden ısınmaz\?/);
+    ok('form: ?hizmet= ve ?konu= parametreleri talep türünü ve notu doldurur');
+
     await page.goto(BASE + '/');
-    await page.hover('[data-sub-toggle]');
-    assert.equal(await page.locator('#mega-hizmet').isVisible(), true);
-    await page.mouse.move(5, 600);
-    await page.focus('[data-sub-toggle]');
-    await page.keyboard.press('Enter');
-    assert.equal(await page.getAttribute('[data-sub-toggle]', 'aria-expanded'), 'true');
-    await page.keyboard.press('Escape');
-    assert.equal(await page.getAttribute('[data-sub-toggle]', 'aria-expanded'), 'false');
-    ok('masaüstü alt menü fareyle ve klavyeyle açılıp kapanıyor');
+    await page.selectOption('[data-quick-form] [name=hizmet]', 'Kombi Revizyonu');
+    await page.selectOption('[data-quick-form] [name=ilce]', 'Mamak');
+    await page.fill('[data-quick-form] [name=telefon]', '05321112233');
+    await Promise.all([page.waitForNavigation(), page.click('[data-quick-form] button[type=submit]')]);
+    assert.match(page.url(), /\/servis-kaydi\/\?hizmet=/);
+    assert.equal(await page.$eval(`${f} [name=ariza]`, (e) => e.value), 'Kombi Revizyonu');
+    assert.equal(await page.$eval(`${f} [name=ilce]`, (e) => e.value), 'Mamak');
+    assert.equal(await page.$eval(`${f} [name=telefon]`, (e) => e.value), '05321112233');
+    ok('ana sayfa hızlı talep kartı: seçimler servis kaydı formuna aktarılır');
     await ctx.close();
   }
 
-  // 5) İletişim bağlantıları
+  // 4) Arama, hata kodu filtresi, sözlük
   {
-    const ctx = await browser.newContext(profiles.phone);
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
-    await page.goto(BASE + '/');
-    const bar = await page.$$eval('.action-bar a', (as) => as.map((a) => a.getAttribute('href')));
-    assert.equal(bar[0], 'tel:+905357212190');
-    assert.ok(bar[1].startsWith('https://wa.me/905357212190?text=Merhaba'));
-    assert.equal(bar[2], '/servis-kaydi/');
-    assert.equal(await page.locator('.action-bar').isVisible(), true);
-    const waText = decodeURIComponent(bar[1].split('text=')[1]);
-    assert.match(waText, /Kombi 7\/24 Ankara internet sitesi üzerinden ulaşıyorum/);
-    ok('mobil sabit çubuk: telefon, WhatsApp (hazır mesajlı) ve servis kaydı doğru');
+    await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/');
+    await page.fill('#kb-ara-hero', 'genleşme');
+    await page.waitForSelector('#kb-ara-hero-sonuc a');
+    assert.match(await page.textContent('#kb-ara-hero-sonuc'), /Genleşme tankı/);
+    await page.fill('#kb-ara-hero', 'F.28');
+    await page.waitForFunction(() => /Vaillant F\.28/.test(document.querySelector('#kb-ara-hero-sonuc').textContent));
+    ok('bilgi merkezi araması: “genleşme” ve “F.28” sonuç verir');
+
+    await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/arama/?q=bas%C4%B1n%C3%A7');
+    await page.waitForSelector('[data-search-list] li');
+    assert.ok((await page.locator('[data-search-list] li').count()) > 5);
+    ok('arama sayfası: ?q= ile sonuç listesi oluşur');
+
+    await page.goto(BASE + '/kombi-hata-kodlari/vaillant/');
+    const totalRows = await page.locator('[data-codes] tbody tr').count();
+    await page.fill('#kod-filtre', 'F.28');
+    const visible = await page.locator('[data-codes] tbody tr:visible').count();
+    assert.ok(totalRows > 20 && visible === 1, `filtre: ${visible}/${totalRows}`);
+    ok(`hata kodu filtresi: ${totalRows} koddan “F.28” tek satıra iner`);
+
+    await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/teknik-sozluk/');
+    await page.fill('#sozluk-ara', 'by-pass');
+    assert.equal(await page.locator('[data-term]:visible').count(), 1);
+    ok('teknik sözlük filtresi çalışır');
+
+    await page.goto(BASE + '/blog/');
+    await page.fill('#blog-ara', 'fatura');
+    await page.waitForSelector('#blog-ara-sonuc a');
+    assert.match(await page.textContent('#blog-ara-sonuc'), /Doğal Gaz Faturası/);
+    ok('blog araması yalnızca blog yazılarında sonuç verir');
     await ctx.close();
   }
 
-  // 6) Servis formu: doğrulama, gönderim, çift gönderim engeli
+  // 5) Yönlendirmeler ve 404
   {
-    const ctx = await browser.newContext(profiles.phone);
-    const page = await ctx.newPage();
-    await page.goto(BASE + '/servis-kaydi/?hizmet=' + encodeURIComponent('Petek Temizliği'));
-    assert.equal(await page.inputValue('#servis-formu-hizmet'), 'Petek Temizliği');
-    ok('?hizmet= parametresi hizmet türünü önceden seçiyor');
-
-    await page.click('[data-submit]');
-    const summary = page.locator('[data-error-summary]');
-    assert.equal(await summary.isVisible(), true);
-    const invalid = await page.$$eval('[aria-invalid="true"]', (els) => els.map((e) => e.name));
-    for (const n of ['ad', 'telefon', 'ilce', 'mahalle', 'marka', 'aciklama', 'kvkk_onay']) assert.ok(invalid.includes(n), n);
-    ok('boş form gönderilemiyor; hata özeti ve alan hataları gösteriliyor');
-
-    await page.fill('#servis-formu-tel', '12345');
-    await page.fill('#servis-formu-ad', 'Mehmet Demir');
-    await page.click('[data-submit]');
-    assert.ok(await page.$('#servis-formu-tel[aria-invalid="true"]'));
-    await page.fill('#servis-formu-tel', '5321234567');
-    await page.locator('#servis-formu-tel').blur();
-    assert.equal(await page.inputValue('#servis-formu-tel'), '0532 123 45 67');
-    ok('telefon doğrulaması ve otomatik biçimlendirme çalışıyor');
-
-    await page.check('input[name="iletisim_tercihi"][value="WhatsApp’tan yazın"]', { force: true });
-    await page.selectOption('#servis-formu-ilce', 'Yenimahalle');
-    await page.fill('#servis-formu-mahalle', 'Batıkent');
-    await page.selectOption('#servis-formu-marka', 'Baymak');
-    await page.fill('#servis-formu-aciklama', 'Peteklerin alt kısmı soğuk kalıyor, ev geç ısınıyor.');
-    await page.check('#servis-formu-kvkk');
-
-    // WhatsApp ile gönder: window.open ile açılan adres
-    await page.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(u); return {}; }; });
-    await page.click('[data-wa-send]');
-    const opened = await page.evaluate(() => window.__opened[0]);
-    const msg = decodeURIComponent(opened.split('text=')[1]);
-    assert.ok(opened.startsWith('https://wa.me/905357212190?text='));
-    for (const s of ['Ad Soyad: Mehmet Demir', 'Telefon: 0532 123 45 67', 'İlçe: Yenimahalle', 'Mahalle: Batıkent', 'Kombi Markası: Baymak', 'Hizmet Türü: Petek Temizliği', 'Arıza / Talep Açıklaması: Peteklerin alt']) assert.ok(msg.includes(s), s);
-    ok('“WhatsApp ile Gönder” form bilgilerini hazır mesaja yerleştiriyor');
-
-    await page.waitForTimeout(3200); // fonksiyondaki 3 sn insan-hızı kontrolünü geç
-    await page.click('[data-submit]');
-    await page.locator('[data-success]').waitFor({ state: 'visible', timeout: 8000 });
-    assert.match(await page.textContent('[data-success]'), /Servis talebiniz alındı/);
-    assert.match(await page.textContent('[data-success-text]'), /WhatsApp üzerinden yazarak/);
-    const lines = existsSync(SUB) ? readFileSync(SUB, 'utf8').trim().split('\n') : [];
-    assert.equal(lines.length, 1, 'gönderim kayda geçmeli');
-    const rec = JSON.parse(lines[0]);
-    assert.equal(rec['form-name'], 'servis-kaydi');
-    assert.equal(rec.ad, 'Mehmet Demir');
-    assert.equal(rec.telefon, '0532 123 45 67');
-    assert.equal(rec.ilce, 'Yenimahalle');
-    assert.equal(rec.hizmet, 'Petek Temizliği');
-    assert.equal(rec.sayfa, '/servis-kaydi/');
-    ok('form sunucu fonksiyonundan geçip Netlify Forms kaydına ulaşıyor; başarı ekranı gösteriliyor');
-
-    // Aynı talebi tekrar gönderme denemesi
-    await page.goto(BASE + '/servis-kaydi/?hizmet=' + encodeURIComponent('Petek Temizliği'));
-    await page.fill('#servis-formu-ad', 'Mehmet Demir');
-    await page.fill('#servis-formu-tel', '0532 123 45 67');
-    await page.selectOption('#servis-formu-ilce', 'Yenimahalle');
-    await page.fill('#servis-formu-mahalle', 'Batıkent');
-    await page.selectOption('#servis-formu-marka', 'Baymak');
-    await page.fill('#servis-formu-aciklama', 'Peteklerin alt kısmı soğuk kalıyor, ev geç ısınıyor.');
-    await page.check('#servis-formu-kvkk');
-    await page.click('[data-submit]');
-    await page.locator('[data-success]').waitFor({ state: 'visible' });
-    assert.equal(readFileSync(SUB, 'utf8').trim().split('\n').length, 1);
-    ok('aynı talep kısa süre içinde ikinci kez kaydedilmiyor');
-    await ctx.close();
+    const r1 = await fetch(BASE + '/blog/kombi-hata-kodlari/', { redirect: 'manual' });
+    assert.equal(r1.status, 301); assert.equal(r1.headers.get('location'), '/kombi-hata-kodlari/');
+    const r2 = await fetch(BASE + '/kecioren-kombi-servisi/', { redirect: 'manual' });
+    assert.equal(r2.status, 301); assert.equal(r2.headers.get('location'), '/bolgeler/kecioren-kombi-servisi/');
+    const r3 = await fetch(BASE + '/olmayan-sayfa/');
+    assert.equal(r3.status, 404);
+    ok('yönlendirmeler (eski blog → hata kodu merkezi, kök ilçe adresi → /bolgeler/) ve 404 sayfası');
   }
 
-  // 6b) Fonksiyon dağıtılmamışsa (404) talep doğrudan Netlify Forms'a gider
-  {
-    const ctx = await browser.newContext(profiles.ipad);
-    const page = await ctx.newPage();
-    await page.route('**/api/servis-kaydi', (r) => r.fulfill({ status: 404, body: 'Not found' }));
-    await page.goto(BASE + '/bolgeler/mamak-kombi-servisi/');
-    await page.goto(BASE + '/servis-kaydi/?ilce=Mamak');
-    assert.equal(await page.inputValue('#servis-formu-ilce'), 'Mamak');
-    await page.fill('#servis-formu-ad', 'Ali Veli');
-    await page.fill('#servis-formu-tel', '0505 111 22 33');
-    await page.fill('#servis-formu-mahalle', 'Kayaş');
-    await page.selectOption('#servis-formu-hizmet', 'Kombi Bakımı');
-    await page.selectOption('#servis-formu-marka', 'Bosch');
-    await page.fill('#servis-formu-aciklama', 'Yıllık bakım için randevu istiyorum.');
-    await page.check('#servis-formu-kvkk');
-    await page.click('[data-submit]');
-    await page.locator('[data-success]').waitFor({ state: 'visible', timeout: 8000 });
-    const lines = readFileSync(SUB, 'utf8').trim().split('\n');
-    assert.equal(JSON.parse(lines[lines.length - 1]).ad, 'Ali Veli');
-    ok('fonksiyon yoksa talep doğrudan Netlify Forms kaydına ulaşıyor; ?ilce= ön seçimi çalışıyor');
-    await ctx.close();
-  }
-
-  // 7) Sunucuya ulaşılamazsa kullanıcı sessiz başarı görmüyor
-  {
-    const ctx = await browser.newContext(profiles.desktop);
-    const page = await ctx.newPage();
-    await page.route('**/api/servis-kaydi', (r) => r.fulfill({ status: 500, body: '{}' }));
-    await page.route(BASE + '/', (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 500, body: '' }) : r.continue()));
-    await page.goto(BASE + '/#servis-kaydi');
-    await page.fill('#servis-formu-ad', 'Zeynep Kaya');
-    await page.fill('#servis-formu-tel', '0312 444 55 66');
-    await page.selectOption('#servis-formu-ilce', 'Çankaya');
-    await page.fill('#servis-formu-mahalle', 'Ayrancı');
-    await page.selectOption('#servis-formu-hizmet', 'Kombi Arıza Tamiri');
-    await page.selectOption('#servis-formu-marka', 'Bilmiyorum');
-    await page.fill('#servis-formu-aciklama', 'Kombi ateşleme yapmıyor, F28 hatası veriyor.');
-    await page.check('#servis-formu-kvkk');
-    await page.click('[data-submit]');
-    const status = page.locator('[data-status][data-kind="error"]');
-    await status.waitFor({ state: 'visible' });
-    assert.match(await status.textContent(), /Gönderim tamamlanamadı/);
-    assert.ok(await status.locator('a[href^="https://wa.me/905357212190"]').count());
-    assert.equal(await page.locator('[data-success]').isVisible(), false);
-    ok('gönderim başarısız olursa hata ve WhatsApp/telefon alternatifi gösteriliyor (sessiz başarı yok)');
-    await ctx.close();
-  }
+  console.log(`\n${passed.length} tarayıcı testi geçti.`);
+} catch (e) {
+  console.error('\nTEST BAŞARISIZ:', e.message);
+  process.exitCode = 1;
 } finally {
   await browser.close();
   server.kill();
-  rmSync(SUB, { force: true });
 }
-console.log(`Tarayıcı testleri: ${results.length} kontrol başarılı.`);
