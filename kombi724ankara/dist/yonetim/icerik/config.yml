@@ -1,0 +1,75 @@
+# Decap CMS yapılandırması — Kombi 7/24 Ankara
+# Kurulum: README.md → "İçerik yönetimi". "repo" satırını kendi GitHub deponuzla değiştirin.
+backend:
+  name: github
+  repo: KULLANICI/DEPO
+  branch: main
+  base_url: https://api.netlify.com
+local_backend: true
+locale: tr
+publish_mode: editorial_workflow
+media_folder: kombi724ankara/src/images-src/cms
+public_folder: /images
+collections:
+  - name: blog
+    label: Blog yazıları
+    label_singular: Blog yazısı
+    folder: kombi724ankara/content/blog
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    summary: '{{title}} — {{category}}'
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: SEO başlığı, name: seoTitle, widget: string, required: false, hint: 'En fazla ~60 karakter. Boşsa "Başlık | Kombi 7/24 Ankara" kullanılır.' }
+      - { label: Meta açıklama, name: description, widget: text, hint: '120–160 karakter önerilir.' }
+      - { label: Yayın tarihi, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - { label: Güncelleme tarihi, name: updated, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - label: Kategori
+        name: category
+        widget: select
+        options:
+          - { label: 'Kombi Arızaları', value: kombi-arizalari }
+          - { label: 'Kombi Bakımı', value: kombi-bakimi }
+          - { label: 'Kombi Kullanımı', value: kombi-kullanimi }
+          - { label: 'Kombi Parçaları', value: kombi-parcalari }
+          - { label: 'Kombi Hata Kodları', value: kombi-hata-kodlari }
+          - { label: 'Kombi Markaları', value: kombi-markalari }
+          - { label: 'Petek Temizliği', value: petek-temizligi }
+          - { label: 'Kalorifer Tesisatı', value: kalorifer-tesisati }
+          - { label: 'Enerji Verimliliği', value: enerji-verimliligi }
+          - { label: 'Teknik Bilgiler', value: teknik-bilgiler }
+          - { label: 'Kombi Karşılaştırmaları', value: kombi-karsilastirmalari }
+          - { label: 'Mevsimsel Bakım Rehberleri', value: mevsimsel-bakim-rehberleri }
+      - label: Kapak görseli
+        name: cover
+        widget: select
+        hint: 'Lisanslı görsel havuzundan seçin. Yeni görsel eklemek için scripts/images.py ve research/gorsel-kaynaklari.md güncellenmelidir.'
+        options: ['akilli-termostat', 'alev-yakin', 'baca-kontrol', 'bakir-tesisat', 'buzlanmis-tesisat', 'devre-karti', 'devre-karti-yakin', 'donmus-boru', 'dus-sicak-su', 'gaz-alevi', 'gaz-alevi-halka', 'gaz-alevi-koyu', 'isinma-maliyeti', 'karli-ev', 'kart-tamiri-lehim', 'kis-apartman', 'kombi-alt-kontrol', 'kombi-modern-duvar', 'kombi-mutfak-genis', 'kombi-panel-ekran', 'kombi-reset-dugmesi', 'kombi-teknisyen-ayar', 'kombi-teknisyen-kontrol', 'kombi-yakin-teknisyen', 'kondens-borusu', 'kondens-borusu-donma', 'kondens-isitici-kablo', 'lehim-calismasi', 'manometre-bar', 'petek-anahtari', 'petek-bosaltma', 'petek-hava-alma', 'petek-hava-alma-teknisyen', 'petek-teknisyen', 'petek-teknisyen-vana', 'saha-ariza', 'saha-bakim', 'saha-kontrol', 'saha-petek', 'saha-revizyon', 'servis-ziyareti', 'sirkulasyon-pompasi', 'termomanometre', 'termostat-ayari', 'termostatik-vana', 'termostatik-vana-hesap', 'tesisat-baglantilari']
+      - { label: Kapak görseli açıklaması (alt metin), name: coverAlt, widget: string }
+      - { label: Öne çıkan, name: featured, widget: boolean, required: false, default: false }
+      - { label: İlgili hizmetler (virgülle), name: services, widget: string, required: false, hint: 'ör. kombi-bakimi, petek-temizligi' }
+      - { label: Bilgi merkezi bağlantıları (virgülle), name: kb, widget: string, required: false, hint: 'ör. kombi-arizalari/kombi-basinc-dusuruyor' }
+      - { label: İlgili yazılar (virgülle), name: related, widget: string, required: false }
+      - { label: Kaynakça, name: sources, widget: text, required: false, hint: 'Başlık | adres; Başlık | adres' }
+      - { label: Metin, name: body, widget: markdown, hint: 'Sık sorulan sorular için "## Sık sorulan sorular" başlığı ve altına "### Soru" + cevap paragrafı yazın.' }
+  - name: ayarlar
+    label: SEO ayarları
+    files:
+      - name: hizmetler
+        label: Hizmet sayfaları SEO başlık ve açıklamaları
+        file: kombi724ankara/content/seo.json
+        fields:
+          - { label: Açıklama, name: aciklama, widget: hidden }
+          - label: Hizmetler
+            name: hizmetler
+            widget: list
+            fields:
+              - label: Hizmet
+                name: slug
+                widget: select
+                options: ['kombi-tamirati', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi', 'kalorifer-tesisati', 'kombi-teknik-kontrol', 'kombi-sicak-su-sorunu', 'kombi-isitma-sorunu', 'kombi-basinc-sorunu', 'kombi-su-kacagi', 'parca-degisimi', 'acil-kombi-servisi']
+              - { label: SEO başlığı, name: title, widget: string, required: false }
+              - { label: Meta açıklama, name: description, widget: text, required: false }

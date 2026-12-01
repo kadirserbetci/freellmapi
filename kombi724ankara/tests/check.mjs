@@ -41,8 +41,7 @@ let linkCount = 0, anchorCount = 0, imgCount = 0;
 
 // ---------------------------------------------------------------- sayfa bazında kontroller
 for (const [path, h] of pages) {
-  const isPreviewArtifact = path.includes('_artifact');
-  if (isPreviewArtifact) continue;
+  if (path.includes('_artifact') || path.startsWith('/yonetim/')) continue;
   const noindex = /<meta name="robots" content="noindex/.test(h);
   if (!/^<!doctype html>/i.test(h)) fail(path, 'doctype yok');
   if (!/<html lang="tr"/.test(h)) fail(path, 'lang="tr" yok');

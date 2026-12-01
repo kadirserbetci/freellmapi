@@ -6,15 +6,33 @@
 import { esc } from './html.mjs';
 
 export function parseFrontMatter(src) {
-  const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
+  // Basit YAML ön bilgi okuyucu: "anahtar: değer", tırnaklı değerler, ">-" / "|" çok satırlı bloklar.
+  // İçerik yönetim aracının (Decap CMS) ürettiği biçimle uyumludur.
+  const m = src.replace(/\r/g, '').match(/^---\n([\s\S]*?)\n---\n?/);
   if (!m) return { data: {}, body: src };
   const data = {};
-  for (const line of m[1].split('\n')) {
-    const i = line.indexOf(':');
-    if (i === -1) continue;
-    data[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  const lines = m[1].split('\n');
+  const unquote = (v) => {
+    if (/^'.*'$/.test(v)) return v.slice(1, -1).replace(/''/g, "'");
+    if (/^".*"$/.test(v)) return v.slice(1, -1).replace(/\\"/g, '"');
+    return v;
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim() || /^\s/.test(line)) continue;
+    const c = line.indexOf(':');
+    if (c === -1) continue;
+    const key = line.slice(0, c).trim();
+    let val = line.slice(c + 1).trim();
+    if (/^[>|][-+]?$/.test(val)) {
+      const folded = val[0] === '>';
+      const block = [];
+      while (i + 1 < lines.length && (/^\s/.test(lines[i + 1]) || !lines[i + 1].trim())) block.push(lines[++i].trim());
+      val = folded ? block.join(' ').replace(/\s+/g, ' ').trim() : block.join('\n').trim();
+    } else val = unquote(val);
+    data[key] = val;
   }
-  return { data, body: src.slice(m[0].length) };
+  return { data, body: src.replace(/\r/g, '').slice(m[0].length) };
 }
 
 function inline(text) {

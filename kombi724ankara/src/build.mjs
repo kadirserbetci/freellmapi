@@ -105,6 +105,15 @@ const posts = readdirSync(blogDir)
   })
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title, 'tr')));
 
+// İçerik yönetiminden gelen SEO üzerine yazmaları (content/seo.json)
+const seo = JSON.parse(readFileSync(join(ROOT, 'content/seo.json'), 'utf8'));
+for (const o of seo.hizmetler || []) {
+  const svc = services.find((x) => x.slug === o.slug);
+  if (!svc) { console.warn('seo.json: bilinmeyen hizmet', o.slug); continue; }
+  if (o.title) svc.title = o.title;
+  if (o.description) svc.description = o.description;
+}
+
 // ---------------------------------------------------------------- sayfalar
 const pages = [];
 const add = (path, html, { sitemap = true, priority = 0.6, changefreq = 'monthly', lastmod = today } = {}) =>
@@ -206,7 +215,7 @@ if (!PREVIEW) {
     .join('\n');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm}\n</urlset>\n`);
 
-  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /kombi-teknik-bilgi-merkezi/arama/\n\nSitemap: ${site.url}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /kombi-teknik-bilgi-merkezi/arama/\nDisallow: /yonetim/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
   const redirects = [
     '# Eski veya alternatif adresler → yeni sayfalar (kalıcı 301)',
@@ -263,10 +272,116 @@ if (!PREVIEW) {
     "worker-src 'self'",
     'upgrade-insecure-requests',
   ].join('; ');
-  write(
-    '_headers',
-    `/*\n  Content-Security-Policy: ${csp}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n  Cross-Origin-Opener-Policy: same-origin\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/images/*\n  Cache-Control: public, max-age=2592000\n\n/icons/*\n  Cache-Control: public, max-age=2592000\n\n/sw.js\n  Cache-Control: no-cache\n`
-  );
+  // Güvenlik başlıkları: CSP site bölümlerine ayrı ayrı uygulanır; böylece /yonetim/ altındaki içerik yönetim
+  // aracı (Decap CMS) kendi daha geniş politikasıyla çalışabilir (Netlify aynı başlığı birleştirdiği için).
+  const common = `  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n  Cross-Origin-Opener-Policy: same-origin\n`;
+  const sections = [...new Set(pages.map((p) => p.path.split('/')[1]).filter((x) => x && !x.endsWith('.html')))].sort();
+  const cmsCsp = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-eval' https://unpkg.com",
+    "style-src 'self' 'unsafe-inline' https://unpkg.com",
+    "img-src 'self' data: blob: https://*.githubusercontent.com",
+    "font-src 'self' data:",
+    "connect-src 'self' https://api.github.com https://api.netlify.com http://localhost:8081",
+    "frame-src 'self'",
+    "frame-ancestors 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+  ].join('; ');
+  const blocks = [
+    `/\n  Content-Security-Policy: ${csp}\n${common}`,
+    `/*.html\n  Content-Security-Policy: ${csp}\n${common}`,
+    ...sections.map((sec) => `/${sec}/*\n  Content-Security-Policy: ${csp}\n${common}`),
+    `/yonetim/*\n  Content-Security-Policy: ${cmsCsp}\n${common}  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-cache\n`,
+    `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
+    `/images/*\n  Cache-Control: public, max-age=2592000\n`,
+    `/icons/*\n  Cache-Control: public, max-age=2592000\n`,
+    `/sw.js\n  Cache-Control: no-cache\n`,
+  ];
+  write('_headers', blocks.join('\n'));
+
+  // İçerik yönetimi (Decap CMS): blog yazıları ve hizmet SEO alanları. GitHub OAuth kurulumu gerektirir (README).
+  write('yonetim/icerik/index.html', `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>İçerik yönetimi | Kombi 7/24 Ankara</title>
+<link rel="cms-config-url" type="text/yaml" href="/yonetim/icerik/config.yml">
+</head>
+<body>
+<script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"></script>
+</body>
+</html>
+`);
+  const imageNames = Object.keys(JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'))).sort();
+  const yq = (s) => `'${String(s).replace(/'/g, "''")}'`;
+  write('yonetim/icerik/config.yml', `# Decap CMS yapılandırması — Kombi 7/24 Ankara
+# Kurulum: README.md → "İçerik yönetimi". "repo" satırını kendi GitHub deponuzla değiştirin.
+backend:
+  name: github
+  repo: KULLANICI/DEPO
+  branch: main
+  base_url: https://api.netlify.com
+local_backend: true
+locale: tr
+publish_mode: editorial_workflow
+media_folder: kombi724ankara/src/images-src/cms
+public_folder: /images
+collections:
+  - name: blog
+    label: Blog yazıları
+    label_singular: Blog yazısı
+    folder: kombi724ankara/content/blog
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    extension: md
+    format: frontmatter
+    summary: '{{title}} — {{category}}'
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: SEO başlığı, name: seoTitle, widget: string, required: false, hint: 'En fazla ~60 karakter. Boşsa "Başlık | Kombi 7/24 Ankara" kullanılır.' }
+      - { label: Meta açıklama, name: description, widget: text, hint: '120–160 karakter önerilir.' }
+      - { label: Yayın tarihi, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - { label: Güncelleme tarihi, name: updated, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - label: Kategori
+        name: category
+        widget: select
+        options:
+${BT.blogCategories.map((c) => `          - { label: ${yq(c.name)}, value: ${c.slug} }`).join('\n')}
+      - label: Kapak görseli
+        name: cover
+        widget: select
+        hint: 'Lisanslı görsel havuzundan seçin. Yeni görsel eklemek için scripts/images.py ve research/gorsel-kaynaklari.md güncellenmelidir.'
+        options: [${imageNames.map((n) => yq(n)).join(', ')}]
+      - { label: Kapak görseli açıklaması (alt metin), name: coverAlt, widget: string }
+      - { label: Öne çıkan, name: featured, widget: boolean, required: false, default: false }
+      - { label: İlgili hizmetler (virgülle), name: services, widget: string, required: false, hint: 'ör. kombi-bakimi, petek-temizligi' }
+      - { label: Bilgi merkezi bağlantıları (virgülle), name: kb, widget: string, required: false, hint: 'ör. kombi-arizalari/kombi-basinc-dusuruyor' }
+      - { label: İlgili yazılar (virgülle), name: related, widget: string, required: false }
+      - { label: Kaynakça, name: sources, widget: text, required: false, hint: 'Başlık | adres; Başlık | adres' }
+      - { label: Metin, name: body, widget: markdown, hint: 'Sık sorulan sorular için "## Sık sorulan sorular" başlığı ve altına "### Soru" + cevap paragrafı yazın.' }
+  - name: ayarlar
+    label: SEO ayarları
+    files:
+      - name: hizmetler
+        label: Hizmet sayfaları SEO başlık ve açıklamaları
+        file: kombi724ankara/content/seo.json
+        fields:
+          - { label: Açıklama, name: aciklama, widget: hidden }
+          - label: Hizmetler
+            name: hizmetler
+            widget: list
+            fields:
+              - label: Hizmet
+                name: slug
+                widget: select
+                options: [${services.map((x) => yq(x.slug)).join(', ')}]
+              - { label: SEO başlığı, name: title, widget: string, required: false }
+              - { label: Meta açıklama, name: description, widget: text, required: false }
+`);
 
   write(
     'manifest.webmanifest',
