@@ -1,4 +1,6 @@
 // Ortak bileşenler: üst bilgi, menü, CTA alanları, kartlar, form, SSS, footer.
+import { existsSync } from 'node:fs';
+import { isCC } from '../content/gorsel-politika.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { mahalleSayisi } from '../content/mahalleler.mjs';
 import areaMeta from '../assets/harita/bolge-haritasi.json' with { type: 'json' };
@@ -575,3 +577,7 @@ export const serviceAreaMap = ({ active, compact = false } = {}) => {
   <figcaption class="areamap__cap">${icon('pin', 'ico ico--sm')}<span>${compact ? '' : 'Noktalar ilçe merkezlerini gösterir; her ilçenin tüm mahallelerine hizmet veriyoruz. '}Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar.</span></figcaption>
 </figure>`;
 };
+
+// Paylaşım görseli: sayfanın kendi fotoğrafının JPG sürümü varsa ve stok (CC) değilse onu kullan
+const IMG_DIR = new URL('../assets/img/', import.meta.url);
+export const ogFor = (name) => (name && !isCC(name) && existsSync(new URL(`${name}.jpg`, IMG_DIR)) ? `/images/${name}.jpg` : undefined);

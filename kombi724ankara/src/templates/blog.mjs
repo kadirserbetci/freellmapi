@@ -210,7 +210,7 @@ ${finalCta({ waMsg, formHref })}`;
     crumbs,
     waMsg,
     ogType: 'article',
-    ogImage: p.cover ? `/images/${p.cover}.jpg` : undefined,
+    ogImage: p.cover ? `/images/${p.cover}.jpg` : p.coverArt ? `/images/og/blog-${p.slug}.jpg` : undefined,
     pageType: 'blog',
     pageKey: p.slug,
     schema: [
@@ -226,7 +226,7 @@ ${finalCta({ waMsg, formHref })}`;
         mainEntityOfPage: abs(path),
         author: { '@type': 'Organization', '@id': businessId, name: site.name },
         publisher: { '@id': businessId },
-        image: abs(p.cover ? `/images/${p.cover}.jpg` : '/images/og-kapak.jpg'),
+        image: abs(p.cover ? `/images/${p.cover}.jpg` : p.coverArt ? `/images/og/blog-${p.slug}.jpg` : '/images/og-kapak.jpg'),
         ...(p.sources.length ? { citation: p.sources.filter((s) => s.url).map((s) => s.url) } : {}),
       },
       ...(p.faq.length ? [faqSchema(p.faq)] : []),

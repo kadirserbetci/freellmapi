@@ -39,6 +39,7 @@ node tests/e2e.mjs                  # tarayıcı testleri (Playwright): tüm say
 node scripts/editorial-calendar.mjs # content/editorial-calendar.md dosyasını yeniden üretir
 python3 scripts/images.py           # fotoğrafları kırpar ve AVIF/WebP üretir (Pillow)
 python3 scripts/bolge-haritasi.py   # hizmet bölgesi haritasını OpenStreetMap karolarından üretir (tek seferlik)
+node scripts/og-kartlari.mjs        # paylaşım (WhatsApp/sosyal medya) kartları: blog, marka, ilçe — yeni marka/ilçe/özgün kapaklı yazı eklenince
 python3 research/tools/credits.py   # görsel lisans kaydını (research/gorsel-kaynaklari.md, credits.json) üretir
 python3 scripts/logo.py && node scripts/brand.mjs   # logo SVG'leri ve PNG/favicon/paylaşım görselleri
 ```
@@ -109,6 +110,15 @@ Anahtar yalnızca kendi bilgisayarınızdaki ortam değişkeninde durur; depoya 
 ## Blog kapakları
 
 Kendi Gemini görseli olmayan yazılarda `src/templates/kapak.mjs` yazıya özel bir SVG kapak çizer: kategori rengi, simge, başlık ve çizgisel kombi deseni. Bir yazıya fotoğraf bağlamak için `src/content/ai-gorseller.json` içinde `blog:<slug>` hedefi eklenir.
+
+## Paylaşım görselleri (og:image)
+
+WhatsApp ve sosyal medyada paylaşılan bağlantının önizleme görseli:
+- hizmet ve bilgi merkezi sayfalarında sayfanın kendi Gemini görseli (`ogFor`, `src/templates/components.mjs`),
+- özgün kapaklı blog yazılarında, marka ve ilçe sayfalarında `scripts/og-kartlari.mjs` ile üretilen 1200×630 kartlar (`src/assets/og/`, yalnızca canlı derlemeye kopyalanır),
+- diğer sayfalarda genel kapak (`og-kapak.jpg`).
+
+`node tests/check.mjs` her sayfanın og:image dosyasının gerçekten var olduğunu denetler; yeni bir marka/ilçe/yazı eklendiğinde kart üretilmemişse test uyarır.
 
 ## Servis kayıt formu nasıl çalışır?
 

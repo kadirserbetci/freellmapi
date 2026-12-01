@@ -168,6 +168,7 @@ ${finalCta({ waMsg, formHref, title: `${b.name} kombiniz için servis mi gerekiy
     crumbs,
     waMsg,
     pageType: 'brand',
+    ogImage: `/images/og/marka-${b.slug}.jpg`,
     pageKey: b.slug,
     schema: [
       {

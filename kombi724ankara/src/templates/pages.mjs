@@ -32,7 +32,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
 };
 import {
   telHref, waHref, waServiceMsg, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
-  chipLinks, processSteps, districtGrid, serviceAreaMap, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
+  chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
 } from './components.mjs';
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
@@ -362,6 +362,7 @@ ${finalCta({ waMsg, formHref, title: `${s.name} için servis talebi oluşturun` 
     path,
     title: s.title,
     description: s.description,
+    ogImage: ogFor(s.image),
     body,
     crumbs,
     waMsg,
@@ -477,6 +478,7 @@ ${finalCta({ waMsg, formHref, title: `${d.locative} kombi servisi mi arıyorsunu
     path,
     title: d.title,
     description: d.description,
+    ogImage: `/images/og/ilce-${d.slug}.jpg`,
     body,
     crumbs,
     waMsg,
@@ -534,6 +536,9 @@ ${section({ cls: 'section--alt', title: 'Sahadan kareler', headId: 'saha', body:
   <figure>${img('saha-ariza', 'Yanma odası ve eşanjör', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Yanma odası ve eşanjör</figcaption></figure>
   <figure>${img('saha-revizyon', 'Fan ve yanma grubu', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Fan ve yanma grubu</figcaption></figure>
 </div>` })}
+${factsBand()}
+${section({ title: 'Hizmet bölgemiz', headId: 'bolge', intro: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine hizmet veriyoruz. İlçenize dokunarak o bölgenin sayfasını açabilirsiniz.', body: serviceAreaMap() })}
+${section({ cls: 'section--alt', title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}
 ${finalCta()}`;
   return page({ path: '/hakkimizda/', title: about.title, description: about.description, body, crumbs, pageType: 'about' });
 }

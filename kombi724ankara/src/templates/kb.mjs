@@ -5,7 +5,7 @@ import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { markdown } from '../lib/markdown.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { waHref, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest } from './components.mjs';
+import { waHref, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest, ogFor } from './components.mjs';
 import { pageHero, HOME } from './pages.mjs';
 import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor } from '../../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
@@ -138,6 +138,7 @@ ${finalCta({ waMsg, formHref, title: 'Kombinizle ilgili teknik destek mi gerekiy
     crumbs,
     waMsg,
     ogType: 'article',
+    ogImage: ogFor(a.image),
     pageType: 'kb',
     pageKey: `${a.cat}/${a.slug}`,
     schema: [articleSchema(a, a.path), ...(a.faq?.length ? [faqSchema(a.faq.map(([q, ans]) => ({ q, a: ans })))] : []), ...schema],

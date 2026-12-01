@@ -111,7 +111,8 @@ if (existsSync(join(brandDir, 'og-kapak.jpg'))) copy(join(brandDir, 'og-kapak.jp
 copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
 // Marka logoları (üreticilerin resmî sitelerinden; yalnızca cihaz markasını tanımlamak için) ve
 // statik konum haritası (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
-for (const dir of ['markalar', 'harita']) {
+// Paylaşım kartları (scripts/og-kartlari.mjs) yalnızca canlı derlemede: önizlemede gerekmez, dosya sınırı var
+for (const dir of PREVIEW ? ['markalar', 'harita'] : ['markalar', 'harita', 'og']) {
   for (const f of readdirSync(join(SRC, 'assets', dir))) {
     if (f.endsWith('.json') || (PREVIEW && /-\d+\.webp$/.test(f))) continue; // önizlemede yalnızca büyük sürüm
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);

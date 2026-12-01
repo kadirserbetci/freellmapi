@@ -198,6 +198,13 @@ const stats = {
     if (!region.includes('class="kb-cta"')) fail(path, 'blog yazısında servis çağrısı (CTA) yok');
   }
 }
+// Paylaşım görseli: her sayfadaki og:image adresi dist içinde gerçek bir dosyaya karşılık gelmeli
+{
+  for (const [path, h] of pages) {
+    const m = h.match(/<meta property="og:image" content="https?:\/\/[^/"]+(\/[^"]*)"/);
+    if (m && !existsSync(join(DIST, decodeURIComponent(m[1])))) fail(path, `og:image dosyası yok: ${m[1]}`);
+  }
+}
 console.log('Sayılar:', JSON.stringify(stats, null, 1));
 if (warn.length) console.log(`\nUyarılar (${warn.length}):\n` + warn.slice(0, 40).join('\n') + (warn.length > 40 ? `\n… +${warn.length - 40}` : ''));
 if (errors.length) {
