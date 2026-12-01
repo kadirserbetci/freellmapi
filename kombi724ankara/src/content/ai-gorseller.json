@@ -3,6 +3,18 @@
   "name": "ai-ankara-kombi-servisi",
   "src": "ai/hero/ankara-kombi-servisi.webp",
   "title": "Mutfaktaki kombinin kontrol panelini ayarlayan teknisyen",
-  "where": "Ana sayfa"
+  "where": "Ana sayfa",
+  "targets": [
+   "hero"
+  ]
+ },
+ {
+  "name": "ai-kombi-tamiri",
+  "src": "ai/kombi-tamiri/kombi-tamiri.webp",
+  "title": "Kapağı açık kombinin iç aksamında tornavidayla onarım yapan teknisyen",
+  "where": "Kombi Tamiri",
+  "targets": [
+   "hizmet:kombi-tamirati"
+  ]
  }
 ]

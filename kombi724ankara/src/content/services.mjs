@@ -1,3 +1,4 @@
+import { aiFor } from './ai-hedefler.mjs';
 import { BRAND_NAMES } from './markalar.mjs';
 // Hizmet sayfaları. Her sayfanın içeriği özgündür; ortak şablon yalnızca düzeni belirler.
 // URL'ler mevcut sitedeki adreslerle aynı tutuldu (SEO değeri korunur); yeni sayfalar aynı yapıda eklendi.
@@ -381,4 +382,6 @@ export const formServiceOptions = [
 // Orijinal formdaki ilçe ve marka sıraları
 export const formDistricts = ['Çankaya', 'Keçiören', 'Altındağ', 'Etimesgut', 'Gölbaşı', 'Mamak', 'Pursaklar', 'Sincan', 'Yenimahalle'];
 export const formBrands = [...BRAND_NAMES, 'Diğer'];
+// Yapay zekâ görselleri (src/content/ai-gorseller.json) hizmet görsellerinin yerine geçer
+for (const s of services) { const g = aiFor('hizmet:' + s.slug); if (g) { s.image = g.name; s.imageAlt = g.title; } }
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));

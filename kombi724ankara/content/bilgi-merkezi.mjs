@@ -1,3 +1,4 @@
+import { aiFor } from '../src/content/ai-hedefler.mjs';
 // Kombi Teknik Bilgi Merkezi içerik dizini: kategorileri ve makaleleri bir araya getirir, yolları ve şemaları üretir.
 import { parts } from './kombi-parcalari.mjs';
 import { faults } from './kombi-arizalari.mjs';
@@ -108,7 +109,9 @@ for (const c of cats) {
       if (a.highlight || a.mode) { a.diagramSpec = a.mode ? { mode: a.mode } : { highlight: a.highlight }; a.diagram ||= `${c.slug}-${a.slug}`; }
     }
     a.description ||= a.desc;
-    if (a.image && !a.credit) a.credit = creditHtml(a.image);
+    const ai = aiFor(`kb:${c.slug}/${a.slug}`);
+    if (ai) { a.image = ai.name; a.imageAlt = ai.title; a.credit = ''; }
+    if (a.image && !a.credit && !ai) a.credit = creditHtml(a.image);
     articleByKey[`${c.slug}/${a.slug}`] = a;
     all.push(a);
   }

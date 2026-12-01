@@ -1,4 +1,4 @@
-import aiImages from '../content/ai-gorseller.json' with { type: 'json' };
+import { aiImages, aiFor } from '../content/ai-hedefler.mjs';
 // Sayfa şablonları.
 import { site } from '../config.mjs';
 import { services, serviceBySlug, formServiceOptions, formDistricts } from '../content/services.mjs';
@@ -74,7 +74,7 @@ export function homePage(posts = []) {
     </div>
     <div class="hero__side">
       <figure class="hero__media">
-        ${img('ai-ankara-kombi-servisi', 'Mutfak duvarındaki kombinin kontrol panelini ayarlayan teknisyen', { loading: 'eager', sizes: '(min-width: 1100px) 520px, (min-width: 760px) 44vw, 92vw', cls: 'hero__img' })}
+        ${img(aiFor('hero')?.name || 'kombi-teknisyen-ayar', aiFor('hero')?.title || 'Kombinin kontrol panelinde ayar yapan teknisyen', { loading: 'eager', sizes: '(min-width: 1100px) 520px, (min-width: 760px) 44vw, 92vw', cls: 'hero__img' })}
         <figcaption class="hero__readout">
           <span class="hero__gauge">${gaugeSvg({ value: 1.5, size: 'sm', title: 'Basınç göstergesi' })}</span>
           <span><strong>Basınç 1–1,5 bar arasında mı?</strong> Kombi soğukken olması gereken değer budur. <a href="/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/">Basınç rehberi</a></span>

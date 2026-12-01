@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 import { site, districtOrder } from './config.mjs';
+import { aiFor } from './content/ai-hedefler.mjs';
 import { services } from './content/services.mjs';
 import { districts, districtBySlug } from './content/districts.mjs';
 import { legalPages } from './content/pages.mjs';
@@ -105,6 +106,9 @@ const posts = readdirSync(blogDir)
     return BT.parsePost(f.replace(/\.md$/, ''), data, body);
   })
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title, 'tr')));
+
+// Yapay zekâ görselleri blog kapaklarının yerine geçer (src/content/ai-gorseller.json)
+for (const p of posts) { const g = aiFor('blog:' + p.slug); if (g) { p.cover = g.name; p.coverAlt = g.title; } }
 
 // İçerik yönetiminden gelen SEO üzerine yazmaları (content/seo.json)
 const seo = JSON.parse(readFileSync(join(ROOT, 'content/seo.json'), 'utf8'));
