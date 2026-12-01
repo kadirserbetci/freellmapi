@@ -150,8 +150,8 @@ ${section({
       </ul>
     </div>
     <div class="why__photos">
-      <figure class="why__photo why__photo--a">${img('saha-petek', 'Makineli petek temizliği sırasında radyatöre bağlı temizleme makinesi ve tesisattan alınan kirli su', { sizes: '(min-width: 1000px) 520px, 92vw' })}<figcaption>Makineli petek temizliği: kovadaki su, tesisattan alınan tortudur.</figcaption></figure>
-      <figure class="why__photo why__photo--b">${img('saha-ariza', 'Kapağı açılmış kombide yanma odası ve eşanjör', { sizes: '(min-width: 1000px) 260px, 45vw' })}<figcaption>Yanma odası ve eşanjör kontrolü</figcaption></figure>
+      <figure class="why__photo why__photo--a">${img('kombi-teknisyen-kontrol', 'Duvara monte kombiyi kontrol eden teknisyen', { sizes: '(min-width: 1000px) 520px, 92vw' })}<figcaption>Önce teşhis: kombi çalıştırılarak kontrol edilir. <a href="/gorsel-kaynaklari/#kombi-teknisyen-kontrol">Fotoğraf: Heatable · CC BY 2.0</a></figcaption></figure>
+      <figure class="why__photo why__photo--b">${img('saha-kontrol', 'Ön kapağı açılmış kombide elektronik ve hidrolik bölüm kontrolü', { sizes: '(min-width: 1000px) 260px, 45vw' })}<figcaption>Kombi 7/24 Ankara saha fotoğrafı</figcaption></figure>
     </div>
   </div>`,
 })}
@@ -543,7 +543,50 @@ export function contactPage() {
       <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener">${icon('route')}<span>Yol tarifi al</span></a>
     </div>
   </div>
+  <section class="contact-forms" aria-labelledby="iletisim-formu-baslik">
+    <div class="form-card contact-form">
+      <div class="form-card__head">
+        <p class="pill">${icon('mail', 'ico ico--sm')}İletişim formu</p>
+        <h2 id="iletisim-formu-baslik">Bize yazın</h2>
+        <p>Soru, öneri veya randevu değişikliği için kısa bir mesaj bırakın. Mesajınız WhatsApp’ta hazır olarak açılır; bilgileriniz sitemizde saklanmaz.</p>
+      </div>
+      <form class="sform" id="iletisim-formu" action="https://wa.me/${site.whatsapp.number}" method="get" target="_blank" novalidate data-contact-form aria-labelledby="iletisim-formu-baslik">
+        <div class="sform__errors" role="alert" tabindex="-1" hidden data-error-summary></div>
+        <div class="sform__grid">
+          <div class="field"><label for="iletisim-formu-ad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+            <input id="iletisim-formu-ad" name="ad" type="text" autocomplete="name" required maxlength="80" placeholder="Adınız Soyadınız" aria-describedby="iletisim-formu-ad-err"><p class="field__err" id="iletisim-formu-ad-err" hidden></p></div>
+          <div class="field"><label for="iletisim-formu-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+            <input id="iletisim-formu-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05XX XXX XX XX" aria-describedby="iletisim-formu-telefon-err"><p class="field__err" id="iletisim-formu-telefon-err" hidden></p></div>
+          <div class="field field--full"><label for="iletisim-formu-konu">Konu</label>
+            <select id="iletisim-formu-konu" name="konu"><option>Genel bilgi</option><option>Ücret bilgisi</option><option>Randevu değişikliği</option><option>Öneri / şikâyet</option><option>Diğer</option></select></div>
+          <div class="field field--full"><label for="iletisim-formu-mesaj">Mesajınız <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="iletisim-formu-mesaj" name="mesaj" rows="4" required maxlength="1000" placeholder="Mesajınızı yazın" aria-describedby="iletisim-formu-mesaj-err"></textarea><p class="field__err" id="iletisim-formu-mesaj-err" hidden></p></div>
+          <div class="field field--full"><label class="check"><input id="iletisim-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="iletisim-formu-kvkk-err"><span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; mesajımın WhatsApp üzerinden iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span></label><p class="field__err" id="iletisim-formu-kvkk-err" hidden></p></div>
+        </div>
+        <div class="sform__actions">
+          <button class="btn btn--wa btn--lg sform__submit" type="submit" data-track="whatsapp_click" data-loc="iletisim-formu">${icon('whatsapp')}<span>WhatsApp ile Gönder</span></button>
+          <p class="sform__note">${icon('lock', 'ico ico--sm')}WhatsApp’a yönlendirileceksiniz.</p>
+        </div>
+        <div class="sform__done" tabindex="-1" hidden data-done><p class="sform__done-title">${icon('check')}Mesajınız hazırlandı</p><p>Açılan WhatsApp penceresinde gönder düğmesine dokunmayı unutmayın.</p></div>
+      </form>
+    </div>
+    <div class="contact-areas">
+      <h2>Hizmet bölgeleri</h2>
+      <p class="muted">Keçiören merkezli olarak Ankara’nın 9 ilçesinde hizmet veriyoruz.</p>
+      ${chipLinks(orderedDistricts.map((d) => ({ href: `/bolgeler/${d.path}/`, text: d.name, icon: 'pin' })))}
+      <h2>Çalışma şekli</h2>
+      <ul class="dotlist">
+        <li>Servis talepleri ${site.hours.label} alınır; ziyaret zamanı birlikte belirlenir.</li>
+        <li>Ücret bilgisi işlemden önce paylaşılır; onayınız olmadan parça değiştirilmez.</li>
+        <li>Gaz kokusu gibi acil durumlarda önce 187 Doğal Gaz Acil hattını arayın.</li>
+      </ul>
+    </div>
+  </section>
 </div>
+<section class="section section--form" id="servis-kaydi" aria-label="Servis kayıt formu">
+  <span id="kayit" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap narrow-form">${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}</div>
+</section>
 ${selfCheck()}`;
   return page({
     path: '/iletisim/',

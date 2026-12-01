@@ -328,6 +328,41 @@
     });
   });
 
+  // İletişim formu (yalnızca WhatsApp): kısa genel mesaj
+  $$('[data-contact-form]').forEach(function (form) {
+    var rules = {
+      ad: function (v) { return v.length >= 3 && /\S\s+\S/.test(v) ? '' : 'Adınızı ve soyadınızı yazın.'; },
+      telefon: function (v) { return validPhone(v) ? '' : 'Geçerli bir telefon numarası yazın (ör. 0535 721 21 90).'; },
+      mesaj: function (v) { return v.length >= 10 ? '' : 'Mesajınızı yazın (en az 10 karakter).'; },
+      kvkk: function () { return form.elements.kvkk.checked ? '' : 'Devam etmek için KVKK aydınlatma metnini onaylayın.'; },
+    };
+    function check(name) {
+      var el = form.elements[name];
+      var msg = rules[name](clean(el.value));
+      var err = document.getElementById(form.id + '-' + name + '-err');
+      if (msg) { el.setAttribute('aria-invalid', 'true'); if (err) { err.textContent = msg; err.hidden = false; } return { el: el, msg: msg }; }
+      el.removeAttribute('aria-invalid'); if (err) { err.textContent = ''; err.hidden = true; }
+      return null;
+    }
+    Object.keys(rules).forEach(function (n) {
+      var el = form.elements[n];
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () { if (el.getAttribute('aria-invalid') === 'true') check(n); });
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var errors = Object.keys(rules).map(check).filter(Boolean);
+      showSummary(form, errors);
+      if (errors.length) return;
+      var text = ['Yeni Mesaj', 'Ad Soyad: ' + clean(form.elements.ad.value), 'Telefon: ' + formatPhone(clean(form.elements.telefon.value)),
+        'Konu: ' + clean(form.elements.konu.value), 'Mesaj: ' + clean(form.elements.mesaj.value)].join('\n');
+      var url = waUrl(text);
+      analytics.track('generate_lead', { method: 'whatsapp', form: 'iletisim' });
+      var w = window.open(url, '_blank', 'noopener');
+      var done = $('[data-done]', form); if (done) { done.hidden = false; done.focus(); }
+      if (!w) window.location.href = url;
+    });
+  });
+
   // Hızlı talep kartı (ana sayfa): seçimler servis kaydı sayfasına parametre olarak aktarılır
   $$('[data-quick-form]').forEach(function (qf) {
     qf.addEventListener('submit', function () { analytics.track('form_cta_click', { link_location: 'hizli-talep' }); });

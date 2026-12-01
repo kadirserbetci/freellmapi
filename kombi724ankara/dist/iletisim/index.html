@@ -12,7 +12,7 @@
 
 <link rel="preload" href="/assets/archivo-tr-latin.e262eb37f9.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.f457d2c99c.css">
+<link rel="stylesheet" href="/assets/site.b3cd3aee45.css">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -216,7 +216,156 @@
       <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.0119148,32.8632261" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-route"/></svg><span>Yol tarifi al</span></a>
     </div>
   </div>
+  <section class="contact-forms" aria-labelledby="iletisim-formu-baslik">
+    <div class="form-card contact-form">
+      <div class="form-card__head">
+        <p class="pill"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>İletişim formu</p>
+        <h2 id="iletisim-formu-baslik">Bize yazın</h2>
+        <p>Soru, öneri veya randevu değişikliği için kısa bir mesaj bırakın. Mesajınız WhatsApp’ta hazır olarak açılır; bilgileriniz sitemizde saklanmaz.</p>
+      </div>
+      <form class="sform" id="iletisim-formu" action="https://wa.me/905357212190" method="get" target="_blank" novalidate data-contact-form aria-labelledby="iletisim-formu-baslik">
+        <div class="sform__errors" role="alert" tabindex="-1" hidden data-error-summary></div>
+        <div class="sform__grid">
+          <div class="field"><label for="iletisim-formu-ad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+            <input id="iletisim-formu-ad" name="ad" type="text" autocomplete="name" required maxlength="80" placeholder="Adınız Soyadınız" aria-describedby="iletisim-formu-ad-err"><p class="field__err" id="iletisim-formu-ad-err" hidden></p></div>
+          <div class="field"><label for="iletisim-formu-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+            <input id="iletisim-formu-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05XX XXX XX XX" aria-describedby="iletisim-formu-telefon-err"><p class="field__err" id="iletisim-formu-telefon-err" hidden></p></div>
+          <div class="field field--full"><label for="iletisim-formu-konu">Konu</label>
+            <select id="iletisim-formu-konu" name="konu"><option>Genel bilgi</option><option>Ücret bilgisi</option><option>Randevu değişikliği</option><option>Öneri / şikâyet</option><option>Diğer</option></select></div>
+          <div class="field field--full"><label for="iletisim-formu-mesaj">Mesajınız <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="iletisim-formu-mesaj" name="mesaj" rows="4" required maxlength="1000" placeholder="Mesajınızı yazın" aria-describedby="iletisim-formu-mesaj-err"></textarea><p class="field__err" id="iletisim-formu-mesaj-err" hidden></p></div>
+          <div class="field field--full"><label class="check"><input id="iletisim-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="iletisim-formu-kvkk-err"><span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; mesajımın WhatsApp üzerinden iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span></label><p class="field__err" id="iletisim-formu-kvkk-err" hidden></p></div>
+        </div>
+        <div class="sform__actions">
+          <button class="btn btn--wa btn--lg sform__submit" type="submit" data-track="whatsapp_click" data-loc="iletisim-formu"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WhatsApp ile Gönder</span></button>
+          <p class="sform__note"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>WhatsApp’a yönlendirileceksiniz.</p>
+        </div>
+        <div class="sform__done" tabindex="-1" hidden data-done><p class="sform__done-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Mesajınız hazırlandı</p><p>Açılan WhatsApp penceresinde gönder düğmesine dokunmayı unutmayın.</p></div>
+      </form>
+    </div>
+    <div class="contact-areas">
+      <h2>Hizmet bölgeleri</h2>
+      <p class="muted">Keçiören merkezli olarak Ankara’nın 9 ilçesinde hizmet veriyoruz.</p>
+      <ul class="chips"><li><a class="chip" href="/bolgeler/cankaya-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Çankaya</a></li><li><a class="chip" href="/bolgeler/kecioren-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Keçiören</a></li><li><a class="chip" href="/bolgeler/yenimahalle-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Yenimahalle</a></li><li><a class="chip" href="/bolgeler/etimesgut-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Etimesgut</a></li><li><a class="chip" href="/bolgeler/mamak-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Mamak</a></li><li><a class="chip" href="/bolgeler/sincan-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Sincan</a></li><li><a class="chip" href="/bolgeler/altindag-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Altındağ</a></li><li><a class="chip" href="/bolgeler/pursaklar-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Pursaklar</a></li><li><a class="chip" href="/bolgeler/golbasi-kombi-servisi/"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Gölbaşı</a></li></ul>
+      <h2>Çalışma şekli</h2>
+      <ul class="dotlist">
+        <li>Servis talepleri 7 gün 24 saat alınır; ziyaret zamanı birlikte belirlenir.</li>
+        <li>Ücret bilgisi işlemden önce paylaşılır; onayınız olmadan parça değiştirilmez.</li>
+        <li>Gaz kokusu gibi acil durumlarda önce 187 Doğal Gaz Acil hattını arayın.</li>
+      </ul>
+    </div>
+  </section>
 </div>
+<section class="section section--form" id="servis-kaydi" aria-label="Servis kayıt formu">
+  <span id="kayit" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap narrow-form"><div class="form-card" id="servis-formu-kart">
+  <div class="form-card__head">
+    <p class="pill"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-form"/></svg>Online servis kayıt formu</p>
+    <h2 id="servis-formu-baslik">Servis Kaydı Aç</h2>
+    <p>Formu doldurun, size en kısa sürede dönüş yapalım ve talebinizi alalım. <span class="req-note"><span aria-hidden="true">*</span> işaretli alanlar zorunludur.</span></p>
+  </div>
+  <form class="sform" id="servis-formu" action="https://wa.me/905357212190" method="get" target="_blank" novalidate data-service-form aria-labelledby="servis-formu-baslik">
+    <div class="sform__errors" role="alert" tabindex="-1" hidden data-error-summary></div>
+    <div class="sform__grid">
+      <div class="field">
+        <label for="servis-formu-ad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+        <input id="servis-formu-ad" name="ad" type="text" autocomplete="name" required maxlength="80" placeholder="Adınız Soyadınız" aria-describedby="servis-formu-ad-err">
+        <p class="field__err" id="servis-formu-ad-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="servis-formu-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+        <input id="servis-formu-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05XX XXX XX XX" aria-describedby="servis-formu-telefon-err">
+        <p class="field__err" id="servis-formu-telefon-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="servis-formu-ilce">İlçe <span class="req" aria-hidden="true">*</span></label>
+        <select id="servis-formu-ilce" name="ilce" required aria-describedby="servis-formu-ilce-err">
+          <option value="">Seçiniz</option>
+          <option>Çankaya</option><option>Keçiören</option><option>Altındağ</option><option>Etimesgut</option><option>Gölbaşı</option><option>Mamak</option><option>Pursaklar</option><option>Sincan</option><option>Yenimahalle</option>
+        </select>
+        <p class="field__err" id="servis-formu-ilce-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="servis-formu-mahalle">Mahalle <span class="req" aria-hidden="true">*</span></label>
+        <input id="servis-formu-mahalle" name="mahalle" type="text" required maxlength="80" autocomplete="address-level4" placeholder="Mahalle adı" aria-describedby="servis-formu-mahalle-err">
+        <p class="field__err" id="servis-formu-mahalle-err" hidden></p>
+      </div>
+      <div class="field field--full">
+        <label for="servis-formu-adres">Adres <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="servis-formu-adres" name="adres" rows="2" required maxlength="300" autocomplete="street-address" placeholder="Cadde/sokak, bina ve daire no" aria-describedby="servis-formu-adres-err"></textarea>
+        <p class="field__err" id="servis-formu-adres-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="servis-formu-marka">Kombi Markası <span class="req" aria-hidden="true">*</span></label>
+        <select id="servis-formu-marka" name="marka" required aria-describedby="servis-formu-marka-err">
+          <option value="">Seçiniz</option>
+          <option>DemirDöküm</option><option>Vaillant</option><option>Baymak</option><option>Bosch</option><option>Buderus</option><option>E.C.A.</option><option>Viessmann</option><option>Ariston</option><option>Airfel</option><option>Protherm</option><option>Ferroli</option><option>Daikin</option><option>Alarko</option><option>Warmhaus</option><option>Immergas</option><option>Diğer</option>
+        </select>
+        <p class="field__err" id="servis-formu-marka-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="servis-formu-model">Kombi Modeli <small>(opsiyonel)</small></label>
+        <input id="servis-formu-model" name="model" type="text" maxlength="80" placeholder="Etiketteki model adı" aria-describedby="servis-formu-model-hint">
+        <p class="field__hint" id="servis-formu-model-hint">Kombinin altındaki veya ön kapağındaki etikette yazar.</p>
+      </div>
+      <div class="field field--full">
+        <label for="servis-formu-ariza">Arıza / Talep Türü <span class="req" aria-hidden="true">*</span></label>
+        <select id="servis-formu-ariza" name="ariza" required aria-describedby="servis-formu-ariza-err">
+          <option value="">Seçiniz</option>
+          <option>Kombi Yıllık Bakımı</option><option>Kombi Tamiri / Onarım</option><option>Kombi Arızası</option><option>Acil Kombi Servisi</option><option>Kombi Revizyonu</option><option>Kombi Anakart Tamiri</option><option>Petek Temizliği</option><option>Kalorifer Tesisatı</option><option>Kombi Arıza Tespiti</option><option>Parça Değişimi</option><option>Genel Servis Talebi</option><option>Kombi hiç çalışmıyor / yanmıyor</option><option>Kombi ateşleme yapmıyor</option><option>Musluktan sıcak su gelmiyor</option><option>Petekler / radyatörler ısınmıyor</option><option>Kalorifer / petekler geç ısınıyor</option><option>Kombi su akıtıyor / su kaçırıyor</option><option>Kombi basıncı düşüyor</option><option>Sürekli kombiye su eklemek gerekiyor</option><option>Kombi basıncı yükseliyor</option><option>Kombi ekranında hata / arıza kodu var</option><option>Kombi ses yapıyor / gürültülü çalışıyor</option><option>Kombi kendiliğinden sönüyor / kapanıyor</option><option>Kombi reset istiyor</option><option>Kombi suyu az ısıtıyor</option><option>Kombi fazla ısıtıyor</option><option>Diğer / Emin Değilim</option>
+        </select>
+        <p class="field__err" id="servis-formu-ariza-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="servis-formu-tarih">Tercih Edilen Tarih <small>(opsiyonel)</small></label>
+        <input id="servis-formu-tarih" name="tarih" type="date" data-min-today>
+      </div>
+      <div class="field">
+        <label for="servis-formu-saat">Saat Aralığı <small>(opsiyonel)</small></label>
+        <select id="servis-formu-saat" name="saat">
+          <option value="">Fark etmez</option>
+          <option>08:00–12:00</option>
+          <option>12:00–16:00</option>
+          <option>16:00–20:00</option>
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="servis-formu-foto">Fotoğraf <small>(opsiyonel)</small></label>
+        <div class="upload">
+          <input id="servis-formu-foto" name="foto" type="file" accept="image/*" multiple aria-describedby="servis-formu-foto-hint servis-formu-foto-err" data-photo-input>
+          <p class="upload__label"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg><span><strong>Fotoğraf seçin</strong> veya çekin</span></p>
+        </div>
+        <p class="field__hint" id="servis-formu-foto-hint">En fazla 3 fotoğraf, her biri en fazla 5 MB. Kombinin ekranı, etiketi veya arızalı bölgenin fotoğrafı yeterlidir. Fotoğraflar WhatsApp sohbetine eklenir.</p>
+        <ul class="upload__list" data-photo-list hidden></ul>
+        <p class="field__err" id="servis-formu-foto-err" hidden></p>
+      </div>
+      <div class="field field--full">
+        <label for="servis-formu-aciklama">Eklemek İstedikleriniz <small>(opsiyonel)</small></label>
+        <textarea id="servis-formu-aciklama" name="aciklama" rows="3" maxlength="1000" placeholder="Varsa ek detay yazabilirsiniz (ekrandaki hata kodu, ne zaman başladığı vb.)"></textarea>
+      </div>
+      <div class="field field--full">
+        <label class="check">
+          <input id="servis-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="servis-formu-kvkk-err">
+          <span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; servis talebim için bilgilerimin WhatsApp üzerinden Kombi 7/24 Ankara’ya iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span>
+        </label>
+        <p class="field__err" id="servis-formu-kvkk-err" hidden></p>
+      </div>
+    </div>
+    <div class="sform__actions">
+      <button class="btn btn--wa btn--lg sform__submit" type="submit" data-track="whatsapp_click" data-loc="servis-formu"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WhatsApp ile Gönder</span></button>
+      <p class="sform__note"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>WhatsApp’a yönlendirileceksiniz. Bilgileriniz sitemizde saklanmaz.</p>
+    </div>
+    <div class="sform__done" tabindex="-1" hidden data-done>
+      <p class="sform__done-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>WhatsApp mesajınız hazırlandı</p>
+      <p>Açılan WhatsApp penceresinde <strong>gönder</strong> düğmesine dokunmayı unutmayın. WhatsApp açılmadıysa <a href="#" data-wa-again target="_blank" rel="noopener">buraya dokunun</a> veya <a href="tel:+905357212190">0535 721 21 90</a> numarasını arayın.</p>
+      <div class="sform__photos" data-photo-help hidden>
+        <p><strong>Fotoğraflarınızı ekleyin:</strong> WhatsApp sohbetinde ataç (📎) veya kamera simgesine dokunarak seçtiğiniz fotoğrafları gönderin.</p>
+        <button class="btn btn--wa-outline" type="button" data-photo-share hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg><span>Fotoğrafları WhatsApp’ta paylaş</span></button>
+      </div>
+    </div>
+  </form>
+</div></div>
+</section>
 <section class="section section--check" aria-labelledby="kontrol-baslik">
   <div class="wrap selfcheck">
     <div class="selfcheck__gauge"><svg class="illus illus--lg" viewBox="0 0 240 200" role="img" aria-label="Kombi basınç göstergesi: ibre 1,5 bar değerinde, yeşil bölge 1 ile 2 bar arası">
@@ -316,6 +465,6 @@
 </nav>
 <a class="wa-float" href="https://wa.me/905357212190?text=Merhaba%2C%20Kombi%207%2F24%20Ankara%20internet%20sitesi%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum.%20Kombimle%20ilgili%20teknik%20servis%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="yuzen-buton" aria-label="WhatsApp ile yazın"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
 
-<script src="/assets/site.ed3e00b150.js" defer></script>
+<script src="/assets/site.304dee2981.js" defer></script>
 </body>
 </html>

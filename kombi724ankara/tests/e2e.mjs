@@ -177,6 +177,21 @@ try {
     assert.equal(await page.$eval(`${f} [name=ilce]`, (e) => e.value), 'Mamak');
     assert.equal(await page.$eval(`${f} [name=telefon]`, (e) => e.value), '05321112233');
     ok('ana sayfa hızlı talep kartı: seçimler servis kaydı formuna aktarılır');
+
+    await page.goto(BASE + '/iletisim/');
+    await page.evaluate(() => { window.__opened = []; });
+    await page.click('#iletisim-formu button[type=submit]');
+    assert.equal(await page.locator('#iletisim-formu [data-error-summary] li').count(), 4);
+    await page.fill('#iletisim-formu [name=ad]', 'Mehmet Kaya');
+    await page.fill('#iletisim-formu [name=telefon]', '0312 555 44 33');
+    await page.selectOption('#iletisim-formu [name=konu]', 'Ücret bilgisi');
+    await page.fill('#iletisim-formu [name=mesaj]', 'Petek temizliği hakkında bilgi almak istiyorum.');
+    await page.check('#iletisim-formu [name=kvkk]');
+    await page.click('#iletisim-formu button[type=submit]');
+    const cm = new URL((await page.evaluate(() => window.__opened))[0]).searchParams.get('text');
+    assert.equal(cm, 'Yeni Mesaj\nAd Soyad: Mehmet Kaya\nTelefon: 0312 555 44 33\nKonu: Ücret bilgisi\nMesaj: Petek temizliği hakkında bilgi almak istiyorum.');
+    assert.ok(await page.locator('#iletisim #servis-formu, #servis-formu').count());
+    ok('iletişim sayfası: genel iletişim formu doğrular ve WhatsApp mesajı açar; servis kayıt formu da sayfada');
     await ctx.close();
   }
 

@@ -1098,3 +1098,15 @@ body { padding-bottom: calc(var(--bar-h) + 10px + env(safe-area-inset-bottom, 0p
 .credits__grid figcaption { display: grid; gap: 3px; padding: 12px 14px; font-size: var(--fs-xs); color: var(--muted); }
 .credits__grid figcaption strong { color: var(--navy); font-size: var(--fs-small); }
 .credits__grid a { color: var(--navy); }
+/* Kontrast düzeltmeleri (Lighthouse) */
+.brandchip span { color: #1d6b41; }
+.prose .btn { text-decoration: none; font-weight: 650; }
+.prose .btn--ember, .prose .btn--navy, .prose .btn--wa { color: #fff; }
+.prose .btn--ember:hover, .prose .btn--navy:hover, .prose .btn--wa:hover { color: #fff; }
+.contact-forms { display: grid; gap: 28px; margin-block: 40px clamp(40px, 6vw, 72px); }
+@media (min-width: 1000px) { .contact-forms { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; } }
+.contact-areas h2 { font-size: 1.35rem; margin: 0 0 8px; }
+.contact-areas h2 + p { margin-bottom: 14px; }
+.contact-areas .chips + h2 { margin-top: 32px; }
+.contact-areas .dotlist { margin-top: 10px; }
+.narrow-form { max-width: calc(900px + var(--gutter) + var(--gutter-r)); }

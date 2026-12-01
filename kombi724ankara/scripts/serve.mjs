@@ -7,6 +7,7 @@
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -48,6 +49,14 @@ createServer(async (req, res) => {
   if (!file && !url.pathname.endsWith('/') && findFile(url.pathname + '/')) { res.writeHead(301, { Location: url.pathname + '/' }); res.end(); return; }
   const status = file ? 200 : 404;
   file = file || join(DIST, '404.html');
-  res.writeHead(status, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' });
-  res.end(readFileSync(file));
+  // Netlify gibi metin dosyalarını sıkıştırarak sun (ölçümlerin gerçekçi olması için)
+  const type = TYPES[extname(file)] || 'application/octet-stream';
+  let body = readFileSync(file);
+  const headers = { 'Content-Type': type };
+  if (/text|javascript|json|xml|svg|manifest/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) {
+    body = gzipSync(body); headers['Content-Encoding'] = 'gzip'; headers.Vary = 'Accept-Encoding';
+  }
+  if (url.pathname.startsWith('/assets/')) headers['Cache-Control'] = 'public, max-age=31536000, immutable';
+  res.writeHead(status, headers);
+  res.end(body);
 }).listen(PORT, () => console.log(`http://localhost:${PORT}`));
