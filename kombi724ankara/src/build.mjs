@@ -86,7 +86,16 @@ if (PREVIEW) {
 const imgDir = join(SRC, 'assets/img');
 setImageManifest(JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8')));
 // Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede yalnızca WebP kullanılır.
-for (const f of readdirSync(imgDir)) if (!f.endsWith('.json') && !(PREVIEW && f.endsWith('.avif'))) copy(join(imgDir, f), `images/${f}`);
+{
+  // Önizleme yayını 512 dosyayla sınırlı: önizlemede her görselin yalnızca en geniş WebP sürümü kullanılır.
+  const imgManifest = JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'));
+  const previewKeep = new Set(Object.entries(imgManifest).map(([n, m]) => `${n}-${m.widths[m.widths.length - 1]}.webp`));
+  for (const f of readdirSync(imgDir)) {
+    if (f.endsWith('.json')) continue;
+    if (PREVIEW && !previewKeep.has(f)) continue;
+    copy(join(imgDir, f), `images/${f}`);
+  }
+}
 const brandDir = join(SRC, 'assets/brand');
 for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'logo.svg']) {
   if (existsSync(join(brandDir, f))) copy(join(brandDir, f), `icons/${f}`);
@@ -193,7 +202,9 @@ for (const p of pages) {
       .replace(/<link rel="preload"[^>]+>\n?/, '')
       .replace(/<link rel="manifest"[^>]+>\n?/, '')
       .replace('<html lang="tr"', '<html lang="tr" data-env="preview"')
-      .replace(/<source type="image\/avif"[^>]*>/g, '');
+      .replace(/<source type="image\/avif"[^>]*>/g, '')
+      .replace(/ srcset="[^"]*"/g, '')
+      .replace(/ sizes="[^"]*"/g, '');
     html = relativize(html, p.path);
   }
   write(pageFile(p.path), html);
