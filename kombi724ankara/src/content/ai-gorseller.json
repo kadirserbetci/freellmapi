@@ -16,5 +16,57 @@
   "targets": [
    "hizmet:kombi-tamirati"
   ]
+ },
+ {
+  "name": "ai-kombi-bakimi",
+  "src": "ai/kombi-bakimi/kombi-bakimi.webp",
+  "title": "Kapağı açık kombinin brülör bölümünü fırçayla temizleyen teknisyen",
+  "where": "Kombi Bakımı",
+  "targets": [
+   "hizmet:kombi-bakimi",
+   "blog:kombi-bakimi-ne-siklikla-yapilmali",
+   "blog:kombi-bakim-ucretini-etkileyen-faktorler"
+  ]
+ },
+ {
+  "name": "ai-kombi-revizyonu",
+  "src": "ai/kombi-revizyonu/kombi-revizyonu.webp",
+  "title": "Açık kombinin önünde örtü üzerine dizilmiş pompa, eşanjör ve vana gibi yedek parçalar",
+  "where": "Kombi Revizyonu",
+  "targets": [
+   "hizmet:kombi-revizyonu",
+   "blog:kombide-en-sik-degisen-parcalar"
+  ]
+ },
+ {
+  "name": "ai-kombi-anakart-tamiri",
+  "src": "ai/anakart-tamiri/kombi-anakart-tamiri.webp",
+  "title": "Kombi elektronik kartını ölçü aleti ve havyayla inceleyen teknisyen",
+  "where": "Kombi Anakart Tamiri",
+  "targets": [
+   "hizmet:kombi-anakart-tamiri"
+  ]
+ },
+ {
+  "name": "ai-petek-temizleme-makinesi",
+  "src": "ai/petek-temizligi/petek-temizleme-makinesi.webp",
+  "title": "Hortumlarla petek vanalarına bağlanmış petek temizleme makinesini çalıştıran teknisyen",
+  "where": "Petek Temizliği",
+  "targets": [
+   "hizmet:petek-temizligi",
+   "blog:petek-temizligi-ne-zaman-yapilmali",
+   "blog:petek-temizligi-yontemleri-karsilastirma"
+  ]
+ },
+ {
+  "name": "ai-kombi-ariza-tespiti",
+  "src": "ai/kombi-tamiri/kombi-ariza-tespiti.webp",
+  "title": "Kombinin baca bağlantısında baca gazı analiz cihazıyla ölçüm yapan teknisyen",
+  "where": "Kombi Arıza Tespiti",
+  "targets": [
+   "hizmet:kombi-ariza-tespiti",
+   "blog:kombi-bakiminda-teknisyene-sorulacak-sorular",
+   "blog:kombi-hata-kodu-dogru-nasil-okunur"
+  ]
  }
 ]

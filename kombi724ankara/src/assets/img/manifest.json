@@ -431,5 +431,50 @@
    800,
    1200
   ]
+ },
+ "ai-kombi-bakimi": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-revizyonu": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-anakart-tamiri": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-petek-temizleme-makinesi": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-ariza-tespiti": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
  }
 }
