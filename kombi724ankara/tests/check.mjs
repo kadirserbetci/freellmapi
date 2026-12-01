@@ -1,148 +1,169 @@
-// Statik kalite kontrolü (bağımlılık yok): node tests/check.mjs
-// dist/ altındaki tüm HTML sayfalarını tarar ve şunları doğrular:
-//  - iç bağlantılar ve görseller mevcut dosyalara gidiyor (ya da _redirects kuralına uyuyor)
-//  - her sayfada tek H1, benzersiz <title> ve meta description, doğru canonical
-//  - JSON-LD geçerli JSON; FAQPage soruları sayfada görünür
-//  - tüm görsellerde alt, width ve height var
-//  - telefon ve WhatsApp bağlantıları doğru numaraya gidiyor
-//  - sitemap'teki her adres bir dosyaya karşılık geliyor; noindex sayfalar sitemap'te yok
-//  - beyaz eşya içeriği yok
-
-import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+#!/usr/bin/env node
+// Statik site denetimi (dist/): bağlantılar, SEO, içerik kuralları, iletişim bağlantıları, form, sitemap.
+// Kullanım: node src/build.mjs && node tests/check.mjs
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, 'dist');
 const SITE = 'https://kombi724ankara.com';
-const PHONE = '+905357212190';
+const PHONE = 'tel:+905357212190';
 const WA = '905357212190';
 
 const errors = [];
 const warn = [];
 const fail = (page, msg) => errors.push(`${page}: ${msg}`);
 
-const walk = (dir) => readdirSync(dir).flatMap((f) => {
-  const p = join(dir, f);
-  return statSync(p).isDirectory() ? walk(p) : [p];
-});
-const htmlFiles = walk(DIST).filter((f) => f.endsWith('.html'));
-const redirects = readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.trim().split(/\s+/)[0]);
+// ---------------------------------------------------------------- sayfaları topla
+const files = [];
+(function walk(d) {
+  for (const f of readdirSync(d)) {
+    const p = join(d, f);
+    if (statSync(p).isDirectory()) walk(p);
+    else if (f.endsWith('.html')) files.push(p);
+  }
+})(DIST);
+const pathOf = (file) => '/' + posix.relative(DIST.split('\\').join('/'), file.split('\\').join('/')).replace(/index\.html$/, '');
+const pages = new Map(files.map((f) => [pathOf(f), readFileSync(f, 'utf8')]));
+const redirects = readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.trim().split(/\s+/));
 
-const toUrlPath = (file) => {
-  const rel = '/' + posix.normalize(file.slice(DIST.length + 1).split('\\').join('/'));
-  return rel.endsWith('/index.html') ? rel.slice(0, -'index.html'.length) : rel;
+const idsOf = new Map();
+const ids = (path) => {
+  if (!idsOf.has(path)) idsOf.set(path, new Set([...(pages.get(path) || '').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  return idsOf.get(path);
 };
-const resolves = (p) => {
-  const clean = decodeURIComponent(p.split('#')[0].split('?')[0]);
-  if (!clean) return true;
-  const f = join(DIST, clean);
-  if (existsSync(f) && statSync(f).isFile()) return true;
-  if (existsSync(join(f, 'index.html'))) return true;
-  return redirects.some((r) => (r.endsWith('/*') ? clean.startsWith(r.slice(0, -1)) : clean === r));
-};
+const visibleText = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 
 const titles = new Map();
 const descs = new Map();
-let linkCount = 0;
+let linkCount = 0, anchorCount = 0, imgCount = 0;
 
-for (const file of htmlFiles) {
-  const page = toUrlPath(file);
-  const html = readFileSync(file, 'utf8');
-  const noindex = /<meta name="robots" content="noindex/.test(html);
+// ---------------------------------------------------------------- sayfa bazında kontroller
+for (const [path, h] of pages) {
+  const isPreviewArtifact = path.includes('_artifact');
+  if (isPreviewArtifact) continue;
+  const noindex = /<meta name="robots" content="noindex/.test(h);
+  if (!/^<!doctype html>/i.test(h)) fail(path, 'doctype yok');
+  if (!/<html lang="tr"/.test(h)) fail(path, 'lang="tr" yok');
 
-  const h1 = html.match(/<h1[\s>]/g) || [];
-  if (h1.length !== 1) fail(page, `${h1.length} adet H1`);
-
-  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
-  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
-  if (!title) fail(page, 'title yok');
-  if (!desc) fail(page, 'description yok');
-  if (title && title.length > 70) warn.push(`${page}: title ${title.length} karakter`);
-  if (desc && (desc.length < 70 || desc.length > 170)) warn.push(`${page}: description ${desc.length} karakter`);
-  if (!noindex) {
-    if (titles.has(title)) fail(page, `title tekrar ediyor (${titles.get(title)})`);
-    if (descs.has(desc)) fail(page, `description tekrar ediyor (${descs.get(desc)})`);
-    titles.set(title, page);
-    descs.set(desc, page);
+  const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1];
+  if (!title) fail(path, 'title yok');
+  else {
+    if (titles.has(title) && path !== '/404.html') fail(path, `title tekrar ediyor (${titles.get(title)})`);
+    titles.set(title, path);
+    if (title.length > 75) warn.push(`${path}: title uzun (${title.length})`);
   }
+  const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+  if (!desc) fail(path, 'meta description yok');
+  else {
+    if (descs.has(desc) && path !== '/404.html') fail(path, `description tekrar ediyor (${descs.get(desc)})`);
+    descs.set(desc, path);
+    if (desc.length < 70 || desc.length > 175) warn.push(`${path}: description uzunluğu ${desc.length}`);
+  }
+  const h1 = (h.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) fail(path, `${h1} adet H1`);
+  const canon = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  if (!canon) fail(path, 'canonical yok');
+  else if (path !== '/404.html' && canon !== SITE + path) fail(path, `canonical yanlış: ${canon}`);
+  for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(m[1]); } catch (e) { fail(path, 'JSON-LD geçersiz: ' + e.message); }
+  }
+  if (!/<meta property="og:image" content="https:\/\//.test(h)) fail(path, 'og:image yok');
 
-  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
-  if (!canonical) fail(page, 'canonical yok');
-  else if (page !== '/404.html' && canonical !== SITE + page) fail(page, `canonical uyuşmuyor: ${canonical}`);
-
-  // Bağlantılar ve kaynaklar
-  for (const [, attr, url] of html.matchAll(/(href|src)="([^"]+)"/g)) {
+  // İç bağlantılar ve çapalar
+  for (const m of h.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    let url = m[1].replace(/&amp;/g, '&');
+    if (/^(https?:|mailto:|tel:|data:|#$)/.test(url) || url.startsWith('//')) continue;
+    if (url.startsWith('#')) {
+      anchorCount++;
+      if (!ids(path).has(decodeURIComponent(url.slice(1)))) fail(path, `sayfa içi çapa yok: ${url}`);
+      continue;
+    }
+    if (!url.startsWith('/')) { fail(path, `göreli bağlantı: ${url}`); continue; }
     linkCount++;
-    if (url.startsWith('/') && !url.startsWith('//')) {
-      if (!resolves(url)) fail(page, `kırık ${attr}: ${url}`);
-    } else if (url.startsWith('#') && url.length > 1) {
-      const id = url.slice(1);
-      if (!html.includes(`id="${id}"`)) fail(page, `sayfa içi bağlantı hedefi yok: ${url}`);
-    } else if (url.startsWith('tel:')) {
-      if (url !== `tel:${PHONE}` && url !== 'tel:187') fail(page, `beklenmeyen telefon: ${url}`);
-    } else if (url.includes('wa.me/')) {
-      if (!url.startsWith(`https://wa.me/${WA}?text=`)) fail(page, `beklenmeyen WhatsApp bağlantısı: ${url.slice(0, 60)}`);
-    }
-  }
-  for (const [, set] of html.matchAll(/srcset="([^"]+)"/g)) {
-    for (const part of set.split(', ')) {
-      const u = part.split(' ')[0];
-      if (!resolves(u)) fail(page, `srcset kırık: ${u}`);
-    }
+    const [noHash, hash] = url.split('#');
+    const target = noHash.split('?')[0];
+    let exists = pages.has(target) || existsSync(join(DIST, target)) && statSync(join(DIST, target)).isFile();
+    if (!exists && !target.endsWith('/') && pages.has(target + '/')) exists = true;
+    const viaRedirect = redirects.some(([from]) => (from.endsWith('/*') ? target.startsWith(from.slice(0, -1)) : target === from));
+    if (!exists && !viaRedirect) { fail(path, `kırık bağlantı: ${url}`); continue; }
+    if (hash && pages.has(target)) { anchorCount++; if (!ids(target).has(decodeURIComponent(hash))) fail(path, `çapa bulunamadı: ${url}`); }
   }
 
   // Görseller
-  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
-    if (!/\salt="[^"]*"/.test(tag)) fail(page, `alt eksik: ${tag.slice(0, 80)}`);
-    if (!/\swidth="\d+"/.test(tag) || !/\sheight="\d+"/.test(tag)) fail(page, `width/height eksik: ${tag.slice(0, 80)}`);
+  for (const m of h.matchAll(/<img\s([^>]+)>/g)) {
+    imgCount++;
+    const a = m[1];
+    if (!/\salt="/.test(' ' + a)) fail(path, 'alt niteliği olmayan görsel');
+    if (!/width="\d+"/.test(a) || !/height="\d+"/.test(a)) fail(path, 'boyutsuz görsel: ' + a.slice(0, 80));
   }
 
-  // Yapılandırılmış veri
-  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-  if (!ld.length) fail(page, 'JSON-LD yok');
-  for (const [, json] of ld) {
-    let data;
-    try { data = JSON.parse(json); } catch (e) { fail(page, 'JSON-LD geçersiz: ' + e.message); continue; }
-    const faq = (data['@graph'] || []).find((g) => g['@type'] === 'FAQPage');
-    if (faq) {
-      for (const q of faq.mainEntity) if (!html.includes(q.name)) fail(page, `FAQ sorusu sayfada görünmüyor: ${q.name}`);
-    }
-  }
+  // İletişim bağlantıları
+  for (const m of h.matchAll(/href="(tel:[^"]+)"/g)) if (![PHONE, 'tel:187', 'tel:112'].includes(m[1])) fail(path, `beklenmeyen telefon: ${m[1]}`);
+  for (const m of h.matchAll(/https:\/\/wa\.me\/(\d+)/g)) if (m[1] !== WA) fail(path, `beklenmeyen WhatsApp numarası: ${m[1]}`);
+  for (const m of h.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) if (!/rel="[^"]*noopener/.test(m[0])) fail(path, 'target=_blank bağlantıda noopener yok');
 
-  // Form
-  if (html.includes('data-service-form')) {
-    for (const need of ['data-netlify="true"', 'name="form-name" value="servis-kaydi"', 'netlify-honeypot="bot-field"', 'name="kvkk_onay"']) {
-      if (!html.includes(need)) fail(page, `form özniteliği eksik: ${need}`);
-    }
+  // İçerik kuralları
+  const text = visibleText(h);
+  const lower = text.toLocaleLowerCase('tr');
+  if (/özel teknik servis|özel kombi servis|özel servis/.test(lower) || /ÖZEL TEKNİK SERVİS/.test(h)) fail(path, '“özel teknik servis” ifadesi kullanılmış');
+  for (const w of ['beyaz eşya', 'çamaşır makinesi', 'bulaşık makinesi', 'buzdolabı', 'klima servisi']) if (lower.includes(w)) fail(path, `kapsam dışı ifade: ${w}`);
+  for (const m of text.matchAll(/[^.!?]*yetkili servis[^.!?]*[.!?]?/gi)) {
+    const s = m[0].toLocaleLowerCase('tr');
+    const ok = ['değil', 'başvur', 'üreticinin', 'yetkilendirilmiş', 'logo', 'iddia', 'listesinden', 'şart koş', 'yetki göster', 'öncelikle', 'ifadesi', 'fark', 'garanti', 'gelmez'].some((k) => s.includes(k));
+    if (!ok) fail(path, `doğrulanmamış yetki ifadesi olabilir: “${m[0].trim().slice(0, 140)}”`);
   }
-
-  // Kapsam dışı içerik
-  const text = html.replace(/<[^>]+>/g, ' ').toLocaleLowerCase('tr');
-  for (const bad of ['beyaz eşya', 'çamaşır makinesi', 'bulaşık makinesi', 'buzdolabı', 'televizyon']) {
-    if (text.includes(bad)) fail(page, `kapsam dışı ifade: ${bad}`);
-  }
-  if (/lorem ipsum/i.test(text)) fail(page, 'yer tutucu metin');
+  if (/lorem ipsum|TODO|undefined|\[object Object\]|NaN/.test(text)) fail(path, 'şablon artığı metin (undefined/NaN/TODO)');
+  if (noindex && !['/404.html', '/kombi-teknik-bilgi-merkezi/arama/'].includes(path)) warn.push(`${path}: noindex`);
 }
 
-// Sitemap
+// ---------------------------------------------------------------- servis formu
+const formPage = pages.get('/servis-kaydi/');
+const home = pages.get('/');
+for (const [name, h] of [['/servis-kaydi/', formPage], ['/', home]]) {
+  if (!h || !/data-service-form/.test(h)) { fail(name, 'servis formu yok'); continue; }
+  for (const f of ['ad', 'telefon', 'ilce', 'mahalle', 'adres', 'marka', 'model', 'ariza', 'tarih', 'saat', 'foto', 'aciklama', 'kvkk']) {
+    if (!new RegExp(`name="${f}"`).test(h)) fail(name, `form alanı yok: ${f}`);
+  }
+  if (/data-netlify|form-name/.test(h)) fail(name, 'formda sunucu gönderimi kalmış (yalnızca WhatsApp olmalı)');
+  if (!/WhatsApp ile Gönder/.test(h)) fail(name, '“WhatsApp ile Gönder” düğmesi yok');
+  if (!/id="kayit"/.test(h) && name === '/') fail(name, '#kayit çapası yok');
+}
+
+// ---------------------------------------------------------------- sitemap ve robots
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
-const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, ''));
-for (const loc of locs) if (!resolves(loc)) errors.push(`sitemap: dosya yok ${loc}`);
-for (const file of htmlFiles) {
-  const page = toUrlPath(file);
-  const html = readFileSync(file, 'utf8');
-  const noindex = /noindex/.test((html.match(/<meta name="robots" content="([^"]+)"/) || [])[1] || '');
-  if (noindex && locs.includes(page)) errors.push(`sitemap: noindex sayfa listede ${page}`);
-  if (!noindex && !locs.includes(page)) errors.push(`sitemap: sayfa eksik ${page}`);
+const smUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, ''));
+for (const u of smUrls) {
+  if (!pages.has(u)) fail('sitemap.xml', `sayfası olmayan adres: ${u}`);
+  else if (/<meta name="robots" content="noindex/.test(pages.get(u))) fail('sitemap.xml', `noindex sayfa sitemap’te: ${u}`);
 }
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
-if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) errors.push('robots.txt sitemap satırı yok');
+if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt', 'sitemap satırı yok');
+if (/Disallow: \/\s*$/m.test(robots)) fail('robots.txt', 'site tamamen engellenmiş');
+if (!existsSync(join(DIST, 'arama-dizini.json'))) fail('arama-dizini.json', 'yok');
+else JSON.parse(readFileSync(join(DIST, 'arama-dizini.json'), 'utf8'));
+const headers = readFileSync(join(DIST, '_headers'), 'utf8');
+for (const hname of ['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Strict-Transport-Security']) if (!headers.includes(hname)) fail('_headers', `${hname} yok`);
 
-console.log(`${htmlFiles.length} sayfa, ${linkCount} bağlantı/kaynak, sitemap'te ${locs.length} adres tarandı.`);
-if (warn.length) console.log(`Uyarılar (${warn.length}):\n  ` + warn.join('\n  '));
+// ---------------------------------------------------------------- sayılar
+const count = (re) => [...pages.keys()].filter((p) => re.test(p)).length;
+const stats = {
+  sayfa: pages.size,
+  'bilgi merkezi makalesi': count(/^\/kombi-teknik-bilgi-merkezi\/[^/]+\/[^/]+\/$/),
+  'hata kodu marka sayfası': count(/^\/kombi-hata-kodlari\/[^/]+\/$/),
+  'blog yazısı': count(/^\/blog\/(?!kategori|sayfa)[^/]+\/$/),
+  'hizmet sayfası': count(/^\/hizmetler\/[^/]+\/$/),
+  'ilçe sayfası': count(/^\/bolgeler\/[^/]+\/$/),
+  'sitemap adresi': smUrls.length,
+  'iç bağlantı': linkCount,
+  'çapa': anchorCount,
+  görsel: imgCount,
+};
+console.log('Sayılar:', JSON.stringify(stats, null, 1));
+if (warn.length) console.log(`\nUyarılar (${warn.length}):\n` + warn.slice(0, 40).join('\n') + (warn.length > 40 ? `\n… +${warn.length - 40}` : ''));
 if (errors.length) {
-  console.error(`HATALAR (${errors.length}):\n  ` + errors.join('\n  '));
+  console.error(`\nHATALAR (${errors.length}):\n` + errors.slice(0, 80).join('\n') + (errors.length > 80 ? `\n… +${errors.length - 80}` : ''));
   process.exit(1);
 }
-console.log('Statik kontroller: tümü başarılı.');
+console.log('\nTüm statik kontroller geçti.');

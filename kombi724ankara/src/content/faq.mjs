@@ -10,7 +10,7 @@ export const generalFaq = [
   {
     q: 'Kombi su basıncı kaç olmalıdır?',
     a: 'Çoğu kombide sistem soğukken basıncın 1–1,5 bar arasında olması önerilir. Kombi çalışırken basıncın biraz yükselmesi normaldir; 3 bar civarına ulaştığında emniyet ventili su atar. Cihazınızın kullanma kılavuzundaki değer esas alınmalıdır.',
-    link: { href: '/blog/kombi-su-basinci-kac-olmali/', text: 'Basınç rehberi' },
+    link: { href: '/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/', text: 'Basınç rehberi' },
   },
   {
     q: 'Kombi neden su akıtır?',
@@ -25,7 +25,7 @@ export const generalFaq = [
   {
     q: 'Kombi neden ses yapar?',
     a: 'Tesisatta hava, kireçlenmiş eşanjörde suyun kaynaması, yıpranmış fan rulmanı veya pompa ses yapmanın yaygın nedenleridir. Sesin ne zaman (ateşleme, ısıtma ya da sıcak su kullanımı sırasında) ortaya çıktığı teşhisi kolaylaştırır.',
-    link: { href: '/blog/kombi-neden-ses-yapar/', text: 'Kombi sesleri rehberi' },
+    link: { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ses-yapiyor/', text: 'Kombi sesleri rehberi' },
   },
   {
     q: 'Kombi neden sıcak su vermez?',
@@ -39,7 +39,7 @@ export const generalFaq = [
   {
     q: 'Petekler neden yeterince ısınmaz?',
     a: 'Peteğin üst kısmı soğuksa genellikle havalanma vardır. Alt kısmı soğuksa tortu ve çamur birikmiştir; bu durumda petek temizliği gerekebilir. Kombiden uzak peteklerin soğuk kalması ise tesisatın dengesiz çalıştığına işaret edebilir.',
-    link: { href: '/blog/petek-ustu-sicak-alti-soguk/', text: 'Petek ısınma rehberi' },
+    link: { href: '/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir/', text: 'Petek ısınma rehberi' },
   },
   {
     q: 'Servis kaydı nasıl oluşturulur?',

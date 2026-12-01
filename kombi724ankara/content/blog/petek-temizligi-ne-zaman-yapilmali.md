@@ -4,7 +4,12 @@ seoTitle: Petek Temizliği Ne Zaman Yapılmalı? | Kombi 7/24 Ankara
 description: Petek temizliği her yıl gerekmez. Temizlik gerektiren belirtiler, ne sıklıkla yapılması gerektiği ve havalanma ile tıkanma arasındaki fark.
 date: 2026-08-16
 updated: 2026-11-30
-related: petek-temizligi, kombi-isitma-sorunu
+category: petek-temizligi
+cover: petek-teknisyen
+coverAlt: Peteği kontrol eden teknisyen
+services: petek-temizligi, kombi-isitma-sorunu
+kb: petek-ve-kalorifer-tesisati/petek-temizligi-ne-zaman-gerekir, petek-ve-kalorifer-tesisati/petek-temizligi-nedir, petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir
+related: petek-temizligi-oncesi-ve-sonrasi, petek-temizligi-yontemleri-karsilastirma
 ---
 
 Petek temizliği, kalorifer tesisatında yıllar içinde biriken tortu ve çamurun temizlenmesidir. Her ısınma sorunu temizlik gerektirmez; doğru zamanda yapıldığında ise ısınmayı belirgin şekilde düzeltebilir.
@@ -29,7 +34,7 @@ Bu iki sorun sık karıştırılır ama çözümleri farklıdır:
 | Peteğin üstü soğuk, altı sıcak | Hava birikmesi | Peteğin havasının alınması |
 | Peteğin altı soğuk, üstü sıcak | Tortu birikimi | Petek temizliği |
 
-Peteğin havasını aldıktan sonra sorun devam ediyorsa ya da hava aldığınız peteklerden koyu renkli su geliyorsa temizlik zamanı gelmiş olabilir. Daha fazla bilgi için [petek ısınma rehberimize](/blog/petek-ustu-sicak-alti-soguk/) göz atabilirsiniz.
+Peteğin havasını aldıktan sonra sorun devam ediyorsa ya da hava aldığınız peteklerden koyu renkli su geliyorsa temizlik zamanı gelmiş olabilir. Daha fazla bilgi için [petek ısınma rehberimize](/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir/) göz atabilirsiniz.
 
 ## Ne sıklıkla yapılmalı?
 

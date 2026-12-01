@@ -277,7 +277,7 @@ ${section({
 ${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde tespit edelim. Servis talebinizi oluşturun ya da hemen arayın.' })}`;
   return page({
     path: KB_ROOT,
-    title: 'Kombi Teknik Bilgi Merkezi: Parçalar, Arızalar, Hata Kodları | Kombi 7/24 Ankara',
+    title: 'Kombi Teknik Bilgi Merkezi | Parçalar, Arızalar, Hata Kodları',
     description: 'Kombi nasıl çalışır, parçalar ne işe yarar, arızaların nedenleri ve markalara göre hata kodları. Kaynaklı ve sade Türkçe kombi bilgi kütüphanesi.',
     body,
     crumbs,
@@ -325,7 +325,7 @@ export function searchPage() {
   const crumbs = [HOME, KB, { name: 'Arama', path: `${KB_ROOT}arama/` }];
   const body = html`${pageHero({ crumbs, h1: 'Bilgi merkezinde arama', lead: 'Belirti, parça adı, hata kodu ya da marka yazın.', extra: searchBox({ id: 'ara-sayfa', scope: 'sayfa' }) })}
 <div class="wrap section"><div class="search-page" data-search-page><p class="muted" data-search-status>Aramak istediğiniz kelimeyi yukarıya yazın.</p><ul class="search-list" data-search-list></ul></div></div>`;
-  return page({ path: `${KB_ROOT}arama/`, title: 'Arama | Kombi Teknik Bilgi Merkezi', description: 'Kombi 7/24 Ankara bilgi merkezi ve blogunda arama yapın.', body, crumbs, noindex: true, pageType: 'search' });
+  return page({ path: `${KB_ROOT}arama/`, title: 'Arama | Kombi Teknik Bilgi Merkezi', description: 'Kombi 7/24 Ankara Teknik Bilgi Merkezi, hata kodu kütüphanesi ve blog yazıları arasında belirti, parça adı veya hata koduyla arama yapın.', body, crumbs, noindex: true, pageType: 'search' });
 }
 
 export function searchIndex(blogPosts, services) {

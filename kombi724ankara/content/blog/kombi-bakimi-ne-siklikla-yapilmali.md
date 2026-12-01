@@ -4,7 +4,13 @@ seoTitle: Kombi Bakımı Ne Sıklıkla Yapılmalı? | Kombi 7/24 Ankara
 description: Kombi bakımı yılda bir kez, ısıtma sezonu başlamadan yapılmalıdır. Bakımın önemi, ne zaman ara kontrol gerektiği ve bakımda yapılan işlemler.
 date: 2026-08-16
 updated: 2026-11-30
-related: kombi-bakimi, kombi-teknik-kontrol
+category: kombi-bakimi
+cover: saha-ariza
+coverAlt: Ön kapağı açılmış kombide yanma odası
+services: kombi-bakimi, kombi-teknik-kontrol
+kb: kombi-bakimi/bakimin-onemi, kombi-bakimi/kombi-bakimi-nasil-yapilir, kombi-kullanimi/kombi-bakimi-ne-zaman-yapilir
+related: kombi-bakiminda-teknisyene-sorulacak-sorular, kombi-bakim-ucretini-etkileyen-faktorler
+sources: Buderus Logamax plus GB062 montaj ve bakım kılavuzu | https://www.buderus.com/ocsmedia/optimized/full/o346720v52_6720864811.pdf; Vaillant ecoTEC intro montaj ve bakım kılavuzu | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf
 ---
 
 Kısa cevap: **yılda bir kez**, tercihen ısıtma sezonu başlamadan önce. Ancak bu genel bir kuraldır; kombinin yaşı, kullanım yoğunluğu ve geçmişte yaşanan arızalar bakım ihtiyacını değiştirebilir.

@@ -12,11 +12,12 @@ import { site, districtOrder } from './config.mjs';
 import { services } from './content/services.mjs';
 import { districts, districtBySlug } from './content/districts.mjs';
 import { legalPages } from './content/pages.mjs';
-import { parseFrontMatter, markdown } from './lib/markdown.mjs';
+import { parseFrontMatter } from './lib/markdown.mjs';
 import { setImageManifest } from './templates/components.mjs';
 import { setAssets } from './templates/layout.mjs';
 import * as P from './templates/pages.mjs';
 import * as KBT from './templates/kb.mjs';
+import * as BT from './templates/blog.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
 import { kb, KB_ROOT, CODES_ROOT, setBlogIndex } from '../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../content/hata-kodlari.mjs';
@@ -100,20 +101,9 @@ const posts = readdirSync(blogDir)
   .filter((f) => f.endsWith('.md'))
   .map((f) => {
     const { data, body } = parseFrontMatter(readFileSync(join(blogDir, f), 'utf8'));
-    const { html, headings } = markdown(body);
-    return {
-      slug: f.replace(/\.md$/, ''),
-      title: data.title,
-      seoTitle: data.seoTitle,
-      description: data.description,
-      date: data.date,
-      updated: data.updated || data.date,
-      related: (data.related || '').split(',').map((s) => s.trim()).filter(Boolean),
-      html,
-      headings,
-    };
+    return BT.parsePost(f.replace(/\.md$/, ''), data, body);
   })
-  .sort((a, b) => (a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : a.title.localeCompare(b.title, 'tr')));
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title, 'tr')));
 
 // ---------------------------------------------------------------- sayfalar
 const pages = [];
@@ -141,12 +131,15 @@ for (const c of kb.categories) {
 add(CODES_ROOT, KBT.codesHub(), { priority: 0.9, changefreq: 'weekly' });
 for (const b of codeBrands) add(`${CODES_ROOT}${b.slug}/`, KBT.codesBrandPage(b), { priority: b.verified ? 0.8 : 0.5 });
 write('arama-dizini.json', JSON.stringify(KBT.searchIndex(posts, services)));
-add('/blog/', P.blogIndex(posts), { priority: 0.6, changefreq: 'weekly' });
-for (const p of posts) add(`/blog/${p.slug}/`, P.blogPost(p, posts), { priority: 0.6, lastmod: p.updated });
+const blogPages = Math.ceil(posts.length / BT.PER_PAGE);
+for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/`, BT.blogIndex(posts, n), { priority: n === 1 ? 0.7 : 0.4, changefreq: 'weekly' });
+for (const c of BT.blogCategories) add(`/blog/kategori/${c.slug}/`, BT.blogCategoryPage(c, posts), { priority: 0.5, changefreq: 'weekly' });
+for (const p of posts) add(`/blog/${p.slug}/`, BT.blogPost(p, posts), { priority: 0.6, lastmod: p.updated });
 add('/hakkimizda/', P.aboutPage(), { priority: 0.5, changefreq: 'yearly' });
 add('/iletisim/', P.contactPage(), { priority: 0.7, changefreq: 'yearly' });
 add('/servis-kaydi/', P.formPage(), { priority: 0.8, changefreq: 'yearly' });
 add('/sss/', P.faqPage(), { priority: 0.6 });
+add('/gorsel-kaynaklari/', P.creditsPage(), { priority: 0.2, changefreq: 'yearly' });
 for (const slug of Object.keys(legalPages)) add(`/${slug}/`, P.legalPage(slug), { priority: 0.2, changefreq: 'yearly' });
 add('/404.html', P.notFoundPage(), { sitemap: false });
 
@@ -232,6 +225,9 @@ if (!PREVIEW) {
     '/iletisim.html /iletisim/  301',
     '# Bilgi merkezi ve hata kodları: eski blog yazısı ve kısa adresler',
     '/blog/kombi-hata-kodlari/* /kombi-hata-kodlari/  301',
+    '/blog/kombi-su-basinci-kac-olmali/* /kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/  301',
+    '/blog/kombi-neden-ses-yapar/* /kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ses-yapiyor/  301',
+    '/blog/petek-ustu-sicak-alti-soguk/* /kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir/  301',
     '/hata-kodlari/* /kombi-hata-kodlari/:splat  301',
     '/bilgi-merkezi/* /kombi-teknik-bilgi-merkezi/:splat  301',
     '/teknik-bilgi/* /kombi-teknik-bilgi-merkezi/:splat  301',

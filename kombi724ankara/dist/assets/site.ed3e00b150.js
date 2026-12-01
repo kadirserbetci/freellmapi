@@ -448,7 +448,7 @@
       var q = input.value.trim();
       if (q.length < 2) { close(); return; }
       loadIndex(link).then(function (list) {
-        current = searchList(list, q, 8);
+        current = searchList(scope === 'blog' ? list.filter(function (it) { return it.c === 'Blog'; }) : list, q, 8);
         box.innerHTML = current.length ? current.map(itemHtml).join('') : '<p class="search__empty">Sonuç bulunamadı. Enter ile tüm sonuçları görebilirsiniz.</p>';
         $$('a', box).forEach(function (a, i) { a.setAttribute('role', 'option'); a.id = box.id + '-' + i; });
         box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true');

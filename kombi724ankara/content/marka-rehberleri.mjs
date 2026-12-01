@@ -13,7 +13,7 @@ const g = (slug, name, about, groups, notes, faq = [], codeSlug) => ({
   desc: `${name} kombiler hakkında genel bilgiler, kombi ürün grupları, model bilgisinin bulunması, bakım notları, arıza belirtileri ve hata kodu kaynakları.`,
   body: `## ${name} hakkında\n\n${about}\n\n## Kombi ürün grupları\n\n${groups}\n\n${RANGE_NOTE}\n\n${IDENTIFY}\n\n## Kullanım ve servis notları\n\n${notes}`,
   faq: [
-    [`Kombi 7/24 Ankara ${name} yetkili servisi mi?`, `Hayır. Kombi 7/24 Ankara, ${name} dahil hiçbir üreticinin yetkili servisi değildir; farklı marka kombilere profesyonel teknik servis hizmeti verir. Garanti kapsamındaki işlemler için üreticinin yetkili servisine başvurulmalıdır.`],
+    [`Kombi 7/24 Ankara ${name} kombilere servis veriyor mu?`, `Evet; ${name} dahil farklı marka kombilere bakım ve onarım hizmeti veriyoruz. Kombi 7/24 Ankara, ${name} dahil hiçbir üreticinin yetkili servisi değildir. Garanti kapsamındaki işlemler için üreticinin yetkili servisine başvurulmalıdır.`],
     ...faq,
   ],
 });

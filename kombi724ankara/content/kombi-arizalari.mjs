@@ -164,7 +164,7 @@ export const faults = [
     safe: [...SAFE_BASE.slice(1), 'Petekler üstten soğuksa havasını alın, ardından basıncı kontrol edin.', 'Sesin ne zaman başladığını ve hangi modda (ısıtma/sıcak su) duyulduğunu not edin.', 'Yoğuşmalı kombilerde dışarıdaki gider borusunun donmadığını kontrol edin.'],
     needsService: ['Ateşleme sırasında patlama sesi geliyorsa (kombiyi kullanmayın)', 'Kaynama sesiyle birlikte aşırı ısınma kilitlenmesi oluyorsa', 'Fan veya pompadan sürekli mekanik ses geliyorsa'],
     related: ['kombi-arizalari/kombi-pompa-sesi', 'kombi-arizalari/kombi-asiri-isiniyor', 'petek-ve-kalorifer-tesisati/tesisatta-hava-nasil-olusur'],
-    blog: ['kombi-neden-ses-yapar'],
+    blog: ['kombi-arizasinin-erken-belirtileri'],
     faq: [
       ['Kombiden tık tık sesi gelmesi normal mi?', 'Ateşleme sırasında kısa süreli tıkırtı normaldir. Tıkırtı sürekli devam ediyor ve alev yanmıyorsa ateşleme sorunu vardır.'],
       ['Kombinin kaynama sesi tehlikeli mi?', 'Doğrudan tehlike değildir ama dolaşım veya kireç sorununu gösterir ve aşırı ısınmaya dönüşebilir. Kontrol ettirilmelidir.'],
@@ -241,6 +241,7 @@ export const faults = [
     safe: ['Ekrandaki kodu not edin, ardından bir kez reset yapın.', ...SAFE_BASE.slice(1)],
     needsService: ['Reset ihtiyacı günde birden fazla oluyorsa', 'Aynı kod reset sonrası hemen tekrar ediyorsa', 'Reset ile birlikte ses, koku veya su sızıntısı varsa'],
     related: ['kombi-arizalari/kombi-atesleme-yapmiyor', 'kombi-arizalari/kombi-asiri-isiniyor', 'kombi-arizalari/kombi-hata-kodu-veriyor'],
+    blog: ['kombi-servisi-cagirmadan-once-kontrol-listesi'],
     faq: [
       ['Reset düğmesine sık basmak zarar verir mi?', 'Reset bir güvenlik kilidini kaldırır. Neden giderilmeden sık reset yapmak, özellikle ateşleme hatalarında, güvenlik riskini artırır.'],
       ['Elektriği kesip açmak reset yerine geçer mi?', 'Birçok modelde kilitlenme elektrik kesilince kalkmaz ve ayrıca reset gerektirir. Kombinin reset düğmesini kullanın.'],
@@ -324,6 +325,7 @@ export const faults = [
     needsService: ['Kombi çok sık yanıp sönüyorsa', 'Yıllık bakım yapılmadıysa', 'Petekler alttan soğuk kalıyorsa'],
     service: 'kombi-bakimi',
     related: ['enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir', 'kombi-arizalari/kombi-kisa-araliklarla-calisiyor', 'kombi-kullanimi/kombi-ekonomik-nasil-kullanilir'],
+    blog: ['dogal-gaz-faturasi-nasil-okunur', 'ankara-kis-sartlarinda-verimli-isinma'],
     faq: [
       ['Kombi bakımı gaz tüketimini düşürür mü?', 'Bakımda eşanjör ve brülör temizlenip yanma ayarı kontrol edildiği için verim kaybı giderilebilir. Ne kadar tasarruf sağlanacağı cihazın durumuna bağlıdır.'],
       ['Kombiyi gün içinde kapatıp açmak tasarruf sağlar mı?', 'Evin yapısına bağlıdır. Çok soğuyan bir evi yeniden ısıtmak fazla enerji gerektirebilir; genellikle sıcaklığı birkaç derece düşürmek daha dengelidir.'],
@@ -350,7 +352,7 @@ export const faults = [
     safe: ['Kodu ekranda göründüğü gibi (nokta, harf, rakam) not edin.', ...SAFE_BASE.slice(1), 'Bir kez reset deneyin.', 'Kombinizin marka ve modeline göre kodu tablomuzda arayın.'],
     needsService: ['Kod reset sonrası tekrar ediyorsa', 'Kod bir güvenlik kilitlenmesiyse (ateşleme, aşırı ısınma, sahte alev)', 'Kodun anlamını kılavuzda bulamıyorsanız'],
     related: ['kombi-arizalari/kombi-ekranda-hata-gosteriyor', 'kombi-arizalari/kombi-reset-istiyor', 'kombi-kullanimi/kombi-ekranindaki-semboller'],
-    blog: ['kombi-hata-kodlari'],
+    blog: ['kombi-hata-kodu-dogru-nasil-okunur', 'internetteki-hata-kodu-listeleri-neden-yaniltir'],
     faq: [
       ['Aynı kod farklı markalarda aynı anlama mı gelir?', 'Hayır. Örneğin “F.28” Vaillant ve DemirDöküm belgelerinde ateşleme hatasıdır; başka bir markada aynı yazım farklı anlam taşıyabilir.'],
       ['Hata kodu kaybolduysa sorun çözülmüş müdür?', 'Bazı kodlar koşul düzelince kendiliğinden kaybolur (ör. düşük basınç). Kod tekrar ediyorsa nedenin araştırılması gerekir.'],
@@ -402,6 +404,7 @@ export const faults = [
     safe: ['Kombinin kış modunda olduğunu ve kalorifer sıcaklık ayarını kontrol edin.', 'Oda termostatının pilini değiştirin; ayarı mevcut oda sıcaklığının üstüne getirin.', 'Sıcak su musluğunu açarak kombinin sıcak suya tepki verip vermediğine bakın.', 'Basıncı kontrol edin.'],
     needsService: ['Termostat ve ayarlar doğru olduğu halde kombi başlamıyorsa', 'Kombi ne kalorifere ne sıcak suya tepki veriyorsa'],
     related: ['kombi-arizalari/kombi-elektrik-almiyor', 'kombi-kullanimi/oda-termostati-nasil-kullanilir', 'kombi-kullanimi/kombi-kis-moduna-nasil-alinir'],
+    blog: ['kombi-servisi-cagirmadan-once-kontrol-listesi', 'oda-termostati-secim-rehberi'],
     faq: [
       ['Termostat pili bitince kombi çalışmaz mı?', 'Kablosuz termostatların çoğu pil bitince talep gönderemez ve kombi ısıtma yapmaz. Sıcak su ise genellikle etkilenmez.'],
       ['Kombi sıcak su veriyor ama kaloriferi açmıyor, neden?', 'Kombi çalışabiliyor demektir; sorun büyük olasılıkla ısıtma talebinde (mod, ayar, termostat) veya üç yollu vanadadır.'],
@@ -531,7 +534,7 @@ export const faults = [
     needsService: ['Petek alttan soğuk kalıyorsa (petek temizliği)', 'Hava alındığı halde petek ısınmıyorsa', 'Birden fazla petek ısınmıyorsa (balans ve pompa kontrolü)'],
     service: 'petek-temizligi',
     related: ['petek-ve-kalorifer-tesisati/petek-neden-yarim-isinir', 'petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir', 'petek-ve-kalorifer-tesisati/petek-neden-ustten-soguk-kalir'],
-    blog: ['petek-ustu-sicak-alti-soguk'],
+    blog: ['petek-temizligi-ne-zaman-yapilmali', 'petek-temizligi-oncesi-ve-sonrasi'],
     faq: [
       ['Uzak odadaki petek neden ısınmaz?', 'Sıcak su önce dirençsiz ve yakın peteklere gider. Yakın peteklerin vanalarını hafifçe kısmak (balans) uzak peteklere daha fazla su gitmesini sağlar.'],
       ['Petek temizliği her peteği ısıtır mı?', 'Çamur kaynaklı sorunları çözer. Hava, kapalı vana veya balans sorunu varsa ayrıca ele alınmalıdır.'],
@@ -785,6 +788,7 @@ export const faults = [
     safe: ['Kış boyunca kombinin elektriğini ve gazını açık tutun; uzun süre evden ayrılırken kombiyi kapatmak yerine düşük sıcaklıkta bırakın.', 'Dış ortamdaki yoğuşma borusu donmuşsa ılık suyla çözün.', 'Kombi balkondaysa ortamın rüzgâra karşı kapalı olmasını sağlayın.'],
     needsService: ['Tesisatta veya kombide donma sonrası kaçak oluştuysa', 'Yoğuşma gideri sık donuyorsa (güzergâh ve yalıtım düzenlemesi)', 'Kombi donma sonrası çalışmıyorsa'],
     related: ['kombi-kullanimi/kombi-donmaya-karsi-nasil-korunur', 'kombi-parcalari/yogusma-gideri', 'kombi-kullanimi/kombi-uzun-sure-kullanilmayacaksa'],
+    blog: ['kis-ortasinda-kombi-bozulursa', 'kis-ortasi-kombi-kontrol-listesi'],
     faq: [
       ['Kombiyi kapatırsam donma koruması çalışır mı?', 'Elektrik veya gaz kesilirse çalışmaz. Kombi bekleme (stand-by) konumunda, elektriği ve gazı açıkken çalışır.'],
       ['Donmuş kombi gider borusu nasıl çözülür?', 'Ilık (kaynar olmayan) su dökerek veya ılık bir bezle sararak çözebilirsiniz. Ardından kombiyi reset edin.'],

@@ -22,6 +22,9 @@
 /iletisim.html /iletisim/  301
 # Bilgi merkezi ve hata kodları: eski blog yazısı ve kısa adresler
 /blog/kombi-hata-kodlari/* /kombi-hata-kodlari/  301
+/blog/kombi-su-basinci-kac-olmali/* /kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/  301
+/blog/kombi-neden-ses-yapar/* /kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ses-yapiyor/  301
+/blog/petek-ustu-sicak-alti-soguk/* /kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir/  301
 /hata-kodlari/* /kombi-hata-kodlari/:splat  301
 /bilgi-merkezi/* /kombi-teknik-bilgi-merkezi/:splat  301
 /teknik-bilgi/* /kombi-teknik-bilgi-merkezi/:splat  301

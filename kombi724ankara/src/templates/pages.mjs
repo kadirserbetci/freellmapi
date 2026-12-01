@@ -461,95 +461,6 @@ ${finalCta({ waMsg, formHref, title: `${d.locative} kombi servisi mi arıyorsunu
 
 // ---------------------------------------------------------------------------
 // BLOG
-export function blogIndex(posts) {
-  const crumbs = [HOME, { name: 'Kombi Rehberi', path: '/blog/' }];
-  const body = html`${pageHero({
-    crumbs,
-    h1: 'Kombi Rehberi',
-    lead: 'Kombi basıncı, petek ısınma sorunları, hata kodları ve bakım hakkında anlaşılır rehberler. Yazılar genel bilgilendirme amaçlıdır; gaz ve elektrik bağlantılarına yönelik işlemler teknik personel tarafından yapılmalıdır.',
-  })}
-  ${section({
-    title: 'Tüm yazılar',
-    headId: 'yazilar',
-    body: html`<ul class="posts">${posts.map(
-      (p) => html`<li><article class="post-card">
-        <p class="post-card__date"><time datetime="${p.updated}">${trDate(p.updated)}</time></p>
-        <h3><a href="/blog/${p.slug}/">${p.title}</a></h3>
-        <p>${p.description}</p>
-        <a class="link-strong" href="/blog/${p.slug}/" aria-hidden="true" tabindex="-1">Yazıyı okuyun${icon('chev-r', 'ico ico--sm')}</a>
-      </article></li>`
-    )}</ul>`,
-  })}
-  ${finalCta()}`;
-  return page({
-    path: '/blog/',
-    title: 'Kombi Rehberi ve Blog | Kombi 7/24 Ankara',
-    description: 'Kombi su basıncı, petek temizliği, hata kodları, kombi sesleri ve kış öncesi bakım hakkında anlaşılır rehberler. Kombi 7/24 Ankara blog.',
-    body,
-    crumbs,
-    pageType: 'hub',
-    schema: [{ '@type': 'Blog', name: 'Kombi Rehberi', url: abs('/blog/'), publisher: { '@id': businessId } }],
-  });
-}
-
-export function blogPost(p, all) {
-  const path = `/blog/${p.slug}/`;
-  const crumbs = [HOME, { name: 'Kombi Rehberi', path: '/blog/' }, { name: p.title, path }];
-  const related = (p.related || []).map((r) => serviceBySlug[r]).filter(Boolean);
-  const others = all.filter((x) => x.slug !== p.slug).slice(0, 3);
-  const body = html`${pageHero({
-    crumbs,
-    h1: p.title,
-    lead: p.description,
-    extra: html`<p class="phero__meta">Güncelleme: <time datetime="${p.updated}">${trDate(p.updated)}</time> · Kombi 7/24 Ankara</p>`,
-  })}
-<div class="wrap content-grid">
-  <article class="prose">
-    ${p.headings.length > 2 ? html`<nav class="toc" aria-label="Bu yazıda"><p class="toc__title">Bu yazıda</p><ol>${p.headings.map((h) => html`<li><a href="#${h.id}">${h.text}</a></li>`)}</ol></nav>` : ''}
-    ${p.html}
-    <p class="disclaimer">Bu yazı genel bilgilendirme amaçlıdır. Kombinizin kapağını açmayı, gaz veya elektrik bağlantılarına müdahaleyi gerektiren işlemleri yetkin teknik personele bırakın.</p>
-  </article>
-  <div class="content-grid__side">
-    ${sideCard({ loc: 'blog-yan' })}
-    ${related.length ? html`<nav class="side-links" aria-label="İlgili hizmetler"><p class="side-links__title">İlgili hizmetler</p><ul>${related.map((r) => html`<li><a href="/hizmetler/${r.slug}/">${icon(r.icon)}<span>${r.name}</span></a></li>`)}</ul></nav>` : ''}
-  </div>
-</div>
-${section({
-  cls: 'section--alt',
-  title: 'Diğer rehberler',
-  headId: 'diger-yazilar',
-  body: html`<ul class="posts posts--3">${others.map(
-    (o) => html`<li><article class="post-card"><h3><a href="/blog/${o.slug}/">${o.title}</a></h3><p>${o.description}</p></article></li>`
-  )}</ul>`,
-})}
-${finalCta()}`;
-  return page({
-    path,
-    title: p.seoTitle || `${p.title} | Kombi 7/24 Ankara`,
-    description: p.description,
-    body,
-    crumbs,
-    ogType: 'article',
-    pageType: 'blog',
-    pageKey: p.slug,
-    schema: [
-      {
-        '@type': 'BlogPosting',
-        '@id': abs(path) + '#article',
-        headline: p.title,
-        description: p.description,
-        datePublished: p.date,
-        dateModified: p.updated,
-        inLanguage: 'tr-TR',
-        mainEntityOfPage: abs(path),
-        author: { '@type': 'Organization', '@id': businessId, name: site.name },
-        publisher: { '@id': businessId },
-        image: abs('/images/og-kapak.jpg'),
-      },
-    ],
-  });
-}
-
 // ---------------------------------------------------------------------------
 // KURUMSAL
 export function aboutPage() {
@@ -680,6 +591,39 @@ export function formPage() {
     bodyClass: 'is-form-page',
     pageType: 'form',
   });
+}
+
+// ---------------------------------------------------------------------------
+// GÖRSEL KAYNAKLARI (CC BY / CC BY-SA atıf koşulu)
+export function creditsPage() {
+  const crumbs = [HOME, { name: 'Görsel kaynakları', path: '/gorsel-kaynaklari/' }];
+  const own = [
+    ['saha-kontrol', 'Kombi kontrolü'], ['saha-bakim', 'Kombi bakımı'], ['saha-ariza', 'Arıza tespiti'], ['saha-revizyon', 'Revizyon çalışması'], ['saha-petek', 'Makineli petek temizliği'],
+  ];
+  const list = Object.values(creditByImage);
+  const body = html`${pageHero({
+    crumbs,
+    h1: 'Görsel kaynakları',
+    lead: 'Sitede kullanılan fotoğrafların kaynağı, yazarı ve lisansı. Creative Commons lisanslı fotoğraflar, lisans koşullarına uygun olarak yazar ve lisans bilgisiyle birlikte kullanılmıştır.',
+  })}
+<div class="wrap section credits">
+  <div class="prose prose--wide">
+    <p>Fotoğraflar üç gruptan oluşur: işletmemize ait saha fotoğrafları, ticari kullanıma ve uyarlamaya izin veren Creative Commons lisanslı fotoğraflar (CC BY, CC BY-SA) ve bu site için özgün olarak çizilen teknik şemalar. Rakip veya üretici sitelerinden fotoğraf kullanılmamıştır. Fotoğraflarda görünen kişiler, fotoğrafı yayımlayan kaynakların çekimlerindeki kişilerdir ve işletmemizin çalışanı olarak tanıtılmaz.</p>
+    <p>CC BY-SA lisanslı fotoğraflarda yaptığımız değişiklikler (kırpma, ölçekleme, biçim dönüşümü) aynı lisansla paylaşılır.</p>
+  </div>
+  <h2 class="kb-cat__group">İşletmeye ait fotoğraflar</h2>
+  <ul class="credits__grid">${own.map(([f, t]) => html`<li id="${f}"><figure>${img(f, t, { sizes: '220px' })}<figcaption><strong>${t}</strong><span>Kombi 7/24 Ankara saha fotoğrafı</span></figcaption></figure></li>`)}</ul>
+  <h2 class="kb-cat__group">Creative Commons lisanslı fotoğraflar (${list.length})</h2>
+  <ul class="credits__grid">${list.map((c) => html`<li id="${c.file}"><figure>${img(c.file, c.title, { sizes: '220px' })}<figcaption>
+    <strong>${esc(c.title)}</strong>
+    <span>Yazar: <a href="${esc(c.creatorUrl)}" rel="noopener nofollow" target="_blank">${esc(c.creator)}</a></span>
+    <span>Lisans: <a href="${esc(c.licenseUrl)}" rel="noopener nofollow license" target="_blank">${esc(c.license)}</a> · <a href="${esc(c.source)}" rel="noopener nofollow" target="_blank">Kaynak</a></span>
+    <span>Değişiklik: ${esc(c.changes)}</span>
+  </figcaption></figure></li>`)}</ul>
+  <h2 class="kb-cat__group">Teknik şemalar</h2>
+  <p class="muted">Kombi kesit şeması ve parça vurguları bu site için özgün olarak çizilmiştir (SVG). Gerçek bir modelin çizimi değildir; parçaların genel konumunu gösterir.</p>
+</div>`;
+  return page({ path: '/gorsel-kaynaklari/', title: 'Görsel Kaynakları ve Lisanslar | Kombi 7/24 Ankara', description: 'Kombi 7/24 Ankara sitesinde kullanılan fotoğrafların kaynakları, yazarları ve Creative Commons lisans bilgileri; özgün teknik şemalar hakkında not.', body, crumbs, pageType: 'credits' });
 }
 
 export function faqPage() {

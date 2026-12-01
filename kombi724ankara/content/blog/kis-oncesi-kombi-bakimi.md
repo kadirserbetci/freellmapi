@@ -4,7 +4,13 @@ seoTitle: Kış Öncesi Kombi Bakımı Kontrol Listesi | Kombi 7/24 Ankara
 description: Isıtma sezonu başlamadan kombinizde kendinizin kontrol edebileceği noktalar ve servis bakımında yapılması gerekenler. Ankara kışına hazırlık için kısa bir liste.
 date: 2026-08-16
 updated: 2026-11-30
-related: kombi-bakimi, kombi-basinc-sorunu
+category: mevsimsel-bakim-rehberleri
+cover: termomanometre
+coverAlt: Bar ve sıcaklık ölçekli basınç göstergesi
+services: kombi-bakimi, kombi-basinc-sorunu
+kb: kombi-bakimi/kombi-bakimi-nasil-yapilir, kombi-kullanimi/kombi-kis-moduna-nasil-alinir, kombi-kullanimi/kombi-basinci-nasil-ayarlanir
+related: kis-ortasi-kombi-kontrol-listesi, yaz-aylarinda-kombi, kombi-bakimi-ne-siklikla-yapilmali
+sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — bakım bölümü | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; DemirDöküm Nitromix P montaj ve bakım kılavuzu | https://www.demirdokum.com.tr/downloads/products-1/nitromix-mk-0020309469-02-2557204.pdf
 ---
 
 Kombiler genellikle yaz boyunca yalnızca sıcak su için çalışır. Isıtma devresi aylarca beklediği için, ilk soğuklarda ortaya çıkan sorunların önemli bir kısmı aslında yaz aylarında oluşmuştur. Bu liste, kış başlamadan hem sizin hem de servis ekibinin bakması gereken noktaları özetler.
