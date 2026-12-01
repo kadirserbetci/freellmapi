@@ -53,6 +53,7 @@ const searchBox = ({ id = 'kb-ara', scope = 'tum', placeholder = 'Örn. basınç
   <input id="${id}" name="q" type="search" placeholder="${placeholder}" autocomplete="off" enterkeyhint="search" data-search-input>
   <button class="btn btn--navy btn--sm" type="submit">Ara</button>
   <div class="search__results" data-search-results hidden></div>
+  <a href="/arama-dizini.json" data-search-index hidden tabindex="-1" aria-hidden="true"></a>
 </form>`;
 
 // Makale sonu: kaynak + güncelleme
@@ -210,7 +211,7 @@ export function faultPage(f) {
     ['parcalar', 'Arızayla ilişkili parçalar', html`<ul class="pill-links">${parts.map((c) => html`<li><a href="${c.path}">${esc(c.shortTitle)}</a></li>`)}</ul>`],
     ['markalar', 'Markaya ve modele göre farklılıklar', md(f.brands || 'Belirtinin ekranda nasıl gösterildiği (hata kodu, yanıp sönen simge veya ışık) markaya ve modele göre değişir. Kombinizin kullanma kılavuzundaki arıza tablosu esas alınmalıdır.')],
     ['kontroller', 'Güvenle yapabileceğiniz kontroller', html`<aside class="note note--guvenli"><p class="note__title">Güvenle yapabilirsiniz</p>${list(f.safe, 'checklist')}</aside>`],
-    ['servis', 'Teknik servis gerektiren durumlar', html`${list(f.service)}${safetyNote()}`],
+    ['servis', 'Teknik servis gerektiren durumlar', html`${list(f.needsService)}${safetyNote()}`],
   ];
   if (blog.length) blocks.push(['yazilar', 'İlgili blog yazıları', html`<ul class="pill-links">${blog.map((b) => html`<li><a href="/blog/${b.slug}/">${esc(b.title)}</a></li>`)}</ul>`]);
   return articleShell(f, {

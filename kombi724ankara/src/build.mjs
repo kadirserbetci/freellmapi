@@ -15,8 +15,11 @@ import { legalPages } from './content/pages.mjs';
 import { parseFrontMatter, markdown } from './lib/markdown.mjs';
 import { setImageManifest } from './templates/components.mjs';
 import { setAssets } from './templates/layout.mjs';
-import { logoSvgFile } from './templates/icons.mjs';
 import * as P from './templates/pages.mjs';
+import * as KBT from './templates/kb.mjs';
+import { boilerDiagram } from './templates/diagram.mjs';
+import { kb, KB_ROOT, CODES_ROOT, setBlogIndex } from '../content/bilgi-merkezi.mjs';
+import { brands as codeBrands } from '../content/hata-kodlari.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const SRC = join(ROOT, 'src');
@@ -82,15 +85,17 @@ const imgDir = join(SRC, 'assets/img');
 setImageManifest(JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8')));
 for (const f of readdirSync(imgDir)) if (!f.endsWith('.json')) copy(join(imgDir, f), `images/${f}`);
 const brandDir = join(SRC, 'assets/brand');
-for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'logo-512.png', 'favicon-32.png']) {
+for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'logo.svg']) {
   if (existsSync(join(brandDir, f))) copy(join(brandDir, f), `icons/${f}`);
 }
 if (existsSync(join(brandDir, 'favicon.ico'))) copy(join(brandDir, 'favicon.ico'), 'favicon.ico');
 if (existsSync(join(brandDir, 'og-kapak.jpg'))) copy(join(brandDir, 'og-kapak.jpg'), 'images/og-kapak.jpg');
-write('icons/favicon.svg', logoSvgFile());
+copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
+// Kesit şemaları (özgün SVG)
+for (const [name, svg] of Object.entries(KBT.diagramFiles(boilerDiagram))) write(`images/sema/${name}.svg`, svg);
 
 // ---------------------------------------------------------------- blog
-const blogDir = join(SRC, 'content/blog');
+const blogDir = join(ROOT, 'content/blog');
 const posts = readdirSync(blogDir)
   .filter((f) => f.endsWith('.md'))
   .map((f) => {
@@ -120,6 +125,22 @@ add('/hizmetler/', P.servicesHub(), { priority: 0.9, changefreq: 'weekly' });
 for (const s of services) add(`/hizmetler/${s.slug}/`, P.servicePage(s), { priority: s.group === 'ana' ? 0.9 : 0.8 });
 add('/bolgeler/', P.districtsHub(), { priority: 0.8, changefreq: 'weekly' });
 for (const d of districts) add(`/bolgeler/${d.path}/`, P.districtPage(d), { priority: 0.7 });
+setBlogIndex(posts);
+// Teknik bilgi merkezi
+add(KB_ROOT, KBT.kbHub(), { priority: 0.9, changefreq: 'weekly' });
+add(`${KB_ROOT}arama/`, KBT.searchPage(), { sitemap: false });
+for (const c of kb.categories) {
+  if (c.external) continue;
+  if (c.glossary) { add(c.path, KBT.glossaryPage(c), { priority: 0.6 }); continue; }
+  add(c.path, KBT.kbCategoryPage(c), { priority: 0.8, changefreq: 'weekly' });
+  for (const a of c.items) {
+    const render = c.slug === 'kombi-parcalari' ? KBT.partPage : c.slug === 'kombi-arizalari' ? KBT.faultPage : c.slug === 'kombi-markalari' ? KBT.brandGuidePage : KBT.articlePage;
+    add(a.path, render(a), { priority: c.slug === 'kombi-arizalari' ? 0.8 : 0.7, lastmod: a.updated });
+  }
+}
+add(CODES_ROOT, KBT.codesHub(), { priority: 0.9, changefreq: 'weekly' });
+for (const b of codeBrands) add(`${CODES_ROOT}${b.slug}/`, KBT.codesBrandPage(b), { priority: b.verified ? 0.8 : 0.5 });
+write('arama-dizini.json', JSON.stringify(KBT.searchIndex(posts, services)));
 add('/blog/', P.blogIndex(posts), { priority: 0.6, changefreq: 'weekly' });
 for (const p of posts) add(`/blog/${p.slug}/`, P.blogPost(p, posts), { priority: 0.6, lastmod: p.updated });
 add('/hakkimizda/', P.aboutPage(), { priority: 0.5, changefreq: 'yearly' });
@@ -210,6 +231,11 @@ if (!PREVIEW) {
     '/bolgeler/batikent-kombi-servisi/* /bolgeler/yenimahalle-kombi-servisi/  301',
     ...districtOrder.map((s) => `/${districtBySlug[s].path}/* /bolgeler/${districtBySlug[s].path}/  301`),
     '/iletisim.html /iletisim/  301',
+    '# Bilgi merkezi ve hata kodları: eski blog yazısı ve kısa adresler',
+    '/blog/kombi-hata-kodlari/* /kombi-hata-kodlari/  301',
+    '/hata-kodlari/* /kombi-hata-kodlari/:splat  301',
+    '/bilgi-merkezi/* /kombi-teknik-bilgi-merkezi/:splat  301',
+    '/teknik-bilgi/* /kombi-teknik-bilgi-merkezi/:splat  301',
     '/servis-kaydi.html /servis-kaydi/  301',
     '# Eski görseller',
     '/images/gercek-2.jpg /images/saha-kontrol.jpg  301',
@@ -218,7 +244,7 @@ if (!PREVIEW) {
     '/images/gercek-5.jpg /images/saha-ariza.jpg  301',
     '/images/gercek-6.jpg /images/saha-revizyon.jpg  301',
     '/images/petek-temizligi.jpg /images/saha-petek.jpg  301',
-    '/images/logo-alev.png /icons/logo-512.png  301',
+    '/images/logo-alev.png /icons/icon-512.png  301',
     '/images/app-icon.png /icons/icon-512.png  301',
     '/images/favicon.svg /icons/favicon.svg  301',
   ];

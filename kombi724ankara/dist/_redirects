@@ -20,6 +20,11 @@
 /pursaklar-kombi-servisi/* /bolgeler/pursaklar-kombi-servisi/  301
 /golbasi-kombi-servisi/* /bolgeler/golbasi-kombi-servisi/  301
 /iletisim.html /iletisim/  301
+# Bilgi merkezi ve hata kodları: eski blog yazısı ve kısa adresler
+/blog/kombi-hata-kodlari/* /kombi-hata-kodlari/  301
+/hata-kodlari/* /kombi-hata-kodlari/:splat  301
+/bilgi-merkezi/* /kombi-teknik-bilgi-merkezi/:splat  301
+/teknik-bilgi/* /kombi-teknik-bilgi-merkezi/:splat  301
 /servis-kaydi.html /servis-kaydi/  301
 # Eski görseller
 /images/gercek-2.jpg /images/saha-kontrol.jpg  301
@@ -28,6 +33,6 @@
 /images/gercek-5.jpg /images/saha-ariza.jpg  301
 /images/gercek-6.jpg /images/saha-revizyon.jpg  301
 /images/petek-temizligi.jpg /images/saha-petek.jpg  301
-/images/logo-alev.png /icons/logo-512.png  301
+/images/logo-alev.png /icons/icon-512.png  301
 /images/app-icon.png /icons/icon-512.png  301
 /images/favicon.svg /icons/favicon.svg  301

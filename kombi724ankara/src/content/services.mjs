@@ -73,7 +73,7 @@ export const services = [
             'Hata kodunu ve ne zaman ortaya çıktığını not edin, mümkünse ekranın fotoğrafını çekin.',
             'Kombiyi en fazla bir kez resetleyin; aynı hata tekrar ediyorsa reset denemeye devam etmeyin.',
           ]) +
-          '<p class="note">Kombinin kapağını açmayın, gaz ve elektrik bağlantılarına müdahale etmeyin. Bu işlemler yetkin teknik personel tarafından yapılmalıdır.</p>' +
+          '<p class="small-note">Kombinin kapağını açmayın, gaz ve elektrik bağlantılarına müdahale etmeyin. Bu işlemler yetkin teknik personel tarafından yapılmalıdır.</p>' +
           safety,
       },
     ],

@@ -10,6 +10,15 @@ import { brandGuides } from './marka-rehberleri.mjs';
 import { glossary } from './teknik-sozluk.mjs';
 import { brands as codeBrands } from './hata-kodlari.mjs';
 import { diagramParts, diagramGroups } from '../src/templates/diagram.mjs';
+import { readFileSync } from 'node:fs';
+
+// Lisanslı görsellerin atıf bilgisi (research/tools/credits.py üretir)
+const creditList = JSON.parse(readFileSync(new URL('../src/content/credits.json', import.meta.url), 'utf8'));
+export const creditByImage = Object.fromEntries(creditList.map((c) => [c.file, c]));
+const creditHtml = (name) => {
+  const c = creditByImage[name];
+  return c ? `Fotoğraf: ${c.creator.replace(/[<>&"]/g, '')} · <a href="/gorsel-kaynaklari/#${name}">${c.license}</a>` : '';
+};
 
 export const KB_ROOT = '/kombi-teknik-bilgi-merkezi/';
 export const CODES_ROOT = '/kombi-hata-kodlari/';
@@ -96,9 +105,10 @@ for (const c of cats) {
       a.service ||= 'kombi-bakimi';
     } else {
       a.shortTitle ||= a.title;
-      if (a.highlight || a.mode) { a.diagramSpec = a.mode ? { mode: a.mode } : { highlight: a.highlight }; a.diagram ||= `${c.slug.slice(0, 6)}-${a.slug}`; }
+      if (a.highlight || a.mode) { a.diagramSpec = a.mode ? { mode: a.mode } : { highlight: a.highlight }; a.diagram ||= `${c.slug}-${a.slug}`; }
     }
     a.description ||= a.desc;
+    if (a.image && !a.credit) a.credit = creditHtml(a.image);
     articleByKey[`${c.slug}/${a.slug}`] = a;
     all.push(a);
   }

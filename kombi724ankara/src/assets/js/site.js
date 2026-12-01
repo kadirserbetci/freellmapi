@@ -422,5 +422,134 @@
     }
   }
 
+  // ---------------------------------------------------------------- Arama (bilgi merkezi, blog, hata kodları)
+  var trNorm = function (t) {
+    return String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/i̇/g, 'i')
+      .replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9.]+/g, ' ').trim();
+  };
+  var isPreview = root.getAttribute('data-env') === 'preview';
+  var indexPromise = null;
+  function loadIndex(link) {
+    if (!indexPromise) {
+      var url = link ? link.href : '/arama-dizini.json';
+      indexPromise = fetch(url).then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); }).then(function (list) {
+        var base = url.replace(/arama-dizini\.json.*$/, '');
+        return list.map(function (it) {
+          var u = it.u;
+          if (isPreview) {
+            var parts = u.split('#');
+            var path = parts[0].charAt(0) === '/' ? parts[0].slice(1) : parts[0];
+            u = base + path + (path.slice(-1) === '/' || path === '' ? 'index.html' : '') + (parts[1] ? '#' + parts[1] : '');
+          }
+          return { t: it.t, d: it.d, u: u, c: it.c, n: trNorm(it.t), m: trNorm(it.d + ' ' + (it.k || '') + ' ' + it.c) };
+        });
+      });
+    }
+    return indexPromise;
+  }
+  function searchList(list, q, limit) {
+    var nq = trNorm(q); if (nq.length < 2) return [];
+    var words = nq.split(' ').filter(Boolean);
+    var compact = nq.replace(/\s/g, '');
+    var codeLike = /^[a-z]{0,2}\.?\d{1,3}$|^\d[a-z]$|^[a-z]{1,2}\d?$/.test(compact);
+    var scored = [];
+    list.forEach(function (it) {
+      var s = 0;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (it.n.indexOf(w) === 0) s += 6; else if (it.n.indexOf(' ' + w) > -1) s += 5; else if (it.n.indexOf(w) > -1) s += 3;
+        else if (it.m.indexOf(w) > -1) s += 1; else { s = 0; break; }
+      }
+      if (s && it.n === nq) s += 10;
+      if (s && codeLike && it.c.indexOf('Hata kodu') === 0) s += 4;
+      if (s) scored.push([s, it]);
+    });
+    scored.sort(function (a, b) { return b[0] - a[0] || a[1].t.length - b[1].t.length; });
+    return scored.slice(0, limit || 8).map(function (x) { return x[1]; });
+  }
+  var escH = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var itemHtml = function (it) { return '<a href="' + escH(it.u) + '"><em>' + escH(it.c) + '</em><strong>' + escH(it.t) + '</strong><span>' + escH(it.d) + '</span></a>'; };
+
+  $$('[data-search]').forEach(function (form) {
+    var scope = form.getAttribute('data-search');
+    var input = $('[data-search-input]', form);
+    var box = $('[data-search-results]', form);
+    var link = $('[data-search-index]', form);
+    if (!input) return;
+
+    // Hata kodu tablosu: sayfadaki satırları süz
+    if (scope === 'tablo') {
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      input.addEventListener('input', function () {
+        var q = trNorm(input.value).replace(/\s/g, ''); var shown = 0;
+        $$('[data-codes] tbody tr').forEach(function (tr) {
+          var t = trNorm(tr.textContent).replace(/\s/g, ''); var code = trNorm($('th', tr).textContent).replace(/\s/g, '');
+          var ok = !q || code.indexOf(q) === 0 || code.replace(/\./g, '') === q.replace(/\./g, '') || (q.length > 2 && t.indexOf(q) > -1);
+          tr.hidden = !ok; if (ok) shown++;
+        });
+        var empty = $('[data-codes-empty]'); if (empty) empty.hidden = shown > 0;
+      });
+      return;
+    }
+    // Sözlük: terimleri süz
+    if (scope === 'sozluk') {
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      input.addEventListener('input', function () {
+        var q = trNorm(input.value);
+        $$('[data-term]').forEach(function (el) { el.hidden = !!q && trNorm(el.textContent).indexOf(q) === -1; });
+      });
+      return;
+    }
+    // Arama sayfası: sonuçları sayfada listele
+    if (scope === 'sayfa') {
+      var listEl = $('[data-search-list]'); var status = $('[data-search-status]');
+      var run = function () {
+        var q = input.value.trim();
+        if (q.length < 2) { listEl.innerHTML = ''; status.textContent = 'Aramak istediğiniz kelimeyi yukarıya yazın.'; return; }
+        loadIndex(link).then(function (list) {
+          var res = searchList(list, q, 40);
+          status.textContent = res.length ? '“' + q + '” için ' + res.length + ' sonuç' : '“' + q + '” için sonuç bulunamadı. Daha kısa veya farklı bir kelime deneyin.';
+          listEl.innerHTML = res.map(function (it) { return '<li>' + itemHtml(it) + '</li>'; }).join('');
+        }).catch(function () { status.textContent = 'Arama dizini yüklenemedi. Sayfayı yenileyip tekrar deneyin.'; });
+      };
+      var qs = new URLSearchParams(location.search).get('q'); if (qs) input.value = qs;
+      form.addEventListener('submit', function (e) { e.preventDefault(); run(); if (history.replaceState) history.replaceState(null, '', '?q=' + encodeURIComponent(input.value.trim())); });
+      input.addEventListener('input', run); run();
+      return;
+    }
+    // Açılır öneri kutusu
+    var active = -1, current = [];
+    var close = function () { box.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); };
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-expanded', 'false');
+    box.setAttribute('role', 'listbox'); box.id = box.id || (input.id + '-sonuc'); input.setAttribute('aria-controls', box.id);
+    var render = function () {
+      var q = input.value.trim();
+      if (q.length < 2) { close(); return; }
+      loadIndex(link).then(function (list) {
+        current = searchList(list, q, 8);
+        box.innerHTML = current.length ? current.map(itemHtml).join('') : '<p class="search__empty">Sonuç bulunamadı. Enter ile tüm sonuçları görebilirsiniz.</p>';
+        $$('a', box).forEach(function (a, i) { a.setAttribute('role', 'option'); a.id = box.id + '-' + i; });
+        box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true');
+      }).catch(function () { box.innerHTML = '<p class="search__empty">Arama şu anda kullanılamıyor.</p>'; box.hidden = false; });
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('focus', function () { loadIndex(link).catch(function () {}); if (input.value.trim().length > 1) render(); });
+    input.addEventListener('keydown', function (e) {
+      var opts = $$('a', box);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (box.hidden || !opts.length) return; e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
+        opts.forEach(function (a, i) { a.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
+        input.setAttribute('aria-activedescendant', opts[active].id);
+      } else if (e.key === 'Escape') { close(); }
+      else if (e.key === 'Enter' && active > -1 && opts[active]) { e.preventDefault(); location.href = opts[active].href; }
+    });
+    document.addEventListener('click', function (e) { if (!form.contains(e.target)) close(); });
+    form.addEventListener('submit', function (e) {
+      if (current.length === 1) { e.preventDefault(); location.href = $('a', box).href; return; }
+      analytics.track('search', { search_term: input.value.trim().slice(0, 60) });
+    });
+  });
+
   setupConsent();
 })();
