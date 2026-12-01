@@ -7,6 +7,7 @@
 // Seçenekler:
 //   --sadece hero,kombi-parcalari   yalnızca bu klasörlerdeki görseller
 //   --model gemini-2.5-flash-image  (varsayılan) veya imagen-4.0-generate-001
+//   --saglayici openai              ChatGPT/OpenAI ile üretir (gpt-image-1, OPENAI_API_KEY)
 //   --yeniden hero/ankara-kombi-servisi   var olan dosyayı yeniden üretir (virgülle birden çok)
 //   --deneme                        istek atmadan listeyi gösterir
 //
@@ -21,11 +22,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'src/images-src/ai');
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i > -1 ? args[i + 1] : null; };
-const MODEL = opt('--model') || 'gemini-2.5-flash-image';
+const PROVIDER = opt('--saglayici') || 'gemini';
+const MODEL = opt('--model') || (PROVIDER === 'openai' ? 'gpt-image-1' : 'gemini-2.5-flash-image');
 const ONLY = (opt('--sadece') || '').split(',').filter(Boolean);
 const AGAIN = (opt('--yeniden') || '').split(',').filter(Boolean);
 const DRY = args.includes('--deneme');
-const KEY = process.env.GEMINI_API_KEY || '';
+const KEY = (PROVIDER === 'openai' ? process.env.OPENAI_API_KEY : process.env.GEMINI_API_KEY) || '';
 const API = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 const plan = JSON.parse(readFileSync(join(ROOT, 'content/gorsel-plani.json'), 'utf8'));
@@ -35,7 +37,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function help(status, body) {
   console.error(`\nGemini isteği reddetti (HTTP ${status}).`);
   if (status === 401 || status === 403) {
-    console.error('- API anahtarını kontrol edin: aistudio.google.com/apikey');
+    console.error(PROVIDER === 'openai' ? '- API anahtarını kontrol edin: platform.openai.com/api-keys (ChatGPT aboneliğinden ayrıdır)' : '- API anahtarını kontrol edin: aistudio.google.com/apikey');
     console.error('- Bilgisayarınızda: GEMINI_API_KEY ortam değişkenini ayarlayın (yukarıdaki örneklere bakın).');
     console.error('- Görsel modelleri için Google hesabında faturalandırmanın açık olması gerekebilir.');
   } else if (status === 429) {
@@ -45,7 +47,25 @@ function help(status, body) {
   if (msg) console.error('- Gemini mesajı: ' + msg);
 }
 
+async function generateOpenAI(prompt) {
+  // Anahtar yoksa (bulut ortamı) ağ vekili Authorization başlığını kendi ekler
+  const headers = { 'content-type': 'application/json', authorization: `Bearer ${KEY || 'proxy-injected'}` };
+  const body = { model: MODEL, prompt, n: 1, size: '1536x1024', quality: 'high' };
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers, body: JSON.stringify(body) });
+    const text = await res.text();
+    if (res.ok) {
+      const b64 = JSON.parse(text).data?.[0]?.b64_json;
+      if (!b64) throw Object.assign(new Error('Yanıtta görsel yok.'), { status: 200 });
+      return Buffer.from(b64, 'base64');
+    }
+    if ((res.status === 429 || res.status >= 500) && attempt < 4) { await sleep(5000 * attempt * attempt); continue; }
+    throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status, body: text });
+  }
+}
+
 async function generate(prompt) {
+  if (PROVIDER === 'openai') return generateOpenAI(prompt);
   const headers = { 'content-type': 'application/json' };
   if (KEY) headers['x-goog-api-key'] = KEY; // anahtar yoksa (bulut ortamı) ağ vekili ekler
   const imagen = MODEL.startsWith('imagen');
@@ -70,7 +90,7 @@ async function generate(prompt) {
 }
 
 const done = [], skipped = [], failed = [];
-console.log(`${list.length} görsel · model: ${MODEL}${DRY ? ' · deneme (istek atılmaz)' : ''}\n`);
+console.log(`${list.length} görsel · ${PROVIDER} · model: ${MODEL}${DRY ? ' · deneme (istek atılmaz)' : ''}\n`);
 for (const g of list) {
   const file = join(OUT, g.dosya + '.png');
   if (existsSync(file) && !AGAIN.includes(g.dosya)) { skipped.push(g.dosya); continue; }
