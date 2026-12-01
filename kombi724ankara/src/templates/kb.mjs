@@ -373,9 +373,9 @@ export function codesHub() {
   </div>
   <h2 class="kb-cat__group">Doğrulanmış kod tablosu bulunan markalar</h2>
   <ul class="brandcards">${verified.map((b) => html`<li><a class="brandcard brandcard--logo" href="${CODES_ROOT}${b.slug}/">${(() => { const L = BRANDS.find((x) => x.slug === b.slug); return L ? html`<span class="brandcard__logo">${brandLogo(L)}</span>` : ''; })()}<strong>${esc(b.name)}</strong><span>${countCodes(b)} kod · ${esc(b.sources.map((s) => s.models).join(', '))}</span>${icon('chev-r', 'ico')}</a></li>`)}</ul>
-  <h2 class="kb-cat__group">Kaynak doğrulaması devam eden markalar</h2>
+  ${codeBrands.some((b) => !b.verified) ? html`<h2 class="kb-cat__group">Kaynak doğrulaması devam eden markalar</h2>
   <p class="muted">Bu markalar için üreticinin yayımladığı Türkçe bir kod tablosuna ulaşılamadığından kod listesi yayımlamıyoruz. Sayfalarda kodun nasıl yorumlanacağını ve güvenli kontrolleri anlattık.</p>
-  <ul class="brandchips">${codeBrands.filter((b) => !b.verified).map((b) => html`<li><a class="brandchip brandchip--pending" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>Kılavuz rehberi</span></a></li>`)}</ul>
+  <ul class="brandchips">${codeBrands.filter((b) => !b.verified).map((b) => html`<li><a class="brandchip brandchip--pending" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>Kılavuz rehberi</span></a></li>`)}</ul>` : ''}
 </div>
 ${section({ cls: 'section--alt', title: 'Hata kodu görünce ne yapmalı?', headId: 'kod-gorunce', body: html`<div class="steps-inline">
   <ol class="process process--compact">

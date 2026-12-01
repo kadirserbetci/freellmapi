@@ -552,11 +552,14 @@
     }
   })();
 
-  // İlçe sayfası: mahalle arama (Türkçe harf duyarsız)
+  // Türkçe harf duyarsız karşılaştırma (mahalle ve SSS aramaları)
+  var trFold = function (v) { return v.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); };
+
+  // İlçe sayfası: mahalle arama
   $$('[data-mahalle]').forEach(function (box) {
     var input = box.querySelector('[data-mahalle-input]'), empty = box.querySelector('[data-mahalle-empty]');
     if (!input) return;
-    var norm = function (v) { return v.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); };
+    var norm = trFold;
     input.addEventListener('input', function () {
       var q = norm(input.value.trim()), shown = 0;
       box.querySelectorAll('.mahalle__list li').forEach(function (li) { var ok = !q || norm(li.textContent).indexOf(q) !== -1; li.hidden = !ok; if (ok) shown++; });
@@ -564,6 +567,31 @@
       if (empty) empty.hidden = shown > 0;
     });
   });
+
+  // SSS merkezi: sorularda arama (soru ve cevap metninde); eşleşmeyen sorular ve boş gruplar gizlenir
+  (function faqSearch() {
+    var input = $('[data-faq-input]'), hub = $('[data-faqhub]');
+    if (!input || !hub) return;
+    var empty = $('[data-faq-empty]', hub);
+    var items = $$('.faq__item', hub).map(function (d) { return { el: d, text: trFold(d.textContent) }; });
+    var initial = items.map(function (it) { return it.el.open; });
+    var timer;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var q = trFold(input.value.trim()), first = null, shown = 0;
+        items.forEach(function (it, k) {
+          var ok = !q || q.split(/\s+/).every(function (w) { return it.text.indexOf(w) !== -1; });
+          it.el.hidden = !ok;
+          if (ok) { shown++; if (!first) first = it.el; }
+          it.el.open = q ? false : initial[k];
+        });
+        if (q && first) first.open = true;
+        $$('.faqhub__group', hub).forEach(function (g) { g.hidden = !g.querySelector('.faq__item:not([hidden])'); });
+        if (empty) empty.hidden = shown > 0;
+      }, 120);
+    });
+  })();
 
   // Alt bilgi: telefonda bağlantı grupları kapalı başlar (geniş ekranda her zaman açık)
   if (window.matchMedia && window.matchMedia('(max-width: 699px)').matches) {

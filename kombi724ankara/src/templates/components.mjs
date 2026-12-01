@@ -277,9 +277,9 @@ export const districtGrid = ({ headingLevel = 3 } = {}) => html`<ul class="distr
   )}
 </ul>`;
 
-export const faqList = (items, { idPrefix = 'sss' } = {}) => html`<div class="faq">
+export const faqList = (items, { idPrefix = 'sss', openFirst = true } = {}) => html`<div class="faq">
   ${items.map(
-    (f, i) => html`<details class="faq__item"${i === 0 ? ' open' : ''}>
+    (f, i) => html`<details class="faq__item"${i === 0 && openFirst ? ' open' : ''}>
       <summary id="${idPrefix}-${i + 1}"><span>${f.q}</span>${icon('chev-d', 'ico faq__chev')}</summary>
       <div class="faq__a"><p>${f.a}</p>${f.link ? html`<p><a href="${f.link.href}">${f.link.text}</a></p>` : ''}</div>
     </details>`

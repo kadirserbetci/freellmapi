@@ -713,18 +713,46 @@ export function creditsPage() {
 
 export function faqPage() {
   const crumbs = [HOME, { name: 'Sıkça Sorulan Sorular', path: '/sss/' }];
+  // Sitedeki doğrulanmış sorular tek yerde: genel sorular + her ana hizmetin kendi soruları
+  const groups = [
+    { id: 'genel', title: 'Genel ve servis süreci', icon: 'info', items: generalFaq },
+    ...byGroup('ana').filter((s) => s.faq?.length).map((s) => ({ id: s.slug, title: s.name, icon: s.icon, items: s.faq, href: `/hizmetler/${s.slug}/` })),
+  ];
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
   const body = html`${pageHero({
     crumbs,
     h1: 'Kombi Servisi Hakkında Sıkça Sorulan Sorular',
-    lead: 'Kombi bakımı, basınç, su kaçağı, ısınma ve sıcak su sorunları ile servis süreci hakkında en çok sorulan sorular.',
+    lead: `Kombi bakımı, basınç, su kaçağı, ısınma ve sıcak su sorunları ile servis süreci hakkında ${total} soru ve cevap. Sorunuzu yazın ya da konuya göre göz atın.`,
+    extra: html`<div class="faqhub__search">
+      <label class="mahalle__search">${icon('search', 'ico ico--sm')}<span class="sr-only">Sorularda ara</span><input type="search" placeholder="Sorunuzu yazın (ör. basınç, petek, bakım)" autocomplete="off" data-faq-input></label>
+      <ul class="faqhub__chips">${groups.map((g) => html`<li><a class="chip" href="#${g.id}">${icon(g.icon, 'ico ico--sm')}${g.title}<em>${g.items.length}</em></a></li>`)}</ul>
+    </div>`,
   })}
-  <div class="wrap narrow-wrap">${faqList(generalFaq)}</div>
+  <div class="wrap faqhub" data-faqhub>
+    ${groups.map((g, k) => html`<section class="faqhub__group" id="${g.id}" aria-labelledby="${g.id}-baslik">
+      <div class="faqhub__head">
+        <span class="faqhub__icon">${icon(g.icon, 'ico ico--lg')}</span>
+        <h2 id="${g.id}-baslik">${g.title}</h2>
+        ${g.href ? html`<a class="link-strong faqhub__link" href="${g.href}">Hizmet sayfası${icon('chev-r', 'ico ico--sm')}</a>` : ''}
+      </div>
+      ${faqList(g.items, { idPrefix: `s${k}`, openFirst: k === 0 })}
+    </section>`)}
+    <div class="faqhub__empty" hidden data-faq-empty>
+      <p class="faqhub__empty-title">${icon('info', 'ico')}Sorunuzu burada bulamadık</p>
+      <p>Bize doğrudan sorun; kombinizin markasını, belirtiyi ve varsa hata kodunu yazmanız yeterli.</p>
+      ${ctaTrio({ loc: 'sss-bos' })}
+    </div>
+    <aside class="faqhub__ask">
+      <div><p class="faqhub__ask-title">Sorunuz burada yok mu?</p><p>Telefonla arayın, WhatsApp’tan yazın ya da servis kaydı oluşturun. Talepler 7 gün 24 saat alınır.</p></div>
+      ${ctaTrio({ loc: 'sss-alt' })}
+    </aside>
+  </div>
   ${selfCheck()}
   ${finalCta()}`;
   return page({
     path: '/sss/',
     title: 'Kombi Servisi Sıkça Sorulan Sorular | Kombi 7/24 Ankara',
-    description: 'Kombi su basıncı kaç olmalı, kombi neden su akıtır, petekler neden ısınmaz, bakımda neler yapılır? Kombi servisiyle ilgili sıkça sorulan sorular ve cevapları.',
+    description: `Kombi su basıncı kaç olmalı, kombi neden su akıtır, petekler neden ısınmaz, bakımda neler yapılır? Kombi servisiyle ilgili ${total} soru ve cevap.`,
     body,
     crumbs,
     pageType: 'faq',
