@@ -1,13 +1,30 @@
 // Sayfa şablonları.
 import { site } from '../config.mjs';
-import { services, serviceBySlug } from '../content/services.mjs';
+import { services, serviceBySlug, formServiceOptions, formDistricts } from '../content/services.mjs';
 import { districts } from '../content/districts.mjs';
 import { generalFaq, homeFaq } from '../content/faq.mjs';
 import { legalPages, about } from '../content/pages.mjs';
 import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { icon, gaugeSvg, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { creditByImage } from '../../content/bilgi-merkezi.mjs';
+import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
+import { brandChips, searchBox as kbSearchBox } from './kb.mjs';
+import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
+
+
+// Blog kartı (ana sayfa, blog listeleri)
+export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
+  const cat = blogCategoryBySlug[p.category];
+  return html`<li><article class="post-card">
+    <a class="post-card__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${img(p.cover || 'kombi-modern-duvar', '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw', loading: eager ? 'eager' : 'lazy' })}</a>
+    <div class="post-card__body">
+      ${cat ? html`<p class="post-card__cat"><a href="/blog/kategori/${cat.slug}/">${esc(cat.name)}</a></p>` : ''}
+      <h${headingLevel} class="post-card__title"><a href="/blog/${p.slug}/">${esc(p.title)}</a></h${headingLevel}>
+      <p>${esc(p.description)}</p>
+      <p class="post-card__meta"><time datetime="${p.updated}">${trDate(p.updated)}</time>${p.readMin ? html` · ${p.readMin} dk okuma` : ''}</p>
+    </div>
+  </article></li>`;
+};
 import {
   telHref, waHref, waServiceMsg, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
@@ -32,52 +49,77 @@ export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'li
 
 // ---------------------------------------------------------------------------
 // ANA SAYFA
-export function homePage() {
+export function homePage(posts = []) {
   const ana = byGroup('ana');
+  const heroCredit = creditByImage['kombi-teknisyen-ayar'];
+  const latest = posts.slice(0, 3);
   const body = html`
 <section class="hero" aria-labelledby="hero-baslik">
+  <div class="hero__bg" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="hero__status"><span class="live-dot" aria-hidden="true"></span>Servis talepleri ${site.hours.label} açık</p>
-      <h1 id="hero-baslik" class="hero__title">Ankara Kombi Teknik Servisi</h1>
-      <p class="hero__sub">Kombi arıza, bakım ve teknik servis hizmetlerinde profesyonel çözümler.</p>
-      <p class="hero__desc">Keçiören merkezli ekibimizle Ankara’nın 9 ilçesinde kombinizin arızasını yerinde tespit ediyor, yapılacak işlemi ve ücretini önceden paylaşıyoruz. Onayınız olmadan parça değiştirmiyoruz.</p>
+      <p class="hero__status"><span class="live-dot" aria-hidden="true"></span>Servis talepleri ${site.hours.label} açık · Ankara’nın 9 ilçesi</p>
+      <h1 id="hero-baslik" class="hero__title" lang="tr">Ankara Kombi Servisi</h1>
+      <p class="hero__sub">Kombi bakım, onarım, revizyon ve petek temizliği hizmetlerinde Ankara genelinde profesyonel teknik servis desteği.</p>
       <div class="cta-row cta-row--hero">
-        ${formBtn({ cls: 'btn btn--ember btn--lg', href: '#servis-kaydi', loc: 'hero' })}
+        ${formBtn({ cls: 'btn btn--ember btn--lg', href: '#kayit', label: 'Servis Kaydı Oluştur', loc: 'hero' })}
         ${callBtn({ cls: 'btn btn--light btn--lg', label: 'Hemen Ara', loc: 'hero' })}
-        ${waBtn({ cls: 'btn btn--wa btn--lg', label: 'WhatsApp’tan Ulaşın', loc: 'hero' })}
+        ${waBtn({ cls: 'btn btn--wa btn--lg', label: 'WhatsApp’tan Ulaş', loc: 'hero', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.' })}
       </div>
-      <div class="hero__symptoms">
-        <p id="belirti-etiket">Kombinizde ne oluyor?</p>
-        <ul class="chips chips--dark" aria-labelledby="belirti-etiket">
-          <li><a class="chip" href="/hizmetler/kombi-tamirati/">Kombi yanmıyor</a></li>
-          <li><a class="chip" href="/hizmetler/kombi-sicak-su-sorunu/">Sıcak su gelmiyor</a></li>
-          <li><a class="chip" href="/hizmetler/kombi-isitma-sorunu/">Petekler ısınmıyor</a></li>
-          <li><a class="chip" href="/hizmetler/kombi-basinc-sorunu/">Basınç düşüyor</a></li>
-          <li><a class="chip" href="/hizmetler/kombi-su-kacagi/">Su damlatıyor</a></li>
-          <li><a class="chip" href="/hizmetler/kombi-teknik-kontrol/">Hata kodu veriyor</a></li>
-        </ul>
-      </div>
+      <ul class="hero__facts">
+        <li>${icon('shield', 'ico ico--sm')}Ücret işlemden önce bildirilir</li>
+        <li>${icon('gear', 'ico ico--sm')}Tüm marka kombiler</li>
+        <li>${icon('pin', 'ico ico--sm')}Keçiören merkezli</li>
+      </ul>
     </div>
-    <figure class="hero__media">
-      ${img('saha-kontrol', 'Kombi 7/24 Ankara teknisyeni, ön kapağı açılmış bir kombinin iç aksamını kontrol ediyor', {
-        loading: 'eager',
-        sizes: '(min-width: 1100px) 460px, (min-width: 760px) 40vw, 92vw',
-        cls: 'hero__img',
-      })}
-      <figcaption class="hero__readout">
-        <span class="hero__gauge">${gaugeSvg({ value: 1.5, size: 'sm', title: 'Basınç göstergesi' })}</span>
-        <span><strong>Basınç göstergeniz 1–1,5 bar arasında mı?</strong> Kombi soğukken olması gereken değer budur. <a href="/blog/kombi-su-basinci-kac-olmali/">Basınç rehberi</a></span>
-      </figcaption>
-    </figure>
+    <div class="hero__side">
+      <figure class="hero__media">
+        ${img('kombi-teknisyen-ayar', 'Teknisyen, duvara monte bir kombinin kontrol panelinde ayar yapıyor', { loading: 'eager', sizes: '(min-width: 1100px) 520px, (min-width: 760px) 44vw, 92vw', cls: 'hero__img' })}
+        <figcaption class="hero__readout">
+          <span class="hero__gauge">${gaugeSvg({ value: 1.5, size: 'sm', title: 'Basınç göstergesi' })}</span>
+          <span><strong>Basınç 1–1,5 bar arasında mı?</strong> Kombi soğukken olması gereken değer budur. <a href="/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/">Basınç rehberi</a></span>
+        </figcaption>
+      </figure>
+      ${heroCredit ? html`<p class="credit hero__credit">Fotoğraf: ${esc(heroCredit.creator)} · <a href="/gorsel-kaynaklari/#kombi-teknisyen-ayar">${esc(heroCredit.license)}</a></p>` : ''}
+    </div>
+  </div>
+  <div class="wrap">
+    <form class="quick" action="/servis-kaydi/" method="get" data-quick-form aria-labelledby="hizli-baslik">
+      <p class="quick__title" id="hizli-baslik">${icon('form')}Hızlı servis talebi</p>
+      <label class="quick__field"><span>Hizmet</span>
+        <select name="hizmet">${formServiceOptions.slice(0, 11).map((o) => html`<option>${esc(o)}</option>`)}</select></label>
+      <label class="quick__field"><span>İlçe</span>
+        <select name="ilce"><option value="">Seçiniz</option>${formDistricts.map((d) => html`<option>${d}</option>`)}</select></label>
+      <label class="quick__field"><span>Telefon</span>
+        <input name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XX XXX XX XX" maxlength="20"></label>
+      <button class="btn btn--ember" type="submit">Devam et${icon('chev-r', 'ico ico--sm')}</button>
+    </form>
   </div>
 </section>
+
+<section class="tasks" aria-label="Ne yapmak istiyorsunuz?">
+  <div class="wrap tasks__grid">
+    <a class="task" href="#kayit" data-track="form_cta_click" data-loc="gorev-karti">
+      <span class="task__icon">${icon('form', 'ico ico--lg')}</span>
+      <span class="task__text"><strong>Servis kaydı oluştur</strong><span>Formu doldurun, talebiniz WhatsApp ile bize ulaşsın.</span></span>${icon('chev-r', 'ico task__chev')}
+    </a>
+    <a class="task" href="/kombi-hata-kodlari/">
+      <span class="task__icon">${icon('code', 'ico ico--lg')}</span>
+      <span class="task__text"><strong>Hata kodumu bul</strong><span>Markanıza göre, üretici belgesinden doğrulanmış kod anlamları.</span></span>${icon('chev-r', 'ico task__chev')}
+    </a>
+    <a class="task" href="/kombi-teknik-bilgi-merkezi/kombi-arizalari/">
+      <span class="task__icon">${icon('alert', 'ico ico--lg')}</span>
+      <span class="task__text"><strong>Kombim çalışmıyor</strong><span>Belirtiden nedene: 30 arıza için güvenli kontroller.</span></span>${icon('chev-r', 'ico task__chev')}
+    </a>
+  </div>
+</section>
+
 ${trustStrip()}
 
 ${section({
   id: 'hizmetler',
   title: 'Kombi servis hizmetlerimiz',
-  intro: 'Arıza tamirinden yıllık bakıma kadar kombinizin ihtiyaç duyduğu teknik servis hizmetleri. Her sayfada belirtiler, yapılan işlemler ve sık sorulan sorular yer alır.',
+  intro: 'Bakımdan anakart tamirine, petek temizliğinden kalorifer tesisatına kadar kombinizin ihtiyaç duyduğu profesyonel teknik servis hizmetleri.',
   body: html`
     <div class="features">${ana.map((s) => featureCard(s))}</div>
     <div class="split-list">
@@ -89,7 +131,7 @@ ${section({
     </div>
     <div class="more-services">
       <p class="more-services__label">Diğer hizmetler</p>
-      ${chipLinks(byGroup('diger').map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.name, icon: s.icon })))}
+      ${chipLinks([...byGroup('diger'), ...byGroup('belirti').filter((s) => s.slug === 'kombi-teknik-kontrol')].map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.name, icon: s.icon })))}
     </div>`,
 })}
 
@@ -116,7 +158,7 @@ ${section({
 
 ${section({
   id: 'nasil-calisiyoruz',
-  title: 'Nasıl çalışıyoruz?',
+  title: 'Hizmet sürecimiz',
   intro: 'Servis talebinden teslime kadar süreç dört adımda ilerler.',
   body: processSteps(),
 })}
@@ -125,56 +167,87 @@ ${section({
   <span id="kayit" class="anchor-alias" aria-hidden="true"></span>
   <div class="wrap form-layout">
     <div class="form-layout__aside">
-      <h2 class="form-layout__title">Telefon açmadan servis talebi oluşturun</h2>
-      <p>Formu doldurduğunuzda talebiniz doğrudan ekibimize ulaşır ve seçtiğiniz yoldan size dönüş yapılır.</p>
+      <h2 class="form-layout__title">Telefon açmadan servis kaydı açın</h2>
+      <p>Formu doldurup “WhatsApp ile Gönder” düğmesine dokunun. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; mesajı göndermeniz yeterli.</p>
       <ul class="aside-points">
         <li>${icon('check')}Yaklaşık 1 dakikada doldurulur</li>
-        <li>${icon('check')}Hata kodunu yazarsanız ekip hazırlıklı gelir</li>
-        <li>${icon('check')}Dilerseniz aynı bilgileri WhatsApp’tan gönderebilirsiniz</li>
+        <li>${icon('check')}Hata kodunu veya fotoğrafı eklerseniz hazırlıklı geliriz</li>
+        <li>${icon('check')}Bilgileriniz sitemizde saklanmaz</li>
       </ul>
       <div class="aside-call">
         <p>Acil bir durum mu var?</p>
         ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'form-yan' })}
       </div>
     </div>
-    ${serviceForm({ id: 'servis-formu', page: '/', title: 'Servis kaydı oluşturun' })}
+    ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
+  </div>
+</section>
+
+<section class="section kbshow" aria-labelledby="bilgi-baslik">
+  <div class="wrap kbshow__grid">
+    <div class="kbshow__text">
+      <p class="eyebrow">Kombi Teknik Bilgi Merkezi</p>
+      <h2 id="bilgi-baslik">Kombinizi tanıyın, sorunu doğru anlatın</h2>
+      <p class="section__intro">Kombinin nasıl çalıştığını, 30 parçanın görevini, 30 arızanın olası nedenlerini ve markalara göre hata kodlarını sade Türkçe ile anlattık. Her sayfada güvenle yapabileceğiniz kontroller ve kaynaklar yer alır.</p>
+      ${kbSearchBox({ id: 'ana-ara' })}
+      <ul class="kbshow__cats">${kb.categories.map((c) => html`<li><a href="${c.path}">${icon(c.icon)}<span>${esc(c.name)}</span><em>${c.count}</em></a></li>`)}</ul>
+    </div>
+    <figure class="kbshow__fig">
+      <img src="/images/sema/genel-numarali.svg" width="400" height="650" alt="Duvar tipi kombinin numaralı şematik kesit görünümü" loading="lazy" decoding="async">
+      <figcaption>Özgün kesit şeması · <a href="/kombi-teknik-bilgi-merkezi/#kesit">parçaları inceleyin</a></figcaption>
+    </figure>
   </div>
 </section>
 
 ${section({
-  id: 'bolgeler',
-  title: 'Hizmet verdiğimiz ilçeler',
-  intro: 'Merkezimiz Keçiören Osmangazi’de. Aşağıdaki 9 ilçede kombi arıza, bakım ve petek temizliği hizmeti veriyoruz.',
-  body: html`${districtGrid()}
-    <div class="location">
-      <div class="location__text">
-        <p class="location__title">${icon('pin')}Adresimiz</p>
-        <address>${site.address.street}<br>${site.address.postalCode} ${site.address.district} / ${site.address.city}</address>
-      </div>
-      <div class="location__actions">
-        <a class="btn btn--outline" href="${site.mapsUrl}" target="_blank" rel="noopener">${icon('map')}<span>Google Haritalar’da aç</span></a>
-        <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener">${icon('route')}<span>Yol tarifi al</span></a>
-      </div>
-    </div>`,
+  id: 'hata-kodlari',
+  cls: 'section--alt',
+  title: 'Markalara göre kombi hata kodları',
+  intro: 'Ekranda gördüğünüz kodun anlamını markanıza göre bulun. Kodlar yalnızca üreticilerin yayımladığı belgelerden alınır.',
+  body: html`${brandChips()}<p class="center-link"><a class="link-strong" href="/kombi-hata-kodlari/">Tüm hata kodu sayfaları${icon('chev-r', 'ico ico--sm')}</a></p>`,
 })}
 
-${selfCheck()}
+${latest.length ? section({
+  id: 'blog',
+  title: 'Kombi rehberi: son yazılar',
+  intro: 'Mevsimsel bakım, enerji tasarrufu ve karar destek rehberleri.',
+  body: html`<ul class="posts posts--3">${latest.map((p) => postCard(p))}</ul><p class="center-link"><a class="link-strong" href="/blog/">Tüm yazılar${icon('chev-r', 'ico ico--sm')}</a></p>`,
+}) : ''}
 
 ${section({
   id: 'sss',
+  cls: 'section--alt',
   title: 'Sıkça sorulan sorular',
   intro: 'Kombi arızası, bakım ve servis süreciyle ilgili en çok merak edilenler.',
   body: html`${faqList(homeFaq)}<p class="center-link"><a class="link-strong" href="/sss/">Tüm soruları görün${icon('chev-r', 'ico ico--sm')}</a></p>`,
 })}
 
+${section({
+  id: 'bolgeler',
+  title: 'Ankara hizmet bölgeleri',
+  intro: 'Merkezimiz Keçiören Osmangazi’de. Aşağıdaki 9 ilçede kombi bakım, onarım, revizyon ve petek temizliği hizmeti veriyoruz.',
+  body: html`${districtGrid()}
+    <div class="location" id="iletisim-bilgi">
+      <div class="location__text">
+        <p class="location__title">${icon('pin')}İletişim ve adres</p>
+        <address>${site.address.street}<br>${site.address.postalCode} ${site.address.district} / ${site.address.city}<br><a href="${telHref}" data-track="phone_click" data-loc="ana-iletisim">${site.phone.display}</a></address>
+      </div>
+      <div class="location__actions">
+        <a class="btn btn--outline" href="${site.mapsUrl}" target="_blank" rel="noopener">${icon('map')}<span>Google Haritalar’da aç</span></a>
+        <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener">${icon('route')}<span>Yol tarifi al</span></a>
+        <a class="btn btn--outline" href="/iletisim/">${icon('mail')}<span>İletişim sayfası</span></a>
+      </div>
+    </div>`,
+})}
+
+${selfCheck()}
 ${reviewsPanel()}
-${finalCta({ formHref: '#servis-kaydi' })}`;
+${finalCta({ formHref: '#kayit' })}`;
 
   return page({
     path: '/',
-    title: 'Ankara Kombi Servisi ve Bakımı | Kombi 7/24 Ankara',
-    description:
-      'Ankara kombi arıza, bakım ve teknik servis hizmetleri. Kombi 7/24 Ankara üzerinden servis talebinizi oluşturun; telefon veya WhatsApp ile 7/24 iletişime geçin.',
+    title: 'Ankara Kombi Servisi | Bakım, Onarım, Revizyon | Kombi 7/24 Ankara',
+    description: 'Ankara kombi servisi: kombi bakım, onarım, revizyon, anakart tamiri ve petek temizliği. 9 ilçede profesyonel teknik servis; 7/24 servis kaydı, telefon ve WhatsApp.',
     body,
     schema: [faqSchema(homeFaq)],
     bodyClass: 'is-home',
@@ -577,19 +650,23 @@ export function formPage() {
   const body = html`<section class="phero phero--light phero--compact">
   <div class="wrap">${breadcrumbs(crumbs)}
     <h1>Online Servis Kaydı</h1>
-    <p class="phero__lead">Formu doldurun, talebinizi inceleyip seçtiğiniz yoldan size dönüş yapalım. Acil durumlarda <a href="${telHref}" data-track="phone_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını arayabilirsiniz.</p>
+    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${telHref}" data-track="phone_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını arayabilirsiniz.</p>
   </div>
 </section>
 <section class="section section--form section--tight" id="servis-kaydi" aria-label="Servis kayıt formu">
   <div class="wrap form-layout form-layout--form-first">
-    ${serviceForm({ id: 'servis-formu', page: '/servis-kaydi/', title: 'Servis talebi bilgileri' })}
+    ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
     <div class="form-layout__aside form-layout__aside--after">
-      <h2 class="form-layout__title">Gönderdikten sonra ne olur?</h2>
-      ${processSteps()}
+      <h2 class="form-layout__title">Nasıl çalışır?</h2>
+      <ol class="steps-inline">
+        <li>Formu doldurun; hata kodu veya fotoğraf varsa ekleyin.</li>
+        <li>“WhatsApp ile Gönder” düğmesine dokunun; mesajınız hazır olarak WhatsApp’ta açılır.</li>
+        <li>WhatsApp’ta mesajı gönderin. Talebinizi inceleyip size dönüş yapar, ziyaret zamanını birlikte belirleriz.</li>
+      </ol>
+      <p class="small-note">Bilgileriniz sitemizde saklanmaz; yalnızca WhatsApp mesajınızla bize ulaşır.</p>
       <div class="aside-call">
         <p>Telefonla iletmek isterseniz</p>
         ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'servis-kaydi-yan' })}
-        ${waBtn({ cls: 'btn btn--wa btn--block', loc: 'servis-kaydi-yan' })}
       </div>
     </div>
   </div>
@@ -597,7 +674,7 @@ export function formPage() {
   return page({
     path: '/servis-kaydi/',
     title: 'Online Kombi Servis Kaydı | Kombi 7/24 Ankara',
-    description: 'Ankara’da kombi arıza, bakım veya petek temizliği için online servis kaydı oluşturun. Talebiniz ekibimize iletilir, size telefon veya WhatsApp ile dönüş yapılır.',
+    description: 'Ankara’da kombi arıza, bakım, revizyon veya petek temizliği için online servis kaydı açın. Formu doldurun, talebiniz WhatsApp üzerinden ekibimize iletilsin.',
     body,
     crumbs,
     bodyClass: 'is-form-page',
@@ -633,16 +710,6 @@ export function legalPage(slug) {
   const body = html`<section class="phero phero--light phero--compact"><div class="wrap">${breadcrumbs(crumbs)}<h1>${p.h1}</h1></div></section>
   <div class="wrap"><article class="prose prose--legal">${p.html()}</article></div>`;
   return page({ path, title: p.title, description: p.description, body, crumbs, pageType: 'legal' });
-}
-
-export function thanksPage() {
-  const crumbs = [HOME, { name: 'Talebiniz alındı', path: '/tesekkurler/' }];
-  const body = html`<section class="phero phero--light phero--compact"><div class="wrap">${breadcrumbs(crumbs)}
-    <h1>Servis talebiniz alındı</h1>
-    <p class="phero__lead">Talebinizi inceleyip en kısa sürede size dönüş yapacağız. Acil bir durumda <a href="${telHref}">${site.phone.display}</a> numarasını arayabilirsiniz.</p>
-    <div class="cta-row">${callBtn({ loc: 'tesekkurler' })}${waBtn({ loc: 'tesekkurler' })}<a class="btn btn--outline" href="/">Ana sayfaya dönün</a></div>
-  </div></section>`;
-  return page({ path: '/tesekkurler/', title: 'Talebiniz Alındı | Kombi 7/24 Ankara', description: 'Servis talebiniz Kombi 7/24 Ankara’ya ulaştı. En kısa sürede seçtiğiniz yoldan size dönüş yapılacaktır.', body, crumbs, noindex: true, pageType: 'thanks' });
 }
 
 export function notFoundPage() {

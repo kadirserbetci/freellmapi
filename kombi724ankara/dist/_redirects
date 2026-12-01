@@ -26,6 +26,8 @@
 /bilgi-merkezi/* /kombi-teknik-bilgi-merkezi/:splat  301
 /teknik-bilgi/* /kombi-teknik-bilgi-merkezi/:splat  301
 /servis-kaydi.html /servis-kaydi/  301
+/tesekkurler/* /servis-kaydi/  301
+/kayit /#kayit  301
 # Eski görseller
 /images/gercek-2.jpg /images/saha-kontrol.jpg  301
 /images/gercek-3.jpg /images/saha-kontrol.jpg  301

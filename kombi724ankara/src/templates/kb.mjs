@@ -47,7 +47,7 @@ export const kbCard = (a, { headingLevel = 3, showCat = false } = {}) => html`<l
   </div>
 </article></li>`;
 
-const searchBox = ({ id = 'kb-ara', scope = 'tum', placeholder = 'Örn. basınç düşüyor, F.28, genleşme tankı' } = {}) => html`<form class="search" role="search" action="${KB_ROOT}arama/" data-search="${scope}">
+export const searchBox = ({ id = 'kb-ara', scope = 'tum', placeholder = 'Örn. basınç düşüyor, F.28, genleşme tankı' } = {}) => html`<form class="search" role="search" action="${KB_ROOT}arama/" data-search="${scope}">
   <label class="sr-only" for="${id}">Bilgi merkezinde ara</label>
   <span class="search__ico">${icon('search')}</span>
   <input id="${id}" name="q" type="search" placeholder="${placeholder}" autocomplete="off" enterkeyhint="search" data-search-input>
@@ -286,7 +286,7 @@ ${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde
   });
 }
 
-const brandChips = () => html`<ul class="brandchips">${codeBrands.map((b) => html`<li><a class="brandchip${b.verified ? '' : ' brandchip--pending'}" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>${b.verified ? `${countCodes(b)} doğrulanmış kod` : 'Kaynak bekleniyor'}</span></a></li>`)}</ul>`;
+export const brandChips = () => html`<ul class="brandchips">${codeBrands.map((b) => html`<li><a class="brandchip${b.verified ? '' : ' brandchip--pending'}" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>${b.verified ? `${countCodes(b)} doğrulanmış kod` : 'Kaynak bekleniyor'}</span></a></li>`)}</ul>`;
 const countCodes = (b) => (b.groups ? b.groups.reduce((n, g) => n + g.codes.length, 0) : b.codes.length);
 
 // ---------------------------------------------------------------------------
@@ -388,7 +388,7 @@ export function codesBrandPage(b) {
   const path = `${CODES_ROOT}${b.slug}/`;
   const crumbs = [HOME, CODES, { name: `${b.name} hata kodları`, path }];
   const waMsg = waMsgFor(`${b.name} kombim hata kodu veriyor.`);
-  const formHref = formHrefFor('Kombi arıza tespiti', `${b.name} hata kodu`);
+  const formHref = formHrefFor('Kombi Arıza Tespiti', `${b.name} hata kodu`);
   const groups = b.groups || (b.codes?.length ? [{ title: '', codes: b.codes }] : []);
   const guide = kb.brandGuides?.[b.slug];
   const table = (g) => html`<div class="codes-wrap"><table class="codes" data-codes><thead><tr><th scope="col">Kod</th><th scope="col">Anlamı</th><th scope="col">Olası nedenler</th><th scope="col">Ne yapabilirsiniz?</th><th scope="col">İlgili parça</th></tr></thead><tbody>${g.codes.map((c) => {

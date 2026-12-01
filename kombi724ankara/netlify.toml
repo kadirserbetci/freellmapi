@@ -1,14 +1,10 @@
 # Netlify yapılandırması
 # Git bağlantılı dağıtımda "Base directory" olarak bu klasörü (kombi724ankara) seçin.
-# Komut satırından: netlify deploy --prod --dir dist --functions netlify/functions
+# Komut satırından: netlify deploy --prod --dir dist
 
 [build]
   command = "node src/build.mjs"
   publish = "dist"
-  functions = "netlify/functions"
-
-[functions]
-  node_bundler = "esbuild"
 
 # Not: Güvenlik başlıkları ve yönlendirmeler dist/_headers ve dist/_redirects dosyalarında
 # üretilir; böylece sürükle-bırak dağıtımlarda da geçerli olur.

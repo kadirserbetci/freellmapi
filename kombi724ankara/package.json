@@ -2,7 +2,7 @@
   "name": "kombi724ankara",
   "version": "2.0.0",
   "private": true,
-  "description": "Kombi 7/24 Ankara internet sitesi — statik site üretici, Netlify fonksiyonu ve testler",
+  "description": "Kombi 7/24 Ankara internet sitesi — statik site üretici ve testler",
   "type": "module",
   "engines": { "node": ">=18" },
   "scripts": {
@@ -10,7 +10,7 @@
     "build:preview": "node src/build.mjs --preview",
     "images": "python3 scripts/images.py",
     "brand": "node scripts/brand.mjs",
-    "test": "node tests/check.mjs && node tests/function.test.mjs",
+    "test": "node tests/check.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "serve": "node scripts/serve.mjs"
   }

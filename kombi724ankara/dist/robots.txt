@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /tesekkurler/
-Disallow: /api/
+Disallow: /kombi-teknik-bilgi-merkezi/arama/
 
 Sitemap: https://kombi724ankara.com/sitemap.xml

@@ -1,7 +1,8 @@
 // Ortak bileşenler: üst bilgi, menü, CTA alanları, kartlar, form, SSS, footer.
 import { site, brands, districtOrder } from '../config.mjs';
-import { services, formServiceOptions } from '../content/services.mjs';
+import { services, formServiceOptions, formDistricts, formBrands } from '../content/services.mjs';
 import { districts, districtBySlug } from '../content/districts.mjs';
+import { blogCategories } from '../../content/blog-kategorileri.mjs';
 import { esc, html, attrs } from '../lib/html.mjs';
 import { icon, logoMark, gaugeSvg, illustrations } from './icons.mjs';
 
@@ -37,34 +38,75 @@ export const ctaTrio = ({ loc, waMsg, formHref, theme = 'light' } = {}) => html`
 export const topbar = () => html`<div class="topbar">
   <div class="wrap topbar__inner">
     <p class="topbar__status"><span class="live-dot" aria-hidden="true"></span>Servis talepleri ${site.hours.label} açık</p>
-    <p class="topbar__meta">${icon('pin')}Keçiören merkezli, Ankara’nın 9 ilçesinde hizmet</p>
+    <p class="topbar__meta">${icon('pin')}Keçiören merkezli, Ankara’nın 9 ilçesinde profesyonel kombi servisi</p>
     <p class="topbar__links">
-      <a href="${telHref}" data-track="phone_click" data-loc="topbar">${icon('phone')}${site.phone.display}</a>
-      <a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="topbar">${icon('whatsapp')}WhatsApp</a>
+      <a href="/kombi-hata-kodlari/">${icon('code')}Hata kodları</a>
+      <a href="/bolgeler/">${icon('map')}Hizmet bölgeleri</a>
+      <a href="/sss/">${icon('info')}SSS</a>
     </p>
   </div>
 </div>`;
+
+export const brandLink = ({ light = false, size = 46, tag = true } = {}) => html`<a class="brand${light ? ' brand--light' : ''}" href="/" aria-label="Kombi 7/24 Ankara — ana sayfa">
+  ${logoMark(size)}
+  <span class="brand__text" aria-hidden="true">
+    <span class="brand__name">KOMBİ 7/24</span>
+    <span class="brand__sub"><span class="brand__city">ANKARA</span>${tag ? html`<span class="brand__tag">Profesyonel Teknik Servis</span>` : ''}</span>
+  </span>
+</a>`;
 
 const megaCol = (title, items) => html`<div class="mega__col">
   <p class="mega__title">${title}</p>
   <ul>${items.map((i) => html`<li><a href="${i.href}">${i.icon ? icon(i.icon) : ''}<span>${i.text}</span></a></li>`)}</ul>
 </div>`;
 
+const KB_MENU = [
+  ['/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/', 'Kombi nasıl çalışır?', 'gear'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-parcalari/', 'Kombi parçaları', 'wrench'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/', 'Kombi arızaları', 'alert'],
+  ['/kombi-hata-kodlari/', 'Kombi hata kodları', 'code'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-bakimi/', 'Kombi bakımı', 'check'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-kullanimi/', 'Kombi kullanımı', 'gauge'],
+  ['/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/', 'Petek ve tesisat', 'radiator'],
+  ['/kombi-teknik-bilgi-merkezi/enerji-verimliligi/', 'Enerji verimliliği', 'leaf'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-markalari/', 'Kombi markaları', 'tag'],
+  ['/kombi-teknik-bilgi-merkezi/teknik-sozluk/', 'Teknik sözlük', 'book'],
+];
+
 export const header = (current = '') => {
   const isCur = (p) => (current === p || (p !== '/' && current.startsWith(p)) ? ' aria-current="page"' : '');
+  const svcCur = current.startsWith('/hizmetler/') && !['kombi-bakimi', 'kombi-tamirati', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi'].some((s) => current === `/hizmetler/${s}/`);
+  const kbCur = current.startsWith('/kombi-teknik-bilgi-merkezi/') || current.startsWith('/kombi-hata-kodlari/');
+  const direct = [
+    ['/hizmetler/kombi-bakimi/', 'Kombi Bakımı'],
+    ['/hizmetler/kombi-tamirati/', 'Kombi Tamiri'],
+    ['/hizmetler/kombi-revizyonu/', 'Kombi Revizyonu'],
+    ['/hizmetler/kombi-anakart-tamiri/', 'Anakart Tamiri'],
+    ['/hizmetler/petek-temizligi/', 'Petek Temizliği'],
+  ];
   return html`<header class="site-header" data-header>
-  <div class="wrap header__inner">
-    <a class="brand" href="/">
-      ${logoMark(44)}
-      <span class="brand__text"><span class="brand__name">Kombi 7/24 Ankara</span><span class="brand__tag">Kombi teknik servisi</span></span>
-    </a>
-    <nav class="nav" id="site-nav" aria-label="Ana menü" data-nav>
+  <div class="wrap header__top">
+    ${brandLink()}
+    <div class="header__contact">
+      <a class="hline" href="${telHref}" data-track="phone_click" data-loc="header"><span class="hline__ico">${icon('phone')}</span><span class="hline__text"><small>7/24 Servis Hattı</small><strong>${site.phone.display}</strong></span></a>
+      ${waBtn({ cls: 'btn btn--wa-outline header__wa', label: 'WhatsApp', loc: 'header' })}
+      ${formBtn({ cls: 'btn btn--ember header__cta', loc: 'header' })}
+    </div>
+    <div class="header__mobile">
+      <a class="icon-btn icon-btn--wa" href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="header-mobil" aria-label="WhatsApp ile yazın">${icon('whatsapp')}</a>
+      <a class="icon-btn" href="${telHref}" data-track="phone_click" data-loc="header-mobil" aria-label="Telefon et: ${site.phone.display}">${icon('phone')}</a>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+        <span class="menu-btn__open">${icon('menu')}<span class="sr-only">Menüyü aç</span></span>
+        <span class="menu-btn__close">${icon('close')}<span class="sr-only">Menüyü kapat</span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav" id="site-nav" aria-label="Ana menü" data-nav>
+    <div class="wrap nav__inner">
       <ul class="nav__list">
-        <li class="nav__item nav__item--mobile"><a href="/"${current === '/' ? ' aria-current="page"' : ''}>Ana Sayfa</a></li>
+        <li class="nav__item"><a href="/"${current === '/' ? ' aria-current="page"' : ''}>Ana Sayfa</a></li>
         <li class="nav__item nav__item--sub">
-          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-hizmet" data-sub-toggle${
-            current.startsWith('/hizmetler/') ? ' data-current' : ''
-          }>Kombi Servisi${icon('chev-d', 'ico ico--sm')}</button>
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-hizmet" data-sub-toggle${svcCur ? ' data-current' : ''}>Kombi Servisi${icon('chev-d', 'ico ico--sm')}</button>
           <div class="mega" id="mega-hizmet" data-sub>
             <div class="mega__inner">
               ${megaCol('Ana hizmetler', [
@@ -72,21 +114,34 @@ export const header = (current = '') => {
                 { href: '/hizmetler/', text: 'Tüm kombi servis hizmetleri', icon: 'chev-r' },
               ])}
               ${megaCol('Sorununuza göre', byGroup('belirti').map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.menuName, icon: s.icon })))}
-              ${megaCol('Diğer hizmetler', [
+              ${megaCol('Diğer', [
                 ...byGroup('diger').map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.menuName, icon: s.icon })),
-                { href: '/blog/', text: 'Kombi rehberi (blog)', icon: 'info' },
+                { href: '/bolgeler/', text: 'Hizmet bölgeleri', icon: 'pin' },
+                { href: '/hakkimizda/', text: 'Hakkımızda', icon: 'shield' },
                 { href: '/sss/', text: 'Sıkça sorulan sorular', icon: 'info' },
               ])}
             </div>
           </div>
         </li>
-        <li class="nav__item nav__item--wide"><a href="/hizmetler/kombi-bakimi/"${isCur('/hizmetler/kombi-bakimi/')}>Kombi Bakımı</a></li>
-        <li class="nav__item nav__item--wide"><a href="/hizmetler/kombi-tamirati/"${isCur('/hizmetler/kombi-tamirati/')}>Arıza Tamiri</a></li>
-        <li class="nav__item nav__item--wide"><a href="/hizmetler/petek-temizligi/"${isCur('/hizmetler/petek-temizligi/')}>Petek Temizliği</a></li>
-        <li class="nav__item"><a href="/bolgeler/"${isCur('/bolgeler/')}>Hizmet Bölgeleri</a></li>
-        <li class="nav__item"><a href="/hakkimizda/"${isCur('/hakkimizda/')}>Hakkımızda</a></li>
+        ${direct.map(([href, text]) => html`<li class="nav__item"><a href="${href}"${isCur(href)}>${text}</a></li>`)}
+        <li class="nav__item nav__item--sub">
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bilgi" data-sub-toggle${kbCur ? ' data-current' : ''}>Teknik Bilgi Merkezi${icon('chev-d', 'ico ico--sm')}</button>
+          <div class="mega mega--kb" id="mega-bilgi" data-sub>
+            <div class="mega__inner">
+              <div class="mega__col mega__col--wide">
+                <p class="mega__title">Kategoriler</p>
+                <ul class="mega__grid">${KB_MENU.map(([href, text, ic]) => html`<li><a href="${href}">${icon(ic)}<span>${text}</span></a></li>`)}</ul>
+              </div>
+              <div class="mega__col mega__feature">
+                <p class="mega__title">Bilgi merkezi</p>
+                <p>Parçalar, arızalar, hata kodları ve kullanım rehberleri: kaynaklı ve sade Türkçe.</p>
+                <a class="btn btn--navy btn--sm" href="/kombi-teknik-bilgi-merkezi/">Bilgi merkezine git${icon('chev-r', 'ico ico--sm')}</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav__item"><a href="/blog/"${isCur('/blog/')}>Blog</a></li>
         <li class="nav__item"><a href="/iletisim/"${isCur('/iletisim/')}>İletişim</a></li>
-        <li class="nav__item nav__item--mobile"><a href="/blog/"${isCur('/blog/')}>Kombi Rehberi</a></li>
       </ul>
       <div class="nav__mobile-cta">
         ${formBtn({ cls: 'btn btn--ember btn--block', loc: 'menu' })}
@@ -94,16 +149,8 @@ export const header = (current = '') => {
         ${waBtn({ cls: 'btn btn--wa btn--block', loc: 'menu' })}
         <p class="nav__note">${icon('clock')}Servis talepleri ${site.hours.label} alınır.</p>
       </div>
-    </nav>
-    <div class="header__actions">
-      <a class="header__phone" href="${telHref}" data-track="phone_click" data-loc="header" aria-label="Telefon et: ${site.phone.display}">${icon('phone')}<span>${site.phone.display}</span></a>
-      ${formBtn({ cls: 'btn btn--ember header__cta', loc: 'header' })}
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
-        <span class="menu-btn__open">${icon('menu')}<span class="sr-only">Menüyü aç</span></span>
-        <span class="menu-btn__close">${icon('close')}<span class="sr-only">Menüyü kapat</span></span>
-      </button>
     </div>
-  </div>
+  </nav>
 </header>`;
 };
 
@@ -284,125 +331,118 @@ export const sideCard = ({ waMsg, formHref = '/servis-kaydi/', loc = 'yan' } = {
 export const illusTile = (key) => html`<div class="illus-tile">${illustrations[key]()}</div>`;
 
 // ---------------------------------------------------------------------------
-// Servis kayıt formu (Netlify Forms + sunucu tarafı doğrulama yapan fonksiyon)
-export const serviceForm = ({ id = 'servis-formu', page = '/', presetService = '', headingLevel = 2, title = 'Servis kaydı oluşturun' } = {}) => {
+// Servis kayıt formu — orijinal sitedeki formun yapısı (alan adları, sıra, "WhatsApp ile Gönder").
+// Veriler siteye kaydedilmez; tarayıcıda doğrulanıp wa.me bağlantısıyla WhatsApp mesajı olarak hazırlanır.
+// Eklenen alanlar: mahalle, kombi modeli, tercih edilen tarih/saat, fotoğraf (WhatsApp sohbetine eklenir), KVKK onayı.
+export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLevel = 2, title = 'Servis Kaydı Aç' } = {}) => {
   const opt = (v, sel) => html`<option${sel ? ' selected' : ''}>${esc(v)}</option>`;
+  const err = (name) => html`<p class="field__err" id="${id}-${name}-err" hidden></p>`;
   return html`<div class="form-card" id="${id}-kart">
   <div class="form-card__head">
+    <p class="pill">${icon('form', 'ico ico--sm')}Online servis kayıt formu</p>
     <h${headingLevel} id="${id}-baslik">${title}</h${headingLevel}>
-    <p>Formu doldurun, talebinizi inceleyip size dönüş yapalım. <span class="req-note"><span aria-hidden="true">*</span> işaretli alanlar zorunludur.</span></p>
+    <p>Formu doldurun, size en kısa sürede dönüş yapalım ve talebinizi alalım. <span class="req-note"><span aria-hidden="true">*</span> işaretli alanlar zorunludur.</span></p>
   </div>
-  <form class="sform" id="${id}" name="servis-kaydi" method="POST" action="/tesekkurler/" data-netlify="true" netlify-honeypot="bot-field" novalidate data-service-form aria-labelledby="${id}-baslik">
-    <input type="hidden" name="form-name" value="servis-kaydi">
-    <input type="hidden" name="sayfa" value="${esc(page)}">
-    <input type="hidden" name="baslangic" value="">
-    <p class="hp" aria-hidden="true"><label>Bu alanı boş bırakın <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-
+  <form class="sform" id="${id}" action="https://wa.me/${site.whatsapp.number}" method="get" target="_blank" novalidate data-service-form aria-labelledby="${id}-baslik">
     <div class="sform__errors" role="alert" tabindex="-1" hidden data-error-summary></div>
-
-    <fieldset class="sform__group">
-      <legend>Size nasıl ulaşalım?</legend>
+    <div class="sform__grid">
       <div class="field">
         <label for="${id}-ad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
-        <input id="${id}-ad" name="ad" type="text" autocomplete="name" required maxlength="80" aria-describedby="${id}-ad-err">
-        <p class="field__err" id="${id}-ad-err" hidden></p>
+        <input id="${id}-ad" name="ad" type="text" autocomplete="name" required maxlength="80" placeholder="Adınız Soyadınız" aria-describedby="${id}-ad-err">
+        ${err('ad')}
       </div>
       <div class="field">
-        <label for="${id}-tel">Telefon Numarası <span class="req" aria-hidden="true">*</span></label>
-        <input id="${id}-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05XX XXX XX XX" aria-describedby="${id}-tel-hint ${id}-tel-err">
-        <p class="field__hint" id="${id}-tel-hint">Cep veya sabit hat; başında 0 olmadan da yazabilirsiniz.</p>
-        <p class="field__err" id="${id}-tel-err" hidden></p>
+        <label for="${id}-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+        <input id="${id}-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05XX XXX XX XX" aria-describedby="${id}-telefon-err">
+        ${err('telefon')}
       </div>
-      <div class="field field--full">
-        <fieldset class="choice" aria-describedby="${id}-pref-err">
-          <legend>Size nasıl dönüş yapalım? <span class="req" aria-hidden="true">*</span></legend>
-          <div class="choice__row">
-            <label class="choice__opt"><input type="radio" name="iletisim_tercihi" value="Telefonla arayın" checked><span>Telefonla arayın</span></label>
-            <label class="choice__opt"><input type="radio" name="iletisim_tercihi" value="WhatsApp’tan yazın"><span>WhatsApp’tan yazın</span></label>
-            <label class="choice__opt"><input type="radio" name="iletisim_tercihi" value="Fark etmez"><span>Fark etmez</span></label>
-          </div>
-          <p class="field__err" id="${id}-pref-err" hidden></p>
-        </fieldset>
-      </div>
-    </fieldset>
-
-    <fieldset class="sform__group">
-      <legend>Hizmet adresi</legend>
       <div class="field">
-        <label for="${id}-ilce">Hizmet Alınacak İlçe <span class="req" aria-hidden="true">*</span></label>
+        <label for="${id}-ilce">İlçe <span class="req" aria-hidden="true">*</span></label>
         <select id="${id}-ilce" name="ilce" required aria-describedby="${id}-ilce-err">
-          <option value="">İlçe seçin</option>
-          ${orderedDistricts.map((d) => opt(d.name))}
+          <option value="">Seçiniz</option>
+          ${formDistricts.map((d) => opt(d))}
         </select>
-        <p class="field__err" id="${id}-ilce-err" hidden></p>
+        ${err('ilce')}
       </div>
       <div class="field">
         <label for="${id}-mahalle">Mahalle <span class="req" aria-hidden="true">*</span></label>
-        <input id="${id}-mahalle" name="mahalle" type="text" required maxlength="80" autocomplete="off" aria-describedby="${id}-mahalle-hint ${id}-mahalle-err">
-        <p class="field__hint" id="${id}-mahalle-hint">Açık adresinizi servis planlanırken ayrıca alırız.</p>
-        <p class="field__err" id="${id}-mahalle-err" hidden></p>
+        <input id="${id}-mahalle" name="mahalle" type="text" required maxlength="80" autocomplete="address-level4" placeholder="Mahalle adı" aria-describedby="${id}-mahalle-err">
+        ${err('mahalle')}
       </div>
-    </fieldset>
-
-    <fieldset class="sform__group">
-      <legend>Kombi ve talep bilgisi</legend>
-      <div class="field">
-        <label for="${id}-hizmet">Hizmet Türü <span class="req" aria-hidden="true">*</span></label>
-        <select id="${id}-hizmet" name="hizmet" required aria-describedby="${id}-hizmet-err">
-          <option value="">Hizmet türü seçin</option>
-          ${formServiceOptions.map((o) => opt(o, o === presetService))}
-        </select>
-        <p class="field__err" id="${id}-hizmet-err" hidden></p>
+      <div class="field field--full">
+        <label for="${id}-adres">Adres <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="${id}-adres" name="adres" rows="2" required maxlength="300" autocomplete="street-address" placeholder="Cadde/sokak, bina ve daire no" aria-describedby="${id}-adres-err"></textarea>
+        ${err('adres')}
       </div>
       <div class="field">
         <label for="${id}-marka">Kombi Markası <span class="req" aria-hidden="true">*</span></label>
         <select id="${id}-marka" name="marka" required aria-describedby="${id}-marka-err">
-          <option value="">Marka seçin</option>
-          ${brands.map((b) => opt(b))}
-          <option>Diğer marka</option>
-          <option>Bilmiyorum</option>
+          <option value="">Seçiniz</option>
+          ${formBrands.map((b) => opt(b))}
         </select>
-        <p class="field__err" id="${id}-marka-err" hidden></p>
+        ${err('marka')}
       </div>
       <div class="field">
-        <label for="${id}-model">Kombi Modeli <span class="opt">(isteğe bağlı)</span></label>
-        <input id="${id}-model" name="model" type="text" maxlength="60" autocomplete="off" aria-describedby="${id}-model-hint">
-        <p class="field__hint" id="${id}-model-hint">Kombinin ön yüzünde ya da yan etiketinde yazar.</p>
+        <label for="${id}-model">Kombi Modeli <small>(opsiyonel)</small></label>
+        <input id="${id}-model" name="model" type="text" maxlength="80" placeholder="Etiketteki model adı" aria-describedby="${id}-model-hint">
+        <p class="field__hint" id="${id}-model-hint">Kombinin altındaki veya ön kapağındaki etikette yazar.</p>
       </div>
       <div class="field field--full">
-        <label for="${id}-aciklama">Arıza veya Talep Açıklaması <span class="req" aria-hidden="true">*</span></label>
-        <textarea id="${id}-aciklama" name="aciklama" rows="4" required minlength="10" maxlength="1000" aria-describedby="${id}-aciklama-hint ${id}-aciklama-err" placeholder="Örn. Kombi sabah ateşleme yapmıyor, ekranda F28 yazıyor. Basınç 1 bar."></textarea>
-        <p class="field__hint" id="${id}-aciklama-hint">Belirtiyi, ne zamandan beri sürdüğünü ve ekrandaki hata kodunu yazmanız teşhisi hızlandırır. <span data-count-for="${id}-aciklama"></span></p>
-        <p class="field__err" id="${id}-aciklama-err" hidden></p>
+        <label for="${id}-ariza">Arıza / Talep Türü <span class="req" aria-hidden="true">*</span></label>
+        <select id="${id}-ariza" name="ariza" required aria-describedby="${id}-ariza-err">
+          <option value="">Seçiniz</option>
+          ${formServiceOptions.map((o) => opt(o, o === presetService))}
+        </select>
+        ${err('ariza')}
       </div>
-    </fieldset>
-
-    <div class="field field--full field--consent">
-      <label class="consent" for="${id}-kvkk">
-        <input id="${id}-kvkk" name="kvkk_onay" type="checkbox" value="Okudum, kabul ediyorum" required aria-describedby="${id}-kvkk-err">
-        <span><a href="/kvkk-aydinlatma-metni/" target="_blank">KVKK Aydınlatma Metni</a>’ni okudum; servis talebimle ilgili benimle iletişime geçilmesini kabul ediyorum. <span class="req" aria-hidden="true">*</span></span>
-      </label>
-      <p class="field__err" id="${id}-kvkk-err" hidden></p>
+      <div class="field">
+        <label for="${id}-tarih">Tercih Edilen Tarih <small>(opsiyonel)</small></label>
+        <input id="${id}-tarih" name="tarih" type="date" data-min-today>
+      </div>
+      <div class="field">
+        <label for="${id}-saat">Saat Aralığı <small>(opsiyonel)</small></label>
+        <select id="${id}-saat" name="saat">
+          <option value="">Fark etmez</option>
+          <option>08:00–12:00</option>
+          <option>12:00–16:00</option>
+          <option>16:00–20:00</option>
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="${id}-foto">Fotoğraf <small>(opsiyonel)</small></label>
+        <div class="upload">
+          <input id="${id}-foto" name="foto" type="file" accept="image/*" multiple aria-describedby="${id}-foto-hint ${id}-foto-err" data-photo-input>
+          <p class="upload__label">${icon('camera')}<span><strong>Fotoğraf seçin</strong> veya çekin</span></p>
+        </div>
+        <p class="field__hint" id="${id}-foto-hint">En fazla 3 fotoğraf, her biri en fazla 5 MB. Kombinin ekranı, etiketi veya arızalı bölgenin fotoğrafı yeterlidir. Fotoğraflar WhatsApp sohbetine eklenir.</p>
+        <ul class="upload__list" data-photo-list hidden></ul>
+        ${err('foto')}
+      </div>
+      <div class="field field--full">
+        <label for="${id}-aciklama">Eklemek İstedikleriniz <small>(opsiyonel)</small></label>
+        <textarea id="${id}-aciklama" name="aciklama" rows="3" maxlength="1000" placeholder="Varsa ek detay yazabilirsiniz (ekrandaki hata kodu, ne zaman başladığı vb.)"></textarea>
+      </div>
+      <div class="field field--full">
+        <label class="check">
+          <input id="${id}-kvkk" name="kvkk" type="checkbox" required aria-describedby="${id}-kvkk-err">
+          <span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; servis talebim için bilgilerimin WhatsApp üzerinden Kombi 7/24 Ankara’ya iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span>
+        </label>
+        ${err('kvkk')}
+      </div>
     </div>
-
     <div class="sform__actions">
-      <button class="btn btn--ember btn--lg" type="submit" data-submit>${icon('form')}<span data-submit-label>Servis Kaydını Gönder</span></button>
-      <button class="btn btn--wa-outline btn--lg" type="button" data-wa-send>${icon('whatsapp')}<span>WhatsApp ile Gönder</span></button>
+      <button class="btn btn--wa btn--lg sform__submit" type="submit" data-track="whatsapp_click" data-loc="servis-formu">${icon('whatsapp')}<span>WhatsApp ile Gönder</span></button>
+      <p class="sform__note">${icon('lock', 'ico ico--sm')}WhatsApp’a yönlendirileceksiniz. Bilgileriniz sitemizde saklanmaz.</p>
     </div>
-    <p class="sform__note">${icon('shield', 'ico ico--sm')}<span><strong>Servis Kaydını Gönder</strong> seçeneğinde bilgileriniz şifreli bağlantıyla yalnızca Kombi 7/24 Ankara’ya iletilir. <strong>WhatsApp ile Gönder</strong> seçeneğinde mesaj WhatsApp uygulamanızda hazır olarak açılır; göndermek size kalır.</span></p>
-    <div class="sform__status" role="status" aria-live="polite" data-status hidden></div>
+    <div class="sform__done" tabindex="-1" hidden data-done>
+      <p class="sform__done-title">${icon('check')}WhatsApp mesajınız hazırlandı</p>
+      <p>Açılan WhatsApp penceresinde <strong>gönder</strong> düğmesine dokunmayı unutmayın. WhatsApp açılmadıysa <a href="#" data-wa-again target="_blank" rel="noopener">buraya dokunun</a> veya <a href="${telHref}">${site.phone.display}</a> numarasını arayın.</p>
+      <div class="sform__photos" data-photo-help hidden>
+        <p><strong>Fotoğraflarınızı ekleyin:</strong> WhatsApp sohbetinde ataç (📎) veya kamera simgesine dokunarak seçtiğiniz fotoğrafları gönderin.</p>
+        <button class="btn btn--wa-outline" type="button" data-photo-share hidden>${icon('camera')}<span>Fotoğrafları WhatsApp’ta paylaş</span></button>
+      </div>
+    </div>
   </form>
-
-  <div class="sform__success" tabindex="-1" hidden data-success>
-    ${icon('check', 'ico ico--xl sform__success-ico')}
-    <h3>Servis talebiniz alındı</h3>
-    <p data-success-text>Talebinizi inceleyip en kısa sürede size dönüş yapacağız. Acil bir durumda <a href="${telHref}">${site.phone.display}</a> numarasını arayabilirsiniz.</p>
-    <dl class="sform__summary" data-summary></dl>
-    <div class="cta-row">
-      <a class="btn btn--wa" href="${waHref()}" target="_blank" rel="noopener" data-wa-followup data-track="whatsapp_click" data-loc="form-basari">${icon('whatsapp')}<span>Talebi WhatsApp’tan da iletin</span></a>
-      ${callBtn({ cls: 'btn btn--outline', loc: 'form-basari' })}
-    </div>
-  </div>
 </div>`;
 };
 
@@ -410,11 +450,26 @@ export const serviceForm = ({ id = 'servis-formu', page = '/', presetService = '
 // Footer
 export const footer = () => {
   const y = new Date().getFullYear();
+  const col = (title, items, label = title) => html`<nav class="footer__col" aria-label="${label}">
+      <p class="footer__title">${title}</p>
+      <ul>${items.map(([href, text]) => html`<li><a href="${href}">${text}</a></li>`)}</ul>
+    </nav>`;
   return html`<footer class="site-footer">
+  <div class="wrap footer__cta">
+    <div>
+      <p class="footer__cta-title">Kombiniz için servis talebi oluşturun</p>
+      <p class="footer__cta-text">Talepler ${site.hours.label} alınır. Ücret bilgisi işlemden önce paylaşılır.</p>
+    </div>
+    <div class="footer__cta-actions">
+      ${formBtn({ cls: 'btn btn--ember', loc: 'footer' })}
+      ${callBtn({ cls: 'btn btn--light', loc: 'footer' })}
+      ${waBtn({ cls: 'btn btn--wa', loc: 'footer', label: 'WhatsApp’tan Ulaşın' })}
+    </div>
+  </div>
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <a class="brand brand--light" href="/">${logoMark(44)}<span class="brand__text"><span class="brand__name">Kombi 7/24 Ankara</span><span class="brand__tag">Kombi teknik servisi</span></span></a>
-      <p>Keçiören merkezli profesyonel kombi teknik servisi. Ankara’nın 9 ilçesinde kombi arıza tamiri, bakım ve petek temizliği hizmeti veriyoruz.</p>
+      ${brandLink({ light: true })}
+      <p>Ankara’da kombi bakım, onarım, revizyon, anakart tamiri ve petek temizliği hizmetleri veren profesyonel kombi teknik servisi. Keçiören merkezli, Ankara’nın 9 ilçesinde hizmet.</p>
       <ul class="footer__contact">
         <li>${icon('phone')}<a href="${telHref}" data-track="phone_click" data-loc="footer">${site.phone.display}</a></li>
         <li>${icon('whatsapp')}<a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="footer">WhatsApp ile yazın</a></li>
@@ -423,39 +478,28 @@ export const footer = () => {
         <li>${icon('clock')}<span>Servis talepleri: ${site.hours.label}</span></li>
       </ul>
     </div>
-    <nav class="footer__col" aria-label="Hizmetler">
-      <p class="footer__title">Hizmetler</p>
-      <ul>${services.map((s) => html`<li><a href="/hizmetler/${s.slug}/">${s.name}</a></li>`)}</ul>
-    </nav>
-    <nav class="footer__col" aria-label="Hizmet bölgeleri">
-      <p class="footer__title">Hizmet bölgeleri</p>
-      <ul>${orderedDistricts.map((d) => html`<li><a href="/bolgeler/${d.path}/">${d.name} Kombi Servisi</a></li>`)}</ul>
-    </nav>
-    <nav class="footer__col" aria-label="Kurumsal">
-      <p class="footer__title">Kurumsal</p>
-      <ul>
-        <li><a href="/hakkimizda/">Hakkımızda</a></li>
-        <li><a href="/iletisim/">İletişim</a></li>
-        <li><a href="/servis-kaydi/">Servis Kaydı</a></li>
-        <li><a href="/sss/">Sıkça Sorulan Sorular</a></li>
-        <li><a href="/blog/">Kombi Rehberi</a></li>
-      </ul>
-      <p class="footer__title footer__title--spaced">Yasal</p>
-      <ul>
-        <li><a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a></li>
-        <li><a href="/gizlilik-politikasi/">Gizlilik Politikası</a></li>
-        <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
-        <li><a href="/kullanim-sartlari/">Kullanım Şartları</a></li>
-      </ul>
-    </nav>
+    ${col('Hizmetler', [...byGroup('ana').map((s) => [`/hizmetler/${s.slug}/`, s.name]), ['/hizmetler/', 'Tüm hizmetler'], ['/servis-kaydi/', 'Servis kaydı oluştur']])}
+    ${col('Teknik Bilgi Merkezi', KB_MENU.map(([href, text]) => [href, text]))}
+    ${col('Blog', [['/blog/', 'Tüm yazılar'], ...blogCategories.map((c) => [`/blog/kategori/${c.slug}/`, c.name])], 'Blog kategorileri')}
+    <div class="footer__col">
+      ${col('Hizmet bölgeleri', orderedDistricts.map((d) => [`/bolgeler/${d.path}/`, `${d.name} kombi servisi`]))}
+      ${col('Kurumsal', [['/hakkimizda/', 'Hakkımızda'], ['/iletisim/', 'İletişim'], ['/sss/', 'Sıkça sorulan sorular'], ['/gorsel-kaynaklari/', 'Görsel kaynakları']])}
+    </div>
   </div>
   <div class="wrap footer__legal">
+    <ul class="footer__legal-links">
+      <li><a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a></li>
+      <li><a href="/gizlilik-politikasi/">Gizlilik Politikası</a></li>
+      <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
+      <li><a href="/kullanim-sartlari/">Kullanım Şartları</a></li>
+    </ul>
     <p>© ${y} Kombi 7/24 Ankara. Tüm hakları saklıdır.</p>
-    <p>Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; sitede geçen marka adları yalnızca hizmet verilen cihazları belirtir ve ilgili markaların yetkili servisi olduğumuz anlamına gelmez.</p>
+    <p class="footer__note">Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir. Sitede geçen marka adları yalnızca cihazları tanımlamak amacıyla kullanılır; Kombi 7/24 Ankara bu markaların yetkili servisi değildir.</p>
   </div>
 </footer>`;
 };
 
+// ---------------------------------------------------------------------------
 // Mobilde sabit iletişim çubuğu + masaüstünde WhatsApp düğmesi
 export const actionBar = (waMsg) => html`<nav class="action-bar" aria-label="Hızlı iletişim">
   <a class="action-bar__btn action-bar__btn--call" href="${telHref}" data-track="phone_click" data-loc="sabit-cubuk">${icon('phone')}<span>Ara</span></a>

@@ -18,6 +18,3 @@
 
 /sw.js
   Cache-Control: no-cache
-
-/tesekkurler/*
-  X-Robots-Tag: noindex

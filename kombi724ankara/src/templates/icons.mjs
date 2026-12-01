@@ -1,9 +1,6 @@
 // Siteye özel çizilmiş simgeler ve teknik illüstrasyonlar (SVG).
 // Simgeler bir "sprite" içinde bir kez tanımlanır, <use> ile çağrılır.
 
-import { readFileSync } from 'node:fs';
-
-const flamePath = readFileSync(new URL('../assets/brand/flame-path.txt', import.meta.url), 'utf8').trim();
 
 const S = (id, body, vb = '0 0 24 24') => `<symbol id="i-${id}" viewBox="${vb}">${body}</symbol>`;
 
@@ -36,7 +33,7 @@ ${S('map', '<path d="m3 6.5 6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5Z"/><path d
 ${S('ext', '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>')}
 ${S('star', '<path d="m12 3.2 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17.1 6.6 20l1-6.1-4.4-4.3 6.1-.8Z"/>')}
 ${S('route', '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>')}
-${S('flame', `<path fill="currentColor" stroke="none" fill-rule="evenodd" d="${flamePath}"/>`, '0 0 512 512')}
+${S('flame', '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M32 13.5C36.8 20.6 44 25.8 44 35.2C44 42.2 38.6 47.8 32 47.8C25.4 47.8 20 42.2 20 35.2C20 29.4 23.6 25.6 26.4 21.8C27 25.8 28.6 28 30.8 29.2C30.1 23.8 30.4 18.8 32 13.5ZM32 30.6C34.6 33.8 36.6 36.2 36.6 39C36.6 41.7 34.5 43.7 32 43.7C29.5 43.7 27.4 41.7 27.4 39C27.4 36.5 29.4 34 32 30.6Z"/>', '0 0 64 64')}
 ${S('search', '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>')}
 ${S('book', '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>')}
 ${S('code', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m8 10-2 2 2 2m8-4 2 2-2 2m-5 3 2-8"/>')}
@@ -53,12 +50,10 @@ ${S('pipe', '<path d="M3 8h8a3 3 0 0 1 3 3v10M3 12h7a0 0 0 0 1 0 0v9"/><path d="
 export const icon = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${id}"/></svg>`;
 
 // ---------------------------------------------------------------------------
-// Logo: mevcut alev logosunun vektör sürümü + kelime markası
+// Logo: yeni marka sembolü (public/brand/sembol.svg, scripts/logo.py ile üretilir) + HTML kelime markası
+const SYMBOL = `<rect width="64" height="64" rx="15" fill="#0B2545"/><path d="M15.74 49.76A23 23 0 1 1 48.26 49.76" fill="none" stroke="#D2401C" stroke-width="4.6" stroke-linecap="round"/><path fill="#FFFFFF" fill-rule="evenodd" d="M32 13.5C36.8 20.6 44 25.8 44 35.2C44 42.2 38.6 47.8 32 47.8C25.4 47.8 20 42.2 20 35.2C20 29.4 23.6 25.6 26.4 21.8C27 25.8 28.6 28 30.8 29.2C30.1 23.8 30.4 18.8 32 13.5ZM32 30.6C34.6 33.8 36.6 36.2 36.6 39C36.6 41.7 34.5 43.7 32 43.7C29.5 43.7 27.4 41.7 27.4 39C27.4 36.5 29.4 34 32 30.6Z"/>`;
 export const logoMark = (size = 44) =>
-  `<svg class="logo-mark" width="${size}" height="${size}" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="128" fill="#0f1e36"/><path fill="#f26a1f" fill-rule="evenodd" transform="translate(51 46) scale(.8)" d="${flamePath}"/></svg>`;
-
-export const logoSvgFile = (bg = '#0f1e36', rx = 128) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="${rx}" fill="${bg}"/><path fill="#f26a1f" fill-rule="evenodd" transform="translate(51 46) scale(.8)" d="${flamePath}"/></svg>`;
+  `<svg class="logo-mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${SYMBOL}</svg>`;
 
 // ---------------------------------------------------------------------------
 // Teknik illüstrasyonlar. Hepsi aynı çizgi dilini paylaşır: lacivert kontur,

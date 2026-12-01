@@ -120,7 +120,7 @@ const pages = [];
 const add = (path, html, { sitemap = true, priority = 0.6, changefreq = 'monthly', lastmod = today } = {}) =>
   pages.push({ path, html, sitemap, priority, changefreq, lastmod });
 
-add('/', P.homePage(), { priority: 1.0, changefreq: 'weekly' });
+add('/', P.homePage(posts), { priority: 1.0, changefreq: 'weekly' });
 add('/hizmetler/', P.servicesHub(), { priority: 0.9, changefreq: 'weekly' });
 for (const s of services) add(`/hizmetler/${s.slug}/`, P.servicePage(s), { priority: s.group === 'ana' ? 0.9 : 0.8 });
 add('/bolgeler/', P.districtsHub(), { priority: 0.8, changefreq: 'weekly' });
@@ -148,7 +148,6 @@ add('/iletisim/', P.contactPage(), { priority: 0.7, changefreq: 'yearly' });
 add('/servis-kaydi/', P.formPage(), { priority: 0.8, changefreq: 'yearly' });
 add('/sss/', P.faqPage(), { priority: 0.6 });
 for (const slug of Object.keys(legalPages)) add(`/${slug}/`, P.legalPage(slug), { priority: 0.2, changefreq: 'yearly' });
-add('/tesekkurler/', P.thanksPage(), { sitemap: false });
 add('/404.html', P.notFoundPage(), { sitemap: false });
 
 const outFile = (path) => (path.endsWith('.html') ? path.slice(1) : posix.join(path.slice(1), 'index.html'));
@@ -214,7 +213,7 @@ if (!PREVIEW) {
     .join('\n');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm}\n</urlset>\n`);
 
-  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /tesekkurler/\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /kombi-teknik-bilgi-merkezi/arama/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
   const redirects = [
     '# Eski veya alternatif adresler → yeni sayfalar (kalıcı 301)',
@@ -237,6 +236,8 @@ if (!PREVIEW) {
     '/bilgi-merkezi/* /kombi-teknik-bilgi-merkezi/:splat  301',
     '/teknik-bilgi/* /kombi-teknik-bilgi-merkezi/:splat  301',
     '/servis-kaydi.html /servis-kaydi/  301',
+    '/tesekkurler/* /servis-kaydi/  301',
+    '/kayit /#kayit  301',
     '# Eski görseller',
     '/images/gercek-2.jpg /images/saha-kontrol.jpg  301',
     '/images/gercek-3.jpg /images/saha-kontrol.jpg  301',
@@ -268,7 +269,7 @@ if (!PREVIEW) {
   ].join('; ');
   write(
     '_headers',
-    `/*\n  Content-Security-Policy: ${csp}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n  Cross-Origin-Opener-Policy: same-origin\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/images/*\n  Cache-Control: public, max-age=2592000\n\n/icons/*\n  Cache-Control: public, max-age=2592000\n\n/sw.js\n  Cache-Control: no-cache\n\n/tesekkurler/*\n  X-Robots-Tag: noindex\n`
+    `/*\n  Content-Security-Policy: ${csp}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n  Cross-Origin-Opener-Policy: same-origin\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/images/*\n  Cache-Control: public, max-age=2592000\n\n/icons/*\n  Cache-Control: public, max-age=2592000\n\n/sw.js\n  Cache-Control: no-cache\n`
   );
 
   write(

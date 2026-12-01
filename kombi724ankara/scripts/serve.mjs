@@ -1,22 +1,19 @@
 // Yerel test sunucusu — Netlify davranışını yaklaşık olarak taklit eder:
 //  - dist/ klasörünü sunar (dizin → index.html, bulunamazsa 404.html)
 //  - _redirects dosyasındaki 301 kurallarını uygular
-//  - POST /api/servis-kaydi → netlify/functions/servis-kaydi.mjs (sunucu doğrulaması)
-//  - POST / (form-name=servis-kaydi) → Netlify Forms yerine tests/.submissions.jsonl dosyasına yazar
+//  - Servis formu yalnızca WhatsApp mesajı hazırladığı için sunucu tarafı form işlemi yoktur
 // Kullanım: node scripts/serve.mjs [port]
 
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync, appendFileSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, 'dist');
 const PORT = Number(process.argv[2] || 8888);
-const SUBMISSIONS = join(ROOT, 'tests/.submissions.jsonl');
 process.env.URL = `http://localhost:${PORT}`;
 
-const { default: handler } = await import(join(ROOT, 'netlify/functions/servis-kaydi.mjs'));
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
@@ -37,28 +34,10 @@ function findFile(pathname) {
   return null;
 }
 
-const readBody = (req) => new Promise((res) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => res(b)); });
-
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
 
-  if (req.method === 'POST' && url.pathname === '/api/servis-kaydi') {
-    const body = await readBody(req);
-    const r = await handler(new Request(url, { method: 'POST', headers: req.headers, body }), { ip: req.socket.remoteAddress });
-    res.writeHead(r.status, Object.fromEntries(r.headers));
-    res.end(await r.text());
-    return;
-  }
-  if (req.method === 'POST') {
-    const body = new URLSearchParams(await readBody(req));
-    if (body.get('form-name') === 'servis-kaydi') {
-      if (!body.get('bot-field')) appendFileSync(SUBMISSIONS, JSON.stringify(Object.fromEntries(body)) + '\n');
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(readFileSync(join(DIST, 'tesekkurler/index.html')));
-      return;
-    }
-    res.writeHead(404); res.end(); return;
-  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); res.end(); return; }
 
   for (const [from, to, code] of redirects) {
     const m = from.endsWith('/*') ? url.pathname.startsWith(from.slice(0, -1)) || url.pathname === from.slice(0, -2) : url.pathname === from;
