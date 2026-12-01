@@ -1,73 +1,68 @@
 # Kombi 7/24 Ankara — internet sitesi (v2)
 
-kombi724ankara.com için yeniden tasarlanmış statik site, servis kayıt sistemi ve testler.
+kombi724ankara.com için baştan tasarlanan statik site: kurumsal ana sayfa, 13 hizmet sayfası, 148 sayfalık Kombi Teknik Bilgi Merkezi, 16 markalı hata kodu kütüphanesi, 30 yazılık blog, WhatsApp ile çalışan servis kayıt formu, içerik yönetimi ve testler.
 
-- **41 sayfa**: ana sayfa, 11 hizmet sayfası, 9 ilçe sayfası, 7 blog yazısı, hizmet ve bölge özetleri, Hakkımızda, İletişim, Servis Kaydı, SSS, 4 yasal metin, teşekkür ve 404 sayfası.
-- **Bağımlılık yok**: Derleme yalnızca Node.js 18+ ile çalışır (`npm install` gerekmez).
-- **Mevcut adresler korundu**: `/hizmetler/…`, `/bolgeler/…`, `/blog/…` adresleri aynı kaldı; yeni ve alternatif adresler `_redirects` ile 301 yönlendirilir.
+- **256 HTML sayfa**, bağımlılıksız Node.js (18+) derleyici. `npm install` gerekmez.
+- **Mevcut adresler korundu.** Eski sitenin 24 adresinin 23’ü aynı adreste, 1’i 301 ile yayında; ayrıntı `docs/gecis-plani.md`.
+- **Servis formu orijinal sitedeki gibi** yalnızca WhatsApp’a mesaj hazırlar; veri sitede saklanmaz.
+- Ayrıntılı teslim raporu: [`project-completion-report.md`](project-completion-report.md)
 
 ## Klasör yapısı
 
 ```
-src/config.mjs            İşletme bilgileri (telefon, adres, saatler, GA4 ve Search Console kimlikleri, KVKK bilgileri)
-src/content/              Hizmet, ilçe, SSS ve yasal sayfa içerikleri
-src/content/blog/*.md     Blog yazıları — yeni yazı için bu klasöre .md dosyası eklemek yeterli
-src/templates/            Sayfa şablonları, bileşenler, simgeler ve teknik illüstrasyonlar
-src/assets/               CSS, JS, fontlar (Archivo, OFL lisanslı), işlenmiş fotoğraflar, logo ve simgeler
-src/images-src/           İşletmenin kendi saha fotoğraflarının orijinalleri
-netlify/functions/        Servis kaydı doğrulama fonksiyonu (POST /api/servis-kaydi)
-dist/                     Yayına hazır site (Netlify'a yüklenecek klasör)
-scripts/                  Görsel işleme, logo/OG görseli üretimi, yerel test sunucusu
-tests/                    Statik kontroller, fonksiyon testleri, tarayıcı testleri
+src/config.mjs              İşletme bilgileri (telefon, adres, saatler, GA4 / Search Console kimlikleri, KVKK bilgileri)
+src/content/                Hizmetler (services.mjs, services-new.mjs), ilçeler, SSS, yasal metinler, görsel atıfları
+src/templates/              Sayfa şablonları: pages (genel), kb (bilgi merkezi, hata kodları), blog, components, diagram (kesit şeması)
+src/assets/                 CSS, JS, fontlar (Archivo, OFL), işlenmiş fotoğraflar (AVIF/WebP), marka dosyaları
+src/images-src/             Fotoğraf kaynakları: işletme fotoğrafları ve cc/ altında lisanslı fotoğraflar
+content/                    Bilgi merkezi içerikleri (parçalar, arızalar, çalışma sistemi, kullanım, petek, bakım, enerji,
+                            marka rehberleri, sözlük), hata kodları, blog yazıları (blog/*.md), içerik takvimi, seo.json
+research/                   Rakip, üretici, SEO, görsel ve teknik kaynak araştırmaları
+design/                     Marka kılavuzu, tasarım sistemi, logo kullanımı, duyarlı tasarım kuralları
+public/brand/               Logo seti (SVG) ve PNG/sosyal medya sürümleri
+docs/gecis-plani.md         Canlıya geçiş planı ve kontrol listesi
+legacy-backup/              Mevcut canlı sitenin yedeği (2026-11-30)
+scripts/                    Görsel işleme, logo/marka üretimi, içerik takvimi, yerel sunucu
+tests/                      Statik kontroller (check.mjs) ve tarayıcı testleri (e2e.mjs)
+dist/                       Yayına hazır site (Netlify yayın klasörü)
+preview/                    Göreli bağlantılı önizleme kopyası (iPad önizlemesi için)
 ```
 
 ## Komutlar
 
 ```bash
-node src/build.mjs              # dist/ klasörünü üretir
-node src/build.mjs --preview    # preview/ (göreli bağlantılı önizleme kopyası)
-node scripts/serve.mjs 8888     # Netlify benzeri yerel sunucu: http://localhost:8888
-node tests/check.mjs            # kırık bağlantı, başlık/açıklama tekrarı, H1, şema, sitemap kontrolleri
-node tests/function.test.mjs    # sunucu fonksiyonu testleri
-node tests/e2e.mjs              # tarayıcı testleri (Playwright gerekir)
-python3 scripts/images.py       # saha fotoğraflarını yeniden işler (Pillow gerekir)
-node scripts/brand.mjs          # logo PNG'leri, favicon ve paylaşım görselini yeniden üretir (Playwright gerekir)
+node src/build.mjs                  # dist/ klasörünü üretir
+node src/build.mjs --preview        # preview/ (göreli bağlantılı önizleme)
+node scripts/serve.mjs 8888         # Netlify benzeri yerel sunucu (yönlendirmeler + gzip): http://localhost:8888
+node tests/check.mjs                # bağlantı/çapa, SEO, içerik kuralları, iletişim numaraları, form, sitemap
+node tests/e2e.mjs                  # tarayıcı testleri (Playwright): 254 sayfa x telefon/masaüstü + iPad, form, arama
+node scripts/editorial-calendar.mjs # content/editorial-calendar.md dosyasını yeniden üretir
+python3 scripts/images.py           # fotoğrafları kırpar ve AVIF/WebP üretir (Pillow)
+python3 research/tools/credits.py   # görsel lisans kaydını (research/gorsel-kaynaklari.md, credits.json) üretir
+python3 scripts/logo.py && node scripts/brand.mjs   # logo SVG'leri ve PNG/favicon/paylaşım görselleri
 ```
 
-## Yayına alma (Netlify)
+## İçerik ekleme
 
-Mevcut site Netlify'da barınıyor. İki yol var:
+- **Blog yazısı:** `content/blog/` klasörüne ön bilgili bir `.md` dosyası ekleyin (alanlar: title, seoTitle, description, date, updated, category, cover, coverAlt, services, kb, related, sources, featured). Kategoriler `content/blog-kategorileri.mjs` içindedir. Sık sorulan sorular için `## Sık sorulan sorular` başlığı altında `### Soru` + cevap paragrafı yazın; SSS bileşeni ve FAQPage şeması otomatik oluşur.
+- **Bilgi merkezi:** İlgili `content/*.mjs` dosyasına yeni nesne eklemek yeterlidir; adres, menü, arama dizini, sitemap ve şema otomatik güncellenir.
+- **Hata kodu:** `content/hata-kodlari.mjs`. **Yalnızca üretici belgesinden doğrulanan** kodlar, kaynak belge ve model kapsamıyla eklenir.
+- **Fotoğraf:** Yalnızca işletmenin kendi fotoğrafları veya ticari kullanıma izin veren lisanslı fotoğraflar. `scripts/images.py` içindeki listeye ekleyip betiği çalıştırın, ardından `research/tools/credits.py` ile atıf kaydını güncelleyin.
 
-**A) Git bağlantılı dağıtım (önerilen — fonksiyon da yayına girer)**
-Netlify → Site configuration → Build & deploy:
-- Base directory: `kombi724ankara`
-- Build command: `node src/build.mjs`
-- Publish directory: `kombi724ankara/dist`
-- Functions directory: `kombi724ankara/netlify/functions`
+### İçerik yönetim paneli (Decap CMS) — kurulum gerektirir
 
-**B) Komut satırı**
-```bash
-cd kombi724ankara
-npx netlify-cli deploy --dir dist --functions netlify/functions          # önce taslak adreste deneyin
-npx netlify-cli deploy --prod --dir dist --functions netlify/functions   # sonra canlıya alın
-```
+`/yonetim/icerik/` adresinde blog yazısı ekleme, düzenleme, silme ve hizmet sayfalarının SEO başlığı/açıklamasını (`content/seo.json`) düzenleme arayüzü vardır. Çalışması için:
 
-Sürükle-bırak ile yalnızca `dist/` klasörü yüklenirse site ve form çalışır; yalnızca ek sunucu doğrulaması (fonksiyon) devreye girmez.
+1. GitHub’da bir **OAuth uygulaması** oluşturun (Callback URL: `https://api.netlify.com/auth/done`).
+2. Netlify → Site → **Access & security → OAuth → Install provider → GitHub** ile istemci kimliği ve gizli anahtarı girin.
+3. `src/build.mjs` içinde üretilen `config.yml`’deki `repo: KULLANICI/DEPO` satırını kendi deponuzla değiştirin.
 
-### Yayından sonra Netlify panelinde yapılacaklar
-1. **Forms → Enable form detection** (kapalıysa açın). Form adı: `servis-kaydi`.
-2. **Forms → Form notifications → Add notification → Email notification**: servis taleplerinin gideceği e-posta adresini girin.
-3. Domain: `kombi724ankara.com` birincil alan adı kalmalı (www → kök 301 zaten çalışıyor).
-4. Eski site bir servis çalışanı (`sw.js`) kullanıyordu; yeni `sw.js` eski önbelleği temizleyip kendini kaldırır. Dosyayı silmeyin.
+Yerelde denemek için: `npx decap-server` çalıştırıp `http://localhost:8888/yonetim/icerik/` adresini açın (`local_backend: true`).
 
-## Doldurulması gereken bilgiler (`src/config.mjs`)
-- `email` — mevcut sitede yoktu; eklenirse footer, iletişim ve şemada görünür.
-- `analytics.ga4MeasurementId` — GA4 ölçüm kimliği (G-…). Boşken hiçbir analitik kod yüklenmez; doldurulunca çerez onayı çubuğu otomatik çıkar.
-- `verification.google` — Search Console HTML etiketi (ya da DNS doğrulaması kullanın).
-- `legal.*` — KVKK metinlerindeki veri sorumlusu unvanı, vergi bilgileri, KEP adresi; KVKK metnindeki saklama süresi.
-- `social` — gerçek sosyal medya hesapları varsa.
+## Servis kayıt formu nasıl çalışır?
 
-Bilgileri girdikten sonra `node src/build.mjs` ile yeniden derleyin.
+Form, orijinal sitedeki formun alanlarını ve “WhatsApp ile Gönder” davranışını korur. Eklenen alanlar: mahalle, kombi modeli, tercih edilen tarih ve saat, fotoğraf ve KVKK onayı. Tarayıcı formu doğrular ve `wa.me/905357212190` adresinde “Yeni Servis Talebi” mesajını hazırlar. **Veriler hiçbir sunucuya gönderilmez ve saklanmaz.** WhatsApp bağlantısı dosya taşıyamadığı için seçilen fotoğraflar sohbete kullanıcı tarafından eklenir; destekleyen telefonlarda bunun için bir paylaşım düğmesi gösterilir.
 
-## Ölçülen olaylar (GA4 etkinse)
-`phone_click`, `whatsapp_click`, `form_cta_click`, `form_view`, `form_open`, `form_submit`, `generate_lead`, `form_validation_error`, `form_submit_error`, `service_page_view`. Form içeriği (ad, telefon vb.) analitiğe gönderilmez.
+## Yayına alma
+
+Netlify ayarları: Base directory `kombi724ankara`, Build command `node src/build.mjs`, Publish directory `dist` (bkz. `netlify.toml`). Canlıya geçiş adımları, kontrol listesi ve geri dönüş planı için `docs/gecis-plani.md`. **Canlı site, işletme onayı olmadan değiştirilmez.**
