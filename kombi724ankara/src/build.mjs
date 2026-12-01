@@ -9,7 +9,8 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 import { site, districtOrder } from './config.mjs';
-import { aiFor } from './content/ai-hedefler.mjs';
+import { aiFor, aiImages } from './content/ai-hedefler.mjs';
+import { isCC, blogFallback, CC_IMAGES } from './content/gorsel-politika.mjs';
 import { services } from './content/services.mjs';
 import { districts, districtBySlug } from './content/districts.mjs';
 import { legalPages } from './content/pages.mjs';
@@ -92,6 +93,7 @@ setImageManifest(JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'))
   const previewKeep = new Set(Object.entries(imgManifest).map(([n, m]) => `${n}-${m.widths[m.widths.length - 1]}.webp`));
   for (const f of readdirSync(imgDir)) {
     if (f.endsWith('.json')) continue;
+    if (CC_IMAGES.has(f.replace(/(-\d+)?\.(webp|avif|jpg)$/, ''))) continue; // stok fotoğraflar kullanılmıyor
     if (PREVIEW && !previewKeep.has(f)) continue;
     copy(join(imgDir, f), `images/${f}`);
   }
@@ -117,7 +119,11 @@ const posts = readdirSync(blogDir)
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title, 'tr')));
 
 // Yapay zekâ görselleri blog kapaklarının yerine geçer (src/content/ai-gorseller.json)
-for (const p of posts) { const g = aiFor('blog:' + p.slug); if (g) { p.cover = g.name; p.coverAlt = g.title; } }
+for (const p of posts) {
+  const g = aiFor('blog:' + p.slug);
+  if (g) { p.cover = g.name; p.coverAlt = g.title; }
+  else if (isCC(p.cover) || !p.cover) { p.cover = blogFallback(p.category); p.coverAlt = (aiImages.find((x) => x.name === p.cover) || {}).title || p.title; }
+}
 
 // İçerik yönetiminden gelen SEO üzerine yazmaları (content/seo.json)
 const seo = JSON.parse(readFileSync(join(ROOT, 'content/seo.json'), 'utf8'));

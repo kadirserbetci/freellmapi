@@ -147,7 +147,7 @@ ${section({
       </ul>
     </div>
     <div class="why__photos">
-      <figure class="why__photo why__photo--a">${img('kombi-teknisyen-kontrol', 'Duvara monte kombiyi kontrol eden teknisyen', { sizes: '(min-width: 1000px) 520px, 92vw' })}<figcaption>Önce teşhis: kombi çalıştırılarak kontrol edilir. <a href="/gorsel-kaynaklari/#kombi-teknisyen-kontrol">Fotoğraf: Heatable · CC BY 2.0</a></figcaption></figure>
+      <figure class="why__photo why__photo--a">${img('ai-kombi-ariza-tespiti', 'Kombinin baca bağlantısında ölçüm yapan teknisyen', { sizes: '(min-width: 1000px) 520px, 92vw' })}<figcaption>Önce teşhis: kombi çalıştırılarak kontrol edilir.</figcaption></figure>
       <figure class="why__photo why__photo--b">${img('saha-kontrol', 'Ön kapağı açılmış kombide elektronik ve hidrolik bölüm kontrolü', { sizes: '(min-width: 1000px) 260px, 45vw' })}<figcaption>Kombi 7/24 Ankara saha fotoğrafı</figcaption></figure>
     </div>
   </div>`,
@@ -638,33 +638,24 @@ export function creditsPage() {
   const own = [
     ['saha-kontrol', 'Kombi kontrolü'], ['saha-bakim', 'Kombi bakımı'], ['saha-ariza', 'Arıza tespiti'], ['saha-revizyon', 'Revizyon çalışması'], ['saha-petek', 'Makineli petek temizliği'],
   ];
-  const list = Object.values(creditByImage);
   const body = html`${pageHero({
     crumbs,
     h1: 'Görsel kaynakları',
-    lead: 'Sitede kullanılan fotoğrafların kaynağı, yazarı ve lisansı. Creative Commons lisanslı fotoğraflar, lisans koşullarına uygun olarak yazar ve lisans bilgisiyle birlikte kullanılmıştır.',
+    lead: 'Sitedeki görsellerin kaynağı: bu site için Google Gemini ile üretilen görseller, işletmemize ait fotoğraflar ve özgün teknik şemalar.',
   })}
 <div class="wrap section credits">
   <div class="prose prose--wide">
-    <p>Fotoğraflar üç gruptan oluşur: işletmemize ait saha fotoğrafları, ticari kullanıma ve uyarlamaya izin veren Creative Commons lisanslı fotoğraflar (CC BY, CC BY-SA) ve bu site için özgün olarak çizilen teknik şemalar. Rakip veya üretici sitelerinden fotoğraf kullanılmamıştır. Fotoğraflarda görünen kişiler, fotoğrafı yayımlayan kaynakların çekimlerindeki kişilerdir ve işletmemizin çalışanı olarak tanıtılmaz.</p>
-    <p>CC BY-SA lisanslı fotoğraflarda yaptığımız değişiklikler (kırpma, ölçekleme, biçim dönüşümü) aynı lisansla paylaşılır.</p>
+    <p>Görseller üç gruptan oluşur: bu site için Google Gemini ile özgün olarak üretilen görseller, işletmemize ait saha fotoğrafları ve bu site için çizilen teknik şemalar. Stok fotoğraf ya da rakip ve üretici sitelerinden alınmış görsel kullanılmamıştır. Yapay zekâ ile üretilen görseller gerçek bir kişiyi, markayı veya ürünü göstermez.</p>
   </div>
   <h2 class="kb-cat__group" id="yapay-zeka">Yapay zekâ ile üretilen görseller (${aiImages.length})</h2>
   <p class="muted">Bu görseller Google Gemini ile bu site için özgün olarak üretilmiştir; gerçek bir kişi, marka veya ürünü göstermez.</p>
   <ul class="credits__grid">${aiImages.map((g) => html`<li id="${g.name}"><figure>${img(g.name, g.title, { sizes: '220px' })}<figcaption><strong>${esc(g.title)}</strong><span>${esc(g.where)} · Google Gemini</span></figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group">İşletmeye ait fotoğraflar</h2>
   <ul class="credits__grid">${own.map(([f, t]) => html`<li id="${f}"><figure>${img(f, t, { sizes: '220px' })}<figcaption><strong>${t}</strong><span>Kombi 7/24 Ankara saha fotoğrafı</span></figcaption></figure></li>`)}</ul>
-  <h2 class="kb-cat__group">Creative Commons lisanslı fotoğraflar (${list.length})</h2>
-  <ul class="credits__grid">${list.map((c) => html`<li id="${c.file}"><figure>${img(c.file, c.title, { sizes: '220px' })}<figcaption>
-    <strong>${esc(c.title)}</strong>
-    <span>Yazar: <a href="${esc(c.creatorUrl)}" rel="noopener nofollow" target="_blank">${esc(c.creator)}</a></span>
-    <span>Lisans: <a href="${esc(c.licenseUrl)}" rel="noopener nofollow license" target="_blank">${esc(c.license)}</a> · <a href="${esc(c.source)}" rel="noopener nofollow" target="_blank">Kaynak</a></span>
-    <span>Değişiklik: ${esc(c.changes)}</span>
-  </figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group">Teknik şemalar</h2>
   <p class="muted">Kombi kesit şeması ve parça vurguları bu site için özgün olarak çizilmiştir (SVG). Gerçek bir modelin çizimi değildir; parçaların genel konumunu gösterir.</p>
 </div>`;
-  return page({ path: '/gorsel-kaynaklari/', title: 'Görsel Kaynakları ve Lisanslar | Kombi 7/24 Ankara', description: 'Kombi 7/24 Ankara sitesinde kullanılan fotoğrafların kaynakları, yazarları ve Creative Commons lisans bilgileri; özgün teknik şemalar hakkında not.', body, crumbs, pageType: 'credits' });
+  return page({ path: '/gorsel-kaynaklari/', title: 'Görsel Kaynakları | Kombi 7/24 Ankara', description: 'Kombi 7/24 Ankara sitesindeki görsellerin kaynağı: Google Gemini ile üretilen görseller, işletmeye ait saha fotoğrafları ve özgün teknik şemalar.', body, crumbs, pageType: 'credits' });
 }
 
 export function faqPage() {

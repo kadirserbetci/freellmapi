@@ -37,7 +37,7 @@ export const ctaTrio = ({ loc, waMsg, formHref, theme = 'light' } = {}) => html`
 // Üst şerit ve header
 export const topbar = () => html`<div class="topbar">
   <div class="wrap topbar__inner">
-    <p class="topbar__status"><span class="live-dot" aria-hidden="true"></span>Servis talepleri ${site.hours.label} açık</p>
+    <a class="topbar__status" href="/servis-kaydi/" data-track="form_click" data-loc="topbar"><span class="live-dot" aria-hidden="true"></span>7/24 SERVİS TALEBİ</a>
     <p class="topbar__meta">${icon('pin')}Keçiören merkezli, Ankara’nın 9 ilçesinde profesyonel kombi servisi</p>
     <p class="topbar__links">
       <a href="/kombi-hata-kodlari/">${icon('code')}Hata kodları</a>
@@ -218,8 +218,9 @@ export const featureCard = (s, { headingLevel = 3 } = {}) => html`<article class
     <h${headingLevel} class="feature__title"><a href="/hizmetler/${s.slug}/">${s.name}</a></h${headingLevel}>
     <p>${s.short}</p>
     <p class="feature__links">
-      <a class="link-strong" href="/hizmetler/${s.slug}/">Ayrıntıları inceleyin${icon('chev-r', 'ico ico--sm')}</a>
-      <a class="link-quiet" href="/servis-kaydi/?hizmet=${encodeURIComponent(s.formValue)}" data-track="form_cta_click" data-loc="kart-${s.slug}">Servis talep et</a>
+      <a class="link-strong" href="/hizmetler/${s.slug}/">DETAYLARI İNCELE${icon('chev-r', 'ico ico--sm')}</a>
+      <a class="link-quiet" href="/servis-kaydi/?hizmet=${encodeURIComponent(s.formValue)}" data-track="form_cta_click" data-loc="kart-${s.slug}">SERVİS KAYDI OLUŞTUR</a>
+      <a class="link-wa" href="${waHref(s.wa)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="kart-${s.slug}" aria-label="${s.name} için WhatsApp’tan yazın">${icon('whatsapp', 'ico ico--sm')}WhatsApp</a>
     </p>
   </div>
 </article>`;

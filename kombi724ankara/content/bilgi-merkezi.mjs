@@ -1,3 +1,4 @@
+import { isCC } from '../src/content/gorsel-politika.mjs';
 import { aiFor } from '../src/content/ai-hedefler.mjs';
 // Kombi Teknik Bilgi Merkezi içerik dizini: kategorileri ve makaleleri bir araya getirir, yolları ve şemaları üretir.
 import { parts } from './kombi-parcalari.mjs';
@@ -111,6 +112,7 @@ for (const c of cats) {
     a.description ||= a.desc;
     const ai = aiFor(`kb:${c.slug}/${a.slug}`);
     if (ai) { a.image = ai.name; a.imageAlt = ai.title; a.credit = ''; }
+    if (isCC(a.image)) { delete a.image; a.credit = ''; } // stok fotoğraf yerine şema veya simge
     if (a.image && !a.credit && !ai) a.credit = creditHtml(a.image);
     articleByKey[`${c.slug}/${a.slug}`] = a;
     all.push(a);
@@ -130,6 +132,7 @@ export function codeRefsForPart(slug) {
 
 const pick = (keys) => keys.map((k) => articleByKey[k]).filter(Boolean);
 
+for (const c of cats) if (isCC(c.image)) delete c.image;
 export const kb = {
   categories: cats,
   byCat,

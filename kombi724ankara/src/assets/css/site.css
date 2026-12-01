@@ -1112,7 +1112,7 @@ body { padding-bottom: calc(var(--bar-h) + 10px + env(safe-area-inset-bottom, 0p
 .narrow-form { max-width: calc(900px + var(--gutter) + var(--gutter-r)); }
 
 /* ---------------------------------------------------------------- v3: kurumsal büyük harf sistemi ve 7/24 servis talebi */
-h1, h2, h3, .btn, .nav__link, .nav__toggle, .mega__title, .footer h2, .footer h3, .trust__item strong, .chip, .post-card__cat, .more-link {
+h1, h2, h3, .btn, .mega__title, .footer h2, .footer h3, .trust__item strong, .chip, .post-card__cat, .more-link {
   text-transform: uppercase; }
 h1, h2, h3 { letter-spacing: .01em; overflow-wrap: break-word; hyphens: manual; }
 .btn { letter-spacing: .03em; }
@@ -1126,3 +1126,12 @@ h1, h2, h3 { letter-spacing: .01em; overflow-wrap: break-word; hyphens: manual; 
 .btn-247 .ico { width: 22px; height: 22px; flex: none; }
 .btn-247:hover { background: var(--ember-strong); }
 .btn-247:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* v3 son düzen: kart bağlantıları, üst bilgi, telefonda hero butonları */
+.feature__links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.feature__links a { font-size: .86rem; letter-spacing: .03em; font-weight: 750; }
+.link-wa { display: inline-flex; align-items: center; gap: 6px; color: #1d6b41; text-decoration: none; }
+.link-wa:hover { text-decoration: underline; }
+.topbar__status { color: inherit; text-decoration: none; font-weight: 800; letter-spacing: .06em; }
+.topbar__status:hover { text-decoration: underline; }
+@media (max-width: 480px) { .hero .btn { flex: 1 1 100%; justify-content: center; } }

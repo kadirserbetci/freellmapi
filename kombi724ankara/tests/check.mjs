@@ -177,6 +177,12 @@ const stats = {
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
   if (!/<a class="btn-247" href="\/servis-kaydi\/"[^>]*>[\s\S]*?7\/24 SERVİS TALEBİ<\/span><\/a>/.test(home)) fail('/', '7/24 SERVİS TALEBİ butonu servis kaydına gitmiyor');
 }
+// v3: yalnızca Gemini görselleri ve işletme fotoğrafları (stok fotoğraf yok)
+{
+  const { CC_IMAGES } = await import('../src/content/gorsel-politika.mjs');
+  const ccRe = new RegExp(`/images/(${[...CC_IMAGES].join('|')})(-\\d+)?\\.(webp|avif|jpg)`);
+  for (const f of files) { const m = readFileSync(f, 'utf8').match(ccRe); if (m) fail(f.replace(DIST, ''), `stok fotoğraf kullanılmış: ${m[1]}`); }
+}
 console.log('Sayılar:', JSON.stringify(stats, null, 1));
 if (warn.length) console.log(`\nUyarılar (${warn.length}):\n` + warn.slice(0, 40).join('\n') + (warn.length > 40 ? `\n… +${warn.length - 40}` : ''));
 if (errors.length) {
