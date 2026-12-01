@@ -290,11 +290,19 @@ if (PREVIEW) {
 
 // ---------------------------------------------------------------- SEO ve Netlify dosyaları
 if (!PREVIEW) {
+  // lastmod: sayfanın JSON-LD dateModified değeri (blog ve bilgi merkezi), yoksa derleme günü.
+  // image:image: sayfaya özel paylaşım görseli (genel kapak değilse) Google Görseller'e bildirilir.
+  const xmlEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const sm = pages
     .filter((p) => p.sitemap)
-    .map((p) => `  <url>\n    <loc>${site.url}${p.path}</loc>\n    <lastmod>${p.lastmod}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`)
+    .map((p) => {
+      const mod = (p.html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})/) || [])[1] || p.lastmod;
+      const og = (p.html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
+      const img = og && !og.endsWith('/images/og-kapak.jpg') ? `\n    <image:image>\n      <image:loc>${xmlEsc(og)}</image:loc>\n    </image:image>` : '';
+      return `  <url>\n    <loc>${site.url}${p.path}</loc>\n    <lastmod>${mod}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>${img}\n  </url>`;
+    })
     .join('\n');
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm}\n</urlset>\n`);
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sm}\n</urlset>\n`);
 
   write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /kombi-teknik-bilgi-merkezi/arama/\nDisallow: /yonetim/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 

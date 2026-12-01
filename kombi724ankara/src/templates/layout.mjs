@@ -1,6 +1,7 @@
 // Belge iskeleti: <head>, SEO etiketleri, yapılandırılmış veri, sabit bölümler.
 import { site, districtOrder } from '../config.mjs';
 import { districtBySlug } from '../content/districts.mjs';
+import { services } from '../content/services.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { sprite } from './icons.mjs';
 import { topbar, header, footer, actionBar, consentBanner } from './components.mjs';
@@ -23,7 +24,7 @@ export function businessSchema() {
     url: site.url + '/',
     telephone: site.phone.e164,
     image: [abs('/images/saha-kontrol.jpg'), abs('/images/saha-petek.jpg')],
-    logo: abs('/icons/logo-512.png'),
+    logo: abs('/icons/icon-512.png'),
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.street,
@@ -36,6 +37,15 @@ export function businessSchema() {
     hasMap: site.mapsUrl,
     openingHoursSpecification: site.hours.schema.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
     areaServed: districtOrder.map((s) => ({ '@type': 'AdministrativeArea', name: `${districtBySlug[s].name}, Ankara` })),
+    // Hizmet kataloğu: fiyat bilgisi verilmez (ücret işlemden önce bildirilir)
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Kombi servis hizmetleri',
+      itemListElement: services.filter((s) => s.group === 'ana').map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name, url: abs(`/hizmetler/${s.slug}/`) },
+      })),
+    },
     paymentAccepted: site.paymentAccepted,
     currenciesAccepted: 'TRY',
     contactPoint: {
@@ -59,6 +69,12 @@ const websiteSchema = () => ({
   name: site.name,
   inLanguage: 'tr-TR',
   publisher: { '@id': businessId },
+  // Site içi arama (Kombi Teknik Bilgi Merkezi araması)
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/kombi-teknik-bilgi-merkezi/arama/?q={search_term_string}` },
+    'query-input': 'required name=search_term_string',
+  },
 });
 
 export const breadcrumbSchema = (crumbs) => ({

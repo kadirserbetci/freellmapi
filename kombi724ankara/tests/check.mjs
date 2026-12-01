@@ -205,6 +205,21 @@ const stats = {
     if (m && !existsSync(join(DIST, decodeURIComponent(m[1])))) fail(path, `og:image dosyası yok: ${m[1]}`);
   }
 }
+// Teknik SEO: site haritası görselleri ve tarihleri, şemadaki görsel adresleri, arama ve hizmet kataloğu şeması
+{
+  const sm = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+  for (const [, u] of sm.matchAll(/<image:loc>https?:\/\/[^/<]+(\/[^<]*)<\/image:loc>/g)) if (!existsSync(join(DIST, u))) fail('sitemap.xml', `image:loc dosyası yok: ${u}`);
+  for (const [, d] of sm.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) fail('sitemap.xml', `geçersiz lastmod: ${d}`);
+  for (const [path, h] of pages) {
+    for (const [, block] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      for (const [, u] of block.matchAll(/"https?:\/\/kombi724ankara\.com(\/[^"]+\.(?:png|jpe?g|webp|svg))"/g)) if (!existsSync(join(DIST, u))) fail(path, `şemadaki görsel yok: ${u}`);
+    }
+  }
+  const home = pages.get('/') || '';
+  if (!home.includes('"SearchAction"')) fail('/', 'WebSite şemasında SearchAction yok');
+  const cat = home.match(/"hasOfferCatalog":\{[\s\S]*?"itemListElement":\[([\s\S]*?)\]\}/);
+  if (!cat || (cat[1].match(/"@type":"Offer"/g) || []).length !== 6) fail('/', 'hizmet kataloğu şeması 6 hizmet içermiyor');
+}
 console.log('Sayılar:', JSON.stringify(stats, null, 1));
 if (warn.length) console.log(`\nUyarılar (${warn.length}):\n` + warn.slice(0, 40).join('\n') + (warn.length > 40 ? `\n… +${warn.length - 40}` : ''));
 if (errors.length) {
