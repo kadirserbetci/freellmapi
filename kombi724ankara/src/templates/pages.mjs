@@ -7,6 +7,7 @@ import { legalPages, about } from '../content/pages.mjs';
 import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { icon, gaugeSvg, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
+import { creditByImage } from '../../content/bilgi-merkezi.mjs';
 import {
   telHref, waHref, waServiceMsg, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
@@ -226,9 +227,10 @@ export function servicePage(s) {
   const path = `/hizmetler/${s.slug}/`;
   const crumbs = [HOME, { name: 'Kombi Servisi', path: '/hizmetler/' }, { name: s.name, path }];
   const formHref = `/servis-kaydi/?hizmet=${encodeURIComponent(s.formValue)}`;
-  const waMsg = waServiceMsg(s.name);
+  const waMsg = s.wa || waServiceMsg(s.name);
+  const credit = creditByImage[s.image];
   const media = s.image
-    ? html`<figure class="phero__fig">${img(s.image, s.imageAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}</figure>`
+    ? html`<figure class="phero__fig">${img(s.image, s.imageAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${s.image}">${esc(credit.license)}</a></figcaption>` : ''}</figure>`
     : html`<div class="illus-tile illus-tile--hero">${illustrations[s.illus]()}</div>`;
   const toc = s.sections.map((sec, i) => ({ id: `b${i + 1}`, text: sec.h2 }));
   const related = s.related.map((r) => serviceBySlug[r]);

@@ -25,13 +25,31 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/hizmetler/kombi-revizyonu/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/hizmetler/kombi-anakart-tamiri/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/hizmetler/petek-temizligi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/hizmetler/kombi-su-kacagi/</loc>
+    <loc>https://kombi724ankara.com/hizmetler/kalorifer-tesisati/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/hizmetler/kombi-teknik-kontrol/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -55,13 +73,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/hizmetler/kombi-teknik-kontrol/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kombi724ankara.com/hizmetler/kombi-revizyonu/</loc>
+    <loc>https://kombi724ankara.com/hizmetler/kombi-su-kacagi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

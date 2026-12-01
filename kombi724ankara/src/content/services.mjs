@@ -9,16 +9,19 @@ const table = (head, rows) =>
 
 const safety = `<aside class="callout callout--danger" aria-label="Gaz kokusu uyarısı"><p><strong>Gaz kokusu alırsanız</strong> kombiyi çalıştırmaya çalışmayın, elektrik anahtarlarına ve prizlere dokunmayın, gaz vanasını kapatın, pencereleri açın ve binadan çıkarak <a href="tel:187">187 Doğal Gaz Acil</a> hattını arayın. Bu durum teknik servisten önce acil müdahale gerektirir.</p></aside>`;
 
-export const services = [
+import { newServices } from './services-new.mjs';
+
+const baseServices = [
   {
     slug: 'kombi-tamirati',
     group: 'ana',
-    name: 'Kombi Arıza Tamiri',
-    menuName: 'Arıza Tamiri',
-    formValue: 'Kombi Arıza Tamiri',
+    name: 'Kombi Tamiri',
+    menuName: 'Kombi Tamiri',
+    formValue: 'Kombi tamiri',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde bir arıza bulunuyor. Servis talebi oluşturmak istiyorum.',
     icon: 'wrench',
-    image: 'saha-ariza',
-    imageAlt: 'Ön kapağı açılmış kombide yanma odası ve eşanjör',
+    image: 'kombi-teknisyen-kontrol',
+    imageAlt: 'Kombiyi inceleyen teknisyen',
     title: 'Ankara Kombi Arıza Servisi ve Tamiri | Kombi 7/24 Ankara',
     description:
       'Kombiniz yanmıyor, sönüyor ya da hata kodu veriyorsa Ankara genelinde arıza tespiti ve onarım. Telefon, WhatsApp veya online servis kaydı ile ulaşın.',
@@ -103,10 +106,11 @@ export const services = [
     group: 'ana',
     name: 'Kombi Bakımı',
     menuName: 'Kombi Bakımı',
-    formValue: 'Kombi Bakımı',
+    formValue: 'Kombi bakımı',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombi bakımı hakkında bilgi almak ve servis talebi oluşturmak istiyorum.',
     icon: 'brush',
-    image: 'saha-bakim',
-    imageAlt: 'Bakım için ön kapağı açılmış kombinin fan ve brülör bölümü',
+    image: 'kombi-teknisyen-ayar',
+    imageAlt: 'Kombi kontrol panelinde ayar yapan teknisyen',
     title: 'Ankara Kombi Bakımı | Yıllık Periyodik Bakım | Kombi 7/24 Ankara',
     description:
       'Ankara’da yıllık kombi bakımı: yanma odası ve brülör temizliği, fan, elektrot, genleşme tankı ve bağlantı kontrolleri. Kış öncesi bakım için servis kaydı oluşturun.',
@@ -174,7 +178,8 @@ export const services = [
     group: 'ana',
     name: 'Petek Temizliği',
     menuName: 'Petek Temizliği',
-    formValue: 'Petek Temizliği',
+    formValue: 'Petek temizliği',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Petek temizliği hakkında bilgi almak ve servis talebi oluşturmak istiyorum.',
     icon: 'radiator',
     image: 'saha-petek',
     imageAlt: 'Petek temizleme makinesi radyatöre bağlıyken çalışan teknisyen, yanda tesisattan alınan kirli su',
@@ -243,7 +248,10 @@ export const services = [
     name: 'Kombi Su Kaçağı',
     menuName: 'Su Kaçağı / Su Damlatma',
     symptom: 'Su damlatıyor',
-    formValue: 'Kombi Su Kaçağı',
+    formValue: 'Kombi tamiri',
+    image: 'tesisat-baglantilari',
+    imageAlt: 'Kombinin alt kısmındaki su bağlantıları',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombimden su geliyor / su kaçağı var. Servis talebi oluşturmak istiyorum.',
     icon: 'drop',
     illus: 'leak',
     title: 'Kombi Su Akıtıyor mu? Ankara Kombi Su Kaçağı Servisi',
@@ -306,7 +314,10 @@ export const services = [
     name: 'Kombi Sıcak Su Problemi',
     menuName: 'Sıcak Su Problemi',
     symptom: 'Sıcak su gelmiyor',
-    formValue: 'Kombi Sıcak Su Problemi',
+    formValue: 'Kombi tamiri',
+    image: 'dus-sicak-su',
+    imageAlt: 'Duş başlığından akan su',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombim sıcak su vermiyor. Servis talebi oluşturmak istiyorum.',
     icon: 'tap',
     illus: 'tap',
     title: 'Kombi Sıcak Su Vermiyor mu? Ankara Kombi Servisi',
@@ -368,7 +379,10 @@ export const services = [
     name: 'Kombi Isıtma Problemi',
     menuName: 'Isıtma Problemi',
     symptom: 'Petekler ısınmıyor',
-    formValue: 'Kombi Isınma Problemi',
+    formValue: 'Kombi tamiri',
+    image: 'petek-teknisyen',
+    imageAlt: 'Peteği kontrol eden teknisyen',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombim petekleri ısıtmıyor. Servis talebi oluşturmak istiyorum.',
     icon: 'heat',
     illus: 'radiator',
     title: 'Kombi Çalışıyor Ama Petekler Isınmıyor | Ankara Kombi Servisi',
@@ -432,7 +446,10 @@ export const services = [
     name: 'Kombi Basınç Problemi',
     menuName: 'Basınç Problemi',
     symptom: 'Basınç düşüyor',
-    formValue: 'Kombi Basınç Problemi',
+    formValue: 'Kombi tamiri',
+    image: 'termomanometre',
+    imageAlt: 'Basınç göstergesi',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombimin basıncı düşüyor/yükseliyor. Servis talebi oluşturmak istiyorum.',
     icon: 'gauge',
     illus: 'gauge',
     title: 'Kombi Basıncı Düşüyor veya Yükseliyor | Ankara Kombi Servisi',
@@ -494,11 +511,12 @@ export const services = [
     name: 'Kombi Genel Kontrolü',
     menuName: 'Arıza Tespiti ve Genel Kontrol',
     symptom: 'Hata kodu veriyor',
-    formValue: 'Kombi Genel Kontrolü',
+    formValue: 'Kombi arıza tespiti',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde arıza tespiti / genel kontrol yaptırmak istiyorum.',
     icon: 'check',
     illus: 'clipboard',
-    image: 'saha-kontrol',
-    imageAlt: 'Ön kapağı açık kombinin önünde elde tutulan ölçüm cihazı',
+    image: 'kombi-yakin-teknisyen',
+    imageAlt: 'Kombiyi yakından inceleyen teknisyen',
     title: 'Kombi Arıza Tespiti ve Genel Kontrol | Ankara Kombi Servisi',
     description:
       'Hata kodu tekrar ediyor, yeni taşındığınız evdeki kombinin durumunu bilmiyor ya da kış öncesi kontrol istiyorsanız: Ankara’da kombi arıza tespiti ve genel teknik kontrol.',
@@ -556,10 +574,11 @@ export const services = [
 
   {
     slug: 'kombi-revizyonu',
-    group: 'diger',
+    group: 'ana',
     name: 'Kombi Revizyonu',
     menuName: 'Kombi Revizyonu',
-    formValue: 'Kombi Revizyonu',
+    formValue: 'Kombi revizyonu',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombi revizyonu hakkında bilgi almak ve servis talebi oluşturmak istiyorum.',
     icon: 'cycle',
     image: 'saha-revizyon',
     imageAlt: 'Kapağı açık kombide fan ve yanma grubu',
@@ -609,7 +628,10 @@ export const services = [
     group: 'diger',
     name: 'Kombi Parça Değişimi',
     menuName: 'Parça Değişimi',
-    formValue: 'Parça Değişimi',
+    formValue: 'Kombi tamiri',
+    image: 'saha-kontrol',
+    imageAlt: 'Ön kapağı açılmış kombide parça kontrolü',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde parça değişimi gerekiyor. Servis talebi oluşturmak istiyorum.',
     icon: 'gear',
     illus: 'parts',
     title: 'Kombi Parça Değişimi Ankara | Fan, Pompa, Vana, Eşanjör',
@@ -667,7 +689,10 @@ export const services = [
     group: 'diger',
     name: 'Acil Kombi Servisi',
     menuName: 'Acil Kombi Servisi (7/24)',
-    formValue: 'Acil Kombi Arızası',
+    formValue: 'Kombi tamiri',
+    image: 'servis-ziyareti',
+    imageAlt: 'Servis ziyaretine gelen teknisyen',
+    wa: 'Merhaba, Kombi 7/24 Ankara. Acil kombi arızası için destek istiyorum.',
     icon: 'clock',
     illus: 'clock',
     title: 'Ankara Acil Kombi Servisi 7/24 | Kombi 7/24 Ankara',
@@ -712,20 +737,21 @@ export const services = [
   },
 ];
 
-export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
+
 
 // Formdaki hizmet türü seçenekleri (montaj işletme tarafından doğrulanmadığı için yer almıyor)
+const ORDER = ['kombi-tamirati', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi', 'kalorifer-tesisati',
+  'kombi-teknik-kontrol', 'kombi-sicak-su-sorunu', 'kombi-isitma-sorunu', 'kombi-basinc-sorunu', 'kombi-su-kacagi', 'parca-degisimi', 'acil-kombi-servisi'];
+const all = [...baseServices, ...newServices];
+export const services = ORDER.map((slug) => all.find((s) => s.slug === slug));
 export const formServiceOptions = [
-  'Kombi Arıza Tamiri',
-  'Kombi Bakımı',
-  'Kombi Genel Kontrolü',
-  'Kombi Su Kaçağı',
-  'Kombi Isınma Problemi',
-  'Kombi Sıcak Su Problemi',
-  'Kombi Basınç Problemi',
-  'Petek Temizliği',
-  'Kombi Revizyonu',
-  'Parça Değişimi',
-  'Acil Kombi Arızası',
-  'Diğer Kombi Teknik Servis Talebi',
+  'Kombi bakımı',
+  'Kombi tamiri',
+  'Kombi arıza tespiti',
+  'Kombi revizyonu',
+  'Kombi anakart tamiri',
+  'Petek temizliği',
+  'Kalorifer tesisatı',
+  'Diğer kombi ve ısıtma sistemi talepleri',
 ];
+export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));

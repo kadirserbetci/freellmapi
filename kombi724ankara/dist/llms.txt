@@ -10,15 +10,17 @@
 - Google Haritalar: https://maps.app.goo.gl/4jsDKbn8ioku2HZf9
 
 ## Hizmetler
-- [Kombi Arıza Tamiri](https://kombi724ankara.com/hizmetler/kombi-tamirati/): Ateşleme, fan, pompa, vana, sensör ve kart kaynaklı arızalarda yerinde tespit ve onarım.
+- [Kombi Tamiri](https://kombi724ankara.com/hizmetler/kombi-tamirati/): Ateşleme, fan, pompa, vana, sensör ve kart kaynaklı arızalarda yerinde tespit ve onarım.
 - [Kombi Bakımı](https://kombi724ankara.com/hizmetler/kombi-bakimi/): Yanma odası, brülör, fan, elektrot ve emniyet kontrollerini kapsayan yıllık bakım.
+- [Kombi Revizyonu](https://kombi724ankara.com/hizmetler/kombi-revizyonu/): Yaşlanan kombilerde aşınan parçaların planlı yenilenmesi ve kapsamlı temizlik.
+- [Kombi Anakart Tamiri](https://kombi724ankara.com/hizmetler/kombi-anakart-tamiri/): Elektronik kart arıza tespiti, bileşen düzeyinde onarım ve bağlantı kontrolleri.
 - [Petek Temizliği](https://kombi724ankara.com/hizmetler/petek-temizligi/): Tortu ve çamur nedeniyle geç ısınan petekler için makineli temizlik.
-- [Kombi Su Kaçağı](https://kombi724ankara.com/hizmetler/kombi-su-kacagi/): Damlama, sızıntı ve basınç kaybının kaynağını bulup onarıyoruz.
+- [Kalorifer Tesisatı](https://kombi724ankara.com/hizmetler/kalorifer-tesisati/): Tesisat kontrolü, sirkülasyon ve denge sorunları, bağlantı ve vana kontrolleri.
+- [Kombi Genel Kontrolü](https://kombi724ankara.com/hizmetler/kombi-teknik-kontrol/): Belirsiz sorunlar, tekrar eden hata kodları ve genel durum kontrolü.
 - [Kombi Sıcak Su Problemi](https://kombi724ankara.com/hizmetler/kombi-sicak-su-sorunu/): Sıcak suyun hiç gelmemesi, ılık kalması ve sıcaklık dalgalanması.
 - [Kombi Isıtma Problemi](https://kombi724ankara.com/hizmetler/kombi-isitma-sorunu/): Peteklerin ısınmaması, geç ısınma ve dengesiz ısınma sorunları.
 - [Kombi Basınç Problemi](https://kombi724ankara.com/hizmetler/kombi-basinc-sorunu/): Basıncın sürekli düşmesi, yükselmesi ve sık su ekleme ihtiyacı.
-- [Kombi Genel Kontrolü](https://kombi724ankara.com/hizmetler/kombi-teknik-kontrol/): Belirsiz sorunlar, tekrar eden hata kodları ve genel durum kontrolü.
-- [Kombi Revizyonu](https://kombi724ankara.com/hizmetler/kombi-revizyonu/): Yaşlanan kombilerde aşınan parçaların planlı yenilenmesi ve kapsamlı temizlik.
+- [Kombi Su Kaçağı](https://kombi724ankara.com/hizmetler/kombi-su-kacagi/): Damlama, sızıntı ve basınç kaybının kaynağını bulup onarıyoruz.
 - [Kombi Parça Değişimi](https://kombi724ankara.com/hizmetler/parca-degisimi/): Fan, pompa, vana, eşanjör, sensör ve elektronik kart değişimi.
 - [Acil Kombi Servisi](https://kombi724ankara.com/hizmetler/acil-kombi-servisi/): Gece, hafta sonu ve bayram dahil 7/24 servis talebi, öncelikli planlama.
 
