@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-hata-kodlari
 cover: kombi-reset-dugmesi
 coverAlt: Dijital ekranlı kombi kontrol paneli
-services: kombi-teknik-kontrol
+services: kombi-ariza-tespiti
 kb: kombi-arizalari/kombi-hata-kodu-veriyor, kombi-arizalari/kombi-ekranda-hata-gosteriyor, kombi-kullanimi/kombi-ekranindaki-semboller
 related: internetteki-hata-kodu-listeleri-neden-yaniltir, kombi-model-ve-seri-numarasi-nasil-bulunur
 sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — Ek C Arıza kodları | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; DemirDöküm Nitromix Ioni kullanma kılavuzu — Ek A Arıza kodları | https://demirdokum.com.tr/downloads/kullanma-klavuzu-2951233.pdf; Baymak Luna Avant 24 FX kullanma kılavuzu — 7.1 Hata kodları | https://www.baymak.com.tr/media/4057/baymak-luna-avant-24-fx-yogusmali-kombi-kullanma-kilavuzu.pdf

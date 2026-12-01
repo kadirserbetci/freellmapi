@@ -83,7 +83,7 @@ export const parts = [
     ],
     user: 'Sıcak su sıcaklığını gereğinden yüksek ayarlamamak (çoğu evde 45–50 °C yeterlidir) kireç oluşumunu yavaşlatır. Sık sık “basınç kendiliğinden yükseliyor” durumu görüyorsanız doldurma musluğunun kapalı olduğundan emin olun ve servise bildirin.',
     faults: ['kombi-sicak-su-vermiyor', 'kombi-sicak-su-dalgali', 'kombi-basinc-yukseltiyor', 'kombi-suyu-isitmadan-devreden-cikiyor'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Plakalı eşanjör temizlenir mi, değiştirilir mi?', 'Kireçlenmiş plakalı eşanjör sökülerek kireç çözücüyle temizlenebilir. İç kaçak varsa veya plakalar deforme olduysa temizlik çözüm olmaz, değiştirilmesi gerekir.'],
       ['Sıcak suyun ılık gelmesi her zaman plakalı eşanjör arızası mıdır?', 'Hayır. Düşük gaz basıncı, akış sensörü, üç yollu vana veya sıcak su NTC’si de aynı belirtiyi verir. Kesin neden ölçümle belirlenir.'],
@@ -167,7 +167,7 @@ export const parts = [
     ],
     user: 'Soğuk kombide basıncı 1–1,5 bar aralığında tutun; fazla doldurmayın. Isıtma sırasında basıncın 2,5 barı geçtiğini görüyorsanız kaydedin ve servis talebi oluşturun. Tankın hava valfine müdahale etmeyin; ön basınç ancak tesisat tarafı boşaltılmışken doğru ölçülür.',
     faults: ['kombi-basinc-yukseltiyor', 'kombi-yuksek-basinca-cikiyor', 'kombi-basinc-dusuruyor', 'kombi-su-akitiyor'],
-    service: 'kombi-basinc-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Genleşme tankına hava basmak sorunu çözer mi?', 'Membran sağlamsa ön basıncın doğru yöntemle (tesisat tarafı boşken) ayarlanması sorunu çözer. Membran yırtıksa hava basmak geçici etki yapar; tankın değiştirilmesi gerekir.'],
       ['Genleşme tankı ne sıklıkla kontrol edilmeli?', 'Ön basınç kontrolünün yıllık bakımın parçası olması önerilir. Basınç dalgalanması fark edildiğinde bakım zamanı beklenmeden kontrol ettirilmelidir.'],
@@ -207,7 +207,7 @@ export const parts = [
     ],
     user: 'Sıcak su ve kalorifer belirtilerini (hangisi çalışıyor, hangisi çalışmıyor) not edip servise iletmeniz arıza tespitini hızlandırır. Vana motorunu sökmeyin; kart ve elektrik bağlantısı içerir.',
     faults: ['kombi-sicak-suya-gecmiyor', 'kombi-sicak-su-vermiyor', 'kombi-petekleri-isitmiyor'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Üç yollu vana arızası nasıl anlaşılır?', 'En tipik belirti, sıcak su kullanırken peteklerin ısınması veya musluk açıkken sıcak su gelmemesidir. Ancak akış sensörü arızası da benzer belirti verir; kesin tespit serviste yapılır.'],
       ['Yalnızca vana motoru değiştirilebilir mi?', 'Birçok modelde motor ile vana gövdesi ayrı parçalardır. Sorun motordaysa sadece motor, piston veya keçedeyse vana gövdesi ya da iç takımı değiştirilir.'],
@@ -360,7 +360,7 @@ export const parts = [
     ],
     user: 'Sıcak su ayarını değiştirip ekrandaki değeri gözlemleyebilir, belirtiyi (çok sıcak/ılık, ne zaman oluştuğu) servise aktarabilirsiniz. Sensörü sökmek için kapak açmak gerekir; bu işlemi yetkin personele bırakın.',
     faults: ['kombi-sicak-su-dalgali', 'kombi-asiri-isiniyor', 'kombi-hata-kodu-veriyor', 'kombi-suyu-isitmadan-devreden-cikiyor'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['NTC arızası kombiyi tamamen durdurur mu?', 'Sensör koptuysa veya kısa devre olduysa çoğu kombi arıza koduyla durur. Değer kaymasında ise kombi çalışmaya devam eder ama sıcaklık kontrolü bozulur.'],
       ['NTC ile limit termostat aynı şey mi?', 'Hayır. NTC sürekli ölçüm yapan bir sensördür; limit termostat ise belirli bir sıcaklıkta kontağını açan bağımsız bir emniyet elemanıdır.'],
@@ -396,7 +396,7 @@ export const parts = [
     ],
     user: 'Sorun yalnızca tek bir muslukta mı, tüm musluklarda mı oluşuyor kontrol edin. Tek musluktaysa sorun muslukta (perlatör/kartuş) olabilir. Şebeke suyu basıncını diğer soğuk su musluklarından gözlemleyebilirsiniz.',
     faults: ['kombi-sicak-su-vermiyor', 'kombi-suyu-isitmadan-devreden-cikiyor', 'kombi-sicak-suya-gecmiyor'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Akış türbini ile debi sensörü aynı şey mi?', 'Birlikte çalışırlar: türbin suyun akışıyla döner, debi sensörü bu dönüşü elektrik sinyaline çevirir. Bazı modellerde ikisi tek parça olarak değiştirilir.'],
       ['Kireçli suda türbin neden sık arızalanır?', 'Kireç ve kum, küçük pervanenin dönüşünü yavaşlatır veya durdurur. Su sertliği yüksek bölgelerde giriş süzgeci ve türbinin bakımda kontrol edilmesi faydalıdır.'],
@@ -431,7 +431,7 @@ export const parts = [
       'Kablo ve soket bağlantıları',
     ],
     faults: ['kombi-sicak-suya-gecmiyor', 'kombi-sicak-su-dalgali', 'kombi-sicak-su-vermiyor'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Debi sensörü arızası ekranda kod verir mi?', 'Çoğu modelde vermez; kart sadece akış yokmuş gibi davranır. Bu nedenle belirti genellikle “sıcak su gelmiyor” olarak ortaya çıkar.'],
       ['Debi sensörü değiştirmek pahalı mıdır?', 'Genellikle kombinin ekonomik parçalarındandır. Ancak sorunun türbin, sensör veya üç yollu vanadan hangisinde olduğu ölçümle belirlenmelidir.'],
@@ -469,7 +469,7 @@ export const parts = [
     ],
     user: 'Basınç 3 bara yakınsa kombiyi kapatıp soğumasını bekleyin ve servise haber verin. Ventilin çıkışını kesinlikle tıkamayın veya kapatmayın; bu, tesisatın aşırı basınçtan korunmasını engeller.',
     faults: ['kombi-yuksek-basinca-cikiyor', 'kombi-su-akitiyor', 'kombi-basinc-yukseltiyor', 'kombi-su-eksiltiyor'],
-    service: 'kombi-su-kacagi',
+    service: 'kombi-tamirati',
     faq: [
       ['Emniyet ventili su atıyorsa ventil mi bozuktur?', 'Çoğu zaman ventil doğru çalışıyordur ve aşırı basınca tepki veriyordur. Önce basıncı yükselten neden bulunur; ventil ancak normal basınçta damlatıyorsa değiştirilir.'],
       ['Ventilin altındaki hortumu kapatabilir miyim?', 'Hayır. Hortum, tahliye edilen sıcak suyu güvenli biçimde gidere yönlendirmek içindir. Kapatılması tehlikelidir.'],
@@ -504,7 +504,7 @@ export const parts = [
     ],
     user: 'Doldurma işlemini kombi soğukken yapın; manometreyi izleyerek basıncı 1–1,5 bara getirin ve musluğu tamamen kapatın. Musluğu kapattıktan sonra basınç yükselmeye devam ediyorsa musluk kaçırıyor olabilir; servise bildirin.',
     faults: ['kombi-basinc-yukseltiyor', 'kombi-dusuk-basincta-calismiyor', 'kombi-basinc-dusuruyor'],
-    service: 'kombi-basinc-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Doldurma musluğu ne kadar süre açık kalmalı?', 'Süre değil basınç önemlidir. Musluğu yavaşça açın, manometreyi izleyin ve değer 1–1,5 bara geldiğinde hemen kapatın.'],
       ['Basıncı sık sık doldurmak normal mi?', 'Hayır. Ayda birden fazla su ekleme ihtiyacı tesisatta veya kombide kaçak olduğunu gösterir.'],
@@ -771,7 +771,7 @@ export const parts = [
     ],
     user: 'Basıncı kombi soğukken okuyun ve değeri not edin. Birkaç gün boyunca aynı saatte yapılan okumalar, basıncın düşüp düşmediğini anlamanın en kolay yoludur.',
     faults: ['kombi-basinc-dusuruyor', 'kombi-basinc-yukseltiyor', 'kombi-dusuk-basincta-calismiyor'],
-    service: 'kombi-basinc-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Manometre kaç bar göstermeli?', 'Soğuk tesisatta çoğu kombi için 1–1,5 bar, çalışırken 2 bar civarı normaldir. 3 bara yaklaşan değerler kontrol gerektirir.'],
       ['Manometre 0 gösteriyor ama kombi çalışıyor, neden?', 'İbreli gösterge arızalı olabilir. Kombi gerçekten düşük basınçta olsaydı çoğu model düşük basınç koruması nedeniyle çalışmazdı. Değeri dijital ekran varsa oradan da kontrol edin.'],
@@ -807,7 +807,7 @@ export const parts = [
     ],
     user: 'Önce manometreden basıncı kontrol edin ve gerekiyorsa kombi soğukken 1–1,5 bara tamamlayın. Basınç doğru olduğu halde hata sürüyorsa servise bildirin.',
     faults: ['kombi-dusuk-basincta-calismiyor', 'kombi-basinc-dusuruyor', 'kombi-hata-kodu-veriyor'],
-    service: 'kombi-basinc-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Basınç normalken kombi neden düşük basınç hatası verir?', 'Sensör arızalı veya girişi tıkalı olabilir; ya da ibreli manometre yanlış gösteriyordur. Hangisinin doğru olduğu referans ölçümle anlaşılır.'],
       ['Basınç sensörü ile manometre aynı şey mi?', 'Hayır. Manometre kullanıcının görmesi için göstergedir; basınç sensörü karta bilgi veren elektronik bir parçadır. Bazı kombilerde ekrandaki değer doğrudan sensörden gelir.'],
@@ -989,7 +989,7 @@ export const parts = [
       'Şebeke su basıncı',
     ],
     faults: ['kombi-sicak-suya-gecmiyor', 'kombi-sicak-su-vermiyor'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     faq: [
       ['Akış anahtarı ile akış türbini arasındaki fark nedir?', 'Akış anahtarı yalnızca akışın varlığını algılar; türbin ve debi sensörü ise akış miktarını ölçer. Modeline göre kombide biri ya da ikisi bulunur.'],
       ['Şebeke basıncı düşükse akış anahtarı çalışmaz mı?', 'Akış çok zayıfsa piston yeterince hareket etmeyebilir. Bu nedenle sorunun önce şebeke basıncından kaynaklanıp kaynaklanmadığına bakılır.'],

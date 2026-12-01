@@ -7,7 +7,7 @@ updated: 2026-11-30
 category: petek-temizligi
 cover: petek-teknisyen
 coverAlt: Peteği kontrol eden teknisyen
-services: petek-temizligi, kombi-isitma-sorunu
+services: petek-temizligi, kombi-tamirati
 kb: petek-ve-kalorifer-tesisati/petek-temizligi-ne-zaman-gerekir, petek-ve-kalorifer-tesisati/petek-temizligi-nedir, petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir
 related: petek-temizligi-oncesi-ve-sonrasi, petek-temizligi-yontemleri-karsilastirma
 ---

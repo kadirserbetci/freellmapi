@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-kullanimi
 cover: kombi-mutfak-genis
 coverAlt: Mutfak duvarına monte edilmiş yeni bir kombi
-services: kombi-bakimi, kombi-teknik-kontrol
+services: kombi-bakimi, kombi-ariza-tespiti
 kb: kombi-kullanimi/kombi-basinci-nasil-kontrol-edilir, petek-ve-kalorifer-tesisati/peteklerde-hava-nasil-olusur, kombi-kullanimi/yogusmali-kombi-nasil-kullanilir
 related: kombi-garantisi-nasil-isler, kombi-model-ve-seri-numarasi-nasil-bulunur
 sources: Vaillant ecoTEC intro kullanma kılavuzu — işletmeye alma | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; Baymak Duotec kullanma kılavuzu | https://www.baymak.com.tr/media/2904/300032122-kullanma-kilavuzu-baymak-duotec-24-28-33-42-45_r2.pdf

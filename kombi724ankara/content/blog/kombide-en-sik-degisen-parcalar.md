@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-parcalari
 cover: devre-karti-yakin
 coverAlt: Elektronik kart üzerindeki bileşenlerin yakın görünümü
-services: parca-degisimi, kombi-bakimi
+services: kombi-tamirati, kombi-bakimi
 kb: kombi-parcalari/atesleme-elektrodu, kombi-parcalari/genlesme-tanki, kombi-parcalari/plakali-esanjor
 related: kombi-parcasi-degisiminde-dikkat-edilecekler, kombi-arizasinin-erken-belirtileri
 sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — arıza kodları ve olası nedenler | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; Bosch Home Comfort Türkiye arıza kodları ve çözümleri | https://www.bosch-homecomfort.com/tr/tr/residential/servis-hizmetlerimiz/ariza-kodlari-ve-cozumleri/

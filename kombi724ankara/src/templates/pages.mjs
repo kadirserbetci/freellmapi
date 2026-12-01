@@ -58,7 +58,7 @@ export function homePage(posts = []) {
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="hero__status"><span class="live-dot" aria-hidden="true"></span>Servis talepleri ${site.hours.label} açık · Ankara’nın 9 ilçesi</p>
+      <a class="btn-247" href="/servis-kaydi/" data-track="form_click" data-loc="hero-247">${icon('clock', 'ico')}<span>7/24 SERVİS TALEBİ</span></a>
       <h1 id="hero-baslik" class="hero__title" lang="tr">Ankara Kombi Servisi</h1>
       <p class="hero__sub">Kombi bakım, onarım, revizyon ve petek temizliği hizmetlerinde Ankara genelinde profesyonel teknik servis desteği.</p>
       <div class="cta-row cta-row--hero">
@@ -119,7 +119,7 @@ ${trustStrip()}
 ${section({
   id: 'hizmetler',
   title: 'Kombi servis hizmetlerimiz',
-  intro: 'Bakımdan anakart tamirine, petek temizliğinden kalorifer tesisatına kadar kombinizin ihtiyaç duyduğu profesyonel teknik servis hizmetleri.',
+  intro: 'Kombi tamiri, bakımı, revizyonu, anakart tamiri, petek temizliği ve arıza tespiti: Ankara’da kombiniz için altı ana hizmet.',
   body: html`
     <div class="features">${ana.map((s) => featureCard(s))}</div>
     <div class="split-list">
@@ -129,10 +129,7 @@ ${section({
       </div>
       ${symptomList()}
     </div>
-    <div class="more-services">
-      <p class="more-services__label">Diğer hizmetler</p>
-      ${chipLinks([...byGroup('diger'), ...byGroup('belirti').filter((s) => s.slug === 'kombi-teknik-kontrol')].map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.name, icon: s.icon })))}
-    </div>`,
+`,
 })}
 
 ${section({
@@ -146,7 +143,7 @@ ${section({
         <li>${icon('gauge', 'ico ico--lg')}<div><h3>Önce teşhis, sonra işlem</h3><p>Kombi çalıştırılarak kontrol edilir; arızanın nedeni bulunmadan parça değişimine gidilmez.</p></div></li>
         <li>${icon('shield', 'ico ico--lg')}<div><h3>Ücret önceden, onay sizden</h3><p>Yapılacak işlem ve ücret işlemden önce paylaşılır. Onayınız olmadan parça değiştirilmez.</p></div></li>
         <li>${icon('check', 'ico ico--lg')}<div><h3>Test ederek teslim</h3><p>İşlem sonrası kombi ısıtma ve sıcak su modlarında çalıştırılır, basınç ve bağlantılar kontrol edilir.</p></div></li>
-        <li>${icon('clock', 'ico ico--lg')}<div><h3>Kolay ulaşım, 7/24</h3><p>Telefon, WhatsApp ya da online servis kaydı; talepler gece ve hafta sonu da alınır.</p></div></li>
+        <li>${icon('clock', 'ico ico--lg')}<div><h3>7/24 servis talebi</h3><p>Telefonla arayın, WhatsApp’tan yazın ya da online servis kaydı oluşturun.</p></div></li>
       </ul>
     </div>
     <div class="why__photos">
@@ -276,14 +273,12 @@ export function servicesHub() {
     ctas: ctaTrio({ loc: 'hizmetler-hero' }),
   })}
   ${group('Ana hizmetler', '', byGroup('ana'), 'cards')}
-  ${group('Sorununuza göre', 'Kombinizde gördüğünüz belirtiyle ilgili sayfayı açın.', byGroup('belirti'), 'rows')}
-  ${group('Diğer hizmetler', '', byGroup('diger'), 'rows')}
   ${finalCta()}`;
   return page({
     path: '/hizmetler/',
     title: 'Ankara Kombi Servisi Hizmetleri | Kombi 7/24 Ankara',
     description:
-      'Ankara kombi servisi hizmetleri: arıza tamiri, yıllık bakım, makineli petek temizliği, su kaçağı, sıcak su, ısıtma ve basınç sorunları, revizyon ve parça değişimi.',
+      'Ankara kombi servisi hizmetleri: kombi tamiri, kombi bakımı, kombi revizyonu, kombi anakart tamiri, petek temizliği ve kombi arıza tespiti.',
     body,
     crumbs,
     schema: [
@@ -486,7 +481,7 @@ export function aboutPage() {
       <li>Servis taleplerini 7 gün 24 saat telefon, WhatsApp ve internet sitemiz üzerinden alırız.</li>
     </ul>
     <h2>Bağımsız servis bildirimi</h2>
-    <p>DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Airfel, Protherm, Ferroli, Alarko ve Daikin başta olmak üzere farklı marka kombilere hizmet veriyoruz. Bu markaların yetkili servisi değiliz; marka adları yalnızca hizmet verdiğimiz cihazları belirtmek için kullanılır. Garanti süresi devam eden cihazlarda garanti şartlarını kontrol etmenizi öneririz.</p>
+    <p>Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel ve Alarko başta olmak üzere farklı marka kombilere hizmet veriyoruz. Bu markaların yetkili servisi değiliz; marka adları yalnızca hizmet verdiğimiz cihazları belirtmek için kullanılır. Garanti süresi devam eden cihazlarda garanti şartlarını kontrol etmenizi öneririz.</p>
   </article>
   <div class="content-grid__side">${sideCard({ loc: 'hakkimizda-yan' })}</div>
 </div>

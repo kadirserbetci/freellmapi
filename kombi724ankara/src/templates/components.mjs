@@ -88,7 +88,7 @@ export const header = (current = '') => {
   <div class="wrap header__top">
     ${brandLink()}
     <div class="header__contact">
-      <a class="hline" href="${telHref}" data-track="phone_click" data-loc="header"><span class="hline__ico">${icon('phone')}</span><span class="hline__text"><small>7/24 Servis Hattı</small><strong>${site.phone.display}</strong></span></a>
+      <a class="hline" href="${telHref}" data-track="phone_click" data-loc="header"><span class="hline__ico">${icon('phone')}</span><span class="hline__text"><small>Servis hattı</small><strong>${site.phone.display}</strong></span></a>
       ${waBtn({ cls: 'btn btn--wa-outline header__wa', label: 'WhatsApp', loc: 'header' })}
       ${formBtn({ cls: 'btn btn--ember header__cta', loc: 'header' })}
     </div>
@@ -113,9 +113,14 @@ export const header = (current = '') => {
                 ...byGroup('ana').map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.menuName, icon: s.icon })),
                 { href: '/hizmetler/', text: 'Tüm kombi servis hizmetleri', icon: 'chev-r' },
               ])}
-              ${megaCol('Sorununuza göre', byGroup('belirti').map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.menuName, icon: s.icon })))}
+              ${megaCol('Sorununuza göre', [
+  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-vermiyor/', text: 'Kombi sıcak su vermiyor', icon: 'book' },
+  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', text: 'Kombi petekleri ısıtmıyor', icon: 'book' },
+  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', text: 'Kombi basınç düşürüyor', icon: 'book' },
+  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-akitiyor/', text: 'Kombi su akıtıyor', icon: 'book' },
+  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/', text: 'Tüm kombi arızaları', icon: 'chev-r' },
+])}
               ${megaCol('Diğer', [
-                ...byGroup('diger').map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.menuName, icon: s.icon })),
                 { href: '/bolgeler/', text: 'Hizmet bölgeleri', icon: 'pin' },
                 { href: '/hakkimizda/', text: 'Hakkımızda', icon: 'shield' },
                 { href: '/sss/', text: 'Sıkça sorulan sorular', icon: 'info' },
@@ -180,13 +185,13 @@ export const section = ({ id, cls = '', title, intro, body, headingLevel = 2, he
 export const trustStrip = () => {
   const items = [
     ['pin', 'Ankara’nın 9 ilçesi', 'Keçiören merkezli; Çankaya’dan Gölbaşı’na'],
-    ['clock', '7/24 servis talebi', 'Gece, hafta sonu ve bayram dahil'],
+    ['clock', '7/24 servis talebi', ''],
     ['shield', 'Önce bilgi, sonra işlem', 'Ücret paylaşılır, onayınız alınır'],
     ['gear', 'Tüm marka kombiler', 'Profesyonel teknik servis hizmeti'],
   ];
   return html`<section class="trust" aria-label="Çalışma ilkelerimiz">
   <div class="wrap"><ul class="trust__list">
-    ${items.map(([ic, t, d]) => html`<li class="trust__item">${icon(ic, 'ico ico--lg')}<span><strong>${t}</strong><span>${d}</span></span></li>`)}
+    ${items.map(([ic, t, d]) => html`<li class="trust__item">${icon(ic, 'ico ico--lg')}<span><strong>${t}</strong>${d ? html`<span>${d}</span>` : ''}</span></li>`)}
   </ul></div>
 </section>`;
 };
@@ -221,11 +226,11 @@ export const featureCard = (s, { headingLevel = 3 } = {}) => html`<article class
 
 const SYMPTOMS = [
   ['kombi-tamirati', 'Kombi yanmıyor veya sönüyor', 'Ateşleme yapmıyor, arızaya geçiyor ya da çalışırken kapanıyor.'],
-  ['kombi-sicak-su-sorunu', 'Musluktan sıcak su gelmiyor', 'Su hiç ısınmıyor, ılık kalıyor ya da bir ısınıp bir soğuyor.'],
-  ['kombi-isitma-sorunu', 'Petekler ısınmıyor', 'Ev ısınmıyor, bazı petekler soğuk ya da geç ısınıyor.'],
-  ['kombi-basinc-sorunu', 'Basınç düşüyor veya yükseliyor', 'Sık su eklemeniz gerekiyor ya da ibre 3 bara yaklaşıyor.'],
-  ['kombi-su-kacagi', 'Kombi su damlatıyor', 'Kombinin altında su birikiyor ya da ventilden su geliyor.'],
-  ['kombi-teknik-kontrol', 'Ekranda hata kodu var', 'Kod reset sonrası tekrar ediyor ya da arada bir çıkıyor.'],
+  ['kombi-tamirati', 'Musluktan sıcak su gelmiyor', 'Su hiç ısınmıyor, ılık kalıyor ya da bir ısınıp bir soğuyor.'],
+  ['kombi-tamirati', 'Petekler ısınmıyor', 'Ev ısınmıyor, bazı petekler soğuk ya da geç ısınıyor.'],
+  ['kombi-tamirati', 'Basınç düşüyor veya yükseliyor', 'Sık su eklemeniz gerekiyor ya da ibre 3 bara yaklaşıyor.'],
+  ['kombi-tamirati', 'Kombi su damlatıyor', 'Kombinin altında su birikiyor ya da ventilden su geliyor.'],
+  ['kombi-ariza-tespiti', 'Ekranda hata kodu var', 'Kod reset sonrası tekrar ediyor ya da arada bir çıkıyor.'],
 ];
 
 export const symptomList = () => html`<ul class="symptoms">

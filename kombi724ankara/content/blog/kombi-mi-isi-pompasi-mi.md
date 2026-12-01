@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-karsilastirmalari
 cover: gaz-alevi
 coverAlt: Doğal gazın mavi alevi
-services: kombi-teknik-kontrol
+services: kombi-ariza-tespiti
 kb: kombi-nasil-calisir/kombinin-temel-calisma-prensibi, enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir, enerji-verimliligi/isi-kayiplari-nereden-olur
 related: kombi-tamir-mi-yenisi-mi, kombi-mi-merkezi-sistem-mi
 sources: Kombi Teknik Bilgi Merkezi — yoğuşmalı kombi ve enerji verimliliği içerikleri

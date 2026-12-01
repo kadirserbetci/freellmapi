@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kalorifer-tesisati
 cover: bakir-tesisat
 coverAlt: Bakır kalorifer tesisatı boruları
-services: kalorifer-tesisati, petek-temizligi
+services: petek-temizligi, petek-temizligi
 kb: petek-ve-kalorifer-tesisati/kalorifer-tesisati-nasil-calisir, petek-ve-kalorifer-tesisati/petek-neden-yarim-isinir, petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir
 related: petek-secimi-rehberi, kombi-mi-merkezi-sistem-mi
 sources: Kombi üretici montaj kılavuzlarında baca, gaz ve hidrolik bağlantı talimatları — Vaillant ecoTEC intro | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf

@@ -31,7 +31,7 @@ export const faults = [
     brands: 'Sıcak su akışını algılama yöntemi modele göre değişir: bazı kombilerde türbinli debi sensörü, bazılarında diyaframlı akış anahtarı kullanılır. Akış algılama arızaları çoğu modelde hata kodu vermez; kombi yalnızca talep yokmuş gibi davranır. Depolu (boylerli) sistemlerde ise boyler sensörü devreye girer; örneğin Vaillant ecoTEC intro belgelerinde F.13 kodu boyler sıcaklık sensöründe kısa devreyi tanımlar.',
     safe: [...SAFE_BASE, 'Sorunun tüm musluklarda mı, tek bir muslukta mı olduğunu deneyin.', 'Kombinin sıcak su sıcaklık ayarının düşük olmadığını, “yaz/sıcak su” modunun açık olduğunu kontrol edin.', 'Musluğu tam açıp 15–20 saniye bekleyin; ekrandaki musluk simgesinin yanıp yanmadığına bakın.'],
     needsService: ['Kombi hiç tepki vermiyor ve kalorifer çalışıyorsa (akış algılama, üç yollu vana)', 'Sıcak su kullanırken petekler ısınıyorsa', 'Su sürekli ılık veya dalgalı geliyorsa', 'Hata kodu reset sonrası tekrar ediyorsa'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-sicak-suya-gecmiyor', 'kombi-arizalari/kombi-sicak-su-dalgali', 'kombi-arizalari/kombi-suyu-isitmadan-devreden-cikiyor', 'kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir'],
     faq: [
       ['Kalorifer çalışıyor ama sıcak su gelmiyor, neden?', 'Kombi yanabildiğine göre gaz ve ateşleme büyük olasılıkla sağlamdır. Sorun genellikle akış algılama (türbin, debi sensörü), üç yollu vana veya plakalı eşanjördedir.'],
@@ -59,7 +59,7 @@ export const faults = [
     brands: 'Dolaşım sorunları birçok kombide sıcaklık farkı veya pompa hatası olarak kodlanır. Örneğin Vaillant ecoTEC intro belgesinde F.23 (gidiş-dönüş sıcaklık farkı çok büyük), F.24 (sıcaklık çok hızlı yükseliyor) ve F.75 (pompa arızası veya su eksikliği) bu tür durumları tanımlar. Kodların kesin anlamı için kombinizin kılavuzu esastır.',
     safe: [...SAFE_BASE, 'Kombinin kış (ısıtma) modunda olduğunu ve kalorifer sıcaklık ayarının düşük olmadığını kontrol edin.', 'Oda termostatının pilini ve ayarını kontrol edin; termostatı ayarlanan sıcaklığın birkaç derece üstüne getirin.', 'Petek vanalarının açık olduğunu kontrol edin.', 'Petekler üstten soğuksa havasını alın ve ardından basıncı yeniden kontrol edin.'],
     needsService: ['Kombi yanıyor ama hiçbir petek ısınmıyorsa', 'Kombi kısa sürede aşırı ısınıp kilitleniyorsa', 'Hava aldıktan sonra basınç sık düşüyorsa', 'Pompadan sürekli ses geliyorsa'],
-    service: 'kombi-isitma-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-peteklerin-tamamini-isitmiyor', 'kombi-arizalari/kombi-gec-isitiyor', 'petek-ve-kalorifer-tesisati/petek-neden-isinmaz', 'kombi-arizalari/kombi-pompa-sesi'],
     faq: [
       ['Sıcak su var ama petekler ısınmıyor, neden?', 'Kombi yanıyor ve ısı üretiyor demektir. Sorun büyük olasılıkla ısıtma talebinde (termostat, mod), pompada, üç yollu vanada veya tesisattaki havadadır.'],
@@ -85,7 +85,7 @@ export const faults = [
     brands: 'Basınç düşüşü kritik seviyeye geldiğinde kombiler düşük basınç uyarısı verir: Vaillant ecoTEC intro belgesinde F.22, Buderus GB062 belgesinde 2E, Bosch’un yayımladığı kod listesinde CE ve Baymak Duotec/Luna Avant belgelerinde F37 düşük su basıncını tanımlar. Bu kodlar kaçağın yerini değil yalnızca basıncın düştüğünü söyler.',
     safe: ['Kombi soğukken basıncı aynı saatte birkaç gün not ederek düşüş hızını ölçün.', 'Petek vanaları, hava alma tapaları ve görünen boru bağlantılarında damla veya kireç izi arayın.', 'Kombinin altındaki emniyet ventili hortumunun ıslak olup olmadığına bakın.', 'Basıncı yalnızca kombi soğukken 1–1,5 bara tamamlayın.'],
     needsService: ['Haftada bir veya daha sık su eklemeniz gerekiyorsa', 'Kombinin içinden veya altından su geliyorsa', 'Basınç ısınırken 2,5–3 bara çıkıp soğuyunca düşüyorsa', 'Görünen bir kaçak yoksa (gizli kaçak tespiti için)'],
-    service: 'kombi-su-kacagi',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-basinc-dusuruyor', 'kombi-arizalari/kombi-su-akitiyor', 'petek-ve-kalorifer-tesisati/tesisattaki-su-basinci-neden-onemlidir', 'kombi-kullanimi/kombi-basinci-nasil-ayarlanir'],
     faq: [
       ['Kombiye ayda bir su eklemek normal mi?', 'Bazı tesisatlarda yılda birkaç kez küçük eklemeler olağan sayılabilir. Ancak her ay veya daha sık su ekleme ihtiyacı bir kaçağı gösterir ve incelenmelidir.'],
@@ -112,7 +112,7 @@ export const faults = [
     brands: 'Düşük basınç; Vaillant ecoTEC intro’da F.22, DemirDöküm Nitromix Ioni’de F.022, Buderus GB062’de 2E, Bosch kod listesinde CE ve Baymak Duotec/Luna Avant’ta F37 koduyla gösterilir. Bazı yeni modeller otomatik doldurma özelliğine sahiptir; örneğin Baymak Duotec belgesindeki F43 kodu otomatik doldurma sonrasında basıncın hâlâ düşük olduğunu belirtir.',
     safe: ['Basıncı kombi soğukken okuyun.', 'Doldurma musluğuyla basıncı 1–1,5 bara tamamlayıp musluğu tamamen kapatın.', 'Bir hafta boyunca basıncı not ederek düşüş hızını gözlemleyin.', 'Görünen bağlantılarda damla ve nem izi arayın.'],
     needsService: ['Basınç birkaç günde bir düşüyorsa', 'Kombinin altından veya içinden su geliyorsa', 'Isınırken basınç 2,5 barın üzerine çıkıyorsa', 'Doldurmaya rağmen düşük basınç hatası sürüyorsa'],
-    service: 'kombi-basinc-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-su-eksiltiyor', 'kombi-arizalari/kombi-dusuk-basincta-calismiyor', 'kombi-kullanimi/kombi-basinci-nasil-ayarlanir', 'kombi-kullanimi/kombide-basinc-nasil-okunur'],
     faq: [
       ['Kombi basıncı kaç bar olmalı?', 'Soğuk tesisatta çoğu kombi için 1–1,5 bar; çalışırken yaklaşık 2 bar normaldir. Kesin değer için cihazınızın kılavuzuna bakın.'],
@@ -137,7 +137,7 @@ export const faults = [
     brands: 'Bazı modeller yüksek basıncı ayrıca kodlar; örneğin Baymak Duotec belgesinde F40 yüksek su basıncını tanımlar. Yüksek basınç kodu olmayan modellerde ilk uyarı genellikle emniyet ventilinin su atmasıdır.',
     safe: ['Basıncı kombi soğukken ve çalışırken ayrı ayrı not edin.', 'Doldurma musluğunun tamamen kapalı olduğunu kontrol edin.', 'Sıcak su kullandıktan sonra basıncın artıp artmadığını gözlemleyin.', 'Basınç 2,5 barı geçtiyse kombiyi kapatıp soğumasını bekleyin.'],
     needsService: ['Isınırken basınç 2,5 barı geçiyorsa', 'Kombi kapalıyken basınç artıyorsa', 'Emniyet ventili su atıyorsa'],
-    service: 'kombi-basinc-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-yuksek-basinca-cikiyor', 'kombi-parcalari/genlesme-tanki', 'kombi-arizalari/kombi-basinc-dusuruyor'],
     faq: [
       ['Kombi çalışırken basıncın 2 bara çıkması normal mi?', 'Soğukken 1–1,5 bar olan bir tesisatta çalışma sırasında 2 bar civarına çıkması normaldir. 2,5–3 bar ise kontrol gerektirir.'],
@@ -267,7 +267,7 @@ export const faults = [
     brands: 'Su kaçağı genellikle doğrudan kod üretmez; kaçak basıncı düşürdüğünde düşük basınç kodu (Vaillant F.22, Buderus 2E, Bosch CE, Baymak F37 gibi) görülebilir.',
     safe: ['Suyun nereden geldiğini (ventil hortumu, gider, gövde) belirlemeye çalışın.', 'Basıncı kontrol edin.', 'Su elektrik bağlantılarına yakınsa kombiyi kapatın ve prizden çekin.', 'Kombinin kapağını açmayın.'],
     needsService: ['Su kombinin gövdesinden veya içinden geliyorsa', 'Emniyet ventili sürekli su atıyorsa', 'Su elektrik bağlantılarına ulaşıyorsa (acil)'],
-    service: 'kombi-su-kacagi',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-su-eksiltiyor', 'kombi-arizalari/kombi-yuksek-basinca-cikiyor', 'kombi-parcalari/emniyet-ventili'],
     faq: [
       ['Yoğuşmalı kombiden su gelmesi normal mi?', 'Gider borusundan gelen su normaldir. Kombinin gövdesinden, bağlantılardan veya zemine damlayan su normal değildir.'],
@@ -295,7 +295,7 @@ export const faults = [
     brands: 'Geç ısınma genellikle hata kodu üretmez. Dış hava sensörü kullanılan sistemlerde ısıtma eğrisi ayarının düşük olması da geç ısınmaya neden olabilir; bu ayar modele göre menüden yapılır.',
     safe: ['Kalorifer sıcaklık ayarını kontrol edin; soğuk günlerde biraz yükseltin.', 'Peteklerin havasını alın ve basıncı tamamlayın.', 'Petek vanalarının ve termostatik vanaların açık olduğunu kontrol edin.', 'Peteklerin önünün mobilya veya kalın perdeyle kapanmadığından emin olun.'],
     needsService: ['Petekler alttan soğuk kalıyorsa (çamur belirtisi)', 'Ayarlar doğru olduğu halde ısınma süresi uzadıysa', 'Kombiden kaynama sesi geliyorsa'],
-    service: 'kombi-isitma-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-peteklerin-tamamini-isitmiyor', 'petek-ve-kalorifer-tesisati/isinma-sistemi-neden-verimsiz-calisir', 'kombi-kullanimi/petek-sicakligi-nasil-ayarlanir'],
     faq: [
       ['Kombi sıcaklığını en yükseğe almak evi daha hızlı ısıtır mı?', 'Petekler daha sıcak olacağı için ısınma hızlanabilir; ancak tüketim artar ve yoğuşmalı kombilerde verim düşer. Uzun vadede tesisat ve yalıtım sorunlarını çözmek daha etkilidir.'],
@@ -455,7 +455,7 @@ export const faults = [
     brands: 'Minimum sıcak su debisi ve modülasyon aralığı modele göre değişir; dar modülasyon aralığına sahip cihazlar düşük debide daha fazla dalgalanma yapabilir.',
     safe: ['Kombinin sıcak su ayarını 45–50 °C civarına düşürüp karışımı daha az soğuk suyla yapın.', 'Musluğu biraz daha fazla açarak debiyi artırın.', 'Duş başlığı ve perlatördeki kireci temizleyin.'],
     needsService: ['Ayar ve debi değişikliğine rağmen dalgalanma sürüyorsa', 'Sıcak su zamanla ılıklaştıysa (kireç belirtisi)'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-sicak-su-vermiyor', 'kombi-arizalari/kombi-suyu-isitmadan-devreden-cikiyor', 'kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir'],
     faq: [
       ['Tasarruflu duş başlığı sıcak suyu etkiler mi?', 'Debiyi düşürdüğü için bazı kombilerde çalışma eşiğine yaklaşılır ve dalgalanma artabilir.'],
@@ -480,7 +480,7 @@ export const faults = [
     brands: 'Düşük basınç eşiği ve kodu modele göre değişir: Vaillant ecoTEC intro F.22, DemirDöküm Nitromix Ioni F.022, Buderus GB062 2E, Bosch CE, Baymak Duotec/Luna Avant F37. Bazı Baymak modellerinde otomatik doldurma bulunur (F43 kodu dolum sonrası basıncın yine düşük kaldığını gösterir).',
     safe: ['Kombi soğukken basıncı okuyun.', 'Doldurma musluğunu yavaşça açarak basıncı 1–1,5 bara getirin ve musluğu tamamen kapatın.', 'Kombiyi gerekiyorsa reset edin.', 'Sonraki günlerde basıncı izleyin.'],
     needsService: ['Basınç birkaç gün içinde yeniden düşüyorsa', 'Basınç normal olduğu halde hata sürüyorsa (sensör)', 'Doldurma musluğunu bulamıyor veya kullanamıyorsanız'],
-    service: 'kombi-basinc-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-kullanimi/kombi-basinci-nasil-ayarlanir', 'kombi-arizalari/kombi-basinc-dusuruyor', 'kombi-arizalari/kombi-su-eksiltiyor'],
     faq: [
       ['Kombi kaç barın altında çalışmaz?', 'Eşik modele göre değişir; birçok kombide 0,5–0,8 bar civarıdır. Kılavuzunuzda “minimum çalışma basıncı” değerine bakın.'],
@@ -505,7 +505,7 @@ export const faults = [
     brands: 'Baymak Duotec belgesinde F40 yüksek su basıncını tanımlar. Birçok modelde ayrı bir yüksek basınç kodu yoktur; ilk belirti emniyet ventilinin su atmasıdır.',
     safe: ['Kombiyi kapatın ve soğumasını bekleyin.', 'Doldurma musluğunun kapalı olduğunu kontrol edin.', 'Gerekirse bir peteğin hava alma tapasından kısa süre su alarak basıncı 1,5 bar civarına düşürün (sıcak suya dikkat edin).', 'Emniyet ventilinin çıkışını kapatmayın.'],
     needsService: ['Basınç tekrar 2,5 barın üzerine çıkıyorsa', 'Emniyet ventili su atmaya devam ediyorsa', 'Kombi kapalıyken basınç artıyorsa'],
-    service: 'kombi-basinc-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-basinc-yukseltiyor', 'kombi-parcalari/emniyet-ventili', 'kombi-parcalari/genlesme-tanki'],
     faq: [
       ['Kombi 3 bar basınçta patlar mı?', 'Hayır; emniyet ventili tam da bunu önlemek için suyu tahliye eder. Ancak bu durum normal değildir ve nedeni giderilmelidir.'],
@@ -559,7 +559,7 @@ export const faults = [
     brands: 'Birçok kombide ısıtma modunda yeniden ateşleme bekleme süresi (anti-cycling) ve maksimum ısıtma gücü servis menüsünden ayarlanabilir; ayar adları ve aralıkları modele göre değişir.',
     safe: ['Petek vanalarının ve termostatik vanaların çoğunu açık tutun.', 'Oda termostatını ısı kaynaklarından uzak bir iç duvara taşıyın.', 'Kalorifer sıcaklık ayarını aşırı düşük tutmayın.'],
     needsService: ['Kombi birkaç dakikada bir yanıp sönüyorsa (güç ve bekleme süresi ayarı)', 'Kısa döngü ile birlikte ses veya aşırı ısınma varsa'],
-    service: 'kombi-teknik-kontrol',
+    service: 'kombi-ariza-tespiti',
     related: ['kombi-arizalari/kombi-calisip-duruyor', 'enerji-verimliligi/kombi-kapasitesi-nasil-secilir', 'kombi-arizalari/kombi-fazla-gaz-yakiyor'],
     faq: [
       ['Kısa döngü kombiye zarar verir mi?', 'Her ateşleme elektrot, gaz valfi ve fanı yıpratır; sık açma-kapama ayrıca verimi düşürür.'],
@@ -610,7 +610,7 @@ export const faults = [
     brands: 'Sıcak su modunda çalışma ve minimum debi davranışı modele göre farklıdır; birçok modelde bu durum kod üretmez.',
     safe: ['Musluğu tam açarak debiyi artırın ve davranışın değişip değişmediğine bakın.', 'Sıcak su ayarını 45–50 °C’ye düşürün.', 'Gaz vanasının açık olduğunu kontrol edin.'],
     needsService: ['Tam açık muslukta da sorun sürüyorsa', 'Sıcak su kullanımı sırasında ses veya aşırı ısınma varsa'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-sicak-su-dalgali', 'kombi-arizalari/kombi-sicak-su-vermiyor', 'kombi-parcalari/plakali-esanjor'],
     faq: [
       ['Musluk az açıkken neden sorun oluyor?', 'Kombilerin sıcak su için minimum bir çalışma debisi vardır. Bu sınıra yakın debilerde kombi talebi algılayıp kaybedebilir.'],
@@ -634,7 +634,7 @@ export const faults = [
     brands: 'Vana tipi (motorlu veya hidrolik diyaframlı) modele göre değişir. Hidrolik tip vanalarda diyafram yırtılması da aynı belirtiyi verir.',
     safe: ['Kalorifer ayarını kapatıp (yaz modu) yalnızca sıcak su talebi verin ve kombinin tepkisini gözlemleyin.', 'Ekranda musluk simgesinin yanıp yanmadığını not edin.'],
     needsService: ['Sıcak su kullanırken petekler ısınıyorsa', 'Yaz modunda da sıcak su gelmiyorsa'],
-    service: 'kombi-sicak-su-sorunu',
+    service: 'kombi-tamirati',
     related: ['kombi-arizalari/kombi-sicak-su-vermiyor', 'kombi-parcalari/uc-yollu-vana', 'kombi-nasil-calisir/uc-yollu-vananin-calisma-prensibi'],
     faq: [
       ['Musluk simgesi yanıyor ama su ısınmıyorsa sorun ne?', 'Kombi talebi algılamıştır. Sorun üç yollu vanada, plakalı eşanjörde veya brülörün yanmasında olabilir.'],

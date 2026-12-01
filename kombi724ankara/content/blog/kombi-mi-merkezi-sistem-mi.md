@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-karsilastirmalari
 cover: termostatik-vana-hesap
 coverAlt: Termostatik vana kafaları ve hesap makinesi
-services: kombi-teknik-kontrol
+services: kombi-ariza-tespiti
 kb: enerji-verimliligi/termostatik-vana-ile-oda-bazli-isitma, petek-ve-kalorifer-tesisati/kalorifer-tesisati-nasil-calisir, enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir
 related: kombi-mi-isi-pompasi-mi, tadilatta-kalorifer-tesisati
 sources: Kombi Teknik Bilgi Merkezi — enerji verimliliği ve tesisat içerikleri

@@ -108,6 +108,8 @@ for (const [path, h] of pages) {
   const lower = text.toLocaleLowerCase('tr');
   if (/özel teknik servis|özel kombi servis|özel servis/.test(lower) || /ÖZEL TEKNİK SERVİS/.test(h)) fail(path, '“özel teknik servis” ifadesi kullanılmış');
   for (const w of ['beyaz eşya', 'çamaşır makinesi', 'bulaşık makinesi', 'buzdolabı', 'klima servisi']) if (lower.includes(w)) fail(path, `kapsam dışı ifade: ${w}`);
+  // v3: sitede yer almayan markalar ve kaldırılan ifadeler
+  for (const w of ['beko', 'immergas', 'daikin', 'warmhaus', 'gece, hafta sonu', 'bayram dahil', 'kalorifer tesisatı hizmeti']) if (lower.includes(w)) fail(path, `kaldırılan marka/ifade: ${w}`);
   for (const m of text.matchAll(/[^.!?]*yetkili servis[^.!?]*[.!?]?/gi)) {
     const s = m[0].toLocaleLowerCase('tr');
     const ok = ['değil', 'başvur', 'üreticinin', 'yetkilendirilmiş', 'logo', 'iddia', 'listesinden', 'şart koş', 'yetki göster', 'öncelikle', 'ifadesi', 'fark', 'garanti', 'gelmez'].some((k) => s.includes(k));
@@ -159,6 +161,22 @@ const stats = {
   'çapa': anchorCount,
   görsel: imgCount,
 };
+// v3: merkezi marka listesi, 6 ana hizmet ve 7/24 servis talebi
+{
+  const { BRAND_NAMES, REMOVED_BRAND_SLUGS } = await import('../src/content/markalar.mjs');
+  const form = readFileSync(join(DIST, 'servis-kaydi/index.html'), 'utf8');
+  const sel = (form.match(/<select[^>]*name="marka"[\s\S]*?<\/select>/) || [''])[0];
+  const opts = [...sel.matchAll(/<option(?: value="([^"]*)")?[^>]*>([^<]*)<\/option>/g)].map((m) => (m[1] ?? m[2]).replace(/&amp;/g, '&')).filter(Boolean);
+  if (JSON.stringify(opts) !== JSON.stringify([...BRAND_NAMES, 'Diğer'])) fail('/servis-kaydi/', `marka seçenekleri merkezi listeyle aynı değil: ${opts.join(', ')}`);
+  for (const m of REMOVED_BRAND_SLUGS) {
+    if (!redirects.some(([from]) => from.startsWith(`/kombi-hata-kodlari/${m}/`))) fail('_redirects', `${m} hata kodu sayfası için 301 yok`);
+  }
+  const svc = readdirSync(join(DIST, 'hizmetler'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  const want = ['kombi-anakart-tamiri', 'kombi-ariza-tespiti', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-tamirati', 'petek-temizligi'];
+  if (JSON.stringify(svc) !== JSON.stringify(want)) fail('/hizmetler/', `hizmet sayfaları 6 ana hizmetle aynı değil: ${svc.join(', ')}`);
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  if (!/<a class="btn-247" href="\/servis-kaydi\/"[^>]*>[\s\S]*?7\/24 SERVİS TALEBİ<\/span><\/a>/.test(home)) fail('/', '7/24 SERVİS TALEBİ butonu servis kaydına gitmiyor');
+}
 console.log('Sayılar:', JSON.stringify(stats, null, 1));
 if (warn.length) console.log(`\nUyarılar (${warn.length}):\n` + warn.slice(0, 40).join('\n') + (warn.length > 40 ? `\n… +${warn.length - 40}` : ''));
 if (errors.length) {

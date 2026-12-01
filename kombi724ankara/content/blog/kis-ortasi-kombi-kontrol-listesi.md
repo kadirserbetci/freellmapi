@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: mevsimsel-bakim-rehberleri
 cover: donmus-boru
 coverAlt: Donmuş bir boru
-services: kombi-teknik-kontrol, kombi-bakimi
+services: kombi-ariza-tespiti, kombi-bakimi
 kb: kombi-kullanimi/kombi-basinci-nasil-kontrol-edilir, kombi-arizalari/kombi-donma-korumasina-geciyor, petek-ve-kalorifer-tesisati/peteklerde-hava-nasil-olusur
 related: kis-oncesi-kombi-bakimi, kis-ortasinda-kombi-bozulursa, ankara-kis-sartlarinda-verimli-isinma
 sources: Baymak Luna Avant 24 FX kullanma kılavuzu — donmaya karşı koruma ve kullanıcı kontrolleri | https://www.baymak.com.tr/media/4057/baymak-luna-avant-24-fx-yogusmali-kombi-kullanma-kilavuzu.pdf; DemirDöküm Nitromix Ioni kullanma kılavuzu — kullanıcı arıza giderme | https://demirdokum.com.tr/downloads/kullanma-klavuzu-2951233.pdf

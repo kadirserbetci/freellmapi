@@ -38,7 +38,7 @@ collections:
           - { label: 'Kombi Hata Kodları', value: kombi-hata-kodlari }
           - { label: 'Kombi Markaları', value: kombi-markalari }
           - { label: 'Petek Temizliği', value: petek-temizligi }
-          - { label: 'Kalorifer Tesisatı', value: kalorifer-tesisati }
+          - { label: 'Kalorifer Tesisatı', value: petek-temizligi }
           - { label: 'Enerji Verimliliği', value: enerji-verimliligi }
           - { label: 'Teknik Bilgiler', value: teknik-bilgiler }
           - { label: 'Kombi Karşılaştırmaları', value: kombi-karsilastirmalari }
@@ -70,6 +70,6 @@ collections:
               - label: Hizmet
                 name: slug
                 widget: select
-                options: ['kombi-tamirati', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi', 'kalorifer-tesisati', 'kombi-teknik-kontrol', 'kombi-sicak-su-sorunu', 'kombi-isitma-sorunu', 'kombi-basinc-sorunu', 'kombi-su-kacagi', 'parca-degisimi', 'acil-kombi-servisi']
+                options: ['kombi-tamirati', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi', 'kombi-ariza-tespiti']
               - { label: SEO başlığı, name: title, widget: string, required: false }
               - { label: Meta açıklama, name: description, widget: text, required: false }

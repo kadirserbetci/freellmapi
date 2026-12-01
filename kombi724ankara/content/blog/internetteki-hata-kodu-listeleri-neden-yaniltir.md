@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-hata-kodlari
 cover: kombi-teknisyen-kontrol
 coverAlt: Kombiyi inceleyen teknisyen
-services: kombi-teknik-kontrol
+services: kombi-ariza-tespiti
 kb: kombi-arizalari/kombi-hata-kodu-veriyor
 related: kombi-hata-kodu-dogru-nasil-okunur, kombi-servisi-cagirmadan-once-kontrol-listesi
 sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — Ek C Arıza kodları | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; DemirDöküm Nitromix P montaj ve bakım kılavuzu — Ek C | https://www.demirdokum.com.tr/downloads/products-1/nitromix-mk-0020309469-02-2557204.pdf; Baymak Duotec kullanma kılavuzu — 7.1 Hata kodları | https://www.baymak.com.tr/media/2904/300032122-kullanma-kilavuzu-baymak-duotec-24-28-33-42-45_r2.pdf

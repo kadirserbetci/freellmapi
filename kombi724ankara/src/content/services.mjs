@@ -1,3 +1,4 @@
+import { BRAND_NAMES } from './markalar.mjs';
 // Hizmet sayfaları. Her sayfanın içeriği özgündür; ortak şablon yalnızca düzeni belirler.
 // URL'ler mevcut sitedeki adreslerle aynı tutuldu (SEO değeri korunur); yeni sayfalar aynı yapıda eklendi.
 
@@ -95,10 +96,10 @@ const baseServices = [
       },
       {
         q: 'Hangi marka kombilerin arızalarına bakıyorsunuz?',
-        a: 'DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Airfel, Protherm, Ferroli, Alarko ve Daikin başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; bu markaların yetkili servisi değildir.',
+        a: 'Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel ve Alarko başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; bu markaların yetkili servisi değildir.',
       },
     ],
-    related: ['kombi-teknik-kontrol', 'parca-degisimi', 'acil-kombi-servisi'],
+    related: ['kombi-ariza-tespiti', 'kombi-tamirati', 'kombi-tamirati'],
   },
 
   {
@@ -170,7 +171,7 @@ const baseServices = [
         a: 'Kirli bir brülör ve kireçlenmiş eşanjör verimi düşürür. Bakım, kombinin tasarlandığı verime yakın çalışmasına yardımcı olur. Tüketimdeki fark cihazın durumuna, yalıtıma ve kullanım alışkanlıklarına bağlıdır.',
       },
     ],
-    related: ['petek-temizligi', 'kombi-teknik-kontrol', 'kombi-basinc-sorunu'],
+    related: ['petek-temizligi', 'kombi-ariza-tespiti', 'kombi-tamirati'],
   },
 
   {
@@ -239,277 +240,14 @@ const baseServices = [
         a: 'Temizlik sonrası sistem doldurulup havası alındıktan sonra kombi çalıştırılır ve petekler kontrol edilir. Isınmanın dengesi tesisatın tasarımına da bağlıdır; uzak peteklerde fark devam ediyorsa vana ayarları gözden geçirilir.',
       },
     ],
-    related: ['kombi-isitma-sorunu', 'kombi-bakimi', 'kombi-basinc-sorunu'],
+    related: ['kombi-tamirati', 'kombi-bakimi', 'kombi-tamirati'],
   },
 
   {
-    slug: 'kombi-su-kacagi',
-    group: 'belirti',
-    name: 'Kombi Su Kaçağı',
-    menuName: 'Su Kaçağı / Su Damlatma',
-    symptom: 'Su damlatıyor',
-    formValue: 'Kombi su akıtıyor / su kaçırıyor',
-    image: 'tesisat-baglantilari',
-    imageAlt: 'Kombinin alt kısmındaki su bağlantıları',
-    wa: 'Merhaba, Kombi 7/24 Ankara. Kombimden su geliyor / su kaçağı var. Servis talebi oluşturmak istiyorum.',
-    icon: 'drop',
-    illus: 'leak',
-    title: 'Kombi Su Akıtıyor mu? Ankara Kombi Su Kaçağı Servisi',
-    description:
-      'Kombinin altından su damlıyor ya da basınç sürekli düşüyorsa: suyun nereden geldiğini anlama rehberi ve Ankara’da kombi su kaçağı tespiti ile onarımı.',
-    h1: 'Kombi Su Kaçağı ve Su Damlatma',
-    lead: 'Kombinin altında biriken su her zaman aynı anlama gelmez. Suyun nereden geldiğini görmek, sorunun ventilden mi, bir bağlantıdan mı yoksa cihazın içinden mi kaynaklandığını anlamaya yardımcı olur.',
-    short: 'Damlama, sızıntı ve basınç kaybının kaynağını bulup onarıyoruz.',
-    sections: [
-      {
-        h2: 'Su nereden geliyor?',
-        html: table(
-          ['Gördüğünüz durum', 'Olası neden'],
-          [
-            ['Emniyet ventilinin tahliye borusundan su geliyor', 'Sistem basıncı fazla yükselmiş (çoğu kombide yaklaşık 3 bar); genleşme tankı veya doldurma musluğu kontrol edilmeli'],
-            ['Kombinin altındaki rakorlardan damlama', 'Gevşemiş bağlantı ya da eskimiş conta'],
-            ['Yoğuşmalı kombide gider hortumundan taşma', 'Sifon veya yoğuşma gideri tıkanmış'],
-            ['Kombinin içinden su sızıyor', 'Pompa, eşanjör veya vana contalarında kaçak'],
-            ['Görünür su yok ama basınç sürekli düşüyor', 'Tesisatta, petek vanasında ya da kombi içinde gizli kaçak'],
-          ]
-        ),
-      },
-      {
-        h2: 'İlk olarak ne yapmalısınız?',
-        html:
-          ul([
-            'Damlayan noktanın altına bir kap koyun ve suyun geldiği yeri fotoğraflayın.',
-            'Su, kombinin fişine veya elektrik bağlantısına ulaşıyorsa kombiyi sigortadan kapatın.',
-            'Basınç göstergesindeki değeri not edin.',
-            'Kombinin kapağını açmayın, contaları veya bağlantıları sıkmaya çalışmayın.',
-          ]) +
-          '<p>Yoğuşmalı kombilerde yoğuşma suyunun gider hortumuyla akması normaldir; suyun gidere değil zemine gelmesi ise kontrol gerektirir.</p>',
-      },
-      {
-        h2: 'Servis sürecinde neler yapılır?',
-        html:
-          '<p>Kombi çalışır ve dururken bağlantılar, ventil, genleşme tankı ve iç devre kontrol edilerek kaçağın kaynağı belirlenir. Duruma göre conta veya rakor yenilenir, ventil ya da genleşme tankı değiştirilir, iç devredeki arızalı parça onarılır. Kaçak kombide değil tesisattaysa tespit edilen bölge size gösterilir ve yapılması gerekenler anlatılır.</p>',
-      },
-    ],
-    faq: [
-      {
-        q: 'Kombi basınç yükselip su atıyor, neden olur?',
-        a: 'Basınç belirli bir seviyeyi aştığında emniyet ventili açılarak suyu dışarı verir; bu bir güvenlik önlemidir. Basıncın yükselmesinin yaygın nedenleri genleşme tankının ön basıncını kaybetmesi ya da doldurma musluğunun su kaçırmasıdır.',
-      },
-      {
-        q: 'Yoğuşmalı kombimden su gelmesi normal mi?',
-        a: 'Yoğuşmalı kombiler çalışırken yoğuşma suyu üretir ve bu su gider hortumu ile atılır. Suyun gidere değil kombinin altına ya da zemine gelmesi, sifonun veya giderin tıkandığını gösterebilir.',
-      },
-      {
-        q: 'Su kaçağı olan kombiyi kullanmaya devam edebilir miyim?',
-        a: 'Küçük bir damlama bile zamanla elektronik parçalara ulaşabilir ve basınç kaybına yol açar. Kaçak büyükse ya da elektrik bağlantısına yakınsa kombiyi kapatıp servis kaydı oluşturmanız önerilir.',
-      },
-    ],
-    related: ['kombi-basinc-sorunu', 'kombi-tamirati', 'parca-degisimi'],
-  },
-
-  {
-    slug: 'kombi-sicak-su-sorunu',
-    group: 'belirti',
-    name: 'Kombi Sıcak Su Problemi',
-    menuName: 'Sıcak Su Problemi',
-    symptom: 'Sıcak su gelmiyor',
-    formValue: 'Musluktan sıcak su gelmiyor',
-    image: 'dus-sicak-su',
-    imageAlt: 'Duş başlığından akan su',
-    wa: 'Merhaba, Kombi 7/24 Ankara. Kombim sıcak su vermiyor. Servis talebi oluşturmak istiyorum.',
-    icon: 'tap',
-    illus: 'tap',
-    title: 'Kombi Sıcak Su Vermiyor mu? Ankara Kombi Servisi',
-    description:
-      'Kombi sıcak su vermiyor, su ılık geliyor ya da sıcaklığı dalgalanıyorsa olası nedenler ve Ankara’da kombi sıcak su arızası tespiti ve onarımı.',
-    h1: 'Kombi Sıcak Su Vermiyor mu?',
-    lead: 'Musluğu açtığınızda sıcak suyun hiç gelmemesi, ılık kalması ya da bir ısınıp bir soğuması farklı parçalara işaret eder. Peteklerin ısınıp ısınmadığı da teşhis için önemli bir ipucudur.',
-    short: 'Sıcak suyun hiç gelmemesi, ılık kalması ve sıcaklık dalgalanması.',
-    sections: [
-      {
-        h2: 'Belirtiye göre olası nedenler',
-        html: table(
-          ['Belirti', 'Olası neden'],
-          [
-            ['Petekler ısınıyor, musluktan sıcak su gelmiyor', 'Üç yollu vana sıcak su konumuna geçmiyor'],
-            ['Musluğu açınca kombi hiç devreye girmiyor', 'Akış sensörü (debimetre) suyu algılamıyor ya da su debisi çok düşük'],
-            ['Su ılık geliyor, sıcaklık yükselmiyor', 'Plakalı eşanjörde kireçlenme veya düşük sıcaklık ayarı'],
-            ['Su bir ısınıp bir soğuyor', 'Düşük debi, eşanjörde kireç, sensör ya da gaz basıncı'],
-            ['Sadece bir muslukta sorun var', 'Batarya, perlatör (musluk ucu) ya da o hattaki tesisat'],
-          ]
-        ),
-      },
-      {
-        h2: 'Kendiniz kontrol edebilecekleriniz',
-        html: ul([
-          'Kombinin yaz ya da kış modunda olduğundan ve sıcak su fonksiyonunun açık olduğundan emin olun.',
-          'Sıcak su sıcaklık ayarını kontrol edin; çoğu kullanım için 45–50 °C aralığı yeterlidir.',
-          'Sorunun tüm musluklarda mı yoksa yalnızca birinde mi olduğunu deneyin.',
-          'Musluğu tam açın; çok düşük akışta kombi devreye girmeyebilir.',
-          'Basınç göstergesinin 1–2 bar aralığında olduğunu kontrol edin.',
-        ]),
-      },
-      {
-        h2: 'Serviste yapılanlar',
-        html:
-          '<p>Sıcak su devresi çalıştırılarak akış sensörü, üç yollu vana, plakalı eşanjör ve sıcaklık sensörü kontrol edilir. Kireçlenme varsa eşanjörün temizlenmesi ya da değiştirilmesi, arızalı vana veya sensörün yenilenmesi gibi seçenekler ve ücretleri size bildirilir. İşlem sonrası sıcak su farklı akış seviyelerinde test edilir.</p>',
-      },
-    ],
-    faq: [
-      {
-        q: 'Sıcak su neden geç geliyor?',
-        a: 'Kombi ile musluk arasındaki borularda bekleyen soğuk suyun boşalması biraz zaman alır; mesafe uzadıkça bu süre artar. Ancak süre eskiye göre belirgin şekilde uzadıysa ya da su hiç ısınmıyorsa kontrol gerekir.',
-      },
-      {
-        q: 'Kalorifer çalışıyor ama sıcak su yok, sorun ne olabilir?',
-        a: 'Bu belirti çoğunlukla üç yollu vananın sıcak su konumuna geçmediğini ya da akış sensörünün suyu algılamadığını gösterir. Kesin neden yerinde kontrolle belirlenir.',
-      },
-      {
-        q: 'Sıcak su ayarını yüksek tutmak zararlı mı?',
-        a: 'Çok yüksek sıcaklık, kireçlenmeyi hızlandırabilir ve gereksiz enerji tüketir. Günlük kullanım için orta bir ayar genellikle yeterlidir; cihazınızın kılavuzundaki öneri esas alınmalıdır.',
-      },
-    ],
-    related: ['kombi-tamirati', 'kombi-bakimi', 'parca-degisimi'],
-  },
-
-  {
-    slug: 'kombi-isitma-sorunu',
-    group: 'belirti',
-    name: 'Kombi Isıtma Problemi',
-    menuName: 'Isıtma Problemi',
-    symptom: 'Petekler ısınmıyor',
-    formValue: 'Petekler / radyatörler ısınmıyor',
-    image: 'petek-teknisyen',
-    imageAlt: 'Peteği kontrol eden teknisyen',
-    wa: 'Merhaba, Kombi 7/24 Ankara. Kombim petekleri ısıtmıyor. Servis talebi oluşturmak istiyorum.',
-    icon: 'heat',
-    illus: 'radiator',
-    title: 'Kombi Çalışıyor Ama Petekler Isınmıyor | Ankara Kombi Servisi',
-    description:
-      'Kombi çalıştığı halde ev ısınmıyor ya da bazı petekler soğuk kalıyorsa: havalanma, tıkanıklık, pompa ve termostat kaynaklı nedenler ve Ankara’da servis desteği.',
-    h1: 'Kombi Çalışıyor Ama Ev Isınmıyor mu?',
-    lead: 'Isınma sorunu her zaman kombinin kendisinden kaynaklanmaz. Peteklerdeki hava, tesisattaki tortu, kapalı bir vana ya da oda termostatının ayarı da evin ısınmasını engelleyebilir.',
-    short: 'Peteklerin ısınmaması, geç ısınma ve dengesiz ısınma sorunları.',
-    sections: [
-      {
-        h2: 'Petekler neden ısınmaz?',
-        html: table(
-          ['Ne görüyorsunuz?', 'Olası neden'],
-          [
-            ['Peteğin üst kısmı soğuk', 'Petekte hava birikmiş'],
-            ['Peteğin alt kısmı soğuk', 'Tortu ve çamur birikimi'],
-            ['Uzak odalardaki petekler soğuk', 'Tesisatın dengesiz çalışması, vana ayarları'],
-            ['Kombi ısınıyor ama hiçbir petek ısınmıyor', 'Sirkülasyon pompası veya üç yollu vana'],
-            ['Kombi sık sık kapanıp açılıyor', 'Düşük basınç, pompa, sensör ya da yüksek sıcaklık ayarı'],
-            ['Kombi hiç devreye girmiyor', 'Oda termostatı ayarı veya pili, kış modu kapalı'],
-          ]
-        ),
-      },
-      {
-        h2: 'Servisten önce kontrol edin',
-        html:
-          ul([
-            'Kombinin kış (ısıtma) modunda olduğunu ve kalorifer sıcaklık ayarını kontrol edin.',
-            'Oda termostatı kullanıyorsanız ayarını ve pilini kontrol edin.',
-            'Soğuk kalan peteklerin vanalarının açık olduğundan emin olun.',
-            'Basınç göstergesinin 1–2 bar aralığında olduğunu kontrol edin.',
-          ]) +
-          '<p>Peteklerin havasını almak isterseniz önce kombiyi kapatıp peteklerin soğumasını bekleyin; hava alındıktan sonra basınç düşmüş olabilir. Emin değilseniz bu işlemi servis ekibine bırakın.</p>',
-      },
-      {
-        h2: 'Serviste yapılanlar',
-        html:
-          '<p>Önce kombinin ısıtma devresi kontrol edilir: pompa, vana, sensörler ve basınç. Ardından tesisat tarafına bakılır; peteklerin ısınma dağılımı, vana konumları ve hava durumu değerlendirilir. Sorun tortu birikiminden kaynaklanıyorsa <a href="/hizmetler/petek-temizligi/">makineli petek temizliği</a> önerilir; kombi kaynaklıysa onarım seçenekleri paylaşılır.</p>',
-      },
-    ],
-    faq: [
-      {
-        q: 'Bazı petekler ısınıyor, bazıları ısınmıyor. Neden?',
-        a: 'En sık nedenler peteklerde hava, tortu birikimi ya da kapalı/kısık vanalardır. Kombiye uzak peteklerin soğuk kalması tesisatın dengesiz çalıştığını gösterebilir.',
-      },
-      {
-        q: 'Kombi kalorifer sıcaklığını kaç dereceye ayarlamalıyım?',
-        a: 'Yoğuşmalı kombiler düşük dönüş sıcaklıklarında daha verimli çalışır; bu nedenle çoğu durumda orta bir ayar yeterlidir. Çok soğuk günlerde ayar artırılabilir. Evin yalıtımı ve petek sayısı da doğru ayarı etkiler.',
-      },
-      {
-        q: 'Kombi sürekli çalışıyor ama ev ısınmıyor, ne yapmalıyım?',
-        a: 'Bu durum düşük basınç, pompa sorunu, tıkanmış petekler veya kombinin kapasitesinin ihtiyaca yetmemesinden kaynaklanabilir. Servis kaydında evin büyüklüğünü ve hangi odaların ısınmadığını belirtmeniz teşhisi hızlandırır.',
-      },
-    ],
-    related: ['petek-temizligi', 'kombi-basinc-sorunu', 'kombi-tamirati'],
-  },
-
-  {
-    slug: 'kombi-basinc-sorunu',
-    group: 'belirti',
-    name: 'Kombi Basınç Problemi',
-    menuName: 'Basınç Problemi',
-    symptom: 'Basınç düşüyor',
-    formValue: 'Kombi basıncı düşüyor',
-    image: 'termomanometre',
-    imageAlt: 'Basınç göstergesi',
-    wa: 'Merhaba, Kombi 7/24 Ankara. Kombimin basıncı düşüyor/yükseliyor. Servis talebi oluşturmak istiyorum.',
-    icon: 'gauge',
-    illus: 'gauge',
-    title: 'Kombi Basıncı Düşüyor veya Yükseliyor | Ankara Kombi Servisi',
-    description:
-      'Kombi basıncı kaç bar olmalı, neden sürekli düşer ya da yükselir? Basınç sorunlarının nedenleri, güvenli su ekleme ve Ankara’da kombi basınç arızası servisi.',
-    h1: 'Kombi Basıncı Düşüyor veya Yükseliyor mu?',
-    lead: 'Kombinin su basıncı, ısıtma devresinin sağlıklı çalışıp çalışmadığını gösteren en kolay okunabilir değerdir. Basıncın sürekli düşmesi ya da yükselmesi bir kaçağa veya arızalı bir parçaya işaret eder.',
-    short: 'Basıncın sürekli düşmesi, yükselmesi ve sık su ekleme ihtiyacı.',
-    sections: [
-      {
-        h2: 'Kombi basıncı kaç bar olmalı?',
-        html:
-          '<p>Çoğu kombide sistem soğukken basıncın <strong>1–1,5 bar</strong> arasında olması önerilir. Kombi çalışıp su ısındıkça basıncın biraz yükselmesi normaldir. Basınç yaklaşık <strong>3 bar</strong> seviyesine ulaştığında emniyet ventili açılarak suyu dışarı verir. Cihazınızın kullanma kılavuzundaki değer her zaman esas alınmalıdır.</p>',
-      },
-      {
-        h2: 'Basınç neden düşer?',
-        html: ul([
-          'Petek, vana veya tesisat bağlantılarında küçük bir su kaçağı',
-          'Kombi içindeki bir bağlantıda veya parçada kaçak',
-          'Emniyet ventilinin su atması (çoğunlukla basıncın önce yükselmesinden kaynaklanır)',
-          'Genleşme tankının ön basıncını kaybetmesi',
-          'Yakın zamanda peteklerin havasının alınması',
-        ]),
-      },
-      {
-        h2: 'Basınç neden yükselir?',
-        html: ul([
-          'Doldurma musluğunun tam kapanmaması ya da içten su kaçırması',
-          'Genleşme tankının görevini yapmaması',
-          'Plakalı eşanjörde iç kaçak nedeniyle şebeke suyunun ısıtma devresine geçmesi',
-        ]),
-      },
-      {
-        h2: 'Su eklemek doğru mu?',
-        html:
-          '<p>Basınç düştüğünde kullanma kılavuzunda gösterilen doldurma musluğu ile, kombi soğukken basıncı 1–1,5 bar seviyesine getirebilirsiniz. Ancak <strong>sık sık su eklemeniz gerekiyorsa</strong> sistemde bir kaçak ya da arızalı bir parça vardır. Sürekli eklenen taze su tesisata oksijen ve kireç taşır; bu da zamanla korozyona ve tortu birikimine yol açar. Bu durumda nedenin bulunması gerekir.</p>',
-      },
-    ],
-    faq: [
-      {
-        q: 'Kombi basıncı 0 bar gösteriyor, kombiyi kullanabilir miyim?',
-        a: 'Basınç çok düşükken çoğu kombi güvenlik nedeniyle çalışmaz. Kılavuza uygun şekilde su ekleyebilirsiniz; basınç kısa sürede yeniden düşüyorsa kaçak araştırılmalıdır.',
-      },
-      {
-        q: 'Basınç sabah düşük, akşam yüksek oluyor. Normal mi?',
-        a: 'Su ısındıkça genleşir ve basınç biraz yükselir; soğuyunca düşer. Bu fark küçükse normaldir. Fark çok büyükse ya da basınç 2,5–3 bar seviyesine çıkıyorsa genleşme tankı kontrol edilmelidir.',
-      },
-      {
-        q: 'Kaç günde bir su eklemek normaldir?',
-        a: 'Kapalı bir ısıtma sisteminde düzenli su ekleme ihtiyacı olmamalıdır. Birkaç haftada bir bile su eklemeniz gerekiyorsa sistemi kontrol ettirmeniz önerilir.',
-      },
-    ],
-    related: ['kombi-su-kacagi', 'kombi-isitma-sorunu', 'parca-degisimi'],
-  },
-
-  {
-    slug: 'kombi-teknik-kontrol',
-    group: 'belirti',
-    name: 'Kombi Genel Kontrolü',
-    menuName: 'Arıza Tespiti ve Genel Kontrol',
+    slug: 'kombi-ariza-tespiti',
+    group: 'ana',
+    name: 'Kombi Arıza Tespiti',
+    menuName: 'Kombi Arıza Tespiti',
     symptom: 'Hata kodu veriyor',
     formValue: 'Kombi Arıza Tespiti',
     wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde arıza tespiti / genel kontrol yaptırmak istiyorum.',
@@ -569,7 +307,7 @@ const baseServices = [
         a: 'Kombinin son bakımının ne zaman yapıldığını bilmiyorsanız kış başlamadan bir kontrol ya da bakım yaptırmak, olası sorunları önceden görmenizi sağlar.',
       },
     ],
-    related: ['kombi-tamirati', 'kombi-bakimi', 'acil-kombi-servisi'],
+    related: ['kombi-tamirati', 'kombi-bakimi', 'kombi-tamirati'],
   },
 
   {
@@ -620,134 +358,21 @@ const baseServices = [
         a: 'Revizyon maliyeti yüksekse, parça bulmak zorsa ya da cihaz çok eskiyse yeni bir cihaz daha mantıklı olabilir. Kontrol sonrasında iki seçeneği maliyet ve beklenen kullanım süresi açısından karşılaştırmanız için bilgi veririz.',
       },
     ],
-    related: ['parca-degisimi', 'kombi-bakimi', 'kombi-tamirati'],
+    related: ['kombi-tamirati', 'kombi-bakimi', 'kombi-tamirati'],
   },
 
-  {
-    slug: 'parca-degisimi',
-    group: 'diger',
-    name: 'Kombi Parça Değişimi',
-    menuName: 'Parça Değişimi',
-    formValue: 'Parça Değişimi',
-    image: 'saha-kontrol',
-    imageAlt: 'Ön kapağı açılmış kombide parça kontrolü',
-    wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde parça değişimi gerekiyor. Servis talebi oluşturmak istiyorum.',
-    icon: 'gear',
-    illus: 'parts',
-    title: 'Kombi Parça Değişimi Ankara | Fan, Pompa, Vana, Eşanjör',
-    description:
-      'Kombi fanı, sirkülasyon pompası, üç yollu vana, eşanjör, sensör ve kart gibi parçaların değişimi. Parça ve ücret bilgisi işlemden önce paylaşılır. Ankara geneli servis.',
-    h1: 'Kombi Parça Değişimi',
-    lead: 'Arızanın kaynağı bir parçaysa, değişim öncesinde hangi parçanın neden değişmesi gerektiği ve ücret bilgisi size iletilir. Orijinal ve uyumlu parça seçenekleri hakkında bilgi verilir.',
-    short: 'Fan, pompa, vana, eşanjör, sensör ve elektronik kart değişimi.',
-    sections: [
-      {
-        h2: 'Sık değişen kombi parçaları',
-        html: table(
-          ['Parça', 'Görevi', 'Arızada görülen belirti'],
-          [
-            ['Fan', 'Yanma havasını sağlar, atık gazı bacaya iter', 'Ses, ateşleme yapmama, fan hatası'],
-            ['Sirkülasyon pompası', 'Suyu petekler arasında dolaştırır', 'Petekler ısınmaz, kombi aşırı ısınır'],
-            ['Üç yollu vana', 'Isıtma ile sıcak su devresi arasında geçiş yapar', 'Sıcak su gelmez ya da petekler ısınmaz'],
-            ['Plakalı eşanjör', 'Musluk suyunu ısıtır', 'Ilık ya da dalgalı sıcak su'],
-            ['Ateşleme / iyonizasyon elektrodu', 'Alevi başlatır ve denetler', 'Ateşleme yapmama, sönme'],
-            ['Sensörler (NTC, akış, basınç)', 'Sıcaklık, akış ve basıncı ölçer', 'Hata kodu, düzensiz çalışma'],
-            ['Genleşme tankı', 'Isınan suyun genleşmesini karşılar', 'Basınç dalgalanması, ventilden su'],
-            ['Elektronik kart', 'Kombinin tüm işlevlerini yönetir', 'Ekran sorunları, rastgele arızalar'],
-          ]
-        ),
-      },
-      {
-        h2: 'Değişim sürecinde dikkat ettiklerimiz',
-        html: ul([
-          'Parça değişiminden önce arızanın gerçekten o parçadan kaynaklandığı kontrol edilir.',
-          'Parçanın kombinizin modeline uygunluğu doğrulanır.',
-          'Parça ve işçilik ücreti işlemden önce bildirilir, onayınız alınır.',
-          'Değişim sonrası kombi tüm modlarda çalıştırılarak test edilir.',
-        ], 'checklist'),
-      },
-    ],
-    faq: [
-      {
-        q: 'Orijinal parça mı kullanıyorsunuz?',
-        a: 'Kombinizin modeline göre orijinal ve uyumlu parça seçenekleri hakkında bilgi verilir; tercih ve ücret bilgisi işlemden önce sizinle paylaşılır.',
-      },
-      {
-        q: 'Değişen parçaya garanti veriliyor mu?',
-        a: 'Parça ve işçilik garantisinin kapsamı, kullanılan parçaya ve yapılan işleme göre değişir. Bu bilgi işlem öncesinde size açıkça bildirilir.',
-      },
-      {
-        q: 'Parça stokta yoksa ne olur?',
-        a: 'Bazı modeller için parça temini zaman alabilir. Bu durumda tahmini süre size bildirilir ve parça geldiğinde yeni ziyaret planlanır.',
-      },
-    ],
-    related: ['kombi-tamirati', 'kombi-revizyonu', 'kombi-teknik-kontrol'],
-  },
-
-  {
-    slug: 'acil-kombi-servisi',
-    group: 'diger',
-    name: 'Acil Kombi Servisi',
-    menuName: 'Acil Kombi Servisi (7/24)',
-    formValue: 'Acil Kombi Servisi',
-    image: 'servis-ziyareti',
-    imageAlt: 'Servis ziyaretine gelen teknisyen',
-    wa: 'Merhaba, Kombi 7/24 Ankara. Acil kombi arızası için destek istiyorum.',
-    icon: 'clock',
-    illus: 'clock',
-    title: 'Ankara Acil Kombi Servisi 7/24 | Kombi 7/24 Ankara',
-    description:
-      'Gece, hafta sonu ya da bayram fark etmeden kombi arızanız için 7/24 telefon ve WhatsApp ile ulaşın. Ankara’da acil kombi arızalarına öncelikli planlama.',
-    h1: 'Ankara Acil Kombi Servisi (7/24)',
-    lead: 'Kombi arızaları çoğu zaman en soğuk günlerde ve mesai dışında ortaya çıkar. Servis talepleri 7 gün 24 saat alınır; evde hiç ısınma yoksa ya da büyüyen bir su kaçağı varsa öncelikli olarak planlanır.',
-    short: 'Gece, hafta sonu ve bayram dahil 7/24 servis talebi, öncelikli planlama.',
-    sections: [
-      {
-        h2: 'Hangi durumlar acildir?',
-        html:
-          ul([
-            'Kış günlerinde evde hiç ısınma yoksa, özellikle evde bebek, yaşlı veya hasta biri varsa',
-            'Kombiden gelen su kaçağı büyüyorsa ya da elektrik bağlantısına yaklaşıyorsa',
-            'Kombi ateşleme sırasında yüksek ses veya patlama sesi çıkarıyorsa (kombiyi kapatın)',
-            'Basınç hızla düşüyor ve kombi sürekli arızaya geçiyorsa',
-          ]) + safety,
-      },
-      {
-        h2: 'Acil durumda en hızlı yol',
-        html:
-          '<p>Acil durumlarda en hızlı iletişim yolu telefondur. Arama sırasında ilçenizi, kombinizin markasını, belirtiyi ve ekrandaki hata kodunu iletmeniz durumu değerlendirmemizi kolaylaştırır. Telefona ulaşamazsanız WhatsApp üzerinden yazabilir ya da online servis kaydı oluşturabilirsiniz; talebiniz geri dönüş için kayda alınır.</p>' +
-          '<p>Planlama ve ücret bilgisi arama sırasında size iletilir.</p>',
-      },
-    ],
-    faq: [
-      {
-        q: 'Gece yarısı arayabilir miyim?',
-        a: 'Evet. Servis hattımızdan 7 gün 24 saat talep alınır. Talebin aciliyetine ve konumunuza göre en uygun planlama yapılır.',
-      },
-      {
-        q: 'Hafta sonu ve bayramlarda servis var mı?',
-        a: 'Servis talepleri hafta sonu ve resmi tatillerde de alınır. Planlama, o günkü yoğunluğa göre telefonda netleştirilir.',
-      },
-      {
-        q: 'Gaz kokusu alıyorum, sizi mi aramalıyım?',
-        a: 'Hayır, önce 187 Doğal Gaz Acil hattını arayın. Gaz vanasını kapatın, elektrik anahtarlarına dokunmayın, ortamı havalandırın ve binadan çıkın. Gaz kaçağı giderildikten sonra kombinizin kontrolü için bize ulaşabilirsiniz.',
-      },
-    ],
-    related: ['kombi-tamirati', 'kombi-su-kacagi', 'kombi-basinc-sorunu'],
-  },
 ];
 
 
 
 // Formdaki hizmet türü seçenekleri (montaj işletme tarafından doğrulanmadığı için yer almıyor)
-const ORDER = ['kombi-tamirati', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi', 'kalorifer-tesisati',
-  'kombi-teknik-kontrol', 'kombi-sicak-su-sorunu', 'kombi-isitma-sorunu', 'kombi-basinc-sorunu', 'kombi-su-kacagi', 'parca-degisimi', 'acil-kombi-servisi'];
+const ORDER = ['kombi-tamirati', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi', 'kombi-ariza-tespiti'];
 const all = [...baseServices, ...newServices];
 export const services = ORDER.map((slug) => all.find((s) => s.slug === slug));
 // Orijinal sitedeki servis formunun "Arıza / Talep Türü" seçenekleri (+ yeni hizmetler: anakart tamiri, kalorifer tesisatı)
 export const formServiceOptions = [
-  'Kombi Yıllık Bakımı', 'Kombi Tamiri / Onarım', 'Kombi Arızası', 'Acil Kombi Servisi', 'Kombi Revizyonu', 'Kombi Anakart Tamiri',
-  'Petek Temizliği', 'Kalorifer Tesisatı', 'Kombi Arıza Tespiti', 'Parça Değişimi', 'Genel Servis Talebi',
+  'Kombi Yıllık Bakımı', 'Kombi Tamiri / Onarım', 'Kombi Arızası', 'Kombi Revizyonu', 'Kombi Anakart Tamiri',
+  'Petek Temizliği', 'Kombi Arıza Tespiti', 'Parça Değişimi', 'Genel Servis Talebi',
   'Kombi hiç çalışmıyor / yanmıyor', 'Kombi ateşleme yapmıyor', 'Musluktan sıcak su gelmiyor', 'Petekler / radyatörler ısınmıyor',
   'Kalorifer / petekler geç ısınıyor', 'Kombi su akıtıyor / su kaçırıyor', 'Kombi basıncı düşüyor', 'Sürekli kombiye su eklemek gerekiyor',
   'Kombi basıncı yükseliyor', 'Kombi ekranında hata / arıza kodu var', 'Kombi ses yapıyor / gürültülü çalışıyor',
@@ -755,5 +380,5 @@ export const formServiceOptions = [
 ];
 // Orijinal formdaki ilçe ve marka sıraları
 export const formDistricts = ['Çankaya', 'Keçiören', 'Altındağ', 'Etimesgut', 'Gölbaşı', 'Mamak', 'Pursaklar', 'Sincan', 'Yenimahalle'];
-export const formBrands = ['DemirDöküm', 'Vaillant', 'Baymak', 'Bosch', 'Buderus', 'E.C.A.', 'Viessmann', 'Ariston', 'Airfel', 'Protherm', 'Ferroli', 'Daikin', 'Alarko', 'Warmhaus', 'Immergas', 'Diğer'];
+export const formBrands = [...BRAND_NAMES, 'Diğer'];
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));

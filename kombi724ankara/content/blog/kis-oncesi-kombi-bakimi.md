@@ -7,7 +7,7 @@ updated: 2026-11-30
 category: mevsimsel-bakim-rehberleri
 cover: termomanometre
 coverAlt: Bar ve sıcaklık ölçekli basınç göstergesi
-services: kombi-bakimi, kombi-basinc-sorunu
+services: kombi-bakimi, kombi-tamirati
 kb: kombi-bakimi/kombi-bakimi-nasil-yapilir, kombi-kullanimi/kombi-kis-moduna-nasil-alinir, kombi-kullanimi/kombi-basinci-nasil-ayarlanir
 related: kis-ortasi-kombi-kontrol-listesi, yaz-aylarinda-kombi, kombi-bakimi-ne-siklikla-yapilmali
 sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — bakım bölümü | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; DemirDöküm Nitromix P montaj ve bakım kılavuzu | https://www.demirdokum.com.tr/downloads/products-1/nitromix-mk-0020309469-02-2557204.pdf

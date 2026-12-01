@@ -7,7 +7,7 @@ updated: 2026-11-30
 category: kombi-bakimi
 cover: saha-ariza
 coverAlt: Ön kapağı açılmış kombide yanma odası
-services: kombi-bakimi, kombi-teknik-kontrol
+services: kombi-bakimi, kombi-ariza-tespiti
 kb: kombi-bakimi/bakimin-onemi, kombi-bakimi/kombi-bakimi-nasil-yapilir, kombi-kullanimi/kombi-bakimi-ne-zaman-yapilir
 related: kombi-bakiminda-teknisyene-sorulacak-sorular, kombi-bakim-ucretini-etkileyen-faktorler
 sources: Buderus Logamax plus GB062 montaj ve bakım kılavuzu | https://www.buderus.com/ocsmedia/optimized/full/o346720v52_6720864811.pdf; Vaillant ecoTEC intro montaj ve bakım kılavuzu | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf
@@ -38,7 +38,7 @@ Yaz aylarında da bakım yapılabilir. Bu dönemde kombi yalnızca sıcak su iç
 - Yeni taşındığınız evdeki kombinin son bakım tarihini bilmiyorsanız
 - Kombi uzun süre kullanılmadan beklediyse
 
-Bu durumlarda bir sonraki yıllık bakımı beklemek yerine [genel teknik kontrol](/hizmetler/kombi-teknik-kontrol/) yaptırmak daha doğru olur.
+Bu durumlarda bir sonraki yıllık bakımı beklemek yerine [genel teknik kontrol](/hizmetler/kombi-ariza-tespiti/) yaptırmak daha doğru olur.
 
 ## Bakımda neler yapılır?
 

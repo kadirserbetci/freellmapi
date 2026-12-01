@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kalorifer-tesisati
 cover: petek-hava-alma-teknisyen
 coverAlt: Panel tipi kalorifer peteği
-services: kalorifer-tesisati
+services: petek-temizligi
 kb: petek-ve-kalorifer-tesisati/petek-nasil-calisir, petek-ve-kalorifer-tesisati/termostatik-vana-nedir, enerji-verimliligi/isi-kayiplari-nereden-olur
 related: tadilatta-kalorifer-tesisati, ankara-kis-sartlarinda-verimli-isinma
 sources: Isıtma tekniğinde ısı kaybı ve ısıtıcı seçimi ilkeleri — Kombi Teknik Bilgi Merkezi derlemesi

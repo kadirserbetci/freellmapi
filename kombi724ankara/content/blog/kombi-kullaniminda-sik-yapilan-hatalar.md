@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-kullanimi
 cover: kombi-panel-ekran
 coverAlt: Kombi kontrol panelinde düğmeye basılması
-services: kombi-bakimi, kombi-teknik-kontrol
+services: kombi-bakimi, kombi-ariza-tespiti
 kb: kombi-kullanimi/kombi-basinci-nasil-ayarlanir, kombi-kullanimi/kombi-ekonomik-nasil-kullanilir, kombi-kullanimi/kombi-yazin-kapatilir-mi
 related: yeni-kombi-ilk-ay-rehberi, oda-termostati-secim-rehberi
 sources: Vaillant ecoTEC intro kullanma kılavuzu | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; DemirDöküm Nitromix Ioni kullanma kılavuzu | https://demirdokum.com.tr/downloads/kullanma-klavuzu-2951233.pdf

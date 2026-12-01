@@ -175,7 +175,7 @@ Bazı analizlerde ayrıca yanma havası tarafında atık gaz geri dönüşü olu
     title: 'Servis gelmeden önce yapılacaklar',
     desc: 'Kombi servisi gelmeden önce neler hazırlanmalı? Hata kodu ve model bilgisi, basınç kaydı, kombiye erişim, belgeler; arızanın hızlı tespiti için pratik liste.',
     image: 'kombi-alt-kontrol', imageAlt: 'Kombinin alt bağlantılarını kontrol eden teknisyen',
-    service: 'kombi-teknik-kontrol',
+    service: 'kombi-ariza-tespiti',
     related: ['kombi-bakimi/kombi-bakimi-nasil-yapilir', 'kombi-arizalari/kombi-hata-kodu-veriyor'],
     body: `## Bilgileri hazırlayın
 

@@ -15,12 +15,12 @@ export const generalFaq = [
   {
     q: 'Kombi neden su akıtır?',
     a: 'En sık nedenler; basınç yükseldiğinde emniyet ventilinin su atması, gevşemiş bağlantılar veya eskimiş contalar, yoğuşmalı kombilerde tıkanan yoğuşma gideri ve kombi içindeki pompa ya da eşanjör kaçaklarıdır. Suyun geldiği nokta, nedeni anlamak için en önemli ipucudur.',
-    link: { href: '/hizmetler/kombi-su-kacagi/', text: 'Kombi su kaçağı sayfası' },
+    link: { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-akitiyor/', text: 'Kombi su kaçağı sayfası' },
   },
   {
     q: 'Kombi neden ısıtmaz?',
     a: 'Peteklerde hava veya tortu birikmesi, düşük sistem basıncı, sirkülasyon pompası ya da üç yollu vana arızası, kapalı petek vanaları ve oda termostatı ayarı en yaygın nedenlerdir. Peteğin üstünün mü altının mı soğuk kaldığı, sorunun kaynağına dair ipucu verir.',
-    link: { href: '/hizmetler/kombi-isitma-sorunu/', text: 'Isıtma problemi sayfası' },
+    link: { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', text: 'Isıtma problemi sayfası' },
   },
   {
     q: 'Kombi neden ses yapar?',
@@ -30,7 +30,7 @@ export const generalFaq = [
   {
     q: 'Kombi neden sıcak su vermez?',
     a: 'Petekler ısınıyor ama musluktan sıcak su gelmiyorsa genellikle üç yollu vana ya da akış sensörü kontrol edilir. Su ılık ya da dalgalı geliyorsa plakalı eşanjörde kireçlenme olabilir. Sorunun tek bir muslukta olması ise batarya ya da musluk ucuyla ilgili olabilir.',
-    link: { href: '/hizmetler/kombi-sicak-su-sorunu/', text: 'Sıcak su problemi sayfası' },
+    link: { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-vermiyor/', text: 'Sıcak su problemi sayfası' },
   },
   {
     q: 'Kombi arızasında ne zaman teknik servis çağırmalıyım?',
@@ -53,7 +53,7 @@ export const generalFaq = [
   },
   {
     q: 'Hangi marka kombilere hizmet veriyorsunuz?',
-    a: 'DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Airfel, Protherm, Ferroli, Alarko ve Daikin başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; bu markaların yetkili servisi değildir.',
+    a: 'Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel ve Alarko başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; bu markaların yetkili servisi değildir.',
   },
   {
     q: 'Hangi ilçelere hizmet veriyorsunuz?',

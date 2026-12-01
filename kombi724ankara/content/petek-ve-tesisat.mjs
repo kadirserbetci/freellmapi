@@ -73,7 +73,7 @@ Petek temizliği, kalorifer tesisatında zamanla oluşan **çamur (demir oksit),
     desc: 'Petek neden ısınmaz? Tek petek ya da tüm petekler soğuksa olası nedenler: hava, çamur, kapalı vana, termostatik vana pimi, kombi ve pompa sorunları; adım adım kontrol.',
     image: 'petek-teknisyen', imageAlt: 'Teknisyenin bir peteği kontrol etmesi',
     faults: ['kombi-petekleri-isitmiyor', 'kombi-peteklerin-tamamini-isitmiyor'],
-    service: 'kombi-isitma-sorunu',
+    service: 'kombi-tamirati',
     related: ['petek-ve-kalorifer-tesisati/petek-neden-ustten-soguk-kalir', 'petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir', 'petek-ve-kalorifer-tesisati/petek-neden-yarim-isinir'],
     body: `## Önce sorunun kapsamını belirleyin
 
@@ -106,7 +106,7 @@ Sorun kombi tarafındadır: kombinin kış modunda olduğunu, oda termostatını
     title: 'Petek neden üstten soğuk kalır?',
     desc: 'Peteğin üstü soğuk, altı sıcaksa neden? Petekte hava birikmesi, hava alma adımları, havanın sürekli geri gelmesinin nedenleri ve basınç kontrolü.',
     image: 'petek-hava-alma', imageAlt: 'Petek hava alma anahtarının kullanılması',
-    service: 'kombi-isitma-sorunu',
+    service: 'kombi-tamirati',
     related: ['petek-ve-kalorifer-tesisati/peteklerde-hava-nasil-olusur', 'petek-ve-kalorifer-tesisati/tesisatta-hava-nasil-olusur', 'petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir'],
     body: `## Neden üst kısım?
 
@@ -171,7 +171,7 @@ Tesisat suyunda dolaşan çamur, pas ve tortu parçacıkları sudan ağırdır. 
     title: 'Petek neden yarım ısınır?',
     desc: 'Petek neden yarım ısınır? Sağ-sol veya çapraz ısınma farkı, düşük debi, vana kısıklığı, tesisat dengesizliği ve çamur; yarım ısınan peteğin teşhisi.',
     image: 'petek-teknisyen-vana', imageAlt: 'Petek vanasının ayarlanması',
-    service: 'kombi-isitma-sorunu',
+    service: 'kombi-tamirati',
     related: ['petek-ve-kalorifer-tesisati/petek-neden-ustten-soguk-kalir', 'petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir', 'petek-ve-kalorifer-tesisati/petek-vanalari-nasil-calisir'],
     body: `## “Yarım ısınma”nın türleri
 
@@ -275,7 +275,7 @@ Temizliğin hangi mevsimde ve ne sıklıkla yapılması gerektiği ise [petek te
     title: 'Kalorifer tesisatı nasıl çalışır?',
     desc: 'Kombili kalorifer tesisatı nasıl çalışır? Gidiş-dönüş hatları, kolektörlü ve seri bağlantı, boru malzemeleri, vanalar, hava ve basınç; tesisatın temel yapısı.',
     image: 'bakir-tesisat', imageAlt: 'Bakır tesisat boruları',
-    service: 'kalorifer-tesisati',
+    service: 'petek-temizligi',
     related: ['petek-ve-kalorifer-tesisati/petek-nasil-calisir', 'kombi-nasil-calisir/sirkulasyon-sisteminin-gorevi', 'petek-ve-kalorifer-tesisati/isinma-sistemi-neden-verimsiz-calisir'],
     body: `## Temel yapı
 
@@ -345,7 +345,7 @@ Eski pompalarda kademe elle seçilir. Yeni yüksek verimli pompalar ise basınç
     desc: 'Kalorifer filtresi ve manyetik filtre ne işe yarar? Tesisattaki çamuru ve metal parçacıkları tutarak kombiyi korur; nereye takılır, ne sıklıkla temizlenir.',
     highlight: ['tesisat-filtresi'],
     parts: ['tesisat-filtresi', 'sirkulasyon-pompasi'],
-    service: 'kalorifer-tesisati',
+    service: 'petek-temizligi',
     related: ['kombi-parcalari/tesisat-filtresi', 'petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir', 'petek-ve-kalorifer-tesisati/petek-temizligi-nedir'],
     body: `## Görevi
 
@@ -606,7 +606,7 @@ Pompanın teknik ayrıntıları, arıza belirtileri ve ilgili hata kodları içi
     title: 'Isınma sistemi neden verimsiz çalışır?',
     desc: 'Kombili ısınma sistemi neden verimsiz çalışır? Kombi, tesisat, petek ve bina kaynaklı verim kayıpları; ölçülebilir belirtiler ve iyileştirme sırası.',
     image: 'isinma-maliyeti', imageAlt: 'Isınma maliyetini simgeleyen görsel',
-    service: 'kalorifer-tesisati',
+    service: 'petek-temizligi',
     related: ['enerji-verimliligi/kombinin-dusuk-verimle-calismasinin-nedenleri', 'enerji-verimliligi/isi-kayiplari-nereden-olur', 'kombi-arizalari/kombi-gec-isitiyor'],
     body: `## Verim kaybının dört kaynağı
 

@@ -1,3 +1,4 @@
+import { BRAND_SLUGS } from '../src/content/markalar.mjs';
 // Kombi marka rehberleri. Marka adları yalnızca cihazları tanımlamak ve bilgilendirmek amacıyla kullanılır.
 // Kombi 7/24 Ankara bu markaların yetkili servisi veya temsilcisi değildir. Logo ve marka görseli kullanılmaz.
 // Model adları yalnızca incelenen üretici belgelerinde geçtiği şekilde anılır; ürün gamı zamanla değişebilir.
@@ -64,21 +65,11 @@ export const brandGuides = [
     'Alarko’nun gamında **duvar tipi yoğuşmalı kombiler** ile iklimlendirme ve pompa ürünleri yer alır. Bu çalışmada Alarko kombiler için doğrulanmış bir Türkçe kod tablosuna ulaşılamadı.',
     '- Kodun anlamı için cihazın kullanma kılavuzuna bakın.\n- Model bilgisini etiketten not ederek servis talebinize ekleyin.',
     [], 'alarko'),
-  g('warmhaus', 'Warmhaus',
-    'Warmhaus, Türkiye’de üretim yapan yerli bir ısıtma markasıdır.',
-    'Warmhaus’un gamında **duvar tipi yoğuşmalı kombiler** ve ısıtma ürünleri bulunur. Bu çalışmada Warmhaus için üreticinin yayımladığı ve doğrulayabildiğimiz bir hata kodu tablosuna ulaşamadık.',
-    '- Kodları kullanma kılavuzundaki tabloya göre yorumlayın.\n- Kılavuza ulaşamıyorsanız kodu ve model bilgisini servis talebinize ekleyin.',
-    [], 'warmhaus'),
   g('airfel', 'Airfel',
-    'Airfel, Türkiye’de ısıtma ve iklimlendirme ürünleri sunan bir markadır ve 2011’den bu yana Daikin bünyesindedir.',
+    'Airfel, Türkiye’de ısıtma ve iklimlendirme ürünleri sunan bir markadır.',
     'Airfel’in gamında **duvar tipi yoğuşmalı kombiler** ve petek gibi ısıtma ürünleri bulunur. Bu çalışmada Airfel için doğrulanmış bir Türkçe kod tablosuna ulaşılamadı.',
-    '- Airfel ve Daikin kombilerinin kod sistemleri modele göre farklılık gösterebilir; her model için kendi kılavuzu esastır.',
+    '- Airfel kombilerinin kod sistemleri modele göre farklılık gösterebilir; her model için kendi kılavuzu esastır.',
     [], 'airfel'),
-  g('daikin', 'Daikin',
-    'Daikin, Japonya merkezli bir iklimlendirme şirketidir; Türkiye’de klima ve ısı pompalarının yanı sıra kombi ürünleri de sunmaktadır.',
-    'Daikin’in Türkiye’deki ısıtma gamında **duvar tipi yoğuşmalı kombiler** ve ısı pompaları bulunur. Bu çalışmada Daikin kombiler için doğrulanmış Türkçe bir hata kodu tablosuna ulaşılamadı.',
-    '- Kodları cihazın kullanma kılavuzuna göre yorumlayın.\n- Bu rehber yalnızca kombi ürünlerini kapsar.',
-    [], 'daikin'),
   g('ferroli', 'Ferroli',
     'Ferroli, İtalya merkezli bir ısıtma ve iklimlendirme markasıdır.',
     'Ferroli’nin gamında **duvar tipi kombiler**, kazanlar ve sıcak su ürünleri bulunur. Bu çalışmada Ferroli için Türkçe, üretici kaynaklı bir kod tablosu doğrulanamadığından kod listesi yayımlamıyoruz.',
@@ -89,9 +80,5 @@ export const brandGuides = [
     'Protherm’in gamında **duvar tipi kombiler** bulunur. Aynı grubun markalarıyla benzer kod mantığı görülebilse de bu çalışmada Protherm için doğrudan doğrulayabildiğimiz Türkçe bir kod tablosuna ulaşamadık.',
     '- Grup içindeki benzerliğe güvenerek başka bir markanın kod tablosunu Protherm cihazına uygulamayın; modelin kendi kılavuzu esastır.',
     [], 'protherm'),
-  g('immergas', 'Immergas',
-    'Immergas, İtalya merkezli bir ısıtma markasıdır.',
-    'Immergas’ın gamında **duvar tipi yoğuşmalı kombiler** ve ısıtma sistemleri bulunur. Bu çalışmada Immergas için doğrulanmış Türkçe bir kod tablosuna ulaşılamadı.',
-    '- Kodları kullanma kılavuzuna göre yorumlayın; model bilgisini servis talebinize ekleyin.',
-    [], 'immergas'),
 ];
+brandGuides.sort((a, b) => BRAND_SLUGS.indexOf(a.codeSlug || a.slug) - BRAND_SLUGS.indexOf(b.codeSlug || b.slug));

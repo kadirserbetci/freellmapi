@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-arizalari
 cover: kombi-alt-kontrol
 coverAlt: Kombinin alt kısmındaki bağlantıları kontrol eden teknisyen
-services: kombi-tamirati, kombi-teknik-kontrol
+services: kombi-tamirati, kombi-ariza-tespiti
 kb: kombi-arizalari/kombi-devreye-girmiyor, kombi-arizalari/kombi-reset-istiyor, kombi-kullanimi/kombi-basinci-nasil-ayarlanir
 related: kis-ortasinda-kombi-bozulursa, kombi-hata-kodu-dogru-nasil-okunur
 sources: Vaillant ecoTEC intro kullanma ve montaj kılavuzu — arıza giderme bölümü | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; DemirDöküm Nitromix Ioni kullanma kılavuzu — kullanıcı arıza giderme tablosu | https://demirdokum.com.tr/downloads/kullanma-klavuzu-2951233.pdf

@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-arizalari
 cover: kombi-yakin-teknisyen
 coverAlt: Kombiyi yakından inceleyen teknisyen
-services: kombi-teknik-kontrol, kombi-bakimi
+services: kombi-ariza-tespiti, kombi-bakimi
 kb: kombi-arizalari/kombi-ses-yapiyor, kombi-arizalari/kombi-basinc-dusuruyor, kombi-arizalari/kombi-kisa-araliklarla-calisiyor
 related: kombi-servisi-cagirmadan-once-kontrol-listesi, kombi-bakim-ucretini-etkileyen-faktorler
 sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — arıza kodları ve bakım | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; Buderus Logamax plus GB062 montaj ve bakım kılavuzu | https://www.buderus.com/ocsmedia/optimized/full/o346720v52_6720864811.pdf

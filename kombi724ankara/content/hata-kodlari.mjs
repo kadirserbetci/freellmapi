@@ -1,3 +1,4 @@
+import { BRAND_SLUGS } from '../src/content/markalar.mjs';
 // Kombi hata kodları kütüphanesi.
 //
 // KURAL: Yalnızca üreticinin kendi yayımladığı belgeden doğrulanan kodlar listelenir.
@@ -243,8 +244,11 @@ export const brands = [
   // Doğrulanmış resmi Türkçe kaynağı bulunamayan markalar: kod uydurulmaz.
   ...[
     ['eca', 'E.C.A.'], ['viessmann', 'Viessmann'], ['ariston', 'Ariston'], ['protherm', 'Protherm'], ['ferroli', 'Ferroli'],
-    ['airfel', 'Airfel'], ['alarko', 'Alarko'], ['warmhaus', 'Warmhaus'], ['daikin', 'Daikin'], ['immergas', 'Immergas'], ['beko', 'Beko'],
+    ['airfel', 'Airfel'], ['alarko', 'Alarko'],
   ].map(([slug, name]) => ({ slug, name, verified: false, codes: [] })),
 ];
+
+// Sıra merkezi marka listesine göre (src/content/markalar.mjs)
+brands.sort((a, b) => BRAND_SLUGS.indexOf(a.slug) - BRAND_SLUGS.indexOf(b.slug));
 
 export const brandBySlug = Object.fromEntries(brands.map((b) => [b.slug, b]));

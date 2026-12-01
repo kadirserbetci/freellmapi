@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-kullanimi
 cover: akilli-termostat
 coverAlt: Duvara monte dijital oda termostatı
-services: kombi-teknik-kontrol
+services: kombi-ariza-tespiti
 kb: kombi-kullanimi/oda-termostati-nasil-kullanilir, enerji-verimliligi/oda-termostati-tuketimi-nasil-etkiler, kombi-nasil-calisir/kombi-sicakligi-nasil-kontrol-eder
 related: kombi-kullaniminda-sik-yapilan-hatalar, dogal-gaz-faturasi-nasil-okunur
 sources: Vaillant ecoTEC intro montaj kılavuzu — kumanda ve eBUS bağlantıları | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; Buderus Logamax plus GB062 montaj kılavuzu — harici kumanda bağlantıları | https://www.buderus.com/ocsmedia/optimized/full/o346720v52_6720864811.pdf
