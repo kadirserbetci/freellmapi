@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-parcalari
 cover: saha-kontrol
 coverAlt: Ön kapağı açılmış kombide parça kontrolü
-services: kombi-tamirati, kombi-tamirati
+services: kombi-tamirati
 kb: kombi-parcalari/elektronik-ana-kart, kombi-parcalari/sirkulasyon-pompasi, kombi-parcalari/uc-yollu-vana
 related: kombide-en-sik-degisen-parcalar, kombi-tamir-mi-yenisi-mi
 sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — parça değişimi | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; DemirDöküm Nitromix P montaj ve bakım kılavuzu — yedek parça değişimi | https://www.demirdokum.com.tr/downloads/products-1/nitromix-mk-0020309469-02-2557204.pdf

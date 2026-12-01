@@ -7,7 +7,7 @@ updated: 2026-12-01
 category: kombi-arizalari
 cover: kis-apartman
 coverAlt: Kış gecesinde ışıkları yanan apartmanlar
-services: kombi-tamirati, kombi-tamirati
+services: kombi-tamirati
 kb: kombi-arizalari/kombi-donma-korumasina-geciyor, kombi-kullanimi/kombi-donmaya-karsi-nasil-korunur, kombi-arizalari/kombi-petekleri-isitmiyor
 related: kombi-servisi-cagirmadan-once-kontrol-listesi, kis-ortasi-kombi-kontrol-listesi
 sources: Vaillant ecoTEC intro kullanma kılavuzu — donma koruması | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; Baymak Luna Avant 24 FX kullanma kılavuzu — donmaya karşı koruma | https://www.baymak.com.tr/media/4057/baymak-luna-avant-24-fx-yogusmali-kombi-kullanma-kilavuzu.pdf
