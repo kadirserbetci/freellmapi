@@ -11,7 +11,9 @@ import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor } fr
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
 import { diagramParts } from './diagram.mjs';
 import { brandLogo, brandSideCard, brandNameHtml } from './markalar.mjs';
-import { BRANDS } from '../content/markalar.mjs';
+import { BRANDS, brandPath } from '../content/markalar.mjs';
+import { districts } from '../content/districts.mjs';
+import { mahalleler } from '../content/mahalleler.mjs';
 
 const KB = { name: 'Teknik Bilgi Merkezi', path: KB_ROOT };
 const CODES = { name: 'Kombi Hata Kodları', path: CODES_ROOT };
@@ -342,6 +344,12 @@ export function searchIndex(blogPosts, services) {
     ]),
     ...blogPosts.map((p) => ({ t: p.title, d: p.description, u: `/blog/${p.slug}/`, c: 'Blog' })),
     ...services.map((s) => ({ t: s.name, d: s.short, u: `/hizmetler/${s.slug}/`, c: 'Hizmet' })),
+    ...BRANDS.map((b) => ({ t: `${b.name} kombi servisi`, d: `${b.name} kombi bakım, arıza tespiti ve onarımı`, u: brandPath(b.slug), c: 'Marka', k: b.name })),
+    // İlçe kayıtlarında semt ve mahalle adları anahtar kelimedir: “Etlik” araması Keçiören sayfasını bulur
+    ...districts.map((d) => ({
+      t: `${d.name} kombi servisi`, d: d.description, u: `/bolgeler/${d.path}/`, c: 'Hizmet bölgesi',
+      k: [...d.neighborhoods, ...(mahalleler[d.slug]?.gruplar || []).flatMap((g) => g.liste)].join(' '),
+    })),
   ];
 }
 

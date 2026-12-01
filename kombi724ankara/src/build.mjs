@@ -113,7 +113,7 @@ copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
 // statik konum haritası (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
 for (const dir of ['markalar', 'harita']) {
   for (const f of readdirSync(join(SRC, 'assets', dir))) {
-    if (f.endsWith('.json') || (PREVIEW && f.endsWith('-800.webp'))) continue;
+    if (f.endsWith('.json') || (PREVIEW && /-\d+\.webp$/.test(f))) continue; // önizlemede yalnızca büyük sürüm
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
   }
 }
@@ -519,6 +519,10 @@ ${BT.blogCategories.map((c) => `          - { label: ${yq(c.name)}, value: ${c.s
     '',
     '## Hizmet bölgeleri',
     ...districtOrder.map((s) => `- [${districtBySlug[s].name}](${site.url}/bolgeler/${districtBySlug[s].path}/)`),
+    '',
+    '## Hizmet verilen kombi markaları',
+    ...BRANDS.map((b) => `- [${b.name} kombi bakım ve tamiri](${site.url}/markalar/${b.slug}-kombi-servisi/)`),
+    '- Listede olmayan markalar dahil tüm marka kombilere hizmet verilir.',
     '',
     '## Kombi rehberi',
     ...posts.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}/)`),

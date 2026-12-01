@@ -2,7 +2,7 @@
 """Hizmet bölgesi haritası: OpenStreetMap karolarından Ankara'nın 9 ilçesini kapsayan statik harita üretir.
 
 Çıktılar:
-  src/assets/harita/bolge-haritasi.webp    (harita görseli)
+  src/assets/harita/bolge-haritasi.webp    (harita görseli; -600 ve -900 sürümleriyle)
   src/assets/harita/bolge-haritasi.json    (sınırlar ve izdüşüm bilgisi; ilçe pinleri derlemede buna göre yerleştirilir)
 
 Harita verisi © OpenStreetMap katkıda bulunanlar (ODbL). Karo kullanım kuralı gereği bir kez indirilir,
@@ -42,6 +42,10 @@ def main():
     w = 1200
     img = img.resize((w, round(img.height * w / img.width)), Image.LANCZOS)
     img.save(os.path.join(OUT, 'bolge-haritasi.webp'), 'WEBP', quality=76, method=6)
+    # Küçük ekranlar ve ilçe sayfası hero'su için hafif sürümler (srcset)
+    for vw in (600, 900):
+        img.resize((vw, round(img.height * vw / img.width)), Image.LANCZOS).save(
+            os.path.join(OUT, f'bolge-haritasi-{vw}.webp'), 'WEBP', quality=74, method=6)
     meta = {'zoom': Z, 'north': N, 'south': S, 'west': W, 'east': E, 'width': img.width, 'height': img.height,
             'attribution': '© OpenStreetMap katkıda bulunanlar (ODbL)'}
     json.dump(meta, open(os.path.join(OUT, 'bolge-haritasi.json'), 'w'), indent=1)

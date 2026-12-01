@@ -566,7 +566,7 @@ export const serviceAreaMap = ({ active, compact = false } = {}) => {
     : 'Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçeyi ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası';
   return html`<figure class="areamap${act ? ' areamap--focus' : ''}${compact ? ' areamap--compact' : ''}">
   <div class="areamap__map">
-    <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" width="${areaMeta.width}" height="${areaMeta.height}" loading="${compact ? 'eager' : 'lazy'}" decoding="async" alt="${alt}">
+    <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" srcset="/images/harita/bolge-haritasi-600.webp 600w, /images/harita/bolge-haritasi-900.webp 900w, /images/harita/bolge-haritasi.webp 1200w" sizes="${compact ? '(min-width: 900px) 520px, 92vw' : '(min-width: 1200px) 1140px, 94vw'}" width="${areaMeta.width}" height="${areaMeta.height}" ${compact ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">
     <ul class="areamap__pins">
       ${orderedDistricts.map((d) => html`<li class="areamap__pin areamap__pin--${d.slug}${LABEL_LEFT.has(d.slug) ? ' areamap__pin--left' : ''}${d.slug === active ? ' areamap__pin--active' : ''}"><a href="/bolgeler/${d.path}/"${d.slug === active ? ' aria-current="page"' : ''}><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">${d.name}<span class="sr-only"> kombi servisi</span></span></a></li>`)}
       <li class="areamap__pin areamap__pin--${SHOP} areamap__pin--home"><a href="/iletisim/"><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">Merkezimiz</span></a></li>

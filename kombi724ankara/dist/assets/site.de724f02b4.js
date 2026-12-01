@@ -518,31 +518,40 @@
     var header = $('[data-header]');
     if (header) {
       var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
-      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      // İlk değer ilk boyamadan sonra okunur: scrollY okuması açılışta sayfa yerleşimini zorlar
+      requestAnimationFrame(onScroll);
     }
     if (reduce || !('IntersectionObserver' in window)) return;
-    var SEL = '.section__head, .feature, .task, .trust__item, .catcard, .kcard, .post-card, .why__list > li, .why__photo, .step, .codechip, .brandchip, .faq details, .footer__cta, .kb-cat__group, .credits__grid > li, .district-card, .split-list, .feat-post';
-    var vh = window.innerHeight || 800;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('is-in');
-        io.unobserve(e.target);
+    // Görünme animasyonu tarayıcı boşa çıkınca kurulur (açılıştaki uzun görevi böler)
+    var later = window.requestIdleCallback ? function (fn) { window.requestIdleCallback(fn, { timeout: 700 }); } : function (fn) { setTimeout(fn, 150); };
+    later(setupReveal);
+    function setupReveal() {
+      var SEL = '.section__head, .feature, .task, .trust__item, .catcard, .kcard, .post-card, .why__list > li, .why__photo, .step, .codechip, .brandchip, .faq details, .footer__cta, .kb-cat__group, .credits__grid > li, .district-card, .split-list, .feat-post';
+      var vh = window.innerHeight || 800;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      var groups = new Map();
+      // Önce tüm konumlar tek seferde okunur, sonra yazılır: okuma/yazma iç içe olunca her öğede
+      // sayfa düzeni yeniden hesaplanır (uzun görev). İlk ekranda görünen öğelere dokunulmaz.
+      var els = $$(SEL);
+      var tops = els.map(function (el) { return el.getBoundingClientRect().top; });
+      els.forEach(function (el, k) {
+        if (tops[k] < vh * 0.92) return;
+        var parent = el.parentElement, i = groups.get(parent) || 0;
+        groups.set(parent, i + 1);
+        el.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms');
+        el.setAttribute('data-reveal', '');
+        io.observe(el);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    var groups = new Map();
-    $$(SEL).forEach(function (el) {
-      // İlk ekranda görünen öğelere dokunma: sayfa açılışta eksiksiz görünür kalır
-      if (el.getBoundingClientRect().top < vh * 0.92) return;
-      var parent = el.parentElement, i = groups.get(parent) || 0;
-      groups.set(parent, i + 1);
-      el.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms');
-      el.setAttribute('data-reveal', '');
-      io.observe(el);
-    });
+    }
   })();
 
-  // Google Haritalar: düğmeye basılınca yüklenir
   // İlçe sayfası: mahalle arama (Türkçe harf duyarsız)
   $$('[data-mahalle]').forEach(function (box) {
     var input = box.querySelector('[data-mahalle-input]'), empty = box.querySelector('[data-mahalle-empty]');
