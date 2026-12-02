@@ -9,10 +9,11 @@
 // ağ vekili (proxy) tarafından eklenir; betik yalnızca yer tutucu bir değer gönderir. Anahtar
 // hiçbir dosyaya yazılmaz. Site kimliği (gizli değildir) .netlify-onizleme.json dosyasında saklanır.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { noindexYap } from './onizleme-noindex.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -34,33 +35,13 @@ function api(method, path, { json, file, contentType } = {}) {
   return { status, body };
 }
 
-function walk(dir, out = []) {
-  for (const n of readdirSync(dir)) {
-    const p = join(dir, n);
-    if (statSync(p).isDirectory()) walk(p, out); else out.push(p);
-  }
-  return out;
-}
-
 if (!existsSync(join(DIST, 'index.html'))) { console.error('dist/ bulunamadı: önce node src/build.mjs çalıştırın.'); process.exit(1); }
 
 // 1) Kopya + arama motorlarına kapatma
 const work = mkdtempSync(join(arg('--tmp', tmpdir()), 'onizleme-'));
 const site = join(work, 'site');
 cpSync(DIST, site, { recursive: true });
-writeFileSync(join(site, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-const headers = readFileSync(join(site, '_headers'), 'utf8');
-writeFileSync(join(site, '_headers'), `/*\n  X-Robots-Tag: noindex, nofollow\n\n${headers}`);
-let htmlCount = 0;
-for (const f of walk(site)) {
-  if (!f.endsWith('.html')) continue;
-  const s = readFileSync(f, 'utf8');
-  const t = /<meta name="robots"[^>]*>/.test(s)
-    ? s.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
-    : s.replace('<head>', '<head><meta name="robots" content="noindex, nofollow">');
-  if (t !== s) { writeFileSync(f, t); htmlCount++; }
-}
-rmSync(join(site, 'sitemap.xml'), { force: true });
+const htmlCount = noindexYap(site);
 console.log(`Kopya hazır: ${htmlCount} sayfa noindex yapıldı.`);
 
 // 2) Zip

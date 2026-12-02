@@ -1,10 +1,22 @@
 # Netlify yapılandırması
-# Git bağlantılı dağıtımda "Base directory" olarak bu klasörü (kombi724ankara) seçin.
+#
+# GitHub bağlantısı (Project configuration → Build & deploy → Link repository):
+#   Depo:              kadirserbetci/freellmapi
+#   Branch:            claude/happy-einstein-6fz456 (önizleme)
+#   Base directory:    kombi724ankara
+#   Publish directory: kombi724ankara/dist
+#
+# Derleme dış paket kullanmaz; kurulum gerekmez.
+# İkinci adım yalnızca "kombi724ankara-onizleme" projesinde çalışır ve önizlemeyi arama
+# motorlarına kapatır (noindex, robots Disallow, site haritası yok). Canlı sitede hiçbir şey değiştirmez.
 # Komut satırından: netlify deploy --prod --dir dist
 
 [build]
-  command = "node src/build.mjs"
+  command = "node src/build.mjs && node scripts/onizleme-noindex.mjs"
   publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 # Not: Güvenlik başlıkları ve yönlendirmeler dist/_headers ve dist/_redirects dosyalarında
 # üretilir; böylece sürükle-bırak dağıtımlarda da geçerli olur.
