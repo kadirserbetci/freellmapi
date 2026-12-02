@@ -1,0 +1,35 @@
+{
+  "name": "kombi724ankara-medya",
+  "version": "1.0.0",
+  "description": "Kombi 7/24 Ankara: paylaşım görselleri, banner ve tanıtım videoları (sitenin yayınına dahil değildir)",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.548",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "paylasim": "remotion still PaylasimGorseli out/paylasim-test.png"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
