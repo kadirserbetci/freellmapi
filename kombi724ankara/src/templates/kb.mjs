@@ -10,7 +10,7 @@ import { pageHero, HOME } from './pages.mjs';
 import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor } from '../../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
 import { diagramParts } from './diagram.mjs';
-import { brandLogo, brandSideCard, brandNameHtml } from './markalar.mjs';
+import { brandLogo, brandSideCard, brandNameHtml, independentBox, independentNote } from './markalar.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { districts } from '../content/districts.mjs';
 import { mahalleler } from '../content/mahalleler.mjs';
@@ -367,6 +367,7 @@ export function codesHub() {
     lead: 'Ekranda gördüğünüz kodun anlamını markanıza göre bulun. Kodları yalnızca üreticilerin yayımladığı kılavuz ve resmi destek sayfalarından aldık; her tabloda kaynağı ve kapsadığı modelleri belirttik.',
     extra: searchBox({ id: 'kod-ara', placeholder: 'Kodu yazın: F.28, E01, 6A, EA…' }),
   })}
+${independentBox()}
 <div class="wrap section">
   <div class="prose prose--wide">
     <aside class="note note--dikkat"><p class="note__title">Önemli</p><p>Aynı kod, aynı markanın farklı modellerinde farklı anlama gelebilir. Kodun sizin cihazınızdaki anlamı için cihazın kullanma kılavuzunu esas alın. Kod reset sonrası tekrar ediyorsa kombiyi zorlamayın ve servis talebi oluşturun.</p></aside>
@@ -413,6 +414,7 @@ export function codesBrandPage(b) {
     extra: b.verified ? searchBox({ id: 'kod-filtre', scope: 'tablo', placeholder: `${b.name} kodunu yazın` }) : '',
     media: brandSideCard(b.slug),
   })}
+${independentBox()}
 <div class="wrap section">
   ${b.verified ? html`
   <aside class="note note--kaynak"><p class="note__title">Kaynak belgeler</p><ul class="dotlist">${b.sources.map((s) => html`<li><a href="${s.url}" rel="noopener nofollow" target="_blank">${esc(s.title)}</a> — <strong>Kapsam:</strong> ${esc(s.models)}</li>`)}</ul><p>Tablodaki açıklamalar kaynak belgedeki tanımların sadeleştirilmiş Türkçe ifadesidir. Kodun anlamı başka modellerde farklı olabilir.</p></aside>
@@ -422,7 +424,6 @@ export function codesBrandPage(b) {
 </div>
 ${guide ? section({ cls: 'section--alt', title: `${b.name} kombiler hakkında`, headId: 'marka-rehberi', body: html`<p class="section__intro">${esc(guide.description)}</p><p><a class="link-strong" href="${guide.path}">${esc(b.name)} kombi rehberini okuyun${icon('chev-r', 'ico ico--sm')}</a></p>` }) : ''}
 ${section({ title: 'Diğer markalar', headId: 'diger-markalar', body: brandChips() })}
-<p class="wrap brand-note">${esc(BRAND_NOTE)}</p>
 ${finalCta({ waMsg, formHref, title: `${b.name} kombiniz hata mı veriyor?`, text: 'Kodu ve modeli iletin; arızayı yerinde tespit edip işlemden önce bilgi verelim.' })}`;
   return page({
     path,
@@ -439,7 +440,6 @@ ${finalCta({ waMsg, formHref, title: `${b.name} kombiniz hata mı veriyor?`, tex
   });
 }
 
-export const BRAND_NOTE = 'Marka adları cihazları tanımlamak ve bilgilendirmek amacıyla kullanılmıştır. Kombi 7/24 Ankara, adı geçen üreticilerin yetkili servisi veya temsilcisi değildir. Garanti kapsamındaki işlemler için üreticinin yetkili servisine başvurun.';
 
 const unverifiedBrand = (b) => html`<div class="prose prose--wide">
   <h2>Kodun anlamını nasıl öğrenirsiniz?</h2>
@@ -467,15 +467,14 @@ const unverifiedBrand = (b) => html`<div class="prose prose--wide">
 export function brandGuidePage(g) {
   const codes = codeBrands.find((b) => b.slug === g.codeSlug || b.slug === g.slug);
   const { html: bodyHtml, headings } = markdown(g.body || '');
-  const blocks = html`${brandSideCard(g.slug)}${bodyHtml}
+  const blocks = html`${brandSideCard(g.slug)}${independentNote()}${bodyHtml}
   <h2 id="hata-kodlari">${esc(g.name)} hata kodları</h2>
   ${codes?.verified ? html`<p>${esc(g.name)} için ${countCodes(codes)} kodu, üreticinin belgelerindeki model kapsamıyla birlikte listeledik.</p><p><a class="btn btn--navy btn--wrap" href="${CODES_ROOT}${codes.slug}/"><span>${(() => { const L = BRANDS.find((x) => x.slug === codes.slug); return L ? brandNameHtml(L) : esc(g.name); })()} hata kodları tablosu</span>${icon('chev-r', 'ico ico--sm')}</a></p>` : html`<p>${esc(g.name)} için doğrulanmış bir Türkçe kod tablosuna henüz ulaşamadık; bu nedenle kod listesi yayımlamıyoruz. <a href="${CODES_ROOT}${g.slug}/">Kodun nasıl yorumlanacağını anlatan rehber</a> sayfasına bakabilirsiniz.</p>`}
   <h2 id="bakim">Bakım ve kullanım</h2>
   <p>Marka fark etmeksizin kombilerin ısıtma sezonu öncesi yılda bir kez bakımdan geçirilmesi, basıncın düzenli izlenmesi ve yoğuşmalı modellerde yoğuşma giderinin açık tutulması önerilir. Garanti süresi devam eden cihazlarda bakım şartları için garanti belgesine bakılmalıdır.</p>
   <ul class="pill-links"><li><a href="${KB_ROOT}kombi-bakimi/kombi-bakimi-nasil-yapilir/">Kombi bakımı nasıl yapılır?</a></li><li><a href="${KB_ROOT}kombi-kullanimi/kombi-basinci-nasil-ayarlanir/">Basınç nasıl ayarlanır?</a></li><li><a href="${KB_ROOT}kombi-kullanimi/kombi-ekranindaki-semboller/">Ekrandaki semboller</a></li></ul>
   <h2 id="ariza-belirtileri">Sık görülen arıza belirtileri</h2>
-  <ul class="pill-links">${resolve(['kombi-arizalari/kombi-sicak-su-vermiyor', 'kombi-arizalari/kombi-petekleri-isitmiyor', 'kombi-arizalari/kombi-basinc-dusuruyor', 'kombi-arizalari/kombi-atesleme-yapmiyor', 'kombi-arizalari/kombi-ses-yapiyor']).map((a) => html`<li><a href="${a.path}">${esc(a.title)}</a></li>`)}</ul>
-  <aside class="note note--bilgi"><p class="note__title">Bilgi notu</p><p>${esc(BRAND_NOTE)}</p></aside>`;
+  <ul class="pill-links">${resolve(['kombi-arizalari/kombi-sicak-su-vermiyor', 'kombi-arizalari/kombi-petekleri-isitmiyor', 'kombi-arizalari/kombi-basinc-dusuruyor', 'kombi-arizalari/kombi-atesleme-yapmiyor', 'kombi-arizalari/kombi-ses-yapiyor']).map((a) => html`<li><a href="${a.path}">${esc(a.title)}</a></li>`)}</ul>`;
   return articleShell({ ...g, faq: g.faq }, {
     toc: [...headings, { id: 'hata-kodlari', text: 'Hata kodları' }, { id: 'bakim', text: 'Bakım ve kullanım' }, { id: 'ariza-belirtileri', text: 'Arıza belirtileri' }, ...(g.faq?.length ? [{ id: 'sss', text: 'Sık sorulan sorular' }] : [])],
     mainHtml: blocks,

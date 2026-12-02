@@ -84,7 +84,7 @@ if (PREVIEW) {
   const jsName = `site.${hash(js)}.js`;
   write(`assets/${cssName}`, css);
   write(`assets/${jsName}`, js);
-  setAssets({ css: `/assets/${cssName}`, js: `/assets/${jsName}`, fontLatin: `/assets/${fontNames.latin}` });
+  setAssets({ css: `/assets/${cssName}`, js: `/assets/${jsName}`, fontLatin: `/assets/${fontNames.latin}`, fontExt: `/assets/${fontNames.ext}` });
 }
 
 // Görseller
@@ -109,9 +109,9 @@ for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple
 if (existsSync(join(brandDir, 'favicon.ico'))) copy(join(brandDir, 'favicon.ico'), 'favicon.ico');
 if (existsSync(join(brandDir, 'og-kapak.jpg'))) copy(join(brandDir, 'og-kapak.jpg'), 'images/og-kapak.jpg');
 copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
-// Marka logoları (üreticilerin resmî sitelerinden; yalnızca cihaz markasını tanımlamak için) ve
-// statik konum haritası (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
-// Paylaşım kartları (scripts/og-kartlari.mjs) yalnızca canlı derlemede: önizlemede gerekmez, dosya sınırı var
+// Marka logoları (üreticilerin resmî sitelerinden, kurumsal renkleriyle; yalnızca cihaz markasını belirtmek için),
+// statik konum ve bölge haritaları (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
+// Paylaşım kartları (scripts/og-kartlari.mjs) yalnızca canlı derlemede: önizlemede gerekmez, dosya sınırı var.
 for (const dir of PREVIEW ? ['markalar', 'harita'] : ['markalar', 'harita', 'og']) {
   for (const f of readdirSync(join(SRC, 'assets', dir))) {
     if (f.endsWith('.json') || (PREVIEW && /-\d+\.webp$/.test(f))) continue; // önizlemede yalnızca büyük sürüm
@@ -522,6 +522,7 @@ ${BT.blogCategories.map((c) => `          - { label: ${yq(c.name)}, value: ${c.s
     `- Servis talepleri: ${site.hours.label}`,
     `- Online servis kaydı: ${site.url}/servis-kaydi/`,
     `- Google Haritalar: ${site.mapsUrl}`,
+    ...site.social.map((x) => `- ${x.name}: ${x.url}`),
     '',
     '## Hizmetler',
     ...services.map((s) => `- [${s.name}](${site.url}/hizmetler/${s.slug}/): ${s.short}`),

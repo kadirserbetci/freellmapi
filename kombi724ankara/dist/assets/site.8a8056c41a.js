@@ -213,6 +213,8 @@
     d.telefon = formatPhone(d.telefon);
     var f = form.elements.foto;
     d.fotoSayisi = f && f.files ? f.files.length : 0;
+    var pref = form.querySelector('input[name="iletisim"]:checked');
+    d.iletisim = pref ? pref.value : '';
     return d;
   }
 
@@ -232,6 +234,7 @@
       'Tercih edilen zaman: ' + (zaman || 'Fark etmez'),
       'Fotoğraf: ' + (d.fotoSayisi ? d.fotoSayisi + ' adet (sohbete eklenecek)' : '-'),
       'Not: ' + (d.aciklama || '-'),
+      'İletişim tercihi: ' + (d.iletisim || 'Fark etmez'),
     ].join('\n');
   }
   function waUrl(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
@@ -299,6 +302,8 @@
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      // Spam tuzağı: gizli alan doluysa (bot) hiçbir şey gönderilmez
+      if (form.elements.web && form.elements.web.value) return;
       var errors = validate(form);
       showSummary(form, errors);
       if (errors.length) return;
@@ -365,9 +370,15 @@
     });
   });
 
-  // Hızlı talep kartı (ana sayfa): seçimler servis kaydı sayfasına parametre olarak aktarılır
+  // Hızlı talep kartı (ana sayfa): hizmet ve ilçe seçimi WhatsApp mesajına eklenir (JS yoksa genel mesajla açılır)
   $$('[data-quick-form]').forEach(function (qf) {
-    qf.addEventListener('submit', function () { analytics.track('form_cta_click', { link_location: 'hizli-talep' }); });
+    qf.addEventListener('submit', function (e) {
+      var hz = $('[data-quick="hizmet"]', qf), il = $('[data-quick="ilce"]', qf);
+      var text = 'Merhaba, Kombi 7/24 Ankara internet sitesi üzerinden ulaşıyorum.\nHizmet: ' + (hz ? hz.value : '') + (il && il.value ? '\nİlçe: ' + il.value : '') + '\nServis talebi oluşturmak istiyorum.';
+      e.preventDefault();
+      analytics.track('generate_lead', { method: 'whatsapp', form: 'hizli-talep' });
+      var url = waUrl(text); var w = window.open(url, '_blank', 'noopener'); if (!w) window.location.href = url;
+    });
   });
 
   // Ana sayfadaki form bölümü görünür olduğunda bir kez "form_open" (görüntüleme) olayı
@@ -486,7 +497,7 @@
       var q = input.value.trim();
       if (q.length < 2) { close(); return; }
       loadIndex(link).then(function (list) {
-        current = searchList(scope === 'blog' ? list.filter(function (it) { return it.c === 'Blog'; }) : list, q, 8);
+        current = searchList(scope === 'blog' ? list.filter(function (it) { return it.c === 'Blog'; }) : scope === 'kod' ? list.filter(function (it) { return it.c.indexOf('Hata kod') === 0 || it.c === 'Marka'; }) : list, q, 8);
         box.innerHTML = current.length ? current.map(itemHtml).join('') : '<p class="search__empty">Sonuç bulunamadı. Enter ile tüm sonuçları görebilirsiniz.</p>';
         $$('a', box).forEach(function (a, i) { a.setAttribute('role', 'option'); a.id = box.id + '-' + i; });
         box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true');
@@ -527,8 +538,7 @@
     var later = window.requestIdleCallback ? function (fn) { window.requestIdleCallback(fn, { timeout: 700 }); } : function (fn) { setTimeout(fn, 150); };
     later(setupReveal);
     function setupReveal() {
-      var SEL = '.section__head, .feature, .task, .trust__item, .catcard, .kcard, .post-card, .why__list > li, .why__photo, .step, .codechip, .brandchip, .faq details, .footer__cta, .kb-cat__group, .credits__grid > li, .district-card, .split-list, .feat-post';
-      var vh = window.innerHeight || 800;
+      var SEL = '.section__head, .feature, .task, .trust__item, .catcard, .kcard, .post-card, .why__list > li, .why__photo, .step, .codechip, .brandchip, .faq details, .footer__cta, .kb-cat__group, .credits__grid > li, .district-card, .split-list, .feat-post, .route, .price__factors > li, .mosaic__grid > li, .logocard, .codefind__inner, .process__step';
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
@@ -537,18 +547,21 @@
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
       var groups = new Map();
-      // Önce tüm konumlar tek seferde okunur, sonra yazılır: okuma/yazma iç içe olunca her öğede
-      // sayfa düzeni yeniden hesaplanır (uzun görev). İlk ekranda görünen öğelere dokunulmaz.
-      var els = $$(SEL);
-      var tops = els.map(function (el) { return el.getBoundingClientRect().top; });
-      els.forEach(function (el, k) {
-        if (tops[k] < vh * 0.92) return;
-        var parent = el.parentElement, i = groups.get(parent) || 0;
-        groups.set(parent, i + 1);
-        el.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms');
-        el.setAttribute('data-reveal', '');
-        io.observe(el);
+      // Konumlar JS'te tek tek okunmaz (sayfa büyüdükçe uzun görev oluşturur); ilk gözlemci
+      // turu hangi öğelerin ekranda olduğunu tarayıcının kendi hesabıyla bildirir.
+      // İlk ekranda görünen ve yukarıda kalan öğelere dokunulmaz.
+      var first = new IntersectionObserver(function (entries) {
+        first.disconnect();
+        entries.forEach(function (e) {
+          if (e.isIntersecting || e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.height : 800) * 0.92) return;
+          var el = e.target, parent = el.parentElement, i = groups.get(parent) || 0;
+          groups.set(parent, i + 1);
+          el.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms');
+          el.setAttribute('data-reveal', '');
+          io.observe(el);
+        });
       });
+      $$(SEL).forEach(function (el) { first.observe(el); });
     }
   })();
 
@@ -618,6 +631,39 @@
       requestAnimationFrame(step);
     }, { threshold: 0.4 });
     io.observe(list);
+  })();
+
+  // Hizmet süreci: kaydırdıkça adımlar arasındaki çizgi turuncuya dolar, adımlar sırayla yanar.
+  // JS yoksa veya hareket azaltılmışsa çizgi dolu ve tüm adımlar görünür kalır.
+  (function processLine() {
+    var wrap = $('[data-process]');
+    if (!wrap) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var fill = $('.process__fill', wrap), steps = $$('.process__step', wrap), best = 0, ticking = false;
+    wrap.classList.add('is-js');
+    var paint = function (p) {
+      if (fill) fill.style.setProperty('--p', p.toFixed(3));
+      var lit = p <= 0.02 ? 0 : Math.min(steps.length, Math.floor(p * (steps.length - 1) + 1.0001));
+      steps.forEach(function (st, i) { st.classList.toggle('is-lit', i < lit); });
+    };
+    var update = function () {
+      ticking = false;
+      var r = wrap.getBoundingClientRect(), vh = window.innerHeight || 800;
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
+      if (p <= best) return;
+      best = p; paint(p);
+      if (p >= 1) window.removeEventListener('scroll', onScroll);
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    // Bölüm ekrana yaklaşınca dinlemeye başlanır; açılışta konum okunmaz
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      near.disconnect();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      requestAnimationFrame(update);
+    }, { rootMargin: '0px 0px 25% 0px' });
+    paint(0);
+    near.observe(wrap);
   })();
 
   // Uzun yazılarda okuma ilerleme çubuğu (blog ve bilgi merkezi)

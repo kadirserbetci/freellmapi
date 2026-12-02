@@ -8,7 +8,7 @@ import { topbar, header, footer, actionBar, consentBanner } from './components.m
 
 export const abs = (p) => site.url + p;
 
-export const assets = { css: '/assets/site.css', js: '/assets/site.js', fontLatin: '/assets/archivo-tr-latin.woff2' };
+export const assets = { css: '/assets/site.css', js: '/assets/site.js', fontLatin: '/assets/archivo-tr-latin.woff2', fontExt: '/assets/archivo-tr-ext.woff2' };
 export const setAssets = (a) => Object.assign(assets, a);
 
 export const businessId = `${site.url}/#business`;
@@ -134,6 +134,7 @@ export function page({
 <meta name="format-detection" content="telephone=no">
 ${site.verification.google ? html`<meta name="google-site-verification" content="${esc(site.verification.google)}">` : ''}
 <link rel="preload" href="${assets.fontLatin}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${assets.fontExt}" as="font" type="font/woff2" crossorigin>
 ${preload}
 <link rel="stylesheet" href="${assets.css}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">

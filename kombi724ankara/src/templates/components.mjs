@@ -191,10 +191,10 @@ export const section = ({ id, cls = '', title, intro, body, headingLevel = 2, he
 
 export const trustStrip = () => {
   const items = [
-    ['pin', 'Ankara’nın 9 ilçesi', 'Keçiören merkezli; Çankaya’dan Gölbaşı’na'],
+    ['pin', 'Ankara’nın 9 ilçesi', ''],
     ['clock', '7/24 servis talebi', ''],
-    ['shield', 'Önce bilgi, sonra işlem', 'Ücret paylaşılır, onayınız alınır'],
-    ['gear', 'Tüm marka kombiler', 'Profesyonel teknik servis hizmeti'],
+    ['shield', 'Önce bilgi, sonra işlem', 'Ücret Paylaşılır, Onayınız Alınır'],
+    ['gear', 'Tüm marka kombiler', 'Profesyonel Servis Hizmeti'],
   ];
   return html`<section class="trust" aria-label="Çalışma ilkelerimiz">
   <div class="wrap"><ul class="trust__list">
@@ -217,13 +217,14 @@ export const img = (name, alt, opts = {}) => {
   return picture(name, alt, { widths: m.widths, w: m.w, h: m.h, ...opts });
 };
 
-export const featureCard = (s, { headingLevel = 3 } = {}) => html`<article class="feature">
+export const featureCard = (s, { headingLevel = 3, does } = {}) => html`<article class="feature${does ? ' feature--does' : ''}">
   <a class="feature__media" href="/hizmetler/${s.slug}/" tabindex="-1" aria-hidden="true">${img(s.image, s.imageAlt, {
     sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw',
   })}</a>
   <div class="feature__body">
     <h${headingLevel} class="feature__title"><a href="/hizmetler/${s.slug}/">${s.name}</a></h${headingLevel}>
     <p>${s.short}</p>
+    ${does ? html`<ul class="feature__does" aria-label="Neler yapılır">${does.map((d) => html`<li>${icon('check', 'ico ico--sm')}<span>${d}</span></li>`)}</ul>` : ''}
     <p class="feature__links">
       <a class="link-strong" href="/hizmetler/${s.slug}/">DETAYLARI İNCELE${icon('chev-r', 'ico ico--sm')}</a>
       <a class="link-quiet" href="/servis-kaydi/?hizmet=${encodeURIComponent(s.formValue)}" data-track="form_cta_click" data-loc="kart-${s.slug}">SERVİS KAYDI OLUŞTUR</a>
@@ -256,14 +257,14 @@ export const chipLinks = (items) => html`<ul class="chips">${items.map((i) => ht
 
 export const processSteps = () => {
   const steps = [
-    ['Servis talebinizi oluşturun', 'Formu doldurun, arayın ya da WhatsApp’tan yazın. Markayı, belirtiyi ve varsa hata kodunu iletin.'],
-    ['Sizinle iletişime geçelim', 'Talebinizi inceleyip seçtiğiniz yoldan size dönüş yaparız; ziyaret zamanını birlikte belirleriz.'],
-    ['Sorun yerinde değerlendirilsin', 'Kombi çalıştırılarak kontrol edilir. Arızanın nedeni ve yapılacak işlem size anlatılır.'],
-    ['Onayınızla işlem yapılsın', 'Ücret bilgisi işlemden önce paylaşılır. Onay sonrası onarım yapılır, kombi test edilerek teslim edilir.'],
+    ['form', 'Talep', 'Arayın, WhatsApp’tan yazın ya da online servis kaydı oluşturun. Markayı, belirtiyi ve varsa hata kodunu iletin.'],
+    ['phone', 'Ön bilgi ve randevu', 'Talebinizi inceleyip size dönüş yaparız; olası nedenleri anlatır, ziyaret zamanını birlikte belirleriz.'],
+    ['gauge', 'Yerinde teşhis ve ücret onayı', 'Kombi çalıştırılarak kontrol edilir. Arızanın nedeni, yapılacak işlem ve ücret işlemden önce size bildirilir.'],
+    ['check', 'İşlem, test ve teslim', 'Onayınızla işlem yapılır; kombi ısıtma ve sıcak su modlarında test edilerek teslim edilir.'],
   ];
-  return html`<ol class="process">
-  ${steps.map(([t, d], i) => html`<li class="process__step"><span class="process__num" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`)}
-</ol>`;
+  return html`<div class="process-wrap" data-process><span class="process__line" aria-hidden="true"><span class="process__fill"></span></span><ol class="process">
+  ${steps.map(([ic, t, d], i) => html`<li class="process__step"><span class="process__num" aria-hidden="true">${icon(ic, 'ico')}<b>${i + 1}</b></span><h3><span class="sr-only">${i + 1}. adım: </span>${t}</h3><p>${d}</p></li>`)}
+</ol></div>`;
 };
 
 export const districtGrid = ({ headingLevel = 3 } = {}) => html`<ul class="districts">
@@ -436,6 +437,17 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
         <label for="${id}-aciklama">Eklemek İstedikleriniz <small>(opsiyonel)</small></label>
         <textarea id="${id}-aciklama" name="aciklama" rows="3" maxlength="1000" placeholder="Varsa ek detay yazabilirsiniz (ekrandaki hata kodu, ne zaman başladığı vb.)"></textarea>
       </div>
+      <fieldset class="field field--full choice">
+        <legend>İletişim Tercihi</legend>
+        <div class="choice__row">
+          <label class="choice__opt"><input type="radio" name="iletisim" value="Telefonla aranmak istiyorum" checked><span>${icon('phone', 'ico ico--sm')}Telefonla arayın</span></label>
+          <label class="choice__opt"><input type="radio" name="iletisim" value="WhatsApp’tan yazılmasını istiyorum"><span>${icon('whatsapp', 'ico ico--sm')}WhatsApp’tan yazın</span></label>
+        </div>
+      </fieldset>
+      <div class="hp" aria-hidden="true">
+        <label for="${id}-web">Bu alanı boş bırakın</label>
+        <input id="${id}-web" name="web" type="text" tabindex="-1" autocomplete="off">
+      </div>
       <div class="field field--full">
         <label class="check">
           <input id="${id}-kvkk" name="kvkk" type="checkbox" required aria-describedby="${id}-kvkk-err">
@@ -462,6 +474,14 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
 
 // ---------------------------------------------------------------------------
 // Footer
+// Sosyal medya hesapları (config: site.social). Liste boşsa hiçbir şey basılmaz.
+export const socialLinks = ({ cls = 'social', loc = '', withHandle = false } = {}) =>
+  site.social.length
+    ? html`<ul class="social ${cls}" aria-label="Sosyal medya hesaplarımız">${site.social.map(
+        (s) => html`<li><a class="social__link" href="${s.url}" target="_blank" rel="noopener me" data-track="social_click" data-loc="${loc}" data-net="${s.name.toLowerCase()}">${icon(s.icon)}<span>${s.name}${withHandle && s.handle ? html`<small>${s.handle}</small>` : ''}</span></a></li>`
+      )}</ul>`
+    : '';
+
 export const footer = () => {
   const y = new Date().getFullYear();
   // Telefonda sütunlar açılır-kapanır başlık olur (site.js kapatır); JS yoksa ve geniş ekranda hepsi açık kalır
@@ -494,6 +514,7 @@ export const footer = () => {
         <li>${icon('pin')}<a href="${site.mapsUrl}" target="_blank" rel="noopener">${site.address.street}, ${site.address.district} / ${site.address.city}</a></li>
         <li>${icon('clock')}<span>Servis talepleri: ${site.hours.label}</span></li>
       </ul>
+      ${socialLinks({ cls: 'footer__social', loc: 'footer' })}
     </div>
     ${col('Hizmetler', [...byGroup('ana').map((s) => [`/hizmetler/${s.slug}/`, s.name]), ['/hizmetler/', 'Tüm hizmetler'], ['/servis-kaydi/', 'Servis kaydı oluştur']])}
     ${col('Teknik Bilgi Merkezi', KB_MENU.map(([href, text]) => [href, text]))}
@@ -515,7 +536,7 @@ export const footer = () => {
       <li><a href="/kullanim-sartlari/">Kullanım Şartları</a></li>
     </ul>
     <p>© ${y} Kombi 7/24 Ankara. Tüm hakları saklıdır.</p>
-    <p class="footer__note">Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir. Sitede geçen marka adları yalnızca cihazları tanımlamak amacıyla kullanılır; Kombi 7/24 Ankara bu markaların yetkili servisi değildir.</p>
+    <p class="footer__note">${site.independentNotice}</p>
   </div>
 </footer>`;
 };
@@ -561,14 +582,15 @@ export const areaMapCss = () =>
   [...orderedDistricts.map((d) => [d.slug, areaPos(d.geo)]), [SHOP, areaPos([site.geo.lat, site.geo.lng])]]
     .map(([k, p]) => `.areamap__pin--${k}{left:${p.x}%;top:${p.y}%}`).join('');
 
-export const serviceAreaMap = ({ active, compact = false } = {}) => {
+// eager: harita ilk ekrandaysa (ilçe sayfası kapağı) yüksek öncelikle yüklenir; diğer yerlerde tembel yüklenir.
+export const serviceAreaMap = ({ active, compact = false, eager = false } = {}) => {
   const act = orderedDistricts.find((d) => d.slug === active);
   const alt = act
     ? `${act.name} ilçesinin Ankara’daki konumunu ve Kombi 7/24 Ankara’nın Keçiören Osmangazi’deki merkezini gösteren harita`
     : 'Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçeyi ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası';
   return html`<figure class="areamap${act ? ' areamap--focus' : ''}${compact ? ' areamap--compact' : ''}">
   <div class="areamap__map">
-    <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" srcset="/images/harita/bolge-haritasi-600.webp 600w, /images/harita/bolge-haritasi-900.webp 900w, /images/harita/bolge-haritasi.webp 1200w" sizes="${compact ? '(min-width: 900px) 520px, 92vw' : '(min-width: 1200px) 1140px, 94vw'}" width="${areaMeta.width}" height="${areaMeta.height}" ${compact ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">
+    <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" srcset="/images/harita/bolge-haritasi-600.webp 600w, /images/harita/bolge-haritasi-900.webp 900w, /images/harita/bolge-haritasi.webp 1200w" sizes="${compact ? '(min-width: 900px) 520px, 92vw' : '(min-width: 1200px) 1140px, 94vw'}" width="${areaMeta.width}" height="${areaMeta.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">
     <ul class="areamap__pins">
       ${orderedDistricts.map((d) => html`<li class="areamap__pin areamap__pin--${d.slug}${LABEL_LEFT.has(d.slug) ? ' areamap__pin--left' : ''}${d.slug === active ? ' areamap__pin--active' : ''}"><a href="/bolgeler/${d.path}/"${d.slug === active ? ' aria-current="page"' : ''}><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">${d.name}<span class="sr-only"> kombi servisi</span></span></a></li>`)}
       <li class="areamap__pin areamap__pin--${SHOP} areamap__pin--home"><a href="/iletisim/"><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">Merkezimiz</span></a></li>

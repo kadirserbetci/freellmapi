@@ -10,6 +10,9 @@ const DIST = join(ROOT, 'dist');
 const SITE = 'https://kombi724ankara.com';
 const PHONE = 'tel:+905357212190';
 const WA = '905357212190';
+const { site: CFG } = await import('../src/config.mjs');
+const NOTICE = CFG.independentNotice;
+const SOCIAL = CFG.social;
 
 const errors = [];
 const warn = [];
@@ -116,6 +119,19 @@ for (const [path, h] of pages) {
     if (!ok) fail(path, `doğrulanmamış yetki ifadesi olabilir: “${m[0].trim().slice(0, 140)}”`);
   }
   if (/lorem ipsum|TODO|undefined|\[object Object\]|NaN/.test(text)) fail(path, 'şablon artığı metin (undefined/NaN/TODO)');
+  // Brif: bağımsız servis bildirimi birebir, sosyal medya alt bilgide, marka logolarında alt metin
+  // Logo kullanılan her sayfada bağımsız servis bildirimi de olmalı (alt bilgide zaten var; yukarıda denetlenir)
+  for (const m of h.matchAll(/<img class="brandlogo"[^>]*>/g)) if (!/alt="[^"]+ logosu"/.test(m[0])) fail(path, 'marka logosunda alt metin eksik');
+  if (/<footer class="site-footer"/.test(h)) {
+    const foot = h.slice(h.indexOf('<footer'));
+    if (!foot.includes(NOTICE)) fail(path, 'alt bilgide bağımsız servis bildirimi (birebir) yok');
+    for (const s of SOCIAL) if (!foot.includes(`href="${s.url}"`)) fail(path, `alt bilgide sosyal bağlantı yok: ${s.name}`);
+  }
+  if (/^\/(markalar\/[a-z]+-kombi-servisi|kombi-hata-kodlari(\/[a-z]+)?|kombi-teknik-bilgi-merkezi\/kombi-markalari\/[a-z]+)\/$/.test(path)) {
+    const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+    if (!/<aside class="indep"/.test(main) || !main.includes(NOTICE)) fail(path, 'marka/hata kodu sayfasında üstte bağımsız servis bildirimi yok');
+  }
+  for (const w of ['yetkili bayi', 'resmi servis', 'resmî servis', 'orijinal servis', 'marka servisi']) if (lower.includes(w)) fail(path, `yasak ifade: ${w}`);
   if (noindex && !['/404.html', '/kombi-teknik-bilgi-merkezi/arama/'].includes(path)) warn.push(`${path}: noindex`);
 }
 

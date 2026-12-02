@@ -155,7 +155,7 @@ try {
     const expected = [
       'Yeni Servis Talebi', 'Ad Soyad: Ayşe Yılmaz', 'Telefon: 0532 111 22 33', 'İlçe: Keçiören', 'Mahalle: Osmangazi', 'Adres: Örnek Sokak No: 5 Daire: 3',
       'Marka: Vaillant', 'Model: ecoTEC intro 24', 'Talep: Kombi basıncı düşüyor', 'Tercih edilen zaman: 15.01.2030, 08:00–12:00',
-      'Fotoğraf: 2 adet (sohbete eklenecek)', 'Not: Ekranda F.22 görünüyor.',
+      'Fotoğraf: 2 adet (sohbete eklenecek)', 'Not: Ekranda F.22 görünüyor.', 'İletişim tercihi: Telefonla aranmak istiyorum',
     ].join('\n');
     assert.equal(msg, expected);
     assert.equal(await page.isVisible('[data-done]'), true);
@@ -168,15 +168,14 @@ try {
     ok('form: ?hizmet= ve ?konu= parametreleri talep türünü ve notu doldurur');
 
     await page.goto(BASE + '/');
-    await page.selectOption('[data-quick-form] [name=hizmet]', 'Kombi Revizyonu');
-    await page.selectOption('[data-quick-form] [name=ilce]', 'Mamak');
-    await page.fill('[data-quick-form] [name=telefon]', '05321112233');
-    await Promise.all([page.waitForNavigation(), page.click('[data-quick-form] button[type=submit]')]);
-    assert.match(page.url(), /\/servis-kaydi\/\?hizmet=/);
-    assert.equal(await page.$eval(`${f} [name=ariza]`, (e) => e.value), 'Kombi Revizyonu');
-    assert.equal(await page.$eval(`${f} [name=ilce]`, (e) => e.value), 'Mamak');
-    assert.equal(await page.$eval(`${f} [name=telefon]`, (e) => e.value), '05321112233');
-    ok('ana sayfa hızlı talep kartı: seçimler servis kaydı formuna aktarılır');
+    await page.evaluate(() => { window.__opened = []; });
+    await page.selectOption('[data-quick-form] [data-quick=hizmet]', 'Kombi Revizyonu');
+    await page.selectOption('[data-quick-form] [data-quick=ilce]', 'Mamak');
+    await page.click('[data-quick-form] button[type=submit]');
+    const qm = new URL((await page.evaluate(() => window.__opened))[0]);
+    assert.equal(qm.origin + qm.pathname, `https://wa.me/${WA}`);
+    assert.match(qm.searchParams.get('text'), /Hizmet: Kombi Revizyonu\nİlçe: Mamak/);
+    ok('ana sayfa hızlı talep kartı: hizmet ve ilçe seçimi WhatsApp mesajına eklenir');
 
     await page.goto(BASE + '/iletisim/');
     await page.evaluate(() => { window.__opened = []; });

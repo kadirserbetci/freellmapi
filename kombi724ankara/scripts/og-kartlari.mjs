@@ -2,7 +2,7 @@
 // Paylaşım (WhatsApp, Facebook, X) önizleme kartları: 1200×630 JPG.
 // Üretilenler (src/assets/og/):
 //   blog-<slug>.jpg   kendi fotoğrafı olmayan blog yazıları (özgün kapak tasarımı)
-//   marka-<slug>.jpg  marka sayfaları (marka logosu + başlık)
+//   marka-<slug>.jpg  marka sayfaları (baş harf rozeti + düz marka adı; üretici logosu kullanılmaz)
 //   ilce-<slug>.jpg   ilçe sayfaları (hizmet bölgesi haritası, ilçe vurgulu)
 // Playwright ile yerelde çalıştırılır; çıktılar depoya kaydedilir (Netlify derlemesi Playwright gerektirmez).
 // Yeni marka, ilçe veya özgün kapaklı blog yazısı eklenince yeniden çalıştırın: node scripts/og-kartlari.mjs
@@ -59,16 +59,9 @@ for (const f of readdirSync(blogDir).filter((x) => x.endsWith('.md'))) {
   cards.push({ file: `blog-${slug}.jpg`, html: shell(`<div class="c">${svg}</div>`, '.c,.c svg{width:1200px;height:630px;display:block}') });
 }
 
-// Piksel tabanlı (PNG) logolar en fazla 2 kat büyütülür; bulanıklaşmasın
-const rasterSize = (b) => {
-  if (b.logo.file.endsWith('.svg')) return '';
-  const k = Math.min(2, 330 / b.logo.w, 150 / b.logo.h);
-  return ` class="px" width="${Math.round(b.logo.w * k)}" height="${Math.round(b.logo.h * k)}"`;
-};
-
 // 2) Marka sayfaları
 for (const b of BRANDS) {
-  const logo = dataUrl(join(ROOT, 'src/assets/markalar', b.logo.file), b.logo.file.endsWith('.svg') ? 'image/svg+xml' : 'image/png');
+  const initial = b.name.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, '').charAt(0).toLocaleUpperCase('tr');
   const name = FOREIGN.has(b.slug) ? `<span lang="en">${esc(b.name)}</span>` : esc(b.name);
   cards.push({
     file: `marka-${b.slug}.jpg`,
@@ -77,8 +70,8 @@ for (const b of BRANDS) {
   <h1>${name} kombi<br>bakım ve tamiri</h1>
   <p class="s">Ankara · Profesyonel teknik servis</p>
   <p class="t">${esc(site.phone.display)}</p>
-  <p class="n">Yetkili servis değildir. Marka adı ve logosu cihazı tanımlamak için kullanılır.</p></div>
-<div class="r"><div class="card"><img src="${logo}" alt=""${rasterSize(b)}></div></div>`, `
+  <p class="n">Bağımsız kombi teknik servisi; ${name} yetkili servisi değildir. Marka adı yalnızca hizmet verilen cihazı belirtir.</p></div>
+<div class="r"><div class="card"><span class="mono">${initial}</span><span class="bn">${name}</span></div></div>`, `
 .g{position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(210,64,28,.10),transparent 45%),repeating-linear-gradient(0deg,#e6ecf2 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#e6ecf2 0 1px,transparent 1px 40px)}
 .l{position:absolute;left:64px;top:52px;width:600px;height:530px;display:flex;flex-direction:column;align-items:flex-start}
 .site{height:58px;display:block;margin-bottom:44px}
@@ -87,9 +80,9 @@ h1{font-size:54px;line-height:1.02;font-weight:800;font-stretch:112%;text-transf
 .t{margin-top:18px;display:inline-block;padding:10px 20px;border-radius:12px;background:#d2401c;color:#fff;font-size:28px;font-weight:800;letter-spacing:.5px}
 .n{margin-top:auto;width:560px;font-size:17px;color:#6b7a90}
 .r{position:absolute;right:64px;top:115px;width:420px;height:400px;display:grid;place-items:center}
-.card{width:420px;height:300px;border-radius:28px;background:#fff;border:1px solid #d5dde7;box-shadow:0 30px 60px rgba(11,37,69,.14);display:grid;place-items:center;padding:40px}
-.card img{width:330px;height:150px;object-fit:contain;display:block}
-.card img.px{width:auto;height:auto}`),
+.card{width:420px;height:340px;border-radius:28px;background:#fff;border:1px solid #d5dde7;box-shadow:0 30px 60px rgba(11,37,69,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:40px}
+.mono{width:150px;height:150px;border-radius:32px;background:#0b2545;color:#fff;display:grid;place-items:center;font-size:96px;font-weight:800;font-stretch:112%;line-height:1;box-shadow:inset 0 -10px 0 #d2401c}
+.bn{font-size:40px;font-weight:800;font-stretch:112%;color:#0b2545;letter-spacing:-.3px}`),
   });
 }
 

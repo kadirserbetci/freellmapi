@@ -1,6 +1,6 @@
 import { BRAND_SLUGS } from '../src/content/markalar.mjs';
 // Kombi marka rehberleri. Marka adları yalnızca cihazları tanımlamak ve bilgilendirmek amacıyla kullanılır.
-// Kombi 7/24 Ankara bu markaların yetkili servisi veya temsilcisi değildir. Logolar yalnızca marka sayfalarında, markayı tanımlamak için kullanılır.
+// Kombi 7/24 Ankara bu markaların yetkili servisi veya temsilcisi değildir. Logolar yalnızca hizmet verilen cihazın markasını belirtmek için kullanılır.
 // Model adları yalnızca incelenen üretici belgelerinde geçtiği şekilde anılır; ürün gamı zamanla değişebilir.
 
 const IDENTIFY = `## Kombinizin modelini nasıl bulursunuz?

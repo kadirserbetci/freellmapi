@@ -45,8 +45,28 @@ export const site = {
   // Mevcut sitedeki şemada yer alan ödeme yöntemleri.
   paymentAccepted: 'Nakit, Kredi Kartı, Havale',
 
-  // Gerçek sosyal medya hesabı bilgisi yok; eklenirse footer'da gösterilir.
-  social: [],
+  // İşletmenin sosyal medya hesapları. Alt bilgide, iletişim sayfasında ve şemada (sameAs) görünür.
+  // TikTok eklemek için: { name: 'TikTok', handle: '@…', url: 'https://www.tiktok.com/@…', icon: 'tiktok' }
+  social: [
+    { name: 'Instagram', handle: '@kombi724ankara', url: 'https://www.instagram.com/kombi724ankara/', icon: 'instagram' },
+    { name: 'Facebook', handle: 'Kombi 7/24 Ankara', url: 'https://www.facebook.com/profile.php?id=61596321075640', icon: 'facebook' },
+  ],
+
+  // Bağımsız servis bildirimi (brif 4.3): metin birebir korunur. Her sayfanın alt bilgisinde,
+  // marka ve hata kodu sayfalarının üst kısmında gösterilir.
+  independentNotice:
+    'Kombi 7/24 Ankara bağımsız bir kombi teknik servisidir; adı geçen markaların yetkili servisi değildir. Marka adları yalnızca hizmet verdiğimiz cihazları belirtmek için kullanılır. Garanti süresi devam eden cihazlarda garanti şartlarınızı kontrol edin.',
+
+  // Ana sayfa kapağındaki vaat cümlesi. Doğrulanabilir çalışma ilkelerine dayanır (abartı yok).
+  // Değiştirmek için alternatiflerden birini buraya taşıyın.
+  // İşletme sahibinin seçtiği vaat cümlesi (birebir).
+  heroPromise: 'Ankara genelinde tüm marka ve model kombilerde; profesyonel teknik uzmanlık, güvenilir işçilik ve koşulsuz müşteri memnuniyeti anlayışıyla, her aşamada şeffaf ve çözüm odaklı servis hizmeti sunuyoruz.',
+  heroPromiseAlternatives: [
+    'Arızayı yerinde bulur, ücreti işlemden önce söyler, kombinizi test ederek teslim ederiz.',
+    'Önce arızayı bulur, ücreti söyler, onayınızla onarırız.',
+    'Kombinize evinizde bakar, ne yapılacağını ve ücretini önceden açıklarız.',
+    'Teşhis, ücret bilgisi, onarım ve test: her adım sizin onayınızla.',
+  ],
 
   // Ölçüm ve doğrulama — gerçek değerler işletmeden gelmeden boş kalır.
   analytics: {
@@ -72,7 +92,8 @@ export const districtOrder = [
   'cankaya', 'kecioren', 'yenimahalle', 'etimesgut', 'mamak', 'sincan', 'altindag', 'pursaklar', 'golbasi',
 ];
 
+// Hizmet verilen markalar (asıl liste: src/content/markalar.mjs). Beko, İmmergas, Daikin ve Warmhaus listede yer almaz.
 export const brands = [
   'DemirDöküm', 'Vaillant', 'Baymak', 'Bosch', 'Buderus', 'E.C.A.', 'Viessmann', 'Ariston',
-  'Airfel', 'Protherm', 'Ferroli', 'Alarko', 'Daikin',
+  'Airfel', 'Protherm', 'Ferroli', 'Alarko',
 ];

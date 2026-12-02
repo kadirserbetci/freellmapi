@@ -1,7 +1,7 @@
 // Sitenin tek merkezi marka listesi: servis kayıt formu, hata kodları, marka rehberleri ve çipler buradan beslenir.
 // Bir marka eklenip çıkarıldığında yalnızca bu liste güncellenir.
-// Logolar src/assets/markalar/ altındadır: üreticilerin resmî internet sitelerinden alınmıştır (Bosch: Wikimedia Commons).
-// Logolar yalnızca cihazın markasını tanımlamak için kullanılır; Kombi 7/24 Ankara bu markaların yetkili servisi değildir.
+// Logolar src/assets/markalar/ altındadır: üreticilerin resmî internet sitelerinden, kendi kurumsal renkleriyle alınmıştır (Bosch: Wikimedia Commons).
+// Logolar yalnızca hizmet verilen cihazın markasını belirtmek için kullanılır; Kombi 7/24 Ankara bağımsız bir kombi teknik servisidir, bu markaların yetkili servisi değildir.
 export const BRANDS = [
   { slug: 'vaillant', name: 'Vaillant', logo: { file: 'vaillant.svg', w: 136, h: 36 } },
   { slug: 'demirdokum', name: 'DemirDöküm', logo: { file: 'demirdokum.png', w: 480, h: 84 } },

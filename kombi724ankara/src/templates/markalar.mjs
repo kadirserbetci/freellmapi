@@ -1,8 +1,10 @@
 // Marka sayfaları: /markalar/ (logo duvarı) ve /markalar/<marka>-kombi-servisi/.
-// Logolar yalnızca cihazın markasını tanımlamak için kullanılır; her sayfada yetkili servis olmadığımız açıkça yazılır.
+// Logolar üreticilerin kurumsal renkleriyle, yalnızca hizmet verilen cihazın markasını belirtmek için kullanılır;
+// her sayfada bağımsız servis bildirimi yer alır (yetkili servis izlenimi verilmez).
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { services } from '../content/services.mjs';
 import { districts } from '../content/districts.mjs';
+import { site } from '../config.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
@@ -23,8 +25,18 @@ const FOREIGN = new Set(['vaillant', 'bosch', 'buderus', 'viessmann', 'ariston',
 /** Büyük harfe çevrilen düğmelerde yabancı marka adı Türkçe kurala göre “VİESSMANN” olmasın */
 export const brandNameHtml = (b) => (FOREIGN.has(b.slug) ? html`<span lang="en">${esc(b.name)}</span>` : esc(b.name));
 
-export const DISCLAIMER = 'Marka adları ve logoları yalnızca cihazın markasını tanımlamak için kullanılır. Kombi 7/24 Ankara bu üreticilerin yetkili servisi değildir; garanti kapsamındaki işlemler için üreticinin yetkili servisine başvurun.';
+/** Bağımsız servis bildirimi (metin config'te, birebir) */
+export const DISCLAIMER = site.independentNotice;
 
+/** Marka sayfası ve hata kodu sayfalarının üstünde okunur bildirim kutusu */
+export const independentNote = () => html`<aside class="indep" aria-label="Bağımsız servis bildirimi">${icon('info', 'ico')}<p>${DISCLAIMER}</p></aside>`;
+export const independentBox = () => html`<div class="wrap indep-wrap">${independentNote()}</div>`;
+
+/** Baş harf rozeti (logo bulunmayan yerler için yedek) */
+const initialOf = (b) => b.name.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g, '').charAt(0).toLocaleUpperCase('tr');
+export const brandMono = (b, cls = 'brandmono') => html`<span class="${cls}" aria-hidden="true">${initialOf(b)}</span>`;
+
+/** Üretici logosu, kendi kurumsal renkleriyle */
 export const brandLogo = (b, { eager = false } = {}) =>
   html`<img class="brandlogo" src="/images/markalar/${b.logo.file}" width="${b.logo.w}" height="${b.logo.h}" alt="${esc(b.name)} logosu" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 
@@ -33,36 +45,40 @@ export const brandLogoWall = ({ exclude } = {}) => html`<ul class="logowall">${B
   const n = countCodes(codesOf(b.slug));
   return html`<li><a class="logocard" href="${brandPath(b.slug)}">
     <span class="logocard__logo">${brandLogo(b)}</span>
-    <span class="logocard__name">${esc(b.name)}</span>
-    <span class="logocard__meta">${n ? `${n} hata kodu · servis` : 'Bakım ve onarım'}${icon('chev-r', 'ico ico--sm')}</span>
+    <span class="logocard__name">${brandNameHtml(b)}</span>
+    <span class="logocard__meta">${n ? `${n} hata kodu · bakım ve onarım` : 'Bakım ve onarım'}${icon('chev-r', 'ico ico--sm')}</span>
   </a></li>`;
 })}</ul>`;
 
-/** Ana sayfa: kesintisiz kayan marka logo şeridi (ikinci dizi yalnızca döngü içindir, ekran okuyuculardan gizlenir) */
+/** Marka çipleri: düz metin bağlantılar (hizmet ve ilçe sayfaları) */
+const brandChips = (cls = 'brandtags') => html`<ul class="${cls}">${BRANDS.map((b) => html`<li><a class="brandtag" href="${brandPath(b.slug)}"><span>${brandNameHtml(b)}</span></a></li>`)}</ul>`;
+
+/** Ana sayfa: kurumsal renkli logolarla kesintisiz kayan marka bandı.
+ *  İkinci dizi yalnızca döngüyü kesintisiz yapmak içindir; ekran okuyuculardan ve klavyeden gizlenir. */
 export const brandLogoMarquee = () => {
-  const row = (dup) => html`<ul class="marquee__row"${dup ? ' aria-hidden="true"' : ''}>${BRANDS.map((b) => html`<li><a class="marquee__item" href="${brandPath(b.slug)}"${dup ? ' tabindex="-1"' : ''} title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}</ul>`;
+  const row = (dup) => html`<ul class="marquee__row"${dup ? ' aria-hidden="true"' : ''}>${BRANDS.map((b) => html`<li><a class="marquee__item" href="${brandPath(b.slug)}"${dup ? ' tabindex="-1"' : ''}>${brandLogo(b)}<span class="sr-only">${esc(b.name)} kombi bakım ve tamiri</span></a></li>`)}</ul>`;
   return html`<section class="brandstrip" aria-labelledby="markalar-serit">
   <div class="wrap brandstrip__head">
-    <h2 id="markalar-serit" class="brandstrip__title">Hizmet verdiğimiz markalar</h2>
+    <h2 id="markalar-serit" class="brandstrip__title">Hizmet verdiğimiz kombi markaları</h2>
     <a class="link-strong" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a>
   </div>
   <div class="marquee" data-marquee><div class="marquee__track">${row(false)}${row(true)}</div></div>
-  <p class="wrap brandstrip__note">Listede olmayan markalar dahil tüm marka kombilere hizmet veriyoruz. Yetkili servis değildir.</p>
+  <p class="wrap brandstrip__note">Listede olmayan markalar dahil tüm marka ve model kombilere hizmet veriyoruz. ${DISCLAIMER}</p>
 </section>`;
 };
 
-/** Kompakt logo satırı (hizmet ve ilçe sayfaları): her logo marka servis sayfasına gider */
-export const brandLogoRow = () => html`<ul class="logorow">${BRANDS.map((b) => html`<li><a class="logorow__item" href="${brandPath(b.slug)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}</ul>
-<p class="logorow__note">Listede olmayan markalar dahil tüm marka kombilere hizmet veriyoruz. Yetkili servis değildir. <a class="link-strong" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a></p>`;
+/** Kompakt marka satırı (hizmet ve ilçe sayfaları): her çip marka servis sayfasına gider */
+export const brandLogoRow = () => html`${brandChips()}
+<p class="logorow__note">Listede olmayan markalar dahil tüm marka kombilere hizmet veriyoruz. <a class="link-strong" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a></p>`;
 
-/** Hata kodu ve rehber sayfaları için logo kartı: marka servis sayfasına bağlanır */
+/** Hata kodu ve rehber sayfaları için marka kartı: marka servis sayfasına bağlanır */
 export const brandSideCard = (slug, { eager = true } = {}) => {
   const b = BRANDS.find((x) => x.slug === slug);
   if (!b) return '';
   return html`<div class="brandhero brandhero--sm">
     <span class="brandhero__logo">${brandLogo(b, { eager })}</span>
-    <a class="btn btn--ember btn--wrap" href="${brandPath(b.slug)}"><span>${brandNameHtml(b)} kombi servisi</span>${icon('chev-r', 'ico ico--sm')}</a>
-    <small class="brandhero__note">Bakım, arıza tespiti ve onarım. Yetkili servis değildir.</small>
+    <a class="btn btn--ember btn--wrap" href="${brandPath(b.slug)}"><span>${brandNameHtml(b)} kombi bakım ve tamiri</span>${icon('chev-r', 'ico ico--sm')}</a>
+    <small class="brandhero__note">Bakım, arıza tespiti ve onarım. Bağımsız teknik servis.</small>
   </div>`;
 };
 
@@ -76,16 +92,17 @@ export function brandHubPage() {
     lead: 'Ankara’da Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel ve Alarko başta olmak üzere tüm marka kombilere bakım, arıza tespiti ve onarım hizmeti veriyoruz. Markanızı seçin; o markaya ait servis bilgilerini ve doğrulanmış hata kodlarını görün.',
     ctas: ctaTrio({ loc: 'markalar-hero' }),
   })}
+${independentBox()}
 ${section({
   title: 'Markanızı seçin',
   headId: 'markalar',
-  body: html`${brandLogoWall()}${allBrandsNote()}<p class="brandwall__note">${DISCLAIMER}</p>`,
+  body: html`${brandLogoWall()}${allBrandsNote()}`,
 })}
 ${finalCta({ title: 'Kombinizin markası listede yok mu?' })}`;
   return page({
     path: HUB.path,
     title: 'Kombi Markaları: Bakım ve Onarım Hizmeti | Kombi 7/24 Ankara',
-    description: 'Ankara’da tüm marka kombilere bakım ve onarım: Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston ve diğerleri. Yetkili servis değildir.',
+    description: 'Ankara’da tüm marka kombilere bakım ve onarım: Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston ve diğerleri. Bağımsız kombi teknik servisi.',
     body,
     crumbs,
     pageType: 'hub',
@@ -118,9 +135,10 @@ export function brandPage(b) {
         <li>${icon('check', 'ico ico--sm')}<span>6 ana hizmet: bakım, tamir, revizyon, anakart, petek, arıza tespiti</span></li>
         <li>${icon('check', 'ico ico--sm')}<span>Ankara genelinde 9 ilçede servis</span></li>
       </ul>
-      <small class="brandhero__note">Yetkili servis değildir.</small>
+      <small class="brandhero__note">Bağımsız teknik servis</small>
     </div>`,
   })}
+${independentBox()}
 <div class="wrap content-grid">
   <article class="prose">
     <h2>${esc(b.name)} kombiler hakkında</h2>
@@ -141,7 +159,6 @@ export function brandPage(b) {
     </ul>
     <p>Kapağı açmak, parça sökmek veya gaz bağlantısına müdahale etmek uzmanlık gerektirir; bu işlemleri yalnızca yetkin bir teknisyen yapmalıdır.</p>
     ${guide ? html`<p><a class="link-strong" href="${KB_ROOT}kombi-markalari/${b.slug}/">${esc(b.name)} marka rehberi${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
-    <aside class="notice"><p>${DISCLAIMER}</p></aside>
     <h2 id="sss">${esc(b.name)} kombi servisi hakkında sorular</h2>
     ${faqList(faq, { idPrefix: 'm' })}
   </article>
@@ -163,7 +180,7 @@ ${finalCta({ waMsg, formHref, title: `${b.name} kombiniz için servis mi gerekiy
   return page({
     path,
     title: `${b.name} Kombi Bakım ve Tamiri Ankara | Kombi 7/24 Ankara`,
-    description: `Ankara’da ${b.name} kombi bakımı, arıza tespiti, anakart tamiri ve petek temizliği.${n ? ` ${n} doğrulanmış ${b.name} hata kodu.` : ''} Yetkili servis değildir; profesyonel teknik servis.`,
+    description: `Ankara’da ${b.name} kombi bakımı, arıza tespiti, anakart tamiri ve petek temizliği.${n ? ` ${n} doğrulanmış ${b.name} hata kodu.` : ''} Bağımsız kombi teknik servisi.`,
     body,
     crumbs,
     waMsg,
