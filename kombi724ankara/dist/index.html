@@ -13,7 +13,7 @@
 <link rel="preload" href="/assets/archivo-tr-latin.e262eb37f9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/archivo-tr-ext.69d14e3bcf.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.50ebf37478.css">
+<link rel="stylesheet" href="/assets/site.a289ceb7ee.css">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -379,6 +379,10 @@
         <li><svg class="ico ico--lg" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><div><h3>Test ederek teslim</h3><p>İşlem sonrası kombi ısıtma ve sıcak su modlarında çalıştırılır, basınç ve bağlantılar kontrol edilir.</p></div></li>
         <li><svg class="ico ico--lg" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div><h3>7/24 servis talebi</h3><p>Telefonla arayın, WhatsApp’tan yazın ya da online servis kaydı oluşturun.</p></div></li>
       </ul>
+      <div class="why__cta">
+        <p><strong>Kombinizde ne olduğunu anlatın.</strong> Olası nedenleri telefonda konuşalım; yapılacak işlemi ve ücreti cihazı gördükten sonra, işlemden önce söyleyelim.</p>
+        <div class="cta-row"><a class="btn btn--ember" href="tel:+905357212190" data-track="phone_click" data-loc="neden-biz"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>Hemen Ara<span class="btn__num">0535 721 21 90</span></span></a><a class="btn btn--wa" href="https://wa.me/905357212190?text=Merhaba%2C%20Kombi%207%2F24%20Ankara%20internet%20sitesi%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum.%20Kombimle%20ilgili%20teknik%20servis%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="neden-biz"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WHATSAPP’TAN YAZIN</span></a></div>
+      </div>
     </div>
     <figure class="mosaic">
       <figcaption class="mosaic__tag"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Sahadan gerçek kareler</figcaption>
@@ -448,6 +452,7 @@
           <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ücret cihaz görüldükten sonra, işlemden önce bildirilir</li>
           <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Bilgileriniz sitemizde saklanmaz</li>
         </ul>
+        <figure class="form-layout__art"><img class="sahne" src="/images/sahne/sayfa-servis-kaydi.svg" width="640" height="400" alt="Online servis kaydı: telefondaki form, takvim ve onay listesi" loading="lazy" decoding="async"></figure>
       </div>
       <div class="form-card" id="servis-formu-kart">
   <div class="form-card__head">
@@ -593,7 +598,7 @@
 <section class="section section--alt" id="bolgeler" aria-labelledby="bolgeler-baslik">
   <div class="wrap">
     <header class="section__head"><h2 id="bolgeler-baslik">Ankara hizmet bölgeleri</h2><p class="section__intro">Merkezimiz Keçiören Osmangazi’de. Aşağıdaki 9 ilçenin tüm mahallelerinde kombi bakım, onarım, revizyon ve petek temizliği hizmeti veriyoruz.</p></header>
-    <div class="areas"><figure class="areamap areamap--compact">
+    <div class="areas"><div class="areas__side"><figure class="areamap areamap--compact">
   <div class="areamap__map">
     <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" srcset="/images/harita/bolge-haritasi-600.webp 600w, /images/harita/bolge-haritasi-900.webp 900w, /images/harita/bolge-haritasi.webp 1200w" sizes="(min-width: 900px) 520px, 92vw" width="1200" height="1097" loading="lazy" decoding="async" alt="Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçeyi ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası">
     <ul class="areamap__pins">
@@ -602,7 +607,15 @@
     </ul>
   </div>
   <figcaption class="areamap__cap"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar.</span></figcaption>
-</figure><ul class="districts">
+</figure><div class="mfind" data-mfind>
+  <h3 class="mfind__title" id="mfind-baslik"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>Mahallenizi arayın</h3>
+  <p class="mfind__lead" id="mfind-yardim">490 mahalle arasında arayın; seçtiğiniz mahalle servis kaydı formuna ilçesiyle birlikte yazılır.</p>
+  <label class="mahalle__search mfind__search"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="sr-only">Mahalle ara</span><input type="search" placeholder="Mahalle adı (ör. Etlik)" autocomplete="off" aria-describedby="mfind-yardim" aria-controls="mfind-sonuc" data-mfind-input></label>
+  <p class="mfind__status" role="status" aria-live="polite" data-mfind-status></p>
+  <ul class="mfind__list" id="mfind-sonuc" aria-labelledby="mfind-baslik" data-mfind-list></ul>
+  <div hidden><a href="/servis-kaydi/" data-mfind-form>Servis kaydı</a><a href="/bolgeler/cankaya-kombi-servisi/" data-mfind-ilce="cankaya">Çankaya</a><a href="/bolgeler/kecioren-kombi-servisi/" data-mfind-ilce="kecioren">Keçiören</a><a href="/bolgeler/yenimahalle-kombi-servisi/" data-mfind-ilce="yenimahalle">Yenimahalle</a><a href="/bolgeler/etimesgut-kombi-servisi/" data-mfind-ilce="etimesgut">Etimesgut</a><a href="/bolgeler/mamak-kombi-servisi/" data-mfind-ilce="mamak">Mamak</a><a href="/bolgeler/sincan-kombi-servisi/" data-mfind-ilce="sincan">Sincan</a><a href="/bolgeler/altindag-kombi-servisi/" data-mfind-ilce="altindag">Altındağ</a><a href="/bolgeler/pursaklar-kombi-servisi/" data-mfind-ilce="pursaklar">Pursaklar</a><a href="/bolgeler/golbasi-kombi-servisi/" data-mfind-ilce="golbasi">Gölbaşı</a></div>
+  <script type="application/json" data-mfind-data>[["Çankaya","cankaya",["50. Yıl","100. Yıl","Ahlatlıbel","Akarlar","Akpınar","Alacaatlı","Anıttepe","Arka Topraklık","Aşağı Dikmen","Aşağı İmrahor","Aşağı Öveçler","Aşıkpaşa","Ata","Aydınlar","Ayrancı","Aziziye","Bademlidere","Bağcılar","Bahçelievler","Balgat","Barbaros","Bayraktar","Beytepe","Birlik","Boztepe","Büyükesat","Cebeci","Cevizlidere","Cumhuriyet","Çamlıtepe","Çankaya","Çavuşlu","Çayyolu","Çiğdem","Çukurambar","Devlet","Dilekler","Dodurga","Doğuş","Ehlibeyt","Emek","Ertuğrulgazi","Erzurum","Esatoğlu","Eti","Evciler","Fakülteler","Fidanlık","Gaziosmanpaşa","Gökkuşağı","Göktürk","Güvenevler","Güzeltepe","Harbiye","Hilal","Huzur","İleri","İlkadım","İlkbahar","İlker","İncesu","İşçi Blokları","Karahasanlı","Karapınar","Karataş","Kavaklıdere","Kazım Özalp","Keklikpınarı","Kırkkonaklar","Kızılay","Kızılırmak","Kocatepe","Konutkent","Korkutreis","Koru","Kömürcü","Küçükesat","Kültür","Malazgirt","Maltepe","Mebusevleri","Meşrutiyet","Metin Akkuş","Metin Oktay","Mimar Sinan","Muhsin Ertuğrul","Murat","Mustafa Kemal","Mutlukent","Mürsel Uluç","Naci Çakır","Namık Kemal","Nasuh Akar","Oğuzlar","Or-An","Orta İmrahor","Osman Temiz","Ön Cebeci","Öveçler","Prof. Dr. Ahmet Taner Kışlalı","Remzi Oğuz Arık","Sağlık","Sancak","Seyranbağları","Sokullu Mehmet Paşa","Söğütözü","Şehit Cengiz Karaca","Şehit Cevdet Özdemir","Tınaztepe","Tohumlar","Topraklık","Umut","Ümit","Üniversiteler","Yakupabdal","Yaşamkent","Yayla","Yeşilkent","Yıldızevler","Yukarı Bahçelievler","Yukarı Dikmen","Yukarı Öveçler","Yücetepe","Zafertepe"]],["Keçiören","kecioren",["19 Mayıs","23 Nisan","Adnan Menderes","Aktepe","Aşağı Eğlence","Atapark","Ayvalı","Bademlik","Bağlarbaşı","Bağlum Güzelyurt","Basınevleri","Çaldıran","Çalseki","Çiçekli","Emrah","Esertepe","Etlik","Güçlükaya","Gümüşdere","Güzelyurt","Hasköy","Hisar","İncirli","Kafkas","Kalaba","Kamilocak","Kanuni","Karakaya","Karargahtepe","Karşıyaka","Kavacık Subayevleri","Kösrelik","Köşk","Kuşcağız","Osmangazi","Ovacık","Pınarbaşı","Sancaktepe","Sarıbeyler","Şefkat","Şehit Kubilay","Şenlik","Şenyuva","Tepebaşı","Ufuktepe","Uyanış","Yakacık","Yayla","Yeşilöz","Yeşiltepe","Yükseltepe"]],["Yenimahalle","yenimahalle",["Anadolu","Aşağıyahyalar","Avcılar","Ata","Barış","Barıştepe","Batı Sitesi","Beştepe","Burç","Cumhuriyet","Çakırlar","Çamlıca","Çarşı","Çiğdemtepe","Demetevler","Demetgül","Demetlale","Emniyet","Ergazi","Ergenekon","Esentepe","Gayret","Gazi","Güventepe","Güzelyaka","Işınlar","İlkyerleşim","İnönü","İvedikköy","İvedik OSB","Kaletepe","Karacakaya","Kardelen","Karşıyaka","Kayalar","Kentkoop","Kuzey Yıldızı","Macun","Mehmet Akif Ersoy","Memlik","Ostim","Ostim OSB","Özevler","Pamuklar","Ragıp Tüzün","Serhat","Susuz","Tepealtı","Turgut Özal","Uğur Mumcu","Varlık","Yakacık","Yenibatı","Yeniçağ","Yeşilevler","Yirmibeş Mart","Yukarıyahyalar","Yunus Emre","Yuvaköy"]],["Etimesgut","etimesgut",["30 Ağustos","Ahi Mesut","Alsancak","Altay","Aşağıyurtçu","Atakent","Atayurt","Ayyıldız","Bağlıca","Bahçekapı","Balıkuyumcu","Devlet","Elvan","Erler","Eryaman","Etiler","Fatih Sultan","Fevziye","Göksu","Güzelkent","İstasyon","Kazım Karabekir","Oğuzlar","Orhun","Piyade","Süvari","Şehit Osman Avcı","Şehitali","Şeker","Şeyh Şamil","Topçu","Tunahan","Turkuaz","Yapracık","Yavuz Selim","Yeni Bağlıca","Yeşilova","Yukarıyurtçu"]],["Mamak","mamak",["Abidinpaşa","Akdere","Akşemsettin","Altıağaç","Altınevler","Araplar","Aşık Veysel","Bahçeleriçi","Bahçelerüstü","Balkiraz","Başak","Boğaziçi","Bostancık","Cengizhan","Çağlayan","Çiğiltepe","Demirlibahçe","Derbent","Diriliş","Dostlar","Durali Alıç","Dutluk","Ege","Ekin","Fahri Korutürk","General Zeki Doğan","Gülveren","Harman","Hürel","Hüseyingazi","Karaağaç","Karşıyaka","Kartaltepe","Kayaş","Kazım Orbay","Köstence","Kutlu","Küçük Kayaş","Mehtap","Misket","Mutlu","Peyami Safa","Saimekadın","Şafaktepe","Şahap Gürler","Şahintepe","Şehit Cengiz Topel","Şirintepe","Tepecik","Tuzluçayır","Türközü","Üreğil","Yeşilbayır","Yukarı İmrohor","Zirvekent","Bayındır","Gökçeyurt","Kıbrıs","Kızılca","Kusunlar","Kutludüğün","Lalahan","Ortaköy","Yeni Bayındır"]],["Sincan","sincan",["Ahi Evran","Akşemsettin","Andiçen","Atatürk","Ertuğrulgazi","Fatih","Gazi Osmanpaşa","Gökçek","İstasyon","Malazgirt","Mareşal Çakmak","Mevlana","Osmanlı","Pınarbaşı","Plevne","Saraycık","Selçuklu","Tandoğan","Törekent","Ulubatlı Hasan","Yeniçimşit","Yunus Emre","29 Ekim","Akçaören","Adalet","Çoğlu","Erkeksu","Fevzi Çakmak","İlyakut","İncirlik","Kesiktaş","Menderes","Mustafa Kemal","Mülk","Yenikayı","Alagöz","Alcı","Anayurt","Bacı","Beyobası","Cumhuriyet","Çiçektepe","Çokören","Esenler","Gazi","Girmeç","Hisarlıkaya","Hürriyet","İstiklal","Maliköy","Türkobası","Ücret","Yenihisar"]],["Altındağ","altindag",["Atıfbey","Aydıncık","Aydınlıkevler","Baraj","Başpınar","Battalgazi","Beşikkaya","Doğantepe","Feridun Çelik","Gicik","Gültepe","Güneşevler","Hacettepe","Hacı Bayram","Kale","Karacaören","Karapürçek","Kavaklı","Önder","Örnek","Peçenek","Solfasol","Tatlar","Ulubey","Yıldıztepe","Zübeyde Hanım"]],["Pursaklar","pursaklar",["Abadan","Altınova","Ayyıldız","Fatih","Karaköy","Karşıyaka","Kösrelikkızığı","Merkez","Mimar Sinan","Peçenek","Tevfik İleri","Yeni Karaköy","Yıldırım Beyazıt","Yunus Emre","Yuva","Saray Cumhuriyet","Saray Fatih","Saray Gümüşoluk","Saray Osmangazi","Sirkeli Yeşilova","Sirkeli Yeşilyurt"]],["Gölbaşı","golbasi",["Akörençarsak","Altınçanak","Bahçelievler","Ballıkpınar","Bezirhane","Çayırlı","Çeltek","Çimşit","Emirler","Eymir","Gaziosmanpaşa","Gökçehüyük","Gölbek","Hacıhasan","Hacılar","Hacımuratlı","Halaçlı","Karacaören","Karaoğlan","Karşıyaka","Koparan","Mahmatlı","Mahmatlıbahçe","Oğulbey","Örencik","Seğmenler","Selametli Şehit Emrah","Soğulcak","Subaşı","Şafak","Tepeyurt","Topaklı","Velihimmetli","Yağlıpınar","Yavrucuk","Yaylabağ","Yurtbeyi","İncek","Kızılcaşar","Taşpınar","Tulumtaş","Karagedik Aydın","Karagedik Ercan","Ahiboz","Günalan","Kırıklı","Boyalık","Dikilitaş","İkizce","Oyaca Akarsu","Oyaca Yeşilçam","Karaali Merkez","Karaali Yazlık","Bağiçi"]]]</script>
+</div></div><ul class="districts">
   <li><a class="district district--art" href="/bolgeler/cankaya-kombi-servisi/">
       <span class="district__art" aria-hidden="true"><img class="district__img" src="/images/sahne/ilce-cankaya.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
       <h3 class="district__name">Çankaya<span class="sr-only"> kombi servisi</span></h3>
@@ -775,7 +788,8 @@
 <section class="section " id="sss" aria-labelledby="sss-baslik">
   <div class="wrap">
     <header class="section__head"><h2 id="sss-baslik">Sıkça sorulan sorular</h2><p class="section__intro">Kombi arızası, bakım ve servis süreciyle ilgili en çok merak edilenler.</p></header>
-    <div class="faq">
+    <div class="faqhome">
+    <div class="faqhome__list"><div class="faq">
   <details class="faq__item" open>
       <summary id="sss-1"><span>Kombi bakımında hangi işlemler yapılır?</span><svg class="ico faq__chev" aria-hidden="true" focusable="false"><use href="#i-chev-d"/></svg></summary>
       <div class="faq__a"><p>Periyodik bakımda yanma odası ve brülör temizlenir; fan, ateşleme ve iyonizasyon elektrotları, eşanjör, genleşme tankı ön basıncı, sistem basıncı ve emniyet elemanları kontrol edilir. Yoğuşmalı kombilerde sifon ve yoğuşma gideri de temizlenir. Son olarak kombi ısıtma ve sıcak su modlarında çalıştırılarak ayarları kontrol edilir.</p><p><a href="/hizmetler/kombi-bakimi/">Kombi bakımı sayfası</a></p></div>
@@ -807,7 +821,16 @@
       <summary id="sss-10"><span>Kombi bakımı ne zaman yapılmalıdır?</span><svg class="ico faq__chev" aria-hidden="true" focusable="false"><use href="#i-chev-d"/></svg></summary>
       <div class="faq__a"><p>Kombi bakımı yılda bir kez, tercihen ısıtma sezonu başlamadan önce Eylül–Ekim aylarında yapılmalıdır. Böylece ilk soğuklarda kombinin sorunsuz çalışması sağlanır ve olası arızalar önceden fark edilir.</p><p><a href="/blog/kombi-bakimi-ne-siklikla-yapilmali/">Bakım sıklığı rehberi</a></p></div>
     </details>
-</div><p class="center-link"><a class="link-strong" href="/sss/">Tüm soruları görün<svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></a></p>
+</div><p class="center-link"><a class="link-strong" href="/sss/">Tüm soruları görün<svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></a></p></div>
+    <aside class="faqhome__ask" aria-labelledby="sss-sor">
+      <span class="faqhome__art" aria-hidden="true"><img class="faqhome__img" src="/images/sahne/sayfa-iletisim.svg" width="640" height="400" alt="" loading="lazy" decoding="async"></span>
+      <div class="faqhome__body">
+        <h3 id="sss-sor">Sorunuz burada yok mu?</h3>
+        <p>Kombinizin markasını, belirtiyi ve varsa ekrandaki kodu iletin; size dönüş yapalım. Talepler 7 gün 24 saat alınır.</p>
+        <div class="faqhome__ctas"><a class="btn btn--ember btn--block" href="tel:+905357212190" data-track="phone_click" data-loc="sss-yan"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>Hemen Ara<span class="btn__num">0535 721 21 90</span></span></a><a class="btn btn--wa btn--block" href="https://wa.me/905357212190?text=Merhaba%2C%20Kombi%207%2F24%20Ankara.%20Kombimle%20ilgili%20bir%20sorum%20var%3A%20" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="sss-yan"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WHATSAPP’TAN SORUN</span></a></div>
+      </div>
+    </aside>
+  </div>
   </div>
 </section>
 
@@ -962,6 +985,6 @@
 </nav>
 <a class="wa-float" href="https://wa.me/905357212190?text=Merhaba%2C%20Kombi%207%2F24%20Ankara%20internet%20sitesi%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum.%20Kombimle%20ilgili%20teknik%20servis%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="yuzen-buton" aria-label="WhatsApp ile yazın"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
 
-<script src="/assets/site.a590bbaccd.js" defer></script>
+<script src="/assets/site.d90473def0.js" defer></script>
 </body>
 </html>

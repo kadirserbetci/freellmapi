@@ -582,6 +582,72 @@
     });
   });
 
+  // Ana sayfa: "Mahallenizi arayın". Sonuç seçilince sayfadaki servis formu ilçe ve mahalleyle dolar;
+  // form yoksa servis kaydı sayfası ?ilce=&mahalle= ile açılır.
+  (function mahalleFinder() {
+    var box = $('[data-mfind]');
+    if (!box) return;
+    var input = $('[data-mfind-input]', box), list = $('[data-mfind-list]', box), status = $('[data-mfind-status]', box);
+    var formLink = $('[data-mfind-form]', box), dataEl = $('[data-mfind-data]', box);
+    var data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    var ilceHref = {};
+    $$('[data-mfind-ilce]', box).forEach(function (a) { ilceHref[a.getAttribute('data-mfind-ilce')] = a.getAttribute('href'); });
+    var all = [];
+    data.forEach(function (d) { d[2].forEach(function (m) { all.push({ m: m, ilce: d[0], slug: d[1], n: trFold(m) }); }); });
+    var form = document.getElementById('servis-formu');
+    var formBase = formLink.getAttribute('href');
+
+    function fill(hit) {
+      if (!form || !form.elements.ilce || !form.elements.mahalle) return false;
+      form.elements.ilce.value = hit.ilce;
+      form.elements.mahalle.value = hit.m;
+      ['ilce', 'mahalle'].forEach(function (n) {
+        ['input', 'change'].forEach(function (t) { form.elements[n].dispatchEvent(new Event(t, { bubbles: true })); });
+      });
+      form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      var next = form.elements.adres || form.elements.ad;
+      if (next) setTimeout(function () { next.focus({ preventScroll: true }); }, 450);
+      status.textContent = hit.m + ' (' + hit.ilce + ') servis kaydı formuna yazıldı.';
+      return true;
+    }
+
+    function render() {
+      var q = trFold(input.value.trim());
+      list.textContent = '';
+      if (q.length < 2) { status.textContent = ''; return; }
+      var hits = all.filter(function (h) { return h.n.indexOf(q) !== -1; });
+      hits.sort(function (a, b) { return (b.n.indexOf(q) === 0) - (a.n.indexOf(q) === 0) || a.m.localeCompare(b.m, 'tr'); });
+      status.textContent = hits.length ? hits.length + ' mahalle bulundu' + (hits.length > 6 ? ', ilk 6 tanesi gösteriliyor.' : '.') : 'Bu adla bir mahalle bulamadık. Mahallenizi servis kaydı formuna kendiniz yazabilirsiniz.';
+      hits.slice(0, 6).forEach(function (h) {
+        var li = document.createElement('li');
+        var go = document.createElement('a');
+        go.className = 'mfind__go';
+        go.href = formBase + '?ilce=' + encodeURIComponent(h.ilce) + '&mahalle=' + encodeURIComponent(h.m);
+        var name = document.createElement('strong'); name.textContent = h.m;
+        var where = document.createElement('span'); where.textContent = h.ilce;
+        var act = document.createElement('em'); act.textContent = 'Forma yaz';
+        go.appendChild(name); go.appendChild(where); go.appendChild(act);
+        go.addEventListener('click', function (e) { if (fill(h)) e.preventDefault(); });
+        li.appendChild(go);
+        if (ilceHref[h.slug]) {
+          var more = document.createElement('a');
+          more.className = 'mfind__ilce';
+          more.href = ilceHref[h.slug];
+          more.textContent = h.ilce + ' sayfası';
+          li.appendChild(more);
+        }
+        list.appendChild(li);
+      });
+    }
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var first = $('.mfind__go', list);
+      if (first) { e.preventDefault(); first.click(); }
+    });
+  })();
+
   // SSS merkezi: sorularda arama (soru ve cevap metninde); eşleşmeyen sorular ve boş gruplar gizlenir
   (function faqSearch() {
     var input = $('[data-faq-input]'), hub = $('[data-faqhub]');

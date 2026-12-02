@@ -228,6 +228,18 @@ try {
     await page.waitForSelector('#blog-ara-sonuc a');
     assert.match(await page.textContent('#blog-ara-sonuc'), /Doğal Gaz Faturası/);
     ok('blog araması yalnızca blog yazılarında sonuç verir');
+
+    // Brif madde 13: ana sayfada "Mahallenizi arayın" kutusu formu doldurur
+    await page.goto(BASE + '/');
+    await page.fill('[data-mfind-input]', 'etlik');
+    await page.waitForSelector('.mfind__go');
+    assert.match(await page.textContent('.mfind__go'), /Etlik.*Keçiören/s);
+    await page.click('.mfind__go');
+    await page.waitForFunction(() => document.getElementById('servis-formu').elements.mahalle.value === 'Etlik');
+    assert.equal(await page.$eval('#servis-formu', (f) => f.elements.ilce.value), 'Keçiören');
+    await page.fill('[data-mfind-input]', 'qqzz');
+    assert.match(await page.textContent('[data-mfind-status]'), /bulamadık/);
+    ok('mahalle arama kutusu ilçe ve mahalleyi servis formuna yazar');
     await ctx.close();
   }
 

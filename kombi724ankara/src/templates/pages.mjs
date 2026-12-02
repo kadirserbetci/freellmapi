@@ -84,6 +84,24 @@ const PRICE_FACTORS = [
 const PRICE_MSG = 'Merhaba, Kombi 7/24 Ankara. Kombim için fiyat bilgisi almak istiyorum. Kombi markam/modelim: ';
 const codeBrandLinks = BRANDS.map((b) => [`/kombi-hata-kodlari/${b.slug}/`, b.name]);
 
+// Ana sayfa: "Mahallenizi arayın" kutusu (brif: mahalle bulununca servis formu o ilçe ve mahalleyle dolar).
+// Veri sayfaya JSON olarak gömülür; bağlantı tabanları gizli <a> öğelerinden okunur (önizlemede göreli yollara çevrilir).
+const mahalleFinder = () => {
+  const data = orderedDistricts
+    .filter((d) => mahalleler[d.slug])
+    .map((d) => [d.name, d.slug, mahalleler[d.slug].gruplar.flatMap((g) => g.liste)]);
+  const total = data.reduce((n, d) => n + d[2].length, 0);
+  return html`<div class="mfind" data-mfind>
+  <h3 class="mfind__title" id="mfind-baslik">${icon('search', 'ico')}Mahallenizi arayın</h3>
+  <p class="mfind__lead" id="mfind-yardim">${total} mahalle arasında arayın; seçtiğiniz mahalle servis kaydı formuna ilçesiyle birlikte yazılır.</p>
+  <label class="mahalle__search mfind__search">${icon('search', 'ico ico--sm')}<span class="sr-only">Mahalle ara</span><input type="search" placeholder="Mahalle adı (ör. Etlik)" autocomplete="off" aria-describedby="mfind-yardim" aria-controls="mfind-sonuc" data-mfind-input></label>
+  <p class="mfind__status" role="status" aria-live="polite" data-mfind-status></p>
+  <ul class="mfind__list" id="mfind-sonuc" aria-labelledby="mfind-baslik" data-mfind-list></ul>
+  <div hidden><a href="/servis-kaydi/" data-mfind-form>Servis kaydı</a>${orderedDistricts.map((d) => html`<a href="/bolgeler/${d.path}/" data-mfind-ilce="${d.slug}">${d.name}</a>`)}</div>
+  <script type="application/json" data-mfind-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+</div>`;
+};
+
 // ---------------------------------------------------------------------------
 // ANA SAYFA
 export function homePage(posts = []) {
@@ -174,6 +192,10 @@ ${section({
         <li>${icon('check', 'ico ico--lg')}<div><h3>Test ederek teslim</h3><p>İşlem sonrası kombi ısıtma ve sıcak su modlarında çalıştırılır, basınç ve bağlantılar kontrol edilir.</p></div></li>
         <li>${icon('clock', 'ico ico--lg')}<div><h3>7/24 servis talebi</h3><p>Telefonla arayın, WhatsApp’tan yazın ya da online servis kaydı oluşturun.</p></div></li>
       </ul>
+      <div class="why__cta">
+        <p><strong>Kombinizde ne olduğunu anlatın.</strong> Olası nedenleri telefonda konuşalım; yapılacak işlemi ve ücreti cihazı gördükten sonra, işlemden önce söyleyelim.</p>
+        <div class="cta-row">${callBtn({ cls: 'btn btn--ember', loc: 'neden-biz' })}${waBtn({ cls: 'btn btn--wa', label: 'WHATSAPP’TAN YAZIN', loc: 'neden-biz' })}</div>
+      </div>
     </div>
     <figure class="mosaic">
       <figcaption class="mosaic__tag">${icon('check', 'ico ico--sm')}Sahadan gerçek kareler</figcaption>
@@ -242,6 +264,7 @@ ${section({
           <li>${icon('check')}Ücret cihaz görüldükten sonra, işlemden önce bildirilir</li>
           <li>${icon('check')}Bilgileriniz sitemizde saklanmaz</li>
         </ul>
+        <figure class="form-layout__art">${sahneImg('sayfa-servis-kaydi')}</figure>
       </div>
       ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
     </div>
@@ -265,7 +288,7 @@ ${section({
   cls: 'section--alt',
   title: 'Ankara hizmet bölgeleri',
   intro: 'Merkezimiz Keçiören Osmangazi’de. Aşağıdaki 9 ilçenin tüm mahallelerinde kombi bakım, onarım, revizyon ve petek temizliği hizmeti veriyoruz.',
-  body: html`<div class="areas">${serviceAreaMap({ compact: true })}${districtGrid()}</div>`,
+  body: html`<div class="areas"><div class="areas__side">${serviceAreaMap({ compact: true })}${mahalleFinder()}</div>${districtGrid()}</div>`,
 })}
 
 <section class="section kbshow" aria-labelledby="bilgi-baslik">
@@ -296,7 +319,17 @@ ${section({
   id: 'sss',
   title: 'Sıkça sorulan sorular',
   intro: 'Kombi arızası, bakım ve servis süreciyle ilgili en çok merak edilenler.',
-  body: html`${faqList(homeFaq)}<p class="center-link"><a class="link-strong" href="/sss/">Tüm soruları görün${icon('chev-r', 'ico ico--sm')}</a></p>`,
+  body: html`<div class="faqhome">
+    <div class="faqhome__list">${faqList(homeFaq)}<p class="center-link"><a class="link-strong" href="/sss/">Tüm soruları görün${icon('chev-r', 'ico ico--sm')}</a></p></div>
+    <aside class="faqhome__ask" aria-labelledby="sss-sor">
+      <span class="faqhome__art" aria-hidden="true">${sahneImg('sayfa-iletisim', { alt: '', cls: 'faqhome__img' })}</span>
+      <div class="faqhome__body">
+        <h3 id="sss-sor">Sorunuz burada yok mu?</h3>
+        <p>Kombinizin markasını, belirtiyi ve varsa ekrandaki kodu iletin; size dönüş yapalım. Talepler 7 gün 24 saat alınır.</p>
+        <div class="faqhome__ctas">${callBtn({ cls: 'btn btn--ember btn--block', loc: 'sss-yan' })}${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN SORUN', loc: 'sss-yan', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili bir sorum var: ' })}</div>
+      </div>
+    </aside>
+  </div>`,
 })}
 
 ${selfCheck()}
