@@ -111,7 +111,7 @@ export function homePage(posts = []) {
     </div>
     <div class="hero__side">
       <figure class="hero__media">
-        <div class="hero__frame">${img(aiFor('hero')?.name || 'kombi-teknisyen-ayar', aiFor('hero')?.title || 'Kombinin kontrol panelinde ayar yapan teknisyen', { loading: 'eager', sizes: '(min-width: 1000px) 64vw, 94vw', cls: 'hero__img' })}</div>
+        <div class="hero__frame">${img(aiFor('hero')?.name || 'kombi-teknisyen-ayar', aiFor('hero')?.title || 'Kombinin kontrol panelinde ayar yapan teknisyen', { loading: 'eager', sizes: '100vw', cls: 'hero__img' })}</div>
       </figure>
       <a class="live-btn" href="#servis-talebi" data-track="form_cta_click" data-loc="hero-live"><span class="live-dot" aria-hidden="true"></span><span class="live-btn__text"><small>Çevrim içi · talepler 7/24 alınır</small><strong>7/24 KOMBİ SERVİS TALEBİ</strong></span>${icon('chev-r', 'ico ico--sm')}</a>
       <p class="credit hero__credit">Görsel yapay zekâ ile üretilmiştir · <a href="/gorsel-kaynaklari/#yapay-zeka">Görsel kaynakları</a></p>
