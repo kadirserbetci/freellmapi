@@ -8,8 +8,10 @@
 //   openai-uyumlu  OpenAI uyumlu görsel uç noktası, ör. OmniRoute: --adres http://localhost:20128/v1 --model <görsel modeli>
 //                  Anahtar gerekiyorsa OPENAI_API_KEY ortam değişkeni.
 //   gemini         Google Gemini (GEMINI_API_KEY). --model gemini-2.5-flash-image (varsayılan)
-//   cloudflare     Cloudflare Workers AI, günlük ücretsiz kotası var. CLOUDFLARE_ACCOUNT_ID ve CLOUDFLARE_API_TOKEN.
+//   cloudflare     Cloudflare Workers AI, günlük ücretsiz kotası var (kart istemez). Token ortamın ağ gizli anahtarı olarak
+//                  (api.cloudflare.com) ya da CLOUDFLARE_API_TOKEN; hesap kimliği CLOUDFLARE_ACCOUNT_ID (yoksa token'dan bulunur).
 //                  --model @cf/black-forest-labs/flux-1-schnell (varsayılan)
+//   pollinations   Pollinations (gen.pollinations.ai), ücretsiz hesapla sk_ anahtarı. --model tongyi-mai/z-image-turbo (varsayılan)
 //
 // Diğer seçenekler:
 //   --sadece <metin>   kimliği bu metni içeren fotoğraflar (virgülle birden çok; ör. --sadece blog,petek)
@@ -37,7 +39,7 @@ const KAYIT = join(ROOT, 'src/content/ai-gorseller.json');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); return i > -1 ? argv[i + 1] : d; };
 const SAGLAYICI = opt('--saglayici', 'sdapi');
-const VARSAYILAN_MODEL = { gemini: 'gemini-2.5-flash-image', cloudflare: '@cf/black-forest-labs/flux-1-schnell' };
+const VARSAYILAN_MODEL = { gemini: 'gemini-2.5-flash-image', cloudflare: '@cf/black-forest-labs/flux-1-schnell', pollinations: 'tongyi-mai/z-image-turbo' };
 const MODEL = opt('--model', VARSAYILAN_MODEL[SAGLAYICI] || '');
 const ADRES = opt('--adres', SAGLAYICI === 'openai-uyumlu' ? 'http://localhost:20128/v1' : 'http://127.0.0.1:7860').replace(/\/$/, '');
 const SADECE = (opt('--sadece', '') || '').split(',').filter(Boolean);
@@ -59,15 +61,16 @@ if (argv.includes('--kontrol')) {
 }
 
 // --- HTTP (curl: bulut ortamındaki ağ vekiliyle de çalışır) ------------------
-async function istek(url, { govde, basliklar = [] } = {}) {
+async function istek(url, { govde, basliklar = [], ikili = false } = {}) {
   const args = ['-sS', '-w', '\n%{http_code}', '--max-time', '600', ...basliklar.flatMap((h) => ['-H', h])];
   if (govde !== undefined) args.push('-X', 'POST', '-H', 'Content-Type: application/json', '--data-binary', '@-');
   args.push(url);
-  const cocuk = pexec('curl', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  const cocuk = pexec('curl', args, { encoding: 'buffer', maxBuffer: 256 * 1024 * 1024 });
   if (govde !== undefined) { cocuk.child.stdin.write(JSON.stringify(govde)); cocuk.child.stdin.end(); }
   const { stdout } = await cocuk;
-  const nl = stdout.lastIndexOf('\n');
-  return { status: Number(stdout.slice(nl + 1)), text: stdout.slice(0, nl) };
+  const nl = stdout.lastIndexOf(0x0a);
+  const buf = stdout.subarray(0, nl);
+  return { status: Number(stdout.subarray(nl + 1).toString()), text: ikili ? '' : buf.toString('utf8'), buf };
 }
 const json = (r) => { try { return JSON.parse(r.text); } catch { return null; } };
 const hata = (r) => Object.assign(new Error(`HTTP ${r.status}: ${(json(r)?.error?.message || json(r)?.errors?.[0]?.message || r.text).toString().slice(0, 300)}`), { status: r.status });
@@ -114,18 +117,30 @@ const SAGLAYICILAR = {
     return Buffer.from(part.inlineData.data, 'base64');
   },
   async cloudflare(istem) {
-    const hesap = process.env.CLOUDFLARE_ACCOUNT_ID;
-    if (!hesap) throw new Error('CLOUDFLARE_ACCOUNT_ID ortam değişkeni gerekli.');
-    const r = await istek(`https://api.cloudflare.com/client/v4/accounts/${hesap}/ai/run/${MODEL}`, {
-      govde: { prompt: istem, steps: Number(opt('--adim', 8)), width: 1216, height: 832 },
-      basliklar: [`Authorization: Bearer ${process.env.CLOUDFLARE_API_TOKEN || 'proxy-injected'}`],
+    const yetki = [`Authorization: Bearer ${process.env.CLOUDFLARE_API_TOKEN || 'proxy-injected'}`];
+    // Hesap kimliği verilmemişse token'ın erişebildiği ilk hesap kullanılır.
+    cfHesap ||= process.env.CLOUDFLARE_ACCOUNT_ID || json(await istek('https://api.cloudflare.com/client/v4/accounts', { basliklar: yetki }))?.result?.[0]?.id;
+    if (!cfHesap) throw Object.assign(new Error('Cloudflare hesabı bulunamadı (token geçersiz olabilir). CLOUDFLARE_ACCOUNT_ID verin.'), { status: 401 });
+    const r = await istek(`https://api.cloudflare.com/client/v4/accounts/${cfHesap}/ai/run/${MODEL}`, {
+      govde: { prompt: istem, steps: Number(opt('--adim', 8)), seed: Math.floor(Math.random() * 1e9) },
+      basliklar: yetki,
     });
     if (r.status !== 200) throw hata(r);
     const b64 = json(r)?.result?.image;
     if (!b64) throw new Error('Yanıtta görsel yok.');
     return Buffer.from(b64, 'base64');
   },
+  // Pollinations (gen.pollinations.ai): ücretsiz hesapla verilen sk_ anahtarı; varsayılan model Z-Image Turbo.
+  async pollinations(istem) {
+    const q = new URLSearchParams({ model: MODEL, width: opt('--genislik', '1536'), height: opt('--yukseklik', '1024'), seed: String(Math.floor(Math.random() * 1e9)) });
+    const r = await istek(`https://gen.pollinations.ai/image/${encodeURIComponent(istem)}?${q}`, {
+      basliklar: [`Authorization: Bearer ${process.env.POLLINATIONS_API_KEY || 'proxy-injected'}`], ikili: true,
+    });
+    if (r.status !== 200) throw hata({ ...r, text: r.buf.toString('utf8', 0, 600) });
+    return r.buf;
+  },
 };
+let cfHesap = '';
 
 const uzanti = (b) => (b[0] === 0x89 && b[1] === 0x50 ? 'png' : b[0] === 0xff && b[1] === 0xd8 ? 'jpg' : b.slice(8, 12).toString() === 'WEBP' ? 'webp' : null);
 const mevcut = (id) => (existsSync(OUT) ? readdirSync(OUT).find((f) => f.replace(/\.(png|jpg|webp)$/, '') === id) : undefined);
