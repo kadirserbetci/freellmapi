@@ -11,6 +11,42 @@ export const ORTAK =
   'no brand names, no labels, no stickers, no readable screens anywhere in the image. Realistic hands with five fingers, ' +
   'technically plausible pipework, uncluttered composition, editorial style.';
 
+// Kombinin gerçeğe benzemesi için ayrıntılı tarif. Sahne kombi içeriyorsa istemin sonuna eklenir (istemOlustur).
+export const STIL =
+  'Real candid on-location photograph, shot on a 35mm full-frame camera with a 35mm lens at f/2.8, ISO 800, available window light mixed ' +
+  'with warm indoor light, natural shadows, real skin texture and pores, slightly worn real-world surfaces, true-to-life colors, subtle depth ' +
+  'of field, not staged, not a stock photo, horizontal 3:2 composition. Typical residential apartment in Ankara, Turkey. Technicians wear a ' +
+  'plain navy work uniform with no logo. No text, no letters, no numbers, no logos, no brand names, no labels, no stickers anywhere. ' +
+  'Realistic hands with five fingers.';
+// Kapağı açık kombi: işletmenin kendi saha fotoğrafı referans verilir; model aynı gerçek kombiyi yeni bir açıdan yeniden kurar.
+export const KOMBI_ACIK =
+  'Use the reference photo to reproduce exactly the same real wall-hung gas combi boiler model with its genuine internal parts and layout, ' +
+  'seen from a slightly different angle, in a new photograph. The boiler stays mounted on the wall and is switched off and cold during the ' +
+  'service: no flame, no fire, no sparks. Scene:';
+// Kapağı kapalı kombi: Türkiye'deki dairelerde görülen modern duvar tipi kombinin ön yüzü (deneme sonucu en gerçekçi tarif).
+export const KOMBI_KAPALI =
+  'The boiler is a real modern wall-hung gas combi boiler of the kind installed in Turkish apartments: a white enamelled steel box about 72 cm ' +
+  'tall, 40 cm wide and 30 cm deep with softly rounded edges, mounted on the wall at eye level; across the lower front a glossy black ' +
+  'horizontal control panel strip with a small dark unlit LCD and four small round buttons, a small round analogue pressure gauge with a plain ' +
+  'dial in the panel; below the casing a short white plastic bottom cover and five pipes going down, copper and chrome pipes with small ' +
+  'valves, one yellow-handled gas valve; a white round flue pipe goes up from the top of the boiler and turns into the wall.';
+// Açık kombi sahnelerinde örnek: işletmenin kendi saha fotoğrafları (src/images-src/). saha-ariza en gerçekçi sonucu verdiği için 2/3 oranında.
+export const REFERANSLAR = ['saha-ariza.jpg', 'saha-revizyon.jpg', 'saha-ariza.jpg'];
+
+const KOMBI = /boiler|combi/i;
+// Tezgâhta sökülmüş parça veya insansız alev/kıvılcım yakın çekimi: referans kombi sahneyi bozar, yalnızca metinle üretilir.
+const TEZGAH = /workbench|work mat|on a table|on a desk/i;
+const MAKRO = (s) => /^(macro|extreme close-up)/i.test(s) || (/flame|spark/i.test(s) && !/technician|hand|homeowner|person|man|woman/i.test(s));
+const ACIK = /open|inside|interior|cover removed|internal|combustion chamber|hydraulic group|burner|exchanger|electrode|gas valve|pump|expansion vessel|circuit board|control board|sensor|diverter|three-way|fan|ignition|flame/i;
+/** Plan satırından istem ve (gerekirse) referans görsel. n: satırın sırası, referansları dönüşümlü kullanmak için. */
+export function istemOlustur([, , sahne], n = 0) {
+  if (MAKRO(sahne)) return { istem: `${sahne}. Close-up detail photograph with no people in the frame. ${STIL}`, referans: null };
+  if (KOMBI.test(sahne) && ACIK.test(sahne) && !TEZGAH.test(sahne))
+    return { istem: `${KOMBI_ACIK} ${sahne}. Remove every logo, brand name and text. ${STIL}`, referans: REFERANSLAR[n % REFERANSLAR.length] };
+  if (KOMBI.test(sahne)) return { istem: `${sahne}. ${KOMBI_KAPALI} ${STIL}`, referans: null };
+  return { istem: `${sahne}. ${STIL}`, referans: null };
+}
+
 export const NEGATIF =
   'text, letters, numbers, watermark, logo, brand name, label, sticker, signature, blurry, deformed hands, extra fingers, cartoon, illustration, 3d render';
 
@@ -45,7 +81,7 @@ export const fotolar = [
   P('manometre', 'Close-up of a round analog pressure gauge on a boiler with the needle in the middle green zone, dial markings soft and unreadable', 'Kombideki ibreli manometre'),
   P('ntc-sensoru', 'Macro photo of a tiny temperature sensor clipped onto a copper pipe with two thin wires inside a boiler', 'Bakır boruya klipsle takılmış NTC sıcaklık sensörü'),
   P('otomatik-hava-purjoru', 'Brass automatic air vent on top of a boiler circulation pump, close-up in soft light', 'Sirkülasyon pompasının üzerindeki otomatik hava pürjörü'),
-  P('plakali-esanjor', 'Technician holding a removed stainless steel plate heat exchanger showing white limescale deposits around its ports', 'Kireç tutmuş plakalı eşanjörü elinde tutan teknisyen'),
+  P('plakali-esanjor', 'Technician holding a removed boiler plate heat exchanger: a small rectangular stainless steel block about 20 cm tall made of many thin stacked corrugated plates, with four round ports on one face showing white limescale deposits', 'Kireç tutmuş plakalı eşanjörü elinde tutan teknisyen'),
   P('sicaklik-sensorleri', 'Several small boiler temperature sensors with wires laid out on a technician work mat next to a multimeter with a blank display', 'Servis matı üzerinde sıcaklık sensörleri ve ölçü aleti'),
   P('sigorta', 'Technician testing a small glass fuse from a boiler control board with multimeter probes, display blank', 'Kombi kartının sigortasını ölçü aletiyle test eden teknisyen'),
   P('sirkulasyon-pompasi', 'Circulation pump at the bottom of an opened wall-hung boiler, technician resting a hand on it to feel vibration', 'Açık kombide sirkülasyon pompasını kontrol eden teknisyen'),

@@ -79,7 +79,11 @@ export function yonlendirmeleriCevir(text) {
     if (!t || t.startsWith('#')) continue;
     const [from, to, code = '301'] = t.split(/\s+/);
     if (!from || !to) continue;
-    out.push({ source: desenKaynak(from), destination: desenHedef(to), permanent: code.startsWith('301') || code.startsWith('308') });
+    const kalici = code.startsWith('301') || code.startsWith('308');
+    // trailingSlash:true iken Vercel yolları sonda "/" ile eşler ve "/x/:path*" deseni "/x/" ile eşleşmez;
+    // bu yüzden joker kurallar "/x/:path*/" biçiminde de eklenir.
+    if (from.endsWith('/*')) out.push({ source: desenKaynak(from) + '/', destination: desenHedef(to), permanent: kalici });
+    out.push({ source: desenKaynak(from), destination: desenHedef(to), permanent: kalici });
   }
   return out;
 }

@@ -6,3 +6,7 @@ preview/
 tests/.submissions.jsonl
 node_modules/
 .netlify/
+# Fotoğraf üretiminin geçici dosyaları (referans küçültmeleri, indirmeler)
+src/images-src/ai/foto/.referans/
+src/images-src/ai/foto/.indirilen
+src/images-src/ai/foto/.adaylar/
