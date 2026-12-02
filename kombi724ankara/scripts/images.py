@@ -108,6 +108,8 @@ def main():
         only = set(sys.argv[sys.argv.index('--sadece') + 1].split(','))
     mpath = os.path.join(OUT, 'manifest.json')
     old = json.load(open(mpath)) if os.path.exists(mpath) else {}
+    if '--yeni' in sys.argv:  # yalnızca henüz işlenmemiş görseller (ör. yeni üretilen fotoğraflar)
+        only = {k for k in list(OWN) + list(CC) + list(AI) if k not in old}
     manifest = {}
     for name, (src, box, rects, widths), own in [(k, v, True) for k, v in OWN.items()] + [(k, v, False) for k, v in CC.items()] + [(k, v, False) for k, v in AI.items()]:
         if only is not None and name not in only and name in old:
@@ -118,6 +120,12 @@ def main():
             img = retouch(img, rects)
         if box:
             img = img.crop(box)
+        if name.startswith('foto-'):  # içerik fotoğrafları: ortadan 3:2 kırpılır (sağlayıcılar farklı oran verebilir)
+            W, H = img.size
+            if W / H > 1.5:
+                nw = round(H * 1.5); img = img.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
+            elif W / H < 1.5:
+                nh = round(W / 1.5); img = img.crop((0, (H - nh) // 2, W, (H - nh) // 2 + nh))
         w0, h0 = img.size
         ws = sorted({min(w, w0) for w in widths})
         for w in ws:
@@ -125,9 +133,10 @@ def main():
             out = img.resize((w, h), Image.LANCZOS)
             out.save(os.path.join(OUT, f'{name}-{w}.webp'), 'WEBP', quality=74, method=6)
             out.save(os.path.join(OUT, f'{name}-{w}.avif'), 'AVIF', quality=55)
-        jpg = img.copy()
-        jpg.thumbnail((1200, 1200), Image.LANCZOS)
-        jpg.save(os.path.join(OUT, f'{name}.jpg'), 'JPEG', quality=80, optimize=True, progressive=True)
+        if not name.startswith('foto-'):  # içerik fotoğraflarının paylaşım JPEG'ine gerek yok
+            jpg = img.copy()
+            jpg.thumbnail((1200, 1200), Image.LANCZOS)
+            jpg.save(os.path.join(OUT, f'{name}.jpg'), 'JPEG', quality=80, optimize=True, progressive=True)
         manifest[name] = {'w': w0, 'h': h0, 'widths': ws}
     json.dump(manifest, open(mpath, 'w'), indent=1)
     print(len(manifest), 'görsel hazırlandı')

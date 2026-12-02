@@ -1946,3 +1946,10 @@ body:has(.final-cta) .footer__cta { display: none; }
   .kb-place { grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; align-items: center; }
 }
 .form-layout__aside .steps-inline + .small-note { margin-top: 14px; }
+
+/* Yapay zekâ fotoğrafları: içerik bölümlerinin içinde (src/templates/foto.mjs) */
+.foto { margin: 22px 0 26px; max-width: 760px; }
+.foto picture, .foto img { display: block; width: 100%; height: auto; border-radius: var(--radius-l); background: var(--porcelain); }
+.foto img { aspect-ratio: 3 / 2; object-fit: cover; box-shadow: 0 10px 28px rgba(11, 37, 69, 0.10); }
+.foto figcaption { margin-top: 10px; color: var(--muted); font-size: var(--fs-xs); line-height: 1.45; }
+.foto__not { display: block; margin-top: 2px; color: var(--steel); font-size: 0.8em; letter-spacing: 0.01em; }

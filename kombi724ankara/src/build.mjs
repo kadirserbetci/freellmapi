@@ -16,6 +16,7 @@ import { districts, districtBySlug } from './content/districts.mjs';
 import { legalPages } from './content/pages.mjs';
 import { parseFrontMatter } from './lib/markdown.mjs';
 import { setImageManifest, setSahneGomulu, sahneler } from './templates/components.mjs';
+import { fotolariYerlestir } from './templates/foto.mjs';
 import { setAssets } from './templates/layout.mjs';
 import * as P from './templates/pages.mjs';
 import * as KBT from './templates/kb.mjs';
@@ -39,6 +40,8 @@ mkdirSync(OUT, { recursive: true });
 const write = (rel, content) => {
   const file = join(OUT, rel);
   mkdirSync(dirname(file), { recursive: true });
+  // Yapay zekâ fotoğrafları: sayfanın ilgili bölümüne (content/foto-plani.mjs)
+  if (rel.endsWith('index.html')) content = fotolariYerlestir('/' + rel.slice(0, -'index.html'.length), content);
   writeFileSync(file, content);
 };
 const copy = (from, rel) => {
