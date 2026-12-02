@@ -32,7 +32,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
 };
 import {
   telHref, waHref, waServiceMsg, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
-  chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
+  chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
 } from './components.mjs';
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
@@ -241,12 +241,11 @@ ${section({
         <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener">${icon('route')}<span>Yol tarifi al</span></a>
         <a class="btn btn--outline" href="/iletisim/">${icon('mail')}<span>İletişim sayfası</span></a>
       </div>
-    </div>
-    ${mapEmbed()}`,
+    </div>`,
 })}
 
 ${selfCheck()}
-${reviewsPanel()}
+${googleMapsSection()}
 ${finalCta({ formHref: '#kayit' })}`;
 
   return page({
@@ -539,6 +538,7 @@ ${section({ cls: 'section--alt', title: 'Sahadan kareler', headId: 'saha', body:
 ${factsBand()}
 ${section({ title: 'Hizmet bölgemiz', headId: 'bolge', intro: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine hizmet veriyoruz. İlçenize dokunarak o bölgenin sayfasını açabilirsiniz.', body: serviceAreaMap() })}
 ${section({ cls: 'section--alt', title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}
+${googleMapsSection({ id: 'konumumuz' })}
 ${finalCta()}`;
   return page({ path: '/hakkimizda/', title: about.title, description: about.description, body, crumbs, pageType: 'about' });
 }
@@ -624,7 +624,7 @@ export function contactPage() {
         <li>Gaz kokusu gibi acil durumlarda önce 187 Doğal Gaz Acil hattını arayın.</li>
       </ul>
     </div>
-    <div class="contact-map">${mapEmbed()}</div>
+    <div class="contact-map">${mapEmbed({ large: true })}<p class="gmaps__note">${icon('star', 'ico ico--sm')}Haritadaki işletme kartından Google puanımızı ve <a href="${site.mapsCidUrl}" target="_blank" rel="noopener">müşteri yorumlarını</a> görebilirsiniz.</p></div>
 </section>
 </div>
 <section class="section section--form" id="servis-kaydi" aria-label="Servis kayıt formu">

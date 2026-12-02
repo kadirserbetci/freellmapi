@@ -538,11 +538,11 @@ export { orderedDistricts, byGroup };
 
 // Konum haritası: Google Haritalar doğrudan yüklenir. Altında OpenStreetMap'ten üretilmiş statik harita
 // bulunur; Google haritası yüklenene kadar (veya engellenirse) konum yine görünür.
-export const mapEmbed = () => html`<figure class="mapbox">
+export const mapEmbed = ({ large = false } = {}) => html`<figure class="mapbox${large ? ' mapbox--large' : ''}">
   <div class="mapbox__map">
     <img class="mapbox__img" src="/images/harita/konum-haritasi.webp" srcset="/images/harita/konum-haritasi-800.webp 800w, /images/harita/konum-haritasi.webp 1200w" sizes="(min-width: 1200px) 1140px, 100vw" width="1200" height="600" loading="lazy" decoding="async" alt="Kombi 7/24 Ankara’nın Keçiören Osmangazi Mahallesi Aşıkpaşa Caddesi’ndeki konumunu gösteren harita">
     <span class="mapbox__marker" aria-hidden="true"><span class="mapbox__pulse"></span>${icon('pin', 'ico ico--xl')}<b>KOMBİ 7/24 ANKARA</b></span>
-    <iframe class="mapbox__frame" src="https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&amp;z=16&amp;hl=tr&amp;output=embed" title="Kombi 7/24 Ankara konumu – Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <iframe class="mapbox__frame" src="${site.mapsCidUrl}&amp;output=embed&amp;hl=tr" title="Kombi 7/24 Ankara konumu – Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   </div>
   <figcaption class="mapbox__cap">${icon('pin', 'ico ico--sm')}<span>${site.address.street}, ${site.address.postalCode} ${site.address.district} / ${site.address.city}</span><small>Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar · Google Haritalar</small></figcaption>
 </figure>`;
@@ -581,3 +581,22 @@ export const serviceAreaMap = ({ active, compact = false } = {}) => {
 // Paylaşım görseli: sayfanın kendi fotoğrafının JPG sürümü varsa ve stok (CC) değilse onu kullan
 const IMG_DIR = new URL('../assets/img/', import.meta.url);
 export const ogFor = (name) => (name && !isCC(name) && existsSync(new URL(`${name}.jpg`, IMG_DIR)) ? `/images/${name}.jpg` : undefined);
+
+// Google Haritalar bölümü: işletmenin Google kaydı (puan ve yorum bağlantısı Google kartında canlı görünür) + büyük konum haritası
+export const googleMapsSection = ({ cls = '', id = 'google-haritalar' } = {}) => html`<section class="section gmaps ${cls}" id="${id}" aria-labelledby="${id}-baslik">
+  <div class="wrap">
+    <div class="section__head gmaps__head">
+      <div>
+        <h2 id="${id}-baslik">Google Haritalar’da Kombi 7/24 Ankara</h2>
+        <p class="section__intro">Konumumuzu, Google puanımızı ve müşteri yorumlarını haritadaki işletme kartından görebilirsiniz. Servis aldıysanız yorumunuzu Google’da paylaşabilirsiniz.</p>
+      </div>
+      <div class="gmaps__actions">
+        <a class="btn btn--ember" href="${site.mapsCidUrl}" target="_blank" rel="noopener" data-track="reviews_click" data-loc="${id}">${icon('star')}<span>Google yorumlarını oku</span></a>
+        <a class="btn btn--outline" href="${site.mapsCidUrl}" target="_blank" rel="noopener" data-track="review_write_click" data-loc="${id}">${icon('form')}<span>Yorum yazın</span></a>
+        <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=${site.geo.lat},${site.geo.lng}" target="_blank" rel="noopener" data-track="directions_click" data-loc="${id}">${icon('route')}<span>Yol tarifi al</span></a>
+      </div>
+    </div>
+    ${mapEmbed({ large: true })}
+    <p class="gmaps__note">${icon('info', 'ico ico--sm')}Puan ve yorumlar Google Haritalar’dan canlı gösterilir; sitede yorum metni kopyalanmaz.</p>
+  </div>
+</section>`;

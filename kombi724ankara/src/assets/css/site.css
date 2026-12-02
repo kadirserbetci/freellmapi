@@ -1430,3 +1430,13 @@ body:has(.final-cta) .footer__cta { display: none; }
 .steps-inline .process__step::before { content: none; }
 /* Blog kategori çubuğu: geniş ekranda alt satıra sarılır, dar ekranda kaydırılır */
 @media (min-width: 900px) { .catnav { overflow: visible; } .catnav ul { width: auto; flex-wrap: wrap; } }
+
+/* Google Haritalar bölümü: büyük konum haritası + yorum bağlantıları */
+.gmaps__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; }
+.gmaps__head > div:first-child { max-width: 640px; }
+.gmaps__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.mapbox--large .mapbox__map { aspect-ratio: auto; height: clamp(420px, 62vh, 620px); }
+.mapbox--large { box-shadow: 0 26px 60px rgba(11, 37, 69, .14); }
+.gmaps__note { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: var(--muted); font-size: .88rem; }
+.gmaps__note .ico { color: var(--ember); flex: none; }
+@media (max-width: 640px) { .mapbox--large .mapbox__map { height: 440px; } .gmaps__actions .btn { flex: 1 1 100%; } }
