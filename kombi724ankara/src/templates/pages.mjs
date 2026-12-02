@@ -365,6 +365,7 @@ export function servicesHub() {
     crumbs,
     h1: 'Ankara Kombi Servisi Hizmetleri',
     lead: 'Kombinizle ilgili ihtiyacınızı aşağıdan seçin. Her hizmet sayfasında belirtileri, servis sürecini ve sık sorulan soruları bulabilirsiniz.',
+    media: html`<figure class="phero__fig phero__fig--sahne">${sahneImg('sayfa-hizmetler', { loading: 'eager', priority: true })}</figure>`,
     ctas: ctaTrio({ loc: 'hizmetler-hero' }),
   })}
   ${group('Ana hizmetler', '', byGroup('ana'), 'cards')}

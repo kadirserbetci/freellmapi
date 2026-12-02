@@ -14,6 +14,9 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hizmetler.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-tamirati/</loc>
@@ -33,7 +36,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/ai-kombi-bakimi.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/saha-bakim.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-bakimi.svg</image:loc>
@@ -1568,6 +1571,9 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hata-kodlari.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-hata-kodlari/vaillant/</loc>
@@ -4390,6 +4396,12 @@
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/sayfa-iletisim.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hizmetler.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hata-kodlari.svg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hakkimizda.svg</image:loc>

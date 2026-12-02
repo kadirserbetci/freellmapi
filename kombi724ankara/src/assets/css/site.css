@@ -870,7 +870,7 @@ body { padding-bottom: calc(var(--bar-h) + 10px + env(safe-area-inset-bottom, 0p
 .causes strong { display: block; color: var(--navy); }
 .causes p { margin-top: 4px; color: var(--muted) !important; font-size: var(--fs-small); }
 .kb-cta { display: grid; gap: 16px; margin: 2.4em 0 !important; padding: 22px; border-radius: var(--radius-l); background: var(--navy); color: #fff; }
-@media (min-width: 720px) { .kb-cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+@media (min-width: 720px) { .kb-cta { padding: 26px 28px; } }
 .kb-cta__title { font-weight: 750; font-stretch: 108%; font-size: 1.15rem; color: #fff !important; }
 .kb-cta p { color: var(--muted-on-navy) !important; font-size: var(--fs-small); }
 .kb-cta__actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -1938,3 +1938,11 @@ body:has(.final-cta) .footer__cta { display: none; }
   .location__actions { display: grid; grid-template-columns: 1fr; }
   .location__actions .btn { width: 100%; }
 }
+
+/* Parça sayfası: "Kombideki yeri" metni ve yakın görünüm şeması yan yana */
+.kb-place { display: grid; gap: 16px; }
+.kb-place .kb-zoom { float: none; width: 100%; max-width: 300px; margin: 0; }
+@media (min-width: 600px) {
+  .kb-place { grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; align-items: center; }
+}
+.form-layout__aside .steps-inline + .small-note { margin-top: 14px; }

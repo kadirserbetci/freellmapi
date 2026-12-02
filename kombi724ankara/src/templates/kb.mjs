@@ -190,7 +190,7 @@ export function partPage(p) {
   const faults = resolve((p.faults || []).map((s) => `kombi-arizalari/${s}`));
   const blocks = [
     ['gorevi', 'Görevi', md(p.task)],
-    ['yeri', 'Kombideki yeri', html`${md(p.location)}${p.diagram ? html`<figure class="kb-zoom"><img src="${diagramSrc(p.slug + '-yakin')}" width="300" height="300" alt="${esc(p.name)} yakın görünüm (şematik)" loading="lazy"><figcaption>${esc(p.name)}: yakın görünüm (şematik)</figcaption></figure>` : ''}`],
+    ['yeri', 'Kombideki yeri', p.diagram ? html`<div class="kb-place"><div class="kb-place__text">${md(p.location)}</div><figure class="kb-zoom"><img src="${diagramSrc(p.slug + '-yakin')}" width="300" height="300" alt="${esc(p.name)} yakın görünüm (şematik)" loading="lazy"><figcaption>${esc(p.name)}: yakın görünüm (şematik)</figcaption></figure></div>` : md(p.location)],
     ['calisma', 'Çalışma prensibi', md(p.principle)],
     ['baglantili', 'Bağlantılı olduğu parçalar', connected.length ? html`<ul class="pill-links">${connected.map((c) => html`<li><a href="${c.path}">${esc(c.shortTitle)}</a></li>`)}</ul>${p.connectedNote ? md(p.connectedNote) : ''}` : md(p.connectedNote)],
     ['belirtiler', 'Arızalandığında görülebilecek belirtiler', list(p.symptoms)],
@@ -377,6 +377,7 @@ export function codesHub() {
     h1: 'Kombi hata kodları ve anlamları',
     lead: 'Ekranda gördüğünüz kodun anlamını markanıza göre bulun. Kodları yalnızca üreticilerin yayımladığı kılavuz ve resmi destek sayfalarından aldık; her tabloda kaynağı ve kapsadığı modelleri belirttik.',
     extra: searchBox({ id: 'kod-ara', placeholder: 'Kodu yazın: F.28, E01, 6A, EA…' }),
+    media: html`<figure class="phero__fig phero__fig--sahne">${sahneImg('sayfa-hata-kodlari', { loading: 'eager', priority: true })}</figure>`,
   })}
 ${independentBox()}
 <div class="wrap section">

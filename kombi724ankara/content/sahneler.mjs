@@ -394,6 +394,10 @@ const kurumsal = [
     ciz: () => [zemin(336, 260), z.telefon(110, 110, { ekran: 'form', s: 1.2 }), z.takvim(260, 104, { ay: 'SERVİS', isaret: [11] }), z.pano(450, 90, { n: 4, isaretli: 3 })] },
   { key: 'sayfa-iletisim', hedef: '/iletisim/', ton: 'soguk', alt: 'İletişim: telefon, WhatsApp mesajı, konum işareti ve servis aracı',
     ciz: () => [z.rr(0, 322, 640, 78, 0, '#cdd5df'), z.telefon(80, 96, { ekran: 'ara' }), z.balon(180, 80, { metin: 'Merhaba!', w: 130, h: 54 }), z.ik('pin', 400, 40, 110, P.ember, 2), z.arac(360, 300, { s: 0.9 })] },
+  { key: 'sayfa-hizmetler', hedef: '/hizmetler/', ton: 'sicak', alt: 'Hizmetlerimiz: çalışan kombi, ısınan petek ve alet çantasıyla teknisyen',
+    ciz: () => [z.oda({ pencere: 'kar', px: 500 }), z.kombi({ x: 60, y: 92, ekran: '60°', semboller: ['alev'] }), z.petek(236, 196, { n: 7, h: 110 }), z.teknisyen(452, 350, { poz: 'el', alet: 'anahtar' }), z.canta(500, 292, { s: 0.6 })] },
+  { key: 'sayfa-hata-kodlari', hedef: '/kombi-hata-kodlari/', ton: 'lacivert', alt: 'Hata kodu merkezi: kombi ekranındaki kod, üretici kılavuzu ve büyüteç',
+    ciz: () => [z.ekran(60, 96, { w: 300, h: 160, metin: 'F.28', renk: '#ff8a5c', alt: 'EKRANDAKİ KOD' }), z.kilavuz(410, 110, { s: 1.05 }), z.buyutec(520, 270, { r: 44 })] },
   { key: 'sayfa-hakkimizda', hedef: '/hakkimizda/', ton: 'gunes', alt: 'Ekibimiz: Keçiören’deki merkezimizden yola çıkan teknisyenler, servis aracı ve alet çantası',
     ciz: () => [z.estergon(548, 300, { s: 0.6 }), z.rr(0, 322, 640, 78, 0, '#cdd5df'), z.arac(24, 290, { s: 0.92 }), z.teknisyen(300, 350, { poz: 'tablet' }), z.teknisyen(392, 350, { poz: 'el', alet: 'anahtar', ten: P.skin2 }), z.canta(440, 290, { s: 0.6 })] },
 ];
