@@ -24,7 +24,7 @@ import * as MT from './templates/markalar.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
-import { kb, KB_ROOT, CODES_ROOT, setBlogIndex, allCodes } from '../content/bilgi-merkezi.mjs';
+import { kb, KB_ROOT, CODES_ROOT, setBlogIndex, allCodes, codeAnchor } from '../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../content/hata-kodlari.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -175,8 +175,13 @@ for (const c of kb.categories) {
 }
 add(CODES_ROOT, KBT.codesHub(), { priority: 0.9, changefreq: 'weekly' });
 for (const b of codeBrands) add(`${CODES_ROOT}${b.slug}/`, KBT.codesBrandPage(b), { priority: b.verified ? 0.8 : 0.5 });
-for (const x of allCodes) add(x.path, KBT.codePage(x), { priority: 0.6 });
-write('arama-dizini.json', JSON.stringify(KBT.searchIndex(posts, services)));
+// Önizleme sürümü en fazla 511 dosya tutabilir. Önizlemeye yalnızca bazı markaların kod sayfaları girer;
+// diğer kod bağlantıları marka tablosundaki ilgili satıra yönlenir. Canlı derlemede tüm kod sayfaları yazılır.
+const PREVIEW_CODE_BRANDS = new Set(['vaillant', 'demirdokum']);
+const previewCodeRedirect = new Map(PREVIEW ? allCodes.filter((x) => !PREVIEW_CODE_BRANDS.has(x.b.slug)).map((x) => [x.path, `${CODES_ROOT}${x.b.slug}/#kod-${codeAnchor(x.c.code, x.b.groups ? x.g.title : '')}`]) : []);
+const codeAlias = (s) => (previewCodeRedirect.size ? s.replace(/"(\/kombi-hata-kodlari\/[a-z0-9-]+\/[a-z0-9-]+\/)"/g, (m, u) => (previewCodeRedirect.has(u) ? `"${previewCodeRedirect.get(u)}"` : m)) : s);
+for (const x of allCodes) if (!previewCodeRedirect.has(x.path)) add(x.path, KBT.codePage(x), { priority: 0.6 });
+write('arama-dizini.json', codeAlias(JSON.stringify(KBT.searchIndex(posts, services))));
 const blogPages = Math.ceil(posts.length / BT.PER_PAGE);
 for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/`, BT.blogIndex(posts, n), { priority: n === 1 ? 0.7 : 0.4, changefreq: 'weekly' });
 for (const c of BT.blogCategories) add(`/blog/kategori/${c.slug}/`, BT.blogCategoryPage(c, posts), { priority: 0.5, changefreq: 'weekly' });
@@ -237,7 +242,7 @@ for (const p of pages) {
       .replace(/ sizes="[^"]*"/g, '')
       // Önizleme penceresi dış çerçeveleri engeller: Google haritası yerine statik konum haritası görünür
       .replace(/<iframe class="mapbox__frame"[^>]*><\/iframe>/g, '');
-    html = relativize(html, p.path);
+    html = relativize(codeAlias(html), p.path);
   }
   write(pageFile(p.path), html);
 }
