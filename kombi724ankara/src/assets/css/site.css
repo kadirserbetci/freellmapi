@@ -1688,3 +1688,48 @@ body:has(.final-cta) .footer__cta { display: none; }
 @media (min-width: 600px) and (max-width: 999px) {
   .hero--photo .hero__img { height: clamp(320px, 50vh, 520px); height: clamp(320px, 50svh, 520px); object-position: 60% 34%; }
 }
+
+/* ---------------------------------------------------------------------------
+   Çevrim içi düğmesi (kapak fotoğrafının üstünde) ve 7/24 kombi servis talebi bölümü.
+   Yeşil nokta yalnızca transform/opacity ile parlar; hareket azaltıldığında sabit kalır. */
+.live-dot { position: relative; display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 50%; background: #2bd86a;
+  box-shadow: 0 0 0 2px rgba(43, 216, 106, .22), 0 0 12px 2px rgba(43, 216, 106, .75); }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2bd86a; opacity: .75; animation: live-ping 1.9s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes live-ping { 0% { transform: scale(1); opacity: .75; } 80%, 100% { transform: scale(2.9); opacity: 0; } }
+.live-btn { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 15px; border-radius: 999px; color: #fff; text-decoration: none;
+  background: rgba(7, 26, 51, .8); border: 1px solid rgba(255, 255, 255, .24); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .65);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .15s ease, background-color .15s ease; }
+.live-btn:hover { background: rgba(7, 26, 51, .94); transform: translateY(-1px); }
+.live-btn:active { transform: scale(.98); }
+.live-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.live-btn__text { display: grid; line-height: 1.15; text-align: left; }
+.live-btn__text small { font-size: .72rem; font-weight: 650; color: #a8f0c4; letter-spacing: .02em; }
+.live-btn__text strong { font-size: .92rem; font-weight: 800; letter-spacing: .04em; font-stretch: 108%; }
+.live-btn .ico { width: 16px; height: 16px; opacity: .85; }
+.hero--photo .hero__side .live-btn { position: absolute; z-index: 3; }
+@media (min-width: 1000px) {
+  .hero--photo .hero__side .live-btn { top: clamp(22px, 3.4vw, 44px); right: var(--gutter-r, 24px); }
+}
+@media (max-width: 999px) {
+  .hero--photo .hero__side .live-btn { left: var(--gutter, 16px); top: 12px; padding: 8px 13px 8px 12px; gap: 10px; }
+  .hero--photo .hero__side .live-btn__text strong { font-size: .84rem; }
+  .hero--photo .hero__credit { top: auto; bottom: 52px; right: 10px; }
+}
+@media (max-width: 379px) { .hero--photo .hero__side .live-btn .ico { display: none; } }
+
+.live-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 14px 6px 12px; border-radius: 999px;
+  background: #e7f7ed; border: 1px solid #bfe6cd; color: #0b5a2d; font-size: .85rem; font-weight: 700; }
+.talep__head { max-width: 780px; }
+.talep__title { margin-top: 14px; font-size: var(--fs-h2); }
+.talep__lead { margin-top: 12px; color: var(--muted); max-width: 62ch; }
+.talep__ways { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 28px 0 40px; padding: 0; }
+@media (min-width: 760px) { .talep__ways { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.talep__way { display: flex; flex-direction: column; gap: 10px; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-1); }
+.talep__way h3 { font-size: 1.1rem; }
+.talep__way p { flex: 1; color: var(--muted); }
+.talep__num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; }
+.talep__form .form-layout__title { font-size: 1.5rem; }
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after { animation: none; opacity: 0; }
+  .live-btn, .live-btn:hover { transition: none; transform: none; }
+}

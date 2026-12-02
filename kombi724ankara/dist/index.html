@@ -13,7 +13,7 @@
 <link rel="preload" href="/assets/archivo-tr-latin.e262eb37f9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/archivo-tr-ext.69d14e3bcf.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.1bedab644e.css">
+<link rel="stylesheet" href="/assets/site.4a79583c3d.css">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -174,7 +174,6 @@
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <a class="btn-247" href="/servis-kaydi/" data-track="form_click" data-loc="hero-247"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>7/24 SERVİS TALEBİ</span></a>
       <h1 id="hero-baslik" class="hero__title" lang="tr">Ankara Kombi Servisi</h1>
       <p class="hero__promise">Ankara genelinde tüm marka ve model kombilerde; profesyonel teknik uzmanlık, güvenilir işçilik ve koşulsuz müşteri memnuniyeti anlayışıyla, her aşamada şeffaf ve çözüm odaklı servis hizmeti sunuyoruz.</p>
       <div class="cta-row cta-row--hero">
@@ -195,6 +194,7 @@
       <figure class="hero__media">
         <div class="hero__frame"><picture><source type="image/avif" srcset="/images/ai-kapak-teknisyen-640.avif 640w, /images/ai-kapak-teknisyen-960.avif 960w, /images/ai-kapak-teknisyen-1280.avif 1280w, /images/ai-kapak-teknisyen-1600.avif 1600w, /images/ai-kapak-teknisyen-1679.avif 1679w" sizes="(min-width: 1000px) 64vw, 94vw"><img class="hero__img" src="/images/ai-kapak-teknisyen-1679.webp" srcset="/images/ai-kapak-teknisyen-640.webp 640w, /images/ai-kapak-teknisyen-960.webp 960w, /images/ai-kapak-teknisyen-1280.webp 1280w, /images/ai-kapak-teknisyen-1600.webp 1600w, /images/ai-kapak-teknisyen-1679.webp 1679w" sizes="(min-width: 1000px) 64vw, 94vw" width="1679" height="937" alt="Duvardaki kombinin kontrol panelinde tornavidayla ayar yapan, Kombi 7/24 Ankara iş kıyafetli teknisyen" loading="eager" decoding="async" fetchpriority="high"></picture></div>
       </figure>
+      <a class="live-btn" href="#servis-talebi" data-track="form_cta_click" data-loc="hero-live"><span class="live-dot" aria-hidden="true"></span><span class="live-btn__text"><small>Çevrim içi · talepler 7/24 alınır</small><strong>7/24 KOMBİ SERVİS TALEBİ</strong></span><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></a>
       <p class="credit hero__credit">Görsel yapay zekâ ile üretilmiştir · <a href="/gorsel-kaynaklari/#yapay-zeka">Görsel kaynakları</a></p>
     </div>
   </div>
@@ -404,23 +404,46 @@
   </div>
 </section>
 
-<section class="section section--form" id="servis-kaydi" aria-labelledby="servis-formu-baslik">
-  <span id="kayit" class="anchor-alias" aria-hidden="true"></span>
-  <div class="wrap form-layout">
-    <div class="form-layout__aside">
-      <h2 class="form-layout__title">Telefon açmadan servis kaydı açın</h2>
-      <p>Formu doldurup “WhatsApp ile Gönder” düğmesine dokunun. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; mesajı göndermeniz yeterli.</p>
-      <ul class="aside-points">
-        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Yaklaşık 1 dakikada doldurulur</li>
-        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Hata kodunu veya fotoğrafı eklerseniz hazırlıklı geliriz</li>
-        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Bilgileriniz sitemizde saklanmaz</li>
-      </ul>
-      <div class="aside-call">
-        <p>Acil bir durum mu var?</p>
-        <a class="btn btn--navy btn--block" href="tel:+905357212190" data-track="phone_click" data-loc="form-yan"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>Hemen Ara<span class="btn__num">0535 721 21 90</span></span></a>
-      </div>
+<section class="section section--form talep" id="servis-kaydi" aria-labelledby="talep-baslik">
+  <span id="kayit" class="anchor-alias" aria-hidden="true"></span><span id="servis-talebi" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="talep__head">
+      <p class="live-pill"><span class="live-dot" aria-hidden="true"></span>Çevrim içi · talepler 7/24 alınır</p>
+      <h2 id="talep-baslik" class="talep__title">7/24 KOMBİ SERVİS TALEBİ</h2>
+      <p class="talep__lead">Gece ya da gündüz, size uygun yolu seçin. Talebinizi aldıktan sonra sizi arar, arızayı dinler ve ziyaret zamanını birlikte planlarız.</p>
     </div>
-    <div class="form-card" id="servis-formu-kart">
+    <ol class="talep__ways">
+      <li class="talep__way">
+        <span class="talep__num" aria-hidden="true">1</span>
+        <h3>Telefonla arayın</h3>
+        <p>Arızayı anlatın, hangi kontrolleri yapabileceğinizi birlikte bakalım.</p>
+        <a class="btn btn--ember btn--block" href="tel:+905357212190" data-track="phone_click" data-loc="talep247"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>Hemen Ara<span class="btn__num">0535 721 21 90</span></span></a>
+      </li>
+      <li class="talep__way">
+        <span class="talep__num" aria-hidden="true">2</span>
+        <h3>WhatsApp’tan yazın</h3>
+        <p>Ekrandaki kodun ya da kombinin fotoğrafını gönderin, hazırlıklı gelelim.</p>
+        <a class="btn btn--wa btn--block" href="https://wa.me/905357212190?text=Merhaba%2C%20Kombi%207%2F24%20Ankara.%207%2F24%20kombi%20servis%20talebi%20olu%C5%9Fturmak%20istiyorum." target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="talep247"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WHATSAPP’TAN ULAŞ</span></a>
+      </li>
+      <li class="talep__way">
+        <span class="talep__num" aria-hidden="true">3</span>
+        <h3>Servis kaydı açın</h3>
+        <p>Aşağıdaki formu yaklaşık 1 dakikada doldurun; talep WhatsApp mesajı olarak hazırlanır.</p>
+        <a class="btn btn--navy btn--block" href="#servis-formu" data-track="form_cta_click" data-loc="talep247"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-form"/></svg><span>SERVİS KAYDI OLUŞTUR</span></a>
+      </li>
+    </ol>
+    <div class="form-layout talep__form">
+      <div class="form-layout__aside">
+        <h3 class="form-layout__title">Telefon açmadan servis kaydı</h3>
+        <p>Formu doldurup “WhatsApp ile Gönder” düğmesine dokunun. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; mesajı göndermeniz yeterli.</p>
+        <ul class="aside-points">
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Yaklaşık 1 dakikada doldurulur</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Hata kodunu veya fotoğrafı eklerseniz hazırlıklı geliriz</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ücret cihaz görüldükten sonra, işlemden önce bildirilir</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Bilgileriniz sitemizde saklanmaz</li>
+        </ul>
+      </div>
+      <div class="form-card" id="servis-formu-kart">
   <div class="form-card__head">
     <p class="pill"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-form"/></svg>Online servis kayıt formu</p>
     <h2 id="servis-formu-baslik">Servis Kaydı Aç</h2>
@@ -538,6 +561,7 @@
     </div>
   </form>
 </div>
+    </div>
   </div>
 </section>
 

@@ -93,7 +93,6 @@ export function homePage(posts = []) {
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <a class="btn-247" href="/servis-kaydi/" data-track="form_click" data-loc="hero-247">${icon('clock', 'ico')}<span>7/24 SERVİS TALEBİ</span></a>
       <h1 id="hero-baslik" class="hero__title" lang="tr">Ankara Kombi Servisi</h1>
       <p class="hero__promise">${site.heroPromise}</p>
       <div class="cta-row cta-row--hero">
@@ -114,6 +113,7 @@ export function homePage(posts = []) {
       <figure class="hero__media">
         <div class="hero__frame">${img(aiFor('hero')?.name || 'kombi-teknisyen-ayar', aiFor('hero')?.title || 'Kombinin kontrol panelinde ayar yapan teknisyen', { loading: 'eager', sizes: '(min-width: 1000px) 64vw, 94vw', cls: 'hero__img' })}</div>
       </figure>
+      <a class="live-btn" href="#servis-talebi" data-track="form_cta_click" data-loc="hero-live"><span class="live-dot" aria-hidden="true"></span><span class="live-btn__text"><small>Çevrim içi · talepler 7/24 alınır</small><strong>7/24 KOMBİ SERVİS TALEBİ</strong></span>${icon('chev-r', 'ico ico--sm')}</a>
       <p class="credit hero__credit">Görsel yapay zekâ ile üretilmiştir · <a href="/gorsel-kaynaklari/#yapay-zeka">Görsel kaynakları</a></p>
     </div>
   </div>
@@ -202,23 +202,47 @@ ${section({
   </div>
 </section>
 
-<section class="section section--form" id="servis-kaydi" aria-labelledby="servis-formu-baslik">
-  <span id="kayit" class="anchor-alias" aria-hidden="true"></span>
-  <div class="wrap form-layout">
-    <div class="form-layout__aside">
-      <h2 class="form-layout__title">Telefon açmadan servis kaydı açın</h2>
-      <p>Formu doldurup “WhatsApp ile Gönder” düğmesine dokunun. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; mesajı göndermeniz yeterli.</p>
-      <ul class="aside-points">
-        <li>${icon('check')}Yaklaşık 1 dakikada doldurulur</li>
-        <li>${icon('check')}Hata kodunu veya fotoğrafı eklerseniz hazırlıklı geliriz</li>
-        <li>${icon('check')}Bilgileriniz sitemizde saklanmaz</li>
-      </ul>
-      <div class="aside-call">
-        <p>Acil bir durum mu var?</p>
-        ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'form-yan' })}
-      </div>
+<section class="section section--form talep" id="servis-kaydi" aria-labelledby="talep-baslik">
+  <span id="kayit" class="anchor-alias" aria-hidden="true"></span><span id="servis-talebi" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="talep__head">
+      <p class="live-pill"><span class="live-dot" aria-hidden="true"></span>Çevrim içi · talepler 7/24 alınır</p>
+      <h2 id="talep-baslik" class="talep__title">7/24 KOMBİ SERVİS TALEBİ</h2>
+      <p class="talep__lead">Gece ya da gündüz, size uygun yolu seçin. Talebinizi aldıktan sonra sizi arar, arızayı dinler ve ziyaret zamanını birlikte planlarız.</p>
     </div>
-    ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
+    <ol class="talep__ways">
+      <li class="talep__way">
+        <span class="talep__num" aria-hidden="true">1</span>
+        <h3>Telefonla arayın</h3>
+        <p>Arızayı anlatın, hangi kontrolleri yapabileceğinizi birlikte bakalım.</p>
+        ${callBtn({ cls: 'btn btn--ember btn--block', loc: 'talep247' })}
+      </li>
+      <li class="talep__way">
+        <span class="talep__num" aria-hidden="true">2</span>
+        <h3>WhatsApp’tan yazın</h3>
+        <p>Ekrandaki kodun ya da kombinin fotoğrafını gönderin, hazırlıklı gelelim.</p>
+        ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN ULAŞ', loc: 'talep247', msg: 'Merhaba, Kombi 7/24 Ankara. 7/24 kombi servis talebi oluşturmak istiyorum.' })}
+      </li>
+      <li class="talep__way">
+        <span class="talep__num" aria-hidden="true">3</span>
+        <h3>Servis kaydı açın</h3>
+        <p>Aşağıdaki formu yaklaşık 1 dakikada doldurun; talep WhatsApp mesajı olarak hazırlanır.</p>
+        <a class="btn btn--navy btn--block" href="#servis-formu" data-track="form_cta_click" data-loc="talep247">${icon('form')}<span>SERVİS KAYDI OLUŞTUR</span></a>
+      </li>
+    </ol>
+    <div class="form-layout talep__form">
+      <div class="form-layout__aside">
+        <h3 class="form-layout__title">Telefon açmadan servis kaydı</h3>
+        <p>Formu doldurup “WhatsApp ile Gönder” düğmesine dokunun. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; mesajı göndermeniz yeterli.</p>
+        <ul class="aside-points">
+          <li>${icon('check')}Yaklaşık 1 dakikada doldurulur</li>
+          <li>${icon('check')}Hata kodunu veya fotoğrafı eklerseniz hazırlıklı geliriz</li>
+          <li>${icon('check')}Ücret cihaz görüldükten sonra, işlemden önce bildirilir</li>
+          <li>${icon('check')}Bilgileriniz sitemizde saklanmaz</li>
+        </ul>
+      </div>
+      ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
+    </div>
   </div>
 </section>
 
