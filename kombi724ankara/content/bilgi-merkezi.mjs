@@ -75,6 +75,17 @@ const cats = [
 ];
 
 const short = (t) => t.replace(/^Kombi neden /, '').replace(/\?$/, '');
+// Her hata kodunun kendi sayfası: /kombi-hata-kodlari/<marka>/<model-ailesi->kod/
+const asciiTr = (s) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c');
+export const normCode = (code) => asciiTr(code).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const groupShort = (t) => (t ? asciiTr(t).split(/[^a-z0-9]+/).filter((w) => w && !/^\d/.test(w)).slice(0, 2).join('-') : '');
+export const codeSlug = (code, group) => (group ? groupShort(group) + '-' : '') + normCode(code);
+export const codePath = (brandSlug, code, group) => `${CODES_ROOT}${brandSlug}/${codeSlug(code, group)}/`;
+// Tüm doğrulanmış kodlar, sayfa yollarıyla birlikte
+export const allCodes = codeBrands.filter((x) => x.verified).flatMap((b) =>
+  (b.groups || [{ title: '', codes: b.codes }]).flatMap((g) => g.codes.map((c, i) => ({ b, g, c, i, path: codePath(b.slug, c.code, b.groups ? g.title : ''), scope: g.title || b.sources.map((s) => s.models).join(', ') })))
+);
+
 export const codeAnchor = (code, group) => (group ? group.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').slice(0, 14) + '-' : '') + code.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const all = [];
@@ -125,7 +136,7 @@ export function codeRefsForPart(slug) {
   const out = [];
   for (const b of codeBrands.filter((x) => x.verified)) {
     const groups = b.groups || [{ title: '', codes: b.codes }];
-    for (const g of groups) for (const c of g.codes) if (c.part === slug) out.push({ brand: b.slug, brandName: b.name, group: g.title, code: c.code, meaning: c.meaning, anchor: codeAnchor(c.code, b.groups ? g.title : '') });
+    for (const g of groups) for (const c of g.codes) if (c.part === slug) out.push({ brand: b.slug, brandName: b.name, group: g.title, code: c.code, meaning: c.meaning, anchor: codeAnchor(c.code, b.groups ? g.title : ''), path: codePath(b.slug, c.code, b.groups ? g.title : '') });
   }
   return out;
 }

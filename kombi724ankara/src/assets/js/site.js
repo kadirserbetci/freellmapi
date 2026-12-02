@@ -262,6 +262,7 @@
       setSel('ilce', qs.get('ilce'));
       setSel('marka', qs.get('marka'));
       if (qs.get('mahalle') && form.elements.mahalle && !form.elements.mahalle.value) form.elements.mahalle.value = qs.get('mahalle').slice(0, 80);
+      if (qs.get('model') && form.elements.model && !form.elements.model.value) form.elements.model.value = qs.get('model').slice(0, 80);
       if (qs.get('telefon') && form.elements.telefon) form.elements.telefon.value = qs.get('telefon').slice(0, 20);
       if (qs.get('konu') && form.elements.aciklama && !form.elements.aciklama.value) form.elements.aciklama.value = 'Konu: ' + qs.get('konu').slice(0, 120);
     } catch (e) { /* eski tarayıcılar */ }

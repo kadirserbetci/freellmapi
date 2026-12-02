@@ -194,6 +194,28 @@ const stats = {
   if (!/<a class="live-btn" href="#servis-talebi"[^>]*><span class="live-dot"[\s\S]*?7\/24 KOMBİ SERVİS TALEBİ<\/strong>/.test(home)) fail('/', 'kapaktaki çevrim içi 7/24 KOMBİ SERVİS TALEBİ düğmesi yok');
   if (!/id="servis-talebi"/.test(home) || !/>7\/24 KOMBİ SERVİS TALEBİ<\/h2>/.test(home)) fail('/', '7/24 KOMBİ SERVİS TALEBİ bölümü yok');
 }
+
+// Her doğrulanmış hata kodunun kendi sayfası var; sayfa arıza → sebep → "ekiplerimiz gelsin baksın" akışını
+// ve Ara / WhatsApp / Servis kaydı yönlendirmesini içerir. Tablo satırları da aynı yönlendirmeyi taşır.
+{
+  const { allCodes } = await import('../content/bilgi-merkezi.mjs');
+  if (allCodes.length < 300) fail('/kombi-hata-kodlari/', `hata kodu sayfası sayısı beklenenden az: ${allCodes.length}`);
+  for (const x of allCodes) {
+    const f = join(DIST, x.path.slice(1), 'index.html');
+    if (!existsSync(f)) { fail(x.path, 'hata kodu sayfası üretilmemiş'); continue; }
+    const h = readFileSync(f, 'utf8');
+    if (!/Ekiplerimiz gelsin baksın/.test(h)) fail(x.path, '"Ekiplerimiz gelsin baksın" bölümü yok');
+    if (!/class="codeflow__btns">[\s\S]*?href="tel:[\s\S]*?href="https:\/\/wa\.me\/[^"]*\?text=[\s\S]*?href="\/servis-kaydi\/\?hizmet=/.test(h)) fail(x.path, 'Ara → WhatsApp → Servis kaydı sırası yok');
+    if (!h.includes('adı geçen markaların yetkili servisi değildir')) fail(x.path, 'bağımsız servis bildirimi yok');
+  }
+  const brandSlugs = [...new Set(allCodes.map((x) => x.b.slug))];
+  for (const slug of brandSlugs) {
+    const h = readFileSync(join(DIST, 'kombi-hata-kodlari', slug, 'index.html'), 'utf8');
+    const rows = (h.match(/<tr id="kod-/g) || []).length;
+    const strips = (h.match(/class="codefix"/g) || []).length;
+    if (rows !== strips) fail(`/kombi-hata-kodlari/${slug}/`, `${rows} kod satırından ${strips} tanesinde servis yönlendirmesi var`);
+  }
+}
 // v3: yalnızca Gemini görselleri ve işletme fotoğrafları (stok fotoğraf yok)
 {
   const { CC_IMAGES } = await import('../src/content/gorsel-politika.mjs');

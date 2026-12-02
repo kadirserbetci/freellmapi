@@ -24,7 +24,7 @@ import * as MT from './templates/markalar.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
-import { kb, KB_ROOT, CODES_ROOT, setBlogIndex } from '../content/bilgi-merkezi.mjs';
+import { kb, KB_ROOT, CODES_ROOT, setBlogIndex, allCodes } from '../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../content/hata-kodlari.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -175,6 +175,7 @@ for (const c of kb.categories) {
 }
 add(CODES_ROOT, KBT.codesHub(), { priority: 0.9, changefreq: 'weekly' });
 for (const b of codeBrands) add(`${CODES_ROOT}${b.slug}/`, KBT.codesBrandPage(b), { priority: b.verified ? 0.8 : 0.5 });
+for (const x of allCodes) add(x.path, KBT.codePage(x), { priority: 0.6 });
 write('arama-dizini.json', JSON.stringify(KBT.searchIndex(posts, services)));
 const blogPages = Math.ceil(posts.length / BT.PER_PAGE);
 for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/`, BT.blogIndex(posts, n), { priority: n === 1 ? 0.7 : 0.4, changefreq: 'weekly' });

@@ -5,9 +5,9 @@ import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { markdown } from '../lib/markdown.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { waHref, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest, ogFor } from './components.mjs';
+import { waHref, telHref, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest, ogFor } from './components.mjs';
 import { pageHero, HOME } from './pages.mjs';
-import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor } from '../../content/bilgi-merkezi.mjs';
+import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor, allCodes, codePath, normCode } from '../../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
 import { diagramParts } from './diagram.mjs';
 import { brandLogo, brandSideCard, brandNameHtml, independentBox, independentNote } from './markalar.mjs';
@@ -200,7 +200,7 @@ export function partPage(p) {
 }
 
 const codesMini = (codes) => html`<div class="table-wrap"><table class="codes-mini"><thead><tr><th scope="col">Marka / kod</th><th scope="col">Kaynaktaki anlamı</th></tr></thead><tbody>${codes.slice(0, 12).map(
-  (c) => html`<tr><th scope="row"><a href="${CODES_ROOT}${c.brand}/#kod-${c.anchor}">${esc(c.brandName)} ${esc(c.code)}</a>${c.group ? html`<span class="codes-mini__model">${esc(c.group)}</span>` : ''}</th><td>${esc(c.meaning)}</td></tr>`
+  (c) => html`<tr><th scope="row"><a href="${c.path || `${CODES_ROOT}${c.brand}/#kod-${c.anchor}`}">${esc(c.brandName)} ${esc(c.code)}</a>${c.group ? html`<span class="codes-mini__model">${esc(c.group)}</span>` : ''}</th><td>${esc(c.meaning)}</td></tr>`
 )}</tbody></table></div>${codes.length > 12 ? html`<p class="muted">Bu parçayla ilişkili ${codes.length} kod var; tamamı marka sayfalarında.</p>` : ''}<p class="muted">Kodların anlamı model ve yazılım sürümüne göre değişebilir. Tablolar yalnızca kaynağı gösterilen modeller için geçerlidir.</p>`;
 
 // ---------------------------------------------------------------------------
@@ -340,7 +340,7 @@ export function searchIndex(blogPosts, services) {
     ...codeBrands.flatMap((b) => [
       { t: `${b.name} kombi hata kodları`, d: b.verified ? `${countCodes(b)} doğrulanmış kod ve anlamları` : 'Kaynak doğrulaması bekleniyor', u: `${CODES_ROOT}${b.slug}/`, c: 'Hata kodları' },
       ...(b.groups ? b.groups.flatMap((g) => g.codes.map((c) => ({ ...c, g: g.title }))) : (b.codes || [])).map((c) => ({
-        t: `${b.name} ${c.code}`, d: c.meaning, u: `${CODES_ROOT}${b.slug}/#kod-${anchor(c.code, c.g)}`, c: `Hata kodu${c.g ? ' · ' + c.g : ''}`,
+        t: `${b.name} ${c.code}`, d: c.meaning, u: codePath(b.slug, c.code, b.groups ? c.g : ''), c: `Hata kodu${c.g ? ' · ' + c.g : ''}`,
       })),
     ]),
     ...blogPosts.map((p) => ({ t: p.title, d: p.description, u: `/blog/${p.slug}/`, c: 'Blog' })),
@@ -405,7 +405,8 @@ export function codesBrandPage(b) {
   const guide = kb.brandGuides?.[b.slug];
   const table = (g) => html`<div class="codes-wrap"><table class="codes" data-codes><thead><tr><th scope="col">Kod</th><th scope="col">Anlamı</th><th scope="col">Olası nedenler</th><th scope="col">Ne yapabilirsiniz?</th><th scope="col">İlgili parça</th></tr></thead><tbody>${g.codes.map((c) => {
     const part = articleByKey[`kombi-parcalari/${c.part}`];
-    return html`<tr id="kod-${anchor(c.code, b.groups ? g.title : '')}"><th scope="row" data-label="Kod"><span class="code-pill">${esc(c.code)}</span></th><td data-label="Anlamı">${esc(c.meaning)}</td><td data-label="Olası nedenler">${esc(c.causes)}</td><td data-label="Ne yapabilirsiniz?">${esc(c.user)}</td><td data-label="İlgili parça">${part ? html`<a href="${part.path}">${esc(part.shortTitle)}</a>` : '—'}</td></tr>`;
+    const cp = codePath(b.slug, c.code, b.groups ? g.title : '');
+    return html`<tr id="kod-${anchor(c.code, b.groups ? g.title : '')}"><th scope="row" data-label="Kod"><a class="code-pill code-pill--link" href="${cp}" title="${esc(b.name)} ${esc(c.code)} hata kodu: ayrıntılar">${esc(c.code)}</a></th><td data-label="Anlamı">${esc(c.meaning)}</td><td data-label="Olası nedenler">${esc(c.causes)}</td><td data-label="Ne yapabilirsiniz?">${esc(c.user)}${codeFixStrip(b, c, cp, g.title || '')}</td><td data-label="İlgili parça">${part ? html`<a href="${part.path}">${esc(part.shortTitle)}</a>` : '—'}</td></tr>`;
   })}</tbody></table></div>`;
   const body = html`${pageHero({
     crumbs,
@@ -518,3 +519,85 @@ export function diagramFiles(boilerDiagram) {
 }
 
 export { diagramParts };
+
+// ---------------------------------------------------------------------------
+// "Ekiplerimiz gelsin baksın": her kodun altında Ara → WhatsApp → Servis kaydı yönlendirmesi
+const codeWaMsg = (b, c) => waMsgFor(`${b.name} kombim ${c.code} hata kodu veriyor (${c.meaning}).`);
+const codeFormHref = (b, c, model) => `/servis-kaydi/?hizmet=${encodeURIComponent('Kombi Arıza Tespiti')}&marka=${encodeURIComponent(b.name)}${model ? `&model=${encodeURIComponent(model.slice(0, 60))}` : ''}&konu=${encodeURIComponent(`${b.name} ${c.code} hata kodu`)}#servis-formu`;
+const codeFixStrip = (b, c, cp, model) => html`<div class="codefix"><p class="codefix__t">Kod tekrar ediyorsa <strong>ekiplerimiz gelsin baksın</strong></p><div class="codefix__btns">
+<a class="codefix__btn codefix__btn--call" href="${telHref}" data-track="phone_click" data-loc="kod-satir">${icon('phone', 'ico ico--sm')}<span>Ara</span></a>
+<a class="codefix__btn codefix__btn--wa" href="${waHref(codeWaMsg(b, c))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="kod-satir">${icon('whatsapp', 'ico ico--sm')}<span>WhatsApp</span></a>
+<a class="codefix__btn codefix__btn--form" href="${codeFormHref(b, c, model)}" data-track="form_cta_click" data-loc="kod-satir">${icon('form', 'ico ico--sm')}<span>Servis kaydı</span></a>
+</div><a class="codefix__more" href="${cp}">${esc(c.code)} ayrıntıları${icon('chev-r', 'ico ico--sm')}</a></div>`;
+
+const needsService = (c) => /Teknik servis gerektirir|servis gerektirir/i.test(c.user);
+
+// Tek hata kodu sayfası
+export function codePage(x) {
+  const { b, g, c, path, scope } = x;
+  const brandPathCodes = `${CODES_ROOT}${b.slug}/`;
+  const crumbs = [HOME, CODES, { name: `${b.name} hata kodları`, path: brandPathCodes }, { name: c.code, path }];
+  const part = articleByKey[`kombi-parcalari/${c.part}`];
+  const faults = (part?.faults || []).map((f) => articleByKey[`kombi-arizalari/${f}`]).filter(Boolean).slice(0, 4);
+  const same = allCodes.filter((o) => o.b.slug !== b.slug && normCode(o.c.code) === normCode(c.code));
+  const groupCodes = allCodes.filter((o) => o.b === b && o.g === g);
+  const k = groupCodes.findIndex((o) => o.c === c);
+  const prev = groupCodes[k - 1];
+  const next = groupCodes[k + 1];
+  const samePart = allCodes.filter((o) => o.b === b && o.c.part === c.part && o.c !== c).slice(0, 10);
+  const waMsg = codeWaMsg(b, c);
+  const formHref = codeFormHref(b, c, b.groups ? g.title : '');
+  const svc = needsService(c);
+  const family = b.groups ? g.title.split(/\s+/).filter((w) => w && !/^[\d/]/.test(w) && !/^(FX|kW)$/i.test(w)).join(' ') : '';
+  const label = `${b.name}${family ? ' ' + family : ''} ${c.code}`;
+  const body = html`${pageHero({
+    crumbs,
+    h1: `${esc(label)} hata kodu`,
+    lead: html`<strong>${esc(c.meaning)}.</strong> Bu açıklama ${esc(b.name)} ${esc(scope)} için üreticinin yayımladığı belgeye dayanır; aynı kod başka ${esc(b.name)} modellerinde farklı anlama gelebilir.`,
+    extra: html`<div class="cta-row">${callBtn({ cls: 'btn btn--ember', label: 'HEMEN ARA', loc: 'kod-hero' })}${waBtn({ cls: 'btn btn--wa', label: 'WHATSAPP’TAN ULAŞ', msg: waMsg, loc: 'kod-hero' })}</div>`,
+    media: html`<div class="codecard" aria-hidden="true"><span class="codecard__brand">${esc(b.name)}</span><span class="codecard__code">${esc(c.code)}</span><span class="codecard__scope">${esc(scope)}</span></div>`,
+  })}
+${independentBox()}
+<div class="wrap section">
+  <ol class="codeflow" aria-label="${esc(label)} için adım adım yönlendirme">
+    <li class="codeflow__step codeflow__step--ariza"><span class="codeflow__k">${icon('alert', 'ico ico--sm')}Arıza</span><h2>Kombi ${esc(c.code)} gösteriyorsa</h2><p>${esc(c.meaning)}.</p></li>
+    <li class="codeflow__step codeflow__step--sebep"><span class="codeflow__k">${icon('search', 'ico ico--sm')}Sebebi</span><h2>Olası nedenler</h2><p>${esc(c.causes)}.</p></li>
+    <li class="codeflow__step codeflow__step--siz"><span class="codeflow__k">${icon('check', 'ico ico--sm')}Siz ne yapabilirsiniz?</span><h2>${svc ? 'Müdahale etmeyin' : 'Güvenli kontroller'}</h2><p>${esc(c.user)}</p></li>
+    <li class="codeflow__step codeflow__step--biz"><span class="codeflow__k">${icon('wrench', 'ico ico--sm')}Çözüm</span><h2>Ekiplerimiz gelsin baksın</h2><p>${svc ? 'Bu kod cihazın iç aksamında ölçüm ve kontrol gerektirir.' : 'Kontrollerden sonra kod tekrar ediyorsa sorun cihazın içindedir.'} Teknisyenimiz arızayı yerinde ölçümle tespit eder; ücret cihaz görüldükten sonra, işlemden önce bildirilir.</p>
+      <div class="codeflow__btns">
+        ${callBtn({ cls: 'btn btn--ember btn--block', label: 'HEMEN ARA', loc: 'kod-cozum' })}
+        ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN ULAŞ', msg: waMsg, loc: 'kod-cozum' })}
+        ${formBtn({ cls: 'btn btn--navy btn--block', label: 'SERVİS KAYDI OLUŞTUR', href: formHref, loc: 'kod-cozum' })}
+      </div></li>
+  </ol>
+</div>
+${part ? section({ cls: 'section--alt', title: `İlgili parça: ${part.name}`, headId: 'ilgili-parca', body: html`<div class="codepart">
+  <div class="prose"><p>${esc(part.task)}</p>${part.checks?.length ? html`<h3>Ekibimiz yerinde neleri kontrol eder?</h3>${list(part.checks)}` : ''}
+  <p><a class="link-strong" href="${part.path}">${esc(part.title)}${icon('chev-r', 'ico ico--sm')}</a></p></div>
+  ${part.symptoms?.length ? html`<aside class="codepart__aside"><p class="codepart__t">Bu parçada sorun olduğunda sık görülen belirtiler</p>${list(part.symptoms.slice(0, 5))}</aside>` : ''}
+</div>` }) : ''}
+${faults.length ? section({ title: 'Benzer belirtiler için rehberler', headId: 'belirtiler', body: html`<ul class="kcards kcards--4">${faults.map((a) => kbCard(a))}</ul>` }) : ''}
+${same.length ? section({ cls: faults.length ? 'section--alt' : '', title: `${c.code} kodu diğer markalarda`, headId: 'diger-markalar-kod', body: html`<p class="section__intro">Aynı kod farklı markalarda bambaşka bir arızayı gösterebilir. Kombinizin markasını ve modelini kontrol edin.</p><div class="table-wrap"><table class="codes-mini"><thead><tr><th scope="col">Marka / model</th><th scope="col">Kaynaktaki anlamı</th></tr></thead><tbody>${same.map((o) => html`<tr><th scope="row"><a href="${o.path}">${esc(o.b.name)} ${esc(o.c.code)}</a><span class="codes-mini__model">${esc(o.scope)}</span></th><td>${esc(o.c.meaning)}</td></tr>`)}</tbody></table></div>` }) : ''}
+<div class="wrap section codenav">
+  ${samePart.length ? html`<h2 class="kb-cat__group">Aynı parçayla ilgili diğer ${esc(b.name)} kodları</h2><ul class="chips">${samePart.map((o) => html`<li><a class="chip" href="${o.path}"><strong>${esc(o.c.code)}</strong>&nbsp;${esc(o.c.meaning.length > 48 ? o.c.meaning.slice(0, 46) + '…' : o.c.meaning)}</a></li>`)}</ul>` : ''}
+  <nav class="codenav__pn" aria-label="Önceki ve sonraki kod">
+    ${prev ? html`<a class="codenav__a" href="${prev.path}" rel="prev"><small>Önceki kod</small><strong>${esc(prev.c.code)}</strong></a>` : '<span></span>'}
+    <a class="codenav__a codenav__a--all" href="${brandPathCodes}"><small>Tüm tablo</small><strong>${esc(b.name)} hata kodları</strong></a>
+    ${next ? html`<a class="codenav__a codenav__a--next" href="${next.path}" rel="next"><small>Sonraki kod</small><strong>${esc(next.c.code)}</strong></a>` : '<span></span>'}
+  </nav>
+  <div class="prose prose--wide">${safetyNote()}</div>
+</div>
+${finalCta({ waMsg, formHref, title: `${esc(b.name)} kombiniz ${esc(c.code)} mı gösteriyor?`, text: 'Kodu ve modelinizi iletin; ekiplerimiz gelip baksın. Arızayı yerinde tespit eder, ücreti işlemden önce bildiririz.' })}`;
+  const desc = `${label} hata kodu: ${c.meaning}. Olası nedenler, güvenle yapabileceğiniz kontroller ve servis gerektiren durumlar.`;
+  return page({
+    path,
+    title: `${label} Hata Kodu: Anlamı, Nedeni, Çözümü | Kombi 7/24`,
+    description: desc.length > 170 ? desc.slice(0, 166).replace(/\s+\S*$/, '') + '…' : desc,
+    body,
+    crumbs,
+    waMsg,
+    pageType: 'code',
+    pageKey: `${b.slug}-${normCode(c.code)}`,
+    schema: [{ '@type': 'TechArticle', '@id': abs(path) + '#article', headline: `${label} hata kodu`, about: `${b.name} ${scope}`, inLanguage: 'tr-TR', dateModified: kb.updated, author: { '@id': businessId }, publisher: { '@id': businessId }, citation: b.sources.map((s) => s.url) }],
+  });
+}
