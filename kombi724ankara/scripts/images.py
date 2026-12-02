@@ -6,7 +6,8 @@ Kaynaklar:
   src/images-src/cc/*.jpg     Creative Commons lisanslı fotoğraflar (Openverse/Flickr) — bkz. research/gorsel-kaynaklari.md
 Çıktı:
   src/assets/img/<ad>-<genişlik>.avif|webp, <ad>.jpg (paylaşım/şema için), manifest.json
-Kullanım: python3 scripts/images.py
+Kullanım: python3 scripts/images.py                 (tüm görseller)
+          python3 scripts/images.py --sadece ad1,ad2  (yalnızca bu görseller; diğerleri olduğu gibi kalır)
 """
 import json, os
 from PIL import Image, ImageEnhance, ImageOps, ImageFilter
@@ -101,8 +102,17 @@ AI = {g['name']: (g['src'], g.get('box'), [], tuple(g.get('widths', (480, 800, 1
 
 
 def main():
+    import sys
+    only = None
+    if '--sadece' in sys.argv:
+        only = set(sys.argv[sys.argv.index('--sadece') + 1].split(','))
+    mpath = os.path.join(OUT, 'manifest.json')
+    old = json.load(open(mpath)) if os.path.exists(mpath) else {}
     manifest = {}
     for name, (src, box, rects, widths), own in [(k, v, True) for k, v in OWN.items()] + [(k, v, False) for k, v in CC.items()] + [(k, v, False) for k, v in AI.items()]:
+        if only is not None and name not in only and name in old:
+            manifest[name] = old[name]
+            continue
         img = prepare(os.path.join(SRC, src), own)
         if rects:
             img = retouch(img, rects)
@@ -119,7 +129,7 @@ def main():
         jpg.thumbnail((1200, 1200), Image.LANCZOS)
         jpg.save(os.path.join(OUT, f'{name}.jpg'), 'JPEG', quality=80, optimize=True, progressive=True)
         manifest[name] = {'w': w0, 'h': h0, 'widths': ws}
-    json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
+    json.dump(manifest, open(mpath, 'w'), indent=1)
     print(len(manifest), 'görsel hazırlandı')
 
 

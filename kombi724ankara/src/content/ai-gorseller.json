@@ -1,5 +1,23 @@
 [
  {
+  "name": "ai-kapak-teknisyen",
+  "src": "ai/hero/kapak-teknisyen.webp",
+  "title": "Duvardaki kombinin kontrol panelinde tornavidayla ayar yapan, Kombi 7/24 Ankara iş kıyafetli teknisyen",
+  "where": "Ana sayfa kapağı",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı); Real-ESRGAN ile 2 kat netleştirildi",
+  "widths": [
+   640,
+   960,
+   1280,
+   1600,
+   1920,
+   2560
+  ],
+  "targets": [
+   "hero"
+  ]
+ },
+ {
   "name": "ai-ankara-kombi-servisi",
   "src": "ai/hero/ankara-kombi-servisi.webp",
   "title": "Mutfaktaki kombinin kontrol panelini ayarlayan teknisyen",
@@ -19,9 +37,8 @@
   "name": "ai-kombi-bakimi",
   "src": "ai/kombi-bakimi/kombi-bakimi.webp",
   "title": "Kapağı açık kombinin brülör bölümünü fırçayla temizleyen teknisyen",
-  "where": "Ana sayfa, Kombi Bakımı ve blog",
+  "where": "Kombi Bakımı ve blog",
   "targets": [
-   "hero",
    "hizmet:kombi-bakimi",
    "blog:kombi-bakimi-ne-siklikla-yapilmali",
    "blog:kombi-bakim-ucretini-etkileyen-faktorler"

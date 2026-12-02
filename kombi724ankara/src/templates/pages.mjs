@@ -9,7 +9,7 @@ import { semtler, ilceIlgi } from '../content/semtler.mjs';
 import { generalFaq, homeFaq } from '../content/faq.mjs';
 import { legalPages, about } from '../content/pages.mjs';
 import { esc, html, stripTags, trDate } from '../lib/html.mjs';
-import { icon, gaugeSvg, illustrations } from './icons.mjs';
+import { icon, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
@@ -89,7 +89,7 @@ export function homePage(posts = []) {
   const ana = byGroup('ana');
   const latest = posts.slice(0, 3);
   const body = html`
-<section class="hero hero--v4" aria-labelledby="hero-baslik">
+<section class="hero hero--v4 hero--photo" aria-labelledby="hero-baslik">
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__text">
@@ -112,11 +112,7 @@ export function homePage(posts = []) {
     </div>
     <div class="hero__side">
       <figure class="hero__media">
-        <div class="hero__frame">${img(aiFor('hero')?.name || 'kombi-teknisyen-ayar', aiFor('hero')?.title || 'Kombinin kontrol panelinde ayar yapan teknisyen', { loading: 'eager', sizes: '(min-width: 1100px) 520px, (min-width: 760px) 44vw, 92vw', cls: 'hero__img' })}</div>
-        <figcaption class="hero__readout">
-          <span class="hero__gauge">${gaugeSvg({ value: 1.5, size: 'sm', title: 'Basınç göstergesi' })}</span>
-          <span><strong>Basınç 1–1,5 bar arasında mı?</strong> Kombi soğukken olması gereken değer budur. <a href="/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/">Basınç rehberi</a></span>
-        </figcaption>
+        <div class="hero__frame">${img(aiFor('hero')?.name || 'kombi-teknisyen-ayar', aiFor('hero')?.title || 'Kombinin kontrol panelinde ayar yapan teknisyen', { loading: 'eager', sizes: '(min-width: 1000px) 64vw, 94vw', cls: 'hero__img' })}</div>
       </figure>
       <p class="credit hero__credit">Görsel yapay zekâ ile üretilmiştir · <a href="/gorsel-kaynaklari/#yapay-zeka">Görsel kaynakları</a></p>
     </div>
@@ -734,7 +730,7 @@ export function creditsPage() {
   </div>
   <h2 class="kb-cat__group" id="yapay-zeka">Yapay zekâ ile üretilen görseller (${aiImages.length})</h2>
   <p class="muted">Bu görseller Google Gemini ile bu site için özgün olarak üretilmiştir; gerçek bir kişi, marka veya ürünü göstermez.</p>
-  <ul class="credits__grid">${aiImages.map((g) => html`<li id="${g.name}"><figure>${img(g.name, g.title, { sizes: '220px' })}<figcaption><strong>${esc(g.title)}</strong><span>${esc(g.where)} · Google Gemini</span></figcaption></figure></li>`)}</ul>
+  <ul class="credits__grid">${aiImages.map((g) => html`<li id="${g.name}"><figure>${img(g.name, g.title, { sizes: '220px' })}<figcaption><strong>${esc(g.title)}</strong><span>${esc(g.where)} · ${esc(g.tool || 'Google Gemini')}</span></figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group">İşletmeye ait fotoğraflar</h2>
   <ul class="credits__grid">${own.map(([f, t]) => html`<li id="${f}"><figure>${img(f, t, { sizes: '220px' })}<figcaption><strong>${t}</strong><span>Kombi 7/24 Ankara saha fotoğrafı</span></figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group" id="marka-logolari">Marka logoları</h2>
