@@ -34,6 +34,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
 import {
   telHref, waHref, waServiceMsg, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
+  sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI,
 } from './components.mjs';
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
@@ -55,12 +56,12 @@ export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'li
 
 // Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
 const ROUTES = [
-  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.'],
-  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.'],
-  ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Güvenli kontroller ve servis gerektiren durumlar.'],
-  ['#ucret', 'tag', 'Fiyat öğrenmek istiyorum', 'Ücret nasıl belirlenir, nasıl bilgi alırsınız?'],
+  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ana-rota-calismiyor'],
+  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ana-rota-bakim'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ana-rota-petek'],
+  ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ana-rota-kod'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Güvenli kontroller ve servis gerektiren durumlar.', 'ana-rota-su'],
+  ['#ucret', 'tag', 'Fiyat öğrenmek istiyorum', 'Ücret nasıl belirlenir, nasıl bilgi alırsınız?', 'ana-rota-ucret'],
 ];
 
 // Ana sayfa hizmet kartları: "neler yapılır" (hizmet sayfalarındaki adımların özeti)
@@ -133,9 +134,10 @@ export function homePage(posts = []) {
 <section class="routes" aria-labelledby="yonlendirme-baslik">
   <div class="wrap">
     <h2 id="yonlendirme-baslik" class="routes__title">Ne yapmak istiyorsunuz?</h2>
-    <ul class="routes__grid">${ROUTES.map(([href, ic, t, d]) => html`<li><a class="route" href="${href}">
-      <span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
-      <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}
+    <ul class="routes__grid">${ROUTES.map(([href, ic, t, d, art]) => html`<li><a class="route route--art" href="${href}">
+      <span class="route__art" aria-hidden="true">${sahneImg(art, { alt: '', cls: 'route__img' })}</span>
+      <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
+      <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
     </a></li>`)}</ul>
   </div>
 </section>
@@ -354,6 +356,9 @@ export function servicesHub() {
   });
 }
 
+// Hizmet infografiği hangi bölümün başında görünür (bölüm sırası, 0'dan)
+const SAHNE_BOLUM = { 'kombi-tamirati': 2, 'kombi-bakimi': 1, 'kombi-revizyonu': 2, 'kombi-anakart-tamiri': 1, 'petek-temizligi': 1, 'kombi-ariza-tespiti': 1 };
+
 export function servicePage(s) {
   const path = `/hizmetler/${s.slug}/`;
   const crumbs = [HOME, { name: 'Kombi Servisi', path: '/hizmetler/' }, { name: s.name, path }];
@@ -376,7 +381,7 @@ export function servicePage(s) {
 <div class="wrap content-grid">
   <article class="prose">
     <nav class="toc" aria-label="Bu sayfada"><p class="toc__title">Bu sayfada</p><ol>${toc.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}<li><a href="#sss">Sık sorulan sorular</a></li></ol></nav>
-    ${s.sections.map((sec, i) => html`<section aria-labelledby="b${i + 1}"><h2 id="b${i + 1}">${sec.h2}</h2>${sec.html}</section>`)}
+    ${s.sections.map((sec, i) => html`<section aria-labelledby="b${i + 1}"><h2 id="b${i + 1}">${sec.h2}</h2>${i === Math.min(SAHNE_BOLUM[s.slug] ?? -1, s.sections.length - 1) ? sahneFig(`hizmet-${s.slug}`, { cls: 'sahne-fig--wide' }) : ''}${sec.html}</section>`)}
     ${s.image && s.illus ? html`<div class="illus-inline">${illustrations[s.illus]()}</div>` : ''}
     <section aria-labelledby="sss"><h2 id="sss">Sık sorulan sorular</h2>${faqList(s.faq, { idPrefix: 's' })}</section>
   </article>
@@ -483,6 +488,7 @@ export function districtPage(d) {
 <div class="wrap content-grid">
   <article class="prose">
     <h2>${d.locative} kombi servisi</h2>
+    ${sahneFig(`ilce-${d.slug}`)}
     ${d.local.map((p) => html`<p>${p}</p>`)}
     ${semtler[d.slug] ? html`<h2>Semt semt ${d.name}</h2>
     ${semtler[d.slug].map((x) => html`<h3>${x.ad}</h3><p>${x.metin}</p>`)}` : ''}
@@ -570,6 +576,7 @@ export function aboutPage() {
     <p>Kombi 7/24 Ankara; kombi arıza tespiti ve tamiri, periyodik bakım, makineli petek temizliği, kombi revizyonu ve parça değişimi hizmetleri veren profesyonel bir kombi teknik servisidir. Çalışma alanımız yalnızca kombi ve ısıtma sistemleridir.</p>
     <p>Adresimiz Keçiören Osmangazi Mahallesi’ndedir. Çankaya, Keçiören, Yenimahalle, Etimesgut, Mamak, Sincan, Altındağ, Pursaklar ve Gölbaşı ilçelerinde hizmet veriyoruz.</p>
     <h2>Nasıl çalışırız?</h2>
+    ${sahneFig('sayfa-hakkimizda', { cap: 'Keçiören’deki merkezimizden 9 ilçeye: teknisyen, servis aracı ve alet çantası' })}
     <ul class="checklist">
       <li>Arızanın nedenini bulmadan parça değişimine gitmeyiz.</li>
       <li>Yapılacak işlemi ve ücreti işlemden önce paylaşır, onayınızı alırız.</li>
@@ -602,6 +609,7 @@ export function contactPage() {
     crumbs,
     h1: 'İletişim',
     lead: 'Servis talepleri 7 gün 24 saat alınır. En hızlı yol telefondur; dilerseniz WhatsApp’tan yazabilir ya da online servis kaydı oluşturabilirsiniz.',
+    media: html`<figure class="phero__fig phero__fig--sahne">${sahneImg('sayfa-iletisim', { loading: 'eager', priority: true })}</figure>`,
   })}
 <div class="wrap">
   <ul class="contact-cards">
@@ -712,6 +720,7 @@ export function formPage() {
     ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
     <div class="form-layout__aside form-layout__aside--after">
       <h2 class="form-layout__title">Nasıl çalışır?</h2>
+      <figure class="form-layout__art">${sahneImg('sayfa-servis-kaydi')}</figure>
       <ol class="steps-inline">
         <li>Formu doldurun; hata kodu veya fotoğraf varsa ekleyin.</li>
         <li>“WhatsApp ile Gönder” düğmesine dokunun; mesajınız hazır olarak WhatsApp’ta açılır.</li>
@@ -746,11 +755,11 @@ export function creditsPage() {
   const body = html`${pageHero({
     crumbs,
     h1: 'Görsel kaynakları',
-    lead: 'Sitedeki görsellerin kaynağı: bu site için Google Gemini ile üretilen görseller, işletmemize ait fotoğraflar ve özgün teknik şemalar.',
+    lead: `Sitedeki görsellerin kaynağı: bu site için Google Gemini ile üretilen görseller, işletmemize ait fotoğraflar, özgün teknik şemalar ve ${sahneler.length} özgün çizim.`,
   })}
 <div class="wrap section credits">
   <div class="prose prose--wide">
-    <p>Görseller üç gruptan oluşur: bu site için Google Gemini ile özgün olarak üretilen görseller, işletmemize ait saha fotoğrafları ve bu site için çizilen teknik şemalar. Stok fotoğraf ya da rakip ve üretici sitelerinden alınmış görsel kullanılmamıştır. Yapay zekâ ile üretilen görseller gerçek bir kişiyi, markayı veya ürünü göstermez.</p>
+    <p>Görseller dört gruptan oluşur: bu site için Google Gemini ile özgün olarak üretilen görseller, işletmemize ait saha fotoğrafları, bu site için çizilen teknik şemalar ve <a href="#ozgun-cizimler">özgün sahne çizimleri</a>. Stok fotoğraf ya da rakip ve üretici sitelerinden alınmış görsel kullanılmamıştır. Yapay zekâ ile üretilen görseller gerçek bir kişiyi, markayı veya ürünü göstermez.</p>
   </div>
   <h2 class="kb-cat__group" id="yapay-zeka">Yapay zekâ ile üretilen görseller (${aiImages.length})</h2>
   <p class="muted">Bu görseller Google Gemini ile bu site için özgün olarak üretilmiştir; gerçek bir kişi, marka veya ürünü göstermez.</p>
@@ -763,8 +772,12 @@ export function creditsPage() {
   <p class="muted">Statik konum haritası ve hizmet bölgesi haritası OpenStreetMap verilerinden üretilmiştir: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar (ODbL). Etkileşimli harita Google Haritalar’dan yüklenir.</p>
   <h2 class="kb-cat__group">Teknik şemalar</h2>
   <p class="muted">Kombi kesit şeması ve parça vurguları bu site için özgün olarak çizilmiştir (SVG). Gerçek bir modelin çizimi değildir; parçaların genel konumunu gösterir.</p>
+  <h2 class="kb-cat__group" id="ozgun-cizimler">Özgün çizimler (${sahneler.length})</h2>
+  <p class="muted">Rehber, arıza, ilçe ve hizmet sayfalarındaki sahneler bu site için elle tasarlanmış vektör çizimlerdir (SVG). Fotoğraf, stok görsel veya yapay zekâ çıktısı değildir; gerçek bir marka, model ya da kişiyi göstermez ve logo içermez. Marka rehberlerindeki çizimlerde ekranda yalnızca o markanın üretici belgelerinde doğrulanmış bir hata kodu görünür.</p>
+  <ul class="sahne-sayac">${Object.entries(SAHNE_GRUPLARI).map(([g, ad]) => html`<li><strong>${sahneler.filter((x) => x.grup === g).length}</strong>${esc(ad)}</li>`)}</ul>
+  <ul class="credits__grid credits__grid--sahne">${sahneler.map((x) => html`<li id="sahne-${x.key}"><figure>${sahneImg(x.key)}<figcaption><strong>${esc(SAHNE_GRUPLARI[x.grup])}</strong><span>${esc(x.alt)}</span>${x.hedef.startsWith('/') ? html`<a href="${x.hedef}">Kullanıldığı sayfa</a>` : html`<span>${x.hedef.startsWith('kod:') ? 'Tüm hata kodu sayfaları' : 'Ana sayfa'}</span>`}</figcaption></figure></li>`)}</ul>
 </div>`;
-  return page({ path: '/gorsel-kaynaklari/', title: 'Görsel Kaynakları | Kombi 7/24 Ankara', description: 'Kombi 7/24 Ankara sitesindeki görsellerin kaynağı: Google Gemini ile üretilen görseller, işletmeye ait saha fotoğrafları ve özgün teknik şemalar.', body, crumbs, pageType: 'credits' });
+  return page({ path: '/gorsel-kaynaklari/', title: 'Görsel Kaynakları | Kombi 7/24 Ankara', description: 'Kombi 7/24 Ankara sitesindeki görsellerin kaynağı: Google Gemini ile üretilen görseller, işletmeye ait saha fotoğrafları, özgün teknik şemalar ve özgün sahne çizimleri.', body, crumbs, pageType: 'credits' });
 }
 
 export function faqPage() {
@@ -827,7 +840,7 @@ export function legalPage(slug) {
 
 export function notFoundPage() {
   const body = html`<section class="phero phero--light phero--compact notfound"><div class="wrap">
-    <p class="notfound__code" aria-hidden="true">404</p>
+    <figure class="notfound__art">${sahneImg('sayfa-404', { loading: 'eager', priority: true })}</figure>
     <h1>Aradığınız sayfa bulunamadı</h1>
     <p class="phero__lead">Sayfa taşınmış ya da adres hatalı yazılmış olabilir. Aşağıdaki bağlantılardan devam edebilir ya da kombinizle ilgili doğrudan bize ulaşabilirsiniz.</p>
     <div class="cta-row">${formBtn({ loc: '404' })}${callBtn({ loc: '404' })}${waBtn({ loc: '404' })}</div>

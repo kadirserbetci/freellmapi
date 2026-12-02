@@ -291,7 +291,7 @@ const baseServices = [
       {
         h2: 'Hata kodları hakkında',
         html:
-          '<p>Hata kodları markadan markaya farklıdır; aynı kod iki farklı markada farklı bir arızayı gösterebilir. Bu yüzden servis kaydında kombinizin markasını ve ekranda gördüğünüz kodu yazmanız önemlidir. Genel bilgi için <a href="/blog/kombi-hata-kodlari/">kombi hata kodları rehberimize</a> göz atabilirsiniz.</p>',
+          '<p>Hata kodları markadan markaya farklıdır; aynı kod iki farklı markada farklı bir arızayı gösterebilir. Bu yüzden servis kaydında kombinizin markasını ve ekranda gördüğünüz kodu yazmanız önemlidir. Genel bilgi için <a href="/kombi-hata-kodlari/">kombi hata kodları rehberimize</a> göz atabilirsiniz.</p>',
       },
     ],
     faq: [

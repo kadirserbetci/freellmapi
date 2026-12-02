@@ -1803,3 +1803,68 @@ body:has(.final-cta) .footer__cta { display: none; }
 .codenav__a--next { text-align: right; }
 .codenav__a:hover { border-color: var(--ember); }
 @media (max-width: 520px) { .codenav__pn { grid-template-columns: 1fr 1fr; } .codenav__a--all { grid-column: 1 / -1; order: 3; } }
+
+/* ---------------------------------------------------------------- Özgün sahne çizimleri (content/sahneler.mjs) */
+.kb-fig--sahne { max-width: 560px; }
+.kb-fig--sahne img { aspect-ratio: 16 / 10; object-fit: cover; background: var(--porcelain); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(11, 37, 69, .28); }
+.kcard__media .kcard__sahne { object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.kcard:hover .kcard__sahne { transform: scale(1.04); }
+.sahne-fig { margin: 8px 0 24px; }
+.sahne-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--radius-l); border: 1px solid var(--line); background: var(--porcelain); }
+.sahne-fig figcaption { margin-top: 8px; color: var(--muted); font-size: var(--fs-xs); line-height: 1.5; }
+.sahne-fig__not { color: var(--steel, #8796ab); }
+@media (min-width: 760px) { .sahne-fig:not(.sahne-fig--wide) { float: right; width: min(46%, 380px); margin: 6px 0 18px 28px; } }
+.prose section::after, .prose::after { content: ""; display: table; clear: both; }
+.kb-parts { display: grid; gap: 18px; align-items: start; }
+@media (min-width: 700px) { .kb-parts { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); } }
+.kb-parts .kb-fig--diagram { padding: 8px; }
+.kb-parts .kb-fig--diagram img { max-height: 320px; }
+.phero__fig--sahne img { aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); }
+
+/* Ana sayfa yönlendirme kartları: üstte çizim bandı */
+.route--art { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+.route__art { display: block; aspect-ratio: 16 / 6; overflow: hidden; background: var(--porcelain); border-bottom: 1px solid var(--line); }
+@media (min-width: 560px) { .route__art { aspect-ratio: 16 / 8; } }
+.route__img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.route:hover .route__img, .route:focus-visible .route__img { transform: scale(1.05); }
+.route__row { display: flex; align-items: center; gap: 14px; padding: 16px 18px; flex: 1; }
+.route--art .route__icon { width: 44px; height: 44px; border-radius: 12px; }
+
+/* Süreç adımları ve ilçe kartları */
+.process__step { display: flex; flex-direction: column; }
+.process__art { display: block; margin-top: auto; padding-top: 14px; }
+.process__img { display: block; width: 100%; max-width: 280px; height: auto; aspect-ratio: 16 / 10; border-radius: 14px; border: 1px solid var(--line); background: var(--porcelain); }
+.process-wrap .process__step .process__img { margin-inline: auto; }
+@media (max-width: 699px) { .process__art { max-width: 220px; } }
+.district--art { padding-top: 0; overflow: hidden; }
+.district__art { display: block; margin: 0 -20px 12px; aspect-ratio: 16 / 7; overflow: hidden; background: var(--porcelain); border-bottom: 1px solid var(--line); }
+.district__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.district:hover .district__img { transform: scale(1.05); }
+.district--art .badge { top: 12px; right: 12px; }
+
+/* Hata kodu sayfaları: adım çizimleri */
+.codeflow__art { order: -1; display: block; margin: -22px -22px 6px; aspect-ratio: 16 / 7; overflow: hidden; border-radius: calc(var(--radius-l) - 4px) calc(var(--radius-l) - 4px) 0 0; background: var(--porcelain); }
+.codeflow__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.codeflow__step--biz .codeflow__art { display: none; }
+@media (min-width: 900px) { .codeflow__step--biz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); column-gap: 28px; align-items: center; } .codeflow__step--biz > :not(.codeflow__art) { grid-column: 1; } .codeflow__step--biz .codeflow__art { display: block; grid-column: 2; grid-row: 1 / span 4; margin: 0; aspect-ratio: 16 / 10; border-radius: 14px; } .codeflow__step--biz .codeflow__k { justify-self: start; } }
+
+/* Kurumsal sayfalar */
+.form-layout__art { margin: 6px 0 14px; }
+.form-layout__art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--radius-l); border: 1px solid var(--line); }
+.notfound__art { margin: 0 0 18px; max-width: 440px; }
+.notfound__art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--radius-l); border: 1px solid var(--line); }
+.sahne-sayac { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; padding: 0; }
+.sahne-sayac li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+.sahne-sayac strong { color: var(--ember); font-variant-numeric: tabular-nums; }
+.credits__grid--sahne img { aspect-ratio: 16 / 10; }
+.credits__grid--sahne figcaption span { line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) {
+  .kcard__sahne, .route__img, .district__img { transition: none; }
+  .kcard:hover .kcard__sahne, .route:hover .route__img, .district:hover .district__img { transform: none; }
+}
+
+/* Üst şerit: 900–1239 px arasında metinler tek satırda kalsın, canlı nokta yazının üstüne binmesin */
+.topbar__status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; }
+.topbar__status .live-dot { position: relative; flex: none; }
+.topbar__links a { white-space: nowrap; }
+@media (max-width: 1239px) { .topbar .topbar__meta { display: none; } }

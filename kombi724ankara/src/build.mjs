@@ -15,7 +15,7 @@ import { services } from './content/services.mjs';
 import { districts, districtBySlug } from './content/districts.mjs';
 import { legalPages } from './content/pages.mjs';
 import { parseFrontMatter } from './lib/markdown.mjs';
-import { setImageManifest } from './templates/components.mjs';
+import { setImageManifest, setSahneGomulu, sahneler } from './templates/components.mjs';
 import { setAssets } from './templates/layout.mjs';
 import * as P from './templates/pages.mjs';
 import * as KBT from './templates/kb.mjs';
@@ -120,6 +120,9 @@ for (const dir of PREVIEW ? ['markalar', 'harita'] : ['markalar', 'harita', 'og'
 }
 // Kesit şemaları (özgün SVG)
 for (const [name, svg] of Object.entries(KBT.diagramFiles(boilerDiagram))) write(`images/sema/${name}.svg`, svg);
+// Özgün sahne çizimleri (content/sahneler.mjs). Önizlemede sayfalara gömülür; yalnızca kod akışı çizimleri dosya olarak yazılır.
+setSahneGomulu(PREVIEW);
+for (const s of sahneler) if (!PREVIEW || s.hedef.startsWith('kod:')) write(`images/sahne/${s.key}.svg`, s.svg);
 
 // ---------------------------------------------------------------- blog
 const blogDir = join(ROOT, 'content/blog');
@@ -175,12 +178,18 @@ for (const c of kb.categories) {
 }
 add(CODES_ROOT, KBT.codesHub(), { priority: 0.9, changefreq: 'weekly' });
 for (const b of codeBrands) add(`${CODES_ROOT}${b.slug}/`, KBT.codesBrandPage(b), { priority: b.verified ? 0.8 : 0.5 });
-// Önizleme sürümü en fazla 511 dosya tutabilir. Önizlemeye yalnızca bazı markaların kod sayfaları girer;
-// diğer kod bağlantıları marka tablosundaki ilgili satıra yönlenir. Canlı derlemede tüm kod sayfaları yazılır.
-const PREVIEW_CODE_BRANDS = new Set(['vaillant', 'demirdokum']);
-const previewCodeRedirect = new Map(PREVIEW ? allCodes.filter((x) => !PREVIEW_CODE_BRANDS.has(x.b.slug)).map((x) => [x.path, `${CODES_ROOT}${x.b.slug}/#kod-${codeAnchor(x.c.code, x.b.groups ? x.g.title : '')}`]) : []);
-const codeAlias = (s) => (previewCodeRedirect.size ? s.replace(/"(\/kombi-hata-kodlari\/[a-z0-9-]+\/[a-z0-9-]+\/)"/g, (m, u) => (previewCodeRedirect.has(u) ? `"${previewCodeRedirect.get(u)}"` : m)) : s);
-for (const x of allCodes) if (!previewCodeRedirect.has(x.path)) add(x.path, KBT.codePage(x), { priority: 0.6 });
+// Önizleme sürümü en fazla 511 dosya tutabilir: önizlemede bir markanın tüm kod sayfaları tek dosyada toplanır
+// (/kombi-hata-kodlari/<marka>/kod/index.html?k=<kod>). Canlı derlemede her kod sayfası ayrı yazılır.
+const CODE_BUNDLE = (slug) => `${CODES_ROOT}${slug}/kod/`;
+const codeSlugOf = (path) => path.split('/').filter(Boolean).pop();
+const codeAliasMap = new Map(PREVIEW ? allCodes.map((x) => [x.path, `${CODE_BUNDLE(x.b.slug)}index.html?k=${codeSlugOf(x.path)}`]) : []);
+const codeAlias = (s) => (codeAliasMap.size ? s.replace(/"(\/kombi-hata-kodlari\/[a-z0-9-]+\/[a-z0-9-]+\/)"/g, (m, u) => (codeAliasMap.has(u) ? `"${codeAliasMap.get(u)}"` : m)) : s);
+const codePages = [];
+for (const x of allCodes) {
+  if (codeSlugOf(x.path) === 'kod') throw new Error(`Kod adresi önizleme paketiyle çakışıyor: ${x.path}`);
+  if (PREVIEW) codePages.push({ x, html: KBT.codePage(x) });
+  else add(x.path, KBT.codePage(x), { priority: 0.6 });
+}
 write('arama-dizini.json', codeAlias(JSON.stringify(KBT.searchIndex(posts, services))));
 const blogPages = Math.ceil(posts.length / BT.PER_PAGE);
 for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/`, BT.blogIndex(posts, n), { priority: n === 1 ? 0.7 : 0.4, changefreq: 'weekly' });
@@ -228,23 +237,72 @@ const markForeign = (s) => s.replace(/<(h[1-3]|strong|a class="btn[^"]*"|span cl
   /<(h[1-3]|strong|a|span)\b/.test(inner) && open.startsWith('h') === false ? m
     : `<${open}${attrs}>${inner.replace(/(^|>)([^<]+)/g, (mm, gt, text) => gt + text.replace(FOREIGN_BRANDS, '<span lang="en">$1</span>'))}</${close}>`);
 
+// Önizleme: CSS/JS gömülür, yalnızca WebP kullanılır, bağlantılar dosya-göreli olur.
+const previewize = (html, path) => relativize(codeAlias(html
+  .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
+  .replace(/<script src="[^"]+" defer><\/script>/, () => jsTag)
+  .replace(/<link rel="preload"[^>]+>\n?/g, '')
+  .replace(/<link rel="manifest"[^>]+>\n?/, '')
+  .replace('<html lang="tr"', '<html lang="tr" data-env="preview"')
+  .replace(/<source type="image\/avif"[^>]*>/g, '')
+  .replace(/ srcset="[^"]*"/g, '')
+  .replace(/ sizes="[^"]*"/g, '')
+  // Önizleme penceresi dış çerçeveleri engeller: Google haritası yerine statik konum haritası görünür
+  .replace(/<iframe class="mapbox__frame"[^>]*><\/iframe>/g, '')), path);
+
 for (const p of pages) {
-  let html = markForeign(p.html);
-  if (PREVIEW) {
-    html = html
-      .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
-      .replace(/<script src="[^"]+" defer><\/script>/, () => jsTag)
-      .replace(/<link rel="preload"[^>]+>\n?/, '')
-      .replace(/<link rel="manifest"[^>]+>\n?/, '')
-      .replace('<html lang="tr"', '<html lang="tr" data-env="preview"')
-      .replace(/<source type="image\/avif"[^>]*>/g, '')
-      .replace(/ srcset="[^"]*"/g, '')
-      .replace(/ sizes="[^"]*"/g, '')
-      // Önizleme penceresi dış çerçeveleri engeller: Google haritası yerine statik konum haritası görünür
-      .replace(/<iframe class="mapbox__frame"[^>]*><\/iframe>/g, '');
-    html = relativize(codeAlias(html), p.path);
+  const html = markForeign(p.html);
+  write(pageFile(p.path), PREVIEW ? previewize(html, p.path) : html);
+}
+
+// Önizleme: marka başına hata kodu paketi. Sayfa iskeleti (üst bilgi, alt bilgi, CSS/JS) bir kez yazılır; her kodun
+// <main> içeriği gömülü JSON'da tutulur ve adresteki ?k=<kod> değerine göre yerine yazılır. Tekrarlanan gömülü
+// çizimler (data URI) bir kez saklanır.
+const codeBundles = [];
+if (PREVIEW) {
+  const MAIN_OPEN = '<main id="icerik" tabindex="-1">';
+  const byBrand = new Map();
+  for (const c of codePages) {
+    if (!byBrand.has(c.x.b.slug)) byBrand.set(c.x.b.slug, []);
+    byBrand.get(c.x.b.slug).push(c);
   }
-  write(pageFile(p.path), html);
+  for (const [slug, list] of byBrand) {
+    const bundlePath = CODE_BUNDLE(slug);
+    const pool = [];
+    const poolIdx = new Map();
+    const entries = {};
+    let shell = '';
+    for (const { x, html: raw } of list) {
+      const html = previewize(markForeign(raw), bundlePath);
+      const a = html.indexOf(MAIN_OPEN) + MAIN_OPEN.length;
+      const b = html.lastIndexOf('</main>');
+      const main = html.slice(a, b).replace(/src="(data:image\/svg\+xml,[^"]*)"/g, (m, uri) => {
+        if (!poolIdx.has(uri)) { poolIdx.set(uri, pool.length); pool.push(uri); }
+        return `src="__S${poolIdx.get(uri)}__"`;
+      });
+      const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      const ab = html.match(/<nav class="action-bar"[\s\S]*?<\/nav>/)[0];
+      entries[codeSlugOf(x.path)] = {
+        t: unesc(html.match(/<title>([^<]*)<\/title>/)[1]),
+        d: unesc(html.match(/<meta name="description" content="([^"]*)">/)[1]),
+        w: unesc(ab.match(/href="(https:\/\/wa\.me\/[^"]+)"/)[1]),
+        m: main,
+      };
+      if (!shell) shell = html.slice(0, a) + '__KOD_MAIN__' + html.slice(b);
+      codeBundles.push({ p: `${bundlePath}?k=${codeSlugOf(x.path)}`, t: (raw.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1], g: `Hata kodları · ${x.b.name}` });
+    }
+    const data = JSON.stringify({ s: pool, k: entries, b: '../index.html' }).replace(/</g, '\\u003c');
+    const writer = `<script type="application/json" id="kod-veri">${data}</script>
+<script>(function(){var D=JSON.parse(document.getElementById('kod-veri').textContent);var q=/[?&]k=([a-z0-9-]+)/.exec(location.search);var e=q&&D.k[q[1]];
+if(!e){document.title='Hata kodu bulunamadı | Kombi 7/24 Ankara';document.write('<section class="phero phero--light phero--compact"><div class="wrap"><h1>Hata kodu bulunamadı</h1><p class="phero__lead">Aradığınız kod sayfası bulunamadı. <a href="'+D.b+'">Hata kodu tablosuna dönün</a>.</p></div></section>');return;}
+document.title=e.t;var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute('content',e.d);window.__kodWa=e.w;
+document.write(e.m.replace(/__S(\\d+)__/g,function(_,i){return D.s[+i];}));})();</script>`;
+    const tail = `<script>(function(){var w=window.__kodWa;if(!w)return;var a=document.querySelectorAll('.action-bar a[data-track="whatsapp_click"],a.wa-float');for(var i=0;i<a.length;i++)a[i].href=w;})();</script>`;
+    write(pageFile(bundlePath), shell
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, '')
+      .replace('__KOD_MAIN__', () => writer)
+      .replace('</body>', () => tail + '</body>'));
+  }
 }
 
 // Önizleme yayınının ana sayfası: düzenleme ekranı (scripts/onizleme-duzenleyici.html).
@@ -274,7 +332,8 @@ if (PREVIEW) {
       const h1 = clean((p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]);
       const t = p.path === '/' ? 'Ana sayfa' : h1 || clean((p.html.match(/<title>([^<]*)<\/title>/) || [])[1]).split(' | ')[0];
       return { p: p.path, t, g: groupOf(p.path) };
-    });
+    })
+    .concat(codeBundles.map((c) => ({ p: c.p, t: clean(c.t), g: c.g })));
   const groups = [];
   for (const it of list) {
     let g = groups.find((x) => x.g === it.g);
@@ -304,7 +363,9 @@ if (!PREVIEW) {
     .map((p) => {
       const mod = (p.html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})/) || [])[1] || p.lastmod;
       const og = (p.html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
-      const img = og && !og.endsWith('/images/og-kapak.jpg') ? `\n    <image:image>\n      <image:loc>${xmlEsc(og)}</image:loc>\n    </image:image>` : '';
+      // Sayfada kullanılan özgün çizimler de (kod sayfalarındaki ortak süs çizimleri hariç) eklenir.
+      const imgs = [...(og && !og.endsWith('/images/og-kapak.jpg') ? [og] : []), ...new Set([...p.html.matchAll(/<img class="sahne" src="(\/images\/sahne\/[a-z0-9-]+\.svg)"/g)].map((m) => site.url + m[1]))];
+      const img = imgs.map((u) => `\n    <image:image>\n      <image:loc>${xmlEsc(u)}</image:loc>\n    </image:image>`).join('');
       return `  <url>\n    <loc>${site.url}${p.path}</loc>\n    <lastmod>${mod}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>${img}\n  </url>`;
     })
     .join('\n');

@@ -24,10 +24,10 @@ const f = (v) => Math.round(v * 10) / 10;
 const xe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const g = (x, y, inner, { s = 1, r = 0, op, sx } = {}) =>
   `<g transform="translate(${f(x)} ${f(y)})${r ? ` rotate(${f(r)})` : ''}${sx ? ` scale(${sx} ${s})` : s !== 1 ? ` scale(${s})` : ''}"${op != null ? ` opacity="${op}"` : ''}>${inner}</g>`;
-const rr = (x, y, w, h, rx, fill, extra = '') => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${rx ? ` rx="${f(rx)}"` : ''} fill="${fill}"${extra}/>`;
-const ci = (cx, cy, r, fill, extra = '') => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${fill}"${extra}/>`;
-const pa = (d, fill, extra = '') => `<path d="${d}" fill="${fill}"${extra}/>`;
-const st = (d, color, w, extra = '') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
+export const rr = (x, y, w, h, rx, fill, extra = '') => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${rx ? ` rx="${f(rx)}"` : ''} fill="${fill}"${extra}/>`;
+export const ci = (cx, cy, r, fill, extra = '') => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${fill}"${extra}/>`;
+export const pa = (d, fill, extra = '') => `<path d="${d}" fill="${fill}"${extra}/>`;
+export const st = (d, color, w, extra = '') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
 
 export const yazi = (x, y, t, { size = 16, fill = P.navy, w = 800, anchor = 'middle', ls } = {}) =>
   `<text x="${f(x)}" y="${f(y)}" font-size="${size}" font-weight="${w}" text-anchor="${anchor}" fill="${fill}"${ls ? ` letter-spacing="${ls}"` : ''}>${xe(t)}</text>`;
@@ -132,7 +132,7 @@ export const dalga = (x, y, { n = 3, renk = P.ember, ara = 18, boy = 1, op = 0.5
   Array.from({ length: n }, (_, i) => st(`M${f(x + i * ara)} ${f(y)}q7 ${-9 * boy} 0 ${-18 * boy}q-7 ${-9 * boy} 0 ${-18 * boy}`, renk, 3, ` opacity="${op}"`)).join('');
 export const ses = (x, y, { renk = P.ember, s = 1, ters = false } = {}) =>
   g(x, y, [10, 20, 30].map((r, i) => st(`M${r * 0.5} ${-r * 0.87}A${r} ${r} 0 0 1 ${r * 0.5} ${r * 0.87}`, renk, 3.2, ` opacity="${1 - i * 0.25}"`)).join(''), { s, sx: ters ? -s : undefined });
-export const yaprak = (x, y, s = 1, r = 0) => g(x, y, pa('M0 0C-2-18 10-32 30-34 30-14 18 0 0 0Z', 'url(#gLeaf)') + st('M2-2C8-12 16-20 24-28', '#fff', 1.8, ' opacity=".6"'), { s, r });
+export const yaprak = (x, y, s = 1, r = 0, renk = 'url(#gLeaf)') => g(x, y, pa('M0 0C-2-18 10-32 30-34 30-14 18 0 0 0Z', renk) + st('M2-2C8-12 16-20 24-28', '#fff', 1.8, ' opacity=".6"'), { s, r });
 
 // ---------------------------------------------------------------- arka plan ve oda
 export function arkaplan(ton = 'notr') {
@@ -175,7 +175,7 @@ export function oda({ pencere: pt, px = 462, py = 58, zemin = 'ahsap', bitki: bx
 }
 
 // ---------------------------------------------------------------- kombi ve ekran
-const ekranSembol = {
+export const ekranSembol = {
   alev: (x, y, c) => g(x, y, pa('M0 6c-4 0-6-3-4-8 1 2 2 2 2 1 0-3 1-5 3-8 0 4 4 6 4 10 0 3-2 5-5 5Z', c)),
   petek: (x, y, c) => g(x, y, st('M-6-5v10M-2-5v10M2-5v10M6-5v10M-8-3h16M-8 3h16', c, 1.8)),
   musluk: (x, y, c) => g(x, y, st('M-7-3h7a3 3 0 0 1 3 3v2M-7-6v6', c, 1.8) + ci(3, 6, 1.6, c)),
@@ -268,9 +268,9 @@ export function manometre(cx, cy, r = 54, bar = 1.5, { renkli = true, etiketler 
     s += yazi(tx, ty + r * 0.08, String(b), { size: f(r * 0.2), fill: P.navy, w: 700 });
   }
   if (etiketler) {
-    [['düşük', 0.5, '#a66a00'], ['normal', 1.5, P.ok], ['yüksek', 3.25, P.ember]].forEach(([t, b, c]) => {
-      const [tx, ty] = pt(b, r * 1.32);
-      s += yazi(tx, ty + 5, t, { size: 14, fill: c });
+    [['DÜŞÜK', 0.35, '#a66a00', 'end'], ['NORMAL', 1.5, P.ok, 'end'], ['YÜKSEK', 3.4, P.ember, 'start']].forEach(([t, b, c, an]) => {
+      const [tx, ty] = pt(b, r * 1.16);
+      s += yazi(tx + (an === 'end' ? -4 : 4), ty + 5, t, { size: f(Math.max(12, r * 0.13)), fill: c, anchor: an });
     });
   }
   const [nx, ny] = pt(bar, r * 0.7);
@@ -512,6 +512,59 @@ export const cark = (x, y, r = 30, renk = P.navy3) => {
 };
 export const kalkan = (x, y, s = 1, renk = P.ok) => g(x, y, pa('M0-34 28-24v18C28 14 12 28 0 34-12 28-28 14-28-6v-18Z', renk) + st('M-11 0l8 8 15-15', '#fff', 5), { s });
 export const tik = (x, y, s = 1) => rozet(x, y, 'ok', 18 * s);
+
+
+// ---------------------------------------------------------------- ek parçalar
+export const sembol = (name, x, y, s = 1, renk = '#7fe0a8') => g(x, y, ekranSembol[name](0, 0, renk), { s });
+
+/** Beyaz kart (panel) */
+export const kart = (x, y, w, h, { renk = '#fff', rx = 18, golgeli = true, cizgi = P.line } = {}) =>
+  (golgeli ? rr(x + 4, y + 8, w, h, rx, P.navy, ' opacity=".1"') : '') + rr(x, y, w, h, rx, renk, cizgi ? ` stroke="${cizgi}" stroke-width="2"` : '');
+
+/** Yakınlaştırma dairesi: hedef noktaya çizgiyle bağlı büyüteç penceresi */
+export function yakin(cx, cy, r, inner, { hedef, renk = P.navy } = {}) {
+  const id = `y${Math.round(cx)}${Math.round(cy)}`;
+  let k = '';
+  if (hedef) k += st(`M${f(hedef[0])} ${f(hedef[1])}L${f(cx)} ${f(cy)}`, renk, 2.5, ' stroke-dasharray="5 5"') + ci(hedef[0], hedef[1], 7, 'none', ` stroke="${renk}" stroke-width="3"`);
+  k += ci(cx + 3, cy + 6, r, P.navy, ' opacity=".14"') + `<clipPath id="${id}"><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}"/></clipPath>` + ci(cx, cy, r, '#fff') + `<g clip-path="url(#${id})">${inner}</g>` + ci(cx, cy, r, 'none', ` stroke="${renk}" stroke-width="5"`);
+  return k;
+}
+
+/** Termometre; seviye 0–1 */
+export function termometre(x, y, { seviye = 0.5, renk, s = 1 } = {}) {
+  const c = renk || (seviye > 0.66 ? P.ember : seviye < 0.3 ? P.cold : P.warn);
+  const h = 120, fill = 14 + seviye * (h - 30);
+  return g(x, y, rr(-14, -4, 28, h + 4, 14, P.navy, ' opacity=".12"') + rr(-12, -h + 8, 24, h, 12, '#fff', ` stroke="${P.navy}" stroke-width="3"`) + rr(-5, 6 - fill, 10, fill, 5, c) + ci(0, 14, 17, '#fff', ` stroke="${P.navy}" stroke-width="3"`) + ci(0, 14, 11, c) +
+    [0, 1, 2, 3, 4].map((i) => rr(6, -h + 24 + i * 18, 8, 2.5, 1, P.navy)).join(''), { s });
+}
+
+export function bavul(x, y, { s = 1, renk = P.ember } = {}) {
+  return g(x, y, golge(50, 4, 56, 6) + pa('M34-118h32v14h-8v-6H42v6h-8Z', P.navy3) + rr(0, -106, 100, 104, 14, renk) + rr(14, -106, 8, 104, 0, '#000', ' opacity=".14"') + rr(78, -106, 8, 104, 0, '#000', ' opacity=".14"') + ci(18, 2, 7, '#26303d') + ci(82, 2, 7, '#26303d'), { s });
+}
+
+export function evKucuk(x, y, { s = 1, renk = '#f4efe6', cati = '#b2563a', isik = false } = {}) {
+  return g(x, y, pa('M-6-60 40-96l46 36Z', cati) + rr(0, -62, 80, 62, 2, renk) + rr(12, -48, 20, 18, 2, isik ? '#ffd166' : '#cfe5f9') + rr(48, -48, 20, 18, 2, isik ? '#ffd166' : '#cfe5f9') + rr(30, -26, 20, 26, 2, P.navy3), { s });
+}
+
+export const kabarcik = (x, y, r = 6, renk = '#fff') => ci(x, y, r, 'none', ` stroke="${renk}" stroke-width="2.4"`) + ci(x - r * 0.3, y - r * 0.3, r * 0.25, renk);
+
+/** Brülör yakın görünümü (alevli veya alevsiz) */
+export function brulor(x, y, { alevli = true, kivilcimli = false, s = 1, renk = 'mavi', n = 7 } = {}) {
+  let k = rr(0, 0, n * 30 + 10, 26, 6, '#9fb0c4') + rr(0, 26, n * 30 + 10, 16, 4, '#5a6b85') + Array.from({ length: n }, (_, i) => ci(20 + i * 30, 13, 4, '#33475f')).join('');
+  if (alevli) k += Array.from({ length: n }, (_, i) => alev(20 + i * 30, 4, 0.8 + (i % 2) * 0.12, renk)).join('');
+  if (kivilcimli) k += kivilcim(n * 15 - 4, -26, 1.4) + st(`M${n * 15 - 10} 0v-22l10-8`, '#5a6b85', 4);
+  return g(x, y, k, { s });
+}
+
+/** Isıtma/su için düz çizgi grafik (dalgalı ya da düz) */
+export function cizgi(x, y, { w = 220, h = 90, tip = 'dalgali', renk = P.ember } = {}) {
+  let d = `M0 ${h / 2}`;
+  if (tip === 'dalgali') for (let i = 0; i < 6; i++) d += `q${w / 12} ${i % 2 ? h * 0.8 : -h * 0.8} ${w / 6} 0`;
+  else if (tip === 'nabiz') for (let i = 0; i < 6; i++) d += `h${w / 24}v${-h * 0.4}h${w / 24}v${h * 0.4}h${w / 12}`;
+  else if (tip === 'sabit') d += `C${w * 0.15} ${h * 0.1} ${w * 0.25} ${h * 0.1} ${w * 0.35} ${h * 0.1}H${w}`;
+  else d += `C${w * 0.3} ${h * 0.1} ${w * 0.6} 0 ${w} 0`;
+  return g(x, y, kart(-16, -16, w + 32, h + 32, {}) + rr(0, h + 2, w, 2, 1, '#c3cdd9') + st(d, renk, 4));
+}
 
 // ---------------------------------------------------------------- şehir, semt ve doğa
 export const agac = (x, y, s = 1, renk = '#5fae74') => g(x, y, rr(-4, -26, 8, 26, 3, '#8b6a4a') + ci(0, -40, 22, renk) + ci(-12, -30, 14, renk) + ci(12, -30, 14, renk) + ci(-6, -46, 8, '#fff', ' opacity=".15"'), { s });

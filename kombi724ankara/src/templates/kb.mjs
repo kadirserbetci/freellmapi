@@ -5,7 +5,7 @@ import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { markdown } from '../lib/markdown.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { waHref, telHref, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest, ogFor } from './components.mjs';
+import { waHref, telHref, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest, ogFor, sahneImg, sahneFig, sahneByHedef } from './components.mjs';
 import { pageHero, HOME } from './pages.mjs';
 import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor, allCodes, codePath, normCode } from '../../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
@@ -24,20 +24,28 @@ const formHrefFor = (svc, note) => `/servis-kaydi/?hizmet=${encodeURIComponent(s
 
 // Görsel: fotoğraf veya şema
 export const diagramSrc = (name) => `/images/sema/${name}.svg`;
-export const mediaFor = (a, { eager = false, sizes = '(min-width: 1000px) 460px, 92vw' } = {}) => {
+export const mediaFor = (a, { eager = false, sizes = '(min-width: 1000px) 460px, 92vw', sahne = true } = {}) => {
   if (a.image && imageManifest[a.image]) {
     return html`<figure class="kb-fig">${img(a.image, a.imageAlt || a.title, { loading: eager ? 'eager' : 'lazy', sizes })}${
       a.credit ? html`<figcaption>${a.imageCaption ? esc(a.imageCaption) + ' · ' : ''}${a.credit}</figcaption>` : a.imageCaption ? html`<figcaption>${esc(a.imageCaption)}</figcaption>` : ''
     }</figure>`;
   }
-  if (a.diagram) {
-    return html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(a.diagram)}" width="400" height="650" alt="${esc(a.diagramAlt || `Kombi kesit şeması: ${a.title}`)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><figcaption>Özgün şematik çizim · genel yerleşimi gösterir, modele göre değişir.</figcaption></figure>`;
-  }
+  const s = sahne && sahneByHedef[a.path];
+  if (s) return sahneHero(s.key, { eager });
+  if (a.diagram) return diagramFig(a, { eager });
   return '';
 };
+const SAHNE_NOT = 'Özgün çizim · genel bir kombiyi temsil eder; marka logosu ve gerçek model içermez.';
+export const sahneHero = (key, { eager = false } = {}) => html`<figure class="kb-fig kb-fig--sahne">${sahneImg(key, { loading: eager ? 'eager' : 'lazy', priority: eager })}<figcaption>${SAHNE_NOT}</figcaption></figure>`;
+const diagramFig = (a, { eager = false } = {}) => html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(a.diagram)}" width="400" height="650" alt="${esc(a.diagramAlt || `Kombi kesit şeması: ${a.title}`)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><figcaption>Özgün şematik çizim · genel yerleşimi gösterir, modele göre değişir.</figcaption></figure>`;
+
+// Kod sayfalarındaki dört adımın süs çizimi (metin zaten adımı anlatır)
+const flowArt = (key) => html`<span class="codeflow__art" aria-hidden="true">${sahneImg(key, { alt: '', cls: 'codeflow__img' })}</span>`;
 
 const thumb = (a) => {
   if (a.image && imageManifest[a.image]) return img(a.image, '', { sizes: '(min-width: 1000px) 300px, (min-width: 700px) 45vw, 92vw' });
+  const s = sahneByHedef[a.path];
+  if (s) return sahneImg(s.key, { alt: '', cls: 'kcard__sahne' });
   if (a.thumbDiagram || a.diagram) return html`<img class="kcard__diagram" src="${diagramSrc(a.thumbDiagram || a.diagram)}" alt="" width="300" height="300" loading="lazy" decoding="async">`;
   return html`<span class="kcard__icon">${icon(a.icon || 'info', 'ico ico--xl')}</span>`;
 };
@@ -104,16 +112,19 @@ function articleShell(a, { lead, mainHtml, toc, aside = '', after = '', schema =
   const svc = serviceBySlug[a.service] || serviceBySlug['kombi-tamirati'];
   const waMsg = waMsgFor(a.wa || `${a.shortTitle || a.title} konusunda destek almak istiyorum.`);
   const formHref = formHrefFor(svc.formValue, a.shortTitle || a.title);
+  // Fotoğraflı ya da şemalı makalede (arıza sayfaları hariç: şema parçalar bölümüne taşınır) sahne metnin içinde gösterilir.
+  const sahneInline = Boolean(sahneByHedef[a.path] && ((a.image && imageManifest[a.image]) || (a.diagram && a.cat !== 'kombi-arizalari')));
   const body = html`${pageHero({
     crumbs,
     h1: esc(a.h1 || a.title),
     lead: esc(lead || a.lead || a.description),
-    media: mediaFor(a, { eager: true }),
+    media: mediaFor(a, { eager: true, sahne: !sahneInline }),
     extra: html`<p class="phero__meta">${icon('book', 'ico ico--sm')}<a href="${cat.path}">${esc(cat.name)}</a> · Güncelleme: <time datetime="${a.updated}">${trDate(a.updated)}</time></p>`,
   })}
 <div class="wrap content-grid">
   <article class="prose kb-article" data-progress>
     ${toc?.length > 2 ? html`<nav class="toc" aria-label="Bu sayfada"><p class="toc__title">Bu sayfada</p><ol>${toc.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}</ol></nav>` : ''}
+    ${sahneInline ? sahneFig(sahneByHedef[a.path].key) : ''}
     ${mainHtml}
     <div class="kb-cta">
       <div><p class="kb-cta__title">Bu sorunu yerinde inceleyelim</p><p>Ankara’nın 9 ilçesinde kombi servisi. Talepler ${site.hours.label} alınır.</p></div>
@@ -213,7 +224,7 @@ export function faultPage(f) {
     ['aciklama', 'Arızanın açıklaması', md(f.what)],
     ['belirtiler', 'Belirtiler', list(f.symptoms)],
     ['nedenler', 'Olası nedenler', html`<ol class="causes">${(f.causes || []).map(([t, d]) => html`<li><strong>${esc(t)}</strong>${md(d)}</li>`)}</ol>`],
-    ['parcalar', 'Arızayla ilişkili parçalar', html`<ul class="pill-links">${parts.map((c) => html`<li><a href="${c.path}">${esc(c.shortTitle)}</a></li>`)}</ul>`],
+    ['parcalar', 'Arızayla ilişkili parçalar', html`${f.diagram && sahneByHedef[f.path] ? html`<div class="kb-parts">${diagramFig(f)}<ul class="pill-links">${parts.map((c) => html`<li><a href="${c.path}">${esc(c.shortTitle)}</a></li>`)}</ul></div>` : html`<ul class="pill-links">${parts.map((c) => html`<li><a href="${c.path}">${esc(c.shortTitle)}</a></li>`)}</ul>`}`],
     ['markalar', 'Markaya ve modele göre farklılıklar', md(f.brands || 'Belirtinin ekranda nasıl gösterildiği (hata kodu, yanıp sönen simge veya ışık) markaya ve modele göre değişir. Kombinizin kullanma kılavuzundaki arıza tablosu esas alınmalıdır.')],
     ['kontroller', 'Güvenle yapabileceğiniz kontroller', html`<aside class="note note--guvenli"><p class="note__title">Güvenle yapabilirsiniz</p>${list(f.safe, 'checklist')}</aside>`],
     ['servis', 'Teknik servis gerektiren durumlar', html`${list(f.needsService)}${safetyNote()}`],
@@ -303,7 +314,7 @@ export function kbCategoryPage(cat) {
     crumbs,
     h1: esc(cat.h1 || cat.name),
     lead: esc(cat.lead),
-    media: cat.diagram ? html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(cat.diagram)}" width="400" height="650" alt="${esc(cat.name)} şeması" fetchpriority="high"></figure>` : cat.image ? html`<figure class="kb-fig">${img(cat.image, cat.imageAlt || cat.name, { loading: 'eager' })}</figure>` : '',
+    media: cat.diagram ? html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(cat.diagram)}" width="400" height="650" alt="${esc(cat.name)} şeması" fetchpriority="high"></figure>` : cat.image ? html`<figure class="kb-fig">${img(cat.image, cat.imageAlt || cat.name, { loading: 'eager' })}</figure>` : (() => { const a = cat.items.find((x) => sahneByHedef[x.path]); return a ? sahneHero(sahneByHedef[a.path].key, { eager: true }) : ''; })(),
     extra: searchBox({ id: `ara-${cat.slug}` }),
   })}
 <div class="wrap section kb-cat">
@@ -560,10 +571,10 @@ export function codePage(x) {
 ${independentBox()}
 <div class="wrap section">
   <ol class="codeflow" aria-label="${esc(label)} için adım adım yönlendirme">
-    <li class="codeflow__step codeflow__step--ariza"><span class="codeflow__k">${icon('alert', 'ico ico--sm')}Arıza</span><h2>Kombi ${esc(c.code)} gösteriyorsa</h2><p>${esc(c.meaning)}.</p></li>
-    <li class="codeflow__step codeflow__step--sebep"><span class="codeflow__k">${icon('search', 'ico ico--sm')}Sebebi</span><h2>Olası nedenler</h2><p>${esc(c.causes)}.</p></li>
-    <li class="codeflow__step codeflow__step--siz"><span class="codeflow__k">${icon('check', 'ico ico--sm')}Siz ne yapabilirsiniz?</span><h2>${svc ? 'Müdahale etmeyin' : 'Güvenli kontroller'}</h2><p>${esc(c.user)}</p></li>
-    <li class="codeflow__step codeflow__step--biz"><span class="codeflow__k">${icon('wrench', 'ico ico--sm')}Çözüm</span><h2>Ekiplerimiz gelsin baksın</h2><p>${svc ? 'Bu kod cihazın iç aksamında ölçüm ve kontrol gerektirir.' : 'Kontrollerden sonra kod tekrar ediyorsa sorun cihazın içindedir.'} Teknisyenimiz arızayı yerinde ölçümle tespit eder; ücret cihaz görüldükten sonra, işlemden önce bildirilir.</p>
+    <li class="codeflow__step codeflow__step--ariza">${flowArt('kod-ariza')}<span class="codeflow__k">${icon('alert', 'ico ico--sm')}Arıza</span><h2>Kombi ${esc(c.code)} gösteriyorsa</h2><p>${esc(c.meaning)}.</p></li>
+    <li class="codeflow__step codeflow__step--sebep">${flowArt('kod-sebep')}<span class="codeflow__k">${icon('search', 'ico ico--sm')}Sebebi</span><h2>Olası nedenler</h2><p>${esc(c.causes)}.</p></li>
+    <li class="codeflow__step codeflow__step--siz">${flowArt('kod-siz')}<span class="codeflow__k">${icon('check', 'ico ico--sm')}Siz ne yapabilirsiniz?</span><h2>${svc ? 'Müdahale etmeyin' : 'Güvenli kontroller'}</h2><p>${esc(c.user)}</p></li>
+    <li class="codeflow__step codeflow__step--biz">${flowArt('kod-biz')}<span class="codeflow__k">${icon('wrench', 'ico ico--sm')}Çözüm</span><h2>Ekiplerimiz gelsin baksın</h2><p>${svc ? 'Bu kod cihazın iç aksamında ölçüm ve kontrol gerektirir.' : 'Kontrollerden sonra kod tekrar ediyorsa sorun cihazın içindedir.'} Teknisyenimiz arızayı yerinde ölçümle tespit eder; ücret cihaz görüldükten sonra, işlemden önce bildirilir.</p>
       <div class="codeflow__btns">
         ${callBtn({ cls: 'btn btn--ember btn--block', label: 'HEMEN ARA', loc: 'kod-cozum' })}
         ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN ULAŞ', msg: waMsg, loc: 'kod-cozum' })}

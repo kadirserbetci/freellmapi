@@ -10,6 +10,7 @@ import { districts, districtBySlug } from '../content/districts.mjs';
 import { blogCategories } from '../../content/blog-kategorileri.mjs';
 import { esc, html, attrs } from '../lib/html.mjs';
 import { icon, logoMark, gaugeSvg, illustrations } from './icons.mjs';
+import { sahneByKey } from '../../content/sahneler.mjs';
 
 export const telHref = `tel:${site.phone.e164}`;
 export const waHref = (msg = site.whatsapp.defaultMessage) => `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(msg)}`;
@@ -217,6 +218,28 @@ export const img = (name, alt, opts = {}) => {
   return picture(name, alt, { widths: m.widths, w: m.w, h: m.h, ...opts });
 };
 
+// Özgün sahne çizimleri (content/sahneler.mjs). Canlı sitede /images/sahne/<key>.svg dosyası kullanılır.
+// Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede çizimler sayfaya gömülür (data URI);
+// 332 hata kodu sayfasında ortak kullanılan dört kod akışı çizimi dosya olarak kalır.
+const SAHNE_DOSYA = new Set(['kod-ariza', 'kod-sebep', 'kod-siz', 'kod-biz']);
+let sahneGomulu = false;
+export const setSahneGomulu = (v) => (sahneGomulu = v);
+export { sahneler, sahneByKey, sahneByHedef, GRUPLAR as SAHNE_GRUPLARI } from '../../content/sahneler.mjs';
+export const sahneSrc = (key) =>
+  sahneGomulu && !SAHNE_DOSYA.has(key) ? `data:image/svg+xml,${encodeURIComponent(sahneByKey[key].svg).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%2C/g, ',').replace(/%3B/g, ';')}` : `/images/sahne/${key}.svg`;
+/** 640×400 sahne görseli; varsayılan olarak tembel yüklenir. alt '' verilirse süs görseli sayılır. */
+export const sahneImg = (key, { cls = 'sahne', loading = 'lazy', alt, priority = false } = {}) => {
+  const s = sahneByKey[key];
+  if (!s) return '';
+  return html`<img class="${cls}" src="${sahneSrc(key)}" width="640" height="400" alt="${esc(alt ?? s.alt)}" loading="${loading}" decoding="async"${priority ? ' fetchpriority="high"' : ''}>`;
+};
+/** Metin içi figür: çizim + kısa açıklama. */
+export const sahneFig = (key, { cap, cls = '', loading = 'lazy', priority = false } = {}) => {
+  const s = sahneByKey[key];
+  if (!s) return '';
+  return html`<figure class="sahne-fig${cls ? ' ' + cls : ''}">${sahneImg(key, { loading, priority })}<figcaption>${esc(cap || s.alt)}<span class="sahne-fig__not"> · Özgün çizim</span></figcaption></figure>`;
+};
+
 export const featureCard = (s, { headingLevel = 3, does } = {}) => html`<article class="feature${does ? ' feature--does' : ''}">
   <a class="feature__media" href="/hizmetler/${s.slug}/" tabindex="-1" aria-hidden="true">${img(s.image, s.imageAlt, {
     sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw',
@@ -255,6 +278,7 @@ export const symptomList = () => html`<ul class="symptoms">
 
 export const chipLinks = (items) => html`<ul class="chips">${items.map((i) => html`<li><a class="chip" href="${i.href}">${i.icon ? icon(i.icon, 'ico ico--sm') : ''}${i.text}</a></li>`)}</ul>`;
 
+const SUREC_SAHNE = ['ana-surec-talep', 'ana-surec-randevu', 'ana-surec-teshis', 'ana-surec-teslim'];
 export const processSteps = () => {
   const steps = [
     ['form', 'Talep', 'Arayın, WhatsApp’tan yazın ya da online servis kaydı oluşturun. Markayı, belirtiyi ve varsa hata kodunu iletin.'],
@@ -263,13 +287,14 @@ export const processSteps = () => {
     ['check', 'İşlem, test ve teslim', 'Onayınızla işlem yapılır; kombi ısıtma ve sıcak su modlarında test edilerek teslim edilir.'],
   ];
   return html`<div class="process-wrap" data-process><span class="process__line" aria-hidden="true"><span class="process__fill"></span></span><ol class="process">
-  ${steps.map(([ic, t, d], i) => html`<li class="process__step"><span class="process__num" aria-hidden="true">${icon(ic, 'ico')}<b>${i + 1}</b></span><h3><span class="sr-only">${i + 1}. adım: </span>${t}</h3><p>${d}</p></li>`)}
+  ${steps.map(([ic, t, d], i) => html`<li class="process__step"><span class="process__num" aria-hidden="true">${icon(ic, 'ico')}<b>${i + 1}</b></span><h3><span class="sr-only">${i + 1}. adım: </span>${t}</h3><p>${d}</p><span class="process__art" aria-hidden="true">${sahneImg(SUREC_SAHNE[i], { alt: '', cls: 'process__img' })}</span></li>`)}
 </ol></div>`;
 };
 
 export const districtGrid = ({ headingLevel = 3 } = {}) => html`<ul class="districts">
   ${orderedDistricts.map(
-    (d) => html`<li><a class="district" href="/bolgeler/${d.path}/">
+    (d) => html`<li><a class="district district--art" href="/bolgeler/${d.path}/">
+      <span class="district__art" aria-hidden="true">${sahneImg(`ilce-${d.slug}`, { alt: '', cls: 'district__img' })}</span>
       <h${headingLevel} class="district__name">${d.name}<span class="sr-only"> kombi servisi</span></h${headingLevel}>
       <span class="district__areas">${d.neighborhoods.slice(0, 4).join(', ')}</span>
       ${mahalleSayisi(d.slug) ? html`<span class="district__count">${mahalleSayisi(d.slug)} mahalle${icon('chev-r', 'ico ico--sm')}</span>` : ''}

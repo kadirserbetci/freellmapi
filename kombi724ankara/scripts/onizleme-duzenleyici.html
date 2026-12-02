@@ -220,11 +220,18 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff;
   function store(fn) { try { return fn(window.localStorage); } catch (e) { return null; } }
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16) + s.length.toString(36); }
-  function fileFor(p) { return p === '/' ? HOME : (/\.html$/.test(p) ? p.slice(1) : p.slice(1) + 'index.html'); }
+  // Hata kodu sayfaları marka başına tek dosyada: /kombi-hata-kodlari/<marka>/kod/?k=<kod>
+  function fileFor(p) {
+    var i = p.indexOf('?'), q = i > -1 ? p.slice(i) : '';
+    if (i > -1) p = p.slice(0, i);
+    return (p === '/' ? HOME : (/\.html$/.test(p) ? p.slice(1) : p.slice(1) + 'index.html')) + q;
+  }
   function pathFor(rel) {
+    var k = /[?&]k=([a-z0-9-]+)/.exec(rel.split('#')[0]);
     rel = rel.split('#')[0].split('?')[0];
     if (rel === HOME || rel === '' || rel === 'index.html') return '/';
-    return /index\.html$/.test(rel) ? '/' + rel.slice(0, -10) : '/' + rel;
+    var p = /index\.html$/.test(rel) ? '/' + rel.slice(0, -10) : '/' + rel;
+    return k ? p + '?k=' + k[1] : p;
   }
   function title(p) { return (byPath[p] && byPath[p].t) || p; }
 

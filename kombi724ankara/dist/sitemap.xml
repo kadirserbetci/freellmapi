@@ -20,6 +20,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/ai-kombi-tamiri.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-tamirati.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-bakimi/</loc>
@@ -28,6 +31,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/ai-kombi-bakimi.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-bakimi.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -38,6 +44,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/ai-kombi-revizyonu.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-revizyonu.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-anakart-tamiri/</loc>
@@ -46,6 +55,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/ai-kombi-anakart-tamiri.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-anakart-tamiri.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -56,6 +68,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/ai-petek-temizleme-makinesi.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-petek-temizligi.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-ariza-tespiti/</loc>
@@ -64,6 +79,9 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/ai-kombi-ariza-tespiti.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-ariza-tespiti.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -80,6 +98,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-kecioren.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-kecioren.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/</loc>
@@ -88,6 +109,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-cankaya.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-cankaya.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -98,6 +122,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-yenimahalle.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-yenimahalle.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/etimesgut-kombi-servisi/</loc>
@@ -106,6 +133,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-etimesgut.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-etimesgut.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -116,6 +146,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-mamak.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-mamak.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/sincan-kombi-servisi/</loc>
@@ -124,6 +157,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-sincan.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-sincan.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -134,6 +170,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-altindag.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-altindag.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/pursaklar-kombi-servisi/</loc>
@@ -143,6 +182,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-pursaklar.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-pursaklar.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/golbasi-kombi-servisi/</loc>
@@ -151,6 +193,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-golbasi.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-golbasi.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -596,204 +641,306 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-su-vermiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-vermiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-su-vermiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-petekleri-isitmiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-eksiltiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-su-eksiltiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-basinc-dusuruyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-yukseltiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-basinc-yukseltiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ses-yapiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-ses-yapiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-calisip-duruyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-calisip-duruyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-atesleme-yapmiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-atesleme-yapmiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-reset-istiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-reset-istiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-akitiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-su-akitiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-gec-isitiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-gec-isitiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-fazla-gaz-yakiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-fazla-gaz-yakiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-hata-kodu-veriyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-hata-kodu-veriyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-alev-algilamiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-alev-algilamiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-devreye-girmiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-devreye-girmiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-surekli-kapaniyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-surekli-kapaniyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-dalgali/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-su-dalgali.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-dusuk-basincta-calismiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-dusuk-basincta-calismiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-yuksek-basinca-cikiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-yuksek-basinca-cikiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-peteklerin-tamamini-isitmiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-peteklerin-tamamini-isitmiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-kisa-araliklarla-calisiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-kisa-araliklarla-calisiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-pompa-sesi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-pompa-sesi.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-suyu-isitmadan-devreden-cikiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-suyu-isitmadan-devreden-cikiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-suya-gecmiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-suya-gecmiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ekranda-hata-gosteriyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-ekranda-hata-gosteriyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-elektrik-almiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-elektrik-almiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sigorta-attiriyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sigorta-attiriyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-alevi-kesiyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-alevi-kesiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-asiri-isiniyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-asiri-isiniyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-donma-korumasina-geciyor/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-donma-korumasina-geciyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-bakimi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakim-nasil-yapilir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-bakimi/kombi-bakimi-nasil-yapilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakim-nasil-yapilir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-bakimi/bakimin-onemi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakimin-onemi.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-bakimi/yogusmali-kombi-bakimi/</loc>
@@ -809,6 +956,9 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/saha-revizyon.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakimsiz-sorunlar.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-bakimi/baca-gazi-analizi-nedir/</loc>
@@ -821,6 +971,9 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/servis-gelmeden-once.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-bakimi/kombi-ic-temizligi-ve-revizyon-farki/</loc>
@@ -830,36 +983,54 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/saha-revizyon.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakim-revizyon-farki.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-nasil-acilir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-nasil-acilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-nasil-acilir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-nasil-kapatilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-nasil-kapatilir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-kis-moduna-nasil-alinir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-kis-modu.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-yaz-modunda-nasil-kullanilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-yaz-modu.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-basinci-nasil-kontrol-edilir/</loc>
@@ -868,6 +1039,9 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/ai-kombi-manometre.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-basinc-kontrol.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -881,66 +1055,99 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-sicaklik-ayari.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/petek-sicakligi-nasil-ayarlanir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-petek-sicakligi.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/oda-termostati-nasil-kullanilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-oda-termostati.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-ekonomik-nasil-kullanilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-ekonomik.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-uzun-sure-kullanilmayacaksa/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-uzun-sure.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-donmaya-karsi-nasil-korunur/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-donma.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-bakimi-ne-zaman-yapilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-bakim-zamani.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-surekli-acik-kalmali-mi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-surekli-acik.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-gece-kapatilmali-mi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-gece.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-yazin-kapatilir-mi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-yazin.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-su-basinci.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombide-basinc-nasil-okunur/</loc>
@@ -950,36 +1157,54 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/ai-kombi-manometre.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-basinc-okunur.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-ekranindaki-semboller/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-ekran-sembolleri.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-sicak-su-ayari.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/yogusmali-kombi-nasil-kullanilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-yogusmali.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-nasil-calisir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-nasil-calisir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-nasil-calisir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-temizligi-nedir/</loc>
@@ -989,18 +1214,27 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/saha-petek.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-temizligi-nedir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-isinmaz/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-isinmiyor.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-ustten-soguk-kalir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-ustten-soguk.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir/</loc>
@@ -1010,36 +1244,54 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/saha-petek.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-alttan-soguk.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-yarim-isinir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-yarim-isinir.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/peteklerde-hava-nasil-olusur/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-hava-alma.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-temizligi-ne-zaman-gerekir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-temizlik-belirtileri.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/kalorifer-tesisati-nasil-calisir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kalorifer-tesisati.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/sirkulasyon-pompasi-nasil-calisir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sirkulasyon-pompasi.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/kalorifer-filtresi-ne-ise-yarar/</loc>
@@ -1052,12 +1304,18 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/tesisat-suyu.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/peteklerin-verimli-calismasi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-verimli.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/tesisatta-hava-nasil-olusur/</loc>
@@ -1076,12 +1334,18 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-vanalari.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/termostatik-vana-nedir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/termostatik-vana.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/kombi-pompasinin-gorevi-nedir/</loc>
@@ -1094,30 +1358,45 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/isinma-verimsiz.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-dogalgaz.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-dogalgaz.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/oda-termostati-tuketimi-nasil-etkiler/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-termostat.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/termostatik-vana-ile-oda-bazli-isitma/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-oda-bazli.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir/</loc>
@@ -1130,18 +1409,27 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-dis-hava.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombi-kapasitesi-nasil-secilir/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-kapasite.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/isi-kayiplari-nereden-olur/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-isi-kayiplari.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombinin-dusuk-verimle-calismasinin-nedenleri/</loc>
@@ -1154,78 +1442,117 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-vaillant.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/vaillant/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-vaillant.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/demirdokum/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-demirdokum.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/baymak/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-baymak.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/bosch/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-bosch.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/buderus/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-buderus.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/eca/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-eca.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/viessmann/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-viessmann.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/ariston/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-ariston.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/protherm/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-protherm.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/ferroli/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-ferroli.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/airfel/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-airfel.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/alarko/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-alarko.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/</loc>
@@ -3668,18 +3995,27 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hakkimizda.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/iletisim/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-iletisim.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/servis-kaydi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-servis-kaydi.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/sss/</loc>
@@ -3692,6 +4028,369 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakim-nasil-yapilir.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakimin-onemi.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakimsiz-sorunlar.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/servis-gelmeden-once.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/bakim-revizyon-farki.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-nasil-acilir.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-nasil-kapatilir.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-kis-modu.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-yaz-modu.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-basinc-kontrol.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-sicaklik-ayari.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-petek-sicakligi.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-oda-termostati.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-ekonomik.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-uzun-sure.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-donma.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-bakim-zamani.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-surekli-acik.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-gece.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-yazin.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-basinc-okunur.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-ekran-sembolleri.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-su-basinci.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-sicak-su-ayari.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kullanim-yogusmali.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-nasil-calisir.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-temizligi-nedir.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-isinmiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-ustten-soguk.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-alttan-soguk.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-yarim-isinir.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-hava-alma.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-temizlik-belirtileri.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kalorifer-tesisati.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sirkulasyon-pompasi.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/tesisat-suyu.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-verimli.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/petek-vanalari.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/termostatik-vana.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/isinma-verimsiz.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-dogalgaz.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-termostat.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-oda-bazli.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-kapasite.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-dis-hava.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/enerji-isi-kayiplari.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-vaillant.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-demirdokum.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-baymak.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-bosch.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-buderus.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-eca.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-viessmann.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-ariston.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-protherm.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-ferroli.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-airfel.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/marka-alarko.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-su-vermiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-petekleri-isitmiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-su-eksiltiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-basinc-dusuruyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-basinc-yukseltiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-ses-yapiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-calisip-duruyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-atesleme-yapmiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-reset-istiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-su-akitiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-gec-isitiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-fazla-gaz-yakiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-hata-kodu-veriyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-alev-algilamiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-devreye-girmiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-surekli-kapaniyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-su-dalgali.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-dusuk-basincta-calismiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-yuksek-basinca-cikiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-peteklerin-tamamini-isitmiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-kisa-araliklarla-calisiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-pompa-sesi.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-suyu-isitmadan-devreden-cikiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-suya-gecmiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-ekranda-hata-gosteriyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-elektrik-almiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sigorta-attiriyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-alevi-kesiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-asiri-isiniyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-donma-korumasina-geciyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-kecioren.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-cankaya.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-yenimahalle.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-etimesgut.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-mamak.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-sincan.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-altindag.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-pursaklar.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ilce-golbasi.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-tamirati.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-bakimi.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-revizyonu.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-anakart-tamiri.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-petek-temizligi.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-ariza-tespiti.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-calismiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-bakim.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-petek.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-kod.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-su.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-ucret.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-surec-talep.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-surec-randevu.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-surec-teshis.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ana-surec-teslim.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kod-ariza.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kod-sebep.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kod-siz.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/kod-biz.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-404.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-servis-kaydi.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-iletisim.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hakkimizda.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kvkk-aydinlatma-metni/</loc>

@@ -259,6 +259,65 @@ const stats = {
   const cat = home.match(/"hasOfferCatalog":\{[\s\S]*?"itemListElement":\[([\s\S]*?)\]\}/);
   if (!cat || (cat[1].match(/"@type":"Offer"/g) || []).length !== 6) fail('/', 'hizmet kataloğu şeması 6 hizmet içermiyor');
 }
+// Özgün sahne çizimleri: sayı, dosya, erişilebilirlik, yerleşim ve doğrulanmış kodlar
+{
+  const { sahneler, MARKA_KODLARI } = await import('../content/sahneler.mjs');
+  const { allCodes } = await import('../content/bilgi-merkezi.mjs');
+  if (sahneler.length < 100) fail('sahneler', `en az 100 sahne bekleniyordu, ${sahneler.length} var`);
+  const keys = new Set();
+  for (const s of sahneler) {
+    if (keys.has(s.key)) fail('sahneler', `tekrarlanan anahtar: ${s.key}`);
+    keys.add(s.key);
+    const f = join(DIST, 'images/sahne', `${s.key}.svg`);
+    if (!existsSync(f)) { fail('sahneler', `dosya yok: ${s.key}.svg`); continue; }
+    const svg = readFileSync(f, 'utf8');
+    if (!/<title>[^<]{10,}<\/title>/.test(svg)) fail('sahneler', `${s.key}.svg: <title> yok`);
+    if (statSync(f).size > 25 * 1024) fail('sahneler', `${s.key}.svg 25 KB’tan büyük`);
+    if (s.hedef.startsWith('/')) {
+      const h = pages.get(s.hedef);
+      if (!h) fail('sahneler', `${s.key}: hedef sayfa yok (${s.hedef})`);
+      else if (!h.includes(`/images/sahne/${s.key}.svg`)) fail(s.hedef, `sahne kullanılmamış: ${s.key}`);
+    }
+  }
+  // Rehber, arıza, ilçe ve hizmet sayfalarının tamamında sahne olmalı
+  for (const [path, h] of pages) {
+    if (/^\/(kombi-teknik-bilgi-merkezi\/(kombi-bakimi|kombi-kullanimi|petek-ve-kalorifer-tesisati|enerji-verimliligi|kombi-markalari|kombi-arizalari)\/[^/]+\/|bolgeler\/[^/]+\/|hizmetler\/[^/]+\/)$/.test(path) && !h.includes('/images/sahne/')) fail(path, 'sayfada özgün çizim yok');
+  }
+  // Marka çizimlerindeki kodlar o markanın doğrulanmış kodlarından olmalı
+  for (const [slug, kod] of Object.entries(MARKA_KODLARI)) if (!allCodes.some((x) => x.b.slug === slug && x.c.code === kod)) fail('sahneler', `marka-${slug}: “${kod}” doğrulanmış kod listesinde yok`);
+  stats['özgün çizim'] = sahneler.length;
+}
+// Önizleme (varsa): dosya sınırı, tüm kod sayfaları marka paketlerinde, göreli bağlantılar dosyaya çözülüyor
+{
+  const PV = join(ROOT, 'preview');
+  if (existsSync(join(PV, 'ana-sayfa/index.html'))) {
+    const pvFiles = [];
+    const walkPv = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walkPv(p); else pvFiles.push(p); } };
+    walkPv(PV);
+    if (pvFiles.length > 511) fail('preview', `önizleme dosya sayısı sınırı aşıyor: ${pvFiles.length} > 511`);
+    const { allCodes } = await import('../content/bilgi-merkezi.mjs');
+    const bundles = new Map();
+    for (const x of allCodes) {
+      const f = join(PV, 'kombi-hata-kodlari', x.b.slug, 'kod/index.html');
+      if (!bundles.has(f)) bundles.set(f, existsSync(f) ? JSON.parse(readFileSync(f, 'utf8').match(/<script type="application\/json" id="kod-veri">([\s\S]*?)<\/script>/)[1]) : null);
+      const data = bundles.get(f);
+      const slug = x.path.split('/').filter(Boolean).pop();
+      if (!data) fail('preview', `kod paketi yok: ${x.b.slug}`);
+      else if (!data.k[slug]) fail('preview', `kod paketinde yok: ${x.path}`);
+    }
+    let broken = 0;
+    for (const f of pvFiles.filter((p) => p.endsWith('.html') && !p.endsWith('_artifact-main.html'))) {
+      const h = readFileSync(f, 'utf8').replace(/<script(?! type="application\/json")[\s\S]*?<\/script>/g, '');
+      const parts = [h, ...[...bundles.entries()].filter(([bf]) => bf === f).flatMap(([, d]) => Object.values(d.k).map((e) => e.m))];
+      for (const part of parts) for (const [, u] of part.matchAll(/(?:href|src)="([^"#:?]+)(?:[?#][^"]*)?"/g)) {
+        if (u.startsWith('//') || u.startsWith('data') || u === '' || /^__S\d+__$/.test(u)) continue;
+        if (!existsSync(join(dirname(f), u))) { if (broken++ < 10) fail(posix.relative(PV, f), `önizlemede kırık göreli bağlantı: ${u}`); }
+      }
+    }
+    stats['önizleme dosyası'] = pvFiles.length;
+    stats['önizleme kod paketi'] = bundles.size;
+  }
+}
 console.log('Sayılar:', JSON.stringify(stats, null, 1));
 if (warn.length) console.log(`\nUyarılar (${warn.length}):\n` + warn.slice(0, 40).join('\n') + (warn.length > 40 ? `\n… +${warn.length - 40}` : ''));
 if (errors.length) {
