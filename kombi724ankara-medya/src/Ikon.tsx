@@ -19,6 +19,24 @@ const CIZGI: Record<string, string> = {
     '<rect x="4.5" y="2.8" width="15" height="18.4" rx="2"/><path d="M4.5 7.2h15"/><circle cx="12" cy="14" r="4.3"/><path d="M10 15.2c1.2-1 2.8.4 4-.6"/><path d="M7.4 5h.01M9.6 5h.01"/>',
   radiator:
     '<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7.5 6v12M12 6v12M16.5 6v12M5 18v2M19 18v2"/>',
+  // Sitedeki calendar, gear ve check simgeleri
+  calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/><circle cx="12" cy="12" r="6.6"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  // Kartvizit için aynı çizgi diliyle eklenenler
+  users:
+    '<circle cx="9" cy="8.2" r="3.2"/><path d="M3.2 19.5a5.8 5.8 0 0 1 11.6 0"/><circle cx="16.9" cy="9.2" r="2.6"/><path d="M15.6 14.1a4.7 4.7 0 0 1 5.2 5"/>',
+  bolt: '<path d="M13.4 2.8 5.4 13.6h5.9l-1.1 7.6 8.2-11h-6Z"/>',
+  checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/>',
+  shirt: '<path d="M8.6 3.6 3.8 6.1 2.4 10.4l3.2 1.2v8.9h12.8v-8.9l3.2-1.2-1.4-4.3-4.8-2.5a3.4 3.4 0 0 1-6.8 0Z"/>',
+  dishes:
+    '<circle cx="8.6" cy="11" r="5.2"/><circle cx="8.6" cy="11" r="2.2"/><path d="M15.6 6.4v10.2M18.8 6.4v10.2M2.8 19.6h18.4"/>',
+  oven: '<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="2"/><path d="M3.4 8.2h17.2"/><rect x="6.6" y="11" width="10.8" height="6.6" rx="1"/><path d="M6.8 5.8h.01M9.6 5.8h.01M14.4 5.8h3"/>',
+  vacuum:
+    '<path d="M3.2 20.4h9.6a.8.8 0 0 0 .8-.8v-1.1a5.6 5.6 0 0 0-11.2 0v1.1a.8.8 0 0 0 .8.8Z"/><circle cx="8" cy="18.2" r="1.6"/><path d="M9.4 12.9C9 7.2 12.4 3.6 16.4 3.6c2 0 3 1.3 3 3V20.4"/><path d="M16.4 20.4h5.2"/>',
+  tools:
+    '<path d="m14 10 5.6-5.6M18 3.2l2.8 2.8"/><path d="M14 10 4.2 19.8"/><path d="M10 10 4.4 4.4a2.8 2.8 0 0 0-1.6 3.6l2-2 1.6 1.6-2 2a2.8 2.8 0 0 0 3.6-1.6L13.6 13.6l5 5a1.6 1.6 0 0 0 2.2-2.2Z"/>',
+  cursor: '<path d="m6 4.2 12.4 5.6-5.4 1.8-1.8 5.4Z"/><path d="m13.2 13.4 4.6 4.6"/>',
 };
 
 const DOLU: Record<string, string> = {
