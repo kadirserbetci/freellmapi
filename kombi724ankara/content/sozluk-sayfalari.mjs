@@ -1348,4 +1348,605 @@ Yanıtlar "evet" ise sorun büyük olasılıkla bina tesisatındadır.
 - Daire girişine takılan **basınç düşürücü** basıncı sabitleyerek dalgalanmayı azaltabilir.
 - Kombinin sıcak su ayarları ve akış sensörü servis tarafından kontrol edilir.`,
   }),
+
+  T('Şofben', 'sofben', {
+    en: 'instantaneous gas water heater',
+    def: 'Yalnızca kullanım sıcak suyu üreten, musluk açılınca devreye giren gazlı anlık su ısıtıcı; kalorifer ısıtması yapmaz.',
+    desc: 'Şofben nedir, kombiden farkı ne? Anlık su ısıtıcının çalışması, bacalı ve hermetik şofben, kombiyle birlikte kullanım ve güvenlik noktaları.',
+    related: ['kombi-nasil-calisir/kombinin-sicak-su-modunda-calismasi', 'teknik-sozluk/bacali-kombi', 'teknik-sozluk/termokupl', 'teknik-sozluk/sicak-su-kapasitesi'],
+    body: `## Kombi ile şofben arasındaki fark
+
+| | Kombi | Şofben |
+|---|---|---|
+| Kalorifer (petek) ısıtma | Var | Yok |
+| Kullanım sıcak suyu | Var | Var |
+| Pompa ve kalorifer devresi | Var | Yok |
+| Tipik kullanım | Evin tüm ısınması ve sıcak suyu | Yalnızca sıcak su; merkezi ısıtmalı binalarda veya ek olarak |
+
+Kombi aslında içinde bir sıcak su ısıtıcısı da barındıran bir ısıtma cihazıdır. Şofben ise yalnızca suyu ısıtır.
+
+## Şofben nasıl çalışır?
+
+Musluk açılınca su akışı bir membranı veya akış sensörünü harekete geçirir. Gaz açılır, brülör yanar ve su bir ısı değiştiriciden geçerken ısınır. Musluk kapanınca gaz kesilir. Depo olmadığı için sıcak su **bitmez**, ama aynı anda açılabilecek musluk sayısı cihazın kapasitesiyle sınırlıdır.
+
+## Bacalı ve hermetik şofben
+
+Eski şofbenlerin çoğu bacalıdır; yanma havasını bulunduğu ortamdan alır. Bu tip cihazların banyoda veya havalandırması yetersiz yerlerde kullanılması **karbonmonoksit zehirlenmesi** riskini artırır. Hermetik şofbenler, kombiler gibi havayı dışarıdan alır ve gazı fanla dışarı atar.
+
+## Güvenlik
+
+- Bacalı şofbenin bulunduğu ortamın havalandırması kapatılmamalıdır.
+- Şofbenin bacası ve baca sensörü düzenli kontrol edilmelidir.
+- Gazlı su ısıtıcısı bulunan evlerde CO dedektörü önerilir.`,
+    safety: true,
+  }),
+
+  T('Kazan', 'kazan', {
+    en: 'boiler',
+    def: 'Kalorifer suyunu ısıtan yer tipi ısıtma cihazı; apartmanların merkezi sistemlerinde ve büyük konutlarda kullanılır.',
+    desc: 'Kazan ile kombi arasındaki fark nedir? Merkezi kazan, yer tipi yoğuşmalı kazan, sıcak su için boyler ihtiyacı ve kullanım alanları.',
+    related: ['kombi-nasil-calisir/kombinin-temel-calisma-prensibi', 'teknik-sozluk/boyler', 'teknik-sozluk/kcal-h-ve-kw'],
+    body: `## Kombi de bir kazandır
+
+Teknik olarak kombi, duvara asılan küçük bir **kazandır**. Kombi adı, ısıtma ve sıcak su işlevlerini tek cihazda "kombine" etmesinden gelir. Günlük dilde ise kazan denince genellikle yerde duran, daha büyük güçlü ısıtma cihazları kastedilir.
+
+## Kazanın kullanıldığı yerler
+
+- **Apartman merkezi sistemleri:** Binanın bodrumundaki kazan dairesinde bulunan bir veya birden fazla kazan bütün daireleri ısıtır.
+- **Büyük müstakil evler ve villalar:** Yüksek ısı ihtiyacı ve birden fazla banyo bulunan yapılarda.
+- **İş yerleri, okullar, oteller:** Daha büyük ısıtma ve sıcak su ihtiyacı olan binalarda.
+
+## Kombiden farkları
+
+| | Kombi | Kazan |
+|---|---|---|
+| Montaj | Duvar tipi | Çoğunlukla yer tipi |
+| Güç | Çoğunlukla 20–35 kW | Onlarca kW'tan yüzlerce kW'a |
+| Sıcak su | Anlık, cihazın içinde | Genellikle ayrı bir boyler ile |
+| Yer ihtiyacı | Küçük | Kazan dairesi veya teknik hacim |
+
+## Yoğuşmalı kazanlar
+
+Kombilerde olduğu gibi kazanlarda da yoğuşma teknolojisi kullanılır. Merkezi sistemlerde yoğuşmalı kazanlar; dış hava kompanzasyonu ve doğru ayarlanmış tesisatla birlikte önemli tasarruf sağlayabilir.
+
+## Bakım
+
+Kazanların bakımı; brülör ayarı, baca gazı analizi, güvenlik ekipmanları ve tesisat suyu kalitesi açısından kombilerle benzer ilkelere dayanır. Merkezi sistemlerde bakım bina yönetiminin sorumluluğundadır.`,
+  }),
+
+  T('Boyler', 'boyler', {
+    en: 'hot water cylinder',
+    def: 'Kullanım sıcak suyunu ısıtıp depolayan yalıtımlı tank; kombi, kazan veya güneş sistemiyle birlikte kullanılabilir.',
+    desc: 'Boyler nedir, kombiye boyler bağlanır mı? Depolu sıcak su sisteminin çalışması, boylerli kombi, kullanım avantajları ve dikkat edilecekler.',
+    related: ['kombi-nasil-calisir/kombinin-sicak-su-modunda-calismasi', 'teknik-sozluk/sicak-su-kapasitesi', 'teknik-sozluk/kazan'],
+    body: `## Anlık ısıtma ile depolu ısıtma
+
+Standart bir kombi kullanım suyunu **anlık** ısıtır: musluk açılınca ısıtmaya başlar. Boyler ise suyu önceden ısıtıp yalıtımlı bir tankta bekletir. Musluk açıldığında hazırdaki sıcak su kullanılır.
+
+## Boyler nasıl ısıtılır?
+
+Boylerin içinde bir **serpantin** (ısıtma borusu) bulunur. Kombi veya kazandan gelen sıcak su bu serpantinden geçerek tanktaki kullanım suyunu ısıtır; iki su birbirine karışmaz. Bazı boylerlerde ek olarak elektrikli ısıtıcı veya güneş kolektörü için ikinci bir serpantin bulunur.
+
+## Kombiyle boyler kullanımı
+
+- **Isıtma amaçlı (sistem) kombiler:** Yalnızca ısıtma yapan ve sıcak suyu harici bir boylerle sağlayan modeller vardır.
+- **Boyler bağlantısına uygun kombiler:** Bazı kombiler bir boyler sensörü ve üç yollu vana ile boyleri yönetebilir.
+- **Dahili depolu kombiler:** İçinde küçük bir sıcak su deposu bulunan modeller.
+
+## Ne zaman tercih edilir?
+
+- Birden fazla banyonun aynı anda kullanıldığı büyük evlerde;
+- Şebeke basıncının veya debinin düşük olduğu yerlerde;
+- Güneş enerjisiyle su ısıtma sistemleriyle birlikte.
+
+## Dikkat edilecekler
+
+- Depolu sistemlerde suyun uzun süre ılık bekletilmesi bakteri üremesine uygun ortam oluşturabilir. Bu yüzden boyler sıcaklığı ve dezenfeksiyon ayarları kılavuza göre yapılmalıdır.
+- Boylerin emniyet ventili ve genleşme tankı kullanım suyu tarafı için ayrıca gereklidir.
+- Kireç, boylerin serpantininde ve dibinde birikebilir.`,
+  }),
+
+  T('Yerden ısıtma', 'yerden-isitma', {
+    en: 'underfloor heating',
+    def: 'Döşemenin altına yerleştirilen borulardan düşük sıcaklıkta su geçirilerek zeminin ısıtıldığı ısıtma sistemi.',
+    desc: 'Kombi ile yerden ısıtma olur mu? Düşük sıcaklıkta çalışma, karışım vanası, yoğuşmalı kombiyle uyumu, kolektör ayarı ve dikkat edilecekler.',
+    parts: ['sirkulasyon-pompasi', 'genlesme-tanki'],
+    related: ['teknik-sozluk/kolektor', 'teknik-sozluk/cig-noktasi', 'enerji-verimliligi/dis-hava-sensoru-ve-isitma-egrisi'],
+    body: `## Nasıl çalışır?
+
+Yerden ısıtmada borular şap betonunun içine kıvrımlar halinde döşenir. Isıtma suyu bu borulardan geçerek zemini ısıtır; zemin de odayı alttan, geniş bir yüzeyden ısıtır. Petekli sisteme göre çok daha **düşük su sıcaklığı** yeterlidir; çoğu sistemde gidiş suyu 30–45 °C civarındadır.
+
+## Kombiyle uyumu
+
+**Yoğuşmalı kombi** ile yerden ısıtma iyi bir ikilidir. Düşük gidiş ve dönüş sıcaklığı, baca gazının çiy noktasının altında kalmasını kolaylaştırır; kombi yüksek verimle çalışır.
+
+Dikkat edilmesi gerekenler:
+
+- **Sıcaklık sınırı:** Şap ve döşeme kaplaması yüksek sıcaklığa dayanıklı değildir. Kombinin çıkış sıcaklığı sınırlanmalı veya bir **karışım vanası** kullanılmalıdır.
+- **Pompa kapasitesi:** Uzun boru devreleri kombinin dahili pompasının basabileceğinden fazla direnç oluşturabilir. Bazı tesisatlarda ayrı pompa grubu gerekir.
+- **Kolektör ayarı:** Her devrenin debisi kolektördeki ayar vanalarıyla dengelenir.
+
+## Petek ile birlikte kullanım
+
+Aynı evde hem petek hem yerden ısıtma varsa, iki devrenin sıcaklık ihtiyaçları farklıdır. Bu durumda karışım vanalı ayrı bir devre veya iki zonu yönetebilen bir kontrol sistemi kullanılır.
+
+## Kullanımda
+
+- Yerden ısıtma yavaş ısınır ve yavaş soğur. Sık sık açıp kapatmak yerine sabit ve düşük bir sıcaklıkta çalıştırmak daha uygundur.
+- Kalın halılar ısı geçişini azaltır.
+- Tesisat suyunun temiz tutulması, ince borularda çamur birikmesini önler.`,
+  }),
+
+  T('Panel radyatör tipleri', 'panel-radyator-tipleri', {
+    en: 'panel radiator types',
+    def: 'Peteklerin panel ve kanatçık sayısına göre sınıflandırılması: tip 11 (PK), 21 (PKP), 22 (PKKP), 33 (PKKPKP).',
+    desc: 'Petek tipleri nelerdir? PK, PKP, PKKP ve PKKPKP panel radyatörlerin farkı, ısı verimi, derinlik ve oda için petek seçimi.',
+    link: '/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-nasil-calisir/',
+    related: ['petek-ve-kalorifer-tesisati/petek-nasil-calisir', 'petek-ve-kalorifer-tesisati/peteklerin-verimli-calismasi', 'teknik-sozluk/kcal-h-ve-kw'],
+    body: `## Harflerin anlamı
+
+Türkiye'de panel radyatörler genellikle harf koduyla anılır:
+
+- **P:** Panel. İçinden su geçen düz çelik levha.
+- **K:** Konvektör. Panelin arkasına kaynaklı, havayı ısıtarak yukarı akış oluşturan dalgalı kanatçıklar.
+
+| Tip | Harf kodu | Yapı |
+|---|---|---|
+| Tip 11 | PK | 1 panel + 1 konvektör |
+| Tip 21 | PKP | 2 panel + 1 konvektör |
+| Tip 22 | PKKP | 2 panel + 2 konvektör |
+| Tip 33 | PKKPKP | 3 panel + 3 konvektör |
+
+## Hangisi daha çok ısıtır?
+
+Aynı boy ve yükseklikte, panel ve konvektör sayısı arttıkça peteğin ısı verimi artar. Örneğin aynı ölçüdeki bir PKKP, bir PK'den belirgin biçimde fazla ısı verir. Karşılığında petek daha derin olur ve duvardan daha fazla taşar.
+
+Isı verimi üretici kataloglarında, belirli bir su sıcaklığı için (örneğin 75/65/20 °C) watt veya kcal/h olarak verilir. Kombi suyu daha düşük sıcaklıkta çalıştığında petekler katalogdakinden daha az ısı verir.
+
+## Seçimde dikkat edilenler
+
+- Odanın ısı kaybı (yalıtım, cam alanı, dış duvar sayısı);
+- Peteğin yerleştirileceği alan (pencere altı genişliği, yükseklik);
+- Yoğuşmalı kombilerde düşük sıcaklıkta çalışma hedefi: daha büyük yüzeyli petek, aynı ısıyı daha düşük su sıcaklığıyla verebilir.
+
+## Bakım
+
+Petek tipi ne olursa olsun, havanın alınması ve tesisatın temiz tutulması verimi doğrudan etkiler. Konvektör kanatçıklarının arası toz tuttuğunda ısı geçişi azalır; üst ızgara açılabilen modellerde kanatçıklar zaman zaman temizlenebilir.`,
+  }),
+
+  T('Pompa blokaj koruması', 'pompa-blokaj-korumasi', {
+    en: 'pump anti-seize',
+    def: 'Kombinin, uzun süre çalışmadığında pompayı ve üç yollu vanayı belirli aralıklarla kısa süre hareket ettirerek sıkışmalarını önleyen işlevi.',
+    desc: 'Kombide pompa blokaj koruması nedir? Yazın pompanın sıkışmasını önleyen otomatik çalışma, kombinin elektriğini kesmenin etkisi ve sıkışan pompa belirtileri.',
+    parts: ['sirkulasyon-pompasi', 'uc-yollu-vana'],
+    faults: ['kombi-pompa-sesi', 'kombi-petekleri-isitmiyor'],
+    related: ['kombi-kullanimi/kombi-yazin-kapatilir-mi', 'kombi-kullanimi/kombi-yaz-modunda-nasil-kullanilir', 'teknik-sozluk/son-sirkulasyon'],
+    body: `## Neden gerekir?
+
+Sirkülasyon pompası ve üç yollu vana, içinde hareketli parçalar bulunan ve tesisat suyunun içinde çalışan elemanlardır. Yaz boyunca hiç çalışmadıklarında tesisattaki çamur ve kireç bu parçaların çevresinde birikip **onları yerine yapıştırabilir**. Sonbaharda ısıtma açıldığında pompa dönmez veya vana takılı kalır.
+
+## Nasıl çalışır?
+
+Kombilerin çoğu, belirli bir süre (genellikle 24 saat) ısıtma talebi olmazsa pompayı kısa süre çalıştırır ve üç yollu vanayı bir kez hareket ettirir. Kullanıcı bunu çoğu zaman fark etmez; bazen kombiden kısa süreli hafif bir uğultu duyulur.
+
+## Bu koruma için ne gerekir?
+
+İşlevin çalışabilmesi için kombinin **elektriğinin açık olması** gerekir. Kombi yaz modunda veya bekleme konumunda kalabilir; ancak fişinin çekilmesi veya sigortasının kapatılması korumayı devre dışı bırakır.
+
+Bu yüzden, özel bir neden yoksa yazın kombinin elektriğini tamamen kesmek yerine **yaz moduna** almak önerilir. Uzun süre evden ayrılırken yapılacaklar kombinin kılavuzunda belirtilir.
+
+## Pompa sıkıştıysa
+
+- Isıtma açılınca kombinin çalıştığı ama peteklerin ısınmadığı,
+- Kombinin kısa sürede aşırı ısınma uyarısı verdiği,
+- Pompadan uğultu gelip suyun dolaşmadığı
+
+durumlar görülebilir. Sıkışan pompanın kurtarılması veya değiştirilmesi servis işidir.`,
+  }),
+
+  T('Baca test modu', 'baca-test-modu', {
+    en: 'chimney sweep mode',
+    def: 'Kombinin bakım sırasında baca gazı ölçümü için belirli bir güçte sabit çalıştırıldığı servis fonksiyonu.',
+    desc: 'Kombide baca test modu nedir? Baca gazı analizi için kombinin sabit güçte çalıştırılması, ekranda görünen simge ve kullanıcının bu modu neden açmaması gerektiği.',
+    parts: ['baca-sistemi', 'gaz-valfi', 'bruler'],
+    related: ['kombi-bakimi/baca-gazi-analizi-nedir', 'kombi-bakimi/kombi-bakimi-nasil-yapilir', 'teknik-sozluk/hava-fazlalik-katsayisi'],
+    body: `## Ne işe yarar?
+
+Baca gazı analizi yapılırken kombinin yanma değerlerinin **kararlı** olması gerekir. Normal çalışmada kombi gücünü sürekli değiştirir, ayar sıcaklığına ulaşınca söner. Baca test modu (bazı kılavuzlarda baca temizleyici veya baca süpürge fonksiyonu) kombiyi bir süre boyunca **en yüksek veya en düşük güçte sabit** çalıştırır.
+
+Teknisyen bu sırada:
+
+- baca gazı analiz cihazının probunu bacadaki ölçüm noktasına yerleştirir;
+- CO, CO₂ veya O₂ değerlerini ve atık gaz sıcaklığını okur;
+- değerleri kılavuzdaki aralıklarla karşılaştırır, gerekirse gaz ayarını yapar.
+
+## Nasıl açılır?
+
+Her markada farklıdır: bir tuş kombinasyonu, uzun basma veya servis menüsü. Mod açıkken ekranda genellikle bir baca simgesi veya özel bir kod görünür. Mod belirli bir süre sonra kendiliğinden kapanır.
+
+## Kullanıcı neden açmamalı?
+
+- Kombi bu sırada **yüksek sıcaklıkta** ve tam güçte çalışabilir; petek vanaları kapalıysa aşırı ısınma uyarısı oluşabilir.
+- Bazı modellerde güvenlik dışı olmayan ama normal kontrol mantığını atlayan bir çalışmadır.
+- Ölçüm cihazı olmadan bu modda yapılacak bir şey yoktur.
+
+Ekranda beklenmedik bir baca simgesi görüyorsanız bir tuşa yanlışlıkla uzun basılmış olabilir. Kombinin kılavuzundaki çıkış adımına bakın veya modun kendiliğinden kapanmasını bekleyin.`,
+  }),
+
+  T('OpenTherm', 'opentherm', {
+    def: 'Kombi ile oda termostatı arasında sıcaklık ve güç bilgisinin iki yönlü paylaşılmasını sağlayan iletişim protokolü.',
+    desc: 'OpenTherm nedir? Açık-kapalı termostat ile modülasyonlu (OpenTherm) termostat farkı, kombi uyumluluğu ve sağladığı avantajlar.',
+    parts: ['elektronik-ana-kart'],
+    related: ['kombi-kullanimi/oda-termostati-nasil-kullanilir', 'enerji-verimliligi/oda-termostati-tuketimi-nasil-etkiler', 'teknik-sozluk/modulasyon', 'teknik-sozluk/histerezis'],
+    body: `## Açık-kapalı termostat nasıl çalışır?
+
+Klasik oda termostatı bir anahtar gibidir: oda soğuyunca kombiye "çalış", ısınınca "dur" der. Kombi çalışırken kendi ayarına göre su ısıtır; termostat suyun ne sıcaklıkta olacağına karışmaz.
+
+## OpenTherm farkı
+
+OpenTherm destekleyen bir termostat kombiyle **konuşur**. Oda sıcaklığının hedefe ne kadar uzak olduğuna göre kombiden istenen **kalorifer suyu sıcaklığını** sürekli ayarlar:
+
+- Oda hedefe yakınsa düşük sıcaklıkta su ister, kombi küçük alevle uzun süre çalışır.
+- Oda çok soğuksa sıcaklığı yükseltir.
+
+Ayrıca kombi; su sıcaklığı, basınç, hata kodları gibi bilgileri termostata gönderebilir.
+
+## Avantajları
+
+- Daha az açma-kapama, daha dengeli oda sıcaklığı;
+- Yoğuşmalı kombide daha düşük dönüş suyu, daha yüksek verim;
+- Bazı termostatlarda hata kodlarının ve basıncın ekrandan görülmesi.
+
+## Uyumluluk
+
+- Kombinin OpenTherm desteklemesi gerekir. Bazı üreticiler yalnızca kendi iletişim protokollerini (BUS sistemleri) kullanır; bu durumda markanın kendi kontrol cihazları veya uygun arayüzler gerekir.
+- Termostatın kombiye **iki kablolu düşük gerilim** bağlantısı OpenTherm terminallerine yapılır; açık-kapalı termostat terminalleri farklıdır.
+- Bağlantı kombinin elektrik terminallerine müdahale gerektirdiği için servis tarafından yapılmalıdır.
+
+Termostat alırken kombinin modelini belirterek uyumluluğu kontrol etmek, gereksiz masrafı önler.`,
+  }),
+
+  T('Hava fazlalık katsayısı', 'hava-fazlalik-katsayisi', {
+    en: 'excess air ratio (lambda)',
+    def: 'Yanmaya verilen hava miktarının, yakıtı tam yakmak için teorik olarak gereken hava miktarına oranı; λ (lambda) ile gösterilir.',
+    desc: 'Hava fazlalık katsayısı (lambda) nedir? Baca gazı analizinde CO₂ ve O₂ değerleriyle ilişkisi, az veya fazla havanın kombiye etkileri.',
+    parts: ['fan-motoru', 'gaz-valfi', 'bruler'],
+    related: ['kombi-bakimi/baca-gazi-analizi-nedir', 'kombi-nasil-calisir/gaz-ve-hava-sisteminin-gorevi', 'teknik-sozluk/premix-brulor', 'teknik-sozluk/baca-test-modu'],
+    body: `## Teorik hava ve gerçek hava
+
+Bir metreküp doğal gazı tam yakmak için teorik olarak belli bir miktar hava gerekir. Gerçekte kombiler biraz **fazla hava** ile çalıştırılır; çünkü gaz ile havanın kusursuz karışması mümkün değildir. Fazla hava, her gaz molekülünün oksijen bulmasını sağlar.
+
+- **λ = 1:** Teorik hava miktarı.
+- **λ > 1:** Fazla hava. Kombilerde tipik değerler 1,2–1,5 civarındadır; kesin aralık cihazın kılavuzunda verilir.
+- **λ < 1:** Hava eksik. Eksik yanma ve karbonmonoksit riski.
+
+## Baca gazı analiziyle ilişkisi
+
+Lambda doğrudan ölçülmez; baca gazındaki **O₂** veya **CO₂** oranından hesaplanır:
+
+- Hava fazlalığı arttıkça baca gazındaki O₂ artar, CO₂ azalır.
+- Hava azaldıkça CO₂ artar, O₂ azalır; bir noktadan sonra CO hızla yükselir.
+
+Bu nedenle yoğuşmalı kombilerin kılavuzlarında, en yüksek ve en düşük güç için **CO₂ aralığı** verilir. Teknisyen gaz valfi ayarını bu aralığa göre yapar.
+
+## Fazla hava da sorundur
+
+Gereğinden fazla hava, yanmaya katılmayan havanın da ısıtılıp bacadan atılması demektir. Bu:
+
+- verimi düşürür;
+- yoğuşmalı kombide çiy noktasını düşürerek yoğuşmayı azaltır;
+- alevin kararsızlaşmasına yol açabilir.
+
+## Kim ayarlar?
+
+Gaz-hava oranının ayarı yalnızca **analiz cihazıyla** ve kılavuzdaki değerlere göre servis tarafından yapılır. Analiz yapılmadan "kulaktan" yapılan gaz ayarı tehlikelidir.`,
+    safety: true,
+  }),
+
+  T('Termokupl', 'termokupl', {
+    en: 'thermocouple',
+    def: 'Alevle ısınınca küçük bir gerilim üreten ve gaz emniyet ventilini açık tutan alev emniyet elemanı; ocak, soba ve şofbenlerde kullanılır.',
+    desc: 'Termokupl nedir, kombide var mı? Alev emniyetinin termokupl ve iyonizasyonla sağlanması, aradaki farklar ve hangi cihazlarda kullanıldığı.',
+    parts: ['iyonizasyon-elektrodu', 'alev-algilama-sistemi'],
+    related: ['kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'teknik-sozluk/sahte-alev', 'teknik-sozluk/sofben'],
+    body: `## Nasıl çalışır?
+
+Termokupl, iki farklı metalin uç uca birleştirilmesiyle yapılır. Birleşim noktası ısınınca çok küçük bir elektrik gerilimi oluşur. Bu gerilim, gaz hattındaki küçük bir **mıknatıslı emniyet ventilini** açık tutar. Alev sönerse termokupl soğur, gerilim kaybolur ve ventil yayla kapanarak gazı keser.
+
+## Nerelerde kullanılır?
+
+- Gazlı ocak ve fırınların düğmelerinde;
+- Doğal gaz sobalarında;
+- Bazı şofbenlerde ve eski tip ısıtıcılarda.
+
+Bu cihazlarda kullanıcının düğmeye birkaç saniye basılı tutması gerekir; çünkü termokuplun ısınıp ventili tutacak gerilimi üretmesi zaman alır.
+
+## Kombilerde ne kullanılır?
+
+Günümüz kombilerinde alev emniyeti çoğunlukla **iyonizasyon** yöntemiyle sağlanır. Kart, alevin içinden geçen çok küçük bir akımı ölçer. Bu yöntemin üstünlükleri:
+
+- Alev kaybını **saniyeden kısa** sürede algılar; termokupl ise birkaç saniye sonra tepki verir.
+- Elektronik kartla birlikte tekrar ateşleme ve kilitlenme mantığı kurulabilir.
+- Hareketli mıknatıslı ventil yerine kartın kontrol ettiği gaz valfi kullanılır.
+
+Eski bazı bacalı ve pilot alevli kombilerde termokupl bulunabilir.
+
+## Pratik not
+
+Termokupllu bir cihazda düğme bırakılınca alev sönüyorsa termokupl veya emniyet ventili arızalı olabilir. Kombide alev hemen sönüyorsa nedenler farklıdır; iyonizasyon, topraklama ve gaz basıncı kontrol edilir.`,
+  }),
+
+  T('Kombi dolabı', 'kombi-dolabi', {
+    def: 'Kombiyi gizlemek için etrafına yapılan dolap; servis boşluğu ve havalandırma şartlarına uygun olmalıdır.',
+    desc: 'Kombi dolabı nasıl olmalı? Servis boşlukları, havalandırma, baca ve vanalara erişim, bacalı ve hermetik kombide dolap kuralları.',
+    parts: ['baca-sistemi', 'emniyet-ventili', 'gaz-dagitim-sistemi'],
+    related: ['teknik-sozluk/hermetik-kombi', 'teknik-sozluk/bacali-kombi', 'teknik-sozluk/kuresel-vana'],
+    body: `## Neden önemlidir?
+
+Kombiyi mutfak dolaplarının arasına ya da özel bir dolabın içine almak estetik açıdan tercih edilir. Ancak yanlış yapılan bir dolap:
+
+- kombinin havalandırmasını bozabilir,
+- servis ve bakım sırasında kombiye erişimi zorlaştırabilir,
+- emniyet ventilinden atılan suyun veya bir sızıntının fark edilmesini geciktirebilir.
+
+## Uyulması gereken temel kurallar
+
+1. **Kılavuzdaki boşluklar:** Her kombinin montaj kılavuzunda yanlar, üst ve alt için bırakılması gereken en az mesafeler yazar. Dolap bu ölçüler korunarak yapılmalıdır.
+2. **Ön kapak:** Kapak tamamen açılabilmeli veya sökülebilmeli; servis kombinin ön kapağını rahatça çıkarabilmelidir.
+3. **Altta erişim:** Gaz vanası, su vanaları, doldurma musluğu ve manometre kolayca görülebilmeli ve ulaşılabilmelidir.
+4. **Baca:** Baca bağlantısı dolabın içinde sızdırmaz kalmalı, dolap bacayı ezmemelidir.
+5. **Malzeme:** Kombinin sıcak yüzeylerine temas etmeyen, neme dayanıklı malzeme tercih edilmelidir.
+
+## Bacalı ve hermetik kombi farkı
+
+- **Hermetik kombi** yanma havasını dışarıdan aldığı için dolap içine alınabilir; yine de üreticinin istediği boşluklar ve gerekiyorsa havalandırma açıklıkları korunur.
+- **Bacalı kombi** yanma havasını ortamdan aldığı için kapalı bir dolaba alınması uygun değildir; yeterli havalandırma hayati önem taşır.
+
+## Pratik öneri
+
+Dolabın kapağında küçük bir pencere veya açıklık bırakmak, manometreyi ve ekranı dolabı açmadan görmeyi sağlar. Dolabın tabanında su birikmesini fark ettirecek açık renkli bir yüzey de işe yarar.`,
+  }),
+
+  T('Eco ve konfor modu', 'eco-ve-konfor-modu', {
+    def: 'Kombinin sıcak su için plakalı eşanjörü önceden ılık tutup tutmamasını belirleyen ayar. Konfor modu suyu daha hızlı getirir, eco modu gaz tasarrufu sağlar.',
+    desc: 'Kombide eco ve konfor modu nedir? Sıcak su ön ısıtma fonksiyonu, gaz tüketimine etkisi ve hangi durumda hangi modun seçileceği.',
+    parts: ['plakali-esanjor', 'ntc-sensoru'],
+    related: ['kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir', 'kombi-kullanimi/kombi-ekonomik-nasil-kullanilir', 'kombi-kullanimi/kombi-ekranindaki-semboller', 'teknik-sozluk/sicak-su-kapasitesi'],
+    body: `## Konfor (ön ısıtma) modu
+
+Musluk açıldığında sıcak suyun gelmesi için kombinin ateşlemesi, eşanjörü ısıtması ve suyun borulardan musluğa ulaşması gerekir. Konfor modunda kombi, sıcak su kullanılmadığı zamanlarda da **plakalı eşanjörü belirli bir sıcaklıkta tutar**. Böylece musluk açıldığında sıcak su daha çabuk gelir.
+
+Bunun bedeli, kombinin gün içinde zaman zaman sadece eşanjörü ılık tutmak için yanmasıdır. Kullanım az olan evlerde bu küçük ama sürekli bir gaz tüketimi demektir.
+
+## Eco modu
+
+Eco modunda ön ısıtma kapalıdır. Kombi yalnızca musluk açıldığında sıcak su üretmeye başlar. Su biraz daha geç ısınır, ama boşa yanma olmaz.
+
+Bazı markalarda "eco" adı farklı anlamda da kullanılabilir; örneğin ısıtmada daha düşük sıcaklık veya gece düşürme. Kombinizdeki simgenin anlamını kılavuzdan doğrulayın.
+
+## Hangisini seçmeli?
+
+- **Eco:** Gün içinde sıcak su kullanımı seyrek olan, tasarrufu öncelik sayan evler.
+- **Konfor:** Sıcak suyu sık ve kısa süreli kullanan, beklemekten rahatsız olan evler.
+- **Zaman programlı ön ısıtma:** Bazı kombilerde ön ısıtma yalnızca sabah ve akşam saatlerinde açılabilir; iki modun iyi bir ortasıdır.
+
+## Sık sorulan durum
+
+Kimse sıcak su kullanmadığı halde kombinin kısa süreliğine yandığını görüyorsanız, kombi konfor modunda olabilir. Bu bir arıza değildir.`,
+  }),
+
+  T('Kondens suyu', 'kondens-suyu', {
+    en: 'condensate',
+    def: 'Yoğuşmalı kombide baca gazındaki su buharının yoğuşmasıyla oluşan, hafif asidik su; sifon ve gider hattıyla atılır.',
+    desc: 'Yoğuşmalı kombide kondens suyu nedir? Asidik yapısı, günlük miktarı, gider hattının donması ve kombinin kondens nedeniyle durması.',
+    link: '/kombi-teknik-bilgi-merkezi/kombi-parcalari/kondens-sifonu/',
+    parts: ['kondens-sifonu', 'yogusma-gideri'],
+    faults: ['kombi-devreye-girmiyor', 'kombi-hata-kodu-veriyor'],
+    related: ['kombi-bakimi/yogusmali-kombi-bakimi', 'teknik-sozluk/cig-noktasi', 'teknik-sozluk/gizli-isi'],
+    body: `## Ne kadar su oluşur?
+
+Yoğuşmalı bir kombi soğuk havada uzun süre çalıştığında **günde birkaç litre**, hatta daha fazla kondens suyu oluşturabilir. Miktar; dış sıcaklığa, kombinin çalışma süresine ve dönüş suyu sıcaklığına bağlıdır. Dönüş suyu düştükçe yoğuşma ve dolayısıyla su miktarı artar.
+
+## Neden asidiktir?
+
+Baca gazındaki karbondioksit ve diğer yanma ürünleri yoğuşan suyla birleşir. Bu yüzden kondens suyu hafif asidiktir; pH değeri genellikle **3–5** civarındadır. Bu nedenle:
+
+- Gider hattı plastik malzemeden yapılır; metal borular korozyona uğrar.
+- Kondens suyu evin atık su tesisatına verilir; yağmur suyu oluğuna ya da toprağa doğrudan verilmesi uygun değildir.
+
+## Gider hattı donarsa
+
+Kondens hattı dış duvardan, açık balkondan veya ısıtılmayan bir alandan geçiyorsa, Ankara'nın soğuk gecelerinde **donabilir**. Su gidemeyince sifon dolar ve birçok kombi güvenlik gereği durur, ekranda hata gösterir. Belirtiler genellikle en soğuk sabahlarda başlar.
+
+Önlemler:
+
+- Gider hattının mümkünse iç mekândan geçirilmesi;
+- Dışarıdan geçen hattın yalıtılması ve yeterli eğimle döşenmesi;
+- Hattın çapının ve eğiminin kılavuza uygun olması.
+
+Donmuş hatta kaynar su dökmek veya alevle ısıtmak boruya zarar verebilir.
+
+## Sifonun temizliği
+
+Kondens sifonunda zamanla tortu birikir. Yıllık bakımda sifon sökülüp temizlenir ve yeniden suyla doldurulur. Boş bir sifon baca gazının gider hattına kaçmasına yol açabilir.`,
+  }),
+
+  T('Antifriz', 'antifriz', {
+    en: 'antifreeze',
+    def: 'Tesisat suyunun donma noktasını düşüren katkı; kullanılmayan veya donma riski yüksek tesisatlarda kullanılır.',
+    desc: 'Kalorifer tesisatına antifriz konur mu? Donma riski, kombi uyumu, ısı taşıma kapasitesine etkisi ve kış boyunca boş kalacak evlerde seçenekler.',
+    faults: ['kombi-donma-korumasina-geciyor'],
+    related: ['kombi-kullanimi/kombi-donmaya-karsi-nasil-korunur', 'kombi-kullanimi/kombi-uzun-sure-kullanilmayacaksa', 'teknik-sozluk/inhibitor'],
+    body: `## Ne zaman gündeme gelir?
+
+Kalorifer tesisatı donarsa su genleşerek boruları, petekleri ve kombinin eşanjörünü çatlatabilir. Genellikle bu risk, kombinin kendi **donma koruması** ve evin minimum düzeyde ısıtılmasıyla önlenir. Ancak:
+
+- kış boyunca boş kalan yazlık veya bağ evleri,
+- elektrik veya gaz kesintisinin uzun sürebileceği yerler,
+- tesisatın bir kısmının ısıtılmayan alanlardan geçtiği evler
+
+için antifriz bir seçenek olarak düşünülebilir.
+
+## Dikkat edilecekler
+
+- **Doğru ürün:** Isıtma tesisatları için üretilmiş, korozyon önleyici içeren **propilen glikol** esaslı ürünler tercih edilir. Araç antifrizleri kullanılmaz.
+- **Kombi uyumu:** Kombi üreticisinin izin verdiği ürün ve oran kullanılmalıdır. Uygun olmayan katkı eşanjör, conta ve pompaya zarar verebilir veya garantiyi etkileyebilir.
+- **Oran:** Antifriz oranı arttıkça donma noktası düşer, ancak suyun ısı taşıma kapasitesi azalır ve pompa daha zor çalışır.
+- **Kontrol:** Karışımın donma noktası ve koruma katkısı zamanla azalır; periyodik ölçüm gerekir.
+
+## Alternatifler
+
+- Kombinin elektriği ve gazı açık bırakılarak donma korumasının çalışmasına izin vermek;
+- Ev boş kalırken termostatı düşük bir değere ayarlamak;
+- Kullanılmayacak tesisatı uzman eşliğinde tamamen boşaltmak.
+
+Hangi yolun uygun olduğu evin konumu, tesisatı ve kullanım şekline göre değişir. Antifriz uygulaması tesisatı bilen bir teknisyen tarafından yapılmalıdır.`,
+  }),
+
+  T('Pislik tutucu (Y filtre)', 'pislik-tutucu', {
+    en: 'Y-strainer',
+    def: 'Boru hattına takılan, içindeki elek ile sudaki kum, pas ve kir parçalarını tutan Y şeklindeki süzgeç.',
+    desc: 'Kalorifer tesisatında pislik tutucu (Y filtre) nedir? Görevi, nereye takıldığı, tıkanma belirtileri ve manyetik tesisat filtresinden farkı.',
+    parts: ['tesisat-filtresi', 'sirkulasyon-pompasi'],
+    faults: ['kombi-gec-isitiyor', 'kombi-asiri-isiniyor'],
+    related: ['petek-ve-kalorifer-tesisati/kalorifer-filtresi-ne-ise-yarar', 'teknik-sozluk/camur-magnetit', 'teknik-sozluk/delta-t'],
+    body: `## Görevi
+
+Pislik tutucu, adını şeklinden alan bir süzgeçtir. Su ana gövdeden geçerken, Y'nin kolundaki **paslanmaz çelik elekten** süzülür. Kum, kaynak çapağı, pas parçacıkları ve kir burada kalır. Böylece pompa, vanalar ve kombinin dar kanalları korunur.
+
+## Nereye takılır?
+
+- **Kalorifer dönüş hattı:** Tesisattan kombiye dönen suyu süzmek için, kombinin hemen öncesine.
+- **Şebeke suyu girişi:** Daire veya kombi soğuk su girişinde, şebekeden gelen kumu tutmak için.
+
+Elek kapağına ulaşılabilmesi ve temizlik sırasında hattın kapatılabilmesi için önüne ve arkasına vana konması önerilir.
+
+## Tıkanınca ne olur?
+
+Elek doldukça suyun geçişi zorlaşır:
+
+- Kalorifer dönüşündeyse dolaşım azalır, petekler geç ısınır, kombi aşırı ısınma uyarısı verebilir, pompa zorlanır.
+- Su girişindeyse sıcak su debisi düşer, kombi sıcak su moduna geç geçer.
+
+## Manyetik filtreden farkı
+
+Pislik tutucu, eleğinden büyük **katı parçaları** tutar. Kalorifer tesisatının asıl sorunu olan çok ince, siyah magnetit çamuru ise büyük ölçüde elekten geçer. Bu çamuru yakalamak için **manyetik tesisat filtreleri** kullanılır. İki filtre birlikte de kullanılabilir.
+
+## Temizlik
+
+Hat vanaları kapatılıp elek kapağı açılır, elek temizlenir ve yerine takılır. Kalorifer tarafındaki işlemden sonra tesisat basıncı ve havası kontrol edilmelidir. Tesisat basıncı düşük olan veya vanası olmayan hatlarda işlemi servise bırakmak daha güvenlidir.`,
+  }),
+
+  T('Kurum', 'kurum', {
+    en: 'soot',
+    def: 'Eksik yanma sonucunda oluşan siyah karbon birikintisi; kombide görülmesi yanma ayarında veya hava yolunda sorun olduğunu gösterir.',
+    desc: 'Kombide kurum neden olur? Eksik yanma, karbonmonoksit riski, eşanjör ve brülördeki siyah birikinti, sarı alev ve servis gerektiren belirtiler.',
+    parts: ['bruler', 'ana-esanjor', 'fan-motoru', 'baca-sistemi'],
+    faults: ['kombi-fazla-gaz-yakiyor', 'kombi-asiri-isiniyor', 'kombi-alevi-kesiyor'],
+    related: ['kombi-bakimi/baca-gazi-analizi-nedir', 'teknik-sozluk/karbonmonoksit', 'teknik-sozluk/hava-fazlalik-katsayisi'],
+    body: `## Doğal gaz neden normalde kurum yapmaz?
+
+Doğal gaz doğru oranda havayla yandığında temiz, mavi bir alev oluşur ve atık gazlar başlıca karbondioksit ile su buharıdır. Kurum, yakıtın yeterli oksijen bulamadığı **eksik yanma** durumunda oluşur.
+
+## Kurum nerede görülür?
+
+- Ana eşanjörün kanatçıklarında siyah tabaka;
+- Brülör yüzeyinde ve yanma odasında siyahlaşma;
+- Baca ucunda veya kombinin çevresindeki duvarda is izi.
+
+Bu belirtiler genellikle bakım sırasında kombi açıldığında fark edilir. Dışarıdan görülebilen is izleri ise acil kontrol gerektirir.
+
+## Olası nedenler
+
+- Yanma havasının yetersiz kalması: tıkalı hava girişi veya baca, fan sorunu;
+- Yanlış gaz ayarı veya gaz tipine uygun olmayan ayar;
+- Brülörün kirli veya hasarlı olması;
+- Bacalı cihazlarda odanın yetersiz havalandırılması.
+
+## Neden ciddiye alınmalı?
+
+1. **Karbonmonoksit:** Eksik yanmanın diğer ürünü CO'dur; renksiz ve kokusuzdur.
+2. **Verim kaybı:** Kurum ısıyı iyi iletmez; eşanjörde biriktiğinde gaz tüketimi artar.
+3. **Tıkanma ve aşırı ısınma:** Biriken kurum gaz geçişini daraltır, yanmayı daha da kötüleştirir.
+
+## Belirti görürseniz
+
+Alevin mavi yerine **sarı veya turuncu** olması, kombinin çevresinde is izi, keskin bir yanma kokusu ya da evde baş ağrısı ve bulantı şikâyetleri varsa kombiyi kapatın, ortamı havalandırın ve servis çağırın. Rahatsızlık varsa 112 aranmalıdır.`,
+    safety: true,
+  }),
+
+  T('Gaz tipi ve LPG dönüşümü', 'gaz-tipi-ve-lpg-donusumu', {
+    def: 'Kombinin hangi gazla (doğal gaz veya LPG) çalışacak şekilde ayarlandığı; gaz tipi değişikliği özel parça ve ayar gerektirir.',
+    desc: 'Kombi LPG ile çalışır mı? Doğal gaz ve LPG farkı, dönüşüm kiti, gaz ayarı ve dönüşümün neden yalnızca yetkin kişilerce yapılması gerektiği.',
+    parts: ['gaz-valfi', 'bruler'],
+    related: ['kombi-nasil-calisir/gaz-ve-hava-sisteminin-gorevi', 'teknik-sozluk/hava-fazlalik-katsayisi', 'teknik-sozluk/bar'],
+    body: `## İki farklı gaz
+
+| | Doğal gaz | LPG |
+|---|---|---|
+| Ana bileşen | Metan | Propan ve bütan |
+| Havaya göre | Hafif, yükselir | Ağır, aşağıda toplanır |
+| Enerji (aynı hacim) | Daha düşük | Daha yüksek |
+| Cihaz giriş basıncı | Daha düşük | Daha yüksek |
+
+Bu farklar nedeniyle bir kombi, hangi gazla çalışacaksa ona göre ayarlanır. Kombinin etiketinde gaz kategorisi ve fabrika ayarı yazar.
+
+## Dönüşüm neden kendiliğinden olmaz?
+
+Doğal gaza ayarlı bir kombiye LPG verilirse brülöre gereğinden fazla enerji gider; alev büyür, eksik yanma ve aşırı ısınma oluşabilir. Tersi durumda alev zayıf kalır, kombi ateşlemede zorlanır. Bu nedenle dönüşümde:
+
+- **Dönüşüm kiti:** Gaz meme(leri), diyafram veya üreticinin öngördüğü diğer parçalar değiştirilir.
+- **Ayar:** Gaz valfi ve gerekiyorsa kart parametreleri yeni gaz tipine göre yapılır.
+- **Ölçüm:** Baca gazı analiziyle yanma değerleri kılavuz aralığına getirilir.
+- **Etiketleme:** Kombinin yeni gaz tipi cihaz üzerinde belirtilir.
+
+Her model dönüşüme uygun olmayabilir; üreticinin izin verdiği kit ve yöntem kullanılır.
+
+## LPG kullanımında güvenlik
+
+LPG havadan ağır olduğu için kaçak halinde **yerde ve çukurlarda** toplanır. LPG tüplü veya tanklı sistemlerde tesisat, regülatör ve havalandırma kurallarına özellikle dikkat edilmelidir.
+
+Gaz tipi dönüşümü ve gaz ayarı yalnızca **yetkin teknik servis** tarafından yapılmalıdır.`,
+    safety: true,
+  }),
+
+  T('Yanma odası', 'yanma-odasi', {
+    en: 'combustion chamber',
+    def: 'Kombide brülörün yandığı ve sıcak gazların ana eşanjöre ısı verdiği, hermetik kombilerde kapalı olan bölüm.',
+    desc: 'Kombide yanma odası nedir? İçinde hangi parçaların bulunduğu, kapalı yanma odasının önemi, kapak contaları ve bakımda yapılan kontroller.',
+    parts: ['bruler', 'ana-esanjor', 'atesleme-elektrodu', 'iyonizasyon-elektrodu', 'fan-motoru'],
+    related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'kombi-bakimi/kombi-bakimi-nasil-yapilir', 'teknik-sozluk/hermetik-kombi', 'teknik-sozluk/conta'],
+    body: `## İçinde neler var?
+
+Yanma odası, kombinin "kalbi" sayılabilecek bölümdür. Tipik olarak şunları içerir:
+
+- **Brülör:** Gaz-hava karışımının yandığı yer;
+- **Ateşleme elektrodu:** Kıvılcımla alevi başlatır;
+- **İyonizasyon (alev algılama) elektrodu:** Alevin varlığını denetler;
+- **Ana eşanjör:** Sıcak gazların ısısını kalorifer suyuna aktarır;
+- Hermetik kombilerde, odanın çıkışında atık gazı bacaya gönderen **fan** veya duman toplama başlığı.
+
+Yanma odasının iç yüzeyleri genellikle ısı yalıtım plakalarıyla kaplıdır.
+
+## Kapalı yanma odası neden önemli?
+
+Hermetik ve yoğuşmalı kombilerde yanma odası, kombinin dış kasasından ayrı **kapalı bir kutudur**. Kapak ve bağlantılar contalarla sızdırmaz hale getirilir. Bu sayede:
+
+- yanma havası yalnızca bacadan alınır,
+- atık gaz evin içine sızmaz,
+- fanın oluşturduğu hava akışı kontrollü kalır.
+
+Kapağı eksik veya contası hasarlı bir yanma odası, hem verimi düşürür hem de güvenlik riski oluşturur.
+
+## Bakımda yapılanlar
+
+- Yanma odası açılır; brülör, elektrotlar ve eşanjörün yanma tarafı kontrol edilir ve gerekirse temizlenir.
+- Elektrotların konumu, aralığı ve aşınması kontrol edilir.
+- Yalıtım plakalarında çatlak veya dökülme olup olmadığına bakılır.
+- Kapak contası ve bağlantılar kontrol edilir, gerekiyorsa conta yenilenir.
+- Kapak kapatıldıktan sonra yanma değerleri ölçülür.
+
+Yanma odası, gaz ve yüksek sıcaklıkla ilgili güvenlik elemanları içerdiği için kullanıcı tarafından açılmamalıdır.`,
+    safety: true,
+  }),
 ];
