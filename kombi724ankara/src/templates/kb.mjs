@@ -307,6 +307,10 @@ const countCodes = (b) => (b.groups ? b.groups.reduce((n, g) => n + g.codes.leng
 
 // ---------------------------------------------------------------------------
 // Kategori sayfası
+// Soru-cevap kategorisi: görselli kart yerine gruplanmış soru listesi (soru + kısa cevabın başı)
+const qaGroupsHtml = (groups) => html`<nav class="qa-nav" aria-label="Soru grupları"><ul class="chips">${groups.map((g, gi) => html`<li><a class="chip" href="#grup-${gi + 1}">${icon(g.icon || 'info', 'ico ico--sm')}${esc(g.title)}<span class="qa-nav__n">${g.items.length}</span></a></li>`)}</ul></nav>
+<div class="qa-groups">${groups.map((g, gi) => html`<section class="qa-group" aria-labelledby="grup-${gi + 1}"><h2 class="qa-group__title" id="grup-${gi + 1}"><span class="qa-group__ico">${icon(g.icon || 'info')}</span>${esc(g.title)}</h2><ul class="qa-list">${g.items.map((a) => html`<li><a class="qa-item" href="${a.path}"><span class="qa-item__q">${esc(a.title)}</span><span class="qa-item__a">${esc(a.lead)}</span>${icon('chev-r', 'ico ico--sm qa-item__go')}</a></li>`)}</ul></section>`)}</div>`;
+
 export function kbCategoryPage(cat) {
   const crumbs = [HOME, KB, { name: cat.name, path: cat.path }];
   const groups = cat.groups || [{ title: '', items: cat.items }];
@@ -319,7 +323,7 @@ export function kbCategoryPage(cat) {
   })}
 <div class="wrap section kb-cat">
   ${cat.intro ? html`<div class="prose kb-cat__intro">${md(cat.intro)}</div>` : ''}
-  ${groups.map((g, gi) => html`${g.title ? html`<h2 class="kb-cat__group" id="grup-${gi + 1}">${esc(g.title)}</h2>` : ''}<ul class="kcards kcards--4">${g.items.map((a) => kbCard(a, { headingLevel: g.title ? 3 : 2 }))}</ul>`)}
+  ${cat.qaGroups ? qaGroupsHtml(groups) : groups.map((g, gi) => html`${g.title ? html`<h2 class="kb-cat__group" id="grup-${gi + 1}">${esc(g.title)}</h2>` : ''}<ul class="kcards kcards--4">${g.items.map((a) => kbCard(a, { headingLevel: g.title ? 3 : 2 }))}</ul>`)}
 </div>
 ${section({ cls: 'section--alt', title: 'Diğer kategoriler', headId: 'diger-kat', body: html`<ul class="chips">${kb.categories.filter((c) => c !== cat).map((c) => html`<li><a class="chip" href="${c.path}">${icon(c.icon, 'ico ico--sm')}${esc(c.name)}</a></li>`)}</ul>` })}
 ${finalCta()}`;

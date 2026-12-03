@@ -10,6 +10,7 @@ import { maintenance } from './kombi-bakimi.mjs';
 import { energy } from './enerji-verimliligi.mjs';
 import { brandGuides } from './marka-rehberleri.mjs';
 import { glossary } from './teknik-sozluk.mjs';
+import { qa, qaGroups } from './soru-cevap.mjs';
 import { brands as codeBrands } from './hata-kodlari.mjs';
 import { diagramParts, diagramGroups } from '../src/templates/diagram.mjs';
 import { readFileSync } from 'node:fs';
@@ -68,6 +69,10 @@ const cats = [
     short: '15 markanın kombi grupları, kullanım ve bakım notları, hata kodu kaynakları.',
     lead: 'Ankara’da sık karşılaştığımız kombi markaları hakkında genel bilgiler, ürün grupları, bakım notları ve hata kodu kaynakları. Bu sayfalar marka temsilciliği veya yetkili servislik iddiası taşımaz.',
     description: 'Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann ve diğer kombi markaları: ürün grupları, bakım notları ve hata kodu kaynakları.' },
+  { slug: 'kombi-soru-cevap', name: 'Soru-cevap', h1: 'Kombi soru-cevap', icon: 'info', items: qa, qaGroups,
+    short: 'Tek soruya tek sayfa: güvenlik, sıcak su, petekler, ayarlar, kurulum ve servis.',
+    lead: 'Kullanıcıların bize en sık sorduğu, kısa ama net cevap isteyen soruları tek tek yanıtladık. Her sayfa önce kısa cevabı verir, ardından nedenini ve neye dikkat etmeniz gerektiğini anlatır.',
+    description: 'Kombi hakkında sık sorulan sorular: elektrik veya gaz kesilince ne olur, kombi patlar mı, sıcak su neden geç gelir, petekler ne kadar sürede ısınır?' },
   { slug: 'teknik-sozluk', name: 'Teknik sözlük', icon: 'book', glossary: true, items: [],
     short: 'By-pass’tan yoğuşmaya; kombi ve kalorifer terimlerinin sade açıklamaları.',
     lead: 'Kombi ve kalorifer tesisatıyla ilgili teknik terimlerin kısa ve anlaşılır açıklamaları. Ayrıntılı bilgi için ilgili bilgi merkezi sayfalarına bağlantı verdik.',
@@ -153,6 +158,7 @@ for (const c of cats) {
     all.push(a);
   }
   c.count = c.items.length;
+  if (c.qaGroups) c.groups = c.qaGroups.map((g) => ({ title: g.title, icon: g.icon, items: c.items.filter((a) => a.group === g.id) })).filter((g) => g.items.length);
 }
 
 // Hata kodu tablolarından parça → kod eşleşmesi
