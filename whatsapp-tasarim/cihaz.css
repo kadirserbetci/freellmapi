@@ -1,0 +1,24 @@
+/* Gerçekçi cihaz çizimleri */
+.kombi{position:absolute;width:250px;height:340px;border-radius:22px;background:linear-gradient(90deg,#dfe3ea 0%,#fbfcfd 12%,#ffffff 50%,#f1f3f6 88%,#cfd5de 100%);box-shadow:0 30px 50px rgba(20,40,70,.28),inset 0 -8px 14px rgba(0,0,0,.06),inset 0 2px 0 #fff}
+.kombi:before{content:"";position:absolute;left:0;right:0;top:0;height:60px;border-radius:22px 22px 0 0;background:linear-gradient(#fff,rgba(255,255,255,0))}
+.kombi .pnl{position:absolute;left:30px;right:30px;top:150px;height:92px;border-radius:14px;background:linear-gradient(#2a2f38,#101318);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 1px 0 #fff}
+.kombi .lcd{position:absolute;left:14px;top:16px;width:96px;height:58px;border-radius:8px;background:radial-gradient(circle at 40% 30%,#4fc3ff,#0a6fd6 70%,#064a96);color:#eaf7ff;font:800 34px/58px 'Inter Display',sans-serif;text-align:center;text-shadow:0 0 10px rgba(180,230,255,.9);box-shadow:0 0 18px rgba(60,170,255,.6)}
+.kombi .knob{position:absolute;top:22px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9c0cb 60%,#7d8592);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.kombi .fl{position:absolute;right:-60px;top:24px;width:16px;height:16px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 12px #ff7a1a}
+.kombi .logo{position:absolute;left:0;right:0;top:70px;text-align:center;font:800 20px 'Inter Display',sans-serif;letter-spacing:6px;color:#9aa3b1}
+.kombi .pipe{position:absolute;bottom:-70px;width:16px;height:72px;background:linear-gradient(90deg,#8a4b22,#e7a06a 40%,#f8c79c 55%,#9c5426);border-radius:0 0 4px 4px}
+.cm{position:absolute;width:300px;height:390px;border-radius:20px;background:linear-gradient(90deg,#d9dee6 0%,#fafbfc 10%,#fff 50%,#eef1f5 90%,#c9d0da 100%);box-shadow:0 34px 50px rgba(20,40,70,.3),inset 0 -10px 16px rgba(0,0,0,.06)}
+.cm .top{position:absolute;left:0;right:0;top:0;height:74px;border-bottom:2px solid #dde2e9;border-radius:20px 20px 0 0;background:linear-gradient(#fff,#f2f4f7)}
+.cm .drw{position:absolute;left:16px;top:16px;width:80px;height:40px;border-radius:6px;background:linear-gradient(#f6f7f9,#dfe3e9);box-shadow:inset 0 -2px 3px rgba(0,0,0,.12)}
+.cm .disp{position:absolute;left:120px;top:20px;width:76px;height:32px;border-radius:6px;background:#0f1520;color:#59d6ff;font:700 18px/32px 'Inter Display',sans-serif;text-align:center}
+.cm .dial{position:absolute;right:20px;top:12px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c3c9d2 60%,#8a92a0);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.cm .door{position:absolute;left:35px;top:110px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdfdfe,#c5ccd6 55%,#8c96a5 72%,#e9edf2 80%,#9aa3b0);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.cm .glass{position:absolute;left:28px;top:28px;right:28px;bottom:28px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#3d6fa8,#173a66 55%,#0b1e38);box-shadow:inset 0 8px 20px rgba(0,0,0,.6);overflow:hidden}
+.cm .glass:before{content:"";position:absolute;left:-10%;right:-10%;top:55%;height:70%;background:radial-gradient(ellipse at 50% 0%,#7fb6e8,#2d6aa8 60%);opacity:.9;border-radius:45%}
+.cm .glass:after{content:"";position:absolute;left:16%;top:10%;width:46%;height:30%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,0));transform:rotate(-20deg)}
+.buz{position:absolute;width:250px;height:560px;border-radius:22px;background:linear-gradient(90deg,#9ea7b3 0%,#e7ebf0 9%,#f8f9fb 30%,#d5dbe3 55%,#eef1f4 80%,#a4adb9 100%);box-shadow:0 36px 50px rgba(20,40,70,.32)}
+.buz:before{content:"";position:absolute;left:0;right:0;top:196px;height:3px;background:#8e97a4}
+.buz .h{position:absolute;left:24px;width:10px;border-radius:5px;background:linear-gradient(90deg,#7d8693,#f4f6f8,#8b94a0);box-shadow:2px 2px 4px rgba(0,0,0,.25)}
+.buz .scr{position:absolute;right:30px;top:250px;width:60px;height:80px;border-radius:8px;background:#0d1724;box-shadow:inset 0 0 6px #000}
+.buz .scr:after{content:"4°";position:absolute;inset:0;color:#7fe3ff;font:800 24px/80px 'Inter Display',sans-serif;text-align:center}
+.shadow{position:absolute;height:40px;border-radius:50%;background:radial-gradient(rgba(20,40,70,.35),rgba(20,40,70,0) 70%)}

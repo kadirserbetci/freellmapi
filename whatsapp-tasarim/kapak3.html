@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="cihaz.css"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:840px;font-family:'Inter Display','Inter',sans-serif;overflow:hidden;position:relative;color:#0d2240}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#d6ecff 0%,#eef7ff 45%,#ffffff 70%)}
+.sun{position:absolute;left:50%;top:-260px;width:1400px;height:1100px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0))}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(255,255,255,.35) 0 4deg,rgba(255,255,255,0) 4deg 12deg);mask:linear-gradient(#000,transparent 70%)}
+.bok{position:absolute;border-radius:50%;background:radial-gradient(rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(#e9eef5,#d5dde8);border-top:2px solid #fff}
+.wave{position:absolute;left:-50px;right:-50px;bottom:-10px;height:150px;background:#c4161c;clip-path:ellipse(60% 100% at 50% 100%)}
+.wave2{position:absolute;left:-50px;right:-50px;bottom:-10px;height:170px;background:#0d2240;clip-path:ellipse(62% 100% at 50% 100%);opacity:.95}
+/* üst orta */
+.url{position:absolute;left:50%;top:34px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:linear-gradient(#e42a2e,#b5141a);color:#fff;font-size:46px;font-weight:900;letter-spacing:-1px;padding:14px 36px 16px 18px;border-radius:70px;box-shadow:0 14px 30px rgba(196,22,28,.35),inset 0 2px 0 rgba(255,255,255,.35);white-space:nowrap}
+.url i{display:flex;width:66px;height:66px;border-radius:50%;background:#fff;color:#c4161c;align-items:center;justify-content:center}
+.url i span{width:42px;height:42px;display:block}
+.tagl{position:absolute;left:50%;top:150px;transform:translateX(-50%);font-size:34px;font-weight:800;letter-spacing:3px;white-space:nowrap;color:#0d2240}
+.stars{position:absolute;left:50%;top:205px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#fff;padding:10px 26px;border-radius:40px;box-shadow:0 8px 20px rgba(13,34,64,.12);font-size:26px;font-weight:800;white-space:nowrap}
+.stars b{color:#f5b301;font-size:30px;letter-spacing:2px}
+/* sol */
+.left{position:absolute;left:60px;top:60px;width:520px}
+.pill{display:inline-block;background:#0d2240;color:#fff;font-size:24px;font-weight:800;letter-spacing:3px;padding:10px 20px;border-radius:30px}
+h1{font-size:76px;line-height:.98;font-weight:900;letter-spacing:-2px;margin-top:18px}
+h1 em{font-style:normal;color:#c4161c}
+ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:12px}
+li{display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700}
+li i{width:42px;height:42px;border-radius:50%;background:#1aa35a;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:26px;font-weight:900;box-shadow:0 4px 10px rgba(26,163,90,.35)}
+.phone{position:absolute;left:70px;bottom:44px;display:flex;align-items:center;gap:16px;color:#fff;font-size:56px;font-weight:900;white-space:nowrap;z-index:5}
+.phone span{width:56px;height:56px;display:block;color:#ffd23f}
+/* sağ cihazlar */
+.scene{position:absolute;left:1300px;top:0;width:620px;height:840px}
+.hours{position:absolute;right:60px;bottom:52px;color:#fff;font-size:36px;font-weight:800;display:flex;align-items:center;gap:12px;z-index:5}
+.hours span{width:44px;height:44px;display:block;color:#ffd23f}
+</style></head><body>
+<div class="sky"></div><div class="sun"></div><div class="rays"></div>
+<div class="bok" style="left:700px;top:330px;width:120px;height:120px"></div>
+<div class="bok" style="left:1150px;top:260px;width:80px;height:80px"></div>
+<div class="bok" style="left:620px;top:200px;width:60px;height:60px"></div>
+<div class="floor"></div>
+<div class="scene">
+ <div class="shadow" style="left:10px;top:705px;width:330px"></div>
+ <div class="shadow" style="left:300px;top:712px;width:320px"></div>
+ <div class="kombi" style="left:80px;top:30px;transform-origin:0 0;transform:scale(.85)"><div class="logo">ŞERBETCİ</div><div class="pnl"><div class="lcd">45°</div><div class="knob" style="left:124px"></div></div><div class="pipe" style="left:50px"></div><div class="pipe" style="left:95px"></div><div class="pipe" style="left:140px"></div><div class="pipe" style="left:185px"></div></div>
+ <div class="buz" style="left:330px;top:170px"><div class="h" style="top:60px;height:110px"></div><div class="h" style="top:230px;height:200px"></div><div class="scr"></div></div>
+ <div class="cm" style="left:40px;top:340px"><div class="top"><div class="drw"></div><div class="disp">1:25</div><div class="dial"></div></div><div class="door"><div class="glass"></div></div></div>
+</div>
+<div class="wave2"></div><div class="wave"></div>
+<div class="url"><i><span data-i="web"></span></i>www.kombi724ankara.com</div>
+<div class="tagl">KOMBİ &amp; BEYAZ EŞYA TEKNİK SERVİSİ</div>
+<div class="stars"><b>★★★★★</b>Müşteri Memnuniyeti</div>
+<div class="left">
+ <div class="pill">ŞERBETCİ TEKNİK · ANKARA</div>
+ <h1>Güvenilir &amp;<br><em>Profesyonel</em><br>Servis</h1>
+ <ul><li><i>✓</i>Uzman teknik ekip</li><li><i>✓</i>Garantili işçilik</li><li><i>✓</i>Bakım · Onarım · Revizyon</li></ul>
+</div>
+<div class="phone"><span data-i="telefon"></span>0535 721 21 90</div>
+<div class="hours"><span data-i="saat"></span>7/24 Hizmet</div>
+<script src="icons.js"></script></body></html>
