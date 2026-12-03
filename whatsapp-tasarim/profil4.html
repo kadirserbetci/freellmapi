@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="cihaz.css"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1080px;font-family:'Inter Display','Inter',sans-serif;overflow:hidden;position:relative;background:#b3121a}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ff4246 0%,#d11a20 45%,#8c0c11 100%)}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.07) 0 6deg,rgba(255,255,255,0) 6deg 18deg)}
+svg.ring{position:absolute;inset:0}
+.disc{position:absolute;left:250px;top:250px;width:580px;height:580px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#ffffff,#e9f4ff 60%,#bfe0ff);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 -10px 30px rgba(0,60,140,.12)}
+.glow{position:absolute;left:380px;top:300px;width:320px;height:320px;border-radius:50%;background:radial-gradient(rgba(255,170,60,.45),rgba(255,170,60,0) 70%)}
+.k{position:absolute;left:432px;top:300px;transform-origin:0 0;transform:scale(.86)}
+.sh{position:absolute;left:400px;top:600px;width:280px}
+.chk{position:absolute;left:640px;top:530px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3bd681,#128a49);border:8px solid #fff;box-shadow:0 10px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.chk svg{width:62px;height:62px}
+</style></head><body><div class="bg"></div><div class="rays"></div>
+<svg class="ring" viewBox="0 0 1080 1080">
+ <defs><path id="top" d="M 190 540 A 350 350 0 0 1 890 540"/><path id="bot" d="M 150 540 A 390 390 0 0 0 930 540"/></defs>
+ <circle cx="540" cy="540" r="440" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/>
+ <text font-family="Inter Display" font-weight="900" font-size="82" fill="#fff" letter-spacing="6"><textPath href="#top" startOffset="50%" text-anchor="middle">ŞERBETCİ TEKNİK</textPath></text>
+ <text font-family="Inter Display" font-weight="800" font-size="50" fill="#ffd23f" letter-spacing="10"><textPath href="#bot" startOffset="50%" text-anchor="middle">★ KOMBİ · BEYAZ EŞYA ★</textPath></text>
+</svg>
+<div class="disc"></div><div class="glow"></div>
+<div class="shadow sh"></div>
+<div class="kombi k"><div class="logo">ŞERBETCİ</div><div class="pnl"><div class="lcd">7/24</div><div class="knob" style="left:124px"></div></div><div class="pipe" style="left:50px"></div><div class="pipe" style="left:95px"></div><div class="pipe" style="left:140px"></div><div class="pipe" style="left:185px"></div></div>
+<div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<script src="icons.js"></script></body></html>

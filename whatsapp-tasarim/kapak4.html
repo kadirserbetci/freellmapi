@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="cihaz.css"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:840px;font-family:'Inter Display','Inter',sans-serif;overflow:hidden;position:relative;color:#0d2240;background:#f3f1ee}
+.wall{position:absolute;inset:0;background:linear-gradient(100deg,#fbfaf8 0%,#f1eeea 55%,#e9e5df 100%)}
+.win{position:absolute;left:1370px;top:-20px;width:600px;height:520px;background:linear-gradient(180deg,#8fd0ff 0%,#cdeaff 60%,#eef8ff 100%);border:18px solid #fff;box-shadow:inset 0 0 0 2px #e3e3e3,0 10px 30px rgba(0,0,0,.08)}
+.win:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:#fff}
+.win:after{content:"";position:absolute;left:0;right:0;top:46%;height:16px;background:#fff}
+.cloud{position:absolute;border-radius:60px;background:#fff;opacity:.9;filter:blur(2px)}
+.beam{position:absolute;left:600px;top:-100px;width:1500px;height:1100px;background:linear-gradient(115deg,rgba(255,244,214,0) 30%,rgba(255,244,214,.55) 48%,rgba(255,244,214,0) 62%);transform-origin:100% 0}
+.floor{position:absolute;left:0;right:0;bottom:0;height:210px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 240px),linear-gradient(180deg,#d7b48d,#c59a6d 60%,#b88b5e);box-shadow:inset 0 14px 20px -10px rgba(0,0,0,.25)}
+.skirt{position:absolute;left:0;right:0;bottom:210px;height:22px;background:linear-gradient(#fff,#ebe7e1);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.refl{position:absolute;bottom:0;height:210px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 60%);filter:blur(6px)}
+/* bitki */
+.pot{position:absolute;left:1240px;top:560px;width:90px;height:90px;background:linear-gradient(90deg,#c9c4bd,#f5f3f0 40%,#b9b3ab);border-radius:8px 8px 22px 22px;box-shadow:0 18px 20px rgba(0,0,0,.2)}
+.leaf{position:absolute;width:40px;height:130px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(90deg,#2f7d43,#57b26a 50%,#2a6b39);transform-origin:50% 100%}
+/* sol kart */
+.card{position:absolute;left:50px;top:44px;width:590px;height:640px;border-radius:34px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);box-shadow:0 30px 60px rgba(13,34,64,.16),inset 0 1px 0 #fff;padding:38px 40px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#ff3b3f,#b3121a);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 16px rgba(196,22,28,.35)}
+.mark span{width:36px;height:36px;display:block}
+.brand b{display:block;font-size:30px;font-weight:900;letter-spacing:.5px}
+.brand small{display:block;font-size:19px;font-weight:600;color:#6a7488;letter-spacing:2px}
+h1{font-size:60px;line-height:1.02;font-weight:900;letter-spacing:-1.5px;margin-top:24px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#e0262b,#b3121a);-webkit-background-clip:text;color:transparent}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.t{background:#fff;border-radius:20px;padding:18px 8px;text-align:center;box-shadow:0 8px 20px rgba(13,34,64,.08);border:1px solid #eef0f4}
+.t i{display:flex;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;align-items:center;justify-content:center;color:#fff}
+.t i svg{width:32px;height:32px}
+.t b{font-size:21px;font-weight:800;display:block}
+.call{margin-top:24px;display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#13305a,#0d2240);color:#fff;border-radius:22px;padding:16px 24px}
+.call i{width:64px;height:64px;border-radius:50%;background:#25c06a;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(37,192,106,.25)}
+.call i span{width:34px;height:34px;display:block;color:#fff}
+.call small{display:block;font-size:19px;font-weight:600;opacity:.75;letter-spacing:1px}
+.call b{display:block;font-size:46px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+/* üst orta */
+.url{position:absolute;left:960px;top:40px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,#ec2f33,#b8141a);color:#fff;font-size:44px;font-weight:900;letter-spacing:-.5px;padding:14px 34px 16px 16px;border-radius:70px;box-shadow:0 18px 36px rgba(196,22,28,.35),inset 0 2px 0 rgba(255,255,255,.35);white-space:nowrap}
+.url i{display:flex;width:60px;height:60px;border-radius:50%;background:#fff;color:#c4161c;align-items:center;justify-content:center}
+.url i span{width:38px;height:38px;display:block}
+.sub{position:absolute;left:960px;top:150px;transform:translateX(-50%);font-size:30px;font-weight:700;color:#2b3a52;white-space:nowrap}
+.sub b{color:#c4161c}
+.rate{position:absolute;left:960px;top:206px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;padding:10px 24px;border-radius:40px;box-shadow:0 10px 24px rgba(13,34,64,.12);font-size:24px;font-weight:800;white-space:nowrap}
+.rate b{color:#f5b301;font-size:28px;letter-spacing:2px}
+.h247{position:absolute;right:40px;bottom:30px;display:flex;align-items:center;gap:10px;background:#0d2240;color:#fff;font-size:28px;font-weight:800;padding:10px 22px;border-radius:40px;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.h247 span{width:34px;height:34px;display:block;color:#ffd23f}
+</style></head><body>
+<div class="wall"></div>
+<div class="win"><div class="cloud" style="left:60px;top:70px;width:160px;height:46px"></div><div class="cloud" style="left:320px;top:150px;width:120px;height:36px"></div></div>
+<div class="skirt"></div><div class="floor"></div>
+<div class="beam"></div>
+<div class="refl" style="left:1370px;width:560px"></div>
+<div class="pot"></div>
+<div class="leaf" style="left:1265px;top:440px;transform:rotate(-28deg)"></div>
+<div class="leaf" style="left:1265px;top:420px;transform:rotate(4deg)"></div>
+<div class="leaf" style="left:1268px;top:440px;transform:rotate(32deg)"></div>
+<div class="shadow" style="left:1360px;top:612px;width:340px"></div>
+<div class="shadow" style="left:1640px;top:612px;width:300px"></div>
+<div class="kombi" style="left:1420px;top:60px;transform-origin:0 0;transform:scale(.78)"><div class="logo">ŞERBETCİ</div><div class="pnl"><div class="lcd">45°</div><div class="knob" style="left:124px"></div></div><div class="pipe" style="left:50px"></div><div class="pipe" style="left:95px"></div><div class="pipe" style="left:140px"></div><div class="pipe" style="left:185px"></div></div>
+<div class="buz" style="left:1660px;top:100px;height:540px"><div class="h" style="top:60px;height:110px"></div><div class="h" style="top:230px;height:200px"></div><div class="scr"></div></div>
+<div class="cm" style="left:1370px;top:250px"><div class="top"><div class="drw"></div><div class="disp">1:25</div><div class="dial"></div></div><div class="door"><div class="glass"></div></div></div>
+<div class="card">
+ <div class="brand"><div class="mark"><span data-i="alev"></span></div><div><b>ŞERBETCİ TEKNİK</b><small>ANKARA · 7/24</small></div></div>
+ <h1>Kombi &amp;<br><em>Beyaz Eşya</em><br>Teknik Servisi</h1>
+ <div class="trust">
+  <div class="t"><i style="background:linear-gradient(135deg,#2fbf71,#159452)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Güvenilir</b></div>
+  <div class="t"><i style="background:linear-gradient(135deg,#3b82f6,#1d4fb8)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg></i><b>Profesyonel</b></div>
+  <div class="t"><i style="background:linear-gradient(135deg,#ffb020,#e08600)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.5c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="3.2"/></svg></i><b>Memnuniyet</b></div>
+ </div>
+ <div class="call"><i><span data-i="telefon"></span></i><div><small>HEMEN ARAYIN</small><b>0535 721 21 90</b></div></div>
+</div>
+<div class="url"><i><span data-i="web"></span></i>www.kombi724ankara.com</div>
+<div class="sub">Bakım · Onarım · Revizyon — <b>Garantili İşçilik</b></div>
+<div class="rate"><b>★★★★★</b>Müşteri Memnuniyeti Önceliğimiz</div>
+<div class="h247"><span data-i="saat"></span>7/24 Yerinde Servis</div>
+<script src="icons.js"></script></body></html>
