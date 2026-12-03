@@ -35,13 +35,22 @@ npm run whatsapp   # WhatsApp Business: 2 kapak seçeneği (1920×1080), profil 
 | `out/kartvizit-onizleme.png` | Kesilmiş hâlinin görünümü (yalnızca bakmak için) |
 
 - **Tek yüzlüdür.** Aynı dosya kartvizit, sticker ve buzdolabı magneti olarak basılabilir. Daha büyük basılacaksa 85:55 oranı korunarak büyütülür.
-- **İçerik:** İşletmenin mevcut magnetindeki yazı ve görsellerin tamamı yer alır. Logo, yazı tipi (Archivo), renkler ve simgeler sitenindir. Cihaz çizimleri `src/kartvizit/Cihazlar.tsx` dosyasındadır; sitenin sahne çizimleriyle aynı dildedir.
+- **İçerik:** İşletmenin mevcut magnetindeki yazı ve görsellerin tamamı yer alır. Logo, yazı tipi (Archivo), renkler ve simgeler sitenindir.
+- **Renkler:** Sitenin belirteçleri (`src/marka.ts`). Her cihaz kutusu bir yumuşak zemin tonuyla (ember-soft, cold-soft, ok-soft, warn-soft, mist) ve ona eşlik eden vurgu rengiyle gösterilir; öğütler ve hizmet simgeleri aynı eşleşmeyi kullanır.
+- **Cihaz görselleri:** `CIHAZ_FOTOLARI` (Kartvizit.tsx) içinde dekupe fotoğrafı tanımlı olan cihazda fotoğraf, olmayanda `src/kartvizit/Cihazlar.tsx` çizimi kullanılır.
+  - Fotoğraflar: `scripts/cihaz-foto.py` (Cloudflare Workers AI, FLUX.2 klein; gri stüdyo fonunda ürün çekimi, marka/logo/yazı yok) → `scripts/dekupaj.py` (OpenCV GrabCut + pymatting; harici model indirmez, yer gölgesini ayırır) → `public/kartvizit/foto/<id>.png`.
+  - Kartta yapay zekâ ile üretilmiş temsilî ürün görselleri kullanılır; gerçek bir markanın ürünü değildir.
 - **Marka logoları** (`public/markalar/`):
   - 12 kombi markası sitenin kendi dosyalarıdır.
   - LG, Samsung, Siemens ve Vestel simple-icons'tan (CC0) gelir.
   - Arçelik ve Beko Wikimedia Commons'tan (kamu malı) gelir.
   - Regal için açık lisanslı bir logo bulunamadığı için ad yazıyla gösterilir.
-- **QR kod** `https://wa.me/905357212190` adresine gider, yani "randevu oluştur" WhatsApp sohbetini açar. Eski magnetteki QR görüntüden okunamadığı için aynı bağlantı korunamadı.
+- **QR kod** işletmenin servis talebi QR'ıdır: `https://servisbaslat.com/serbetciteknik`. `qrcode` kütüphanesinin Q düzeyindeki çıktısı, işletmenin verdiği PDF'teki QR ile modülü modülüne aynıdır (sürüm 4, 33×33, maske 2). Kartta 10,8 mm (modül 0,33 mm), çevresinde 2,7 modül beyaz boşlukla basılır; 600 dpi dosyadan ve küçültülmüş önizlemeden çözülerek doğrulanır.
+- **Alt bant:** Telefon numarası turuncu zemin olmadan, büyük ve beyaz; site adresi tıklanır izlenimi veren renkli bir düğme (dünya simgesi + fare oku); adres satırı büyütüldü.
+
+### Animasyonlu sürüm
+
+`npm run kartvizit-video` → `out/kartvizit-video.mp4` (1080×1920, 30 fps, 12 sn; WhatsApp durumu ve Instagram hikâyesi için). Logo yayı çizilerek açılır, kart döner ve bölümleri sırayla gelir; ardından parlama, QR tarama çizgisi ve site düğmesine tıklama vurgusu. Kartın bölümleri `AnimasyonBaglami` etkin olduğunda `useGiris` ile girer; baskı render'ında bağlam kapalıdır ve kart son hâliyle çizilir.
 ### Sticker ve buzdolabı magneti
 
 `npm run sticker-magnet` aynı tasarımdan iki ayrı matbaa dosyası ve iki kullanım önizlemesi üretir:

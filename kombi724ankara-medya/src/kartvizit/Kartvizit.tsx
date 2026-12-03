@@ -1,5 +1,6 @@
 import QRCode from "qrcode";
-import { AbsoluteFill, Img, staticFile } from "remotion";
+import { createContext, useContext } from "react";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { YAZI_TIPI } from "../fonts";
 import { Ikon, LOGO_ALEV, LOGO_YAY, type IkonAdi } from "../Ikon";
 import { RENK } from "../marka";
@@ -19,15 +20,72 @@ export const GUVENLI = 3 * MM; // kesim çizgisinden içeride bırakılan boşlu
 
 const TELEFON = "0535 721 21 90";
 const SITE = "www.kombi724ankara.com";
-// Mevcut magnetteki QR okunamadığı için randevu QR'ı WhatsApp hattına bağlanır.
-const QR_ADRESI = "https://wa.me/905357212190";
+// İşletmenin servis talebi QR'ı (servis-talep-qr PDF'i). Q düzeyinde üretilen desen, PDF'teki QR ile
+// modülü modülüne aynıdır (sürüm 4, 33×33, maske 2); render sonrası çözülerek de doğrulanır.
+export const QR_ADRESI = "https://servisbaslat.com/serbetciteknik";
+const QR_DUZEYI = "Q";
 const WA_YESIL = "#25d366";
+
+// Bölgeler (kart koordinatı, mm × 10). Üstten alta: başlık, cihazlar + hizmetler, öğütler, şerit,
+// markalar, lacivert alt bant.
+const Y = {
+  ust: 31,
+  cihaz: 133,
+  cihazH: 131,
+  ogut: 269,
+  ogutH: 46,
+  serit: 320,
+  seritH: 20,
+  marka: 344,
+  markaH: 38,
+  bant: 388,
+} as const;
+
+// ---------------------------------------------------------------- animasyon
+// Kart, video içinde kullanılırken bölümleri sırayla sahneye getirir. Baskı ve önizleme
+// render'larında bağlam etkin değildir; her bölüm son hâliyle çizilir.
+export const AnimasyonBaglami = createContext<{ aktif: boolean; baslangic: number }>({ aktif: false, baslangic: 0 });
+type GirisTuru = "yukari" | "olcek" | "sol" | "sag" | "genis" | "alttan";
+const useGiris = (gecikme: number, tur: GirisTuru = "yukari"): React.CSSProperties => {
+  const { aktif, baslangic } = useContext(AnimasyonBaglami);
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!aktif) return {};
+  const t = frame - baslangic - gecikme;
+  const p = spring({ frame: t, fps, config: { damping: 15, stiffness: 140, mass: 0.7 } });
+  const opacity = interpolate(t, [0, 7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const donusum: Record<GirisTuru, string> = {
+    yukari: `translateY(${(1 - p) * 26}px)`,
+    olcek: `scale(${0.55 + 0.45 * p})`,
+    sol: `translateX(${-(1 - p) * 40}px)`,
+    sag: `translateX(${(1 - p) * 40}px)`,
+    genis: `scaleX(${p})`,
+    alttan: `translateY(${(1 - p) * 170}px)`,
+  };
+  return { opacity: tur === "alttan" ? 1 : opacity, transform: donusum[tur] };
+};
+
+const G: React.FC<{ gecikme: number; tur?: GirisTuru; style?: React.CSSProperties; children?: React.ReactNode }> = ({
+  gecikme,
+  tur = "yukari",
+  style,
+  children,
+}) => {
+  const giris = useGiris(gecikme, tur);
+  return <div style={{ ...style, ...giris }}>{children}</div>;
+};
 
 // ---------------------------------------------------------------- parçalar
 
 const LogoIsareti: React.FC<{ boyut: number }> = ({ boyut }) => (
   <svg width={boyut} height={boyut} viewBox="0 0 64 64" style={{ display: "block" }}>
-    <rect width={64} height={64} rx={15} fill={RENK.navy} />
+    <defs>
+      <linearGradient id="kvLogoZemin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={RENK.navy3} />
+        <stop offset="1" stopColor={RENK.navy} />
+      </linearGradient>
+    </defs>
+    <rect width={64} height={64} rx={15} fill="url(#kvLogoZemin)" />
     <path d={LOGO_YAY} fill="none" stroke={RENK.ember} strokeWidth={4.6} strokeLinecap="round" />
     <path d={LOGO_ALEV} fill="#ffffff" fillRule="evenodd" />
   </svg>
@@ -51,7 +109,7 @@ const IkonDaire: React.FC<{ ad: IkonAdi | "alev"; cap: number; zemin: string; re
       width: cap,
       height: cap,
       borderRadius: cap / 2,
-      backgroundColor: zemin,
+      background: zemin,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -66,8 +124,8 @@ const IkonDaire: React.FC<{ ad: IkonAdi | "alev"; cap: number; zemin: string; re
   </div>
 );
 
-const QrKod: React.FC<{ boyut: number; renk: string }> = ({ boyut, renk }) => {
-  const qr = QRCode.create(QR_ADRESI, { errorCorrectionLevel: "M" });
+export const QrKod: React.FC<{ boyut: number; renk: string }> = ({ boyut, renk }) => {
+  const qr = QRCode.create(QR_ADRESI, { errorCorrectionLevel: QR_DUZEYI });
   const n = qr.modules.size;
   let d = "";
   for (let y = 0; y < n; y++) {
@@ -82,36 +140,77 @@ const QrKod: React.FC<{ boyut: number; renk: string }> = ({ boyut, renk }) => {
   );
 };
 
+// Tıklanır izlenimi veren fare oku ve tıklama çizgileri (site düğmesi için).
+const TiklamaOku: React.FC<{ boyut: number }> = ({ boyut }) => (
+  <svg width={boyut} height={boyut} viewBox="0 0 26 26" style={{ display: "block", overflow: "visible" }}>
+    <path d="M3.5 1.2 1.6 4.4M8.6 0.6 8.2 4M0.2 9.2 3.6 8.4" stroke={RENK.paper} strokeWidth={1.7} strokeLinecap="round" />
+    <path
+      d="M7 5.6v17.2l4.5-4.1 3.1 6.9 3.4-1.5-3-6.8 6.1-.3Z"
+      fill={RENK.paper}
+      stroke={RENK.navy}
+      strokeWidth={1.5}
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 // ---------------------------------------------------------------- içerik
 
-// isik: cihazın arkasındaki renkli ışık (lacivert kutu üzerinde)
-const CIHAZLAR: { ad: string[]; ikon: IkonAdi | "alev"; isik: string; Cizim: React.FC<{ boyut: number }> }[] = [
-  { ad: ["KOMBİ"], ikon: "alev", isik: "255, 122, 62", Cizim: Kombi },
-  { ad: ["ÇAMAŞIR", "MAKİNESİ"], ikon: "shirt", isik: "86, 170, 255", Cizim: CamasirMakinesi },
-  { ad: ["BULAŞIK", "MAKİNESİ"], ikon: "dishes", isik: "64, 214, 214", Cizim: BulasikMakinesi },
-  { ad: ["ANKASTRE", "FIRIN"], ikon: "oven", isik: "255, 176, 48", Cizim: AnkastreFirin },
-  { ad: ["SÜPÜRGE"], ikon: "vacuum", isik: "120, 150, 255", Cizim: Supurge },
+// Her cihaz sitenin bir yumuşak zemin tonuyla ve ona eşlik eden vurgu rengiyle gösterilir.
+// foto: kartvizit/foto/<id>.png (dekupe ürün fotoğrafı) hazırsa çizim yerine o kullanılır.
+type Cihaz = {
+  id: string;
+  ad: string[];
+  ikon: IkonAdi | "alev";
+  zemin: string;
+  vurgu: string;
+  Cizim: React.FC<{ boyut: number }>;
+};
+const CIHAZLAR: Cihaz[] = [
+  { id: "kombi", ad: ["KOMBİ"], ikon: "alev", zemin: RENK.emberSoft, vurgu: RENK.ember, Cizim: Kombi },
+  { id: "camasir", ad: ["ÇAMAŞIR", "MAKİNESİ"], ikon: "shirt", zemin: RENK.coldSoft, vurgu: RENK.cold, Cizim: CamasirMakinesi },
+  { id: "bulasik", ad: ["BULAŞIK", "MAKİNESİ"], ikon: "dishes", zemin: RENK.okSoft, vurgu: RENK.ok, Cizim: BulasikMakinesi },
+  { id: "firin", ad: ["ANKASTRE", "FIRIN"], ikon: "oven", zemin: RENK.warnSoft, vurgu: RENK.warn, Cizim: AnkastreFirin },
+  { id: "supurge", ad: ["SÜPÜRGE"], ikon: "vacuum", zemin: RENK.mist, vurgu: RENK.navy3, Cizim: Supurge },
+];
+// Hazır olan dekupe fotoğraflar (public/kartvizit/foto/<id>.png). Boşsa çizimler kullanılır.
+export const CIHAZ_FOTOLARI: Partial<Record<string, string>> = {};
+
+const HIZMETLER: { ad: string; ikon: IkonAdi | "alev"; renk: string }[] = [
+  { ad: "Kombi Tamiratı ve Bakımı", ikon: "alev", renk: RENK.ember },
+  { ad: "Petek Temizliği", ikon: "radiator", renk: RENK.ember },
+  { ad: "Beyaz Eşya Tamiratı", ikon: "tools", renk: RENK.cold },
+  { ad: "Çamaşır Makinesi Servisi", ikon: "washer", renk: RENK.cold },
+  { ad: "Bulaşık Makinesi Servisi", ikon: "dishes", renk: RENK.ok },
+  { ad: "Fırın, Elektrikli Süpürge, Elektrikli Ev Aletleri ve Daha Fazlası", ikon: "vacuum", renk: "#c97a12" },
 ];
 
-const HIZMETLER: { ad: string; ikon: IkonAdi }[] = [
-  { ad: "Kombi Tamiratı ve Bakımı", ikon: "tools" },
-  { ad: "Petek Temizliği", ikon: "radiator" },
-  { ad: "Beyaz Eşya Tamiratı", ikon: "tools" },
-  { ad: "Çamaşır Makinesi Servisi", ikon: "washer" },
-  { ad: "Bulaşık Makinesi Servisi", ikon: "dishes" },
-  { ad: "Fırın, Elektrikli Süpürge, Elektrikli Ev Aletleri ve Daha Fazlası", ikon: "vacuum" },
-];
-
-const OGUTLER: { metin: string; vurgu: string; ikon: IkonAdi; renk: string }[] = [
-  { metin: "HER SENE YILLIK KOMBİ BAKIMI YAPTIRIN,", vurgu: "GÜVENDE KALIN!", ikon: "calendar", renk: RENK.ember },
-  { metin: "PETEK TEMİZLİĞİ YAPTIRIN,", vurgu: "YAKIT TASARRUFU SAĞLAYIN!", ikon: "radiator", renk: RENK.navy },
+const OGUTLER: { metin: string; vurgu: string; ikon: IkonAdi; renk: string; zemin: string; yazi: string }[] = [
+  {
+    metin: "HER SENE YILLIK KOMBİ BAKIMI YAPTIRIN,",
+    vurgu: "GÜVENDE KALIN!",
+    ikon: "calendar",
+    renk: RENK.ember,
+    zemin: RENK.emberSoft,
+    yazi: RENK.emberStrong,
+  },
+  { metin: "PETEK TEMİZLİĞİ YAPTIRIN,", vurgu: "YAKIT TASARRUFU SAĞLAYIN!", ikon: "radiator", renk: RENK.cold, zemin: RENK.coldSoft, yazi: RENK.cold },
   {
     metin: "KOMBİ VE ÇAMAŞIR MAKİNESİ REVİZYONU",
     vurgu: "MAKİNENİZİN ÖMRÜNÜ UZATIN!",
     ikon: "gear",
-    renk: RENK.ember,
+    renk: RENK.ok,
+    zemin: RENK.okSoft,
+    yazi: RENK.ok,
   },
-  { metin: "HER MARKA KOMBİ VE BEYAZ EŞYA", vurgu: "TAMİRAT • BAKIM REVİZYON YAPILIR.", ikon: "check", renk: RENK.navy },
+  {
+    metin: "HER MARKA KOMBİ VE BEYAZ EŞYA",
+    vurgu: "TAMİRAT • BAKIM REVİZYON YAPILIR.",
+    ikon: "check",
+    renk: "#c97a12",
+    zemin: RENK.warnSoft,
+    yazi: RENK.warn,
+  },
 ];
 
 // Marka logoları: 12 kombi markası sitenin kendi dosyaları; LG, Samsung, Siemens ve Vestel
@@ -119,26 +218,26 @@ const OGUTLER: { metin: string; vurgu: string; ikon: IkonAdi; renk: string }[] =
 // bir logo dosyası bulunamadığı için ad yazıyla gösterilir.
 type Marka = { ad: string; dosya?: string; yukseklik: number; yazi?: { renk: string } };
 const MARKALAR_1: Marka[] = [
-  { ad: "Vaillant", dosya: "vaillant.svg", yukseklik: 15 },
-  { ad: "DemirDöküm", dosya: "demirdokum.png", yukseklik: 13 },
-  { ad: "Baymak", dosya: "baymak.svg", yukseklik: 17 },
-  { ad: "E.C.A.", dosya: "eca.svg", yukseklik: 14 },
-  { ad: "Bosch", dosya: "bosch.svg", yukseklik: 16 },
-  { ad: "Buderus", dosya: "buderus.svg", yukseklik: 12 },
-  { ad: "Viessmann", dosya: "viessmann.png", yukseklik: 13 },
-  { ad: "Ariston", dosya: "ariston.svg", yukseklik: 14 },
+  { ad: "Vaillant", dosya: "vaillant.svg", yukseklik: 14 },
+  { ad: "DemirDöküm", dosya: "demirdokum.png", yukseklik: 12 },
+  { ad: "Baymak", dosya: "baymak.svg", yukseklik: 16 },
+  { ad: "E.C.A.", dosya: "eca.svg", yukseklik: 13 },
+  { ad: "Bosch", dosya: "bosch.svg", yukseklik: 15 },
+  { ad: "Buderus", dosya: "buderus.svg", yukseklik: 11.5 },
+  { ad: "Viessmann", dosya: "viessmann.png", yukseklik: 12 },
+  { ad: "Ariston", dosya: "ariston.svg", yukseklik: 13 },
 ];
 const MARKALAR_2: Marka[] = [
-  { ad: "Ferroli", dosya: "ferroli.svg", yukseklik: 13 },
-  { ad: "Protherm", dosya: "protherm.png", yukseklik: 14 },
-  { ad: "Alarko", dosya: "alarko.svg", yukseklik: 12 },
-  { ad: "Arçelik", dosya: "arcelik.png", yukseklik: 13 },
-  { ad: "Beko", dosya: "beko.svg", yukseklik: 12 },
-  { ad: "Siemens", dosya: "siemens.svg", yukseklik: 9.5 },
-  { ad: "Vestel", dosya: "vestel.svg", yukseklik: 11 },
-  { ad: "REGAL", yukseklik: 13, yazi: { renk: "#1c3f95" } },
-  { ad: "LG", dosya: "lg.svg", yukseklik: 15 },
-  { ad: "Samsung", dosya: "samsung.svg", yukseklik: 9 },
+  { ad: "Ferroli", dosya: "ferroli.svg", yukseklik: 12 },
+  { ad: "Protherm", dosya: "protherm.png", yukseklik: 13 },
+  { ad: "Alarko", dosya: "alarko.svg", yukseklik: 11 },
+  { ad: "Arçelik", dosya: "arcelik.png", yukseklik: 12 },
+  { ad: "Beko", dosya: "beko.svg", yukseklik: 11 },
+  { ad: "Siemens", dosya: "siemens.svg", yukseklik: 9 },
+  { ad: "Vestel", dosya: "vestel.svg", yukseklik: 10.5 },
+  { ad: "REGAL", yukseklik: 12, yazi: { renk: "#1c3f95" } },
+  { ad: "LG", dosya: "lg.svg", yukseklik: 14 },
+  { ad: "Samsung", dosya: "samsung.svg", yukseklik: 8.5 },
 ];
 
 const MarkaSatiri: React.FC<{ markalar: Marka[]; ust?: boolean }> = ({ markalar, ust }) => (
@@ -179,39 +278,120 @@ const MarkaSatiri: React.FC<{ markalar: Marka[]; ust?: boolean }> = ({ markalar,
   </div>
 );
 
+// Cihaz kutusu: açık renkli zemin, arkada yumuşak ışık, altta gölge ve renkli ad etiketi.
+const CihazKutusu: React.FC<{ c: Cihaz; sira: number }> = ({ c, sira }) => {
+  const foto = CIHAZ_FOTOLARI[c.id];
+  const giris = useGiris(14 + sira * 5, "olcek");
+  return (
+    <div
+      style={{
+        ...giris,
+        flex: 1,
+        height: Y.cihazH,
+        position: "relative",
+        borderRadius: 12,
+        overflow: "hidden",
+        background: [
+          "radial-gradient(52px 46px at 50% 42%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 100%)",
+          `linear-gradient(165deg, #ffffff 0%, ${c.zemin} 46%, ${c.zemin} 100%)`,
+        ].join(", "),
+        boxShadow: `inset 0 0 0 1px ${c.vurgu}2e`,
+      }}
+    >
+      {/* zemin gölgesi */}
+      <div
+        style={{
+          position: "absolute",
+          left: "16%",
+          right: "16%",
+          top: 92,
+          height: 10,
+          borderRadius: "50%",
+          background: "radial-gradient(closest-side, rgba(11, 37, 69, 0.28), rgba(11, 37, 69, 0))",
+        }}
+      />
+      <div style={{ position: "absolute", left: 3, right: 3, top: 3, height: 100, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
+        {foto ? (
+          <Img src={staticFile(foto)} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block" }} />
+        ) : (
+          <c.Cizim boyut={96} />
+        )}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 4,
+          right: 4,
+          bottom: 4,
+          height: 24,
+          borderRadius: 8,
+          background: `linear-gradient(180deg, ${c.vurgu}e6 0%, ${c.vurgu} 100%)`,
+          boxShadow: `0 2px 5px ${c.vurgu}55`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 4,
+          color: RENK.paper,
+        }}
+      >
+        {c.ikon === "alev" ? <AlevSimgesi boyut={13} renk={RENK.paper} /> : <Ikon ad={c.ikon} boyut={13} renk={RENK.paper} kalinlik={2.3} />}
+        <div style={{ fontSize: c.ad.length > 1 ? 9.4 : 12, lineHeight: 1.04, fontWeight: 800, letterSpacing: 0.2, textAlign: "center" }}>
+          {c.ad.map((s, i) => (
+            <div key={i}>{s}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // ---------------------------------------------------------------- kart
 
 export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi = false }) => {
-  const bantUst = 404; // lacivert alt bandın kart içindeki başlangıcı (mm × 10)
   return (
     <AbsoluteFill style={{ backgroundColor: RENK.paper, fontFamily: YAZI_TIPI, color: RENK.navy }}>
       <CihazTanimlari />
-      {/* Lacivert alt bant: taşma payına kadar uzanır */}
+      {/* Üst zemine çok hafif sıcak ve soğuk ışık */}
       <div
         style={{
           position: "absolute",
-          left: 0,
-          right: 0,
-          top: TASMA + bantUst,
-          bottom: 0,
-          background: `linear-gradient(180deg, ${RENK.navy2} 0%, ${RENK.navy} 70%)`,
+          inset: 0,
+          background: [
+            `radial-gradient(420px 180px at 8% 0%, ${RENK.emberSoft} 0%, rgba(252, 235, 229, 0) 100%)`,
+            `radial-gradient(420px 200px at 100% 6%, ${RENK.coldSoft} 0%, rgba(232, 240, 249, 0) 100%)`,
+          ].join(", "),
         }}
       />
-      <div
+      {/* Lacivert alt bant: taşma payına kadar uzanır */}
+      <G gecikme={74} tur="alttan"
         style={{
           position: "absolute",
           left: 0,
           right: 0,
-          top: TASMA + bantUst,
+          top: TASMA + Y.bant,
+          bottom: 0,
+          background: [
+            "radial-gradient(300px 120px at 88% 100%, rgba(210, 64, 28, 0.42), rgba(210, 64, 28, 0) 100%)",
+            "radial-gradient(260px 120px at 30% 0%, rgba(58, 110, 165, 0.45), rgba(58, 110, 165, 0) 100%)",
+            `linear-gradient(180deg, ${RENK.navy2} 0%, ${RENK.navy} 75%)`,
+          ].join(", "),
+        }}
+      />
+      <G gecikme={74} tur="alttan"
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: TASMA + Y.bant,
           height: 3,
-          backgroundColor: RENK.ember,
+          background: `linear-gradient(90deg, ${RENK.ember} 0%, ${RENK.emberOnNavy} 50%, ${RENK.ember} 100%)`,
         }}
       />
 
       <div style={{ position: "absolute", left: TASMA, top: TASMA, width: KART.w, height: KART.h }}>
         {/* ÜST: logo ve slogan */}
-        <div style={{ position: "absolute", left: 30, top: 28, width: 124, display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <LogoIsareti boyut={68} />
+        <G gecikme={0} tur="olcek" style={{ position: "absolute", left: 30, top: Y.ust, width: 124, display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <LogoIsareti boyut={64} />
           <div
             style={{
               marginTop: 6,
@@ -226,24 +406,35 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
             <br />
             <span style={{ color: RENK.ember }}>KALİTELİ HİZMET</span>
           </div>
-        </div>
-        <div style={{ position: "absolute", left: 163, top: 34, width: 2.6, height: 90, borderRadius: 2, backgroundColor: RENK.navy }} />
+        </G>
+        <G gecikme={4} tur="yukari"
+          style={{
+            position: "absolute",
+            left: 163,
+            top: Y.ust + 4,
+            width: 2.6,
+            height: 88,
+            borderRadius: 2,
+            background: `linear-gradient(180deg, ${RENK.ember} 0%, ${RENK.navy} 100%)`,
+          }}
+        />
 
         {/* ÜST: başlık */}
-        <div style={{ position: "absolute", left: 177, top: 28, display: "inline-flex", flexDirection: "column", alignItems: "stretch" }}>
-          <div style={{ fontSize: 37, lineHeight: 1, fontWeight: 800, fontStretch: "108%", letterSpacing: -0.6, whiteSpace: "nowrap" }}>
-            KOMBİ BEYAZ EŞYA
+        <G gecikme={4} tur="sol" style={{ position: "absolute", left: 177, top: Y.ust + 1, display: "inline-flex", flexDirection: "column", alignItems: "stretch" }}>
+          <div style={{ fontSize: 36, lineHeight: 0.92, fontWeight: 800, fontStretch: "108%", letterSpacing: -0.6, whiteSpace: "nowrap" }}>
+            <span style={{ color: RENK.ember }}>KOMBİ</span> BEYAZ EŞYA
           </div>
           <div
             style={{
               marginTop: 5,
-              backgroundColor: RENK.ember,
+              background: `linear-gradient(90deg, ${RENK.ember} 0%, #ec5a2c 55%, ${RENK.ember} 100%)`,
+              boxShadow: "0 3px 8px rgba(210, 64, 28, 0.3)",
               color: RENK.paper,
               borderRadius: 10,
               textAlign: "center",
-              fontSize: 27,
+              fontSize: 25,
               lineHeight: 1,
-              padding: "4px 0 5px",
+              padding: "4px 0 4px",
               fontWeight: 800,
               fontStretch: "125%",
               letterSpacing: 1.2,
@@ -252,14 +443,14 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
           >
             TEKNİK SERVİSİ
           </div>
-          <div style={{ marginTop: 6, display: "flex", justifyContent: "space-between", gap: 5 }}>
+          <div style={{ marginTop: 4, display: "flex", justifyContent: "space-between", gap: 5 }}>
             {(
               [
-                ["UZMAN KADRO", "users"],
-                ["HIZLI ÇÖZÜM", "bolt"],
-                ["KALİTELİ HİZMET", "checkCircle"],
-              ] as [string, IkonAdi][]
-            ).map(([ad, ikon]) => (
+                ["UZMAN KADRO", "users", RENK.cold],
+                ["HIZLI ÇÖZÜM", "bolt", RENK.ember],
+                ["KALİTELİ HİZMET", "checkCircle", RENK.ok],
+              ] as [string, IkonAdi, string][]
+            ).map(([ad, ikon, renk]) => (
               <div
                 key={ad}
                 style={{
@@ -268,7 +459,7 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
                   gap: 4,
                   backgroundColor: RENK.navy,
                   borderRadius: 999,
-                  padding: "2.5px 8px 2.5px 2.5px",
+                  padding: "2px 8px 2px 2px",
                   color: RENK.paper,
                   fontSize: 10.2,
                   fontWeight: 750,
@@ -276,32 +467,33 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
                   whiteSpace: "nowrap",
                 }}
               >
-                <IkonDaire ad={ikon} cap={16} zemin={RENK.ember} kalinlik={2.3} />
+                <IkonDaire ad={ikon} cap={15} zemin={renk} kalinlik={2.3} />
                 {ad}
               </div>
             ))}
           </div>
-        </div>
+        </G>
 
         {/* ÜST SAĞ: rozet */}
-        <div
+        <G gecikme={8} tur="sag"
           style={{
             position: "absolute",
             right: 30,
-            top: 28,
+            top: Y.ust,
             width: 206,
-            height: 70,
-            backgroundColor: RENK.porcelain,
+            height: 64,
+            background: `linear-gradient(135deg, #ffffff 0%, ${RENK.okSoft} 100%)`,
             border: `1.4px solid ${RENK.line}`,
-            borderBottom: `4px solid ${RENK.ember}`,
+            borderBottom: `4px solid ${RENK.ok}`,
             borderRadius: 14,
             display: "flex",
             alignItems: "center",
             gap: 9,
             padding: "0 10px 0 9px",
+            boxShadow: "0 4px 10px rgba(11, 37, 69, 0.08)",
           }}
         >
-          <IkonDaire ad="check" cap={42} zemin={RENK.ember} kalinlik={3} />
+          <IkonDaire ad="check" cap={42} zemin={`linear-gradient(160deg, #3fae70 0%, ${RENK.ok} 100%)`} kalinlik={3} />
           <div style={{ fontSize: 13.4, lineHeight: 1.1, fontWeight: 800, letterSpacing: 0.2, whiteSpace: "nowrap" }}>
             UZMAN EKİP
             <br />
@@ -309,62 +501,32 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
             <br />
             <span style={{ color: RENK.ember }}>GARANTİLİ SERVİS</span>
           </div>
-        </div>
+        </G>
 
         {/* ORTA: cihazlar */}
-        <div style={{ position: "absolute", left: 30, top: 136, width: 558, display: "flex", gap: 6 }}>
-          {CIHAZLAR.map(({ ad, ikon, isik, Cizim }) => (
-            <div
-              key={ad.join(" ")}
-              style={{
-                flex: 1,
-                height: 132,
-                background: [
-                  `radial-gradient(60px 54px at 50% 40%, rgba(${isik}, 0.62), rgba(${isik}, 0) 100%)`,
-                  `radial-gradient(48px 10px at 50% 78%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 100%)`,
-                  `linear-gradient(180deg, ${RENK.navy2} 0%, ${RENK.navy} 100%)`,
-                ].join(", "),
-                boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.08)",
-                borderRadius: 12,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "3px 3px 4px",
-              }}
-            >
-              <Cizim boyut={98} />
-              <div
-                style={{
-                  alignSelf: "stretch",
-                  height: 26,
-                  backgroundColor: RENK.ember,
-                  boxShadow: "0 2px 6px rgba(0, 0, 0, 0.3)",
-                  borderRadius: 8,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 4,
-                  color: RENK.paper,
-                }}
-              >
-                {ikon === "alev" ? <AlevSimgesi boyut={13} renk={RENK.paper} /> : <Ikon ad={ikon} boyut={14} renk={RENK.paper} kalinlik={2.2} />}
-                <div style={{ fontSize: ad.length > 1 ? 9.6 : 12, lineHeight: 1.04, fontWeight: 800, letterSpacing: 0.2, textAlign: "center" }}>
-                  {ad.map((s, i) => (
-                    <div key={i}>{s}</div>
-                  ))}
-                </div>
-              </div>
-            </div>
+        <div style={{ position: "absolute", left: 30, top: Y.cihaz, width: 558, display: "flex", gap: 6 }}>
+          {CIHAZLAR.map((c, i) => (
+            <CihazKutusu key={c.id} c={c} sira={i} />
           ))}
         </div>
 
         {/* SAĞ: hizmet listesi */}
-        <div style={{ position: "absolute", right: 30, top: 102, width: 226, display: "flex", flexDirection: "column", gap: 3 }}>
+        <div
+          style={{
+            position: "absolute",
+            right: 30,
+            top: 101,
+            width: 226,
+            height: Y.cihaz + Y.cihazH - 101,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+          }}
+        >
           {HIZMETLER.map((h, i) => {
             const son = i === HIZMETLER.length - 1;
             return (
-              <div
+              <G gecikme={18 + i * 4} tur="sag"
                 key={h.ad}
                 style={{
                   display: "flex",
@@ -373,21 +535,21 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
                   minHeight: 22,
                   padding: son ? "4px 8px 4px 3px" : "0 8px 0 3px",
                   borderRadius: 8,
-                  backgroundColor: i === 0 ? RENK.ember : RENK.navy,
+                  background: i === 0 ? `linear-gradient(90deg, ${RENK.ember} 0%, #e2562c 100%)` : `linear-gradient(90deg, ${RENK.navy} 0%, ${RENK.navy2} 100%)`,
                   color: RENK.paper,
                 }}
               >
-                <IkonDaire ad={h.ikon} cap={18} zemin={i === 0 ? RENK.navy : RENK.ember} kalinlik={2.3} />
+                <IkonDaire ad={h.ikon} cap={18} zemin={i === 0 ? RENK.navy : h.renk} kalinlik={2.3} />
                 <div style={{ fontSize: son ? 11.2 : 12.4, lineHeight: 1.12, fontWeight: 650, whiteSpace: son ? "normal" : "nowrap" }}>{h.ad}</div>
-              </div>
+              </G>
             );
           })}
         </div>
 
         {/* ÖĞÜTLER */}
-        <div style={{ position: "absolute", left: 30, top: 274, width: KART.w - 60, height: 52, display: "flex", gap: 6 }}>
-          {OGUTLER.map((o) => (
-            <div
+        <div style={{ position: "absolute", left: 30, top: Y.ogut, width: KART.w - 60, height: Y.ogutH, display: "flex", gap: 6 }}>
+          {OGUTLER.map((o, i) => (
+            <G gecikme={44 + i * 5} tur="yukari"
               key={o.metin}
               style={{
                 flex: 1,
@@ -395,29 +557,29 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
                 alignItems: "center",
                 gap: 6,
                 padding: "0 6px 0 5px",
-                backgroundColor: RENK.porcelain,
-                border: `1px solid ${RENK.line}`,
+                background: `linear-gradient(120deg, #ffffff 0%, ${o.zemin} 70%)`,
+                border: `1px solid ${o.renk}33`,
                 borderRadius: 10,
               }}
             >
-              <IkonDaire ad={o.ikon} cap={33} zemin={o.renk} kalinlik={2.2} />
-              <div style={{ fontSize: 9.7, lineHeight: 1.08, fontWeight: 800, letterSpacing: 0.1 }}>
-                {o.metin} <span style={{ color: RENK.ember }}>{o.vurgu}</span>
+              <IkonDaire ad={o.ikon} cap={31} zemin={o.renk} kalinlik={2.2} />
+              <div style={{ fontSize: 9.6, lineHeight: 1.08, fontWeight: 800, letterSpacing: 0.1 }}>
+                {o.metin} <span style={{ color: o.yazi }}>{o.vurgu}</span>
               </div>
-            </div>
+            </G>
           ))}
         </div>
 
         {/* ŞERİT */}
-        <div
+        <G gecikme={64} tur="genis"
           style={{
             position: "absolute",
             left: 30,
-            top: 330,
+            top: Y.serit,
             width: KART.w - 60,
-            height: 22,
+            height: Y.seritH,
             borderRadius: 999,
-            backgroundColor: RENK.ember,
+            background: `linear-gradient(90deg, ${RENK.ember} 0%, #ef6a35 50%, ${RENK.ember} 100%)`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -425,21 +587,21 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
             color: RENK.paper,
           }}
         >
-          <Ikon ad="tools" boyut={14} renk={RENK.paper} kalinlik={2.2} />
-          <div style={{ fontSize: 13, fontWeight: 800, fontStretch: "114%", letterSpacing: 0.5, whiteSpace: "nowrap" }}>
+          <Ikon ad="tools" boyut={13} renk={RENK.paper} kalinlik={2.2} />
+          <div style={{ fontSize: 12.6, fontWeight: 800, fontStretch: "114%", letterSpacing: 0.5, whiteSpace: "nowrap" }}>
             TÜM MARKA VE MODEL KOMBİ BEYAZ EŞYA’YA HİZMET VERİLİR.
           </div>
-          <Ikon ad="tools" boyut={14} renk={RENK.paper} kalinlik={2.2} />
-        </div>
+          <Ikon ad="tools" boyut={13} renk={RENK.paper} kalinlik={2.2} />
+        </G>
 
         {/* MARKALAR */}
-        <div
+        <G gecikme={70} tur="yukari"
           style={{
             position: "absolute",
             left: 30,
-            top: 356,
+            top: Y.marka,
             width: KART.w - 60,
-            height: 43,
+            height: Y.markaH,
             backgroundColor: RENK.paper,
             border: `1px solid ${RENK.line}`,
             borderRadius: 10,
@@ -450,98 +612,144 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
         >
           <MarkaSatiri markalar={MARKALAR_1} ust />
           <MarkaSatiri markalar={MARKALAR_2} />
-        </div>
+        </G>
 
-        {/* ALT BANT: QR, telefon, site, adres */}
-        <div style={{ position: "absolute", left: 30, top: bantUst + 10, display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ backgroundColor: RENK.paper, borderRadius: 8, padding: 5 }}>
-            <QrKod boyut={92} renk={RENK.navy} />
+        {/* ALT BANT: QR */}
+        <G gecikme={84} tur="olcek"
+          style={{
+            position: "absolute",
+            left: 30,
+            top: Y.bant + 6,
+            width: 126,
+            height: 126,
+            backgroundColor: RENK.paper,
+            borderRadius: 10,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 0 0 2px rgba(255, 138, 92, 0.55), 0 6px 14px rgba(0, 0, 0, 0.3)",
+          }}
+        >
+          <QrKod boyut={108} renk={RENK.navy} />
+        </G>
+        <G gecikme={90} tur="yukari"
+          style={{
+            position: "absolute",
+            left: 162,
+            width: 112,
+            top: Y.bant + 6,
+            height: 126,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            color: RENK.paper,
+          }}
+        >
+          <Ikon ad="calendar" boyut={22} renk={RENK.emberOnNavy} kalinlik={2} />
+          <div style={{ marginTop: 3, fontSize: 13.6, lineHeight: 1.08, fontWeight: 800, textAlign: "center", letterSpacing: 0.3 }}>
+            QR KOD
+            <br />
+            ÜZERİNDEN
           </div>
-          <div style={{ width: 112, display: "flex", flexDirection: "column", alignItems: "center", color: RENK.paper }}>
-            <Ikon ad="calendar" boyut={22} renk={RENK.emberOnNavy} kalinlik={2} />
-            <div style={{ marginTop: 3, fontSize: 13.6, lineHeight: 1.08, fontWeight: 800, textAlign: "center", letterSpacing: 0.3 }}>
-              QR KOD
-              <br />
-              ÜZERİNDEN
-            </div>
+          <div
+            style={{
+              marginTop: 4,
+              background: `linear-gradient(180deg, #ec5a2c 0%, ${RENK.ember} 100%)`,
+              borderRadius: 7,
+              padding: "3px 8px 4px",
+              fontSize: 12.6,
+              lineHeight: 1.08,
+              fontWeight: 800,
+              textAlign: "center",
+              letterSpacing: 0.3,
+            }}
+          >
+            RANDEVU
+            <br />
+            OLUŞTUR
+          </div>
+          <svg width={44} height={14} viewBox="0 0 44 14" style={{ marginTop: 3, alignSelf: "flex-start" }}>
+            <path d="M40 2C34 10 20 12 6 9" fill="none" stroke={RENK.paper} strokeWidth={2} strokeLinecap="round" />
+            <path d="m10 4.6-5 4.6 5.8 3" fill="none" stroke={RENK.paper} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </G>
+
+        {/* ALT BANT: telefon, site, adres */}
+        <div
+          style={{
+            position: "absolute",
+            left: 282,
+            right: 30,
+            top: Y.bant + 6,
+            height: 126,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <G gecikme={94} tur="sag" style={{ display: "flex", alignItems: "center", gap: 12, height: 54 }}>
+            <IkonDaire ad="whatsapp" cap={44} zemin={`linear-gradient(160deg, #3be27c 0%, ${WA_YESIL} 55%, #12a150 100%)`} />
             <div
               style={{
-                marginTop: 4,
-                backgroundColor: RENK.ember,
-                borderRadius: 7,
-                padding: "3px 8px 4px",
-                fontSize: 12.6,
-                lineHeight: 1.08,
+                fontSize: 54,
+                lineHeight: 1,
                 fontWeight: 800,
-                textAlign: "center",
-                letterSpacing: 0.3,
+                fontStretch: "108%",
+                letterSpacing: 0.2,
+                color: RENK.paper,
+                whiteSpace: "nowrap",
+                textShadow: "0 3px 10px rgba(0, 0, 0, 0.35)",
               }}
             >
-              RANDEVU
-              <br />
-              OLUŞTUR
-            </div>
-            <svg width={44} height={14} viewBox="0 0 44 14" style={{ marginTop: 2, alignSelf: "flex-start" }}>
-              <path d="M40 2C34 10 20 12 6 9" fill="none" stroke={RENK.paper} strokeWidth={2} strokeLinecap="round" />
-              <path d="m10 4.6-5 4.6 5.8 3" fill="none" stroke={RENK.paper} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-        </div>
-
-        <div style={{ position: "absolute", left: 286, right: 30, top: bantUst + 10, display: "flex", flexDirection: "column", gap: 6 }}>
-          <div
-            style={{
-              height: 52,
-              borderRadius: 14,
-              backgroundColor: RENK.ember,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 14,
-              boxShadow: "0 6px 14px rgba(0, 0, 0, 0.22)",
-            }}
-          >
-            <IkonDaire ad="whatsapp" cap={38} zemin={WA_YESIL} />
-            <div style={{ fontSize: 44, lineHeight: 1, fontWeight: 800, fontStretch: "110%", letterSpacing: 0.4, color: RENK.paper, whiteSpace: "nowrap" }}>
               {TELEFON}
             </div>
-          </div>
-          <div
+          </G>
+          <G gecikme={102} tur="sag" style={{ position: "relative", alignSelf: "stretch", marginRight: 12 }}>
+            <div
+              style={{
+                height: 38,
+                borderRadius: 999,
+                background: `linear-gradient(90deg, ${RENK.ember} 0%, #ef6a35 55%, ${RENK.emberOnNavy} 100%)`,
+                boxShadow: "0 0 0 2px rgba(255, 255, 255, 0.22), 0 6px 16px rgba(210, 64, 28, 0.5)",
+                display: "flex",
+                alignItems: "center",
+                padding: "0 18px 0 5px",
+                gap: 10,
+                color: RENK.paper,
+              }}
+            >
+              <IkonDaire ad="globe" cap={29} zemin={RENK.paper} renk={RENK.ember} kalinlik={2.1} />
+              <div style={{ flex: 1, textAlign: "center", fontSize: 25, fontWeight: 800, fontStretch: "104%", letterSpacing: 0.1, whiteSpace: "nowrap" }}>
+                {SITE}
+              </div>
+            </div>
+            <div style={{ position: "absolute", right: -16, top: 14 }}>
+              <TiklamaOku boyut={30} />
+            </div>
+          </G>
+          <G gecikme={110} tur="yukari"
             style={{
-              height: 28,
-              borderRadius: 999,
-              border: "1.4px solid rgba(255, 255, 255, 0.28)",
-              backgroundColor: "rgba(255, 255, 255, 0.06)",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
-              gap: 10,
-              color: RENK.paper,
-            }}
-          >
-            <div style={{ fontSize: 21, fontWeight: 700, fontStretch: "106%", letterSpacing: 0.2, whiteSpace: "nowrap" }}>{SITE}</div>
-            <Ikon ad="cursor" boyut={17} renk={RENK.emberOnNavy} kalinlik={2.2} />
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
               gap: 5,
-              color: RENK.mutedOnNavy,
-              fontSize: 10.6,
+              height: 22,
+              color: RENK.paper,
+              fontSize: 12.6,
               fontWeight: 700,
-              letterSpacing: 0.4,
+              fontStretch: "100%",
+              letterSpacing: 0.1,
               whiteSpace: "nowrap",
             }}
           >
-            <Ikon ad="pin" boyut={12} renk={RENK.emberOnNavy} kalinlik={2.2} />
+            <IkonDaire ad="pin" cap={20} zemin={RENK.ember} kalinlik={2.3} />
             AŞIKPAŞA CADDESİ NO:143/C
-            <span style={{ opacity: 0.5 }}>|</span>
+            <span style={{ color: RENK.emberOnNavy }}>•</span>
             OSMANGAZİ MAHALLESİ
-            <span style={{ opacity: 0.5 }}>|</span>
+            <span style={{ color: RENK.emberOnNavy }}>•</span>
             KEÇİÖREN / ANKARA
-          </div>
+          </G>
         </div>
       </div>
 

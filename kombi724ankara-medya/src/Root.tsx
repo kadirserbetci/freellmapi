@@ -1,6 +1,7 @@
-import { Still } from "remotion";
+import { Composition, Still } from "remotion";
 import { PaylasimGorseli } from "./PaylasimGorseli";
 import { Kartvizit, KartvizitOnizleme, ONIZLEME as KARTVIZIT_ONIZLEME, TUVAL } from "./kartvizit/Kartvizit";
+import { KartvizitVideo, VIDEO as KARTVIZIT_VIDEO } from "./kartvizit/KartvizitVideo";
 import { MagnetOnizleme, SAHNE, StickerOnizleme } from "./kartvizit/Onizlemeler";
 import { WhatsAppKapak } from "./WhatsAppKapak";
 import { WhatsAppKapakFoto } from "./WhatsAppKapakFoto";
@@ -27,6 +28,14 @@ export const RemotionRoot: React.FC = () => {
       <Still id="KartvizitOnizleme" component={KartvizitOnizleme} width={KARTVIZIT_ONIZLEME.w} height={KARTVIZIT_ONIZLEME.h} />
       <Still id="StickerOnizleme" component={StickerOnizleme} width={SAHNE.w} height={SAHNE.h} />
       <Still id="MagnetOnizleme" component={MagnetOnizleme} width={SAHNE.w} height={SAHNE.h} />
+      <Composition
+        id="KartvizitVideo"
+        component={KartvizitVideo}
+        durationInFrames={KARTVIZIT_VIDEO.sure}
+        fps={KARTVIZIT_VIDEO.fps}
+        width={KARTVIZIT_VIDEO.w}
+        height={KARTVIZIT_VIDEO.h}
+      />
       {/* Kontrol: profil dairesinin yeri */}
       <Still id="WhatsAppKapakGuvenliAlan" component={WhatsAppKapak} width={KAPAK.w} height={KAPAK.h} defaultProps={{ guvenliAlan: true }} />
       <Still id="WhatsAppKapakFotoGuvenliAlan" component={WhatsAppKapakFoto} width={KAPAK.w} height={KAPAK.h} defaultProps={{ guvenliAlan: true }} />

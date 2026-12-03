@@ -1,6 +1,6 @@
 import { YAZI_TIPI } from "../fonts";
 
-// Kartvizitteki beş cihazın vektör çizimleri (100×100 kutu), lacivert zemin üzerinde durmak için.
+// Kartvizitteki beş cihazın vektör çizimleri (100×100 kutu); dekupe fotoğraf yokken açık renkli kutularda kullanılır.
 // Sitenin renkleriyle; parlak gövde, krom ayrıntı, ışıklı ekran. Marka, logo veya yazı içermez
 // (ekrandaki sıcaklık ve süre dışında).
 
