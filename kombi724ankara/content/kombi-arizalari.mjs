@@ -826,7 +826,7 @@ export const faults = [
     desc: 'Termostat ısıtma istediği halde kombi çalışmıyor ya da termostat kapalıyken kombi ısıtıyor: pil, eşleşme, kablo, ayar ve kart. Nedenler ve kontroller.',
     highlight: ['kontrol', 'elektronik-ana-kart'],
     wa: 'Kombim oda termostatına tepki vermiyor.',
-    what: 'Oda termostatı, odadaki sıcaklığa göre kombiye "ısıt" veya "dur" komutu gönderir. Bu komut kombiye ulaşmazsa iki farklı tablo görülür: termostat ısıtma istediği halde petekler soğuk kalır ya da termostat kapattığı halde kombi ısıtmaya devam eder. Sorun çoğu zaman termostatın kendisinde, pilinde veya kablosuz bağlantısındadır; daha seyrek olarak kablo veya kombinin termostat girişi arızalıdır.',
+    what: 'Oda termostatı, odadaki sıcaklığa göre kombiye “ısıt” veya “dur” komutu gönderir. Bu komut kombiye ulaşmazsa iki farklı tablo görülür: termostat ısıtma istediği halde petekler soğuk kalır ya da termostat kapattığı halde kombi ısıtmaya devam eder. Sorun çoğu zaman termostatın kendisinde, pilinde veya kablosuz bağlantısındadır; daha seyrek olarak kablo veya kombinin termostat girişi arızalıdır.',
     symptoms: ['Termostatta ısıtma simgesi yandığı halde kombinin çalışmaması', 'Termostat kapalıyken kombinin ısıtmaya devam etmesi', 'Kablosuz alıcının ışığının yanıp sönmesi veya hiç yanmaması', 'Kombinin yalnızca termostat devre dışıyken ısıtması'],
     causes: [
       ['Pil bitmiş veya zayıf', 'Ekran sönük ya da düşük pil uyarısı varsa komut gönderilemez.'],
@@ -886,7 +886,7 @@ export const faults = [
     symptoms: ['Musluk kapandıktan sonra alevin sönmemesi', 'Ekranda musluk simgesinin sürekli görünmesi', 'Kimse su kullanmazken kombinin sıcak su modunda kısa kısa yanması', 'Musluklar kapalıyken su sayacının dönmesi'],
     causes: [
       ['Normal son çalışma', 'Brülör söndükten sonra fan veya pompanın kısa süre çalışması arıza değildir.'],
-      ['Akış sensörü takılı', 'Kireç veya tortu nedeniyle türbin ya da akış anahtarı "akış var" konumunda kalabilir.'],
+      ['Akış sensörü takılı', 'Kireç veya tortu nedeniyle türbin ya da akış anahtarı “akış var” konumunda kalabilir.'],
       ['Damlayan batarya', 'Tam kapanmayan bir sıcak su musluğu veya termostatik batarya küçük ama sürekli akış oluşturabilir.'],
       ['Gizli sıcak su kaçağı', 'Duvar veya döşeme içindeki sıcak su borusundaki bir sızıntı kombinin sürekli akış görmesine yol açar.'],
       ['Sensör kablosu veya kart', 'Daha seyrek olarak sensör kablosu veya kart girişi hatalı sinyal üretir.'],

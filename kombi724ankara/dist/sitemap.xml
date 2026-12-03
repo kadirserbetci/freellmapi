@@ -4333,6 +4333,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/blog/sayfa/4/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/blog/kategori/kombi-arizalari/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -4403,6 +4409,114 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/bebekli-evde-kombi-ve-isitma/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-bebekli-evde-kombi-ve-isitma.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/evde-isi-kaybi-nasil-tespit-edilir/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-evde-isi-kaybi-nasil-tespit-edilir.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/kombi-arizasini-servise-nasil-anlatirsiniz/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kombi-arizasini-servise-nasil-anlatirsiniz.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/kombi-hakkinda-dogru-bilinen-yanlislar/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kombi-hakkinda-dogru-bilinen-yanlislar.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/kombi-kilavuzu-teknik-veriler-nasil-okunur/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kombi-kilavuzu-teknik-veriler-nasil-okunur.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/kombi-onarim-ucreti-neden-cihaz-gorulmeden-soylenemez/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kombi-onarim-ucreti-neden-cihaz-gorulmeden-soylenemez.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/kombi-servis-fisi-ve-fatura/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kombi-servis-fisi-ve-fatura.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/kombide-ayni-ariza-tekrarliyorsa/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kombide-ayni-ariza-tekrarliyorsa.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/kucuk-isyerlerinde-kombi-kullanimi/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kucuk-isyerlerinde-kombi-kullanimi.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/kombi-fotografi-ve-videosu-nasil-cekilir/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kombi-fotografi-ve-videosu-nasil-cekilir.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/yasli-yakinlarin-evinde-kombi-guvenligi/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-yasli-yakinlarin-evinde-kombi-guvenligi.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/blog/yeni-tasinilan-evde-kombi-kontrolu/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/og/blog-yeni-tasinilan-evde-kombi-kontrolu.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kis-ortasi-kombi-kontrol-listesi/</loc>

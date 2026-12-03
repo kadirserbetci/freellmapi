@@ -36,7 +36,7 @@ export const qa = [
 
 - Kombiyi kapatmak için **elektrik düğmesine veya fişe dokunmayın**; fiş çekilirken kıvılcım oluşabilir.
 - Kaçağın yerini çakmak veya kibritle aramayın.
-- Kokunun "geçtiğini" düşünerek gaz vanasını kendiniz yeniden açmayın.
+- Kokunun “geçtiğini” düşünerek gaz vanasını kendiniz yeniden açmayın.
 
 ## Koku kombiden mi geliyor?
 
@@ -463,7 +463,7 @@ Pratikte en doğru ölçüm, tesisat bir iş için boşaltılırken çıkan suyu
     desc: 'Kalorifer tesisatındaki su her yıl boşaltılıp yenilenmeli mi? Sık su değişiminin zararları, suyun ne zaman yenilenmesi gerektiği ve temiz tutmanın yolları.',
     parts: ['tesisat-filtresi', 'otomatik-hava-purjoru'],
     related: ['petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir', 'teknik-sozluk/camur-magnetit', 'teknik-sozluk/inhibitor', 'petek-ve-kalorifer-tesisati/petek-temizligi-ne-zaman-gerekir'],
-    body: `## Kapalı devre suyu neden "yaşlandıkça" iyileşir?
+    body: `## Kapalı devre suyu neden “yaşlandıkça” iyileşir?
 
 Tesisata ilk doldurulan su, içinde çözünmüş **oksijen** ve **kireç yapıcı mineraller** taşır:
 
@@ -890,7 +890,7 @@ Hayır. Kombilerin soğuk su girişi için izin verilen bir **en yüksek su sıc
 - Musluktan beklenmedik ölçüde sıcak su gelmesine,
 - Bazı modellerde arıza uyarısına yol açabilir.
 
-Güneş enerjisiyle kullanıma uygun ("solar uyumlu") kombiler, giriş suyunun sıcaklığını ölçer ve buna göre çalışır. Kombinizin uygun olup olmadığı kılavuzda yazar.
+Güneş enerjisiyle kullanıma uygun (“solar uyumlu”) kombiler, giriş suyunun sıcaklığını ölçer ve buna göre çalışır. Kombinizin uygun olup olmadığı kılavuzda yazar.
 
 ## Güvenlik: karışım vanası
 
@@ -1060,7 +1060,7 @@ Kombilerin çoğu alevi, alevin içinden geçen çok küçük bir elektrik akım
 
 ## UPS veya invertör seçerken
 
-1. **Tam sinüs çıkış:** "Modifiye sinüs" veya "kare dalga" çıkışlı cihazlar uygun değildir.
+1. **Tam sinüs çıkış:** “Modifiye sinüs” veya “kare dalga” çıkışlı cihazlar uygun değildir.
 2. **Güç:** Kombinin elektrik gücünün birkaç katı kapasite seçilir. Kombinin gücü etiketinde yazar.
 3. **Akü süresi:** Kombiyi kaç saat çalıştırmak istediğinize göre akü kapasitesi seçilir.
 4. **Nötr ve toprak:** Bazı cihazların çıkışında nötr ile toprak arasında bağlantı yoktur; bu durumda alev algılama sorun yaşayabilir. Cihaz kombiyle kullanıma uygun mu, üreticisine sorun.

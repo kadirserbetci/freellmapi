@@ -176,7 +176,7 @@ Kalorifer tesisatında çelik petekler, bakır borular, pirinç rakorlar ve komb
 
 ## Kullanıcı için özet
 
-İnhibitör bir "tamir" ürünü değil, **koruma** ürünüdür. Temiz bir tesisatı uzun süre temiz tutmaya yardımcı olur; birikmiş çamuru tek başına gidermez. Uygulaması, tesisatın boşaltma ve doldurma işlemiyle birlikte teknisyen tarafından yapılır.`,
+İnhibitör bir “tamir” ürünü değil, **koruma** ürünüdür. Temiz bir tesisatı uzun süre temiz tutmaya yardımcı olur; birikmiş çamuru tek başına gidermez. Uygulaması, tesisatın boşaltma ve doldurma işlemiyle birlikte teknisyen tarafından yapılır.`,
   }),
 
   T('Balans ayarı', 'balans-ayari', {
@@ -243,7 +243,7 @@ Bazı kataloglarda yoğuşmalı kombiler için %100'ün üzerinde verim yazar. B
     related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'kombi-nasil-calisir/kombinin-baca-ve-atik-gaz-sistemi', 'kombi-nasil-calisir/konvansiyonel-ve-yogusmali-kombi-farklari', 'teknik-sozluk/bacali-kombi'],
     body: `## Hermetik ne demek?
 
-"Hermetik" sözcüğü sızdırmaz, kapalı anlamına gelir. Hermetik kombide yanma odası kapalı bir kutunun içindedir ve **odanın havasıyla bağlantısı yoktur**:
+“Hermetik” sözcüğü sızdırmaz, kapalı anlamına gelir. Hermetik kombide yanma odası kapalı bir kutunun içindedir ve **odanın havasıyla bağlantısı yoktur**:
 
 - Yanma için gereken hava dışarıdan, iç içe geçmiş (koaksiyel) bacanın dış halkasından alınır.
 - Atık gaz, bacanın iç borusundan bir fan yardımıyla dışarı atılır.
@@ -342,7 +342,7 @@ Hava tarafı zamanla (ventilden, zardan) basınç kaybeder. Ön basınç azaldı
     related: ['kombi-nasil-calisir/pompanin-calisma-prensibi', 'kombi-nasil-calisir/kombinin-kalorifer-modunda-calismasi', 'teknik-sozluk/by-pass'],
     body: `## Brülör söndü, pompa neden hâlâ çalışıyor?
 
-Kombi ayar sıcaklığına ulaşınca veya oda termostatı "yeter" dediğinde brülörü söndürür. Ancak ana eşanjörün metal gövdesi ve içindeki su o anda hâlâ çok sıcaktır. Pompa hemen dursaydı:
+Kombi ayar sıcaklığına ulaşınca veya oda termostatı “yeter” dediğinde brülörü söndürür. Ancak ana eşanjörün metal gövdesi ve içindeki su o anda hâlâ çok sıcaktır. Pompa hemen dursaydı:
 
 - eşanjördeki su yerinde ısınmaya devam eder, sıcaklık kısa süreliğine yükselirdi;
 - aşırı ısı emniyeti (limit termostat) gereksiz yere devreye girebilirdi;
@@ -371,7 +371,7 @@ Pompa **hiç durmuyorsa**, son sirkülasyondan sonra da sürekli dönüyorsa vey
     parts: ['iyonizasyon-elektrodu', 'alev-algilama-sistemi', 'elektronik-ana-kart', 'gaz-valfi'],
     faults: ['kombi-reset-istiyor', 'kombi-hata-kodu-veriyor'],
     related: ['kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'kombi-nasil-calisir/kombinin-alev-olusturma-sureci', 'teknik-sozluk/on-havalandirma'],
-    body: `## Kombi alevi nasıl "görür"?
+    body: `## Kombi alevi nasıl “görür”?
 
 Kombilerin çoğu alevi bir iyonizasyon elektroduyla algılar. Alev, elektriği çok az da olsa iletir. Kart, elektrot ile brülör arasından geçen bu küçük akımı ölçerek alevin yanıp yanmadığını anlar.
 
@@ -382,7 +382,7 @@ Güvenlik açısından iki durum kritiktir:
 
 ## Sahte alev neden tehlikeli sayılır?
 
-Kombi her ateşlemeden önce "şu anda alev yok" durumunu doğrular. Brülör kapalıyken alev sinyali görülüyorsa kart, algılama devresine **güvenemez**: gerçek bir alev kaybını fark edemeyebilir. Bu nedenle kombi kendini kilitler ve çoğu modelde ekranda bir hata kodu gösterir.
+Kombi her ateşlemeden önce “şu anda alev yok” durumunu doğrular. Brülör kapalıyken alev sinyali görülüyorsa kart, algılama devresine **güvenemez**: gerçek bir alev kaybını fark edemeyebilir. Bu nedenle kombi kendini kilitler ve çoğu modelde ekranda bir hata kodu gösterir.
 
 ## Olası nedenler
 
@@ -522,7 +522,7 @@ Kombinin ön panelindeki manometre veya ekran, **kalorifer tesisatındaki su bas
 - Kombi ısındıkça su genleşir, basınç biraz yükselir; bu normaldir.
 - Yaklaşık **3 bar**da emniyet ventili su atar.
 
-Manometredeki "0" atmosfer basıncına göre ölçümdür. Yani manometre 0 gösteriyorsa tesisatta ek basınç yok demektir.
+Manometredeki “0” atmosfer basıncına göre ölçümdür. Yani manometre 0 gösteriyorsa tesisatta ek basınç yok demektir.
 
 ## Gaz basıncı farklıdır
 
@@ -617,7 +617,7 @@ Yoğuşmalı kombi, buharın gizli ısısını geri kazanmak için baca gazını
 - Dönüş suyu çiy noktasının altındaysa buhar yoğuşur, kombi yüksek verimle çalışır.
 - Dönüş suyu bu değerin üstündeyse yoğuşma azalır veya durur, kazanç kaybolur.
 
-Kombinin "gidiş" sıcaklığını 50–60 °C civarında tutmak, gidiş-dönüş farkının makul olması ve petekleri temiz tutmak dönüş suyunu düşük tutmaya yardım eder. Soğuk günlerde daha yüksek sıcaklık gerekebilir; amaç gereksiz yüksek ayar yapmamaktır.
+Kombinin “gidiş” sıcaklığını 50–60 °C civarında tutmak, gidiş-dönüş farkının makul olması ve petekleri temiz tutmak dönüş suyunu düşük tutmaya yardım eder. Soğuk günlerde daha yüksek sıcaklık gerekebilir; amaç gereksiz yüksek ayar yapmamaktır.
 
 ## Klasik kombilerde neden istenmez?
 
@@ -793,7 +793,7 @@ Bir kombinin ısıtma gücü iki birimle ifade edilebilir:
 | 30 kW | 25.800 kcal/h |
 | 35 kW | 30.100 kcal/h |
 
-Örneğin eski bir "20.000'lik" kombi yaklaşık 23–24 kW güce denk gelir.
+Örneğin eski bir “20.000'lik” kombi yaklaşık 23–24 kW güce denk gelir.
 
 ## Kataloglarda dikkat edilecekler
 
@@ -817,7 +817,7 @@ Petek (panel radyatör) katalogları da ısı verimini çoğunlukla watt veya kc
     related: ['kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir', 'teknik-sozluk/debi', 'teknik-sozluk/kcal-h-ve-kw'],
     body: `## Teknik föyde ne yazar?
 
-Kombi kataloglarında sıcak su kapasitesi şöyle verilir: "ΔT 25 °C'de 13,8 litre/dakika" veya "ΔT 30 °C'de 11,5 litre/dakika". Bu, kombinin şebeke suyunun sıcaklığını **25 ya da 30 derece artırarak** dakikada bu kadar sıcak su verebileceği anlamına gelir.
+Kombi kataloglarında sıcak su kapasitesi şöyle verilir: “ΔT 25 °C'de 13,8 litre/dakika” veya “ΔT 30 °C'de 11,5 litre/dakika”. Bu, kombinin şebeke suyunun sıcaklığını **25 ya da 30 derece artırarak** dakikada bu kadar sıcak su verebileceği anlamına gelir.
 
 Örnek: Şebeke suyu 10 °C ise, ΔT 30 ile kombi 40 °C su verir.
 
@@ -1340,7 +1340,7 @@ Bu belirtiler kombi arızasıyla karıştırılabilir.
 - Belirli saatlerde, binada su kullanımı artınca mı belirginleşiyor?
 - Hidrofor dairesinden pompanın çalışıp durduğu duyuluyor mu?
 
-Yanıtlar "evet" ise sorun büyük olasılıkla bina tesisatındadır.
+Yanıtlar “evet” ise sorun büyük olasılıkla bina tesisatındadır.
 
 ## Çözüm yolları
 
@@ -1388,7 +1388,7 @@ Eski şofbenlerin çoğu bacalıdır; yanma havasını bulunduğu ortamdan alır
     related: ['kombi-nasil-calisir/kombinin-temel-calisma-prensibi', 'teknik-sozluk/boyler', 'teknik-sozluk/kcal-h-ve-kw'],
     body: `## Kombi de bir kazandır
 
-Teknik olarak kombi, duvara asılan küçük bir **kazandır**. Kombi adı, ısıtma ve sıcak su işlevlerini tek cihazda "kombine" etmesinden gelir. Günlük dilde ise kazan denince genellikle yerde duran, daha büyük güçlü ısıtma cihazları kastedilir.
+Teknik olarak kombi, duvara asılan küçük bir **kazandır**. Kombi adı, ısıtma ve sıcak su işlevlerini tek cihazda “kombine” etmesinden gelir. Günlük dilde ise kazan denince genellikle yerde duran, daha büyük güçlü ısıtma cihazları kastedilir.
 
 ## Kazanın kullanıldığı yerler
 
@@ -1580,7 +1580,7 @@ Ekranda beklenmedik bir baca simgesi görüyorsanız bir tuşa yanlışlıkla uz
     related: ['kombi-kullanimi/oda-termostati-nasil-kullanilir', 'enerji-verimliligi/oda-termostati-tuketimi-nasil-etkiler', 'teknik-sozluk/modulasyon', 'teknik-sozluk/histerezis'],
     body: `## Açık-kapalı termostat nasıl çalışır?
 
-Klasik oda termostatı bir anahtar gibidir: oda soğuyunca kombiye "çalış", ısınınca "dur" der. Kombi çalışırken kendi ayarına göre su ısıtır; termostat suyun ne sıcaklıkta olacağına karışmaz.
+Klasik oda termostatı bir anahtar gibidir: oda soğuyunca kombiye “çalış”, ısınınca “dur” der. Kombi çalışırken kendi ayarına göre su ısıtır; termostat suyun ne sıcaklıkta olacağına karışmaz.
 
 ## OpenTherm farkı
 
@@ -1639,7 +1639,7 @@ Gereğinden fazla hava, yanmaya katılmayan havanın da ısıtılıp bacadan at�
 
 ## Kim ayarlar?
 
-Gaz-hava oranının ayarı yalnızca **analiz cihazıyla** ve kılavuzdaki değerlere göre servis tarafından yapılır. Analiz yapılmadan "kulaktan" yapılan gaz ayarı tehlikelidir.`,
+Gaz-hava oranının ayarı yalnızca **analiz cihazıyla** ve kılavuzdaki değerlere göre servis tarafından yapılır. Analiz yapılmadan “kulaktan” yapılan gaz ayarı tehlikelidir.`,
     safety: true,
   }),
 
@@ -1722,7 +1722,7 @@ Bunun bedeli, kombinin gün içinde zaman zaman sadece eşanjörü ılık tutmak
 
 Eco modunda ön ısıtma kapalıdır. Kombi yalnızca musluk açıldığında sıcak su üretmeye başlar. Su biraz daha geç ısınır, ama boşa yanma olmaz.
 
-Bazı markalarda "eco" adı farklı anlamda da kullanılabilir; örneğin ısıtmada daha düşük sıcaklık veya gece düşürme. Kombinizdeki simgenin anlamını kılavuzdan doğrulayın.
+Bazı markalarda “eco” adı farklı anlamda da kullanılabilir; örneğin ısıtmada daha düşük sıcaklık veya gece düşürme. Kombinizdeki simgenin anlamını kılavuzdan doğrulayın.
 
 ## Hangisini seçmeli?
 
@@ -1918,7 +1918,7 @@ Gaz tipi dönüşümü ve gaz ayarı yalnızca **yetkin teknik servis** tarafın
     related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'kombi-bakimi/kombi-bakimi-nasil-yapilir', 'teknik-sozluk/hermetik-kombi', 'teknik-sozluk/conta'],
     body: `## İçinde neler var?
 
-Yanma odası, kombinin "kalbi" sayılabilecek bölümdür. Tipik olarak şunları içerir:
+Yanma odası, kombinin “kalbi” sayılabilecek bölümdür. Tipik olarak şunları içerir:
 
 - **Brülör:** Gaz-hava karışımının yandığı yer;
 - **Ateşleme elektrodu:** Kıvılcımla alevi başlatır;
