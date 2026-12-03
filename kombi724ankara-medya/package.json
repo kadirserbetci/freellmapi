@@ -28,7 +28,7 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "paylasim": "remotion still PaylasimGorseli out/paylasim-test.png",
-    "whatsapp": "remotion still WhatsAppKapak out/whatsapp-kapak-1920x1080.png && remotion still WhatsAppProfil out/whatsapp-profil-1080x1080.png && remotion still WhatsAppOnizleme out/whatsapp-onizleme.png"
+    "whatsapp": "remotion still WhatsAppKapak out/whatsapp-1-kapak-grafik.png && remotion still WhatsAppProfil out/whatsapp-1-profil-logo.png && remotion still WhatsAppOnizleme out/whatsapp-1-onizleme.png && remotion still WhatsAppKapakFoto out/whatsapp-2-kapak-teknisyen.png && remotion still WhatsAppOnizlemeFoto out/whatsapp-2-onizleme.png && remotion still WhatsAppProfilFoto out/whatsapp-ek-profil-teknisyen.png"
   },
   "allowScripts": {
     "esbuild": false

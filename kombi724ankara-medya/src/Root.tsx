@@ -1,23 +1,27 @@
 import { Still } from "remotion";
 import { PaylasimGorseli } from "./PaylasimGorseli";
-import { KAPAK, WhatsAppKapak } from "./WhatsAppKapak";
+import { WhatsAppKapak } from "./WhatsAppKapak";
+import { WhatsAppKapakFoto } from "./WhatsAppKapakFoto";
 import { ONIZLEME, WhatsAppOnizleme } from "./WhatsAppOnizleme";
-import { PROFIL, WhatsAppProfil } from "./WhatsAppProfil";
+import { WhatsAppProfil, WhatsAppProfilFoto } from "./WhatsAppProfil";
+import { KAPAK, PROFIL } from "./whatsapp-ortak";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Still id="PaylasimGorseli" component={PaylasimGorseli} width={1200} height={630} />
+      {/* WhatsApp · Seçenek 1: grafik */}
       <Still id="WhatsAppKapak" component={WhatsAppKapak} width={KAPAK.w} height={KAPAK.h} defaultProps={{ guvenliAlan: false }} />
-      <Still
-        id="WhatsAppKapakGuvenliAlan"
-        component={WhatsAppKapak}
-        width={KAPAK.w}
-        height={KAPAK.h}
-        defaultProps={{ guvenliAlan: true }}
-      />
       <Still id="WhatsAppProfil" component={WhatsAppProfil} width={PROFIL.w} height={PROFIL.h} />
-      <Still id="WhatsAppOnizleme" component={WhatsAppOnizleme} width={ONIZLEME.w} height={ONIZLEME.h} />
+      <Still id="WhatsAppOnizleme" component={WhatsAppOnizleme} width={ONIZLEME.w} height={ONIZLEME.h} defaultProps={{ tema: "grafik" as const }} />
+      {/* WhatsApp · Seçenek 2: teknisyen fotoğrafı */}
+      <Still id="WhatsAppKapakFoto" component={WhatsAppKapakFoto} width={KAPAK.w} height={KAPAK.h} defaultProps={{ guvenliAlan: false }} />
+      <Still id="WhatsAppProfilFoto" component={WhatsAppProfilFoto} width={PROFIL.w} height={PROFIL.h} />
+      <Still id="WhatsAppOnizlemeFoto" component={WhatsAppOnizleme} width={ONIZLEME.w} height={ONIZLEME.h} defaultProps={{ tema: "foto" as const, profil: "logo" as const }} />
+      <Still id="WhatsAppOnizlemeFotoProfil" component={WhatsAppOnizleme} width={ONIZLEME.w} height={ONIZLEME.h} defaultProps={{ tema: "grafik" as const, profil: "foto" as const }} />
+      {/* Kontrol: profil dairesinin yeri */}
+      <Still id="WhatsAppKapakGuvenliAlan" component={WhatsAppKapak} width={KAPAK.w} height={KAPAK.h} defaultProps={{ guvenliAlan: true }} />
+      <Still id="WhatsAppKapakFotoGuvenliAlan" component={WhatsAppKapakFoto} width={KAPAK.w} height={KAPAK.h} defaultProps={{ guvenliAlan: true }} />
     </>
   );
 };

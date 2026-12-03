@@ -15,6 +15,8 @@ const CIZGI: Record<string, string> = {
     '<path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.2"/><path d="M4 3.8v4.4h4.4"/><path d="M4 13a8 8 0 0 0 14.3 4.6L20 15.8"/><path d="M20 20.2v-4.4h-4.4"/>',
   board:
     '<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="7" y="9" width="4" height="4"/><path d="M14 9h3m-3 3h3m-10 4h10"/>',
+  washer:
+    '<rect x="4.5" y="2.8" width="15" height="18.4" rx="2"/><path d="M4.5 7.2h15"/><circle cx="12" cy="14" r="4.3"/><path d="M10 15.2c1.2-1 2.8.4 4-.6"/><path d="M7.4 5h.01M9.6 5h.01"/>',
   radiator:
     '<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7.5 6v12M12 6v12M16.5 6v12M5 18v2M19 18v2"/>',
 };
