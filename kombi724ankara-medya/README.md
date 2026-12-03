@@ -42,4 +42,20 @@ npm run whatsapp   # WhatsApp Business: 2 kapak seçeneği (1920×1080), profil 
   - Arçelik ve Beko Wikimedia Commons'tan (kamu malı) gelir.
   - Regal için açık lisanslı bir logo bulunamadığı için ad yazıyla gösterilir.
 - **QR kod** `https://wa.me/905357212190` adresine gider, yani "randevu oluştur" WhatsApp sohbetini açar. Eski magnetteki QR görüntüden okunamadığı için aynı bağlantı korunamadı.
+### Sticker ve buzdolabı magneti
+
+`npm run sticker-magnet` aynı tasarımdan iki ayrı matbaa dosyası ve iki kullanım önizlemesi üretir:
+
+| Dosya | Ne için |
+|---|---|
+| `out/sticker-baski.pdf` | Sticker baskısı: 91×61 mm sayfa, 600 dpi görsel, kesim hattı ayrı katmanda |
+| `out/magnet-baski.pdf` | Buzdolabı magneti baskısı: aynı ölçü ve aynı kesim hattı |
+| `out/sticker-onizleme.png` | Sticker kombinin ön kapağında (yalnızca bakmak için) |
+| `out/magnet-onizleme.png` | Magnet buzdolabı kapağında (yalnızca bakmak için) |
+
+- **Kesim hattı:** 85×55 mm, köşeler 3 mm yuvarlatılmış. `CutContour` adlı spot renkte (%100 macenta), 0,25 pt, üst baskı (overprint) açık. Kesim plotterleri bu rengi bıçak yolu olarak okur; baskıda görünmez. Matbaa farklı bir ad isterse (ör. `Thru-cut`, `Kiss-cut`), `scripts/baski-pdf.py` içindeki `spotName` değiştirilir.
+- **Sticker:** Laminasyonlu beyaz vinil önerilir; kombinin sıcak ve nemli ortamında solmaz, silinebilir. Yarım kesim (kiss-cut) ile arka kâğıdından kolay ayrılır.
+- **Magnet:** Kuşe baskı, 0,5–0,7 mm magnet levhaya laminelenip aynı hattan kesilir.
+- Görsel taşma payıyla birlikte sayfanın tamamını kaplar; bütün yazılar 3 mm güvenli alanın içindedir.
+
 - **"Beyaz eşya" ifadesi** yalnızca basılı malzemede ve WhatsApp görsellerinde kullanılır; sitede kullanılmaz.
