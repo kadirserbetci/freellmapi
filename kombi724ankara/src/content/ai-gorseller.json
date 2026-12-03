@@ -131,5 +131,341 @@
   "targets": [
    "kb:kombi-parcalari/uc-yollu-vana"
   ]
+ },
+ {
+  "name": "foto-debi-sensoru--gorevi",
+  "src": "ai/foto/debi-sensoru--gorevi.jpg",
+  "title": "Açık kombinin su grubunun yanında debi sensörünü tutan teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/debi-sensoru/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/debi-sensoru/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-fan-motoru--gorevi",
+  "src": "ai/foto/fan-motoru--gorevi.jpg",
+  "title": "Kombinin üst kısmındaki fan motorunu gösteren teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/fan-motoru/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/fan-motoru/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-akis-turbini--gorevi",
+  "src": "ai/foto/akis-turbini--gorevi.jpg",
+  "title": "Teknisyenin elinde kombinin sıcak su hattından çıkarılmış akış türbini",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/akis-turbini/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/akis-turbini/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-ana-esanjor--gorevi",
+  "src": "ai/foto/ana-esanjor--gorevi.jpg",
+  "title": "Açık kombide ana eşanjörü fenerle inceleyen teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/ana-esanjor/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/ana-esanjor/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-baca-sistemi--gorevi",
+  "src": "ai/foto/baca-sistemi--gorevi.jpg",
+  "title": "Apartman dış duvarından çıkan yatay kombi baca ucu",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/baca-sistemi/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/baca-sistemi/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-doldurma-muslugu--gorevi",
+  "src": "ai/foto/doldurma-muslugu--gorevi.jpg",
+  "title": "Kombinin altındaki doldurma musluğunu açan el",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/doldurma-muslugu/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/doldurma-muslugu/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-elektronik-ana-kart--gorevi",
+  "src": "ai/foto/elektronik-ana-kart--gorevi.jpg",
+  "title": "Kombiden sökülmüş elektronik ana kartı inceleyen teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/elektronik-ana-kart/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/elektronik-ana-kart/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-emniyet-ventili--gorevi",
+  "src": "ai/foto/emniyet-ventili--gorevi.jpg",
+  "title": "Kombinin altındaki emniyet ventili ve tahliye borusu",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/emniyet-ventili/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/emniyet-ventili/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-gaz-dagitim-sistemi--gorevi",
+  "src": "ai/foto/gaz-dagitim-sistemi--gorevi.jpg",
+  "title": "Kombinin altındaki sarı kollu gaz vanası ve gaz bağlantısı",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/gaz-dagitim-sistemi/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/gaz-dagitim-sistemi/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-gaz-valfi--gorevi",
+  "src": "ai/foto/gaz-valfi--gorevi.jpg",
+  "title": "Açık kombi gövdesindeki gaz valfi bloğu",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/gaz-valfi/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/gaz-valfi/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-genlesme-tanki--gorevi",
+  "src": "ai/foto/genlesme-tanki--gorevi.jpg",
+  "title": "Genleşme tankının ön basıncını ölçen teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/genlesme-tanki/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/genlesme-tanki/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-hava-prosestati--gorevi",
+  "src": "ai/foto/hava-prosestati--gorevi.jpg",
+  "title": "Fanın yanındaki hava presostatı ve silikon hortumları",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/hava-prosestati/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/hava-prosestati/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-kondens-sifonu--gorevi",
+  "src": "ai/foto/kondens-sifonu--gorevi.jpg",
+  "title": "Yoğuşmalı kombinin altındaki şeffaf kondens sifonu",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/kondens-sifonu/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/kondens-sifonu/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-limit-termostat--gorevi",
+  "src": "ai/foto/limit-termostat--gorevi.jpg",
+  "title": "Kombi içinde bakır boruya bağlı limit termostat",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/limit-termostat/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/limit-termostat/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-manometre--gorevi",
+  "src": "ai/foto/manometre--gorevi.jpg",
+  "title": "Kombideki ibreli manometre",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/manometre/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/manometre/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-ntc-sensoru--gorevi",
+  "src": "ai/foto/ntc-sensoru--gorevi.jpg",
+  "title": "Bakır boruya klipsle takılmış NTC sıcaklık sensörü",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/ntc-sensoru/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/ntc-sensoru/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-otomatik-hava-purjoru--gorevi",
+  "src": "ai/foto/otomatik-hava-purjoru--gorevi.jpg",
+  "title": "Sirkülasyon pompasının üzerindeki otomatik hava pürjörü",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/otomatik-hava-purjoru/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/otomatik-hava-purjoru/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-sicaklik-sensorleri--gorevi",
+  "src": "ai/foto/sicaklik-sensorleri--gorevi.jpg",
+  "title": "Servis matı üzerinde sıcaklık sensörleri ve ölçü aleti",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/sicaklik-sensorleri/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/sicaklik-sensorleri/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-sigorta--gorevi",
+  "src": "ai/foto/sigorta--gorevi.jpg",
+  "title": "Kombi kartının sigortasını ölçü aletiyle test eden teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/sigorta/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/sigorta/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-sirkulasyon-pompasi--gorevi",
+  "src": "ai/foto/sirkulasyon-pompasi--gorevi.jpg",
+  "title": "Açık kombide sirkülasyon pompasını kontrol eden teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/sirkulasyon-pompasi/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/sirkulasyon-pompasi/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-su-akis-anahtari--gorevi",
+  "src": "ai/foto/su-akis-anahtari--gorevi.jpg",
+  "title": "Kombinin soğuk su girişindeki akış anahtarı",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/su-akis-anahtari/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/su-akis-anahtari/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-su-basinc-sensoru--gorevi",
+  "src": "ai/foto/su-basinc-sensoru--gorevi.jpg",
+  "title": "Kombinin su bloğundaki basınç sensörünün soketini çıkaran teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/su-basinc-sensoru/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/su-basinc-sensoru/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-uc-yollu-vana--gorevi",
+  "src": "ai/foto/uc-yollu-vana--gorevi.jpg",
+  "title": "Kombinin su grubundaki üç yollu vana ve motoru",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/uc-yollu-vana/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b · örnek: işletmenin kendi saha fotoğrafı)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/uc-yollu-vana/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-yogusma-gideri--gorevi",
+  "src": "ai/foto/yogusma-gideri--gorevi.jpg",
+  "title": "Yoğuşmalı kombiden gidere inen yoğuşma suyu borusu",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/yogusma-gideri/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (cloudflare · @cf/black-forest-labs/flux-2-klein-4b)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/yogusma-gideri/#gorevi"
+  ]
  }
 ]

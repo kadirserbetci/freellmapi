@@ -533,5 +533,197 @@
    800,
    1200
   ]
+ },
+ "foto-debi-sensoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-fan-motoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-akis-turbini--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-ana-esanjor--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-baca-sistemi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-doldurma-muslugu--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-elektronik-ana-kart--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-emniyet-ventili--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-gaz-dagitim-sistemi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-gaz-valfi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-genlesme-tanki--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-hava-prosestati--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kondens-sifonu--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-limit-termostat--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-manometre--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-ntc-sensoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-otomatik-hava-purjoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-sicaklik-sensorleri--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-sigorta--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-sirkulasyon-pompasi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-su-akis-anahtari--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-su-basinc-sensoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-uc-yollu-vana--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-yogusma-gideri--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
  }
 }
