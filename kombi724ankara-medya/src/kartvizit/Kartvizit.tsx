@@ -84,12 +84,13 @@ const QrKod: React.FC<{ boyut: number; renk: string }> = ({ boyut, renk }) => {
 
 // ---------------------------------------------------------------- içerik
 
-const CIHAZLAR: { ad: string[]; ikon: IkonAdi | "alev"; Cizim: React.FC<{ boyut: number }> }[] = [
-  { ad: ["KOMBİ"], ikon: "alev", Cizim: Kombi },
-  { ad: ["ÇAMAŞIR", "MAKİNESİ"], ikon: "shirt", Cizim: CamasirMakinesi },
-  { ad: ["BULAŞIK", "MAKİNESİ"], ikon: "dishes", Cizim: BulasikMakinesi },
-  { ad: ["ANKASTRE", "FIRIN"], ikon: "oven", Cizim: AnkastreFirin },
-  { ad: ["SÜPÜRGE"], ikon: "vacuum", Cizim: Supurge },
+// isik: cihazın arkasındaki renkli ışık (lacivert kutu üzerinde)
+const CIHAZLAR: { ad: string[]; ikon: IkonAdi | "alev"; isik: string; Cizim: React.FC<{ boyut: number }> }[] = [
+  { ad: ["KOMBİ"], ikon: "alev", isik: "255, 122, 62", Cizim: Kombi },
+  { ad: ["ÇAMAŞIR", "MAKİNESİ"], ikon: "shirt", isik: "86, 170, 255", Cizim: CamasirMakinesi },
+  { ad: ["BULAŞIK", "MAKİNESİ"], ikon: "dishes", isik: "64, 214, 214", Cizim: BulasikMakinesi },
+  { ad: ["ANKASTRE", "FIRIN"], ikon: "oven", isik: "255, 176, 48", Cizim: AnkastreFirin },
+  { ad: ["SÜPÜRGE"], ikon: "vacuum", isik: "120, 150, 255", Cizim: Supurge },
 ];
 
 const HIZMETLER: { ad: string; ikon: IkonAdi }[] = [
@@ -312,27 +313,33 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
 
         {/* ORTA: cihazlar */}
         <div style={{ position: "absolute", left: 30, top: 136, width: 558, display: "flex", gap: 6 }}>
-          {CIHAZLAR.map(({ ad, ikon, Cizim }) => (
+          {CIHAZLAR.map(({ ad, ikon, isik, Cizim }) => (
             <div
               key={ad.join(" ")}
               style={{
                 flex: 1,
                 height: 132,
-                backgroundColor: RENK.porcelain,
+                background: [
+                  `radial-gradient(60px 54px at 50% 40%, rgba(${isik}, 0.62), rgba(${isik}, 0) 100%)`,
+                  `radial-gradient(48px 10px at 50% 78%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 100%)`,
+                  `linear-gradient(180deg, ${RENK.navy2} 0%, ${RENK.navy} 100%)`,
+                ].join(", "),
+                boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.08)",
                 borderRadius: 12,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "space-between",
-                padding: "4px 4px 5px",
+                padding: "3px 3px 4px",
               }}
             >
-              <Cizim boyut={92} />
+              <Cizim boyut={98} />
               <div
                 style={{
                   alignSelf: "stretch",
-                  height: 28,
+                  height: 26,
                   backgroundColor: RENK.ember,
+                  boxShadow: "0 2px 6px rgba(0, 0, 0, 0.3)",
                   borderRadius: 8,
                   display: "flex",
                   alignItems: "center",
