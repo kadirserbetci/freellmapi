@@ -7,6 +7,7 @@ Sitenin yayınına (Netlify, `kombi724ankara/`) dahil değildir.
 npm install
 npm run dev        # Remotion Studio
 npm run paylasim   # out/paylasim-test.png (1200×630)
+npm run whatsapp   # WhatsApp Business kapak (1920×1080), profil (1080×1080) ve yerleşim önizlemesi
 ```
 
 - Renkler `src/marka.ts` dosyasında. Kaynakları `kombi724ankara/src/assets/css/site.css` içindeki `:root` belirteçleri.
@@ -14,3 +15,9 @@ npm run paylasim   # out/paylasim-test.png (1200×630)
 - Bulut oturumunda Remotion kendi tarayıcısını indiremezse Playwright'ın tarayıcısını verin:
   `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
 - Lisans: bireyler ve en fazla 3 çalışanlı şirketler ücretsiz kullanabilir (ticari kullanım dahil). Daha büyük kâr amaçlı şirketler Company License almalıdır: https://www.remotion.dev/docs/license
+
+## WhatsApp Business görselleri
+
+- Kapak 16:9 hazırlanır; iPhone'da yaklaşık 2,28:1 oranında orta bant görünür ve profil dairesi bandın alt ortasına biner.
+- Ölçüler `src/WhatsAppKapak.tsx` başındaki `BANT` ve `PROFIL_DAIRESI` sabitlerinde. Güvenli alanı görmek için `WhatsAppKapakGuvenliAlan` görselini alın.
+- Metinler brife uygundur: fiyat yok, "yetkili" ifadesi yok, beyaz eşya yok.

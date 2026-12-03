@@ -27,7 +27,8 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "paylasim": "remotion still PaylasimGorseli out/paylasim-test.png"
+    "paylasim": "remotion still PaylasimGorseli out/paylasim-test.png",
+    "whatsapp": "remotion still WhatsAppKapak out/whatsapp-kapak-1920x1080.png && remotion still WhatsAppProfil out/whatsapp-profil-1080x1080.png && remotion still WhatsAppOnizleme out/whatsapp-onizleme.png"
   },
   "allowScripts": {
     "esbuild": false
