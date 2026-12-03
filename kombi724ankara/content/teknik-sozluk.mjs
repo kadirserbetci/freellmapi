@@ -1,4 +1,6 @@
 // Kombi teknik sözlüğü. Terimler Türkçe alfabetik sırayla gösterilir.
+// Kendi sayfası olan terimlerin metni sozluk-sayfalari.mjs dosyasındadır; burada listeyle birleştirilir.
+import { termPages } from './sozluk-sayfalari.mjs';
 const K = '/kombi-teknik-bilgi-merkezi/';
 const P = (s) => `${K}kombi-parcalari/${s}/`;
 
@@ -66,6 +68,15 @@ const terms = [
   { term: 'Yoğuşma gideri', def: 'Yoğuşmalı kombide oluşan kondens suyunu atık su tesisatına taşıyan boru.', link: P('yogusma-gideri') },
   { term: 'Yoğuşmalı kombi', def: 'Baca gazındaki su buharını yoğuşturarak gizli ısıyı geri kazanan yüksek verimli kombi.', link: `${K}kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi/` },
 ];
+
+for (const p of termPages) {
+  const t = terms.find((x) => x.term === p.term);
+  if (t) Object.assign(t, { ...p, def: p.def || t.def, en: p.en || t.en, link: p.link === undefined ? t.link : p.link });
+  else if (!p.def) throw new Error(`Sözlük: yeni terimin kısa tanımı yok: ${p.term}`);
+  else terms.push({ ...p });
+}
+const slugs = new Set();
+for (const t of terms) if (t.slug) { if (slugs.has(t.slug)) throw new Error(`Sözlük: yinelenen adres ${t.slug}`); slugs.add(t.slug); }
 
 const ORDER = 'AaBbCcÇçDdEeFfGgĞğHhIıİiJjKkLlMmNnOoÖöPpRrSsŞşTtUuÜüVvYyZz';
 const key = (s) => [...s].map((ch) => { const i = ORDER.indexOf(ch); return i < 0 ? 200 + ch.charCodeAt(0) : Math.floor(i / 2); });

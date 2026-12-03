@@ -89,12 +89,36 @@ export const allCodes = codeBrands.filter((x) => x.verified).flatMap((b) =>
 export const codeAnchor = (code, group) => (group ? group.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').slice(0, 14) + '-' : '') + code.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const all = [];
+const t2p = new Map(); // terim → kendi sayfası
 const byCat = {};
 const articleByKey = {};
 for (const c of cats) {
   c.path = c.external || `${KB_ROOT}${c.slug}/`;
   byCat[c.slug] = c;
-  if (c.glossary) { c.terms = glossary; c.count = glossary.length; continue; }
+  if (c.glossary) {
+    c.terms = glossary;
+    c.count = glossary.length;
+    // Kendi sayfası olan terimler (tanım + açıklama) makale gibi işlenir: arama dizinine ve ilgili bağlantılara girer.
+    c.items = glossary.filter((t) => t.slug).map((t) => ({
+      ...t,
+      cat: c.slug,
+      catName: c.name,
+      path: `${KB_ROOT}${c.slug}/${t.slug}/`,
+      title: t.title || `${t.term} nedir?`,
+      shortTitle: t.term,
+      description: t.desc,
+      updated: t.updated || CONTENT_UPDATED,
+      service: t.service || 'kombi-ariza-tespiti',
+      deep: t.link,
+    }));
+    for (const a of c.items) {
+      if (!a.desc || !a.body) throw new Error(`Sözlük sayfası eksik (desc/body): ${a.term}`);
+      t2p.set(a.term, a.path);
+      articleByKey[`${c.slug}/${a.slug}`] = a;
+      all.push(a);
+    }
+    continue;
+  }
   if (c.external) { c.count = codeBrands.length; c.items = []; continue; }
   for (const a of c.items) {
     a.cat = c.slug;

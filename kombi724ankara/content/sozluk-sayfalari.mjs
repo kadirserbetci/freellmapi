@@ -1,0 +1,1351 @@
+// Teknik sözlükte kendi sayfası olan terimler.
+// - Aynı adlı terim teknik-sozluk.mjs listesinde varsa onunla birleşir (kısa tanım oradan gelir).
+// - Yeni terimlerde `def` (bir-iki cümlelik kısa tanım) zorunludur.
+// - Bir parçanın veya makalenin kendi sayfası varsa o kavram için terim sayfası açılmaz; sözlük o sayfaya bağlanır.
+//   Böylece aynı soruya iki sayfa cevap vermez.
+// Alanlar: desc (meta açıklama), body (markdown), parts / faults (slug), related ('kategori/slug'), faq, safety.
+
+const T = (term, slug, o) => ({ term, slug, ...o });
+
+export const termPages = [
+  T('By-pass', 'by-pass', {
+    desc: 'Kombide by-pass nedir, ne işe yarar? Petek vanaları kapalıyken pompayı ve eşanjörü koruyan kısa devre hattının çalışması ve arızada görülen belirtiler.',
+    parts: ['sirkulasyon-pompasi', 'ana-esanjor', 'uc-yollu-vana'],
+    faults: ['kombi-pompa-sesi', 'kombi-asiri-isiniyor'],
+    related: ['kombi-nasil-calisir/sirkulasyon-sisteminin-gorevi', 'petek-ve-kalorifer-tesisati/termostatik-vana-nedir', 'teknik-sozluk/kavitasyon'],
+    body: `## Neden gerekir?
+
+Kombi çalışırken sirkülasyon pompası suyu ana eşanjörden geçirip peteklere gönderir. Evdeki petek vanalarının çoğu kapalıysa veya termostatik vanalar odalar ısındıkça kısılmışsa, suyun gidebileceği yol daralır. Su akmadığında:
+
+- eşanjördeki su kısa sürede aşırı ısınır, kombi sık sık söner;
+- pompa kapalı bir devreye karşı çalışır, ses yapar ve yıpranır.
+
+By-pass bu durum için açılan **kısa bir yan yoldur**. Gidiş ile dönüş arasındaki basınç farkı belirli bir değeri aşınca açılır ve suyun bir kısmını peteklere uğramadan doğrudan kombiye geri döndürür.
+
+## Kombide nerede bulunur?
+
+Duvar tipi kombilerin çoğunda by-pass, alt kısımdaki **hidrolik grubun** içinde, küçük bir yaylı valf olarak bulunur. Bazı tesisatlarda kollektör üzerinde ayrıca ayarlanabilir bir by-pass vanası da kullanılır. Yeri ve ayarı modele göre değişir.
+
+## Sorun olduğunda nasıl anlaşılır?
+
+- **By-pass takılı kalırsa (açık):** Suyun bir kısmı sürekli kısa devreden döner, uzaktaki petekler geç ısınır.
+- **By-pass çalışmazsa (kapalı):** Vanalar kısıldığında pompadan uğultu gelir, kombi aşırı ısınma nedeniyle kısa aralıklarla söner.
+
+Bu belirtiler hava, kirli tesisat veya pompa arızasıyla da görülebilir. Nedenin ayrımı servis kontrolüyle yapılır.
+
+## Kullanıcı olarak bilmeniz gerekenler
+
+Evdeki **bütün petek vanalarını aynı anda kapatmayın**; en az bir-iki peteği (genellikle banyo veya koridor) açık bırakmak by-pass'ın yükünü azaltır. Termostatik vana kullanılan evlerde bu peteğe termostatik başlık takılmaması önerilir.`,
+    faq: [['By-pass vanasını ben ayarlayabilir miyim?', 'Kombinin içindeki by-pass bir servis ayarıdır; kapak açılmadan ulaşılamaz. Kollektördeki harici by-pass vanası varsa ayarı da tesisatı bilen bir teknisyene bırakılmalıdır.']],
+  }),
+
+  T('Modülasyon', 'modulasyon', {
+    en: 'modulation',
+    desc: 'Kombide modülasyon nedir? Kombinin gücünü ihtiyaca göre kademesiz ayarlaması, modülasyon oranı, kısa döngüyle ilişkisi ve tasarrufa etkisi.',
+    parts: ['gaz-valfi', 'fan-motoru', 'elektronik-ana-kart'],
+    faults: ['kombi-kisa-araliklarla-calisiyor', 'kombi-fazla-gaz-yakiyor'],
+    related: ['kombi-nasil-calisir/kombi-sicakligi-nasil-kontrol-eder', 'enerji-verimliligi/kombi-kapasitesi-nasil-secilir', 'teknik-sozluk/histerezis'],
+    body: `## Açık-kapalı çalışmadan farkı
+
+Eski ısıtıcıların çoğu tek güçte çalışırdı: ya tam güçte yanar ya da söner. Modülasyonlu bir kombi ise brülöre giden **gaz miktarını ve hava miktarını** birlikte azaltıp artırarak gücünü ihtiyaca göre ayarlar. Ev soğukken yüksek güçte, ayar sıcaklığına yaklaşırken düşük güçte yanmaya devam eder.
+
+## Modülasyon oranı ne demek?
+
+Kombinin en yüksek gücünün en düşük gücüne oranıdır. Örneğin en düşük gücü 4 kW, en yüksek gücü 24 kW olan bir cihazın oranı 1:6'dır. Oran büyüdükçe kombi az ısı gereken günlerde sönmeden, küçük alevle çalışmaya devam edebilir. Değerler cihazın teknik föyünde yazar.
+
+## Neden önemlidir?
+
+- **Kısa döngüyü azaltır.** Isı ihtiyacı kombinin en düşük gücünün altına düşerse kombi yanıp söner. Bu durum parçaları yıpratır ve verimi düşürür.
+- **Yoğuşmayı kolaylaştırır.** Düşük güçte çalışan kombide dönüş suyu daha serin kalır; yoğuşmalı kombiler bu sayede daha verimli çalışır.
+- **Konforu artırır.** Petek sıcaklığı daha dengeli olur, sıcak su sıcaklığı daha az dalgalanır.
+
+## Uygulamada dikkat edilenler
+
+Gereğinden büyük kapasiteli bir kombi, ne kadar iyi modülasyon yaparsa yapsın, ılık günlerde en düşük gücünde bile fazla gelir. Bu yüzden kapasite seçimi ve servis menüsündeki **ısıtma gücü sınırı** ayarı birlikte değerlendirilir. Gaz valfi ve fan ayarları kombinin kılavuzuna göre yalnızca servis tarafından yapılır.`,
+  }),
+
+  T('Histerezis', 'histerezis', {
+    desc: 'Kombide histerezis nedir? Kombinin söndükten sonra yeniden yanmak için beklediği sıcaklık aralığı, sık yanıp sönmeyle ilişkisi ve termostat ayarı.',
+    faults: ['kombi-kisa-araliklarla-calisiyor', 'kombi-calisip-duruyor'],
+    related: ['kombi-nasil-calisir/kombi-sicakligi-nasil-kontrol-eder', 'kombi-kullanimi/oda-termostati-nasil-kullanilir', 'teknik-sozluk/modulasyon'],
+    body: `## Basit bir örnek
+
+Kalorifer suyu sıcaklığını 60 °C'ye ayarladınız. Kombi suyu 60 °C'nin biraz üstüne ısıtınca brülörü söndürür. Su soğumaya başlar. Kombi suyun **60 °C'ye düşmesini değil**, örneğin 55 °C'ye inmesini bekleyip yeniden yanar. Aradaki bu bilinçli fark histerezistir.
+
+## Neden gerekir?
+
+Histerezis olmasaydı kombi ayar sıcaklığının etrafında saniyeler içinde yanıp sönerdi. Her ateşlemede:
+
+- ön havalandırma ve ateşleme adımları tekrar edilir;
+- elektrotlar, gaz valfi ve röleler bir çevrim daha yıpranır;
+- yanmanın en verimsiz anı olan başlangıç sık yaşanır.
+
+## Nerelerde karşınıza çıkar?
+
+- **Kombinin kendi su sıcaklığı kontrolü:** Aralık kartın yazılımında tanımlıdır; bazı modellerde servis menüsünden ayarlanır.
+- **Açık-kapalı oda termostatları:** Termostat oda sıcaklığı ayarın biraz altına inince kombiyi çalıştırır, biraz üstüne çıkınca durdurur. Bu fark çoğu cihazda 0,2–0,5 °C civarındadır ve bazılarında menüden değiştirilebilir.
+- **Bekleme süresi (anti-cycling):** Pek çok kombi söndükten sonra kısa bir süre yeniden yanmaz. Bu süre de aynı amaca hizmet eder.
+
+## Kullanıcı için anlamı
+
+Kombinin birkaç dakikada bir yanıp sönmesi her zaman arıza değildir; ama sık tekrarlanıyorsa kapasite, pompa hızı, histerezis veya bekleme süresi ayarlarının kontrol edilmesi gerekir. Bu ayarlar servis menüsündedir.`,
+  }),
+
+  T('Kavitasyon', 'kavitasyon', {
+    en: 'cavitation',
+    desc: 'Kombi pompasında kavitasyon nedir? Düşük basınçta oluşan buhar kabarcıklarının çıkardığı ses, pompaya zararı ve önlemek için yapılması gerekenler.',
+    parts: ['sirkulasyon-pompasi', 'manometre', 'genlesme-tanki'],
+    faults: ['kombi-pompa-sesi', 'kombi-ses-yapiyor', 'kombi-dusuk-basincta-calismiyor'],
+    related: ['petek-ve-kalorifer-tesisati/tesisattaki-su-basinci-neden-onemlidir', 'kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali', 'teknik-sozluk/by-pass'],
+    body: `## Nasıl oluşur?
+
+Suyun kaynama sıcaklığı basınca bağlıdır: basınç düştükçe su daha düşük sıcaklıkta buharlaşır. Sirkülasyon pompasının çarkı dönerken emiş tarafında yerel olarak basınç düşer. Tesisat basıncı zaten düşükse ve su sıcaksa, bu noktada **küçük buhar kabarcıkları** oluşur. Kabarcıklar basıncın yüksek olduğu bölgeye geçince aniden söner (çöker).
+
+## Belirtileri
+
+- Pompadan veya kombinin altından **çakıl taşı dökülüyormuş gibi** bir hışırtı ya da tıkırtı;
+- Su çok ısındığında artan, basınç yükseltilince azalan ses;
+- Uzun vadede pompa çarkında oyuklar ve aşınma.
+
+Benzer sesler tesisattaki havadan da gelebilir. Fark, kavitasyonun özellikle **sıcak suda ve düşük basınçta** belirginleşmesidir.
+
+## Neden zararlıdır?
+
+Kabarcıkların çökmesi metal yüzeyde küçük darbeler oluşturur. Zamanla çark aşınır, pompa verimi düşer ve petekler geç ısınır. Ayrıca kabarcıklar eşanjörde ısı aktarımını bozabilir.
+
+## Önlemek için
+
+1. Soğuk tesisatta basıncın kılavuzdaki aralıkta (çoğu kombide 1–1,5 bar) olduğunu düzenli kontrol edin.
+2. Basınç sık düşüyorsa yalnızca su eklemekle yetinmeyin; kaçak veya genleşme tankı sorunu aranmalıdır.
+3. Tesisatın havası alınmış olmalıdır.
+4. Kazan suyu sıcaklığını gereğinden yüksek tutmayın.
+
+Pompa hızı ve tank ön basıncı ayarları servis işidir.`,
+  }),
+
+  T('Çamur (magnetit)', 'camur-magnetit', {
+    en: 'magnetite sludge',
+    desc: 'Kalorifer tesisatında çamur (magnetit) nedir, nasıl oluşur? Peteklerde soğuk bölge, pompa ve eşanjöre etkisi, temizlik ve koruma yolları.',
+    parts: ['tesisat-filtresi', 'sirkulasyon-pompasi', 'ana-esanjor', 'plakali-esanjor'],
+    faults: ['kombi-peteklerin-tamamini-isitmiyor', 'kombi-gec-isitiyor', 'kombi-pompa-sesi'],
+    related: ['petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir', 'petek-ve-kalorifer-tesisati/petek-temizligi-nedir', 'petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir', 'teknik-sozluk/inhibitor'],
+    body: `## Nereden gelir?
+
+Peteklerin ve çelik boruların iç yüzeyi, tesisat suyundaki oksijenle yavaş yavaş paslanır. Kapalı bir kalorifer devresinde bu pas zamanla **siyah, ince taneli ve mıknatısa yapışan** bir çamura dönüşür: magnetit (demir oksit). Tesisata sık su eklenmesi (her seferinde yeni oksijen girer), kaçaklar ve eski boru tipleri çamur oluşumunu hızlandırır.
+
+## Nerede birikir?
+
+- **Peteklerin alt kısmında:** Akış yavaş olduğu için çamur dibe çöker. Petek üstten sıcak, alttan soğuk kalır.
+- **Pompanın içinde:** Mıknatıslı rotora tutunur; pompa zorlanır, ses yapabilir veya sıkışabilir.
+- **Eşanjörlerde ve dar kanallarda:** Isı aktarımı azalır, akış daralır; aşırı ısınma ve sıcak su dalgalanması görülebilir.
+
+## Nasıl anlaşılır?
+
+Peteğin havası alınırken veya tesisattan su boşaltılırken **siyah renkli su** gelmesi çamurun en açık işaretidir. Alttan soğuk petekler ve zamanla uzayan ısınma süresi de yaygın belirtilerdir.
+
+## Ne yapılır?
+
+1. **Temizlik:** Petek ve tesisat temizliğiyle biriken çamur dışarı atılır.
+2. **Filtre:** Dönüş hattına takılan manyetik tesisat filtresi dolaşan çamuru yakalar; periyodik olarak temizlenir.
+3. **Koruma:** Temizlikten sonra tesisat suyuna uygun inhibitör eklenmesi yeni korozyonu yavaşlatır.
+4. **Kaçakların giderilmesi:** Sürekli su eklenen tesisatta çamur sorunu geri döner.`,
+  }),
+
+  T('İnhibitör', 'inhibitor', {
+    en: 'inhibitor',
+    desc: 'Kalorifer tesisatında inhibitör nedir, ne işe yarar? Korozyon ve kireç önleyici kimyasalın kullanımı, ne zaman eklendiği ve dikkat edilecekler.',
+    parts: ['ana-esanjor', 'tesisat-filtresi'],
+    related: ['petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir', 'petek-ve-kalorifer-tesisati/petek-temizligi-nedir', 'teknik-sozluk/camur-magnetit'],
+    body: `## Ne işe yarar?
+
+Kalorifer tesisatında çelik petekler, bakır borular, pirinç rakorlar ve kombinin eşanjörü aynı suyun içindedir. Farklı metaller ve suyun içindeki oksijen zamanla **korozyon** (paslanma) ve çamur oluşturur. İnhibitör, tesisat suyuna eklenen ve metal yüzeylerde ince bir koruyucu tabaka oluşturarak bu süreci yavaşlatan kimyasal bir katkıdır. Bazı ürünler kireç ve bakteri oluşumuna karşı da koruma sağlar.
+
+## Ne zaman eklenir?
+
+- Yeni tesisat ilk kez doldurulduğunda;
+- **Petek veya tesisat temizliğinden sonra**, temiz su ile doldurulurken;
+- Tesisatın büyük kısmı boşaltılıp yeniden doldurulduğunda;
+- Üreticinin önerdiği aralıklarla konsantrasyon kontrolünden sonra.
+
+## Dikkat edilecekler
+
+- **Kombi üreticisinin onayladığı veya uygun bulduğu** ürün tercih edilmelidir. Özellikle alüminyum eşanjörlü yoğuşmalı kombilerde her kimyasal uygun değildir.
+- Miktar tesisattaki toplam su hacmine göre hesaplanır; fazlası da azı da istenmez.
+- Farklı markaların ürünleri karıştırılmamalıdır.
+- İnhibitör, sızan bir tesisatın yerine geçmez. Sık su eklenen tesisatta katkı da seyrelir.
+
+## Kullanıcı için özet
+
+İnhibitör bir "tamir" ürünü değil, **koruma** ürünüdür. Temiz bir tesisatı uzun süre temiz tutmaya yardımcı olur; birikmiş çamuru tek başına gidermez. Uygulaması, tesisatın boşaltma ve doldurma işlemiyle birlikte teknisyen tarafından yapılır.`,
+  }),
+
+  T('Balans ayarı', 'balans-ayari', {
+    en: 'hydraulic balancing',
+    desc: 'Kalorifer tesisatında balans ayarı (hidrolik dengeleme) nedir? Bazı peteklerin geç ısınmasının nedeni, ayarın mantığı ve kimin yapması gerektiği.',
+    faults: ['kombi-peteklerin-tamamini-isitmiyor', 'kombi-gec-isitiyor'],
+    related: ['petek-ve-kalorifer-tesisati/petek-neden-yarim-isinir', 'petek-ve-kalorifer-tesisati/petek-vanalari-nasil-calisir', 'petek-ve-kalorifer-tesisati/peteklerin-verimli-calismasi', 'teknik-sozluk/kolektor'],
+    body: `## Sorun: su kolay yolu seçer
+
+Kombiden çıkan sıcak su, peteklere giden boruların içinde **en az dirençle karşılaştığı yoldan** akar. Kombiye yakın ve borusu kısa olan petekler fazla su alır, çabuk ısınır. Uzaktaki odaların petekleri ise az su alır; ılık kalır veya çok geç ısınır. Sonuç: bir oda bunaltıcı sıcakken diğeri üşür ve kombi gereğinden uzun çalışır.
+
+## Balans ayarı ne yapar?
+
+Her peteğin genellikle **dönüş tarafındaki** ayar vanası (rekor ya da balans vanası) kısılarak yakındaki peteklerin fazla su alması engellenir. Böylece su, uzaktaki peteklere de yeterli miktarda ulaşır. Amaç bütün peteklerin gidiş ve dönüş sıcaklıkları arasındaki farkın birbirine yakın olmasıdır.
+
+## Nasıl yapılır?
+
+1. Önce tesisatın havası alınır, basınç ve pompa ayarı kontrol edilir; kirli tesisatta önce temizlik yapılır.
+2. Bütün petekler tam açık konuma getirilir, sistem ısıtılır.
+3. Kombiye en yakın petekten başlanarak dönüş vanaları kademeli kısılır.
+4. Peteklerin sıcaklıkları temaslı termometre ile ölçülür; en uzak petek yeterince ısınana kadar ayar tekrarlanır.
+
+Ön ayarlı termostatik vanalarda ayar, vananın gövdesindeki rakamlı halka ile yapılır.
+
+## Kullanıcı için not
+
+Dönüş vanalarını ezbere kısmak sorunu çözmek yerine yer değiştirebilir. Bir odanın hiç ısınmaması çoğu zaman balansla değil **hava, çamur veya kapalı vana** ile ilgilidir. Bu nedenler önce elenmelidir.`,
+  }),
+
+  T('Gizli ısı', 'gizli-isi', {
+    en: 'latent heat',
+    desc: 'Gizli ısı nedir, yoğuşmalı kombiler bunu nasıl kullanır? Baca gazındaki su buharı, çiy noktası ve dönüş suyu sıcaklığının verime etkisi.',
+    parts: ['ana-esanjor', 'kondens-sifonu', 'yogusma-gideri'],
+    related: ['kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi', 'enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir', 'kombi-kullanimi/yogusmali-kombi-nasil-kullanilir', 'teknik-sozluk/cig-noktasi'],
+    body: `## Gizli ısı ile hissedilen ısı
+
+Bir maddeyi ısıttığınızda sıcaklığı yükselir; bu **hissedilen ısıdır**. Su ise kaynarken bir süre sıcaklığı değişmeden enerji alır ve buhara dönüşür. Buhar yeniden suya dönüşürken (yoğuşurken) bu enerjiyi geri verir. Sıcaklık değişmeden alınıp verilen bu enerjiye **gizli ısı** denir.
+
+## Kombiyle ne ilgisi var?
+
+Doğal gaz yandığında su buharı da oluşur. Klasik (konvansiyonel) kombide bu buhar bacadan sıcak gaz halinde dışarı atılır; buharın taşıdığı gizli ısı kaybolur.
+
+Yoğuşmalı kombinin eşanjörü, baca gazını **çiy noktasının altına kadar** soğutacak şekilde tasarlanmıştır. Buhar eşanjör yüzeyinde suya dönüşür ve gizli ısısını kalorifer suyuna bırakır. Yoğuşan su (kondens) sifon ve gider hattıyla atılır.
+
+## Bu ısıyı geri kazanmanın koşulu
+
+Gizli ısı ancak eşanjöre dönen su yeterince serinse geri kazanılır. Doğal gaz baca gazında bu sınır yaklaşık **55 °C dönüş suyu sıcaklığıdır**. Dönüş suyu bunun üzerinde kalırsa yoğuşmalı kombi de büyük ölçüde klasik kombi gibi çalışır.
+
+Pratikte bu şu demektir:
+
+- Kalorifer suyu sıcaklığını gereğinden yüksek tutmamak,
+- Oda termostatı ve dış hava sensörü gibi düşük sıcaklıkta uzun süre çalışmayı sağlayan kontrolleri kullanmak,
+- Peteklerin temiz ve dengeli olması.
+
+## Yüzde 100'ü aşan verim nereden gelir?
+
+Bazı kataloglarda yoğuşmalı kombiler için %100'ün üzerinde verim yazar. Bu, verimin gizli ısıyı hesaba katmayan **alt ısıl değere** göre hesaplanmasından kaynaklanır. Enerji yoktan var olmaz; gizli ısı hesaba katılınca verim %100'ün altındadır.`,
+  }),
+
+  T('Hermetik kombi', 'hermetik-kombi', {
+    en: 'room-sealed boiler',
+    desc: 'Hermetik kombi nedir? Kapalı yanma odası, koaksiyel baca, bacalı kombiden farkı ve hermetik kombide dikkat edilmesi gereken güvenlik noktaları.',
+    parts: ['baca-sistemi', 'fan-motoru', 'hava-prosestati'],
+    related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'kombi-nasil-calisir/kombinin-baca-ve-atik-gaz-sistemi', 'kombi-nasil-calisir/konvansiyonel-ve-yogusmali-kombi-farklari', 'teknik-sozluk/bacali-kombi'],
+    body: `## Hermetik ne demek?
+
+"Hermetik" sözcüğü sızdırmaz, kapalı anlamına gelir. Hermetik kombide yanma odası kapalı bir kutunun içindedir ve **odanın havasıyla bağlantısı yoktur**:
+
+- Yanma için gereken hava dışarıdan, iç içe geçmiş (koaksiyel) bacanın dış halkasından alınır.
+- Atık gaz, bacanın iç borusundan bir fan yardımıyla dışarı atılır.
+
+## Bacalı (atmosferik) kombiden farkı
+
+Bacalı kombiler yanma havasını kurulu oldukları odadan alır ve atık gazı doğal çekişle bina bacasına verir. Bu yüzden kurulu oldukları yerin havalandırması ve bacanın çekişi hayati önem taşır. Hermetik kombide oda havası yanmaya karışmadığı için mutfak, banyo ya da kapalı balkon gibi yerlere kurulum daha esnektir. Günümüzde satılan duvar tipi kombilerin büyük çoğunluğu hermetiktir; yoğuşmalı kombilerin tamamı kapalı yanma odalıdır.
+
+## Güvenliği sağlayan parçalar
+
+- **Fan:** Atık gazın dışarı atılmasını sağlar.
+- **Hava prosestatı veya fan devri denetimi:** Fan yeterli akışı sağlamazsa ateşlemeye izin vermez.
+- **Contalar ve yanma odası kapağı:** Kapalı yapının korunmasını sağlar.
+- **Baca bağlantısı:** Bağlantı yerlerinin sızdırmaz ve baca ucunun açık olması gerekir.
+
+## Dikkat edilecekler
+
+- Baca ucunun önü kapatılmamalı, balkon kapatılırken baca ucu içeride kalmamalıdır.
+- Baca boru uzunluğu ve dirsek sayısı kılavuzdaki sınırları aşmamalıdır.
+- Bakımda yanma odası contaları ve baca bağlantıları kontrol edilir.
+
+Hermetik olması, kombinin hiç zararlı gaz çıkarmayacağı anlamına gelmez; bacadaki bir ayrılma veya bozuk conta gazın içeri sızmasına yol açabilir. Gazlı cihaz bulunan evde CO dedektörü kullanmak bu yüzden önerilir.`,
+    safety: true,
+  }),
+
+  T('Karbonmonoksit (CO)', 'karbonmonoksit', {
+    en: 'carbon monoxide',
+    desc: 'Karbonmonoksit (CO) nedir, kombiden nasıl kaynaklanabilir? Zehirlenme belirtileri, CO dedektörü, risk oluşturan durumlar ve acil durumda yapılacaklar.',
+    parts: ['baca-sistemi', 'bruler', 'fan-motoru'],
+    related: ['kombi-bakimi/baca-gazi-analizi-nedir', 'kombi-nasil-calisir/kombinin-baca-ve-atik-gaz-sistemi', 'kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'teknik-sozluk/co-dedektoru'],
+    body: `## Neden tehlikelidir?
+
+Karbonmonoksit **renksiz, kokusuz ve tatsız** bir gazdır. Solunduğunda kandaki hemoglobine oksijenden çok daha kolay bağlanır ve vücudun oksijen almasını engeller. Kokusu olmadığı için fark edilmeden birikebilir. Doğal gaza katılan koku maddesi yalnızca **gaz kaçağını** fark ettirir; yanma sonucu oluşan CO'yu fark ettirmez.
+
+## Kombiden nasıl kaynaklanabilir?
+
+CO, yakıtın yeterli oksijenle yanmadığı **eksik yanma** durumunda oluşur. Kombilerde başlıca riskler:
+
+- Bacanın tıkanması, ayrılması veya baca ucunun kapatılması;
+- Bacalı (atmosferik) cihazlarda odanın yetersiz havalandırılması, çekişin bozulması;
+- Brülör veya eşanjörün aşırı kirlenmesi, yanlış gaz ayarı;
+- Yanma odası contalarının bozulması.
+
+## Zehirlenme belirtileri
+
+Baş ağrısı, baş dönmesi, bulantı, halsizlik ve uyku hali. Belirtilerin **evden çıkınca azalması** ve evde birden fazla kişide aynı anda görülmesi önemli bir uyarıdır.
+
+## Ne yapmalı?
+
+1. Belirti varsa veya CO alarmı çalarsa kapı ve pencereleri açın, cihazı kapatın ve ortamdan çıkın.
+2. Belirtisi olan kişiler için **112 Acil Çağrı** aranmalıdır.
+3. Kombi, bacası kontrol edilip sorun giderilmeden yeniden çalıştırılmamalıdır.
+
+## Önlem
+
+- Yıllık bakımda **baca gazı analizi** yapılması,
+- Baca bağlantısı ve baca ucunun kontrolü,
+- Kombinin bulunduğu evde standartlara uygun bir **CO dedektörü** kullanılması.`,
+    safety: true,
+  }),
+
+  T('Ön basınç', 'on-basinc', {
+    en: 'pre-charge pressure',
+    desc: 'Genleşme tankında ön basınç nedir, kaç bar olmalı? Ön basıncın düşmesi, basıncın sürekli inip çıkması ve emniyet ventilinden su atmasıyla ilişkisi.',
+    parts: ['genlesme-tanki', 'emniyet-ventili', 'manometre'],
+    faults: ['kombi-basinc-yukseltiyor', 'kombi-yuksek-basinca-cikiyor', 'kombi-su-akitiyor'],
+    related: ['kombi-nasil-calisir/genlesme-sisteminin-calisma-prensibi', 'kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali', 'teknik-sozluk/membran'],
+    body: `## Tankın içi iki bölümdür
+
+Genleşme tankı esnek bir zarla (membran) ikiye ayrılır: bir tarafta tesisat suyu, diğer tarafta basınçlandırılmış hava veya azot bulunur. Su ısınıp genleştiğinde zar havayı sıkıştırır ve fazla hacim tankta karşılanır. Bu sayede tesisat basıncı kontrollü biçimde yükselir.
+
+**Ön basınç**, tankın su tarafı boşken hava tarafında bulunan basınçtır.
+
+## Kaç bar olmalı?
+
+Değer kombinin kılavuzunda yazar. Apartman dairesindeki duvar tipi kombilerin çoğunda fabrika ön basıncı **yaklaşık 0,75–1 bar** civarındadır. Ön basınç, tesisatın soğukken doldurulduğu basınçtan biraz düşük olacak şekilde seçilir. Yüksek katlı veya özel tesisatlarda farklı değer gerekebilir.
+
+## Ön basınç düşerse ne olur?
+
+Hava tarafı zamanla (ventilden, zardan) basınç kaybeder. Ön basınç azaldığında tank genleşmeyi karşılayamaz:
+
+- Kombi ısındıkça manometre hızla yükselir, soğuyunca belirgin düşer;
+- Basınç 3 bara yaklaşınca **emniyet ventili su atar**;
+- Atılan su yüzünden soğuk tesisatta basınç düşer, kullanıcı tekrar su ekler; döngü tekrarlanır.
+
+## Nasıl ölçülür ve ayarlanır?
+
+Ölçüm, tankın hava ventilinden ve **tankın su tarafı basınçsızken** yapılır; yani kombinin su tarafı boşaltılır veya basıncı sıfırlanır. Tesisat doluyken yapılan ölçüm yanıltıcıdır. Ayar pompa ve manometre ile servis tarafından yapılır. Zar delinmişse (ventilden su gelirse) tank değiştirilir.`,
+  }),
+
+  T('Son sirkülasyon', 'son-sirkulasyon', {
+    en: 'pump overrun',
+    desc: 'Kombide son sirkülasyon nedir? Brülör söndükten sonra pompanın çalışmaya devam etmesinin nedeni, süresi ve arıza sanılan normal davranışlar.',
+    parts: ['sirkulasyon-pompasi', 'ana-esanjor', 'limit-termostat'],
+    faults: ['kombi-pompa-sesi', 'kombi-asiri-isiniyor'],
+    related: ['kombi-nasil-calisir/pompanin-calisma-prensibi', 'kombi-nasil-calisir/kombinin-kalorifer-modunda-calismasi', 'teknik-sozluk/by-pass'],
+    body: `## Brülör söndü, pompa neden hâlâ çalışıyor?
+
+Kombi ayar sıcaklığına ulaşınca veya oda termostatı "yeter" dediğinde brülörü söndürür. Ancak ana eşanjörün metal gövdesi ve içindeki su o anda hâlâ çok sıcaktır. Pompa hemen dursaydı:
+
+- eşanjördeki su yerinde ısınmaya devam eder, sıcaklık kısa süreliğine yükselirdi;
+- aşırı ısı emniyeti (limit termostat) gereksiz yere devreye girebilirdi;
+- eşanjörde biriken ısı boşa giderdi.
+
+Bu yüzden kombiler brülör söndükten sonra pompayı **bir süre daha çalıştırır**. Bu süreye son sirkülasyon denir.
+
+## Ne kadar sürer?
+
+Süre, kombinin yazılımında tanımlıdır ve modele göre değişir; genellikle birkaç dakikadır. Bazı cihazlarda servis menüsünden ayarlanabilir. Sıcak su kullanımından sonra da kısa bir son sirkülasyon olabilir.
+
+## Normal olan davranışlar
+
+- Ekranda alev simgesi söndükten sonra kombinin bir süre daha **hafif bir uğultuyla** çalışması;
+- Musluk kapandıktan sonra kısa süre pompanın dönmesi;
+- Isıtma kapalıyken bile kombinin günde bir kez pompayı kısa süre çalıştırması. Bu ayrı bir işlevdir ve pompanın sıkışmasını önler.
+
+## Ne zaman servis gerekir?
+
+Pompa **hiç durmuyorsa**, son sirkülasyondan sonra da sürekli dönüyorsa veya brülör söner sönmez pompa da duruyor ve kombi aşırı ısınma hatası veriyorsa kart, sensör ya da pompa kontrol edilmelidir.`,
+  }),
+
+  T('Sahte alev', 'sahte-alev', {
+    en: 'false flame',
+    desc: 'Kombide sahte alev hatası nedir? Brülör kapalıyken alev sinyali algılanmasının nedenleri, kombinin neden kilitlendiği ve servisin kontrol ettiği noktalar.',
+    parts: ['iyonizasyon-elektrodu', 'alev-algilama-sistemi', 'elektronik-ana-kart', 'gaz-valfi'],
+    faults: ['kombi-reset-istiyor', 'kombi-hata-kodu-veriyor'],
+    related: ['kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'kombi-nasil-calisir/kombinin-alev-olusturma-sureci', 'teknik-sozluk/on-havalandirma'],
+    body: `## Kombi alevi nasıl "görür"?
+
+Kombilerin çoğu alevi bir iyonizasyon elektroduyla algılar. Alev, elektriği çok az da olsa iletir. Kart, elektrot ile brülör arasından geçen bu küçük akımı ölçerek alevin yanıp yanmadığını anlar.
+
+Güvenlik açısından iki durum kritiktir:
+
+1. **Alev olması gerekirken sinyal yoksa:** Gaz verilip alev oluşmamış olabilir. Kombi gazı keser.
+2. **Alev olmaması gerekirken sinyal varsa:** Buna sahte alev denir.
+
+## Sahte alev neden tehlikeli sayılır?
+
+Kombi her ateşlemeden önce "şu anda alev yok" durumunu doğrular. Brülör kapalıyken alev sinyali görülüyorsa kart, algılama devresine **güvenemez**: gerçek bir alev kaybını fark edemeyebilir. Bu nedenle kombi kendini kilitler ve çoğu modelde ekranda bir hata kodu gösterir.
+
+## Olası nedenler
+
+- İyonizasyon elektrodu veya kablosunda **nem, kurum ya da kaçak akım**;
+- Elektrotun gövdeye veya brülöre yakın durması, seramik izolatörün çatlaması;
+- Gaz valfinin tam kapanmaması nedeniyle brülörde küçük bir alevin kalması (seyrek ama ciddi);
+- Kartın algılama devresinde arıza;
+- Topraklama ve faz-nötr bağlantı sorunları.
+
+## Ne yapılmalı?
+
+Bir kez reset denenebilir. Hata kısa sürede tekrar ediyorsa reset tuşuna art arda basılmamalıdır. Elektrot, kablo, gaz valfi ve kart ölçümleri servis tarafından yapılır.`,
+    safety: true,
+  }),
+
+  T('Ön havalandırma', 'on-havalandirma', {
+    en: 'pre-purge',
+    desc: 'Kombide ön havalandırma nedir? Ateşlemeden önce fanın yanma odasını süpürmesi, kaç saniye sürdüğü ve bu aşamada kalan kombinin olası arızaları.',
+    parts: ['fan-motoru', 'hava-prosestati', 'baca-sistemi', 'elektronik-ana-kart'],
+    faults: ['kombi-atesleme-yapmiyor', 'kombi-devreye-girmiyor'],
+    related: ['kombi-nasil-calisir/kombinin-alev-olusturma-sureci', 'kombi-nasil-calisir/gaz-ve-hava-sisteminin-gorevi', 'teknik-sozluk/sahte-alev'],
+    body: `## Ateşleme sırasının ilk adımı
+
+Isı talebi geldiğinde kombi doğrudan gazı açmaz. Önce fan çalışır ve yanma odasındaki havayı bacadan dışarı atar. Bu birkaç saniyelik süreye ön havalandırma denir. Amaç, odada önceki çalışmadan kalmış olabilecek gazı uzaklaştırmak ve ateşleme anında **yalnızca temiz hava** bulunmasını sağlamaktır.
+
+## Kombi bu sırada neyi kontrol eder?
+
+- **Fanın gerçekten döndüğünü:** Hava prosestatı (fark basınç şalteri) veya fan devir sinyaliyle;
+- **Hava yolunun açık olduğunu:** Baca tıkalıysa veya hortum çıkmışsa prosestat kapanmaz;
+- **Alev sinyali olmadığını:** Sahte alev varsa ateşlemeye geçilmez.
+
+Bu koşullar sağlanmadan kombi ateşleme kıvılcımını başlatmaz ve gaz valfini açmaz.
+
+## Ön havalandırmada kalan kombi
+
+Fan sesi duyulduğu halde kombi ateşlemeye geçmiyor, bir süre sonra hata veriyorsa olası nedenler:
+
+- Hava prosestatı hortumunda su, kir veya çatlak;
+- Prosestatın kendisinin arızalı olması;
+- Baca ucunun kapalı, bacanın tıkalı veya hatalı monte edilmiş olması;
+- Fanın düşük devirde dönmesi;
+- Kartın fan sinyalini okuyamaması.
+
+Fan hiç çalışmıyorsa sorun fan motoru, kablosu veya kart tarafındadır.
+
+## Normal davranış
+
+Kombi her çalışmaya başlamadan önce kısa bir fan sesi duyulması ve alevin birkaç saniye sonra yanması normaldir. Bazı modellerde ateşleme denemesi başarısız olursa yeniden ön havalandırma yapılır.`,
+  }),
+
+  T('Kolektör', 'kolektor', {
+    en: 'manifold',
+    desc: 'Kalorifer tesisatında kolektör nedir? Peteklere su dağıtan kolektörlü sistemin çalışması, vana ve hava purjörleri, sık görülen sorunlar.',
+    faults: ['kombi-peteklerin-tamamini-isitmiyor'],
+    related: ['petek-ve-kalorifer-tesisati/kalorifer-tesisati-nasil-calisir', 'petek-ve-kalorifer-tesisati/petek-vanalari-nasil-calisir', 'teknik-sozluk/balans-ayari'],
+    body: `## Kolektörlü tesisat nasıl çalışır?
+
+Kolektör, kombiden gelen sıcak suyu birden fazla hatta paylaştıran **dağıtım borusu**dur. Kolektörlü tesisatta:
+
+- kombiden çıkan gidiş hattı kolektörün **gidiş** tarafına bağlanır;
+- her peteğe kolektörden ayrı bir gidiş borusu, petekten de kolektörün **dönüş** tarafına ayrı bir boru gider;
+- dönüş kolektöründe toplanan soğumuş su tek hatla kombiye döner.
+
+Borular genellikle şapın içinden geçen esnek borulardır. Kolektör çoğunlukla bir dolap içinde, koridor veya banyo duvarında bulunur.
+
+## Dallı (T bağlantılı) tesisattan farkı
+
+Eski tesisatlarda petekler ana boruya T parçalarla sırayla bağlanır. Kolektörlü sistemde her petek kendi hattına sahip olduğu için **ayrı ayrı kapatılabilir**, dengeleme daha kolay yapılır ve bir peteğin sökülmesi diğerlerini etkilemez.
+
+## Kolektörde neler bulunur?
+
+- Her hat için kapatma veya ayar vanaları;
+- Hava purjörleri (çoğu zaman uçlarda);
+- Bazı tesisatlarda doldurma-boşaltma muslukları ve termometreler;
+- Yerden ısıtmada debi göstergeli ayar vanaları.
+
+## Sık görülen sorunlar
+
+- **Bir petek hiç ısınmıyor:** Kolektördeki o hattın vanası kapalı veya hatta hava kalmış olabilir.
+- **Kolektör dolabında nem veya damlama:** Rakor ve vana bağlantılarında küçük kaçaklar zamanla tesisat basıncının düşmesine yol açar.
+- **Uzaktaki odalar geç ısınıyor:** Hatlar arasında dengeleme yapılmamış olabilir.`,
+  }),
+
+  T('Debi', 'debi', {
+    en: 'flow rate',
+    desc: 'Kombide debi nedir? Sıcak su debisi, kalorifer suyu debisi, litre/dakika ölçüsü, düşük debide kombinin sıcak su vermemesi ve sıcaklık dalgalanması.',
+    parts: ['debi-sensoru', 'akis-turbini', 'plakali-esanjor', 'su-akis-anahtari'],
+    faults: ['kombi-sicak-su-vermiyor', 'kombi-sicak-su-dalgali', 'kombi-sicak-suya-gecmiyor'],
+    related: ['kombi-nasil-calisir/kombinin-sicak-su-modunda-calismasi', 'kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir', 'teknik-sozluk/sicak-su-kapasitesi'],
+    body: `## Basit tanım
+
+Debi, bir borudan belirli sürede geçen su miktarıdır. Kombilerde genellikle **litre/dakika** ile ifade edilir. Bir kovayı musluktan doldurup süresini ölçerek evdeki musluk debisini kabaca hesaplayabilirsiniz: 10 litrelik kova 1 dakikada doluyorsa debi 10 litre/dakikadır.
+
+## Kombide debinin iki anlamı
+
+**1. Kullanım sıcak suyu debisi**
+
+Musluk açıldığında kombinin sıcak su moduna geçmesi için suyun belirli bir hızla akması gerekir. Akış türbini veya debi sensörü bu akışı algılar. Debi eşik değerin altındaysa (birçok cihazda yaklaşık 2 litre/dakika civarı, modele göre değişir) kombi devreye girmez veya brülör sönüp yanar.
+
+**2. Kalorifer suyu debisi**
+
+Pompanın kombi ile petekler arasında dolaştırdığı su miktarıdır. Debi yetersizse eşanjörde ısı birikir, kombi aşırı ısınır, petekler geç ısınır.
+
+## Düşük debinin yaygın nedenleri
+
+- Musluk perlatörü veya duş başlığında kireç;
+- Kombinin soğuk su girişindeki süzgecin tıkanması;
+- Plakalı eşanjörde kireç;
+- Şebeke basıncının düşük olması;
+- Kalorifer tarafında kirli tesisat, hava veya pompa sorunu.
+
+## Debi ile sıcaklık ilişkisi
+
+Kombinin gücü sabitken musluktan ne kadar çok su akarsa su o kadar az ısınır. Duşta sıcaklık düşüyorsa debiyi biraz azaltmak suyu ısıtır. Kombinin hangi debide kaç derece ısıtabileceği teknik föydeki sıcak su kapasitesi değerinde yazar.`,
+  }),
+
+  T('Bar', 'bar', {
+    desc: 'Bar nedir, kombi basıncında ne anlama gelir? Bar, mbar, psi ve metre su sütunu dönüşümleri, su basıncı ile gaz basıncı arasındaki fark.',
+    parts: ['manometre', 'su-basinc-sensoru', 'emniyet-ventili'],
+    related: ['kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali', 'kombi-kullanimi/kombide-basinc-nasil-okunur', 'petek-ve-kalorifer-tesisati/tesisattaki-su-basinci-neden-onemlidir', 'teknik-sozluk/on-basinc'],
+    body: `## Bir bar ne kadar?
+
+Bar bir basınç birimidir. 1 bar, deniz seviyesindeki hava basıncına çok yakındır. Kombilerde kullanılan birimlerle karşılaştırması:
+
+| Birim | 1 bar karşılığı |
+|---|---|
+| kilopaskal (kPa) | 100 kPa |
+| milibar (mbar) | 1000 mbar |
+| metre su sütunu (mSS) | yaklaşık 10,2 m |
+| psi | yaklaşık 14,5 psi |
+
+## Kombide hangi basınç bar ile gösterilir?
+
+Kombinin ön panelindeki manometre veya ekran, **kalorifer tesisatındaki su basıncını** bar cinsinden gösterir. Bu basınç sayesinde su, en üstteki peteğe kadar dolar ve pompa hava emmeden çalışır.
+
+- Çoğu kombi için soğuk tesisatta önerilen aralık **1–1,5 bar** civarıdır. Değer kılavuzda yazar.
+- Kombi ısındıkça su genleşir, basınç biraz yükselir; bu normaldir.
+- Yaklaşık **3 bar**da emniyet ventili su atar.
+
+Manometredeki "0" atmosfer basıncına göre ölçümdür. Yani manometre 0 gösteriyorsa tesisatta ek basınç yok demektir.
+
+## Gaz basıncı farklıdır
+
+Doğal gaz kombiye çok daha düşük basınçla gelir ve **milibar (mbar)** ile ölçülür. Konutlardaki gazlı cihazların giriş basıncı yaklaşık 21 mbar'dır, yani 0,021 bar. Gaz basıncı ölçümü ve ayarı yalnızca yetkin servis tarafından yapılır.
+
+## Pratik bilgi
+
+Su basıncı 1 bar artarsa su yaklaşık 10 metre daha yükseğe itilebilir. Bu yüzden müstakil iki katlı bir evde ya da kombinin en üst kattaki peteklerden çok aşağıda olduğu tesisatlarda daha yüksek basınç gerekebilir.`,
+  }),
+
+  T('Membran', 'membran', {
+    en: 'diaphragm',
+    desc: 'Kombide membran nedir? Genleşme tankı zarı, hava prosestatı ve gaz valfindeki membranlar, membran delinmesinin belirtileri ve sonuçları.',
+    parts: ['genlesme-tanki', 'hava-prosestati', 'gaz-valfi'],
+    faults: ['kombi-basinc-yukseltiyor', 'kombi-su-akitiyor'],
+    related: ['kombi-nasil-calisir/genlesme-sisteminin-calisma-prensibi', 'teknik-sozluk/on-basinc'],
+    body: `## Esnek bir ayırıcı
+
+Membran, iki bölümü birbirinden ayıran **esnek bir zardır**. Genellikle kauçuk veya benzeri elastik bir malzemeden yapılır. Bir taraftaki basınç değiştiğinde zar esneyerek hareket eder ve bu hareket bir işe dönüştürülür: hacim karşılamak, bir kontağı kapatmak veya bir vanayı açmak gibi.
+
+## Kombide membran nerelerde bulunur?
+
+**Genleşme tankı**
+
+En bilinen membran buradadır. Zar, tesisat suyunu tankın hava tarafından ayırır. Su ısınıp genleşince zar havayı sıkıştırır; su soğuyunca hava zarı geri iter.
+
+**Hava prosestatı**
+
+Fanın oluşturduğu basınç farkı, prosestatın içindeki küçük bir membranı iter ve bir elektrik kontağını kapatır. Kombi bu sinyalle fanın yeterli hava akışı sağladığını anlar.
+
+**Gaz valfi ve bazı hidrolik parçalar**
+
+Gaz valflerinin içinde basınç ayarına yardımcı olan membranlar bulunur. Bazı eski tip kombilerde sıcak su akışını algılayan su vanası da membranlıdır.
+
+## Membran delinirse
+
+- **Genleşme tankında:** Tankın hava ventilinden su gelir, tank su ile dolar ve genleşmeyi karşılayamaz. Isınınca basınç hızla yükselir ve emniyet ventili su atar.
+- **Hava prosestatında:** Kontak kapanmaz, kombi ateşlemeye geçmez ve hata verir.
+- **Gaz valfinde:** Gaz ayarı bozulabilir. Bu bir güvenlik konusudur; valf onarılmaz, değiştirilir.
+
+Membranlar yaşla ve yüksek sıcaklıkla sertleşir. Bakımda tank ön basıncı ve prosestat çalışması kontrol edilir.`,
+  }),
+
+  T('Ön karışımlı brülör', 'premix-brulor', {
+    en: 'premix burner',
+    title: 'Ön karışımlı (premix) brülör nedir?',
+    desc: 'Premix (ön karışımlı) brülör nedir? Gaz ile havanın brülörden önce karıştırılması, atmosferik brülörden farkları, yoğuşmalı kombilerdeki yeri.',
+    parts: ['bruler', 'fan-motoru', 'gaz-valfi', 'ana-esanjor'],
+    related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'kombi-nasil-calisir/gaz-ve-hava-sisteminin-gorevi', 'kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi', 'teknik-sozluk/modulasyon'],
+    body: `## İki tip brülör
+
+**Atmosferik (kısmi ön karışımlı) brülör:** Klasik kombilerde kullanılır. Gaz, enjektörlerden yüksek hızla çıkarken çevresindeki havanın bir kısmını kendisiyle birlikte çeker. Yanma için gereken havanın geri kalanı alevin çevresinden alınır. Brülör yan yana dizilmiş paslanmaz çelik çubuklar şeklindedir ve alevler mavi, sivri dillerdir.
+
+**Ön karışımlı (premix) brülör:** Yoğuşmalı kombilerde kullanılır. Gaz ile hava, bir fan yardımıyla **brülöre girmeden önce** belirli bir oranda karıştırılır. Karışım, genellikle silindir veya düz plaka şeklindeki gözenekli bir yüzeyden çıkarak yanar. Alev kısa ve yüzeye yakındır.
+
+## Premix brülörün avantajları
+
+- **Hassas oran:** Gaz-hava oranı fan hızına göre ayarlandığı için temiz ve tam bir yanma sağlanır.
+- **Geniş modülasyon:** Kombi düşük güçte de dengeli yanabilir.
+- **Düşük emisyon:** Alev sıcaklığı kontrollü olduğu için NOx ve CO emisyonu düşüktür.
+- **Kompakt yapı:** Yoğuşmalı eşanjörle birlikte küçük bir yanma odası oluşturur.
+
+## Dikkat isteyen yanları
+
+- Gaz-hava oranı hassastır. Ayar **baca gazı analizi** ile yapılır ve kılavuzdaki değerlere uyulur.
+- Brülör yüzeyindeki gözenekler kirlenmeye ve hasara duyarlıdır; temizliği özen ister.
+- Brülör contaları ve yalıtım plakası bakımda kontrol edilir; hasarlı conta sızıntıya yol açabilir.
+
+Brülör sökme, temizleme ve gaz ayarı kullanıcı tarafından yapılmaz.`,
+    safety: true,
+  }),
+
+  T('Çiy noktası', 'cig-noktasi', {
+    en: 'dew point',
+    def: 'Baca gazındaki su buharının yoğuşmaya başladığı sıcaklık. Doğal gaz baca gazında yaklaşık 55–57 °C’dir.',
+    desc: 'Çiy noktası nedir, yoğuşmalı kombi için neden önemlidir? Baca gazının yoğuşma sıcaklığı, dönüş suyu sıcaklığı ve verim ilişkisi.',
+    link: '/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi/',
+    parts: ['ana-esanjor', 'kondens-sifonu'],
+    related: ['enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir', 'kombi-kullanimi/yogusmali-kombi-nasil-kullanilir', 'teknik-sozluk/gizli-isi', 'teknik-sozluk/delta-t'],
+    body: `## Günlük hayattan örnek
+
+Soğuk bir bardağın dışında su damlacıkları oluşur. Bardağın yüzeyi, havadaki nemin yoğuşacağı sıcaklığın altına inmiştir. Bu sınır sıcaklığa çiy noktası denir.
+
+## Baca gazında çiy noktası
+
+Doğal gaz yandığında oluşan baca gazı bol miktarda su buharı içerir. Normal yanma koşullarında bu buhar yaklaşık **55–57 °C**'nin altına soğutulduğunda yoğuşmaya başlar. Kesin değer, yanmadaki hava fazlalığına bağlıdır: hava fazlalığı arttıkça çiy noktası biraz düşer.
+
+## Yoğuşmalı kombi için anlamı
+
+Yoğuşmalı kombi, buharın gizli ısısını geri kazanmak için baca gazını eşanjörde çiy noktasının altına kadar soğutmak ister. Baca gazını soğutan şey, eşanjöre **dönen kalorifer suyudur**. Bu yüzden:
+
+- Dönüş suyu çiy noktasının altındaysa buhar yoğuşur, kombi yüksek verimle çalışır.
+- Dönüş suyu bu değerin üstündeyse yoğuşma azalır veya durur, kazanç kaybolur.
+
+Kombinin "gidiş" sıcaklığını 50–60 °C civarında tutmak, gidiş-dönüş farkının makul olması ve petekleri temiz tutmak dönüş suyunu düşük tutmaya yardım eder. Soğuk günlerde daha yüksek sıcaklık gerekebilir; amaç gereksiz yüksek ayar yapmamaktır.
+
+## Klasik kombilerde neden istenmez?
+
+Konvansiyonel kombilerin eşanjörü ve bacası yoğuşma suyuna dayanacak şekilde yapılmamıştır. Baca gazı asidik olduğu için bu cihazlarda yoğuşma korozyona yol açar. Bu nedenle klasik kombilerde dönüş suyunun çok düşük kalması istenmez.`,
+  }),
+
+  T('Bacalı kombi', 'bacali-kombi', {
+    en: 'open-flued boiler',
+    def: 'Yanma havasını kurulu olduğu odadan alan ve atık gazı doğal çekişle bina bacasına veren açık yanma odalı (atmosferik) kombi.',
+    desc: 'Bacalı (atmosferik) kombi nedir? Hermetik kombiden farkı, havalandırma ve baca çekişi şartları, bacalı cihazlarda karbonmonoksit riski.',
+    link: '/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/kombinin-baca-ve-atik-gaz-sistemi/',
+    parts: ['baca-sistemi', 'bruler'],
+    related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'teknik-sozluk/hermetik-kombi', 'teknik-sozluk/karbonmonoksit', 'teknik-sozluk/co-dedektoru'],
+    body: `## Çalışma şekli
+
+Bacalı kombide yanma odası açıktır. Brülör, yanma için gereken havayı **kombinin bulunduğu odadan** alır. Yanma sonrası oluşan sıcak gazlar, sıcak havanın yükselmesiyle oluşan doğal çekişle kombinin üstündeki baca başlığından bina bacasına gider. Cihazda genellikle fan bulunmaz.
+
+## Neden özel şartlar gerekir?
+
+Bacalı bir cihazın güvenli çalışması, iki şeye bağlıdır:
+
+1. **Odaya yeterli taze hava girmesi.** Kapı ve pencereler sıkı kapalıysa, havalandırma menfezleri tıkanmışsa yanma için hava yetmez, eksik yanma ve karbonmonoksit oluşabilir.
+2. **Bacanın iyi çekmesi.** Tıkalı, yetersiz kesitli veya başka cihazlarla paylaşılan baca, gazların geri dönmesine yol açabilir.
+
+Bacalı cihazlarda baca gazı geri tepmesini algılayan bir **baca sensörü (baca termostatı)** bulunur; gaz geri gelirse cihazı kapatır. Bu parçanın devre dışı bırakılması hayati risk oluşturur.
+
+## Hermetik kombiden farkı
+
+| | Bacalı (atmosferik) | Hermetik |
+|---|---|---|
+| Yanma havası | Odadan | Dışarıdan, baca boru üzerinden |
+| Atık gaz | Doğal çekişle bina bacasına | Fanla koaksiyel bacadan |
+| Kurulum yeri | Havalandırması uygun, yaşam alanından ayrılmış yer | Daha esnek |
+
+## Dikkat edilecekler
+
+- Kombinin bulunduğu yerdeki havalandırma menfezleri kapatılmamalıdır.
+- Aynı ortamda güçlü aspiratör çalıştırmak çekişi ters çevirebilir.
+- Baca ve baca bağlantısı düzenli kontrol edilmeli, evde CO dedektörü bulunmalıdır.
+- Eski bacalı cihazların değişimi gündeme geldiğinde, gaz dağıtım şirketinin kuralları ve proje gereklilikleri dikkate alınır.`,
+    safety: true,
+  }),
+
+  T('CO dedektörü', 'co-dedektoru', {
+    en: 'carbon monoxide alarm',
+    def: 'Ortamdaki karbonmonoksit gazını ölçen ve tehlikeli seviyede sesli alarm veren cihaz. Gaz kaçak dedektöründen farklıdır.',
+    desc: 'CO dedektörü nedir, nereye takılır? Karbonmonoksit alarmı ile doğal gaz alarmının farkı, yerleşim, test ve kullanım ömrü hakkında bilmeniz gerekenler.',
+    related: ['kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'kombi-bakimi/baca-gazi-analizi-nedir', 'teknik-sozluk/karbonmonoksit', 'teknik-sozluk/bacali-kombi'],
+    body: `## İki farklı alarm
+
+| | CO dedektörü | Doğal gaz (metan) dedektörü |
+|---|---|---|
+| Neyi algılar? | Yanmadan çıkan karbonmonoksiti | Kaçan doğal gazı |
+| Neden önemli? | CO kokusuzdur, fark edilmez | Kokulu olsa da uyurken fark edilmeyebilir |
+| Tipik yer | Cihazın bulunduğu oda ve yatak odaları | Doğal gaz havadan hafif olduğu için tavana yakın |
+
+Biri diğerinin yerini tutmaz. Kombi ve ocak gibi gazlı cihaz bulunan evlerde ikisi birlikte kullanılabilir.
+
+## Nereye takılır?
+
+Yerleşim, cihazın kendi kılavuzuna göre yapılmalıdır. Genel olarak:
+
+- Gazlı cihazın bulunduğu odada, cihazdan **bir-üç metre** uzakta;
+- Yatak odalarında, uyurken alarm duyulabilecek yerde;
+- Köşelere, perde arkasına, pencere ve havalandırma ağzının hemen yanına, ocak buharının doğrudan geldiği yere takılmaz.
+
+## Seçerken
+
+- Üzerinde **EN 50291** standardına uygunluk işareti bulunan cihaz tercih edilmelidir.
+- Pil ile çalışanlarda pil durumu, kabloya bağlı olanlarda yedek pil önemlidir.
+- Sensörlerin bir kullanım ömrü vardır. Bu süre ürüne göre değişir ve cihazın üzerinde yazar; süre dolunca cihaz değiştirilir.
+
+## Kullanım
+
+- Test düğmesiyle cihaz düzenli aralıklarla denenmelidir.
+- Alarm çalarsa: kapı ve pencereleri açın, gazlı cihazları kapatın, ortamı terk edin. Rahatsızlık hissedilirse **112** aranır.
+- Cihaz susturulup kombi yeniden çalıştırılmamalı; baca ve kombi kontrol edilmelidir.
+
+Dedektör bir **son uyarı** önlemidir. Kombinin düzenli bakımı ve baca kontrolünün yerine geçmez.`,
+    safety: true,
+  }),
+
+  T('Delta T (gidiş-dönüş farkı)', 'delta-t', {
+    en: 'ΔT',
+    def: 'Kalorifer suyunun kombiden çıkış (gidiş) sıcaklığı ile kombiye dönüş sıcaklığı arasındaki fark.',
+    desc: 'Kombide Delta T (ΔT) nedir? Gidiş ve dönüş suyu sıcaklığı farkının anlamı, normal değerler, çok yüksek veya çok düşük farkın gösterdiği sorunlar.',
+    link: '/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/kalorifer-tesisati-nasil-calisir/',
+    parts: ['sirkulasyon-pompasi', 'ntc-sensoru', 'sicaklik-sensorleri'],
+    faults: ['kombi-asiri-isiniyor', 'kombi-peteklerin-tamamini-isitmiyor', 'kombi-kisa-araliklarla-calisiyor'],
+    related: ['petek-ve-kalorifer-tesisati/peteklerin-verimli-calismasi', 'teknik-sozluk/cig-noktasi', 'teknik-sozluk/balans-ayari'],
+    body: `## Ne anlatır?
+
+Kombiden 60 °C çıkan su, peteklerde ısısını odaya verip kombiye 45 °C dönüyorsa Delta T (ΔT) 15 °C'dir. Bu fark, suyun tesisatta ne kadar ısı bıraktığını gösterir. Aynı ısı, iki şekilde taşınabilir:
+
+- **Çok su, küçük fark:** Pompa hızlı döner, su az soğur.
+- **Az su, büyük fark:** Su yavaş akar, peteklerde daha çok soğur.
+
+## Hangi değerler normaldir?
+
+Konut tesisatları çoğunlukla **15–20 °C** civarında bir farkla tasarlanır. Yoğuşmalı kombilerde dönüş suyunu düşük tutmak için farkın biraz daha büyük olması istenebilir. Bazı kombiler pompa hızını bu farkı sabit tutacak şekilde otomatik ayarlar. Doğru değer, kombinin ve tesisatın tasarımına bağlıdır.
+
+## Fark çok büyükse
+
+Su peteklerde çok fazla soğuyorsa, yani dönüş sıcaklığı çok düşükse:
+
+- Pompa yeterli suyu dolaştıramıyor olabilir (düşük devir, arıza, hava);
+- Tesisat kirli, filtre tıkalı ya da vanalar kısık olabilir;
+- Uzak petekler ılık kalır, kombi aşırı ısınma uyarısı verebilir.
+
+## Fark çok küçükse
+
+Gidiş ile dönüş neredeyse aynı sıcaklıktaysa:
+
+- Su peteklere uğramadan kısa devreden (by-pass) dönüyor olabilir;
+- Petek vanalarının çoğu kapalı veya termostatik vanalar kısılmış olabilir;
+- Kombi kısa sürede ayar sıcaklığına ulaşır ve sık yanıp söner.
+
+## Nasıl ölçülür?
+
+Bazı kombiler gidiş ve dönüş sıcaklığını servis menüsünde gösterir. Ayrıca kombinin altındaki gidiş ve dönüş borularına temaslı termometre ile bakılabilir. Ölçüm, kombi kararlı çalışırken yapılmalıdır.`,
+  }),
+
+  T('Alt ve üst ısıl değer', 'alt-ve-ust-isil-deger', {
+    en: 'net and gross calorific value',
+    def: 'Yakıtın yanınca verdiği ısı. Üst ısıl değer su buharının yoğuşma ısısını da içerir; alt ısıl değer içermez.',
+    desc: 'Alt ısıl değer ve üst ısıl değer nedir? Yoğuşmalı kombilerde yüzde 100’ü aşan verim değerlerinin anlamı ve doğal gazın enerji içeriği.',
+    related: ['kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi', 'enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir', 'teknik-sozluk/gizli-isi', 'teknik-sozluk/dogal-gaz-m3-ve-kwh'],
+    body: `## İki farklı hesap
+
+Doğal gaz yandığında ısı ve su buharı oluşur. Yakıtın enerjisini hesaplarken iki yol vardır:
+
+- **Üst ısıl değer (Hs, brüt):** Baca gazındaki su buharının yoğuşturulup gizli ısısının da alındığı varsayılır.
+- **Alt ısıl değer (Hi, net):** Su buharının buhar olarak bacadan çıktığı varsayılır; gizli ısı hesaba katılmaz.
+
+Doğal gazda üst ısıl değer, alt ısıl değerden yaklaşık **%11** daha büyüktür.
+
+## %109 verim nasıl olur?
+
+Avrupa'da kombi verimleri uzun süre **alt ısıl değere** göre ifade edildi. Klasik kombi buharı zaten yoğuşturmadığı için bu hesap mantıklıydı. Yoğuşmalı kombi ise buharın bir kısmını yoğuşturup gizli ısıyı da geri kazanır. Bu ek ısı alt ısıl değere oranlandığında sonuç %100'ü geçer; kataloglarda %105–109 gibi değerler bu yüzden görülür.
+
+Aynı cihazın verimi üst ısıl değere göre hesaplandığında **%100'ün altında** kalır. Yani enerji yoktan var olmaz; sadece ölçüt farklıdır.
+
+## Bugünkü enerji etiketlerinde
+
+Avrupa Birliği'nin ErP düzenlemesiyle birlikte ürün bilgi föylerinde **mevsimsel ısıtma verimi** (ηs) yer alır ve bu değer üst ısıl değer esas alınarak hesaplanır. Bu nedenle etiketteki değer %90'lar civarındadır ve katalogdaki %108 gibi değerle doğrudan karşılaştırılamaz.
+
+## Kullanıcı için anlamı
+
+İki kombiyi karşılaştırırken verim değerinin **hangi ölçüte göre** verildiğine bakın. Yoğuşmalı bir kombinin katalog verimine gerçekten yaklaşması ise dönüş suyunun düşük tutulmasına bağlıdır.`,
+  }),
+
+  T('kcal/h ve kW', 'kcal-h-ve-kw', {
+    def: 'Isıtma gücü birimleri. 1 kW yaklaşık 860 kcal/h’e eşittir; 24 kW’lık bir kombi yaklaşık 20.600 kcal/h güç verir.',
+    desc: 'kcal/h ve kW nedir, nasıl çevrilir? Kombi gücünün iki birimi, 24 kW kaç kcal/h eder, eski ve yeni kombi kapasitelerini karşılaştırma.',
+    link: '/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombi-kapasitesi-nasil-secilir/',
+    related: ['enerji-verimliligi/kombi-kapasitesi-nasil-secilir', 'teknik-sozluk/modulasyon', 'teknik-sozluk/sicak-su-kapasitesi'],
+    body: `## İki birim, aynı şey
+
+Bir kombinin ısıtma gücü iki birimle ifade edilebilir:
+
+- **kW (kilovat):** Uluslararası birim. Günümüzde kombi kataloglarında ve etiketlerinde kullanılır.
+- **kcal/h (kilokalori/saat):** Eskiden yaygın olan birim. Türkiye'de özellikle eski kombilerde ve petek hesaplarında hâlâ karşınıza çıkar.
+
+**1 kW ≈ 860 kcal/h**
+
+## Sık kullanılan değerler
+
+| kW | Yaklaşık kcal/h |
+|---|---|
+| 20 kW | 17.200 kcal/h |
+| 24 kW | 20.600 kcal/h |
+| 28 kW | 24.100 kcal/h |
+| 30 kW | 25.800 kcal/h |
+| 35 kW | 30.100 kcal/h |
+
+Örneğin eski bir "20.000'lik" kombi yaklaşık 23–24 kW güce denk gelir.
+
+## Kataloglarda dikkat edilecekler
+
+Bir kombinin teknik föyünde birden fazla güç değeri yazar:
+
+- **Isıtma gücü** ve **sıcak su gücü** farklı olabilir. Birçok kombide sıcak su gücü daha yüksektir.
+- **Isıl yük** (yakılan gazın enerjisi) ile **ısıl güç** (suya aktarılan ısı) farklıdır; aradaki fark verimden kaynaklanır.
+- Yoğuşmalı kombilerde güç, sıcaklık rejimine göre (örneğin 80/60 °C veya 50/30 °C) ayrı ayrı verilir.
+
+## Peteklerde de aynı birim
+
+Petek (panel radyatör) katalogları da ısı verimini çoğunlukla watt veya kcal/h olarak verir. Evdeki peteklerin toplam ısı verimi, kombinin ısıtma gücüyle uyumlu olmalıdır.`,
+  }),
+
+  T('Sıcak su kapasitesi', 'sicak-su-kapasitesi', {
+    def: 'Kombinin belirli bir sıcaklık artışında dakikada kaç litre sıcak su verebildiği; teknik föyde ΔT 25 veya ΔT 30 değeriyle yazılır.',
+    desc: 'Kombinin sıcak su kapasitesi nedir? ΔT 25 ve ΔT 30 litre/dakika değerlerinin anlamı, aynı anda iki musluk kullanımı ve kışın suyun neden az ısındığı.',
+    link: '/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/kombinin-sicak-su-modunda-calismasi/',
+    parts: ['plakali-esanjor', 'akis-turbini', 'debi-sensoru'],
+    faults: ['kombi-sicak-su-dalgali', 'kombi-sicak-su-vermiyor'],
+    related: ['kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir', 'teknik-sozluk/debi', 'teknik-sozluk/kcal-h-ve-kw'],
+    body: `## Teknik föyde ne yazar?
+
+Kombi kataloglarında sıcak su kapasitesi şöyle verilir: "ΔT 25 °C'de 13,8 litre/dakika" veya "ΔT 30 °C'de 11,5 litre/dakika". Bu, kombinin şebeke suyunun sıcaklığını **25 ya da 30 derece artırarak** dakikada bu kadar sıcak su verebileceği anlamına gelir.
+
+Örnek: Şebeke suyu 10 °C ise, ΔT 30 ile kombi 40 °C su verir.
+
+## Güç ile kapasite ilişkisi
+
+Yaklaşık hesap şöyledir:
+
+**litre/dakika ≈ güç (kW) × 14,3 ÷ ΔT**
+
+24 kW'lık bir kombi için:
+- ΔT 25 → yaklaşık 13,8 litre/dakika
+- ΔT 30 → yaklaşık 11,5 litre/dakika
+
+Gerçek değer, cihazın sıcak su gücüne ve veriminine göre değişir; esas alınacak değer teknik föydekidir.
+
+## Kışın su neden daha az ısınır?
+
+Kışın şebeke suyu daha soğuk gelir. Kombinin gücü sabit olduğu için aynı debide suyu ancak aynı miktar ısıtabilir. Yazın 15 °C gelen su 45 °C'ye çıkarken, kışın 5 °C gelen su aynı debide 35 °C'de kalabilir. Debiyi biraz azaltmak sıcaklığı yükseltir.
+
+## Aynı anda iki musluk
+
+Kombili sistemde sıcak su anlık ısıtılır; depo yoktur. İki musluk birlikte açıldığında toplam debi kapasiteyi aşarsa her iki musluktan da daha ılık su gelir. Banyo sayısı fazla olan evlerde bu durum kapasite seçimi yapılırken dikkate alınır.
+
+## Kapasiteyi düşüren durumlar
+
+- Plakalı eşanjörde kireç;
+- Kombinin giriş süzgecinde tıkanma;
+- Gaz basıncının veya kombi gaz ayarının yetersiz olması;
+- Sıcak su sıcaklık ayarının düşük tutulması.`,
+  }),
+
+  T('Doğal gaz m³ ve kWh', 'dogal-gaz-m3-ve-kwh', {
+    def: 'Doğal gaz sayaçta metreküp (m³) olarak ölçülür; faturada bu hacim gazın ısıl değeriyle kilovatsaate (kWh) çevrilir.',
+    desc: 'Doğal gaz faturasında m³ ve kWh ne demek? Isıl değer ile çevirme, bir metreküp gazın enerjisi ve kombi tüketimini kabaca hesaplama.',
+    link: '/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir/',
+    faults: ['kombi-fazla-gaz-yakiyor'],
+    related: ['enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir', 'enerji-verimliligi/isi-kayiplari-nereden-olur', 'teknik-sozluk/alt-ve-ust-isil-deger', 'teknik-sozluk/kcal-h-ve-kw'],
+    body: `## Sayaç hacmi, fatura enerjiyi gösterir
+
+Evdeki doğal gaz sayacı geçen gazın **hacmini** metreküp (m³) olarak ölçer. Oysa gazın her metreküpünün içerdiği enerji, gazın bileşimine göre küçük farklılıklar gösterir. Bu yüzden faturada hacim, o döneme ait **ortalama ısıl değer** ile çarpılarak kilovatsaate (kWh) çevrilir ve ücret enerji üzerinden hesaplanır.
+
+Türkiye'de dağıtılan doğal gazın üst ısıl değeri bir metreküp için yaklaşık **10,5–10,7 kWh** civarındadır. Faturanızda kullanılan değer ayrıca yazar.
+
+## Kombi tüketimini kabaca hesaplamak
+
+24 kW'lık bir kombi **tam güçte** bir saat yansa yaklaşık 2,5 m³ gaz yakar. Ancak kombiler çoğu zaman tam güçte çalışmaz; modülasyon yapar, ayar sıcaklığına ulaşınca söner. Bu nedenle günlük tüketim:
+
+- dış sıcaklığa,
+- evin yalıtımına ve büyüklüğüne,
+- termostat ve kazan suyu ayarlarına,
+- sıcak su kullanımına
+
+bağlı olarak çok değişir. Komşu dairelerin tüketimini karşılaştırmak bu yüzden yanıltıcı olabilir.
+
+## Tüketimi takip etmek
+
+- Sayaç endeksini haftanın aynı gününde not etmek, ayar değişikliklerinin etkisini görmeyi kolaylaştırır.
+- Aynı aylardaki tüketimi yıllar arasında karşılaştırırken o ayların hava sıcaklıkları da dikkate alınmalıdır.
+- Tüketimde açıklanamayan ani bir artış varsa kombinin ayarları, bakımı ve tesisattaki olası sorunlar kontrol edilmelidir.
+
+Gaz kokusu hissedilen her durumda tüketim hesabı değil, **187 Doğal Gaz Acil** hattı önceliklidir.`,
+  }),
+
+  T('ErP ve enerji etiketi', 'erp-enerji-etiketi', {
+    en: 'ErP / energy label',
+    def: 'Kombilerin verim, ses ve emisyon gereksinimlerini belirleyen Avrupa düzenlemeleri ve bunun sonucunda ürünlere konan enerji sınıfı etiketi.',
+    desc: 'Kombide ErP ve enerji etiketi nedir? Isıtma sınıfı, mevsimsel verim, sıcak su profili, ses gücü ve etiketin nasıl okunacağı.',
+    related: ['enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir', 'kombi-nasil-calisir/konvansiyonel-ve-yogusmali-kombi-farklari', 'teknik-sozluk/alt-ve-ust-isil-deger', 'teknik-sozluk/nox-sinifi'],
+    body: `## ErP ne demek?
+
+ErP (Energy related Products), enerji kullanan ürünler için Avrupa Birliği'nin **ekotasarım** ve **enerji etiketleme** kurallarının genel adıdır. Gazlı kombiler için bu kurallar 2015'ten itibaren uygulanmaya başladı. Türkiye de bu düzenlemeleri kendi mevzuatına uyumlaştırdı. Kurallar; asgari verim, azot oksit (NOx) emisyonu ve bilgi verme yükümlülüklerini kapsar.
+
+## Etikette neler yazar?
+
+Kombi etiketinde genellikle iki bölüm bulunur:
+
+1. **Ortam ısıtma sınıfı:** A+++'tan G'ye harf sınıfı. Yoğuşmalı kombiler çoğunlukla A sınıfındadır.
+2. **Sıcak su ısıtma sınıfı:** Harf sınıfıyla birlikte bir **yük profili** (M, L, XL gibi). Profil, cihazın test edildiği sıcak su kullanım senaryosunu gösterir; büyüdükçe daha yoğun kullanıma uygundur.
+
+Ayrıca etikette **kW cinsinden ısıtma gücü** ve **dB cinsinden ses gücü** yer alır.
+
+## Ürün bilgi föyü
+
+Etiketin yanında verilen föyde daha ayrıntılı değerler bulunur. En önemlisi **mevsimsel ortam ısıtma verimi (ηs)**'dir. Bu değer üst ısıl değere göre ve yıl boyu farklı yük koşulları hesaba katılarak hesaplanır. Bu nedenle katalogdaki %108 gibi değerlerden daha düşüktür ve kombileri karşılaştırmak için daha adil bir ölçüttür.
+
+## Paket etiketi
+
+Kombi bir oda termostatı, dış hava sensörü veya güneş sistemiyle birlikte kurulduğunda, paketin toplam sınıfı yükselebilir. Bu, kontrol cihazlarının tasarrufa katkısını gösterir.
+
+## Kullanıcı için özet
+
+Etiket, aynı tip cihazları karşılaştırmayı kolaylaştırır. Ancak gerçek tüketim; evin ısı kaybına, doğru kapasite seçimine, ayarlara ve bakıma bağlıdır.`,
+  }),
+
+  T('NOx sınıfı', 'nox-sinifi', {
+    en: 'NOx class',
+    def: 'Kombinin azot oksit (NOx) emisyon düzeyini gösteren sınıf; en düşük emisyonlu cihazlar 6. sınıftadır.',
+    desc: 'Kombide NOx sınıfı nedir? Azot oksit emisyonu, sınıf 5 ve sınıf 6 farkı, ekotasarım sınırı ve emisyonu etkileyen etkenler.',
+    parts: ['bruler', 'gaz-valfi'],
+    related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'kombi-bakimi/baca-gazi-analizi-nedir', 'teknik-sozluk/premix-brulor', 'teknik-sozluk/erp-enerji-etiketi'],
+    body: `## NOx nedir?
+
+Yanma sırasında havadaki azot ile oksijen yüksek sıcaklıkta birleşerek **azot oksitleri** (NO ve NO₂, kısaca NOx) oluşturur. NOx hava kirliliğine, asit yağmurlarına ve solunum yolu sorunlarına katkıda bulunur. Alev sıcaklığı yükseldikçe NOx oluşumu artar.
+
+## Sınıflar
+
+Gazlı ısıtma cihazları için Avrupa standartları NOx emisyonunu sınıflara ayırır. Sınıf numarası büyüdükçe emisyon azalır:
+
+- **Sınıf 5:** Eski düşük NOx'lu cihazlar için tipik sınıf.
+- **Sınıf 6:** En düşük emisyon sınıfı; yaklaşık **56 mg/kWh** ve altı.
+
+Ekotasarım düzenlemesi de gazlı kombiler için 56 mg/kWh üst sınırını getirmiştir. Günümüzde satılan yoğuşmalı kombilerin büyük çoğunluğu sınıf 6'dır.
+
+## Düşük NOx nasıl sağlanır?
+
+- **Ön karışımlı (premix) brülör:** Gaz ile hava önceden karıştığı için alev sıcaklığı daha kontrollüdür.
+- **Doğru gaz-hava oranı:** Hava fazlalığı ve gaz ayarı baca gazı analiziyle kılavuz değerlerine getirilir.
+- **Soğutulmuş brülör tasarımları:** Bazı eski düşük NOx'lu kombilerde alevi soğutan özel çubuklar kullanılır.
+
+## Kullanıcıyı nasıl ilgilendirir?
+
+NOx sınıfı kombinin çevreye etkisini gösterir; ısıtma performansını doğrudan göstermez. Ancak yanlış gaz ayarı veya kirli brülör hem emisyonu hem de verimi kötüleştirir. Bu nedenle yıllık bakımda yanma değerlerinin ölçülmesi önemlidir.`,
+  }),
+
+  T('Su sertliği', 'su-sertligi', {
+    en: 'water hardness',
+    def: 'Suda çözünmüş kalsiyum ve magnezyum miktarı. Sert su ısındıkça kireç bırakır; plakalı eşanjör ve musluklarda birikir.',
+    desc: 'Su sertliği nedir, kombiye etkisi ne? Kireçlenme, plakalı eşanjör tıkanması, Fransız ve Alman sertlik dereceleri ve kireci azaltma yolları.',
+    parts: ['plakali-esanjor', 'akis-turbini', 'debi-sensoru'],
+    faults: ['kombi-sicak-su-dalgali', 'kombi-sicak-su-vermiyor', 'kombi-ses-yapiyor'],
+    related: ['kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir', 'teknik-sozluk/kirec-onleyici-filtre', 'teknik-sozluk/debi'],
+    body: `## Sertlik nasıl ölçülür?
+
+Su sertliği, suyun içindeki kalsiyum ve magnezyum tuzlarının miktarıdır. Türkiye'de en sık iki ölçü kullanılır:
+
+- **Fransız sertliği (°fH)**
+- **Alman sertliği (°dH)**: 1 °dH ≈ 1,78 °fH
+
+Yaklaşık olarak 15 °fH'nin altı yumuşak, 15–30 °fH orta sert, 30 °fH'nin üstü sert su kabul edilir. Bulunduğunuz bölgenin şebeke suyu sertliğini su idaresinin yayımladığı analizlerden öğrenebilirsiniz.
+
+## Kireç kombide nereye birikir?
+
+Sertlik veren tuzlar, su ısındıkça katı kirece dönüşür. Kombide en çok etkilenen yer **kullanım sıcak suyunu ısıtan plakalı eşanjördür**. Ayrıca:
+
+- akış türbini ve sıcak su devresindeki dar kanallar,
+- musluk perlatörleri ve duş başlıkları
+
+kireçle tıkanabilir. Kalorifer devresi kapalı devre olduğu için, sık su eklenmedikçe kireç sorunu çok daha azdır.
+
+## Belirtileri
+
+- Sıcak suyun **dalgalı gelmesi**, bir sıcak bir ılık olması;
+- Sıcak su debisinin zamanla azalması;
+- Sıcak su kullanırken kombiden tıkırtı veya kaynama sesi;
+- Bazı durumlarda kombinin sıcak su modunda aşırı ısınma uyarısı vermesi.
+
+## Kireci azaltmak için
+
+1. Sıcak su sıcaklığını gereğinden yüksek ayarlamayın; çoğu ev için 45–50 °C yeterlidir. Kireç oluşumu yüksek sıcaklıkta hızlanır.
+2. Sert su olan bölgelerde kombi girişine uygun bir kireç önleyici kullanılabilir.
+3. Kireçlenen plakalı eşanjör, servis tarafından uygun kimyasalla temizlenir veya değiştirilir.`,
+  }),
+
+  T('Kireç önleyici filtre', 'kirec-onleyici-filtre', {
+    en: 'scale inhibitor',
+    def: 'Kombinin soğuk su girişine takılan ve sıcak su devresinde kireç oluşumunu azaltan filtre; çoğunlukla polifosfat kristalleriyle çalışır.',
+    desc: 'Kombi kireç önleyici (polifosfat) filtre nedir, işe yarar mı? Çalışma şekli, nereye takıldığı, kristal değişimi ve beklentiyi doğru kurmak.',
+    parts: ['plakali-esanjor'],
+    faults: ['kombi-sicak-su-dalgali'],
+    related: ['teknik-sozluk/su-sertligi', 'kombi-bakimi/kombi-bakimi-nasil-yapilir'],
+    body: `## Nasıl çalışır?
+
+En yaygın kireç önleyiciler, şeffaf bir haznenin içindeki **polifosfat kristalleriyle** çalışır. Su hazneden geçerken kristallerden çok az miktarda çözülür. Polifosfat, sudaki kalsiyumun ısınınca katı kireç olarak yüzeylere yapışmasını zorlaştırır. Kireç tamamen ortadan kalkmaz, ama **plakalı eşanjörde birikme hızı azalır**.
+
+Manyetik veya elektronik olarak tanıtılan başka cihazlar da vardır; etkileri ürüne ve su koşullarına göre değişir.
+
+## Nereye takılır?
+
+Kireç önleyici, kombinin **soğuk su girişine**, yani kullanım suyunun kombiye girdiği hatta takılır. Kalorifer tesisatına takılan filtrelerle karıştırılmamalıdır; onlar çamur tutmak içindir.
+
+## Bakımı
+
+- Hazne şeffafsa kristallerin azaldığı görülür. Kristaller bittiğinde etkisi de biter.
+- Değişim aralığı su tüketimine ve sertliğe bağlıdır; ürün kılavuzunda belirtilir.
+- Kullanım suyuna katkı yapan bir ürün olduğu için **içme suyuyla temasa uygun** belgeli ürün kullanılmalı ve dozaj sınırları aşılmamalıdır.
+
+## Beklenti nasıl olmalı?
+
+Kireç önleyici, kirecin oluşmasını yavaşlatan bir önlemdir. Hâlihazırda kireçle tıkanmış bir plakalı eşanjörü temizlemez. Çok sert su olan yerlerde bile sıcak su sıcaklığını makul tutmak, kirece karşı en kolay ve masrafsız önlemdir.`,
+  }),
+
+  T('Rakor', 'rakor', {
+    def: 'Boruları birbirine veya bir cihaza sökülebilir şekilde bağlayan, içinde conta bulunan dişli bağlantı parçası.',
+    desc: 'Kombide rakor nedir? Kombinin altındaki su ve gaz bağlantıları, rakordan damlayan su, conta değişimi ve kullanıcının dokunmaması gereken bağlantılar.',
+    parts: ['emniyet-ventili', 'doldurma-muslugu', 'gaz-dagitim-sistemi'],
+    faults: ['kombi-su-akitiyor', 'kombi-su-eksiltiyor', 'kombi-basinc-dusuruyor'],
+    related: ['teknik-sozluk/conta', 'teknik-sozluk/kuresel-vana', 'teknik-sozluk/sizdirmazlik-testi'],
+    body: `## Kombinin altındaki bağlantılar
+
+Duvar tipi bir kombinin altında genellikle beş bağlantı bulunur:
+
+1. Kalorifer gidiş
+2. Kullanım sıcak suyu çıkışı
+3. Doğal gaz girişi
+4. Şebeke soğuk suyu girişi
+5. Kalorifer dönüş
+
+Bu hatlar kombiye çoğunlukla **rakorla** bağlanır. Rakor, iki parçanın sıkıştırılmasıyla aradaki contayı ezerek sızdırmazlık sağlar. Böylece kombi, boruları kesmeden sökülüp takılabilir.
+
+## Rakordan su damlıyorsa
+
+- **Conta yaşlanmış olabilir:** Zamanla sertleşen veya ezilen conta sızdırır. Rakor açılıp conta yenilenir.
+- **Bağlantı gevşemiş olabilir:** Isınma ve soğuma döngüleri bağlantıyı gevşetebilir.
+- **Gereğinden fazla sıkılmış olabilir:** Aşırı sıkma contayı ve dişleri bozar; sızıntıyı artırabilir.
+
+Damla küçük olsa bile kalorifer tarafındaysa tesisat **basıncını zamanla düşürür**. Sürekli su eklenen tesisatta çamur ve korozyon da hızlanır.
+
+## Kullanıcının dikkat etmesi gerekenler
+
+- **Gaz bağlantısına kesinlikle müdahale edilmez.** Gaz rakorunun sökülmesi, takılması ve sızdırmazlık testi yetkin kişi işidir.
+- Su tarafında damlama varsa altına bir kap koyup kaynağını not etmek servis için faydalıdır: hangi borudan, kombi çalışırken mi, sürekli mi?
+- Kombinin altındaki bir borudan **ısınınca** su geliyorsa sorun rakor değil, emniyet ventili olabilir.`,
+    safety: true,
+  }),
+
+  T('Conta', 'conta', {
+    en: 'gasket / seal',
+    def: 'İki parça arasındaki boşluğu kapatarak su, gaz veya baca gazı sızmasını önleyen esnek ara parça.',
+    desc: 'Kombide conta nedir, nerelerde kullanılır? Su bağlantısı, yanma odası ve baca contaları, contanın yaşlanma belirtileri ve neden yeniden kullanılmadığı.',
+    parts: ['ana-esanjor', 'plakali-esanjor', 'bruler', 'baca-sistemi'],
+    faults: ['kombi-su-akitiyor', 'kombi-su-eksiltiyor'],
+    related: ['kombi-bakimi/kombi-bakimi-nasil-yapilir', 'teknik-sozluk/rakor', 'teknik-sozluk/hermetik-kombi'],
+    body: `## Kombide hangi contalar var?
+
+**Su tarafı contaları**
+
+Rakorların, plakalı eşanjör bağlantılarının, pompa ve üç yollu vana gövdelerinin arasındaki contalardır. Lif, kauçuk veya O-ring şeklinde olabilir. Bozulduklarında damlama ve basınç kaybı görülür.
+
+**Yanma odası contaları**
+
+Hermetik ve yoğuşmalı kombilerde yanma odası kapağı, brülör flanşı ve fan bağlantısı contalarla kapatılır. Bu contalar yanma gazlarının kombinin içine ve odaya sızmasını önler. Isıya dayanıklı özel malzemedendir.
+
+**Baca contaları**
+
+Baca boruları birbirine geçirilirken aradaki contalar sızdırmazlığı sağlar. Yoğuşmalı kombilerde ayrıca yoğuşma suyunun sızmaması için önemlidir.
+
+## Contalar neden bozulur?
+
+- Isınma-soğuma döngüleriyle zamanla sertleşir, esnekliğini kaybeder.
+- Kireç ve tesisat kimyasalları yüzeyini bozabilir.
+- Parça söküldüğünde eski conta ezilmiş halde kalır.
+
+## Neden yeniden kullanılmaz?
+
+Bir conta sıkıştırıldığında yerleştiği yüzeyin şeklini alır. Söküldüğünde aynı şekilde oturmaz. Bu nedenle bakım veya onarımda açılan bağlantılarda **conta genellikle yenilenir**. Özellikle yanma odası ve brülör contaları, açıldıklarında değiştirilmesi gereken parçalardandır; bu kural kombinin kılavuzunda belirtilir.
+
+## Kullanıcı için
+
+Contaların değişimi kombinin açılmasını gerektirir. Kullanıcının yapabileceği, kombinin altında nem veya damla görmesi halinde bunu not edip servise iletmektir.`,
+  }),
+
+  T('Sızdırmazlık testi', 'sizdirmazlik-testi', {
+    en: 'tightness test',
+    def: 'Gaz veya su hattında kaçak olup olmadığının basınç ölçümü, kaçak arama spreyi veya köpüğüyle kontrol edilmesi.',
+    desc: 'Kombi ve doğal gaz hattında sızdırmazlık testi nedir? Gaz kaçağı ve su kaçağı kontrolü, ne zaman yapıldığı ve asla yapılmaması gerekenler.',
+    parts: ['gaz-dagitim-sistemi', 'gaz-valfi'],
+    faults: ['kombi-basinc-dusuruyor', 'kombi-su-eksiltiyor'],
+    related: ['kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'teknik-sozluk/rakor', 'teknik-sozluk/conta'],
+    body: `## İki tür sızdırmazlık
+
+**Gaz tarafı:** Doğal gaz hattında ve kombinin gaz bağlantılarında kaçak olmadığının doğrulanmasıdır. Bir bağlantı açılıp kapandıktan sonra, örneğin gaz valfi veya kombi gaz rakoru söküldüğünde mutlaka yapılır.
+
+**Su tarafı:** Kalorifer tesisatında ve kombinin su devresinde kaçak olup olmadığının kontrolüdür. Basıncı sürekli düşen tesisatlarda kaçak araştırmasının bir parçasıdır.
+
+## Nasıl yapılır?
+
+- **Kaçak arama spreyi veya köpüğü:** Bağlantıya sürülür; kaçak varsa kabarcık oluşur.
+- **Basınç ölçümü:** Hat belirli bir basınçta kapatılır ve bir süre manometreyle izlenir. Basınç düşüyorsa kaçak vardır.
+- **Elektronik gaz dedektörü:** Gaz bağlantıları çevresinde hassas tarama için kullanılır.
+- Su kaçağında, görünmeyen hatlar için bölüm bölüm kapatma, nem ölçümü veya termal kamera gibi yöntemler de kullanılabilir.
+
+## Asla yapılmaması gereken
+
+Gaz kaçağı **çakmak, kibrit veya herhangi bir alevle** aranmaz. Bu, yangın ve patlamaya yol açabilir.
+
+## Gaz kokusu alırsanız
+
+1. Elektrik düğmelerine dokunmayın, cihaz çalıştırmayın.
+2. Ana gaz vanasını kapatın.
+3. Kapı ve pencereleri açın.
+4. Binadan çıkıp **187 Doğal Gaz Acil** hattını arayın.
+
+Gaz hattının testi ve onarımı yetkin kişilerce yapılır. Kombinin gaz bağlantısına dokunan her işlemden sonra test yapılması standart bir uygulamadır.`,
+    safety: true,
+  }),
+
+  T('Topraklama', 'topraklama', {
+    en: 'earthing',
+    def: 'Elektrikli cihazın gövdesinin toprak hattına bağlanması; kaçak akımın güvenli şekilde akmasını ve çarpılmanın önlenmesini sağlar.',
+    desc: 'Kombi için topraklama neden şart? Elektrik çarpması riski, alev algılama hataları, kaçak akım rölesi ile ilişkisi ve kontrol edilmesi gerekenler.',
+    parts: ['elektronik-ana-kart', 'iyonizasyon-elektrodu', 'sigorta'],
+    faults: ['kombi-alev-algilamiyor', 'kombi-sigorta-attiriyor', 'kombi-elektrik-almiyor'],
+    related: ['teknik-sozluk/faz-notr-yonu', 'teknik-sozluk/kacak-akim-rolesi', 'teknik-sozluk/sahte-alev'],
+    body: `## Neden önemlidir?
+
+Kombi su, gaz ve elektriğin bir arada bulunduğu bir cihazdır. Bir kablonun yalıtımı bozulup metal gövdeye temas ederse, topraklama olmayan bir cihazda gövde elektrikli hale gelir. Topraklama, bu kaçak akımı toprak hattına aktararak **elektrik çarpmasını önler** ve koruma cihazlarının (sigorta, kaçak akım rölesi) devreyi kesmesini sağlar.
+
+## Kombinin çalışmasına etkisi
+
+Topraklama yalnızca güvenlik için değil, kombinin düzgün çalışması için de gereklidir:
+
+- **Alev algılama:** İyonizasyon yöntemiyle alev algılayan kombilerde ölçüm devresi topraklama referansına dayanır. Topraklama zayıfsa kombi alevi göremeyebilir, ateşledikten birkaç saniye sonra söner ve hata verir.
+- **Elektronik kart:** Parazitler ve dengesiz gerilim kartın hatalı davranmasına yol açabilir.
+
+## Belirtiler
+
+- Ateşleme olduğu halde alevin kısa sürede sönmesi ve alev hatası;
+- Metal gövdeye veya borulara dokunulduğunda hafif karıncalanma hissi (bu durumda cihaza dokunmayın, sigortayı kapatın);
+- Kaçak akım rölesinin sık atması.
+
+## Kontrol
+
+Kombinin bağlı olduğu prizin veya bağlantı kutusunun topraklı olması gerekir. Topraklama hattının sağlamlığı, priz ve tesisat ölçümleri **yetkin elektrikçi** veya servis tarafından ölçü aletiyle kontrol edilir. Topraksız uzatma kablosu veya çoklu priz ile kombi çalıştırmak önerilmez.`,
+    safety: true,
+  }),
+
+  T('Faz-nötr yönü', 'faz-notr-yonu', {
+    en: 'polarity',
+    def: 'Kombinin elektrik bağlantısında faz ve nötr kablolarının doğru uçlara bağlanması; bazı kombiler ters bağlantıda alev algılayamaz.',
+    desc: 'Kombide faz-nötr yönü (polarite) neden önemli? Ters bağlantının alev algılama hatasına yol açması, priz değişiminden sonra başlayan arızalar.',
+    parts: ['elektronik-ana-kart', 'iyonizasyon-elektrodu'],
+    faults: ['kombi-alev-algilamiyor', 'kombi-atesleme-yapmiyor', 'kombi-reset-istiyor'],
+    related: ['teknik-sozluk/topraklama', 'teknik-sozluk/sahte-alev', 'kombi-nasil-calisir/kombinin-alev-olusturma-sureci'],
+    body: `## Faz ve nötr
+
+Evdeki elektrik tesisatında iki ana kablo vardır: **faz** (L) ve **nötr** (N). Bunlara ek olarak koruma için **toprak** kablosu bulunur. Çoğu ev aletinde faz ile nötrün yer değiştirmesi çalışmayı etkilemez.
+
+## Kombi neden farklı olabilir?
+
+Bazı kombilerde alev, iyonizasyon akımıyla algılanır. Kartın bu küçük akımı doğru ölçebilmesi için faz ve nötrün **belirli uçlara** bağlı olması gerekir. Ters bağlantıda:
+
+- kombi ateşler, alev oluşur ama kart alevi göremez;
+- birkaç saniye sonra gaz kesilir, kombi tekrar dener;
+- sonunda alev hatası verip kilitlenir.
+
+Her model buna duyarlı değildir; kombinin montaj kılavuzunda bağlantı şekli belirtilir.
+
+## Ne zaman akla gelmeli?
+
+- Kombi yeni takıldıktan veya yer değiştirdikten sonra alev hatası başladıysa;
+- Kombinin bağlı olduğu **priz, fiş veya bağlantı kutusu değiştirildiyse**;
+- Elektrik tesisatında bir onarım yapıldıysa.
+
+Fişli bağlantılarda fişin prize ters takılması da aynı etkiyi yapabilir.
+
+## Kontrol
+
+Faz-nötr yönü ve topraklama, ölçü aletiyle kontrol edilir ve gerekirse bağlantı düzeltilir. Bu işlem elektrik tesisatına müdahale içerdiği için **yetkin kişi** tarafından yapılmalıdır. Kendi başınıza kombinin içindeki bağlantı klemenslerini açmayın.`,
+    safety: true,
+  }),
+
+  T('Kaçak akım rölesi', 'kacak-akim-rolesi', {
+    en: 'residual current device',
+    def: 'Faz ile nötr arasındaki akım farkını algılayıp devreyi saniyenin küçük bir bölümünde kesen, insanları elektrik çarpmasına karşı koruyan şalter.',
+    desc: 'Kombi kaçak akım rölesini attırıyorsa ne olabilir? Kaçak akım rölesinin görevi, kombiden kaynaklanan nedenler ve güvenli kontrol adımları.',
+    parts: ['sirkulasyon-pompasi', 'elektronik-ana-kart', 'sigorta'],
+    faults: ['kombi-sigorta-attiriyor', 'kombi-elektrik-almiyor'],
+    related: ['teknik-sozluk/topraklama', 'teknik-sozluk/faz-notr-yonu'],
+    body: `## Görevi
+
+Sağlıklı bir devrede fazdan giden akım, nötrden aynen geri döner. Bir kablo yalıtımı bozulursa veya bir kişi elektrikli bir yüzeye dokunursa akımın bir kısmı toprağa kaçar. Kaçak akım rölesi bu farkı algılar ve devreyi hemen keser. Konutlarda insan güvenliği için genellikle **30 mA** hassasiyetinde röleler kullanılır.
+
+Kaçak akım rölesi, aşırı akıma karşı koruyan otomatik sigortadan farklıdır. Sigorta kısa devre ve aşırı yükte, röle kaçak akımda devreyi açar.
+
+## Kombi rölenin atmasına neden olabilir mi?
+
+Evet. Kombiden kaynaklanan başlıca nedenler:
+
+- **Kombinin içine su sızması:** Bir rakor, pompa veya eşanjörden damlayan su elektrik bağlantılarına ulaşabilir.
+- **Pompa motoru arızası:** Motor sargısında yalıtım bozulması.
+- **Nemli ortam:** Kapalı balkonda veya rutubetli yerdeki kombide yoğuşma.
+- **Kart veya kablo hasarı:** Isı, kemirgen ya da yaşlanma kaynaklı yalıtım bozulması.
+
+Rölenin attığı her durumda kombi suçlu değildir; aynı hatta bağlı başka cihazlar da neden olabilir.
+
+## Güvenli kontrol adımları
+
+1. Röle attıysa önce kombinin fişini çekin veya kombi sigortasını kapatın, sonra röleyi kaldırın.
+2. Röle bu kez atmıyorsa sorun kombi hattında olabilir; kombiyi yeniden bağlamadan servis çağırın.
+3. Kombinin altında veya içinde su ya da nem görüyorsanız cihazı çalıştırmayın.
+
+Röleyi defalarca kaldırmak veya devre dışı bırakmak tehlikelidir.`,
+    safety: true,
+  }),
+
+  T('Basınç düşürücü', 'basinc-dusurucu', {
+    en: 'pressure reducing valve',
+    def: 'Şebeke suyu basıncını belirli bir değere sabitleyen vana; yüksek basınçtan kombiyi ve tesisatı korur.',
+    desc: 'Kombi için basınç düşürücü vana gerekli mi? Yüksek şebeke basıncının etkileri, ayar değeri, sıcak su dalgalanması ve doldurma sırasında basınç artışı.',
+    parts: ['plakali-esanjor', 'doldurma-muslugu', 'emniyet-ventili'],
+    faults: ['kombi-sicak-su-dalgali', 'kombi-yuksek-basinca-cikiyor'],
+    related: ['teknik-sozluk/hidrofor', 'teknik-sozluk/bar', 'teknik-sozluk/cek-valf'],
+    body: `## Neden gerekir?
+
+Şehir şebekesinin veya bina hidroforunun basıncı gün içinde değişebilir. Bazı binalarda, özellikle alt katlarda, basınç oldukça yüksek olabilir. Yüksek ve dalgalı basınç:
+
+- musluk ve bataryalarda ses ve sızıntıya,
+- kombinin sıcak su devresindeki parçaların zorlanmasına,
+- sıcak suyun sıcaklığının dalgalanmasına
+
+yol açabilir. Basınç düşürücü, girişindeki basınç ne olursa olsun çıkışta **ayarlanan sabit basıncı** korur.
+
+## Nereye takılır?
+
+Genellikle dairenin ana su girişine, sayaçtan sonra takılır. Böylece kombi dahil bütün daire korunur. Bazı tesisatlarda yalnızca kombi girişine de takılabilir.
+
+## Ayar değeri
+
+Konutlarda çıkış basıncı çoğunlukla **3–4 bar** civarına ayarlanır. Kombinin kılavuzunda soğuk su girişi için izin verilen en yüksek basınç yazar; bu değer aşılmamalıdır.
+
+## Doldurma sırasında basınç artışı
+
+Kombi doldurma musluğu kapalı olduğu halde tesisat basıncı kendiliğinden yükseliyorsa, şebeke suyu kalorifer devresine sızıyor olabilir. Bunun bir nedeni **doldurma musluğunun tam kapanmaması**, bir başkası da bazı tip kombilerde plakalı eşanjörün iç kaçağıdır. Şebeke basıncının yüksek olması bu durumu belirginleştirir.
+
+## Bakım
+
+Basınç düşürücülerin içinde süzgeç bulunur ve kireçlenebilir. Zamanla ayarı kayabilir. Çıkışındaki manometreden değer izlenebilir; ayar ve değişim tesisatçı işidir.`,
+  }),
+
+  T('Çek valf', 'cek-valf', {
+    en: 'check valve',
+    def: 'Suyun yalnızca bir yöne akmasına izin veren, ters akışı engelleyen tek yönlü vana.',
+    desc: 'Çek valf nedir, kombide nerede kullanılır? Tek yönlü vananın görevi, doldurma hattı ve tesisattaki yeri, arızalandığında görülen belirtiler.',
+    parts: ['doldurma-muslugu', 'sirkulasyon-pompasi'],
+    faults: ['kombi-yuksek-basinca-cikiyor'],
+    related: ['teknik-sozluk/basinc-dusurucu', 'teknik-sozluk/hidrofor'],
+    body: `## Çalışma prensibi
+
+Çek valfin içinde yay veya ağırlıkla kapanan bir klape bulunur. Su doğru yönde aktığında klapeyi iterek açar. Akış durduğunda ya da su geri gelmeye çalıştığında klape kapanır. Böylece akış **tek yönlü** kalır.
+
+## Kombi ve tesisatta nerelerde bulunur?
+
+- **Doldurma hattı:** Kalorifer suyunun şebeke suyuna geri karışmasını önlemek için doldurma düzeneklerinde tek yönlü vana kullanılır. Kalorifer suyu kirli ve katkılı olabileceğinden bu, içme suyunun korunması için önemlidir.
+- **Su girişi ve sayaç sonrası:** Binanın veya dairenin su girişinde ters akışı önlemek için.
+- **Hidrofor ve pompa çıkışları:** Pompa durduğunda suyun geri boşalmasını önlemek için.
+- **Bazı tesisatlarda pompa hatları:** İki pompanın veya iki devrenin bulunduğu sistemlerde istenmeyen akış yönünü engellemek için.
+
+## Arızalandığında
+
+- **Kapanmayan çek valf:** Ters akışa izin verir. Doldurma hattındaysa tesisat suyu ile şebeke suyu arasında geçiş olabilir; tesisat basıncı şebeke basıncına göre inip çıkabilir.
+- **Açılmayan veya sıkışan çek valf:** Akışı kısar; su geç gelir, pompa zorlanır.
+
+Kireç ve tesisat kiri, klapenin oturduğu yüzeyi bozarak en sık arıza nedenidir. Çek valfin değişimi ilgili hattın boşaltılmasını gerektirir.`,
+  }),
+
+  T('Küresel vana', 'kuresel-vana', {
+    en: 'ball valve',
+    def: 'İçindeki delikli bir kürenin çeyrek tur döndürülmesiyle akışı açan veya kapatan vana; kombinin altındaki gaz ve su vanaları genellikle bu tiptir.',
+    desc: 'Kombinin altındaki vanalar ne işe yarar? Sarı kollu gaz vanası, su vanaları, açık-kapalı konumların anlaşılması ve acil durumda hangi vananın kapatılacağı.',
+    parts: ['gaz-dagitim-sistemi', 'doldurma-muslugu'],
+    faults: ['kombi-atesleme-yapmiyor', 'kombi-sicak-su-vermiyor', 'kombi-petekleri-isitmiyor'],
+    related: ['kombi-kullanimi/kombi-uzun-sure-kullanilmayacaksa', 'teknik-sozluk/rakor', 'teknik-sozluk/sizdirmazlik-testi'],
+    body: `## Kombinin altındaki vanalar
+
+Duvar tipi kombilerin altında genellikle şu vanalar bulunur:
+
+- **Gaz vanası:** Kolu çoğunlukla **sarı** renktedir. Kombiye giden doğal gazı açar ve kapatır.
+- **Soğuk su giriş vanası:** Kullanım suyu için kombiye gelen şebeke suyunu keser.
+- **Kalorifer gidiş ve dönüş vanaları:** Kombiyi tesisattan ayırmaya yarar; servis sırasında petekleri boşaltmadan kombiye müdahale etmeyi sağlar.
+
+Vanaların sayısı ve rengi tesisata göre değişebilir.
+
+## Açık mı, kapalı mı?
+
+Küresel vanalarda kural basittir:
+
+- Kol **boruya paralelse** vana açıktır.
+- Kol **boruya dikse** vana kapalıdır.
+
+Vana çeyrek tur (90 derece) döner. Zorlayarak fazla çevirmeye çalışmayın.
+
+## Kullanıcı ne zaman kullanır?
+
+- **Gaz kokusu alındığında:** Ana gaz vanası kapatılır ve 187 aranır. Kombinin altındaki gaz vanası da kapatılabilir.
+- **Kombiden su sızdığında:** Soğuk su giriş vanası kapatılarak sızıntı sınırlanabilir.
+- **Uzun süre evden ayrılırken:** Kombinin kılavuzundaki önerilere göre vanaların konumu belirlenir. Kış aylarında donma korumasının çalışması için gaz ve elektriğin açık kalması gerekebilir.
+
+## Dikkat
+
+- Gaz vanasını açtıktan sonra kombi çalışmıyorsa vana tam açık olmayabilir; bunun dışında gaz hattına müdahale edilmez.
+- Kalorifer gidiş-dönüş vanaları kapalıyken kombi çalıştırılmamalıdır.
+- Uzun süre hiç çevrilmeyen vanalar sıkışabilir; zorlamak yerine servise bildirin.`,
+    safety: true,
+  }),
+
+  T('Hidrofor', 'hidrofor', {
+    en: 'booster pump',
+    def: 'Şebeke basıncının yetersiz kaldığı binalarda suyu basınçlandırarak dairelere gönderen pompa ve tank düzeneği.',
+    desc: 'Hidrofor kombiyi nasıl etkiler? Basınç dalgalanmaları, sıcak suyun bir sıcak bir soğuk gelmesi, kombinin sıcak su modunda yanıp sönmesi.',
+    parts: ['akis-turbini', 'debi-sensoru', 'plakali-esanjor'],
+    faults: ['kombi-sicak-su-dalgali', 'kombi-sicak-su-vermiyor'],
+    related: ['teknik-sozluk/basinc-dusurucu', 'teknik-sozluk/debi', 'teknik-sozluk/sicak-su-kapasitesi'],
+    body: `## Neden kullanılır?
+
+Şehir şebekesinin basıncı yüksek katlara suyu yeterince çıkaramayabilir. Hidrofor, binanın su deposundan veya şebekeden aldığı suyu bir pompa ve basınç tankı yardımıyla basınçlandırır. Basınç belirli bir alt değere inince pompa çalışır, üst değere ulaşınca durur.
+
+## Kombiye etkisi
+
+Kombi, kullanım sıcak suyunu anlık ısıtır ve **akış debisine** göre çalışır. Hidroforun devreye girip çıkması evdeki su basıncını ve debiyi dalgalandırır:
+
+- Debi artınca su bir anda **ılıklaşır**, debi azalınca **ısınır**.
+- Debi eşik değerin altına düşerse kombi sıcak su modundan çıkar; su bir süre soğuk akar.
+- Duşta sıcaklık dalga dalga değişir.
+
+Bu belirtiler kombi arızasıyla karıştırılabilir.
+
+## Nasıl ayırt edilir?
+
+- Dalgalanma soğuk su musluğunda da basınç değişimi olarak hissediliyor mu?
+- Belirli saatlerde, binada su kullanımı artınca mı belirginleşiyor?
+- Hidrofor dairesinden pompanın çalışıp durduğu duyuluyor mu?
+
+Yanıtlar "evet" ise sorun büyük olasılıkla bina tesisatındadır.
+
+## Çözüm yolları
+
+- Hidroforun basınç ayarları ve tankının ön basıncı bina yönetimi veya hidrofor servisince kontrol edilir.
+- Daire girişine takılan **basınç düşürücü** basıncı sabitleyerek dalgalanmayı azaltabilir.
+- Kombinin sıcak su ayarları ve akış sensörü servis tarafından kontrol edilir.`,
+  }),
+];

@@ -869,6 +869,9 @@ body { padding-bottom: calc(var(--bar-h) + 10px + env(safe-area-inset-bottom, 0p
 .causes li::before { content: counter(c); position: absolute; left: 16px; top: 14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--ember-soft); color: var(--ember-strong); font-weight: 800; font-size: .85rem; }
 .causes strong { display: block; color: var(--navy); }
 .causes p { margin-top: 4px; color: var(--muted) !important; font-size: var(--fs-small); }
+.term-def dfn { font-style: normal; font-weight: 700; }
+.term-deep { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 1.6em; }
+.term-deep .ico { flex: none; }
 .kb-cta { display: grid; gap: 16px; margin: 2.4em 0 !important; padding: 22px; border-radius: var(--radius-l); background: var(--navy); color: #fff; }
 @media (min-width: 720px) { .kb-cta { padding: 26px 28px; } }
 .kb-cta__title { font-weight: 750; font-stretch: 108%; font-size: 1.15rem; color: #fff !important; }

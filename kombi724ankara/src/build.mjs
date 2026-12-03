@@ -172,7 +172,11 @@ add(KB_ROOT, KBT.kbHub(), { priority: 0.9, changefreq: 'weekly' });
 add(`${KB_ROOT}arama/`, KBT.searchPage(), { sitemap: false });
 for (const c of kb.categories) {
   if (c.external) continue;
-  if (c.glossary) { add(c.path, KBT.glossaryPage(c), { priority: 0.6 }); continue; }
+  if (c.glossary) {
+    add(c.path, KBT.glossaryPage(c), { priority: 0.7 });
+    for (const t of c.items) add(t.path, KBT.termPage(t), { priority: 0.5, lastmod: t.updated });
+    continue;
+  }
   add(c.path, KBT.kbCategoryPage(c), { priority: 0.8, changefreq: 'weekly' });
   for (const a of c.items) {
     const render = c.slug === 'kombi-parcalari' ? KBT.partPage : c.slug === 'kombi-arizalari' ? KBT.faultPage : c.slug === 'kombi-markalari' ? KBT.brandGuidePage : KBT.articlePage;

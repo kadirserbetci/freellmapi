@@ -505,7 +505,7 @@ export function glossaryPage(cat) {
   const body = html`${pageHero({ crumbs, h1: 'Kombi teknik sözlüğü', lead: esc(cat.lead), extra: searchBox({ id: 'sozluk-ara', scope: 'sozluk', placeholder: 'Terim arayın: by-pass, NTC, modülasyon…' }) })}
 <div class="wrap section">
   <nav class="az" aria-label="Harf dizini">${letters.map((l) => html`<a href="#harf-${l}">${l}</a>`)}</nav>
-  ${letters.map((l) => html`<section class="gloss" aria-labelledby="harf-${l}"><h2 id="harf-${l}" class="gloss__letter">${l}</h2><dl>${terms.filter((t) => t.term[0].toLocaleUpperCase('tr') === l).map((t) => html`<div class="gloss__item" id="${tid(t.term)}" data-term><dt>${esc(t.term)}${t.en ? html` <span lang="en">(${esc(t.en)})</span>` : ''}</dt><dd>${md(t.def)}${t.link ? html`<p><a class="link-strong" href="${t.link}">Ayrıntılı bilgi${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}</dd></div>`)}</dl></section>`)}
+  ${letters.map((l) => html`<section class="gloss" aria-labelledby="harf-${l}"><h2 id="harf-${l}" class="gloss__letter">${l}</h2><dl>${terms.filter((t) => t.term[0].toLocaleUpperCase('tr') === l).map((t) => html`<div class="gloss__item" id="${tid(t.term)}" data-term><dt>${t.slug ? html`<a href="${termPath(t)}">${esc(t.term)}</a>` : esc(t.term)}${t.en ? html` <span lang="en">(${esc(t.en)})</span>` : ''}</dt><dd>${md(t.def)}${t.slug || t.link ? html`<p>${t.slug ? html`<a class="link-strong" href="${termPath(t)}">${esc(t.term)} nedir?${icon('chev-r', 'ico ico--sm')}</a>` : ''}${t.slug && t.link ? ' · ' : ''}${t.link ? html`<a class="link-strong" href="${t.link}">${t.slug ? 'İlgili konu' : 'Ayrıntılı bilgi'}${icon('chev-r', 'ico ico--sm')}</a>` : ''}</p>` : ''}</dd></div>`)}</dl></section>`)}
 </div>
 ${finalCta()}`;
   return page({
@@ -515,7 +515,31 @@ ${finalCta()}`;
     body,
     crumbs,
     pageType: 'kb-glossary',
-    schema: [{ '@type': 'DefinedTermSet', '@id': abs(cat.path) + '#terms', name: 'Kombi teknik sözlüğü', hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: stripTags(md(t.def)), url: abs(cat.path) + '#' + tid(t.term) })) }],
+    schema: [{ '@type': 'DefinedTermSet', '@id': abs(cat.path) + '#terms', name: 'Kombi teknik sözlüğü', hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: stripTags(md(t.def)), url: t.slug ? abs(termPath(t)) : abs(cat.path) + '#' + tid(t.term) })) }],
+  });
+}
+
+// Sözlük terim sayfası: kısa tanım kutusu + açıklama + ilgili parça/arıza/konu bağlantıları
+const termPath = (t) => `${kb.byCat['teknik-sozluk'].path}${t.slug}/`;
+export function termPage(t) {
+  const { html: bodyHtml, headings } = markdown(t.body || '');
+  const related = resolve(t.related);
+  const parts = resolve((t.parts || []).map((s) => `kombi-parcalari/${s}`));
+  const faults = resolve((t.faults || []).map((s) => `kombi-arizalari/${s}`));
+  const deep = t.deep ? kb.all.find((x) => x.path === t.deep) || null : null;
+  const cat = kb.byCat['teknik-sozluk'];
+  const near = cat.items.filter((x) => x !== t && !related.includes(x));
+  const i = cat.items.indexOf(t);
+  const neighbours = [cat.items[i - 1], cat.items[i + 1]].filter(Boolean);
+  const box = html`<aside class="note note--bilgi term-def"><p class="note__title">Kısaca</p><p><dfn>${esc(t.term)}</dfn>${t.en ? html` <span lang="en">(${esc(t.en)})</span>` : ''}: ${stripTags(md(t.def))}</p></aside>`;
+  const deepLink = t.deep ? html`<p class="term-deep">${icon('book', 'ico ico--sm')}Konunun ayrıntısı: <a class="link-strong" href="${t.deep}">${esc(deep ? deep.title : 'bilgi merkezindeki ilgili sayfa')}</a></p>` : '';
+  return articleShell(t, {
+    lead: t.lead || t.description,
+    toc: headings,
+    mainHtml: html`${box}${bodyHtml}${deepLink}${t.safety ? safetyNote() : ''}`,
+    aside: html`${relatedLinks('İlgili parçalar', parts)}${relatedLinks('İlgili arızalar', faults)}${relatedLinks('Sözlükte yakın terimler', neighbours)}`,
+    after: relatedSection('İlgili içerikler', (related.length ? related : near.slice(0, 4)).slice(0, 8), 'ilgili-icerik'),
+    schema: [{ '@type': 'DefinedTerm', '@id': abs(t.path) + '#terim', name: t.term, description: stripTags(md(t.def)), inDefinedTermSet: abs(cat.path) + '#terms', url: abs(t.path) }],
   });
 }
 
