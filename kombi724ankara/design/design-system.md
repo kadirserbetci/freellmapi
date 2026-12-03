@@ -18,10 +18,10 @@ Tek kaynak: `src/assets/css/site.css` (`:root` değişkenleri). Bu belge, deği�
 | --- | --- | --- | --- |
 | `--navy` | `#0B2545` | Başlık, koyu bant, footer | Beyazla 15,4:1 |
 | `--navy-2` / `--navy-3` | `#13315C` / `#1F4472` | Koyu bant kartı, hover | |
-| `--ember` | `#D2401C` | Birincil buton zemini, simge, vurgu çizgisi | Beyaz yazı 4,7:1 |
-| `--ember-strong` | `#B23417` | Hover, beyaz üstünde vurgu metni | Beyazla 6,2:1 |
-| `--ember-soft` | `#FCEBE5` | Simge kutusu, rozet zemini | |
-| `--ember-on-navy` | `#FF8A5C` | Lacivert üstünde vurgu metni | Lacivertle 6,6:1 |
+| `--ember` | `#E03400` | Birincil buton zemini, simge, vurgu çizgisi | Beyaz yazı 4,5:1 |
+| `--ember-strong` | `#BD2E0A` | Hover, beyaz üstünde vurgu metni | Beyazla 5,9:1 |
+| `--ember-soft` | `#FDE9E1` | Simge kutusu, rozet zemini | |
+| `--ember-on-navy` | `#FF7A45` | Lacivert üstünde vurgu metni | Lacivertle 5,9:1 |
 | `--wa` / `--wa-strong` | `#0E7A3E` / `#0A6332` | Yalnızca WhatsApp | Beyaz yazı 5,4:1 |
 | `--paper` / `--porcelain` / `--mist` | `#FFF` / `#F3F6F9` / `#E6ECF2` | Zeminler | |
 | `--line` | `#D5DDE7` | Kenarlık, ayraç | |

@@ -7,7 +7,7 @@ import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 // [koyu ton, ikinci ton, vurgu rengi, simge]
 const PALETTE = {
-  'kombi-arizalari': ['#0b2545', '#7a2412', '#ff8a5c', 'alert'],
+  'kombi-arizalari': ['#0b2545', '#7a2412', '#ff7a45', 'alert'],
   'kombi-bakimi': ['#0b2545', '#0f5257', '#5fd0b5', 'wrench'],
   'kombi-kullanimi': ['#0b2545', '#1d4e89', '#7cc4ff', 'gauge'],
   'kombi-parcalari': ['#13213a', '#3d4f66', '#ffb347', 'gear'],
@@ -75,7 +75,7 @@ export function coverArt(p, { label, uid = '' } = {}) {
   <text x="112" y="56" fill="${acc}" font-size="30" font-weight="700" letter-spacing="5">${esc(cat.name.toLocaleUpperCase('tr'))}</text>
 </g>
 <text fill="#fff" font-size="70" font-weight="800" letter-spacing="-1">${lines.map((l, i) => `<tspan x="200" y="${y0 + i * 88}">${esc(l)}</tspan>`).join('')}</text>
-<rect x="200" y="842" width="72" height="8" rx="4" fill="#d2401c"/>
+<rect x="200" y="842" width="72" height="8" rx="4" fill="#e03400"/>
 <text x="292" y="852" fill="#fff" fill-opacity=".72" font-size="28" font-weight="700" letter-spacing="6">KOMBİ 7/24 ANKARA · BİLGİ</text>
 </svg>`;
 }

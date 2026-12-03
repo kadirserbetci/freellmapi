@@ -7,7 +7,7 @@
 //   boilerDiagram({ numbered: true })                               → numaralı genel görünüm (lejant HTML'de)
 
 const NAVY = '#0B2545';
-const HOT = '#D2401C';
+const HOT = '#E03400';
 const COLD = '#3A6EA5';
 const GAS = '#C98A00';
 const DRAIN = '#8796AB';

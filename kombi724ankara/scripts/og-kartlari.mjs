@@ -72,16 +72,16 @@ for (const b of BRANDS) {
   <p class="t">${esc(site.phone.display)}</p>
   <p class="n">Bağımsız kombi teknik servisi; ${name} yetkili servisi değildir. Marka adı yalnızca hizmet verilen cihazı belirtir.</p></div>
 <div class="r"><div class="card"><span class="mono">${initial}</span><span class="bn">${name}</span></div></div>`, `
-.g{position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(210,64,28,.10),transparent 45%),repeating-linear-gradient(0deg,#e6ecf2 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#e6ecf2 0 1px,transparent 1px 40px)}
+.g{position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(224,52,0,.10),transparent 45%),repeating-linear-gradient(0deg,#e6ecf2 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#e6ecf2 0 1px,transparent 1px 40px)}
 .l{position:absolute;left:64px;top:52px;width:600px;height:530px;display:flex;flex-direction:column;align-items:flex-start}
 .site{height:58px;display:block;margin-bottom:44px}
 h1{font-size:54px;line-height:1.02;font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:-.5px}
 .s{margin-top:22px;font-size:26px;color:#4d5b70;font-weight:600}
-.t{margin-top:18px;display:inline-block;padding:10px 20px;border-radius:12px;background:#d2401c;color:#fff;font-size:28px;font-weight:800;letter-spacing:.5px}
+.t{margin-top:18px;display:inline-block;padding:10px 20px;border-radius:12px;background:#e03400;color:#fff;font-size:28px;font-weight:800;letter-spacing:.5px}
 .n{margin-top:auto;width:560px;font-size:17px;color:#6b7a90}
 .r{position:absolute;right:64px;top:115px;width:420px;height:400px;display:grid;place-items:center}
 .card{width:420px;height:340px;border-radius:28px;background:#fff;border:1px solid #d5dde7;box-shadow:0 30px 60px rgba(11,37,69,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:40px}
-.mono{width:150px;height:150px;border-radius:32px;background:#0b2545;color:#fff;display:grid;place-items:center;font-size:96px;font-weight:800;font-stretch:112%;line-height:1;box-shadow:inset 0 -10px 0 #d2401c}
+.mono{width:150px;height:150px;border-radius:32px;background:#0b2545;color:#fff;display:grid;place-items:center;font-size:96px;font-weight:800;font-stretch:112%;line-height:1;box-shadow:inset 0 -10px 0 #e03400}
 .bn{font-size:40px;font-weight:800;font-stretch:112%;color:#0b2545;letter-spacing:-.3px}`),
   });
 }
@@ -102,18 +102,18 @@ for (const d of districts) {
   <p class="t">${esc(site.phone.display)}</p></div>
 <div class="m"><img src="${MAP}" alt="">${others}<i class="h" style="left:${shop.x}%;top:${shop.y}%"></i><b class="a" style="left:${p.x}%;top:${p.y}%"><i></i><span>${esc(d.name)}</span></b></div>`, `
 body{background:#0b2545}
-.l{position:absolute;left:0;top:0;width:520px;height:630px;padding:56px 48px;background:radial-gradient(circle at 0% 0%,rgba(210,64,28,.28),transparent 55%),#0b2545;color:#fff;z-index:2}
+.l{position:absolute;left:0;top:0;width:520px;height:630px;padding:56px 48px;background:radial-gradient(circle at 0% 0%,rgba(224,52,0,.28),transparent 55%),#0b2545;color:#fff;z-index:2}
 .site{height:54px;display:block;margin-bottom:70px}
 h1{font-size:60px;line-height:1.02;font-weight:800;font-stretch:112%;text-transform:uppercase;color:#fff}
 .s{margin-top:22px;font-size:22px;color:#c9d4e3;font-weight:600;line-height:1.35}
-.t{margin-top:22px;display:inline-block;padding:10px 20px;border-radius:12px;background:#d2401c;color:#fff;font-size:28px;font-weight:800}
+.t{margin-top:22px;display:inline-block;padding:10px 20px;border-radius:12px;background:#e03400;color:#fff;font-size:28px;font-weight:800}
 .m{position:absolute;left:520px;top:-28px;width:680px;height:${Math.round((680 * meta.height) / meta.width)}px}
 .m img{width:100%;height:100%;display:block;filter:grayscale(.85) contrast(1.05) brightness(1.03)}
 .m i,.m b{position:absolute;transform:translate(-50%,-50%)}
 .o{width:14px;height:14px;border-radius:50%;background:#0b2545;border:3px solid #fff;opacity:.55}
-.h{width:18px;height:18px;border-radius:50%;background:#d2401c;border:3px solid #fff}
+.h{width:18px;height:18px;border-radius:50%;background:#e03400;border:3px solid #fff}
 .a{display:flex;align-items:center;gap:8px;font-style:normal}
-.a i{position:static;transform:none;width:30px;height:30px;border-radius:50%;background:#d2401c;border:4px solid #fff;box-shadow:0 0 0 10px rgba(210,64,28,.25)}
+.a i{position:static;transform:none;width:30px;height:30px;border-radius:50%;background:#e03400;border:4px solid #fff;box-shadow:0 0 0 10px rgba(224,52,0,.25)}
 .a span{padding:6px 14px;border-radius:999px;background:#0b2545;color:#fff;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}`),
   });
 }

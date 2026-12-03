@@ -1,5 +1,5 @@
 <svg class="bd has-hl" viewBox="0 0 400 650" role="img" aria-labelledby="bd97" xmlns="http://www.w3.org/2000/svg"><title id="bd97">Kombi kesit şeması: Elektronik ana kart, Sigorta, NTC sıcaklık sensörü, Su basınç sensörü vurgulu</title><style>
-.bd{--bd-navy:#0B2545;--bd-hot:#D2401C;--bd-cold:#3A6EA5;--bd-gas:#C98A00;--bd-drain:#8796AB}
+.bd{--bd-navy:#0B2545;--bd-hot:#E03400;--bd-cold:#3A6EA5;--bd-gas:#C98A00;--bd-drain:#8796AB}
 .bd .bd-case{fill:#F7F9FB;stroke:var(--bd-navy);stroke-width:2.5}
 .bd .bd-chamber{fill:#FFFFFF;stroke:var(--bd-navy);stroke-width:2}
 .bd .bd-panel{fill:#13315C}
@@ -11,7 +11,7 @@
 .bd .bd-part .bd-flame{fill:#F2A541;stroke:none;opacity:.85}
 .bd .bd-part .bd-pcb{fill:#2F6B55;stroke:#1C4436}
 .bd .bd-part .bd-chip{fill:#0B2545;stroke:none}
-.bd .bd-part .bd-needle{stroke:#D2401C;stroke-width:2;stroke-linecap:round}
+.bd .bd-part .bd-needle{stroke:#E03400;stroke-width:2;stroke-linecap:round}
 .bd .bd-part .bd-drain{fill:#C7D0DC;stroke:none}
 .bd .bd-pipe{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .bd .bd-halo{fill:none;stroke:#F7F9FB;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
@@ -24,9 +24,9 @@
 .bd .bd-dot{fill:var(--bd-navy);stroke:#fff;stroke-width:2}
 .bd.has-hl .bd-part{opacity:.38}
 .bd.has-hl .bd-pipe{opacity:.28}
-.bd.has-hl .bd-part.is-on{opacity:1;fill:#F9D3C5;stroke:#D2401C;stroke-width:2.2}
+.bd.has-hl .bd-part.is-on{opacity:1;fill:#F9D3C5;stroke:#E03400;stroke-width:2.2}
 .bd.has-hl .bd-part.is-on .bd-in{fill:#FFF3EE}
-.bd .bd-ring{fill:none;stroke:#D2401C;stroke-width:2.5;opacity:.9}
+.bd .bd-ring{fill:none;stroke:#E03400;stroke-width:2.5;opacity:.9}
 .bd.is-mode .bd-pipe{opacity:.25}
 .bd.is-mode .bd-pipe.is-active{opacity:1;stroke-dasharray:10 8}
 @media (prefers-reduced-motion:no-preference){

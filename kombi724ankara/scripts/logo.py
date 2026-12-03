@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'public', 'brand')
 os.makedirs(OUT, exist_ok=True)
 
-NAVY, EMBER, WHITE = '#0B2545', '#D2401C', '#FFFFFF'
+NAVY, EMBER, WHITE = '#0B2545', '#E03400', '#FFFFFF'
 FONT_LAT = os.path.join(ROOT, 'src/assets/fonts/archivo-tr-latin.woff2')
 FONT_EXT = os.path.join(ROOT, 'src/assets/fonts/archivo-tr-ext.woff2')
 

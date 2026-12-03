@@ -54,7 +54,7 @@ export const icon = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"
 
 // ---------------------------------------------------------------------------
 // Logo: yeni marka sembolü (public/brand/sembol.svg, scripts/logo.py ile üretilir) + HTML kelime markası
-const SYMBOL = `<rect width="64" height="64" rx="15" fill="#0B2545"/><path d="M15.74 49.76A23 23 0 1 1 48.26 49.76" fill="none" stroke="#D2401C" stroke-width="4.6" stroke-linecap="round"/><path fill="#FFFFFF" fill-rule="evenodd" d="M32 13.5C36.8 20.6 44 25.8 44 35.2C44 42.2 38.6 47.8 32 47.8C25.4 47.8 20 42.2 20 35.2C20 29.4 23.6 25.6 26.4 21.8C27 25.8 28.6 28 30.8 29.2C30.1 23.8 30.4 18.8 32 13.5ZM32 30.6C34.6 33.8 36.6 36.2 36.6 39C36.6 41.7 34.5 43.7 32 43.7C29.5 43.7 27.4 41.7 27.4 39C27.4 36.5 29.4 34 32 30.6Z"/>`;
+const SYMBOL = `<rect width="64" height="64" rx="15" fill="#0B2545"/><path d="M15.74 49.76A23 23 0 1 1 48.26 49.76" fill="none" stroke="#E03400" stroke-width="4.6" stroke-linecap="round"/><path fill="#FFFFFF" fill-rule="evenodd" d="M32 13.5C36.8 20.6 44 25.8 44 35.2C44 42.2 38.6 47.8 32 47.8C25.4 47.8 20 42.2 20 35.2C20 29.4 23.6 25.6 26.4 21.8C27 25.8 28.6 28 30.8 29.2C30.1 23.8 30.4 18.8 32 13.5ZM32 30.6C34.6 33.8 36.6 36.2 36.6 39C36.6 41.7 34.5 43.7 32 43.7C29.5 43.7 27.4 41.7 27.4 39C27.4 36.5 29.4 34 32 30.6Z"/>`;
 export const logoMark = (size = 44) =>
   `<svg class="logo-mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${SYMBOL}</svg>`;
 

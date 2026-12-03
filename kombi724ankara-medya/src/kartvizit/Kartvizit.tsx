@@ -371,7 +371,7 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
           top: TASMA + Y.bant,
           bottom: 0,
           background: [
-            "radial-gradient(300px 120px at 88% 100%, rgba(210, 64, 28, 0.42), rgba(210, 64, 28, 0) 100%)",
+            "radial-gradient(300px 120px at 88% 100%, rgba(224, 52, 0, 0.42), rgba(224, 52, 0, 0) 100%)",
             "radial-gradient(260px 120px at 30% 0%, rgba(58, 110, 165, 0.45), rgba(58, 110, 165, 0) 100%)",
             `linear-gradient(180deg, ${RENK.navy2} 0%, ${RENK.navy} 75%)`,
           ].join(", "),
@@ -428,7 +428,7 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
             style={{
               marginTop: 5,
               background: `linear-gradient(90deg, ${RENK.ember} 0%, #ec5a2c 55%, ${RENK.ember} 100%)`,
-              boxShadow: "0 3px 8px rgba(210, 64, 28, 0.3)",
+              boxShadow: "0 3px 8px rgba(224, 52, 0, 0.3)",
               color: RENK.paper,
               borderRadius: 10,
               textAlign: "center",
@@ -579,7 +579,7 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
             width: KART.w - 60,
             height: Y.seritH,
             borderRadius: 999,
-            background: `linear-gradient(90deg, ${RENK.ember} 0%, #ef6a35 50%, ${RENK.ember} 100%)`,
+            background: `linear-gradient(90deg, ${RENK.ember} 0%, #f4561e 50%, ${RENK.ember} 100%)`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -711,8 +711,8 @@ export const Kartvizit: React.FC<{ kesimCizgisi?: boolean }> = ({ kesimCizgisi =
               style={{
                 height: 38,
                 borderRadius: 999,
-                background: `linear-gradient(90deg, ${RENK.ember} 0%, #ef6a35 55%, ${RENK.emberOnNavy} 100%)`,
-                boxShadow: "0 0 0 2px rgba(255, 255, 255, 0.22), 0 6px 16px rgba(210, 64, 28, 0.5)",
+                background: `linear-gradient(90deg, ${RENK.ember} 0%, #f4561e 55%, ${RENK.emberOnNavy} 100%)`,
+                boxShadow: "0 0 0 2px rgba(255, 255, 255, 0.22), 0 6px 16px rgba(224, 52, 0, 0.5)",
                 display: "flex",
                 alignItems: "center",
                 padding: "0 18px 0 5px",

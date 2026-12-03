@@ -35,7 +35,7 @@ const Zemin: React.FC = () => {
       style={{
         background: [
           `radial-gradient(620px 520px at ${x1}% ${y1}%, rgba(58, 110, 165, 0.55), rgba(58, 110, 165, 0) 100%)`,
-          `radial-gradient(680px 560px at ${x2}% ${y2}%, rgba(210, 64, 28, 0.5), rgba(210, 64, 28, 0) 100%)`,
+          `radial-gradient(680px 560px at ${x2}% ${y2}%, rgba(224, 52, 0, 0.5), rgba(224, 52, 0, 0) 100%)`,
           `linear-gradient(180deg, ${RENK.navy2} 0%, ${RENK.navy} 55%, #071a33 100%)`,
         ].join(", "),
       }}
@@ -256,8 +256,8 @@ const AltBilgi: React.FC = () => {
               display: "flex",
               alignItems: "center",
               gap: 22,
-              background: `linear-gradient(90deg, ${RENK.ember} 0%, #ef6a35 55%, ${RENK.emberOnNavy} 100%)`,
-              boxShadow: `0 0 0 4px rgba(255,255,255,${0.18 + 0.25 * nabiz}), 0 16px ${36 + 20 * nabiz}px rgba(210, 64, 28, ${0.45 + 0.25 * nabiz})`,
+              background: `linear-gradient(90deg, ${RENK.ember} 0%, #f4561e 55%, ${RENK.emberOnNavy} 100%)`,
+              boxShadow: `0 0 0 4px rgba(255,255,255,${0.18 + 0.25 * nabiz}), 0 16px ${36 + 20 * nabiz}px rgba(224, 52, 0, ${0.45 + 0.25 * nabiz})`,
               color: RENK.paper,
             }}
           >

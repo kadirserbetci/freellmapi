@@ -82,7 +82,7 @@ const kullanim = [
     ciz: () => [z.oda({ pencere: 'kar' }), z.boru('M150 296V306H430', '#c3cdd9', 22), z.st('M190 306h230', '#9fb0c4', 22, ' stroke-dasharray="3 9" opacity=".5"'), z.kombi({ x: 70, y: 92, semboller: ['kar'] }), z.termometre(318, 230, { seviye: 0.1 }), z.kar(390, 140, 1.5, P.cold, 3)] },
   { key: 'kullanim-bakim-zamani', hedef: U('kombi-bakimi-ne-zaman-yapilir'), ton: 'gunes',
     alt: 'Kombi bakımı için en uygun dönem: ısıtma sezonu başlamadan önce, yaz sonu ve sonbahar başı',
-    ciz: () => [zemin(336, 300), z.takvim(56, 92, { s: 1.2, ay: 'EYLÜL', isaret: [12] }), z.yaprak(270, 80, 1.2, 30, '#e08a3c'), z.yaprak(250, 210, 0.9, -20, '#d2401c'), z.yaprak(300, 300, 1, 60, '#e0a030'), z.kombi({ x: 330, y: 92, ekran: '--' }), z.teknisyen(538, 350, { poz: 'tablet', s: 0.95 })] },
+    ciz: () => [zemin(336, 300), z.takvim(56, 92, { s: 1.2, ay: 'EYLÜL', isaret: [12] }), z.yaprak(270, 80, 1.2, 30, '#e08a3c'), z.yaprak(250, 210, 0.9, -20, '#e03400'), z.yaprak(300, 300, 1, 60, '#e0a030'), z.kombi({ x: 330, y: 92, ekran: '--' }), z.teknisyen(538, 350, { poz: 'tablet', s: 0.95 })] },
   { key: 'kullanim-surekli-acik', hedef: U('kombi-surekli-acik-kalmali-mi'), ton: 'notr',
     alt: 'Gün boyu oda termostatının kontrolünde çalışan kombi: saat, termostat ve dengeli oda sıcaklığı',
     ciz: () => [zemin(336, 300), z.saat(126, 150, 66), z.etiket(126, 268, '24 SAAT', { bg: P.navy3 }), z.kombi({ x: 262, y: 96, ekran: '50°', semboller: ['alev'] }), z.termostat(462, 76, { deger: '21°' }), z.cizgi(446, 236, { w: 140, h: 50, tip: 'sabit', renk: P.ok })] },
@@ -98,7 +98,7 @@ const kullanim = [
   { key: 'kullanim-ekran-sembolleri', hedef: U('kombi-ekranindaki-semboller'), ton: 'lacivert',
     alt: 'Kombi ekranında sık görülen semboller: brülör alevi, ısıtma, sıcak su, donma koruması, servis ve arıza',
     ciz: () => [z.kart(36, 36, 568, 328, { renk: '#071a33', cizgi: '#33547d', golgeli: false }),
-      ...[['alev', 'ALEV', '#ff8a5c'], ['petek', 'ISITMA', '#7fe0a8'], ['musluk', 'SICAK SU', '#7fc4ff'], ['kar', 'DONMA KORUMASI', '#bfe3ff'], ['anahtar', 'SERVİS', '#ffd166'], ['uyari', 'ARIZA', '#ff8a5c']]
+      ...[['alev', 'ALEV', '#ff7a45'], ['petek', 'ISITMA', '#7fe0a8'], ['musluk', 'SICAK SU', '#7fc4ff'], ['kar', 'DONMA KORUMASI', '#bfe3ff'], ['anahtar', 'SERVİS', '#ffd166'], ['uyari', 'ARIZA', '#ff7a45']]
         .map(([s, t, c], i) => { const cx = 134 + (i % 3) * 186, cy = 128 + Math.floor(i / 3) * 140; return z.ci(cx, cy, 40, '#0e2a4f') + z.sembol(s, cx, cy, 3.4, c) + z.yazi(cx, cy + 68, t, { size: 15, fill: '#c9d4e5' }); })] },
   { key: 'kullanim-su-basinci', hedef: U('kombi-su-basinci-ne-kadar-olmali'), ton: 'notr',
     alt: 'Kombi su basıncı ne kadar olmalı: soğukken yaklaşık 1–1,5 bar, çalışırken ısınan su genleştiği için biraz daha yüksek, yaklaşık 2 bar',
@@ -200,8 +200,8 @@ export const MARKA_KODLARI = { vaillant: 'F.00', demirdokum: 'F.022', baymak: 'E
 const MARKA_ADI = { vaillant: 'Vaillant', demirdokum: 'DemirDöküm', baymak: 'Baymak', bosch: 'Bosch', buderus: 'Buderus', eca: 'E.C.A.', viessmann: 'Viessmann', ariston: 'Ariston', protherm: 'Protherm', ferroli: 'Ferroli', airfel: 'Airfel', alarko: 'Alarko' };
 const MARKA_TON = ['notr', 'soguk', 'sicak', 'mor', 'yesil', 'gunes'];
 const markaDuzen = [
-  (kod) => [z.oda({ bitki: 596 }), z.kombi({ x: 60, y: 92, ekran: kod, durum: 'hata' }), z.yakin(318, 178, 84, z.ekran(246, 136, { w: 144, h: 84, metin: kod, renk: '#ff8a5c' }), { hedef: [120, 232] }), z.kilavuz(448, 150, { s: 0.85 }), z.rozet(536, 132, 'bilgi', 18)],
-  (kod) => [zemin(334, 280), z.ekran(52, 70, { w: 270, h: 144, metin: kod, renk: '#ff8a5c', alt: 'EKRANDAKİ KOD' }), z.kilavuz(106, 230, { s: 0.7 }), z.teknisyen(470, 350, { poz: 'tablet' })],
+  (kod) => [z.oda({ bitki: 596 }), z.kombi({ x: 60, y: 92, ekran: kod, durum: 'hata' }), z.yakin(318, 178, 84, z.ekran(246, 136, { w: 144, h: 84, metin: kod, renk: '#ff7a45' }), { hedef: [120, 232] }), z.kilavuz(448, 150, { s: 0.85 }), z.rozet(536, 132, 'bilgi', 18)],
+  (kod) => [zemin(334, 280), z.ekran(52, 70, { w: 270, h: 144, metin: kod, renk: '#ff7a45', alt: 'EKRANDAKİ KOD' }), z.kilavuz(106, 230, { s: 0.7 }), z.teknisyen(470, 350, { poz: 'tablet' })],
   (kod) => [zemin(334, 280), z.kilavuz(70, 104, { s: 1.4 }), z.kombi({ x: 330, y: 92, ekran: kod, durum: 'hata' }), z.rozet(484, 126, 'bilgi', 22)],
   (kod) => [z.oda({ zemin: 'karo' }), z.kombi({ x: 76, y: 92, ekran: kod, durum: 'hata', isaret: true }), z.pano(290, 100, { baslik: 'KONTROL', isaretli: 2 }), z.kisi(520, 350, { poz: 'el', alet: 'telefon', ust: '#2f8f8a' })],
 ];
@@ -231,7 +231,7 @@ const ariza = [
   ['kombi-atesleme-yapmiyor', 'notr', 'Kombi ateşleme yapmıyor: brülörde kıvılcım var ama alev oluşmuyor',
     () => [zemin(320, 260), z.kart(60, 90, 520, 230), z.brulor(130, 220, { alevli: false, kivilcimli: true, s: 1.6, n: 7 }), z.rozet(520, 140, 'hayir', 26)]],
   ['kombi-reset-istiyor', 'sicak', 'Kombi sürekli reset istiyor: ekranda reset simgesi, kullanıcı reset tuşuna basıyor',
-    () => [z.oda({}), z.kombi({ x: 80, y: 92, semboller: ['reset'], durum: 'hata', isaret: true }), z.kisi(300, 350, { poz: 'isaret', ters: true, ust: '#3a6ea5' }), z.ekran(380, 70, { w: 200, h: 110, metin: 'RESET', renk: '#ff8a5c' })]],
+    () => [z.oda({}), z.kombi({ x: 80, y: 92, semboller: ['reset'], durum: 'hata', isaret: true }), z.kisi(300, 350, { poz: 'isaret', ters: true, ust: '#3a6ea5' }), z.ekran(380, 70, { w: 200, h: 110, metin: 'RESET', renk: '#ff7a45' })]],
   ['kombi-su-akitiyor', 'soguk', 'Kombi su akıtıyor: kombinin altından damlayan su ve yerde birikinti',
     () => [z.oda({ zemin: 'karo' }), z.kombi({ x: 200, y: 92, ekran: '1,0', durum: 'uyari', damla: true }), `<ellipse cx="268" cy="352" rx="86" ry="11" fill="#7fb0e6" opacity=".7"/>`, z.kova(400, 270, { kirli: false, w: 60, h: 50 })]],
   ['kombi-gec-isitiyor', 'sicak', 'Kombi geç ısıtıyor: petek yavaş ısınıyor, saat ilerliyor',
@@ -239,7 +239,7 @@ const ariza = [
   ['kombi-fazla-gaz-yakiyor', 'sicak', 'Kombi fazla gaz yakıyor: hızla dönen gaz sayacı ve artan tüketim grafiği',
     () => [zemin(326, 280), z.sayac(70, 110, { akis: true }), z.grafik(300, 96, { w: 200, h: 150, degerler: [40, 56, 74, 94], renk: P.ember, yon: 'yukari' }), z.alev(560, 300, 1.4, 'turuncu')]],
   ['kombi-hata-kodu-veriyor', 'notr', 'Kombi hata kodu veriyor: ekranda uyarı simgesi ve servis anahtarı',
-    () => [z.oda({}), z.kombi({ x: 80, y: 92, semboller: ['uyari', 'anahtar'], durum: 'hata' }), z.yakin(400, 180, 104, z.ekran(310, 128, { w: 180, h: 104, semboller: ['uyari', 'anahtar'], metin: '!', renk: '#ff8a5c' }), { hedef: [140, 232] })]],
+    () => [z.oda({}), z.kombi({ x: 80, y: 92, semboller: ['uyari', 'anahtar'], durum: 'hata' }), z.yakin(400, 180, 104, z.ekran(310, 128, { w: 180, h: 104, semboller: ['uyari', 'anahtar'], metin: '!', renk: '#ff7a45' }), { hedef: [140, 232] })]],
   ['kombi-alev-algilamiyor', 'notr', 'Kombi alev algılamıyor: alev var ama algılama elektrodu sinyal vermiyor',
     () => [zemin(320, 260), z.kart(60, 90, 520, 230), z.brulor(110, 220, { s: 1.4, n: 7 }), z.st('M460 300V170l-20-14', '#5a6b85', 6), z.st('M470 170h60', P.ember, 3, ' stroke-dasharray="8 8"'), z.rozet(540, 150, 'hayir', 22)]],
   ['kombi-devreye-girmiyor', 'soguk', 'Kombi devreye girmiyor: oda termostatı ısı istiyor ama kombi çalışmıyor',
@@ -263,7 +263,7 @@ const ariza = [
   ['kombi-sicak-suya-gecmiyor', 'soguk', 'Kombi sıcak suya geçmiyor: üç yollu vana ısıtma konumunda takılı kalmış, musluktan soğuk su akıyor',
     () => [zemin(330, 260), z.boru('M60 200H300V100M300 200V300', '#9fb0c4', 14), z.rr(268, 168, 64, 64, 12, P.navy3), z.ci(300, 200, 18, '#fff'), z.st('M300 200V180', P.ember, 5), z.rozet(352, 150, 'hayir', 18), z.etiket(160, 160, 'ÜÇ YOLLU VANA', { size: 13 }), z.musluk(410, 150, { sicak: false })]],
   ['kombi-ekranda-hata-gosteriyor', 'lacivert', 'Kombi ekranda hata gösteriyor: yanıp sönen uyarı simgesi; ekranın fotoğrafını çekmek servise yardımcı olur',
-    () => [z.ekran(70, 76, { w: 260, h: 150, semboller: ['uyari'], metin: '!', renk: '#ff8a5c', alt: 'EKRANDA UYARI' }), z.ci(200, 150, 112, 'none', ` stroke="${P.emberL}" stroke-width="3" opacity=".35"`), z.telefon(420, 120, { ekran: 'kamera' }), z.rozet(520, 120, 'bilgi', 18)]],
+    () => [z.ekran(70, 76, { w: 260, h: 150, semboller: ['uyari'], metin: '!', renk: '#ff7a45', alt: 'EKRANDA UYARI' }), z.ci(200, 150, 112, 'none', ` stroke="${P.emberL}" stroke-width="3" opacity=".35"`), z.telefon(420, 120, { ekran: 'kamera' }), z.rozet(520, 120, 'bilgi', 18)]],
   ['kombi-elektrik-almiyor', 'notr', 'Kombi elektrik almıyor: fiş prizden çıkmış, ekran kapalı',
     () => [z.oda({}), z.kombi({ x: 70, y: 92, ekran: '', durum: 'kapali' }), z.fis(270, 140, { s: 1.2 }), z.rozet(310, 104, 'uyari', 18)]],
   ['kombi-sigorta-attiriyor', 'sicak', 'Kombi sigorta attırıyor: sigorta kutusunda inmiş şalter ve kıvılcım',
@@ -373,7 +373,7 @@ const anaSayfa = [
   { key: 'ana-rota-petek', hedef: 'ana:rota:2', ton: 'soguk', alt: 'Isınmayan petek ve kar tanesi',
     ciz: () => [z.oda({ pencere: 'kar', px: 470 }), z.petek(120, 160, { n: 12, h: 146, durum: 'soguk', karlar: true })] },
   { key: 'ana-rota-kod', hedef: 'ana:rota:3', ton: 'lacivert', alt: 'Kombi ekranında hata kodu',
-    ciz: () => [z.ekran(120, 90, { w: 400, h: 210, metin: 'F.28', renk: '#ff8a5c', alt: 'EKRANDAKİ KOD' })] },
+    ciz: () => [z.ekran(120, 90, { w: 400, h: 210, metin: 'F.28', renk: '#ff7a45', alt: 'EKRANDAKİ KOD' })] },
   { key: 'ana-rota-su', hedef: 'ana:rota:4', ton: 'notr', alt: 'Su damlatan kombi ve düşük basınç gösteren manometre',
     ciz: () => [z.oda({ zemin: 'karo' }), z.kombi({ x: 100, y: 92, ekran: '0,5', durum: 'uyari', damla: true }), z.manometre(430, 180, 104, 0.5)] },
   { key: 'ana-rota-ucret', hedef: 'ana:rota:5', ton: 'gunes', alt: 'Ücretin işlemden önce bildirilmesi: onaylı iş listesi',
@@ -391,7 +391,7 @@ const anaSayfa = [
 // ---------------------------------------------------------------------------- F · Hata kodu akışı (332 sayfada ortak)
 const kodAkisi = [
   { key: 'kod-ariza', hedef: 'kod:ariza', ton: 'sicak', alt: 'Arıza: kombi ekranında hata kodu görünür',
-    ciz: () => [z.oda({}), z.kombi({ x: 110, y: 92, semboller: ['uyari'], durum: 'hata', isaret: true }), z.ci(170, 232, 70, 'none', ` stroke="${P.ember}" stroke-width="3" opacity=".3"`), z.rozet(330, 130, 'uyari', 30), z.ekran(380, 160, { w: 200, h: 104, metin: '!', renk: '#ff8a5c' })] },
+    ciz: () => [z.oda({}), z.kombi({ x: 110, y: 92, semboller: ['uyari'], durum: 'hata', isaret: true }), z.ci(170, 232, 70, 'none', ` stroke="${P.ember}" stroke-width="3" opacity=".3"`), z.rozet(330, 130, 'uyari', 30), z.ekran(380, 160, { w: 200, h: 104, metin: '!', renk: '#ff7a45' })] },
   { key: 'kod-sebep', hedef: 'kod:sebep', ton: 'notr', alt: 'Sebebi: büyüteçle incelenen kombi iç parçaları',
     ciz: () => [zemin(336, 220), z.kombi({ x: 150, y: 92, acik: true }), z.buyutec(330, 150, { r: 62 }), z.cark(470, 250, 36), z.ik('search', 450, 70, 40, P.navy3, 2.4)] },
   { key: 'kod-siz', hedef: 'kod:siz', ton: 'yesil', alt: 'Siz ne yapabilirsiniz: basıncı kontrol etmek ve kılavuzdaki güvenli adımları uygulamak',
@@ -411,7 +411,7 @@ const kurumsal = [
   { key: 'sayfa-hizmetler', hedef: '/hizmetler/', ton: 'sicak', alt: 'Hizmetlerimiz: çalışan kombi, ısınan petek ve alet çantasıyla teknisyen',
     ciz: () => [z.oda({ pencere: 'kar', px: 500 }), z.kombi({ x: 60, y: 92, ekran: '60°', semboller: ['alev'] }), z.petek(236, 196, { n: 7, h: 110 }), z.teknisyen(452, 350, { poz: 'el', alet: 'anahtar' }), z.canta(500, 292, { s: 0.6 })] },
   { key: 'sayfa-hata-kodlari', hedef: '/kombi-hata-kodlari/', ton: 'lacivert', alt: 'Hata kodu merkezi: kombi ekranındaki kod, üretici kılavuzu ve büyüteç',
-    ciz: () => [z.ekran(60, 96, { w: 300, h: 160, metin: 'F.28', renk: '#ff8a5c', alt: 'EKRANDAKİ KOD' }), z.kilavuz(410, 110, { s: 1.05 }), z.buyutec(520, 270, { r: 44 })] },
+    ciz: () => [z.ekran(60, 96, { w: 300, h: 160, metin: 'F.28', renk: '#ff7a45', alt: 'EKRANDAKİ KOD' }), z.kilavuz(410, 110, { s: 1.05 }), z.buyutec(520, 270, { r: 44 })] },
   { key: 'sayfa-hakkimizda', hedef: '/hakkimizda/', ton: 'gunes', alt: 'Ekibimiz: Keçiören’deki merkezimizden yola çıkan teknisyenler, servis aracı ve alet çantası',
     ciz: () => [z.estergon(548, 300, { s: 0.6 }), z.rr(0, 322, 640, 78, 0, '#cdd5df'), z.arac(24, 290, { s: 0.92 }), z.teknisyen(300, 350, { poz: 'tablet' }), z.teknisyen(392, 350, { poz: 'el', alet: 'anahtar', ten: P.skin2 }), z.canta(440, 290, { s: 0.6 })] },
 ];

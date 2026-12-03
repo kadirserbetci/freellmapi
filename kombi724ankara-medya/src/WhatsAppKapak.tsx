@@ -22,7 +22,7 @@ export const WhatsAppKapak: React.FC<{ guvenliAlan?: boolean }> = ({ guvenliAlan
       <AbsoluteFill
         style={{
           background: [
-            `radial-gradient(620px 460px at ${cx}px ${cy}px, rgba(210, 64, 28, 0.34), rgba(210, 64, 28, 0) 72%)`,
+            `radial-gradient(620px 460px at ${cx}px ${cy}px, rgba(224, 52, 0, 0.34), rgba(224, 52, 0, 0) 72%)`,
             "radial-gradient(900px 620px at 1700px 80px, rgba(31, 68, 114, 0.85), rgba(31, 68, 114, 0) 70%)",
             "radial-gradient(800px 600px at 160px 1000px, rgba(19, 49, 92, 0.9), rgba(19, 49, 92, 0) 70%)",
             "linear-gradient(180deg, #0e2b50 0%, #0b2545 55%, #08203c 100%)",

@@ -8,7 +8,7 @@ export const H = 400;
 
 export const P = {
   navy: '#0b2545', navy2: '#13315c', navy3: '#1f4472', ink: '#13223a',
-  ember: '#d2401c', emberL: '#ff8a5c', emberS: '#fcebe5',
+  ember: '#e03400', emberL: '#ff7a45', emberS: '#fde9e1',
   porc: '#f3f6f9', mist: '#e6ecf2', line: '#d5dde7', muted: '#4d5b70', steel: '#8796ab',
   ok: '#2f8f5b', okL: '#7fd6a3', okS: '#e7f4ec',
   cold: '#3a6ea5', coldL: '#9cc3ea', coldS: '#e8f0f9',
@@ -66,7 +66,7 @@ const DEFS = {
   gHill: lin('gHill', [[0, '#9ccf9f'], [1, '#6aa774']]),
   gTank: lin('gTank', [[0, '#ff7d5a'], [1, '#b8321a']], false),
   gCopper: lin('gCopper', [[0, '#e9a06a'], [1, '#b8642f']]),
-  rGlow: `<radialGradient id="rGlow"><stop offset="0" stop-color="#ff8a5c" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>`,
+  rGlow: `<radialGradient id="rGlow"><stop offset="0" stop-color="#ff7a45" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>`,
   rCold: `<radialGradient id="rCold"><stop offset="0" stop-color="#7fb0e6" stop-opacity=".45"/><stop offset="1" stop-color="#7fb0e6" stop-opacity="0"/></radialGradient>`,
 };
 
@@ -186,7 +186,7 @@ export const ekranSembol = {
 };
 
 export function kombi({ x = 90, y = 92, s = 1, ekran = '', durum = 'on', semboller = [], baca = true, acik = false, damla: dml = false, boru = true, isaret = false } = {}) {
-  const scr = { on: '#7fe0a8', hata: '#ff8a5c', off: '#5f7089', uyari: '#ffd166', kapali: '#33475f' }[durum] || '#7fe0a8';
+  const scr = { on: '#7fe0a8', hata: '#ff7a45', off: '#5f7089', uyari: '#ffd166', kapali: '#33475f' }[durum] || '#7fe0a8';
   let k = golge(64, 214, 76, 9) + rr(6, 8, 120, 172, 18, P.navy, ' opacity=".12"');
   if (baca) k += rr(46, -40, 28, 44, 3, 'url(#gMetal)') + rr(41, -46, 38, 10, 4, '#c3cdd9');
   k += rr(0, 0, 120, 172, 18, 'url(#gKombi)', ` stroke="#c3cdda" stroke-width="2"`);
@@ -207,7 +207,7 @@ export function kombi({ x = 90, y = 92, s = 1, ekran = '', durum = 'on', semboll
   k += ci(32, 163, 5.5, '#fff', ` stroke="#aebccc" stroke-width="2"`) + ci(88, 163, 5.5, '#fff', ` stroke="#aebccc" stroke-width="2"`) + ci(60, 163, 3, durum === 'hata' ? P.ember : durum === 'kapali' ? '#9fb0c4' : P.ok);
   if (isaret) k += ci(60, 163, 11, 'none', ` stroke="${P.ember}" stroke-width="3"`) + ci(60, 163, 17, 'none', ` stroke="${P.ember}" stroke-width="2" opacity=".45"`);
   if (boru) {
-    const cols = ['#d2401c', '#ef8a5a', '#d9a21f', '#3a6ea5', '#6d8fb5'];
+    const cols = ['#e03400', '#ef8a5a', '#d9a21f', '#3a6ea5', '#6d8fb5'];
     k += cols.map((c, i) => rr(18 + i * 19, 172, 8, 34, 2, c) + rr(15 + i * 19, 190, 14, 7, 2, '#9fb0c4')).join('');
   }
   if (dml) k += damla(70, 236, 0.7) + damla(52, 258, 0.5);
@@ -423,7 +423,7 @@ export function pano(x, y, { s = 1, n = 4, isaretli = 3, baslik } = {}) {
 }
 
 export function canta(x, y, { s = 1 } = {}) {
-  return g(x, y, golge(70, 82, 78, 7) + pa('M44 4h52v18h-10V14H54v8H44Z', '#33547d') + rr(0, 20, 140, 60, 10, P.ember) + rr(0, 20, 140, 16, 8, '#b23417') + rr(58, 30, 24, 12, 3, '#ffd2bf') + rr(8, 56, 124, 4, 2, '#000', ' opacity=".12"'), { s });
+  return g(x, y, golge(70, 82, 78, 7) + pa('M44 4h52v18h-10V14H54v8H44Z', '#33547d') + rr(0, 20, 140, 60, 10, P.ember) + rr(0, 20, 140, 16, 8, '#bd2e0a') + rr(58, 30, 24, 12, 3, '#ffd2bf') + rr(8, 56, 124, 4, 2, '#000', ' opacity=".12"'), { s });
 }
 
 export function buyutec(x, y, { s = 1, r = 40, ic = '' } = {}) {

@@ -225,7 +225,7 @@ export const MagnetOnizleme: React.FC = () => (
         <path d="M1000 470V400l60-50 60 50v70Z" fill="none" stroke="#e2481f" strokeWidth={7} strokeLinejoin="round" />
         <rect x={1045} y={425} width={30} height={45} fill="none" stroke="#3b82c4" strokeWidth={6} />
         <path d="M970 490c60-12 160-12 260 0" stroke="#2f8f5b" strokeWidth={8} fill="none" strokeLinecap="round" />
-        <circle cx={1100} cy={292} r={22} fill="#d2401c" />
+        <circle cx={1100} cy={292} r={22} fill="#e03400" />
         <circle cx={1094} cy={286} r={7} fill="#ffffff" opacity={0.45} />
       </g>
     </svg>

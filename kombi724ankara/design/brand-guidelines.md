@@ -47,9 +47,9 @@
 | --- | --- | --- |
 | Gece laciverti (ana) | `#0B2545` | Logo zemini, başlıklar, koyu bantlar, footer |
 | Lacivert 2 / 3 | `#13315C` / `#1F4472` | Koyu bant içi kartlar, hover |
-| Kor turuncusu (vurgu) | `#D2401C` | Birincil buton, vurgu çizgisi, logo yayı, simgeler |
-| Kor koyu | `#B23417` | Hover, beyaz zeminde küçük vurgu metni |
-| Kor açık (lacivert üstünde) | `#FF8A5C` | Koyu zeminde vurgu metni |
+| Kor turuncusu (vurgu) | `#E03400` | Birincil buton, vurgu çizgisi, logo yayı, simgeler |
+| Kor koyu | `#BD2E0A` | Hover, beyaz zeminde küçük vurgu metni |
+| Kor açık (lacivert üstünde) | `#FF7A45` | Koyu zeminde vurgu metni |
 | Porselen | `#F3F6F9` | Açık bant zemini |
 | Çelik | `#5A6B85` | Logo alt yazısı, ikincil metin |
 | WhatsApp yeşili | `#0E7A3E` | Yalnızca WhatsApp eylemleri |

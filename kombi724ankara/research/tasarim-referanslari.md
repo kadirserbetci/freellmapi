@@ -27,7 +27,7 @@ Bu belge `turkiye-50-kombi-servisi-analizi.md` (51 site) ve `kurumsal-ureticiler
 ## Görsel kimlik kararı (özet)
 
 - **Ana renk:** Gece laciverti `#0B2545` (güven, kurumsallık; üretici sitelerinde koyu tonlu menü ve başlıklar).
-- **Vurgu:** Kor turuncusu `#D2401C` (ısı, alev; yalnızca birincil eylem ve vurgu çizgisi).
+- **Vurgu:** Kor turuncusu `#E03400` (ısı, alev; yalnızca birincil eylem ve vurgu çizgisi).
 - **Zemin:** Beyaz + porselen `#F3F6F9` bantlar; koyu premium bantlar lacivert.
 - **Yazı:** Archivo (OFL lisanslı); başlıklar geniş (expanded) kesim, metin normal genişlik.
 - **İmza öğe:** Logodaki basınç göstergesi yayı; sayfalarda manometre ve kombi kesit şeması olarak tekrar eder.

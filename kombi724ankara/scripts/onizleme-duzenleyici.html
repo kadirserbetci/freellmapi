@@ -15,8 +15,8 @@
   --fg: #0B2545;
   --muted: #4E607A;
   --line: #C9D3E0;
-  --accent: #D2401C;       /* kor turuncusu: düzenleme modu ve kayıt durumu */
-  --accent-strong: #B23417;
+  --accent: #E03400;       /* kor turuncusu: düzenleme modu ve kayıt durumu */
+  --accent-strong: #BD2E0A;
   --accent-soft: #FBE6DF;
   --ok: #1D6B41;
   --ok-soft: #E3F2E9;
@@ -26,13 +26,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0A1322; --surface: #13213A; --fg: #E6EDF5; --muted: #9FB0C7; --line: #2A3D5E;
-    --accent: #FF8A5C; --accent-strong: #FF9E78; --accent-soft: #3A2016; --ok: #6FD49A; --ok-soft: #12301F;
+    --accent: #FF7A45; --accent-strong: #FF9E78; --accent-soft: #3A2016; --ok: #6FD49A; --ok-soft: #12301F;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0A1322; --surface: #13213A; --fg: #E6EDF5; --muted: #9FB0C7; --line: #2A3D5E;
-  --accent: #FF8A5C; --accent-strong: #FF9E78; --accent-soft: #3A2016; --ok: #6FD49A; --ok-soft: #12301F;
+  --accent: #FF7A45; --accent-strong: #FF9E78; --accent-soft: #3A2016; --ok: #6FD49A; --ok-soft: #12301F;
   color-scheme: dark;
 }
 [hidden] { display: none !important; }
@@ -291,9 +291,9 @@ iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff;
     doc.__k724 = true;
     var st = doc.createElement('style');
     st.textContent =
-      'body.k-edit :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,summary,label,blockquote,a,button,img):hover{outline:2px dashed #D2401C;outline-offset:3px;cursor:text}' +
+      'body.k-edit :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,summary,label,blockquote,a,button,img):hover{outline:2px dashed #E03400;outline-offset:3px;cursor:text}' +
       'body.k-edit img:hover{cursor:pointer}' +
-      'body.k-edit [contenteditable]{outline:2px solid #D2401C!important;outline-offset:3px;background:rgba(210,64,28,.07);cursor:text}' +
+      'body.k-edit [contenteditable]{outline:2px solid #E03400!important;outline-offset:3px;background:rgba(224,52,0,.07);cursor:text}' +
       'body.k-edit [data-k-edited]{box-shadow:inset 0 -3px 0 rgba(242,169,0,.75)}' +
       'body.k-edit img[data-k-edited]{box-shadow:0 0 0 4px rgba(242,169,0,.85)}';
     doc.head.appendChild(st);

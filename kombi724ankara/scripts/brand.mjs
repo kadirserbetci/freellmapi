@@ -62,10 +62,10 @@ const ogCss = `body{background:#0B2545;color:#fff;font-family:A,Arial,sans-serif
 .l{padding:var(--pad);display:flex;flex-direction:column;position:relative;z-index:1}
 .l svg{align-self:flex-start;height:var(--logo);width:auto}
 h1{margin:auto 0 0;font-size:var(--h1);line-height:.95;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
-h1 span{color:#FF8A5C}
+h1 span{color:#FF7A45}
 p{margin:.55em 0 0;font-size:var(--p);color:#C9D4E5;font-weight:500;line-height:1.3;max-width:24em}
 .t{margin-top:var(--gap);display:flex;gap:16px;align-items:center;font-size:var(--tel);font-weight:750;font-variant-numeric:tabular-nums}
-.t b{background:#D2401C;border-radius:14px;padding:.22em .6em}
+.t b{background:#E03400;border-radius:14px;padding:.22em .6em}
 .t small{font-size:.62em;color:#C9D4E5;font-weight:500}
 .r{position:relative}.r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,72% 40%)}
 .r:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0B2545 0,rgba(11,37,69,0) 38%)}`;

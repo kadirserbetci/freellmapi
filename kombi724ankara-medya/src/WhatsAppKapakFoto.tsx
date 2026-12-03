@@ -82,7 +82,7 @@ export const WhatsAppKapakFoto: React.FC<{ guvenliAlan?: boolean }> = ({ guvenli
             backgroundColor: RENK.ember,
             borderRadius: 16,
             padding: "20px 30px 20px 26px",
-            boxShadow: "0 14px 30px rgba(210, 64, 28, 0.35)",
+            boxShadow: "0 14px 30px rgba(224, 52, 0, 0.35)",
           }}
         >
           <Ikon ad="phone" boyut={42} renk={RENK.paper} kalinlik={2.1} />

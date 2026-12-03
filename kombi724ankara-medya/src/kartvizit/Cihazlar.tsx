@@ -175,7 +175,7 @@ export const CamasirMakinesi: React.FC<{ boyut: number }> = ({ boyut }) => (
     </EkranYazisi>
     <circle cx={74} cy={13.4} r={6.2} fill="url(#kvKrom)" stroke="#7f93ab" strokeWidth={0.6} />
     <circle cx={74} cy={13.4} r={3.8} fill="#f4f7fa" />
-    <path d="M74 13.4 71.4 10.8" stroke="#d2401c" strokeWidth={1.5} strokeLinecap="round" />
+    <path d="M74 13.4 71.4 10.8" stroke="#e03400" strokeWidth={1.5} strokeLinecap="round" />
     <circle cx={50} cy={57} r={28.5} fill="#e4eaf1" />
     <circle cx={50} cy={57} r={25.5} fill="url(#kvKrom)" stroke="#7f93ab" strokeWidth={0.6} />
     <circle cx={50} cy={57} r={20.8} fill="#1a2b40" />
@@ -261,7 +261,7 @@ export const AnkastreFirin: React.FC<{ boyut: number }> = ({ boyut }) => (
       <g key={cx}>
         <circle cx={cx} cy={16.7} r={5.2} fill="url(#kvKrom)" stroke="#6d8fb5" strokeWidth={0.6} />
         <circle cx={cx} cy={16.7} r={2.6} fill="#e4eaf1" />
-        <path d={`M${cx} 16.7V12.4`} stroke="#d2401c" strokeWidth={1.3} strokeLinecap="round" />
+        <path d={`M${cx} 16.7V12.4`} stroke="#e03400" strokeWidth={1.3} strokeLinecap="round" />
       </g>
     ))}
     <rect x={36} y={11.4} width={28} height={10.6} rx={2} fill="#050b14" stroke="#33475f" strokeWidth={0.6} />
@@ -299,12 +299,12 @@ export const Supurge: React.FC<{ boyut: number }> = ({ boyut }) => (
     <path d={HORTUM} stroke="#1d2f45" strokeWidth={6.4} fill="none" strokeLinecap="round" />
     <path d={HORTUM} stroke="#55708f" strokeWidth={6.4} fill="none" strokeDasharray="1.4 2.2" opacity={0.85} />
     <path d={HORTUM} stroke="#ffffff" strokeWidth={1} fill="none" opacity={0.2} transform="translate(-1.2 -0.6)" />
-    <path d="M75.6 27.4 78.6 37.8" stroke="#d2401c" strokeWidth={7.4} strokeLinecap="round" />
+    <path d="M75.6 27.4 78.6 37.8" stroke="#e03400" strokeWidth={7.4} strokeLinecap="round" />
     <path d="M74.6 28.6 76.6 34.6" stroke="#ff9a6a" strokeWidth={1.6} strokeLinecap="round" opacity={0.9} />
     <path d="M78.6 37.8 85.6 83" stroke="#b9c5d3" strokeWidth={4.4} strokeLinecap="round" />
     <path d="M79.6 40 85.4 78" stroke="#ffffff" strokeWidth={1.2} opacity={0.8} strokeLinecap="round" />
     <path d="M71 84h26a3 3 0 0 1 3 3v2.6a1.6 1.6 0 0 1-1.6 1.6H70a2 2 0 0 1-2-2v-1.2a4 4 0 0 1 3-4Z" fill="#1d2f45" />
-    <rect x={73} y={85.6} width={22} height={1.8} rx={0.9} fill="#d2401c" />
+    <rect x={73} y={85.6} width={22} height={1.8} rx={0.9} fill="#e03400" />
     <path d="M10 88.5c-2-19.5 9-34.5 28-34.5 16 0 26 11 26 25.5v9Z" fill="url(#kvGovde)" stroke="#0b2545" strokeOpacity={0.22} strokeWidth={1} />
     <path d="M15.5 71c2.6-9.4 10.4-15.4 21.4-15.8 7.6-.3 14 2.4 18 7.4-9.4-2-21.4-1-30.6 3.8-4 2-6.8 3.6-8.8 4.6Z" fill="url(#kvKor)" />
     <path d="M19 63.4c4-4 9-6.4 15-7" stroke="#ffffff" strokeWidth={1.8} fill="none" opacity={0.8} strokeLinecap="round" />

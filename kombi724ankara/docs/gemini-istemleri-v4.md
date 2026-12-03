@@ -19,7 +19,7 @@ Bu istemler yenileme brifinin görsel yönetmenliğine göre yazıldı (Bölüm 
 
 ## Ortak stil (her istemin başına ekleyin)
 ```
-Gerçekçi belgesel fotoğraf, profesyonel fotoğraf makinesiyle çekilmiş gibi. Türkiye'de modern, temiz ve düzenli bir apartman dairesi; doğal gün ışığı pencereden geliyor. Teknisyen 35-45 yaşlarında, bakımlı, sakin ve özenli; lacivert (#0B2545) iş kıyafeti giyiyor, omuz ve cep kenarlarında ince turuncu (#D2401C) şeritler var, göğsündeki arma alanı boş (yazı ve logo yok). Ayaklarında mavi tek kullanımlık galoş var. Kombi markasız, beyaz, duvar tipi, yoğuşmalı; ön yüzünde hiçbir yazı, logo ya da marka yok; altından düzgün bakır ve beyaz borular çıkıyor. Renkler: sıcak beyazlar, lacivert gölgeler, hafif sıcak ton; yumuşak kontrast. Görselde hiçbir yerde yazı, harf, rakam, logo, marka, filigran yok. Abartılı poz yok; doğal ve güven veren bir an.
+Gerçekçi belgesel fotoğraf, profesyonel fotoğraf makinesiyle çekilmiş gibi. Türkiye'de modern, temiz ve düzenli bir apartman dairesi; doğal gün ışığı pencereden geliyor. Teknisyen 35-45 yaşlarında, bakımlı, sakin ve özenli; lacivert (#0B2545) iş kıyafeti giyiyor, omuz ve cep kenarlarında ince turuncu (#E03400) şeritler var, göğsündeki arma alanı boş (yazı ve logo yok). Ayaklarında mavi tek kullanımlık galoş var. Kombi markasız, beyaz, duvar tipi, yoğuşmalı; ön yüzünde hiçbir yazı, logo ya da marka yok; altından düzgün bakır ve beyaz borular çıkıyor. Renkler: sıcak beyazlar, lacivert gölgeler, hafif sıcak ton; yumuşak kontrast. Görselde hiçbir yerde yazı, harf, rakam, logo, marka, filigran yok. Abartılı poz yok; doğal ve güven veren bir an.
 ```
 
 ## 1. Ana sayfa kapak görseli (en önemli görsel)
