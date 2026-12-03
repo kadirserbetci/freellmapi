@@ -1930,6 +1930,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/boru-izolasyonu/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/boyler/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2020,6 +2026,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/hava-ayirici/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/hava-fazlalik-katsayisi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2038,7 +2050,19 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/hidrolik-ayirici/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/histerezis/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/isi-koprusu/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -2056,7 +2080,19 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/boru-tipleri/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/karbonmonoksit/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/kaskad-sistem/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -2104,6 +2140,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/korozyon/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/kurum/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2129,6 +2171,12 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/nox-sinifi/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/oksijen-difuzyonu/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -2164,7 +2212,19 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/ph-degeri/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/pislik-tutucu/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/pompa-basma-yuksekligi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -2218,13 +2278,43 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/tampon-tank/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/tek-ve-cift-borulu-tesisat/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/termokupl/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/termostatik-karisim-vanasi/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/ters-donuslu-tesisat/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/topraklama/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/u-degeri/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -2237,6 +2327,12 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/yerden-isitma/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/zon-vanasi/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

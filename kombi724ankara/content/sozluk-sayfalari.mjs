@@ -1949,4 +1949,556 @@ Kapağı eksik veya contası hasarlı bir yanma odası, hem verimi düşürür h
 Yanma odası, gaz ve yüksek sıcaklıkla ilgili güvenlik elemanları içerdiği için kullanıcı tarafından açılmamalıdır.`,
     safety: true,
   }),
+
+  T('Kaskad sistem', 'kaskad-sistem', {
+    en: 'cascade system',
+    def: 'Birden fazla kombinin veya kazanın aynı tesisatı birlikte ısıttığı, ihtiyaca göre sırayla devreye girdiği bağlantı düzeni.',
+    desc: 'Kaskad sistem nedir? Birden fazla kombinin aynı tesisatı birlikte ısıtması, kaskad kontrol, hidrolik ayırıcı ve bakımda dikkat edilecekler.',
+    parts: ['elektronik-ana-kart', 'sirkulasyon-pompasi'],
+    related: ['teknik-sozluk/hidrolik-ayirici', 'teknik-sozluk/modulasyon', 'teknik-sozluk/kazan', 'enerji-verimliligi/kombi-kapasitesi-nasil-secilir'],
+    body: `## Nasıl çalışır?
+
+Kaskad sistemde iki veya daha fazla duvar tipi kombi (ya da kazan) yan yana monte edilir ve ortak bir gidiş-dönüş hattına bağlanır. Bir **kaskad kontrol cihazı** veya cihazların kendi kartları ısı ihtiyacını izler:
+
+- İhtiyaç azken yalnızca bir cihaz düşük güçte çalışır.
+- İhtiyaç arttıkça ikinci, üçüncü cihaz sırayla devreye girer.
+- Yıpranma eşit dağılsın diye cihazların hangisinin önce çalışacağı dönüşümlü olarak değiştirilebilir.
+
+Cihazlar ile tesisat arasında genellikle bir **hidrolik ayırıcı** bulunur. Böylece her cihazın pompası kendi devresini, tesisatın pompaları da bina devresini birbirini etkilemeden çalıştırır.
+
+## Nerelerde kullanılır?
+
+- Tek bir kombinin gücünün yetmediği büyük müstakil evler ve villalar,
+- dükkân, ofis, atölye gibi iş yerleri,
+- kazan dairesi yerine duvar tipi cihazlarla ısıtılan küçük apartmanlar.
+
+## Avantajları
+
+- **Geniş modülasyon aralığı:** Bahar aylarında tek cihaz düşük güçte çalıştığı için kısa aralıklarla açılıp kapanma azalır.
+- **Yedeklilik:** Bir cihaz arızalandığında diğerleri ısıtmaya devam eder; ev tamamen soğuk kalmaz.
+- **Bakım kolaylığı:** Cihazlar tek tek bakıma alınabilir, sistem bütünüyle durmaz.
+
+## Dikkat edilecekler
+
+Kaskad sistemlerin tasarımı baca bağlantısı (ortak kaskad bacası veya ayrı bacalar), hidrolik denge, kontrol kablolaması ve gaz hattı kapasitesi açısından projelendirme gerektirir. Kurulum ile baca ve gaz tesisatındaki değişiklikler, doğal gaz dağıtım şirketinin yetkilendirdiği firmalarca yapılır.
+
+Bakımda her cihaz ayrı ayrı kontrol edilir. Ayrıca kaskad kontrolün sıralama ayarları, ortak sensörler ve pompaların çalışması gözden geçirilir.`,
+    faq: [['Evdeki iki kombiyi birbirine bağlayabilir miyim?', 'İki kombinin aynı tesisata bağlanması; hidrolik ayırıcı, uygun kontrol ve baca çözümü gerektiren bir projedir. Gelişigüzel yapılan bağlantıda cihazlar birbirinin akışını bozar ve arıza sıklaşır.']],
+  }),
+
+  T('Zon vanası', 'zon-vanasi', {
+    en: 'zone valve',
+    def: 'Tesisatın bir bölümüne (zona) giden suyu, o bölümün termostatından gelen komutla açıp kapatan motorlu vana.',
+    desc: 'Zon vanası nedir? Evi bölgelere ayırarak ısıtma, her zona ayrı termostat, kombiye çalışma sinyali, by-pass ihtiyacı ve arıza belirtileri.',
+    parts: ['sirkulasyon-pompasi', 'elektronik-ana-kart'],
+    faults: ['kombi-peteklerin-tamamini-isitmiyor', 'kombi-oda-termostatina-tepki-vermiyor'],
+    related: ['enerji-verimliligi/termostatik-vana-ile-oda-bazli-isitma', 'kombi-kullanimi/oda-termostati-nasil-kullanilir', 'teknik-sozluk/by-pass', 'teknik-sozluk/kolektor'],
+    body: `## Zon nedir?
+
+Zon, aynı programla ve aynı sıcaklıkta ısıtılan **tesisat bölümüdür**. Dubleks bir evde alt ve üst kat, bir dairede gündüz yaşanan bölüm ile yatak odaları ya da petek ve yerden ısıtma devreleri ayrı zonlar olabilir.
+
+## Zon vanası nasıl çalışır?
+
+1. Her zonun kendi oda termostatı vardır.
+2. Termostat ısı istediğinde o zonun motorlu vanası açılır.
+3. Vana tam açıldığında üzerindeki yardımcı kontak kombiye “çalış” sinyali verir.
+4. Bütün zonlar istenen sıcaklığa ulaştığında vanalar kapanır ve kombi durur.
+
+Vana motorları genellikle birkaç dakikada açılıp kapanır. Termostat ısı istedikten sonra kombinin hemen çalışmaması bu yüzden normaldir.
+
+## Termostatik vanadan farkı
+
+Termostatik vana tek bir peteği, bulunduğu odanın sıcaklığına göre kısar ve kombiye haber vermez. Zon vanası ise bir grup peteği veya bütün bir devreyi açıp kapatır ve kombinin çalışmasını yönetir. İkisi aynı evde birlikte de kullanılabilir.
+
+## Dikkat edilecekler
+
+- Bütün zonlar kapandığında pompa kapalı bir devreye basmasın diye tesisatta **by-pass** bulunmalı ya da pompa kombiyle birlikte durmalıdır.
+- Zonların boru çapları ve petek sayıları dengeli olmalıdır; aksi halde bir zon ısınırken diğeri geride kalır.
+- Birçok vana motorunda elle açma kolu bulunur. Motor arızalandığında vana bu kolla açık konuma alınarak o bölüm geçici olarak ısıtılabilir.
+
+## Arıza belirtileri
+
+- Bir katın veya bölümün petekleri soğuk, diğerleri sıcaksa,
+- termostat ısı istediği halde kombi hiç çalışmıyorsa,
+- vana motorundan uğultu geliyor ama vana hareket etmiyorsa
+
+zon vanası, motoru veya kablolaması kontrol edilmelidir.`,
+  }),
+
+  T('Termostatik karışım vanası', 'termostatik-karisim-vanasi', {
+    en: 'thermostatic mixing valve',
+    def: 'Sıcak ve soğuk suyu karıştırarak çıkıştaki suyu ayarlanan sıcaklıkta tutan vana; haşlanma riskini azaltır.',
+    desc: 'Termostatik karışım vanası nedir? Sıcak suyu sabit sıcaklıkta tutması, güneş enerjisi ve boylerle kullanımı, haşlanma koruması ve kirecin etkisi.',
+    parts: ['plakali-esanjor', 'akis-turbini'],
+    faults: ['kombi-sicak-su-cok-sicak-geliyor', 'kombi-sicak-su-dalgali'],
+    related: ['kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir', 'kombi-soru-cevap/gunes-enerjisi-kombiye-baglanir-mi', 'teknik-sozluk/boyler', 'teknik-sozluk/su-sertligi'],
+    body: `## Nasıl çalışır?
+
+Vananın içinde sıcaklığa duyarlı bir eleman (genellikle mumlu bir kartuş) bulunur. Çıkış suyu ayarlanandan sıcaksa eleman genişler, sıcak su girişini kısar ve soğuk suyu açar. Su soğursa bunun tersini yapar. Böylece vanaya gelen suyun sıcaklığı değişse bile musluğa giden su yaklaşık sabit kalır.
+
+## Kombili evlerde nerede kullanılır?
+
+- **Güneş enerjisi veya boyler ön ısıtması varsa:** Güneşte ısınan su yazın çok yüksek sıcaklığa çıkabilir. Bu su musluklara ulaşmadan önce karışım vanasından geçirilir.
+- **Çocuk, yaşlı veya engelli bireylerin bulunduğu evlerde:** Banyo hattına takılan karışım vanası, musluktan haşlayacak sıcaklıkta su gelmesini sınırlar.
+- **Termostatik bataryalar:** Duşlarda kullanılan termostatik bataryalar da aynı ilkeyle çalışır.
+
+Kombinin kendi sıcak su ayarı da suyu sınırlar. Ancak dışarıdan ön ısıtılmış su geldiğinde termostatik karışım vanası ek bir güvenlik katmanı sağlar.
+
+## Yerden ısıtmadaki karışım vanası farklıdır
+
+Yerden ısıtma devrelerinde kullanılan **üç yollu karışım vanası**, kalorifer suyunu soğutarak döşemeye uygun sıcaklıkta gönderir. Adı benzese de kullanım suyundaki termostatik karışım vanasından farklı bir parçadır.
+
+## Kireç ve bakım
+
+Sert suda kartuşun çevresinde kireç birikir; vana geç tepki verir veya sıcaklık dalgalanır. Vana girişlerindeki süzgeçler ve kartuş belirli aralıklarla kontrol edilmelidir. Karışım vanası arızalandığında sıcak su “bir sıcak bir soğuk” gelebilir ve bu durum kombi arızasıyla karıştırılabilir.`,
+  }),
+
+  T('Tek ve çift borulu tesisat', 'tek-ve-cift-borulu-tesisat', {
+    en: 'one-pipe and two-pipe systems',
+    def: 'Peteklerin kalorifer hattına bağlanma şekli: tek borulu sistemde petekler aynı halkaya sırayla, çift borulu sistemde ayrı gidiş ve dönüş hatlarına bağlanır.',
+    desc: 'Tek borulu ve çift borulu kalorifer tesisatı nedir? Peteklerin bağlanma şekli, sıcaklık dağılımı, kolektörlü sistem ve kombiye geçişteki önemi.',
+    parts: ['sirkulasyon-pompasi'],
+    faults: ['kombi-peteklerin-tamamini-isitmiyor'],
+    related: ['petek-ve-kalorifer-tesisati/kalorifer-tesisati-nasil-calisir', 'teknik-sozluk/ters-donuslu-tesisat', 'teknik-sozluk/kolektor', 'teknik-sozluk/balans-ayari'],
+    body: `## Çift borulu tesisat
+
+Türkiye’deki konut tesisatlarında en yaygın düzen çift borulu tesisattır. Kombiden çıkan **gidiş hattı** her peteğe sıcak su götürür. Peteklerden çıkan su ayrı bir **dönüş hattında** toplanıp kombiye geri gelir.
+
+- Her petek yaklaşık aynı sıcaklıkta su alır.
+- Petekler birbirinden bağımsız açılıp kapatılabilir.
+- Uzaktaki peteklerin de ısınması için balans ayarı gerekir.
+
+## Kolektörlü sistem
+
+Çift borulu sistemin bir türüdür. Her petek, dairenin ortasındaki bir **kolektöre** kendi gidiş ve dönüş borusuyla bağlanır. Yeni binalarda ve yerden ısıtmada yaygındır. Her hattın ayrı ayarlanabilmesi dengelemeyi kolaylaştırır.
+
+## Tek borulu tesisat
+
+Tek borulu sistemde su, peteklerin bağlı olduğu tek bir halka içinde dolaşır. Her petek bu halkadan suyun bir bölümünü alır ve soğuyan suyu yine aynı halkaya bırakır. Bu yüzden:
+
+- halkanın sonundaki peteklere daha soğuk su ulaşır,
+- son peteklerin daha büyük seçilmesi gerekir,
+- bir peteğin kapatılması diğerlerinin dengesini etkileyebilir.
+
+Tek borulu sistemlere daha çok eski binalarda ve bazı merkezi sistemlerde rastlanır.
+
+## Neden bilmek gerekir?
+
+- **Petek ısınmama şikâyetlerinde:** “Son oda hep soğuk” sorunu tek borulu sistemde tesisatın yapısından kaynaklanabilir. Çift borulu sistemde ise genellikle balans veya kirlilik sorunudur.
+- **Merkezi sistemden kombiye geçişte:** Tesisatın türü, pompa seçimi ve gereken hazırlık buna göre değişir.
+- **Termostatik vana takarken:** Tek borulu sistemlere uygun, by-pass’lı özel bağlantı parçaları gerekir.`,
+  }),
+
+  T('Ters dönüşlü tesisat', 'ters-donuslu-tesisat', {
+    en: 'reverse return (Tichelmann)',
+    def: 'İlk sıcak suyu alan peteğin dönüşte en son toplandığı, böylece her peteğin su yolunun yaklaşık eşit uzunlukta olduğu çift borulu tesisat düzeni.',
+    desc: 'Ters dönüşlü (Tichelmann) tesisat nedir? Eşit boru yolu mantığı, peteklerin dengeli ısınması, kullanıldığı yerler ve balans ayarıyla ilişkisi.',
+    faults: ['kombi-peteklerin-tamamini-isitmiyor'],
+    related: ['teknik-sozluk/tek-ve-cift-borulu-tesisat', 'teknik-sozluk/balans-ayari', 'petek-ve-kalorifer-tesisati/petek-neden-isinmaz', 'teknik-sozluk/kolektor'],
+    body: `## Doğrudan dönüşlü tesisatta ne olur?
+
+Klasik çift borulu tesisatta kombiye en yakın petek hem gidişte hem dönüşte en kısa yola sahiptir; en uzaktaki petek ise en uzun yola. Su, direnci az olan yolu tercih ettiği için yakın petekler hızlı ısınır, uzaktakiler geride kalır. Bu fark balans ayarıyla kapatılır.
+
+## Ters dönüşte yollar eşitlenir
+
+Ters dönüşlü düzende dönüş borusu, gidişin **tersi yönde** toplanır:
+
+- Gidişte ilk sıcak suyu alan petek, dönüşte kombiye en son bağlanır.
+- Gidişte en son su alan petek, dönüşte ilk sırada bağlanır.
+
+Sonuçta her peteğin gidiş ve dönüş yollarının toplamı yaklaşık eşit olur ve su petekler arasında daha dengeli dağılır. Bu düzen, onu tarif eden mühendisin adıyla **Tichelmann sistemi** olarak da anılır.
+
+## Nerelerde kullanılır?
+
+- Aynı hizada çok sayıda peteğin bulunduğu uzun koridorlu yapılar, okullar, ofisler,
+- güneş kolektörü grupları veya kaskad kazanlar gibi eşit akış istenen paralel bağlantılar,
+- bazı konut projelerinde petek hatları.
+
+## Sınırları
+
+Ters dönüş ek boru gerektirir ve petekler farklı büyüklükteyse dengeyi tek başına sağlamaz. Bu yüzden ters dönüşlü tesisatlarda da petek dönüş rekorlarıyla ince ayar yapılabilir. Kirli veya havalı bir tesisatta ise düzen ne olursa olsun petekler eşit ısınmaz; önce tesisatın temizliği ve havası kontrol edilmelidir.`,
+  }),
+
+  T('Hidrolik ayırıcı (denge kabı)', 'hidrolik-ayirici', {
+    en: 'hydraulic separator, low loss header',
+    def: 'Kombi veya kazan devresini, kendi pompaları olan tesisat devrelerinden hidrolik olarak ayıran düşük dirençli kap.',
+    desc: 'Hidrolik ayırıcı (denge kabı) nedir? Kombi devresi ile tesisat devrelerinin ayrılması, kaskad ve çok devreli sistemler, hava ve çamur ayırma görevi.',
+    parts: ['sirkulasyon-pompasi', 'tesisat-filtresi'],
+    related: ['teknik-sozluk/kaskad-sistem', 'teknik-sozluk/yerden-isitma', 'teknik-sozluk/hava-ayirici', 'teknik-sozluk/camur-magnetit'],
+    body: `## Sorun: pompalar birbirini etkiler
+
+Sıradan bir dairede kombinin kendi pompası bütün tesisatı dolaştırır. Tesisatta birden fazla pompa varsa, örneğin petek devresi, yerden ısıtma devresi ve boyler devresi ayrı pompalarla çalışıyorsa, bu pompalar aynı hatta birbirinin akışını iter ya da keser. Kombinin içinden geçen su miktarı da sürekli değişir.
+
+## Çözüm: düşük dirençli bir ara bölge
+
+Hidrolik ayırıcı, geniş çaplı dikey bir kaptır:
+
+- **Birincil taraf:** Kombi veya kazanlar, gidiş ve dönüşlerini kabın bir yanına bağlar.
+- **İkincil taraf:** Tesisat devreleri kendi pompalarıyla kabın diğer yanından su çeker ve geri verir.
+
+Kabın içinde su çok yavaş hareket ettiği için iki taraf arasında belirgin bir basınç farkı oluşmaz. Böylece her pompa yalnızca kendi devresini döndürür.
+
+## Ek görevleri
+
+Su kabın içinde yavaşladığı için:
+
+- havası üstteki otomatik purjörden atılır,
+- çamur ve tortu alttaki boşaltma vanasında toplanır; bazı modellerde mıknatıslı bölme de bulunur.
+
+## Nerelerde gerekir?
+
+- Kaskad (birden fazla cihazlı) sistemlerde,
+- petek ve yerden ısıtmanın ayrı pompalarla çalıştığı evlerde,
+- büyük hacimli veya eski, geniş çaplı tesisatlara kombi bağlanırken.
+
+Sıradan bir daire tesisatında genellikle gerekmez. Gereksiz bir ayırıcı, kombiye dönen suyu gidiş suyuyla karıştırıp ısıttığı için yoğuşmalı kombinin verimini düşürebilir. Bu nedenle ayırıcı ihtiyacı tesisata bakılarak belirlenir.`,
+  }),
+
+  T('Tampon tank', 'tampon-tank', {
+    en: 'buffer tank',
+    def: 'Kalorifer suyunu depolayan yalıtımlı tank; ısı üreten cihaz ile tesisat arasında ısı birikimi sağlar. Kullanım suyunu depolayan boylerden farklıdır.',
+    desc: 'Tampon tank (akümülasyon tankı) nedir, boylerden farkı ne? Isı pompası, katı yakıt ve güneş sistemlerinde kullanımı; kombili evlerde gerekip gerekmediği.',
+    faults: ['kombi-kisa-araliklarla-calisiyor'],
+    related: ['teknik-sozluk/boyler', 'teknik-sozluk/hidrolik-ayirici', 'teknik-sozluk/modulasyon', 'kombi-soru-cevap/gunes-enerjisi-kombiye-baglanir-mi'],
+    body: `## Boylerden farkı
+
+İki tank dışarıdan benzer görünür ama içlerindeki su farklıdır:
+
+| | Tampon tank | Boyler |
+|---|---|---|
+| İçindeki su | Kalorifer (tesisat) suyu | Musluktan akan kullanım suyu |
+| Görevi | Isıyı depolamak, cihazın çalışmasını dengelemek | Hazır sıcak su sağlamak |
+| Basınç | Kalorifer devresinin basıncı | Şebeke suyunun basıncı |
+
+## Hangi sistemlerde kullanılır?
+
+- **Isı pompaları:** Sık çalışıp durmalarını önlemek ve buz çözme sırasında ısı sağlamak için.
+- **Katı yakıtlı kazanlar:** Kazan tam güçte yanarken üretilen fazla ısıyı depolayıp sonra tesisata vermek için.
+- **Güneş ve hibrit sistemler:** Farklı ısı kaynaklarını tek bir depoda toplamak için.
+- **Hacmi çok küçük tesisatlar:** Az sayıda petekli veya zonlara bölünmüş sistemlerde cihazın kısa aralıklarla açılıp kapanmasını azaltmak için.
+
+## Kombili evlerde gerekir mi?
+
+Gücünü düşürebilen (modüle edebilen) bir kombi, sıradan bir daire tesisatında tampon tanka ihtiyaç duymaz. Gereksiz bir tank ısınmayı geciktirir ve yüzeyinden ısı kaybettirir.
+
+Tampon tank; kombinin en düşük gücü bile tesisatın ihtiyacından fazlaysa, zon vanaları tesisatı sık sık kapatıyorsa veya kombi başka bir ısı kaynağıyla birlikte çalışacaksa değerlendirilir. Karar, tesisatın hacmine ve cihazın modülasyon aralığına bakılarak verilir.
+
+## Bakımda dikkat edilecekler
+
+Tankın yalıtımı sağlam olmalı, üst noktasından havası alınabilmeli ve altında biriken tortu boşaltılabilmelidir. Tank da tesisatın bir parçası olduğu için tesisat suyunun kalitesi ve basıncı ona göre kontrol edilir.`,
+  }),
+
+  T('U değeri', 'u-degeri', {
+    en: 'U-value (thermal transmittance)',
+    def: 'Bir duvar, pencere veya çatının metrekaresinden, iç ve dış arasında 1 derece fark varken geçen ısı miktarı (W/m²K). Düşük olması daha iyi yalıtım demektir.',
+    desc: 'U değeri nedir, W/m²K ne demek? Duvar, pencere ve çatının ısı geçirgenliği, yalıtımla değişimi; kombi kapasitesine ve ısı kaybına etkisi.',
+    related: ['enerji-verimliligi/isi-kayiplari-nereden-olur', 'enerji-verimliligi/kombi-kapasitesi-nasil-secilir', 'teknik-sozluk/isi-koprusu', 'kombi-soru-cevap/mantolamadan-sonra-kombi-ayari-degismeli-mi'],
+    body: `## Basit tanım
+
+U değeri, bir yapı elemanının ısıyı ne kadar kolay geçirdiğini gösterir. Birimi **W/m²K**’dir: 1 m² yüzeyden, iç ve dış sıcaklık arasında 1 °C fark varken geçen ısının watt cinsinden değeridir.
+
+U değeri ne kadar **küçükse**, eleman o kadar iyi yalıtılmıştır.
+
+## Bir örnekle
+
+Bir duvarın U değeri 1,0 W/m²K olsun. İçerisi 21 °C, dışarısı −4 °C ise sıcaklık farkı 25 °C’dir. Bu duvarın her metrekaresinden yaklaşık 1,0 × 25 = 25 watt ısı kaybolur. Aynı duvar yalıtılıp U değeri 0,4’e düşerse kayıp metrekare başına yaklaşık 10 watt’a iner.
+
+## Hangi elemanlar ne kadar ısı geçirir?
+
+Değerler malzemeye, kalınlığa ve uygulamaya göre değişir. Genel eğilim şöyledir:
+
+- **Tek camlı eski pencereler** en çok ısı kaybettiren elemanlardandır.
+- **Çift camlı ve ısı kontrol kaplamalı camlar** pencere kaybını belirgin şekilde azaltır.
+- **Yalıtımsız betonarme kolon ve kirişler** tuğla duvardan daha fazla ısı geçirir.
+- **Yalıtımlı (mantolu) duvarlar ve çatılar** en düşük değerlere sahiptir.
+
+Türkiye’de binaların ısı yalıtım hesapları **TS 825** standardına göre yapılır. Standart, iklim bölgesine göre izin verilen en yüksek U değerlerini belirler.
+
+## Kombiyle ilişkisi
+
+- Evin ısı kaybı; her elemanın U değeri, alanı ve iç-dış sıcaklık farkı çarpılarak hesaplanır. **Kombi kapasitesi ve petek boyutu** bu hesaba dayanır.
+- Mantolama ve pencere değişikliği U değerlerini düşürür. Ev daha az ısı ister, kombi daha uzun süre düşük güçte çalışabilir.
+- Aynı kombi ve aynı ayarlarla iki evin faturası çok farklıysa, fark büyük ölçüde binaların U değerlerinden ve hava sızıntılarından kaynaklanır.`,
+  }),
+
+  T('Isı köprüsü', 'isi-koprusu', {
+    en: 'thermal bridge',
+    def: 'Yapı kabuğunda yalıtımın kesildiği veya zayıfladığı, ısının çevresine göre daha kolay kaçtığı bölge; kolon, kiriş, balkon döşemesi ve pencere kenarları gibi.',
+    desc: 'Isı köprüsü nedir? Kolon, kiriş, balkon ve pencere kenarlarında ısı kaçağı, köşelerde küf ve terleme; petek yerleşimine ve kombi tüketimine etkisi.',
+    related: ['enerji-verimliligi/isi-kayiplari-nereden-olur', 'teknik-sozluk/u-degeri', 'kombi-soru-cevap/kullanilmayan-odanin-petegi-kapatilmali-mi', 'enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir'],
+    body: `## Nerelerde oluşur?
+
+- **Betonarme kolon ve kirişler:** Tuğla duvar yalıtımlı olsa bile beton elemanlar ısıyı daha kolay iletir.
+- **Balkon döşemeleri:** İçerideki döşeme dışarıya kesintisiz uzandığı için soğuğu içeri taşır.
+- **Pencere ve kapı kenarları:** Doğrama ile duvarın birleştiği yerler, lento ve denizlik altları.
+- **Duvar-tavan ve duvar-döşeme köşeleri:** Özellikle çatı katı ve zemin kat dairelerinde.
+- **Panjur kutuları ve petek nişleri:** Duvarın inceldiği yerler.
+
+## Nasıl anlaşılır?
+
+Isı köprüsü olan bölgenin iç yüzeyi odanın geri kalanından daha soğuktur. Bu yüzden:
+
+- kışın köşelerde ve tavan birleşimlerinde **terleme, kararma ve küf** görülür,
+- elle dokunulduğunda duvarın belirli bir hattı belirgin şekilde soğuk hissedilir,
+- termal kamerayla bakıldığında soğuk çizgiler halinde görünür.
+
+Küf, yüzey sıcaklığı odadaki havanın yoğuşma sıcaklığının altına indiğinde başlar. Yani sorun yalnızca nem değil, soğuk yüzeydir.
+
+## Isıtma açısından önemi
+
+- Isı köprüleri evin ısı kaybını artırır; kombi aynı konfor için daha fazla gaz yakar.
+- Köprü olan duvarın önüne konan eşyalar havanın dolaşımını keser ve küf riskini büyütür.
+- Odayı çok düşük sıcaklıkta tutmak soğuk köşelerde yoğuşmayı artırabilir. Kullanılmayan odaların tamamen soğutulmaması bu yüzden önerilir.
+
+## Ne yapılabilir?
+
+Kalıcı çözüm, yalıtımın kesintisiz uygulanmasıdır: dış cephe mantolamasında kolon-kiriş hizalarının da kaplanması, balkon döşemelerinin alttan ve üstten yalıtılması, pencere değişiminde doğrama birleşimlerinin doğru yapılması. Kısa vadede düzenli havalandırma, mobilyaları dış duvardan biraz uzak tutmak ve odaları dengeli ısıtmak belirtileri azaltır.`,
+  }),
+
+  T('Pompa basma yüksekliği', 'pompa-basma-yuksekligi', {
+    en: 'pump head',
+    def: 'Pompanın suya kazandırabildiği basıncın metre su sütunu (mSS) cinsinden ifadesi; tesisattaki boru ve petek dirençlerini yenme gücünü gösterir.',
+    desc: 'Pompa basma yüksekliği nedir? Metre su sütunu, pompa eğrisi, kademe ve değişken devir; bina yüksekliğiyle karıştırılan bu değerin kombideki anlamı.',
+    parts: ['sirkulasyon-pompasi'],
+    faults: ['kombi-pompa-sesi', 'kombi-peteklerin-tamamini-isitmiyor'],
+    related: ['kombi-nasil-calisir/pompanin-calisma-prensibi', 'teknik-sozluk/debi', 'teknik-sozluk/kavitasyon', 'teknik-sozluk/on-basinc'],
+    body: `## Metre su sütunu ne demek?
+
+Basma yüksekliği, pompanın suyu açık bir boruda kaç metre yukarı itebileceği şeklinde tanımlanır ve **mSS** (metre su sütunu) ile gösterilir. Yaklaşık olarak 10 mSS, 1 bar basınç farkına karşılık gelir.
+
+## Bina yüksekliğiyle ilgisi yok
+
+Sık yapılan bir yanlış, kombi pompasının suyu üst kattaki peteğe “çıkardığını” düşünmektir. Kalorifer tesisatı **kapalı bir devredir**: yukarı çıkan suyun ağırlığı, aşağı inen suyun ağırlığıyla dengelenir. Pompanın yendiği şey yükseklik değil, suyun borulardan, dirseklerden, vanalardan ve peteklerden geçerken karşılaştığı **sürtünme direncidir**.
+
+Binanın yüksekliği ise tesisatın **dolum basıncını** belirler. Bu da manometrede okunan değer ve genleşme tankının ön basıncıyla ilgilidir.
+
+## Pompa eğrisi
+
+Her pompanın bir **eğrisi** vardır: debi arttıkça basma yüksekliği düşer. Tesisatın da bir direnç eğrisi vardır. Pompa, bu iki eğrinin kesiştiği noktada çalışır. Tesisat kirlenip daraldıkça direnç artar, debi düşer ve uzak petekler ısınmaz.
+
+## Kademe ve değişken devir
+
+- **Kademeli pompalar:** Eski kombilerde genellikle üç hız kademesi bulunur. Kademe büyüdükçe basma yüksekliği ve debi artar.
+- **Değişken devirli pompalar:** Yeni kombilerde kart, pompa hızını ihtiyaca göre sürekli ayarlar. Bazı modellerde sabit basınç veya oransal basınç modu servis menüsünden seçilir.
+
+## Ne zaman önemlidir?
+
+- Uzak peteklerin ısınmadığı büyük dairelerde ve dubleks evlerde,
+- yerden ısıtma gibi uzun borulu devrelerde,
+- tesisat değiştirildiğinde veya petek eklendiğinde.
+
+Pompa kademesini yükseltmek her sorunu çözmez; fazla debi gürültüye ve dönüş suyunun ısınmasına yol açabilir. Önce tesisatın temizliği, havası ve balansı kontrol edilmelidir.`,
+  }),
+
+  T('Hava ayırıcı', 'hava-ayirici', {
+    en: 'air separator (micro-bubble)',
+    def: 'Tesisat suyunun içindeki çok küçük hava kabarcıklarını yakalayıp üstündeki purjörden dışarı atan, genellikle gidiş hattına takılan parça.',
+    desc: 'Hava ayırıcı (mikro kabarcık ayırıcı) nedir? Sudaki çözünmüş havanın ayrılması, otomatik purjörden farkı, takıldığı yer ve sürekli hava yapan tesisatlar.',
+    parts: ['otomatik-hava-purjoru', 'sirkulasyon-pompasi'],
+    faults: ['kombi-ses-yapiyor', 'kombi-pompa-sesi'],
+    related: ['petek-ve-kalorifer-tesisati/tesisatta-hava-nasil-olusur', 'petek-ve-kalorifer-tesisati/peteklerde-hava-nasil-olusur', 'teknik-sozluk/hidrolik-ayirici', 'teknik-sozluk/korozyon'],
+    body: `## Su neden hava yapar?
+
+Musluk suyunda çözünmüş halde hava bulunur. Su ısındıkça bu havanın bir bölümü çözünmüş halden çıkar ve **mikro kabarcıklara** dönüşür. Kombinin eşanjörü tesisattaki en sıcak nokta olduğu için kabarcıklar en çok burada oluşur. Ardından suyla birlikte dolaşır ve suyun yavaşladığı yerlerde, yani peteklerin üst kısımlarında birikir.
+
+## Hava ayırıcı ne yapar?
+
+Ayırıcının gövdesinde suyun içinden geçtiği **tel örgü veya özel bir dolgu elemanı** bulunur. Küçük kabarcıklar bu yüzeylere tutunur, birleşip büyür ve yükselerek üstteki hava odasında toplanır. Buradaki şamandıralı purjör havayı dışarı atar.
+
+## Purjörden farkı
+
+- **Otomatik purjör:** Bir noktada birikmiş havayı dışarı atar. Kabarcıklar zaten oraya ulaşmışsa işe yarar.
+- **Hava ayırıcı:** Suyun içinde dolaşan mikro kabarcıkları aktif olarak yakalar. Böylece hava peteklere ulaşmadan tutulur.
+
+Kombinin içinde, pompanın üzerinde bir otomatik purjör bulunur. Ayrı bir hava ayırıcı ise tesisata dışarıdan eklenir.
+
+## Ne zaman faydalı olur?
+
+- Peteklerden sık sık hava alınması gerekiyorsa,
+- pompadan veya eşanjörden şırıltı ya da kaynama sesi geliyorsa,
+- tesisat büyük, çok katlı veya yerden ısıtmalıysa.
+
+Ayırıcı genellikle kombi çıkışındaki **gidiş hattına**, suyun en sıcak olduğu yere takılır.
+
+## Önce nedeni bulun
+
+Sürekli hava yapan bir tesisatta hava ayırıcı belirtiyi azaltır ama nedeni ortadan kaldırmaz. Sık sık su eklenmesi, küçük sızıntılar, oksijen geçiren borular veya korozyon kaynaklı gaz oluşumu ayrıca araştırılmalıdır.`,
+  }),
+
+  T('pH değeri (tesisat suyu)', 'ph-degeri', {
+    en: 'pH value',
+    def: 'Suyun asidik veya bazik olduğunu gösteren 0–14 arası ölçü; kalorifer suyunda metallerin aşınmasını doğrudan etkiler.',
+    desc: 'Kalorifer suyunun pH değeri neden önemli? Asidik ve bazik su, alüminyum eşanjörlü kombiler, inhibitörün etkisi ve pH ölçümünün yapılışı.',
+    parts: ['ana-esanjor', 'tesisat-filtresi'],
+    related: ['teknik-sozluk/korozyon', 'teknik-sozluk/inhibitor', 'teknik-sozluk/su-sertligi', 'petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir'],
+    body: `## pH ölçeği
+
+- **pH 7:** Nötr.
+- **7’nin altı:** Asidik. Değer düştükçe su metalleri daha hızlı aşındırır.
+- **7’nin üstü:** Bazik (alkali).
+
+Ölçek logaritmiktir: pH 6, pH 7’ye göre on kat daha asidiktir.
+
+## Kalorifer suyunda neden önemlidir?
+
+Kapalı tesisatta aynı su yıllarca dolaşır. Bu suyun pH değeri:
+
+- **çelik petek ve borular** için hafif bazik olduğunda aşınmayı yavaşlatır,
+- **alüminyum eşanjörler** için çok yüksek olmamalıdır, çünkü alüminyum yüksek pH’ta da aşınır.
+
+Bu yüzden özellikle alüminyum veya alüminyum-silisyum eşanjörlü yoğuşmalı kombilerde üreticiler tesisat suyu için belirli bir pH aralığı verir. Aralık markaya ve eşanjör malzemesine göre değişir; doğru değer cihazın kurulum kılavuzunda yazar. Avrupa’da bu konuda sık başvurulan kaynak, Alman **VDI 2035** rehberidir.
+
+## pH neden değişir?
+
+- Yeni doldurulan tesisatta su kısa sürede metallerle tepkimeye girer ve pH kendiliğinden değişir.
+- Kimyasal temizleyici yanlış dozda kullanılıp iyi durulanmamış olabilir.
+- Tesisata sürekli taze su giriyor olabilir.
+- Farklı metaller aynı devrede bulunuyor olabilir.
+
+## Nasıl ölçülür ve düzeltilir?
+
+pH, tesisattan alınan su örneğinde test şeridi veya dijital pH ölçerle ölçülür. Petek temizliğinden sonra ve yeni dolumdan birkaç hafta sonra bakmak anlamlıdır. Uygun bir **inhibitör**, hem pH’ı dengede tutmaya hem de metal yüzeylerde koruyucu bir tabaka oluşturmaya yardımcı olur. Kimyasal seçilirken eşanjör malzemesine uygun olup olmadığına bakılmalıdır.`,
+  }),
+
+  T('Korozyon', 'korozyon', {
+    en: 'corrosion',
+    def: 'Metallerin su ve oksijenle tepkimeye girerek aşınması; kalorifer tesisatında çamur, delinme ve sık hava yapmanın başlıca nedenlerinden biri.',
+    desc: 'Kalorifer tesisatında korozyon nedir? Oksijen girişi, galvanik korozyon, siyah çamur ve petek delinmesi; belirtileri ve korozyonu yavaşlatmanın yolları.',
+    parts: ['ana-esanjor', 'sirkulasyon-pompasi', 'tesisat-filtresi'],
+    faults: ['kombi-su-eksiltiyor', 'kombi-peteklerin-tamamini-isitmiyor'],
+    related: ['teknik-sozluk/camur-magnetit', 'teknik-sozluk/inhibitor', 'teknik-sozluk/oksijen-difuzyonu', 'teknik-sozluk/ph-degeri', 'petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir'],
+    body: `## Kapalı tesisatta korozyon nasıl olur?
+
+Kalorifer tesisatı kapalı bir devre olduğu için içindeki oksijen ilk dolumdan kısa süre sonra tükenir ve korozyon yavaşlar. Sorun, devreye **sürekli yeni oksijen girmesiyle** başlar:
+
+- tesisata sık sık taze su eklenmesi (küçük kaçaklar, emniyet ventilinden su atılması),
+- oksijen geçiren eski tip plastik borular,
+- tesisatın bazı noktalarının eksi basınca düşüp contalardan hava çekmesi.
+
+## Siyah çamur (magnetit)
+
+Oksijenin az olduğu ortamda çelik petekler yavaşça aşınır ve siyah, ince, mıknatısa yapışan bir çamur oluşur. Bu çamur peteklerin alt kısmında birikir, eşanjörün dar kanallarını tıkar ve pompayı zorlar.
+
+## Galvanik korozyon
+
+Farklı metaller (örneğin bakır boru, çelik petek ve alüminyum eşanjör) aynı suyla temas ettiğinde küçük bir pil gibi davranır. Daha “aktif” olan metal, diğerinin yerine aşınır. Bu yüzden karışık metalli tesisatlarda su kalitesi ve inhibitör daha da önemlidir.
+
+## Belirtiler
+
+- Peteklerden alınan suyun siyah veya kahverengi olması,
+- peteklerin alt kısımlarının soğuk kalması,
+- sık sık hava alma ihtiyacı (korozyon sırasında gaz da oluşabilir),
+- peteklerde iğne deliği gibi küçük sızıntılar,
+- eşanjör tıkanmasına bağlı kaynama sesi ve aşırı ısınma.
+
+## Korozyonu yavaşlatmak
+
+1. Tesisattaki kaçakları gidermek, sık su eklemeyi önlemek.
+2. Petek temizliğinden sonra tesisatı uygun bir inhibitörle doldurmak.
+3. Dönüş hattına çamur ayırıcı veya mıknatıslı filtre takmak.
+4. Tesisat suyunun pH değerini ve inhibitör seviyesini belirli aralıklarla kontrol ettirmek.`,
+  }),
+
+  T('Oksijen difüzyonu', 'oksijen-difuzyonu', {
+    en: 'oxygen diffusion',
+    def: 'Havadaki oksijenin bazı plastik boruların duvarından geçerek kalorifer suyuna karışması; tesisatta korozyon ve çamurun gizli nedenlerinden biri.',
+    desc: 'Oksijen difüzyonu nedir? Oksijen bariyersiz plastik borular, yerden ısıtmada çamur sorunu, EVOH bariyerli boru ve tesisatı korumanın yolları.',
+    parts: ['tesisat-filtresi', 'ana-esanjor'],
+    related: ['teknik-sozluk/korozyon', 'teknik-sozluk/yerden-isitma', 'teknik-sozluk/boru-tipleri', 'teknik-sozluk/camur-magnetit'],
+    body: `## Boru sağlam olsa bile
+
+Metal borular oksijen geçirmez. Bazı plastik borular ise gözle görülmeyecek kadar az da olsa oksijeni duvarlarından geçirir. Borunun dışındaki havada oksijen, içindeki suda olduğundan çok daha fazladır; bu fark yüzünden oksijen dışarıdan içeriye doğru yavaş ama sürekli süzülür. Tesisat hiç sızdırmasa bile suya her gün bir miktar oksijen girer.
+
+## Neden önemlidir?
+
+Kalorifer suyuna giren oksijen; çelik petek, pompa gövdesi ve eşanjör gibi metal parçalarda korozyonu besler. Sonuç:
+
+- siyah çamur (magnetit) birikmesi,
+- eşanjörün ve dar kanalların tıkanması,
+- pompanın zorlanması ve sık arıza.
+
+Sorun özellikle **eski yerden ısıtma** tesisatlarında belirgindir. Döşemenin içindeki yüzlerce metre boru, suyla temas eden çok büyük bir yüzey oluşturur.
+
+## Oksijen bariyerli borular
+
+Günümüzde ısıtma tesisatında kullanılan PEX ve PE-RT borular genellikle **EVOH** gibi bir oksijen bariyer katmanıyla üretilir. Alüminyum ara katmanlı çok katmanlı borular da oksijen geçirmez. Borunun üzerindeki baskıda oksijen bariyeri bilgisi yer alır.
+
+## Bariyersiz tesisat varsa ne yapılır?
+
+Döşemenin altındaki boruyu değiştirmek çoğu zaman pratik değildir. Bu durumda:
+
+- yerden ısıtma devresi bir **plakalı eşanjörle** kombi devresinden ayrılabilir; böylece oksijenli su kombiye ulaşmaz,
+- tesisata uygun bir **korozyon inhibitörü** eklenir ve düzeyi düzenli kontrol edilir,
+- dönüş hattına çamur ayırıcı veya mıknatıslı filtre takılır.
+
+Hangi çözümün uygun olduğu; tesisatın yaşına, boru türüne ve kombinin eşanjör malzemesine göre belirlenir.`,
+  }),
+
+  T('Kalorifer borusu tipleri', 'boru-tipleri', {
+    en: 'heating pipe types',
+    def: 'Kalorifer ve sıcak su tesisatında kullanılan boru malzemeleri: siyah çelik, bakır, PPR, PEX/PE-RT ve çok katmanlı borular.',
+    desc: 'Kalorifer tesisatında hangi borular kullanılır? Siyah çelik, bakır, PPR, PEX ve çok katmanlı boruların farkları, ısıl genleşme ve oksijen bariyeri.',
+    related: ['petek-ve-kalorifer-tesisati/kalorifer-tesisati-nasil-calisir', 'teknik-sozluk/oksijen-difuzyonu', 'teknik-sozluk/rakor', 'teknik-sozluk/boru-izolasyonu'],
+    body: `## Siyah çelik boru
+
+Eski binaların kalorifer tesisatlarında en sık görülen borudur. Dayanıklıdır, ancak iç yüzeyi zamanla paslanır ve tesisattaki çamurun kaynaklarından biri olabilir. Dişli veya kaynaklı bağlantılarla birleştirilir.
+
+## Bakır boru
+
+Isıya dayanıklı, ince cidarlı ve uzun ömürlüdür. Kombi bağlantılarında, kolektör hatlarında ve sıcak su tesisatında kullanılır. Lehimli veya pres bağlantılarla birleştirilir. Çelik ve alüminyumla aynı devrede bulunduğunda su kalitesine dikkat edilmelidir.
+
+## PPR (polipropilen) boru
+
+Kaynak makinesiyle ısıtılarak birleştirilir; hızlı ve ekonomik olduğu için konutlarda yaygındır. Sıcak suda ısıl genleşmesi yüksektir. Bu yüzden kalorifer hatlarında genellikle **cam elyaf veya alüminyum takviyeli** PPR borular tercih edilir. Takviyesiz boru uzun hatlarda sarkma ve eğilme yapabilir.
+
+## PEX ve PE-RT boru
+
+Esnek plastik borulardır; kolektörlü sistemlerde ve yerden ısıtmada kullanılır. Rulo halinde geldiği için ek yeri az olur. Isıtma tesisatında **oksijen bariyerli** olanları tercih edilmelidir.
+
+## Çok katmanlı (kompozit) boru
+
+İç ve dış katmanı plastik, ortası alüminyum olan borudur. Şeklini korur, genleşmesi azdır ve oksijen geçirmez. Pres veya sıkıştırma rakorlarıyla birleştirilir.
+
+## Kombi açısından neden önemli?
+
+- **Bağlantılar:** Kombinin altındaki rakorlar ve geçiş parçaları boru tipine uygun olmalıdır. Farklı malzemelerin birleştiği yerlerde sızıntı riski artar.
+- **Genleşme:** Sıcak suyla uzayan borular, sabitlenme biçimine göre tıkırtı ve çıtırtı yapabilir.
+- **Su kalitesi:** Boru malzemesi, tesisattaki çamur ve korozyon davranışını etkiler.
+
+Tesisatın hangi borularla yapıldığını bilmek, petek temizliği yöntemini seçerken ve olası sızıntılarda doğru müdahale için de işe yarar.`,
+  }),
+
+  T('Boru izolasyonu', 'boru-izolasyonu', {
+    en: 'pipe insulation',
+    def: 'Kalorifer ve sıcak su borularının ısı kaybını azaltmak, soğuk hatların donmasını ve terlemesini önlemek için yalıtım malzemesiyle kaplanması.',
+    desc: 'Kalorifer ve sıcak su borularında izolasyon neden önemli? Isı kaybı, donma, terleme, balkon ve çatı arasındaki borular, malzeme seçimi ve UV koruması.',
+    faults: ['kombi-donma-korumasina-geciyor', 'kombi-gec-isitiyor'],
+    related: ['kombi-kullanimi/kombi-donmaya-karsi-nasil-korunur', 'enerji-verimliligi/isi-kayiplari-nereden-olur', 'kombi-soru-cevap/sicak-su-musluga-neden-gec-gelir', 'teknik-sozluk/boru-tipleri'],
+    body: `## Hangi borular yalıtılmalı?
+
+- **Isıtılmayan alanlardan geçen kalorifer boruları:** Bodrum, çatı arası, merdiven boşluğu ve açık balkonlar. Bu borulardaki ısı, evi ısıtmadan kaybolur.
+- **Sıcak su boruları:** Uzun hatlarda yalıtım, suyun musluğa daha sıcak ve daha çabuk ulaşmasına yardımcı olur.
+- **Balkondaki kombinin altındaki borular:** Soğuk su girişi, kalorifer gidiş-dönüşü ve yoğuşma tahliye hortumu dondan korunmalıdır.
+- **Soğuk su boruları:** Yazın terleyip damlamaması için.
+
+Isıtılan odaların içinden geçen kalorifer borularını yalıtmak genellikle gerekmez; bu borulardan çıkan ısı zaten odayı ısıtır.
+
+## Malzemeler
+
+- **Elastomerik kauçuk köpük:** Esnek ve nem geçirmezdir; hem sıcak hem soğuk hatlarda kullanılır.
+- **Polietilen köpük:** Ekonomiktir, iç mekânda yaygındır.
+- **Taş yünü kabuklar:** Yüksek sıcaklık ve yangın dayanımı gereken yerlerde kullanılır.
+
+Malzemenin kalınlığı, borunun çapına ve bulunduğu ortama göre seçilir. Dış ortamdaki yalıtım **güneş ışığına** karşı korunmalıdır; aksi halde kısa sürede ufalanır. Bunun için kaplama, bant veya boya kullanılabilir.
+
+## Donmaya karşı yeterli mi?
+
+Yalıtım donmayı **geciktirir** ama tek başına önlemez. Su uzun süre hareketsiz kalırsa yalıtımlı boru da donabilir. Kombinin donma koruması ise ancak kombi elektrik ve gaz alıyorsa çalışır. Çok soğuk yerlerde, kombiden uzak açık hatlar için ısıtıcı kablolar da kullanılır.
+
+## Uygulamada dikkat
+
+- Ek yerleri, vanalar ve dirsekler açıkta bırakılmamalıdır; donma çoğunlukla bu noktalardan başlar.
+- Yalıtım, emniyet ventili ve doldurma musluğu gibi kullanılan parçalara erişimi kapatmamalıdır.
+- Kombinin hava girişi ve baca bağlantıları yalıtım malzemesiyle örtülmemelidir.`,
+  }),
 ];
