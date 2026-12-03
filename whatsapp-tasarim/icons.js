@@ -8,5 +8,6 @@ telefon: `<svg viewBox="0 0 64 64" fill="currentColor"><path d="M20 6c2 0 3.5 1 
 saat: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><path d="M32 18v15l10 6"/></svg>`,
 web: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c8 8 8 40 0 48M32 8c-8 8-8 40 0 48"/></svg>`,
 konum: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="M32 58S12 38 12 24a20 20 0 0 1 40 0c0 14-20 34-20 34z"/><circle cx="32" cy="24" r="7"/></svg>`,
+alev: `<svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 60c-12 0-20-8-20-19 0-10 7-16 10-25 1 5 3 9 7 11 0-9 4-18 12-23-1 8 2 13 6 18 4 5 7 10 7 18 0 12-9 20-22 20zm0-6c5 0 9-3 9-8 0-4-2-6-5-10-1 3-3 5-5 5-1-3-1-6 0-9-5 3-8 8-8 14 0 5 4 8 9 8z"/></svg>`,
 };
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ICONS[e.dataset.i]);

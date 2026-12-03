@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:850px;font-family:'Inter Display','Inter',sans-serif;overflow:hidden;position:relative;background:#f4f6f9;color:#0d2240}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#e3e8ef 2px,transparent 2px),linear-gradient(90deg,#e3e8ef 2px,transparent 2px);background-size:60px 60px;opacity:.7}
+.band{position:absolute;left:0;right:0;bottom:0;height:170px;background:#c4161c}
+.band2{position:absolute;left:0;right:0;bottom:170px;height:14px;background:#0d2240}
+.left{position:absolute;left:100px;top:90px;width:900px}
+.eyebrow{font-size:30px;font-weight:800;letter-spacing:8px;color:#c4161c}
+h1{font-size:120px;font-weight:900;line-height:.95;letter-spacing:-3px;margin-top:14px}
+.chips{display:flex;gap:16px;margin-top:34px}
+.chip{background:#0d2240;color:#fff;font-size:34px;font-weight:800;padding:14px 30px;border-radius:14px}
+.chip.r{background:#c4161c}
+.apps{position:absolute;right:90px;top:70px;display:grid;grid-template-columns:repeat(2,230px);gap:22px}
+.app{background:#fff;border-radius:28px;box-shadow:0 14px 30px rgba(13,34,64,.12);height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:28px;font-weight:800}
+.app span{width:110px;height:110px;display:block;color:#c4161c}
+.bottom{position:absolute;left:0;right:0;bottom:0;height:170px;display:flex;align-items:center;justify-content:space-between;padding:0 100px;color:#fff}
+.bottom div{display:flex;align-items:center;gap:18px;font-size:54px;font-weight:900;white-space:nowrap}
+.bottom div.w{font-size:40px;font-weight:700}
+.bottom span{width:54px;height:54px;display:block;color:#ffd23f}
+</style></head><body><div class="grid"></div><div class="band2"></div><div class="band"></div>
+<div class="left">
+ <div class="eyebrow">ŞERBETCİ TEKNİK · ANKARA</div>
+ <h1>Kombi ve<br>Beyaz Eşya<br>Servisi</h1>
+ <div class="chips"><div class="chip">Bakım</div><div class="chip">Onarım</div><div class="chip">Revizyon</div><div class="chip r">7/24</div></div>
+</div>
+<div class="apps">
+ <div class="app"><span data-i="kombi"></span>Kombi</div>
+ <div class="app"><span data-i="camasir"></span>Çamaşır M.</div>
+ <div class="app"><span data-i="bulasik"></span>Bulaşık M.</div>
+ <div class="app"><span data-i="buzdolabi"></span>Buzdolabı</div>
+</div>
+<div class="bottom">
+ <div><span data-i="telefon"></span>0535 721 21 90</div>
+ <div class="w"><span data-i="web"></span>kombi724ankara.com</div>
+</div>
+<script src="icons.js"></script></body></html>
