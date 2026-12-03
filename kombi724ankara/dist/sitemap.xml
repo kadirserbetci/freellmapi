@@ -922,6 +922,69 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-yaz-modunda-petekleri-isitiyor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-yaz-modunda-petekleri-isitiyor.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-oda-termostatina-tepki-vermiyor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-oda-termostatina-tepki-vermiyor.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-uzun-sure-kapali-kaldiktan-sonra-calismiyor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-uzun-sure-kapali-kaldiktan-sonra-calismiyor.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-musluk-kapaninca-calismaya-devam-ediyor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-musluk-kapaninca-calismaya-devam-ediyor.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-cok-sicak-geliyor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-su-cok-sicak-geliyor.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-fani-surekli-calisiyor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-fani-surekli-calisiyor.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-pompasi-surekli-calisiyor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-pompasi-surekli-calisiyor.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-bakimi/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -4912,6 +4975,27 @@
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/ariza-donma-korumasina-geciyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-yaz-modunda-petekleri-isitiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-oda-termostatina-tepki-vermiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-uzun-sure-kapali-kaldiktan-sonra-calismiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-musluk-kapaninca-calismaya-devam-ediyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-sicak-su-cok-sicak-geliyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-fani-surekli-calisiyor.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/ariza-pompasi-surekli-calisiyor.svg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/ilce-kecioren.svg</image:loc>

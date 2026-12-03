@@ -274,6 +274,20 @@ const ariza = [
     () => [z.oda({}), z.kombi({ x: 90, y: 92, ekran: '90°', durum: 'hata', semboller: ['uyari'] }), z.dalga(104, 60, { n: 4, ara: 30 }), z.termometre(340, 250, { seviye: 0.95 }), z.rozet(380, 120, 'uyari', 22)]],
   ['kombi-donma-korumasina-geciyor', 'soguk', 'Kombi donma korumasına geçiyor: ekranda kar tanesi simgesi, dışarıda kar ve düşük sıcaklık',
     () => [z.oda({ pencere: 'kar' }), z.kombi({ x: 80, y: 92, semboller: ['kar'] }), z.kar(280, 150, 1.8, P.cold, 3), z.termometre(360, 290, { seviye: 0.08 })]],
+  ['kombi-yaz-modunda-petekleri-isitiyor', 'gunes', 'Yaz modundaki kombi: ekranda yalnızca musluk simgesi yanıyor ama petek sıcak; dışarıda yaz güneşi',
+    () => [z.oda({ pencere: 'gun' }), z.kombi({ x: 50, y: 92, ekran: '45°', semboller: ['musluk'] }), z.petek(236, 196, { n: 7, h: 110, durum: 'sicak' }), z.rozet(410, 150, 'soru', 22)]],
+  ['kombi-oda-termostatina-tepki-vermiyor', 'soguk', 'Oda termostatı ısı istiyor ama komut kombiye ulaşmıyor: kesik sinyal çizgisi ve beklemedeki kombi',
+    () => [z.oda({ pencere: 'kar', px: 500 }), z.termostat(60, 120, { deger: '23°', dalga: true, s: 1.2 }), z.st('M186 176H300', P.navy3, 3.5, ' stroke-dasharray="9 11"'), z.rozet(243, 176, 'hayir', 18), z.kombi({ x: 320, y: 92, ekran: '20°' })]],
+  ['kombi-uzun-sure-kapali-kaldiktan-sonra-calismiyor', 'notr', 'Aylarca kapalı kalan kombi: takvimde geçen aylar, düşmüş basınç ve uyarı veren ekran',
+    () => [z.oda({}), z.takvim(50, 90, { ay: 'EYLÜL', isaret: [1] }), z.kombi({ x: 236, y: 92, ekran: '0,6', durum: 'uyari' }), z.manometre(520, 238, 60, 0.6)]],
+  ['kombi-musluk-kapaninca-calismaya-devam-ediyor', 'sicak', 'Musluk kapalı ama kombi hâlâ sıcak su modunda yanıyor; bataryadan su damlıyor',
+    () => [z.oda({}), z.kombi({ x: 50, y: 92, ekran: '50°', semboller: ['musluk', 'alev'] }), z.musluk(286, 140, { sicak: true, akis: false }), z.rozet(318, 98, 'hayir', 16), z.damla(346, 232, 0.7), z.saat(520, 240, 42)]],
+  ['kombi-sicak-su-cok-sicak-geliyor', 'sicak', 'Musluktan yoğun buharla çok sıcak su akıyor; termometre kırmızı bölgede',
+    () => [z.oda({ zemin: 'karo' }), z.musluk(110, 120, { sicak: true, buhar: true }), z.dalga(300, 150, { n: 3, ara: 26 }), z.termometre(400, 300, { seviye: 0.95 }), z.rozet(470, 128, 'uyari', 22)]],
+  ['kombi-fani-surekli-calisiyor', 'notr', 'Kombinin fanı durmadan dönüyor: yakınlaştırılmış fan çarkı, ses dalgaları ve geçen süre',
+    () => [z.oda({}), z.kombi({ x: 60, y: 92, ekran: '--' }), z.yakin(410, 176, 96, z.cark(410, 176, 52, P.navy3), { hedef: [130, 120] }), z.ses(522, 176, { s: 1.2 }), z.saat(566, 318, 26)]],
+  ['kombi-pompasi-surekli-calisiyor', 'soguk', 'Gece saatlerinde ısıtma kapalıyken sirkülasyon pompası dönmeye devam ediyor',
+    () => [zemin(330, 240), z.ay(540, 70, 24), z.pompa(320, 220, { s: 1.5, ses: true }), z.saat(110, 110, 40)]],
 ].map(([slug, ton, alt, ciz]) => ({ key: `ariza-${slug.replace(/^kombi-/, '')}`, hedef: A(slug), ton, alt, ciz }));
 
 // ---------------------------------------------------------------------------- C · İlçeler
