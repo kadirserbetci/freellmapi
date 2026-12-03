@@ -73,3 +73,81 @@ collections:
                 options: ['kombi-tamirati', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi', 'kombi-ariza-tespiti']
               - { label: SEO başlığı, name: title, widget: string, required: false }
               - { label: Meta açıklama, name: description, widget: text, required: false }
+      - name: fiyatlar
+        label: Fiyat yönetimi (ücret hesaplayıcı)
+        file: kombi724ankara/content/fiyatlar.json
+        editor: { preview: false }
+        fields:
+          - { label: Açıklama, name: _aciklama, widget: hidden }
+          - { label: Son güncelleme, name: guncelleme, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+          - { label: Onaylayan, name: onaylayan, widget: string, required: false }
+          - { label: 'Fiyatlar KDV dahil mi?', name: kdvDahil, widget: boolean, required: false }
+          - { label: Yuvarlama (TL), name: yuvarlama, widget: number, value_type: int }
+          - { label: Kaynaklar, name: kaynaklar, widget: hidden }
+          - label: Hizmetler
+            name: hizmetler
+            widget: list
+            summary: '{{fields.ad}} — {{fields.min}}–{{fields.max}} TL ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string, hint: 'Değiştirmeyin (hesaplayıcı bu adı kullanır).' }
+              - { label: Ad, name: ad, widget: string }
+              - { label: Açıklama, name: aciklama, widget: text, required: false }
+              - { label: En düşük (TL), name: min, widget: number, value_type: int, required: false }
+              - { label: En yüksek (TL), name: max, widget: number, value_type: int, required: false }
+              - { label: Durum, name: durum, widget: select, options: [ { label: 'Onaylı (canlıda görünür)', value: onayli }, { label: 'Taslak (yalnızca önizleme)', value: taslak }, { label: 'Boş (Teklif alın)', value: bos } ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Parça değişimleri (parça + işçilik)
+            name: parcalar
+            widget: list
+            summary: '{{fields.ad}} — {{fields.min}}–{{fields.max}} TL ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string, hint: 'Değiştirmeyin (hesaplayıcı bu adı kullanır).' }
+              - { label: Ad, name: ad, widget: string }
+              - { label: En düşük (TL), name: min, widget: number, value_type: int, required: false }
+              - { label: En yüksek (TL), name: max, widget: number, value_type: int, required: false }
+              - { label: Durum, name: durum, widget: select, options: [ { label: 'Onaylı (canlıda görünür)', value: onayli }, { label: 'Taslak (yalnızca önizleme)', value: taslak }, { label: 'Boş (Teklif alın)', value: bos } ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Ulaşım bedeli kademeleri
+            name: ulasim
+            widget: list
+            summary: '{{fields.ad}} — {{fields.min}}–{{fields.max}} TL ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string, hint: 'Değiştirmeyin (hesaplayıcı bu adı kullanır).' }
+              - { label: Ad, name: ad, widget: string }
+              - { label: En düşük (TL), name: min, widget: number, value_type: int, required: false }
+              - { label: En yüksek (TL), name: max, widget: number, value_type: int, required: false }
+              - { label: Durum, name: durum, widget: select, options: [ { label: 'Onaylı (canlıda görünür)', value: onayli }, { label: 'Taslak (yalnızca önizleme)', value: taslak }, { label: 'Boş (Teklif alın)', value: bos } ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Petek temizliği
+            name: petek
+            widget: object
+            fields:
+              - { label: Ad, name: ad, widget: string }
+              - { label: Açıklama, name: aciklama, widget: text }
+              - { label: Petek başı en düşük (TL), name: petekBasiMin, widget: number, value_type: int, required: false }
+              - { label: Petek başı en yüksek (TL), name: petekBasiMax, widget: number, value_type: int, required: false }
+              - { label: En az petek sayısı, name: asgariPetek, widget: number, value_type: int }
+              - { label: Büyük petek katsayısı, name: buyukPetekKatsayi, widget: number, value_type: float }
+              - { label: Hiç temizlenmemiş tesisat katsayısı, name: ilkTemizlikKatsayi, widget: number, value_type: float }
+              - { label: Durum, name: durum, widget: select, options: [ onayli, taslak, bos ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Paketler
+            name: paketler
+            widget: list
+            summary: '{{fields.ad}} — %{{fields.indirimYuzde}} ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string }
+              - { label: Ad, name: ad, widget: string }
+              - { label: İçerik, name: icerik, widget: string }
+              - { label: İndirim (%), name: indirimYuzde, widget: number, value_type: int }
+              - { label: Durum, name: durum, widget: select, options: [ onayli, taslak, bos ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: İlçeler ve mesafe kademeleri
+            name: bolgeler
+            widget: list
+            summary: '{{fields.ilce}} — {{fields.km}} km ({{fields.kademe}})'
+            fields:
+              - { label: İlçe, name: ilce, widget: string }
+              - { label: Merkeze uzaklık (km), name: km, widget: string }
+              - { label: Kademe, name: kademe, widget: select, options: [ yakin, orta, uzak ] }
+          - { label: Fiyatı etkileyen unsurlar, name: etkenler, widget: list, field: { label: Unsur, name: unsur, widget: string } }

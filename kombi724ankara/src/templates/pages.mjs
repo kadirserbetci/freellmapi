@@ -38,6 +38,8 @@ import {
 } from './components.mjs';
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
+// Hizmet sayfasından ücret hesaplayıcıya: hizmet önceden seçili gelir
+const UCRET_HIZMET = { 'kombi-bakimi': 'bakim', 'kombi-tamirati': 'tamir', 'kombi-ariza-tespiti': 'tespit', 'kombi-revizyonu': 'revizyon', 'kombi-anakart-tamiri': 'anakart-tamiri', 'petek-temizligi': 'petek' };
 
 export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'light' }) => html`<section class="phero phero--${tone}">
   <div class="wrap">
@@ -120,7 +122,7 @@ export function homePage(posts = []) {
       </div>
       <p class="hero__links">
         <a class="hero__link" href="#kayit" data-track="form_cta_click" data-loc="hero">${icon('form', 'ico ico--sm')}SERVİS KAYDI OLUŞTUR</a>
-        <a class="hero__link" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-fiyat">${icon('tag', 'ico ico--sm')}FİYAT BİLGİSİ AL</a>
+        <a class="hero__link" href="/servis-ucreti-hesapla/" data-track="ucret_click" data-loc="hero-fiyat">${icon('tag', 'ico ico--sm')}ÜCRET HESAPLA</a>
       </p>
       <ul class="hero__facts">
         <li>${icon('gear', 'ico ico--sm')}Tüm marka ve model kombiler</li>
@@ -218,7 +220,8 @@ ${section({
       <p class="price__lead">${icon('shield', 'ico')}<span><strong>Ücret cihaz görüldükten sonra, işlemden önce bildirilir.</strong> Onayınız olmadan işlem yapılmaz, parça değiştirilmez.</span></p>
       <p class="muted">Telefonda tek bir rakam söylemek yerine kombinizi görüp ne yapılması gerektiğini açıklıyoruz. Ücreti belirleyen başlıca etkenler:</p>
       <div class="cta-row">
-        <a class="btn btn--ember" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>FİYAT BİLGİSİ AL</span></a>
+        <a class="btn btn--ember" href="/servis-ucreti-hesapla/" data-track="ucret_click" data-loc="ucret">${icon('gauge')}<span>ÜCRETİNİ HESAPLA</span></a>
+        <a class="btn btn--wa-outline" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>WhatsApp’tan sor</span></a>
         <a class="btn btn--outline" href="/blog/kombi-bakim-ucretini-etkileyen-faktorler/">${icon('book')}<span>Ücreti etkileyen faktörler</span></a>
       </div>
     </div>
@@ -410,7 +413,7 @@ export function servicePage(s) {
     h1: s.h1,
     lead: s.lead,
     media,
-    ctas: ctaTrio({ loc: 'hizmet-hero', waMsg, formHref }),
+    ctas: html`${ctaTrio({ loc: 'hizmet-hero', waMsg, formHref })}${UCRET_HIZMET[s.slug] ? html`<p class="hero__ucret"><a class="link-strong" href="/servis-ucreti-hesapla/?hizmet=${UCRET_HIZMET[s.slug]}" data-track="ucret_click" data-loc="hizmet-hero">${icon('gauge', 'ico ico--sm')}Yaklaşık ücreti hesaplayın${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}`,
   })}
 <div class="wrap content-grid">
   <article class="prose">

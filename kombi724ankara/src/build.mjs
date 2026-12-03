@@ -22,6 +22,7 @@ import * as P from './templates/pages.mjs';
 import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
+import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
@@ -62,7 +63,9 @@ const minCss = (s) =>
     .trim();
 let css = minCss(readFileSync(join(SRC, 'assets/css/site.css'), 'utf8'));
 css += areaMapCss(); // hizmet bölgesi haritası pin konumları (CSP: satır içi stil yok)
-const js = readFileSync(join(SRC, 'assets/js/site.js'), 'utf8');
+const ucretJs = readFileSync(join(SRC, 'assets/js/ucret.js'), 'utf8');
+// Önizlemede (tek dosya) hesaplayıcı betiği ana betiğe eklenir; canlıda yalnızca hesaplayıcı sayfasında yüklenir.
+const js = readFileSync(join(SRC, 'assets/js/site.js'), 'utf8') + (PREVIEW ? '\n' + ucretJs : '');
 const fonts = { latin: 'archivo-tr-latin.woff2', ext: 'archivo-tr-ext.woff2' };
 
 let cssTag, jsTag;
@@ -87,7 +90,9 @@ if (PREVIEW) {
   const jsName = `site.${hash(js)}.js`;
   write(`assets/${cssName}`, css);
   write(`assets/${jsName}`, js);
-  setAssets({ css: `/assets/${cssName}`, js: `/assets/${jsName}`, fontLatin: `/assets/${fontNames.latin}`, fontExt: `/assets/${fontNames.ext}` });
+  const ucretName = `ucret.${hash(ucretJs)}.js`;
+  write(`assets/${ucretName}`, ucretJs);
+  setAssets({ extra: { ucret: `/assets/${ucretName}` }, css: `/assets/${cssName}`, js: `/assets/${jsName}`, fontLatin: `/assets/${fontNames.latin}`, fontExt: `/assets/${fontNames.ext}` });
 }
 
 // Görseller
@@ -205,6 +210,7 @@ for (const p of posts) add(`/blog/${p.slug}/`, BT.blogPost(p, posts), { priority
 add('/hakkimizda/', P.aboutPage(), { priority: 0.5, changefreq: 'yearly' });
 add('/iletisim/', P.contactPage(), { priority: 0.7, changefreq: 'yearly' });
 add('/servis-kaydi/', P.formPage(), { priority: 0.8, changefreq: 'yearly' });
+add(UCRET_YOLU, ucretPage(), { priority: 0.9, changefreq: 'weekly' });
 add('/sss/', P.faqPage(), { priority: 0.6 });
 add('/gorsel-kaynaklari/', P.creditsPage(), { priority: 0.2, changefreq: 'yearly' });
 for (const slug of Object.keys(legalPages)) add(`/${slug}/`, P.legalPage(slug), { priority: 0.2, changefreq: 'yearly' });
@@ -554,6 +560,61 @@ ${BT.blogCategories.map((c) => `          - { label: ${yq(c.name)}, value: ${c.s
                 options: [${services.map((x) => yq(x.slug)).join(', ')}]
               - { label: SEO başlığı, name: title, widget: string, required: false }
               - { label: Meta açıklama, name: description, widget: text, required: false }
+      - name: fiyatlar
+        label: Fiyat yönetimi (ücret hesaplayıcı)
+        file: kombi724ankara/content/fiyatlar.json
+        editor: { preview: false }
+        fields:
+          - { label: Açıklama, name: _aciklama, widget: hidden }
+          - { label: Son güncelleme, name: guncelleme, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+          - { label: Onaylayan, name: onaylayan, widget: string, required: false }
+          - { label: 'Fiyatlar KDV dahil mi?', name: kdvDahil, widget: boolean, required: false }
+          - { label: Yuvarlama (TL), name: yuvarlama, widget: number, value_type: int }
+          - { label: Kaynaklar, name: kaynaklar, widget: hidden }
+${['hizmetler', 'parcalar', 'ulasim'].map((n) => `          - label: ${{ hizmetler: 'Hizmetler', parcalar: 'Parça değişimleri (parça + işçilik)', ulasim: 'Ulaşım bedeli kademeleri' }[n]}
+            name: ${n}
+            widget: list
+            summary: '{{fields.ad}} — {{fields.min}}–{{fields.max}} TL ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string, hint: 'Değiştirmeyin (hesaplayıcı bu adı kullanır).' }
+              - { label: Ad, name: ad, widget: string }
+${n === 'hizmetler' ? "              - { label: Açıklama, name: aciklama, widget: text, required: false }\n" : ''}              - { label: En düşük (TL), name: min, widget: number, value_type: int, required: false }
+              - { label: En yüksek (TL), name: max, widget: number, value_type: int, required: false }
+              - { label: Durum, name: durum, widget: select, options: [ { label: 'Onaylı (canlıda görünür)', value: onayli }, { label: 'Taslak (yalnızca önizleme)', value: taslak }, { label: 'Boş (Teklif alın)', value: bos } ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }`).join('\n')}
+          - label: Petek temizliği
+            name: petek
+            widget: object
+            fields:
+              - { label: Ad, name: ad, widget: string }
+              - { label: Açıklama, name: aciklama, widget: text }
+              - { label: Petek başı en düşük (TL), name: petekBasiMin, widget: number, value_type: int, required: false }
+              - { label: Petek başı en yüksek (TL), name: petekBasiMax, widget: number, value_type: int, required: false }
+              - { label: En az petek sayısı, name: asgariPetek, widget: number, value_type: int }
+              - { label: Büyük petek katsayısı, name: buyukPetekKatsayi, widget: number, value_type: float }
+              - { label: Hiç temizlenmemiş tesisat katsayısı, name: ilkTemizlikKatsayi, widget: number, value_type: float }
+              - { label: Durum, name: durum, widget: select, options: [ onayli, taslak, bos ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Paketler
+            name: paketler
+            widget: list
+            summary: '{{fields.ad}} — %{{fields.indirimYuzde}} ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string }
+              - { label: Ad, name: ad, widget: string }
+              - { label: İçerik, name: icerik, widget: string }
+              - { label: İndirim (%), name: indirimYuzde, widget: number, value_type: int }
+              - { label: Durum, name: durum, widget: select, options: [ onayli, taslak, bos ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: İlçeler ve mesafe kademeleri
+            name: bolgeler
+            widget: list
+            summary: '{{fields.ilce}} — {{fields.km}} km ({{fields.kademe}})'
+            fields:
+              - { label: İlçe, name: ilce, widget: string }
+              - { label: Merkeze uzaklık (km), name: km, widget: string }
+              - { label: Kademe, name: kademe, widget: select, options: [ yakin, orta, uzak ] }
+          - { label: Fiyatı etkileyen unsurlar, name: etkenler, widget: list, field: { label: Unsur, name: unsur, widget: string } }
 `);
 
   write(

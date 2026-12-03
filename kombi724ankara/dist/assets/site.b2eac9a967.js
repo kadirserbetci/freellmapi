@@ -264,7 +264,11 @@
       if (qs.get('mahalle') && form.elements.mahalle && !form.elements.mahalle.value) form.elements.mahalle.value = qs.get('mahalle').slice(0, 80);
       if (qs.get('model') && form.elements.model && !form.elements.model.value) form.elements.model.value = qs.get('model').slice(0, 80);
       if (qs.get('telefon') && form.elements.telefon) form.elements.telefon.value = qs.get('telefon').slice(0, 20);
-      if (qs.get('konu') && form.elements.aciklama && !form.elements.aciklama.value) form.elements.aciklama.value = 'Konu: ' + qs.get('konu').slice(0, 120);
+      var notlar = [];
+      if (qs.get('konu')) notlar.push('Konu: ' + qs.get('konu').slice(0, 240));
+      if (qs.get('kod')) notlar.push('Hata kodu: ' + qs.get('kod').slice(0, 12));
+      if (notlar.length && form.elements.aciklama && !form.elements.aciklama.value) form.elements.aciklama.value = notlar.join('\n');
+      if (qs.get('kod') && !qs.get('hizmet')) setSel('ariza', 'Kombi ekranında hata / arıza kodu var');
     } catch (e) { /* eski tarayıcılar */ }
 
     // Alan bazında doğrulama: alan bırakıldığında ve hatalı alan düzeltilirken

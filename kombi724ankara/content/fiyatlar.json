@@ -1,0 +1,79 @@
+{
+  "_aciklama": "Servis ücreti hesaplayıcısının (/servis-ucreti-hesapla/) ve fiyat rehberinin tek veri kaynağı. Tutarlar TL'dir. durum: 'onayli' (işletme onayladı, canlı sitede görünür) | 'taslak' (piyasa araştırması, yalnızca önizlemede TASLAK etiketiyle görünür) | 'bos' (tutar girilmedi). min/max boş (null) ise sitede 'Teklif alın' yazar. Parça alış maliyeti ve kâr gibi iç bilgiler bu dosyaya yazılmaz (depo herkese açık olabilir).",
+  "guncelleme": "2026-12-03",
+  "onaylayan": "",
+  "kdvDahil": null,
+  "yuvarlama": 50,
+  "kaynaklar": {
+    "ankara-haber-2026": "Ankara yerel haber siteleri, 2026 kombi bakımı ve petek temizliği fiyat haberleri (yeniankara.com.tr, mansetankara.com, habergo.com.tr) — arama sonuç özetlerinden, 2026-12-03",
+    "servis-siteleri-2026": "Servis firmalarının 2026 fiyat sayfaları (askombiservisi.com.tr, istanbulkombitamiri.com.tr, yetkiliservisibul.com, ankarakombi.com) — arama sonuç özetlerinden, 2026-12-03",
+    "servis-ilani-2026": "Ankara'daki bir servisin Google İşletme Profili ilanı: sabit servis ücreti 600 TL — 2026-12-03",
+    "isletme": "İşletme sahibinin brifi (Aralık 2026)"
+  },
+  "hizmetler": [
+    { "id": "tespit", "ad": "Arıza tespiti ve servis ziyareti", "aciklama": "Teknisyenin adrese gelişi, cihazın incelenmesi ve arızanın belirlenmesi. Onarım ücreti tespitten sonra ayrıca bildirilir.", "min": 600, "max": 1000, "durum": "taslak", "kaynak": "servis-ilani-2026" },
+    { "id": "bakim", "ad": "Kombi bakımı (standart)", "aciklama": "Yıllık bakım ve kontrol: yanma odası, brülör, fan, eşanjör, elektrotlar, genleşme tankı ön basıncı, sızdırmazlık ve yanma kontrolleri.", "min": 1500, "max": 3500, "durum": "taslak", "kaynak": "ankara-haber-2026" },
+    { "id": "bakim-yogusmali", "ad": "Kombi bakımı (yoğuşmalı)", "aciklama": "Yoğuşmalı cihazlarda ek olarak yoğuşma sifonu ve yoğuşma gideri temizliği ile yanma ayarı kontrolü.", "min": 3000, "max": 4000, "durum": "taslak", "kaynak": "ankara-haber-2026" },
+    { "id": "revizyon", "ad": "Kapsamlı kombi revizyonu", "aciklama": "Cihazın durumuna göre kapsamlı bakım, yıpranan parçaların kontrolü, onayınızla gerekli yenilemeler ve çalışma testleri. Hangi parçaların yenileneceği cihaz görüldükten sonra belirlenir.", "min": 12000, "max": 15000, "durum": "onayli", "kaynak": "isletme" },
+    { "id": "anakart-tamiri", "ad": "Anakart (elektronik kart) tamiri", "aciklama": "Arızalı kartın incelenmesi, uygun durumdaki kartlarda onarım ve test. Kart onarıma uygun değilse değişim önerilir.", "min": 2000, "max": 5000, "durum": "taslak", "kaynak": "servis-siteleri-2026" },
+    { "id": "anakart-degisimi", "ad": "Anakart değişimi (parça + işçilik)", "aciklama": "Uyumlu yeni kartın takılması, cihaz ayarlarının yapılması ve test. Kart fiyatı marka ve modele göre çok değişir.", "min": null, "max": null, "durum": "bos", "kaynak": "" }
+  ],
+  "petek": {
+    "ad": "Makineli petek temizliği",
+    "aciklama": "Kalorifer tesisatının makineyle, uygun kimyasal ve temiz suyla yıkanması; temizlik öncesi ve sonrası su karşılaştırması.",
+    "petekBasiMin": 250,
+    "petekBasiMax": 500,
+    "asgariPetek": 4,
+    "buyukPetekKatsayi": 1.25,
+    "ilkTemizlikKatsayi": 1.15,
+    "durum": "taslak",
+    "kaynak": "ankara-haber-2026"
+  },
+  "parcalar": [
+    { "id": "pompa", "ad": "Sirkülasyon pompası değişimi", "min": 3000, "max": 5500, "durum": "taslak", "kaynak": "servis-siteleri-2026" },
+    { "id": "fan", "ad": "Fan motoru değişimi", "min": 2000, "max": 4000, "durum": "taslak", "kaynak": "servis-siteleri-2026" },
+    { "id": "esanjor", "ad": "Ana eşanjör değişimi", "min": 5000, "max": 12000, "durum": "taslak", "kaynak": "servis-siteleri-2026" },
+    { "id": "esanjor-temizlik", "ad": "Eşanjör kireç temizliği", "min": 1400, "max": 5000, "durum": "taslak", "kaynak": "servis-siteleri-2026" },
+    { "id": "uc-yollu-vana", "ad": "Üç yollu vana değişimi", "min": 2000, "max": 5000, "durum": "taslak", "kaynak": "servis-siteleri-2026" },
+    { "id": "genlesme-tanki", "ad": "Genleşme tankı değişimi", "min": 1500, "max": 4000, "durum": "taslak", "kaynak": "servis-siteleri-2026" },
+    { "id": "gaz-valfi", "ad": "Gaz valfi değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "plakali-esanjor", "ad": "Plakalı (sıcak su) eşanjör değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "ntc", "ad": "NTC sıcaklık sensörü değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "basinc-sensoru", "ad": "Su basınç sensörü değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "akis-sensoru", "ad": "Akış (debi) sensörü değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "elektrot", "ad": "Ateşleme / iyonizasyon elektrodu değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "emniyet-ventili", "ad": "Emniyet ventili değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "hava-purjoru", "ad": "Otomatik hava purjörü değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "yogusma-sifonu", "ad": "Yoğuşma sifonu temizliği / değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "brulor", "ad": "Brülör temizliği / değişimi", "min": null, "max": null, "durum": "bos", "kaynak": "" }
+  ],
+  "paketler": [
+    { "id": "kis-hazirlik", "ad": "Kışa Hazırlık Paketi", "icerik": "Kombi bakımı + makineli petek temizliği", "indirimYuzde": 10, "durum": "taslak", "kaynak": "" },
+    { "id": "revizyon-bakim", "ad": "Revizyon + Bakım", "icerik": "Kapsamlı revizyon kapsamında bakım da yapılır; ayrıca bakım ücreti alınmaz.", "indirimYuzde": 0, "durum": "taslak", "kaynak": "" }
+  ],
+  "ulasim": [
+    { "id": "yakin", "ad": "Yakın bölge (merkeze yaklaşık 0–10 km)", "min": 0, "max": 0, "durum": "taslak", "kaynak": "" },
+    { "id": "orta", "ad": "Orta mesafe (yaklaşık 10–20 km)", "min": null, "max": null, "durum": "bos", "kaynak": "" },
+    { "id": "uzak", "ad": "Uzak bölge (yaklaşık 20 km ve üzeri)", "min": null, "max": null, "durum": "bos", "kaynak": "" }
+  ],
+  "bolgeler": [
+    { "ilce": "Keçiören", "km": "0–6", "kademe": "yakin" },
+    { "ilce": "Altındağ", "km": "5–10", "kademe": "yakin" },
+    { "ilce": "Pursaklar", "km": "8–14", "kademe": "orta" },
+    { "ilce": "Yenimahalle", "km": "7–15", "kademe": "orta" },
+    { "ilce": "Çankaya", "km": "10–18", "kademe": "orta" },
+    { "ilce": "Mamak", "km": "10–17", "kademe": "orta" },
+    { "ilce": "Etimesgut", "km": "18–26", "kademe": "uzak" },
+    { "ilce": "Sincan", "km": "25–33", "kademe": "uzak" },
+    { "ilce": "Gölbaşı", "km": "25–35", "kademe": "uzak" }
+  ],
+  "etkenler": [
+    "Kombinin markası, modeli ve kapasitesi (parça fiyatları markaya göre değişir)",
+    "Yoğuşmalı ya da yoğuşmasız cihaz olması",
+    "Cihazın yaşı ve genel durumu",
+    "Parça ihtiyacı: orijinal, muadil ya da onarılmış parça seçeneği ve parçanın bulunabilirliği",
+    "İşlemin süresi ve cihazın montaj yerine erişim",
+    "Adresin merkeze uzaklığı",
+    "Petek temizliğinde petek sayısı, petek boyu ve tesisatın kirlilik durumu"
+  ]
+}

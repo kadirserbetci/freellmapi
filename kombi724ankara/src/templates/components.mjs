@@ -46,6 +46,7 @@ export const topbar = () => html`<div class="topbar">
     <a class="topbar__status" href="/servis-kaydi/" data-track="form_click" data-loc="topbar"><span class="live-dot" aria-hidden="true"></span>7/24 SERVİS TALEBİ</a>
     <p class="topbar__meta">${icon('pin')}Keçiören merkezli, Ankara’nın 9 ilçesinde profesyonel kombi servisi</p>
     <p class="topbar__links">
+      <a href="/servis-ucreti-hesapla/">${icon('gauge')}Ücret hesapla</a>
       <a href="/kombi-hata-kodlari/">${icon('code')}Hata kodları</a>
       <a href="/markalar/">${icon('tag')}Markalar</a>
       <a href="/bolgeler/">${icon('map')}Hizmet bölgeleri</a>

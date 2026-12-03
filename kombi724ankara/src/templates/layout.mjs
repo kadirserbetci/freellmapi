@@ -102,6 +102,7 @@ export function page({
   waMsg,
   pageType = 'page',
   pageKey = '',
+  extraScripts = [],
 }) {
   const canonical = abs(path);
   const graph = [
@@ -169,7 +170,8 @@ ${footer()}
 ${actionBar(waMsg)}
 ${site.analytics.ga4MeasurementId ? consentBanner() : ''}
 <script src="${assets.js}" defer></script>
-</body>
+${extraScripts.filter((n) => assets.extra?.[n]).map((n) => html`<script src="${assets.extra[n]}" defer></script>
+`)}</body>
 </html>
 `;
 }
