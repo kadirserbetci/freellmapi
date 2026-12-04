@@ -24,8 +24,17 @@ const PALETTE = {
 const seedOf = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const rnd = (seed, i) => ((Math.imul(seed ^ (i * 2654435761), 2246822519) >>> 0) % 1000) / 1000;
 
-/** Başlığı en fazla 3 satıra böler (satır başına ~18 karakter) */
-function wrap(title, max = 18, lines = 3) {
+/** Başlığı en fazla 4 satıra böler (satır başına ~20 karakter). Sığmazsa iki nokta veya soru işaretinden önceki
+ *  ana başlık kullanılır; kapakta yarım kalmış ("…") başlık görünmez. */
+function wrap(title, max = 20, lines = 4) {
+  const parca = (t) => { const o = []; let c = ''; for (const w of t.split(/\s+/)) { if ((c + ' ' + w).trim().length > max && c) { o.push(c); c = w; } else c = (c + ' ' + w).trim(); } if (c) o.push(c); return o; };
+  const tam = parca(title);
+  if (tam.length <= lines) return tam;
+  const ana = title.match(/^[^:?]+[?]?/)?.[0].trim();
+  if (ana && ana !== title && parca(ana).length <= lines) return parca(ana);
+  return kes(title, max, lines);
+}
+function kes(title, max, lines) {
   const out = []; let cur = '';
   for (const w of title.split(/\s+/)) {
     if ((cur + ' ' + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim();
@@ -46,7 +55,8 @@ export function coverArt(p, { label, uid = '' } = {}) {
   const needle = Math.round(-60 + rnd(seed, 3) * 120);
   const ringX = Math.round(1260 + rnd(seed, 4) * 120), ringY = Math.round(150 + rnd(seed, 5) * 80);
   const lines = wrap(p.title);
-  const y0 = 470 - (lines.length - 1) * 44;
+  const fs = lines.length > 3 ? 62 : 70, lh = lines.length > 3 ? 78 : 88;
+  const y0 = 470 - ((lines.length - 1) * lh) / 2;
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true" focusable="false"';
   const pipes = [-100, -50, 0, 50, 100].map((dx) => `<path d="M${cx + dx} 650v150"/><circle cx="${cx + dx}" cy="730" r="9"/>`).join('');
   return `<svg class="coverart" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" ${a11y}>
@@ -74,7 +84,7 @@ export function coverArt(p, { label, uid = '' } = {}) {
   <use href="#i-${ico}" x="18" y="18" width="52" height="52" fill="none" stroke="${acc}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="112" y="56" fill="${acc}" font-size="30" font-weight="700" letter-spacing="5">${esc(cat.name.toLocaleUpperCase('tr'))}</text>
 </g>
-<text fill="#fff" font-size="70" font-weight="800" letter-spacing="-1">${lines.map((l, i) => `<tspan x="200" y="${y0 + i * 88}">${esc(l)}</tspan>`).join('')}</text>
+<text fill="#fff" font-size="${fs}" font-weight="800" letter-spacing="-1">${lines.map((l, i) => `<tspan x="200" y="${Math.round(y0 + i * lh)}">${esc(l)}</tspan>`).join('')}</text>
 <rect x="200" y="842" width="72" height="8" rx="4" fill="#e03400"/>
 <text x="292" y="852" fill="#fff" fill-opacity=".72" font-size="28" font-weight="700" letter-spacing="6">KOMBİ 7/24 ANKARA · BİLGİ</text>
 </svg>`;

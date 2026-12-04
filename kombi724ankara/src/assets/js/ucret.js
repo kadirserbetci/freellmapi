@@ -195,6 +195,7 @@
       h = h.trim(); h = ESKI[h] || h;
       var el = $('input[name="hizmet"][value="' + h + '"]'); if (el) { el.checked = true; secildi++; }
     });
+    if (qs.get('sorun')) { isaretle('servis', true); form.elements.sorun.value = qs.get('sorun').slice(0, 400); secildi++; }
     if (qs.get('parca')) { isaretle('parca', true); form.elements.parca.value = qs.get('parca').slice(0, 80); secildi++; }
     var mk = qs.get('marka');
     var mEl = mk && $('input[name="marka"][value="' + mk + '"]');

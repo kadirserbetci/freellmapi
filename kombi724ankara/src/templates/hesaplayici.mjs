@@ -40,15 +40,28 @@ export const HIZMETLER = ANA_HIZMETLER; // ana sayfadaki kısa liste
 // Değiştirdiğimiz kombi parçaları (bilgi merkezindeki parça sayfalarıyla eşleşir), A'dan Z'ye
 const tr = (a, b) => a.localeCompare(b, 'tr', { sensitivity: 'base' });
 export const PARCALAR = [
-  ['Akış türbini', 'akis-turbini'], ['Ana eşanjör', 'ana-esanjor'], ['Anakart (elektronik ana kart)', 'elektronik-ana-kart'],
-  ['Ateşleme elektrodu', 'atesleme-elektrodu'], ['Baca seti', 'baca-sistemi'], ['Brülör', 'bruler'], ['Debi sensörü', 'debi-sensoru'],
-  ['Doldurma musluğu', 'doldurma-muslugu'], ['Emniyet ventili', 'emniyet-ventili'], ['Fan motoru', 'fan-motoru'], ['Gaz valfi', 'gaz-valfi'],
-  ['Genleşme tankı', 'genlesme-tanki'], ['Hava prosestatı', 'hava-prosestati'], ['İyonizasyon elektrodu', 'iyonizasyon-elektrodu'],
-  ['Kondens (yoğuşma) sifonu', 'kondens-sifonu'], ['Limit termostat', 'limit-termostat'], ['Manometre', 'manometre'],
-  ['NTC sıcaklık sensörü', 'ntc-sensoru'], ['Otomatik hava purjörü', 'otomatik-hava-purjoru'], ['Plakalı eşanjör', 'plakali-esanjor'],
-  ['Sigorta', 'sigorta'], ['Sirkülasyon pompası', 'sirkulasyon-pompasi'], ['Su akış anahtarı', 'su-akis-anahtari'],
-  ['Su basınç sensörü', 'su-basinc-sensoru'], ['Tesisat filtresi', 'tesisat-filtresi'], ['Üç yollu vana', 'uc-yollu-vana'], ['Yoğuşma gideri', 'yogusma-gideri'],
+  ['Akış türbini', 'akis-turbini'], ['Ana eşanjör', 'ana-esanjor'], ['Anakart (elektronik kart)', 'elektronik-ana-kart'],
+  ['Çakmak (ateşleme elektrodu)', 'atesleme-elektrodu'], ['İyonizasyon çubuğu', 'iyonizasyon-elektrodu'], ['Fan motoru', 'fan-motoru'],
+  ['Gaz valfi', 'gaz-valfi'], ['Genleşme tankı', 'genlesme-tanki'], ['Plakalı eşanjör', 'plakali-esanjor'],
+  ['Sirkülasyon pompası', 'sirkulasyon-pompasi'], ['NTC sıcaklık sensörü', 'ntc-sensoru'], ['Su basınç sensörü', 'su-basinc-sensoru'],
+  ['Üç yollu motor', 'uc-yollu-vana'], ['Üç yollu vana kartuşu', 'uc-yollu-vana'], ['Üç yollu tamir takımı', 'uc-yollu-vana'],
+  ['Sağ blok (hidrolik grup)'], ['Sol blok (hidrolik grup)'],
+  ['Emniyet ventili', 'emniyet-ventili'], ['Hava presostatı', 'hava-prosestati'], ['Brülör', 'bruler'],
+  ['Aşırı ısı (limit) termostatı', 'limit-termostat'], ['Otomatik hava purjörü', 'otomatik-hava-purjoru'], ['Ekran (kontrol paneli)'],
 ].map(([ad, slug]) => ({ ad, slug, sayfa: kbParca[slug] })).sort((a, b) => tr(a.ad, b.ad));
+// "Kombim ..." sorunları: her biri o sorun yazılı hazır bir WhatsApp teklif mesajı açar
+const SORUNLAR = [
+  ['drop', 'Kombim su akıtıyor', 'Altında su birikiyor ya da damlatıyor'], ['heat', 'Kombim ateşlemiyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor'],
+  ['tap', 'Kombim sıcak su vermiyor', 'Su hiç ısınmıyor ya da ılık kalıyor'], ['radiator', 'Kombim petekleri ısıtmıyor', 'Ev ısınmıyor, bazı petekler soğuk'],
+  ['gauge', 'Kombimin basıncı düşüyor', 'Sık su eklemeniz gerekiyor'], ['code', 'Kombim hata kodu veriyor', 'Ekranda kod çıkıyor, reset sonrası tekrar ediyor'],
+  ['alert', 'Kombim ses yapıyor', 'Vınlama, tıkırtı ya da kaynama sesi'], ['cycle', 'Kombim sürekli kapanıyor', 'Çalışıp duruyor, sık sık devreden çıkıyor'],
+  ['gauge', 'Kombimin basıncı sürekli yükseliyor', 'İbre 3 bara yaklaşıyor, ventilden su atıyor'], ['tap', 'Kombimin sıcak suyu bir ısınıp bir soğuyor', 'Duşta su sıcak ile soğuk arasında gidip geliyor'],
+  ['board', 'Kombimin ekranı yanmıyor', 'Elektrik var ama ekran ve ışıklar sönük'], ['pipe', 'Kombim soğukta arızaya geçiyor', 'Ayazda dışarıdaki yoğuşma gider borusu donmuş olabilir'],
+];
+const sorunMesaji = (t) => `Merhaba, Kombi 7/24 Ankara. ${t}. Fiyat teklifi almak istiyorum.\n${MARKA_SATIRI}`;
+const sorunBolumu = () => html`<ul class="symptoms teklif-sorunlar">${SORUNLAR.map(([ik, t, d]) => html`<li><a class="symptom" href="${waHref(sorunMesaji(t))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-sorun">
+  <span class="symptom__icon">${icon(ik, 'ico')}</span><span class="symptom__text"><strong>${t}</strong><span>${d}</span></span>
+  <span class="teklif-sorunlar__al">${icon('whatsapp', 'ico ico--sm')}Fiyat teklifi al</span></a></li>`)}</ul>`;
 const parcaMesaji = (ad) => `Merhaba, Kombi 7/24 Ankara. Kombimde ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)} değişimi için fiyat teklifi almak istiyorum.\nSorun: \n${MARKA_SATIRI}`;
 
 // İstemcinin ihtiyaç duyduğu veri (sayfaya JSON olarak gömülür). Tutar içermez.
@@ -211,6 +224,13 @@ export function ucretPage() {
       </ol>
       <div class="aside-call"><p>Hemen konuşmak isterseniz</p>${callBtn({ cls: 'btn btn--navy btn--block', loc: 'ucret-yan' })}</div>
     </aside>
+  </div>
+</section>
+<section class="section" aria-labelledby="sorun-baslik">
+  <div class="wrap">
+    <div class="section__head"><h2 id="sorun-baslik">Kombiniz ne yapıyor?</h2>
+      <p class="section__intro">Sorununuzu seçin; o sorun yazılı hazır bir WhatsApp mesajıyla fiyat teklifi isteyin.</p></div>
+    ${sorunBolumu()}
   </div>
 </section>
 <section class="section section--alt" id="hizmetler" aria-labelledby="hizmetler-baslik">

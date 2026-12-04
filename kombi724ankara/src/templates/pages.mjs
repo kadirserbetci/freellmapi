@@ -64,7 +64,7 @@ const ROUTES = [
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ana-rota-petek'],
   ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ana-rota-kod'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Güvenli kontroller ve servis gerektiren durumlar.', 'ana-rota-su'],
-  ['#ucret', 'tag', 'Fiyat öğrenmek istiyorum', 'Ücret nasıl belirlenir, nasıl bilgi alırsınız?', 'ana-rota-ucret'],
+  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ana-rota-ucret'],
 ];
 
 // Ana sayfa hizmet kartları: "neler yapılır" (hizmet sayfalarındaki adımların özeti)
