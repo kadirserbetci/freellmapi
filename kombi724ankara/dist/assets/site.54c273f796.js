@@ -282,7 +282,7 @@
     var kAcikIlk = kAcik ? kAcik.textContent : '';
     function veri() {
       if (SM || yukleniyor) return yukleniyor || Promise.resolve(SM);
-      yukleniyor = fetch('/servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; return j; }).catch(function () { SM = {}; return SM; });
+      yukleniyor = fetch((document.documentElement.getAttribute('data-kok') || '/') + 'servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; return j; }).catch(function () { SM = {}; return SM; });
       return yukleniyor;
     }
     function secenekler(liste, ogeler) { liste.textContent = ''; ogeler.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; if (o[1]) op.label = o[1]; liste.appendChild(op); }); }

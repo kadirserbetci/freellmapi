@@ -270,7 +270,7 @@ const previewize = (html, path) => relativize(codeAlias(html
   .replace(/<script src="[^"]+" defer><\/script>/, () => jsTag)
   .replace(/<link rel="preload"[^>]+>\n?/g, '')
   .replace(/<link rel="manifest"[^>]+>\n?/, '')
-  .replace('<html lang="tr"', '<html lang="tr" data-env="preview"')
+  .replace('<html lang="tr"', () => `<html lang="tr" data-env="preview" data-kok="${(posix.relative(posix.dirname('/' + pageFile(path)), '/') || '.') + '/'}"`)
   .replace(/<source type="image\/avif"[^>]*>/g, '')
   .replace(/ srcset="[^"]*"/g, '')
   .replace(/ sizes="[^"]*"/g, '')
@@ -332,8 +332,7 @@ document.write(e.m.replace(/__S(\\d+)__/g,function(_,i){return D.s[+i];}));})();
   }
 }
 
-// Önizleme yayınının ana sayfası: düzenleme ekranı (scripts/onizleme-duzenleyici.html).
-// Site sayfaları bir çerçevede açılır; yazı ve fotoğraf değişiklikleri önizlemenin kayıt deposunda tutulur.
+// Önizleme yayınının ana sayfası (scripts/onizleme-kabuk.html): araç çubuğu olmadan doğrudan sitenin ana sayfasını açar.
 if (PREVIEW) {
   copy(join(ROOT, 'public/brand/png/og-kapak-1200x630.jpg'), 'thumb.jpg'); // galeri kartı küçük resmi
   const KB_GROUP = {};
@@ -373,11 +372,8 @@ if (PREVIEW) {
     .join('');
   const pagesJson = JSON.stringify(list.map(({ p, t }) => ({ p, t }))).replace(/</g, '\\u003c');
   const logo = readFileSync(join(ROOT, 'public/brand/sembol.svg'), 'utf8').replace(/<\?xml[^>]*>\s*/, '').replace(/ width="64" height="64"/, '').replace('role="img" aria-label="Kombi 7/24 Ankara"', 'aria-hidden="true"');
-  const shell = readFileSync(join(ROOT, 'scripts/onizleme-duzenleyici.html'), 'utf8')
-    .replace('__LOGO__', () => logo)
-    .replace('__SECENEKLER__', () => options)
-    .replace('__SAYFALAR__', () => pagesJson);
-  write('_artifact-main.html', shell);
+  void logo; void options; void pagesJson; // sayfa listesi artık yalnızca kontrol için üretilir
+  write('_artifact-main.html', readFileSync(join(ROOT, 'scripts/onizleme-kabuk.html'), 'utf8'));
 }
 
 // ---------------------------------------------------------------- SEO ve Netlify dosyaları
