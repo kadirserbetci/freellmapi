@@ -812,5 +812,47 @@
     });
   })();
 
+  // Hata kodu bulucu: marka → model → kod (yalnızca modelin doğrulanmış kodları)
+  (function () {
+    var f = $('[data-kodbul]'); if (!f) return;
+    var kok = document.documentElement.getAttribute('data-kok') || '/';
+    var yol = function (u) { return kok + u.replace(/^\//, '').replace(/(^|\/)(#|$)/, function (m, a, b) { return a + (kok === '/' ? '' : 'index.html') + b; }); };
+    var el = f.elements, sonuc = $('[data-kodbul-sonuc]', f), liste = $('datalist', f), SM = null;
+    var veri = function () { return SM ? Promise.resolve(SM) : fetch(kok + 'servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; return j; }); };
+    var model = function () { return ((SM || {})[el.marka.value] || [])[el.model.selectedIndex - 1] || null; };
+    var norm = function (t) { return trNorm(t || '').replace(/[\s.\-]/g, ''); };
+    el.marka.addEventListener('change', function () {
+      veri().then(function () {
+        var ms = SM[el.marka.value] || [];
+        el.model.innerHTML = '<option value="">' + (ms.length ? 'Model seçin' : 'Bu markada model yok') + '</option>';
+        ms.forEach(function (m) { var o = document.createElement('option'); o.textContent = m.ad + (m.kodlar.length ? ' (' + m.kodlar.length + ' kod)' : ''); o.value = m.ad; el.model.appendChild(o); });
+        el.model.disabled = !ms.length; el.kod.disabled = true; el.kod.value = ''; sonuc.textContent = '';
+      }).catch(function () { sonuc.textContent = 'Model listesi yüklenemedi. Lütfen sayfayı yenileyin.'; });
+    });
+    el.model.addEventListener('change', function () {
+      var m = model(); liste.innerHTML = ''; el.kod.value = '';
+      if (!m) { el.kod.disabled = true; return; }
+      m.kodlar.forEach(function (k) { var o = document.createElement('option'); o.value = k[0]; o.label = k[1].slice(0, 70); liste.appendChild(o); });
+      el.kod.disabled = !m.kodlar.length;
+      sonuc.innerHTML = '';
+      if (!m.kodlar.length) {
+        sonuc.textContent = m.ad + ' için üreticinin kod tablosuna henüz ulaşamadık. ';
+        var a = document.createElement('a'); a.href = yol(m.yol); a.textContent = 'Model sayfasına gidin'; sonuc.appendChild(a);
+      } else sonuc.textContent = m.ad + ' için ' + m.kodlar.length + ' doğrulanmış kod var. Kodu yazın veya listeden seçin.';
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = model(); if (!m) { sonuc.textContent = 'Önce marka ve model seçin.'; return; }
+      var q = norm(el.kod.value);
+      var k = q && m.kodlar.filter(function (x) { return norm(x[0]) === q; })[0];
+      if (k) { analytics.track('kodbul_sonuc', { kod: k[0] }); location.href = yol(k[2] || m.yol); return; }
+      sonuc.innerHTML = '';
+      sonuc.appendChild(document.createTextNode((q ? '“' + el.kod.value + '” ' + m.ad + ' kılavuzundaki tabloda yok. Kodun yazılışını kontrol edin ya da ' : '') + ''));
+      var a = document.createElement('a');
+      a.href = kok + 'servis-kaydi/' + (kok === '/' ? '' : 'index.html') + '?marka=' + encodeURIComponent(el.marka.value) + '&model=' + encodeURIComponent(m.ad) + (q ? '&kod=' + encodeURIComponent(el.kod.value.slice(0, 12)) : '') + '#servis-formu';
+      a.textContent = 'servis kaydı oluşturun'; sonuc.appendChild(a);
+    });
+  })();
+
   setupConsent();
 })();

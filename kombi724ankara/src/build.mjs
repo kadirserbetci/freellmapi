@@ -23,7 +23,7 @@ import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
 import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
-import { modelPage, modelHubPage, modelIndeksli, modelKodlari, setModelFotolari, setBekleyenFotolar, gorselEnvanteriPage, ENVANTER_YOLU } from './templates/modeller.mjs';
+import { modelPage, modelHubPage, modelIndeksli, modelKodlari, setModelFotolari, setBekleyenFotolar, gorselEnvanteriPage, ENVANTER_YOLU, setModelOnizleme, modelKodSayfalari, modelKodSayfasi, modelKodYonlendirmeleri } from './templates/modeller.mjs';
 import { modeller, modelYolu, MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
@@ -34,6 +34,7 @@ import { brands as codeBrands } from '../content/hata-kodlari.mjs';
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const SRC = join(ROOT, 'src');
 const PREVIEW = process.argv.includes('--preview');
+setModelOnizleme(PREVIEW);
 const OUT = join(ROOT, PREVIEW ? 'preview' : 'dist');
 const today = new Date().toISOString().slice(0, 10);
 
@@ -227,7 +228,7 @@ for (const x of allCodes) {
   const SM = {};
   for (const m of modeller) {
     const b = BRANDS.find((x) => x.slug === m.marka);
-    (SM[b.name] ||= []).push({ ad: m.ad, yol: modelYolu(m), kodlar: modelKodlari(m).kodlar.map((c) => [c.code, c.meaning]) });
+    (SM[b.name] ||= []).push({ ad: m.ad, yol: modelYolu(m), kodlar: modelKodlari(m).kodlar.map((c) => [c.code, c.meaning, c.href || '']) });
   }
   write('servis-modelleri.json', JSON.stringify(SM));
 }
@@ -243,6 +244,14 @@ add(UCRET_YOLU, ucretPage(), { priority: 0.9, changefreq: 'weekly' });
 add(MODELLER_YOLU, modelHubPage(), { priority: 0.8, changefreq: 'weekly' });
 // Teknik tablosu ya da doğrulanmış kod tablosu olmayan model sayfaları noindex ve site haritası dışı
 for (const m of modeller) add(modelYolu(m), modelPage(m), { priority: 0.7, sitemap: modelIndeksli(m) });
+// Modele özel hata kodu sayfaları (önizlemede yazılmaz; bağlantılar model sayfasındaki satıra gider)
+if (!PREVIEW) {
+  const markaKodSlug = new Set(allCodes.map((x) => x.path));
+  for (const x of modelKodSayfalari()) {
+    if (markaKodSlug.has(x.path)) throw new Error(`Model kod adresi marka kod sayfasıyla çakışıyor: ${x.path}`);
+    add(x.path, modelKodSayfasi(x), { priority: 0.5 });
+  }
+}
 add(ENVANTER_YOLU, gorselEnvanteriPage(), { sitemap: false });
 add('/sss/', P.faqPage(), { priority: 0.6 });
 add('/gorsel-kaynaklari/', P.creditsPage(), { priority: 0.2, changefreq: 'yearly' });
@@ -447,6 +456,8 @@ if (!PREVIEW) {
     '/blog/kombi-su-basinci-kac-olmali/* /kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/  301',
     '/blog/kombi-neden-ses-yapar/* /kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ses-yapiyor/  301',
     '/blog/petek-ustu-sicak-alti-soguk/* /kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir/  301',
+    '# Modele özel kod adresleri: tabloyu markanın kod sayfalarından gelen modeller',
+    ...modelKodYonlendirmeleri(),
     '/hata-kodlari/* /kombi-hata-kodlari/:splat  301',
     '/bilgi-merkezi/* /kombi-teknik-bilgi-merkezi/:splat  301',
     '/teknik-bilgi/* /kombi-teknik-bilgi-merkezi/:splat  301',

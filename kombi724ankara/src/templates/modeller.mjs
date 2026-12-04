@@ -6,15 +6,15 @@ import { readFileSync } from 'node:fs';
 import { modeller, modelYolu, MODELLER_YOLU, KAYNAK_TARIHI } from '../../content/modeller.mjs';
 import { VG2_EK, VG3 } from '../../content/kod-aileleri.mjs';
 import { brandBySlug as kodMarka } from '../../content/hata-kodlari.mjs';
-import { articleByKey, CODES_ROOT, codePath } from '../../content/bilgi-merkezi.mjs';
+import { articleByKey, CODES_ROOT, codePath, normCode } from '../../content/bilgi-merkezi.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page, faqSchema } from './layout.mjs';
-import { ctaTrio, section, faqList, finalCta, sideCard, chipLinks, img } from './components.mjs';
+import { ctaTrio, section, faqList, finalCta, sideCard, chipLinks, img, callBtn, waBtn, formBtn } from './components.mjs';
 import { pageHero, HOME } from './pages.mjs';
 import { independentBox, brandLogo, brandNameHtml } from './markalar.mjs';
-import { searchBox } from './kb.mjs';
+import { searchBox, flowArt, safetyNote } from './kb.mjs';
 import { UCRET_YOLU } from './hesaplayici.mjs';
 
 const OZ = JSON.parse(readFileSync(new URL('../../content/model-ozellikleri.json', import.meta.url), 'utf8'));
@@ -30,6 +30,13 @@ const NOT = {
   e: 'Elektrik beslemesinde gerilim sorunu olabilir. Kod sürüyorsa cihazı açıp kurcalamayın, servis çağırın.',
 };
 
+/** Modele özel hata kodu adresi: /kombi-hata-kodlari/<marka>/<model>/<kod>/ */
+export const modelKodYolu = (m, code) => `${CODES_ROOT}${m.marka}/${m.slug}/${normCode(code)}/`;
+// Önizleme (claude.ai, en fazla 511 dosya): modele özel kod sayfaları yazılmaz; bağlantı model sayfasındaki satıra gider.
+let ONIZLEME = false;
+export const setModelOnizleme = (v) => (ONIZLEME = !!v);
+const kodCapa = (code) => `kod-${code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
 /** Modelin kod listesi: [{ code, meaning, causes, part, user, href? }] — yalnızca modelin kendi kaynağından. */
 export function modelKodlari(m) {
   const k = m.kod;
@@ -44,7 +51,7 @@ export function modelKodlari(m) {
       const e = (k.tur === 'vg2' ? VG2_EK : VG3)[code];
       if (!e) throw new Error(`Kod sözlükte yok: ${m.marka}/${m.slug} ${code}`);
       return { code, meaning: e[0], causes: e[1], part: e[2], user: NOT[e[3]] };
-    });
+    }).map((c) => ({ ...c, href: ONIZLEME ? `${modelYolu(m)}#${kodCapa(c.code)}` : modelKodYolu(m, c.code), modelSayfasi: true }));
     return { kodlar, kaynaklar: [{ ad: k.kaynak.ad, url: k.kaynak.url }] };
   }
   // Mevcut doğrulanmış marka tablosu (content/hata-kodlari.mjs)
@@ -115,7 +122,7 @@ const fotoGaleri = (m) => {
     : '';
 };
 
-const durumMetni = (m) => (m.durum === 'eski' ? 'Üreticinin güncel ürün listesinde yer almıyor (kılavuzu yayında)' : 'Üreticinin güncel ürün listesinde');
+const durumMetni = (m) => (m.durum === 'eski' ? 'Üreticinin güncel ürün listesinde yer almıyor' : m.durum === 'belirsiz' ? 'Üretim durumu doğrulanıyor' : 'Üreticinin güncel ürün listesinde');
 
 export function modelPage(m) {
   const b = markaOf(m.marka);
@@ -146,7 +153,7 @@ export function modelPage(m) {
     <div class="codes-wrap"><table class="codes" data-codes><thead><tr><th scope="col">Kod</th><th scope="col">Anlamı</th><th scope="col">Olası nedenler</th><th scope="col">Ne yapabilirsiniz?</th><th scope="col">İlgili parça</th></tr></thead><tbody>${kodlar.map((c) => {
       const part = articleByKey[`kombi-parcalari/${c.part}`];
       const kodHtml = c.href ? html`<a class="code-pill code-pill--link" href="${c.href}">${esc(c.code)}</a>` : html`<span class="code-pill">${esc(c.code)}</span>`;
-      return html`<tr id="kod-${c.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}"><th scope="row" data-label="Kod">${kodHtml}</th><td data-label="Anlamı">${esc(c.meaning)}</td><td data-label="Olası nedenler">${esc(c.causes)}</td><td data-label="Ne yapabilirsiniz?">${esc(c.user)}</td><td data-label="İlgili parça">${part ? html`<a href="${part.path}">${esc(part.shortTitle)}</a>` : '—'}</td></tr>`;
+      return html`<tr id="${kodCapa(c.code)}"><th scope="row" data-label="Kod">${kodHtml}</th><td data-label="Anlamı">${esc(c.meaning)}</td><td data-label="Olası nedenler">${esc(c.causes)}</td><td data-label="Ne yapabilirsiniz?">${esc(c.user)}</td><td data-label="İlgili parça">${part ? html`<a href="${part.path}">${esc(part.shortTitle)}</a>` : '—'}</td></tr>`;
     })}</tbody></table></div>
     <p class="muted" data-codes-empty hidden>Aradığınız kod bu modelin tablosunda yok. Kodun yazılışını ve cihazınızın modelini kontrol edin.</p>
     <aside class="note note--kaynak"><p class="note__title">Kaynak</p><ul class="dotlist">${kaynaklar.map((s) => html`<li><a href="${s.url}" rel="noopener nofollow" target="_blank">${esc(s.ad)}</a></li>`)}</ul><p>Açıklamalar kaynaktaki tanımların sadeleştirilmiş Türkçe ifadesidir. Kılavuzda “bazı kodlar ilgili üründe görünmeyebilir” uyarısı bulunabilir.</p></aside>`
@@ -172,7 +179,7 @@ ${independentBox()}
 <div class="wrap content-grid">
   <article class="prose">
     <h2>${esc(ad)} hakkında</h2>
-    <p>${esc(ad)}, ${esc(b.name)} markasının ${m.durum === 'eski' ? 'önceki dönemde satılan' : 'güncel ürün listesinde yer alan'} ${m.varyantlar.length ? `ve ${esc(m.varyantlar.join(', '))} sürümleriyle sunulan ` : ''}duvar tipi bir kombidir.${m.not ? ' ' + esc(m.not) : ''} Bilgiler üreticinin Türkiye sitesinden ${tarihTr(KAYNAK_TARIHI)} tarihinde derlenmiştir.</p>
+    <p>${esc(ad)}, ${esc(b.name)} markasının ${m.durum === 'eski' ? 'önceki dönemde satılan' : m.durum === 'belirsiz' ? 'belgeleri üreticinin sitesinde yayımlanan' : 'güncel ürün listesinde yer alan'} ${m.varyantlar.length ? `ve ${esc(m.varyantlar.join(', '))} sürümleriyle sunulan ` : ''}duvar tipi bir kombidir.${m.not ? ' ' + esc(m.not) : ''} Bilgiler üreticinin Türkiye sitesinden ${tarihTr(KAYNAK_TARIHI)} tarihinde derlenmiştir.</p>
     ${ozet.length ? html`<ul class="modelozet">${ozet.map(([k, v]) => html`<li><span>${esc(k)}</span><strong>${esc(v)}</strong></li>`)}</ul>` : ''}
     ${oz ? html`<h2 id="teknik-ozellikler">${esc(ad)} teknik özellikleri</h2>
     <div class="table-scroll"><table class="spec"><caption>Üreticinin ürün sayfasındaki tablo (${tarihTr(KAYNAK_TARIHI)}). Değerler değiştirilmeden aktarılmıştır.</caption>
@@ -339,4 +346,116 @@ export function gorselEnvanteriPage() {
   </div>
 </div>`;
   return page({ path: ENVANTER_YOLU, title: 'Görsel envanteri | Kombi 7/24 Ankara', description: 'Model ve hizmet fotoğraflarının durumu (yönetim sayfası).', body, crumbs, noindex: true, pageType: 'yonetim' });
+}
+
+// ---------------------------------------------------------------------------
+// Modele özel hata kodu sayfaları: /kombi-hata-kodlari/<marka>/<model>/<kod>/
+// Yalnızca kendi kılavuz tablosu olan (vg2/vg3) modellerde ayrı sayfa yazılır. Kod tablosu markanın mevcut
+// doğrulanmış tablosundan gelen modellerde (tür: 'tablo') kodun sayfası zaten vardır; modele özel adres oraya
+// 301 ile yönlenir (aynı içeriğin iki adreste yayımlanmaması için).
+
+/** Ayrı sayfası yazılacak model kodları: [{ m, c, i, kodlar, path }] */
+export const modelKodSayfalari = () => modeller.flatMap((m) => {
+  const { kodlar, kaynaklar } = modelKodlari(m);
+  return kodlar.filter((c) => c.modelSayfasi).map((c, i) => ({ m, c, i, kodlar, kaynaklar, path: modelKodYolu(m, c.code) }));
+});
+
+/** Netlify _redirects satırları: modele özel kod adresi → markanın kod sayfası; model kod dizini → model sayfası */
+export const modelKodYonlendirmeleri = () => modeller.flatMap((m) => {
+  const { kodlar } = modelKodlari(m);
+  if (!kodlar.length) return [];
+  const satir = [`${CODES_ROOT}${m.marka}/${m.slug}/ ${modelYolu(m)}  301`];
+  for (const c of kodlar) if (!c.modelSayfasi && c.href) satir.push(`${modelKodYolu(m, c.code)} ${c.href}  301`);
+  return satir;
+});
+
+const ilkHarfKucuk = (s) => s.charAt(0).toLocaleLowerCase('tr') + s.slice(1);
+const hizmetGerekli = (c) => /servis gerektirir|servis çağırın/i.test(c.user);
+
+export function modelKodSayfasi({ m, c, i, kodlar, kaynaklar, path }) {
+  const b = markaOf(m.marka);
+  const ad = tamAd(m);
+  const etiket = `${ad} ${c.code}`;
+  const crumbs = [HOME, { name: 'Hata kodları', path: CODES_ROOT }, { name: `${b.name} hata kodları`, path: `${CODES_ROOT}${b.slug}/` }, { name: m.ad, path: modelYolu(m) }, { name: c.code, path }];
+  const part = articleByKey[`kombi-parcalari/${c.part}`];
+  const faults = (part?.faults || []).map((f) => articleByKey[`kombi-arizalari/${f}`]).filter(Boolean).slice(0, 4);
+  const prev = kodlar[i - 1];
+  const next = kodlar[i + 1];
+  const ayniParca = kodlar.filter((o) => o.part === c.part && o !== c).slice(0, 10);
+  // Aynı kod markanın diğer modellerinde (anlamı farklı olabilir)
+  const digerModeller = modeller.filter((x) => x.marka === m.marka && x !== m).flatMap((x) => {
+    const o = modelKodlari(x).kodlar.find((k) => normCode(k.code) === normCode(c.code));
+    return o ? [{ x, o }] : [];
+  });
+  const svc = hizmetGerekli(c);
+  const waMsg = `Merhaba, Kombi 7/24 Ankara. ${ad} kombim ${c.code} hata kodu veriyor (${c.meaning}). Servis talebi oluşturmak istiyorum.`;
+  const formHref = `/servis-kaydi/?hizmet=${encodeURIComponent('Kombi Arıza Tespiti')}&marka=${encodeURIComponent(b.name)}&model=${encodeURIComponent(m.ad)}&kod=${encodeURIComponent(c.code)}&konu=${encodeURIComponent(`${ad} ${c.code}: ${c.meaning}`.slice(0, 200))}#servis-formu`;
+  const ucretHref = `${UCRET_YOLU}?hizmet=servis&marka=${b.slug}&model=${encodeURIComponent(m.ad)}&kod=${encodeURIComponent(c.code)}`;
+  const kaynak = kaynaklar[0];
+
+  const body = html`${pageHero({
+    crumbs,
+    h1: `${brandNameHtml(b)} ${esc(m.ad)} ${esc(c.code)} hata kodu`,
+    lead: html`<strong>${esc(c.meaning)}.</strong> Bu açıklama yalnızca ${esc(ad)} için üreticinin kılavuzuna dayanır; aynı kod başka ${esc(b.name)} modellerinde farklı anlama gelebilir.`,
+    extra: html`<div class="cta-row">${callBtn({ cls: 'btn btn--ember', label: 'HEMEN ARA', loc: 'modelkod-hero' })}${waBtn({ cls: 'btn btn--wa', label: 'WHATSAPP’TAN ULAŞ', msg: waMsg, loc: 'modelkod-hero' })}</div>`,
+    media: html`<div class="modelcard">
+      ${fotoKart(m, { eager: true })}
+      <ul class="modelcard__facts">
+        <li><span>Model</span><strong>${esc(ad)}</strong></li>
+        <li><span>Kod</span><strong>${esc(c.code)}</strong></li>
+        ${m.varyantlar.length ? html`<li><span>Sürümler</span><strong>${esc(m.varyantlar.join(', '))}</strong></li>` : ''}
+        <li><span>Kaynak</span><strong>Üretici kılavuzu</strong></li>
+      </ul>
+    </div>`,
+  })}
+${independentBox()}
+<div class="wrap section">
+  <section class="kodsonuc" aria-labelledby="kodsonuc-baslik">
+    <p class="kodsonuc__k">${icon('alert', 'ico ico--sm')}Arıza kodu sonucu</p>
+    <h2 id="kodsonuc-baslik">${esc(ad)} kombinizde ${esc(c.code)} hata kodu görüntüleniyor</h2>
+    <p>Kılavuza göre bu kod, cihazın <strong>${esc(ilkHarfKucuk(c.meaning))}</strong> durumunu algıladığını gösterir. Olası nedenler arasında ${esc(ilkHarfKucuk(c.causes))} sayılır. Kesin nedenin belirlenmesi için cihazın teknik olarak incelenmesi gerekir.</p>
+    <p>KOMBİ 7/24 ANKARA teknik ekibinden arıza tespiti ve servis desteği isteyebilirsiniz. Ücret, kombi görüldükten ve arıza tespit edildikten sonra, işlemden önce bildirilir.</p>
+    <div class="kodsonuc__btns">
+      ${formBtn({ cls: 'btn btn--navy btn--block', label: 'SERVİS KAYDI OLUŞTUR', href: formHref, loc: 'modelkod-sonuc' })}
+      ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN BİLGİ AL', msg: waMsg, loc: 'modelkod-sonuc' })}
+      ${callBtn({ cls: 'btn btn--ember btn--block', label: 'HEMEN ARA', loc: 'modelkod-sonuc' })}
+      <a class="btn btn--ghost btn--block" href="${ucretHref}" data-track="ucret_click" data-loc="modelkod-sonuc">${icon('tag', 'ico ico--sm')}<span>Servis ücreti için teklif al</span></a>
+    </div>
+  </section>
+  <ol class="codeflow" aria-label="${esc(etiket)} için adım adım yönlendirme">
+    <li class="codeflow__step codeflow__step--ariza">${flowArt('kod-ariza')}<span class="codeflow__k">${icon('alert', 'ico ico--sm')}Arıza</span><h2>${esc(m.ad)} ${esc(c.code)} ne demek?</h2><p>${esc(c.meaning)}.</p></li>
+    <li class="codeflow__step codeflow__step--sebep">${flowArt('kod-sebep')}<span class="codeflow__k">${icon('search', 'ico ico--sm')}Sebebi</span><h2>Olası nedenler</h2><p>${esc(c.causes)}.</p></li>
+    <li class="codeflow__step codeflow__step--siz">${flowArt('kod-siz')}<span class="codeflow__k">${icon('check', 'ico ico--sm')}Siz ne yapabilirsiniz?</span><h2>${svc ? 'Müdahale etmeyin' : 'Güvenli kontroller'}</h2><p>${esc(c.user)}</p></li>
+    <li class="codeflow__step codeflow__step--biz">${flowArt('kod-biz')}<span class="codeflow__k">${icon('wrench', 'ico ico--sm')}Çözüm</span><h2>Servis gerekir mi?</h2><p>${svc ? 'Evet. Bu kod cihazın iç aksamında ölçüm ve kontrol gerektirir.' : 'Güvenli kontrollerden sonra kod tekrar ediyorsa evet; sorun cihazın içindedir.'} Teknisyenimiz arızayı yerinde ölçümle tespit eder, yapılacak işlemi ve ücreti işlemden önce bildirir.</p></li>
+  </ol>
+  <aside class="note note--kaynak"><p class="note__title">Kaynak ve doğrulama</p><p>${kaynak ? html`<a href="${kaynak.url}" rel="noopener nofollow" target="_blank">${esc(kaynak.ad)}</a>. ` : ''}Son kontrol: ${tarihTr(KAYNAK_TARIHI)}. Açıklama kaynaktaki tanımın sadeleştirilmiş Türkçe ifadesidir; kılavuzda bazı kodların her sürümde görünmeyebileceği belirtilir.</p></aside>
+</div>
+${part ? section({ cls: 'section--alt', title: `İlgili parça: ${part.name}`, headId: 'ilgili-parca', body: html`<div class="codepart">
+  <div class="prose"><p>${esc(part.task)}</p><p><a class="link-strong" href="${part.path}">${esc(part.title)}${icon('chev-r', 'ico ico--sm')}</a></p></div>
+  ${part.symptoms?.length ? html`<aside class="codepart__aside"><p class="codepart__t">Bu parçada sorun olduğunda sık görülen belirtiler</p><ul class="dotlist">${part.symptoms.slice(0, 5).map((t) => html`<li>${esc(t.replace(/\*\*/g, ''))}</li>`)}</ul></aside>` : ''}
+</div>` }) : ''}
+${faults.length ? section({ title: 'Benzer belirtiler için rehberler', headId: 'belirtiler', body: chipLinks(faults.map((a) => ({ href: a.path, text: esc(a.shortTitle || a.title), icon: 'search' }))) }) : ''}
+${digerModeller.length ? section({ cls: faults.length ? 'section--alt' : '', title: `${c.code} kodu diğer ${b.name} modellerinde`, headId: 'diger-modeller-kod', body: html`<p class="section__intro">Aynı kod aynı markanın başka modelinde farklı bir arızayı gösterebilir. Kombinizin bilgi etiketindeki modeli kontrol edin.</p><div class="table-wrap"><table class="codes-mini"><thead><tr><th scope="col">Model</th><th scope="col">Kılavuzdaki anlamı</th></tr></thead><tbody>${digerModeller.map(({ x, o }) => html`<tr><th scope="row"><a href="${o.href || modelYolu(x)}">${esc(b.name)} ${esc(x.ad)} ${esc(o.code)}</a></th><td>${esc(o.meaning)}</td></tr>`)}</tbody></table></div>` }) : ''}
+<div class="wrap section codenav">
+  ${ayniParca.length ? html`<h2 class="kb-cat__group">${esc(m.ad)} modelinde aynı parçayla ilgili diğer kodlar</h2><ul class="chips">${ayniParca.map((o) => html`<li><a class="chip" href="${o.href}"><strong>${esc(o.code)}</strong>&nbsp;${esc(o.meaning.length > 48 ? o.meaning.slice(0, 46) + '…' : o.meaning)}</a></li>`)}</ul>` : ''}
+  <nav class="codenav__pn" aria-label="Önceki ve sonraki kod">
+    ${prev ? html`<a class="codenav__a" href="${prev.href}" rel="prev"><small>Önceki kod</small><strong>${esc(prev.code)}</strong></a>` : '<span></span>'}
+    <a class="codenav__a codenav__a--all" href="${modelYolu(m)}#hata-kodlari"><small>Tüm tablo</small><strong>${esc(ad)} hata kodları</strong></a>
+    ${next ? html`<a class="codenav__a codenav__a--next" href="${next.href}" rel="next"><small>Sonraki kod</small><strong>${esc(next.code)}</strong></a>` : '<span></span>'}
+  </nav>
+  <div class="prose prose--wide">${safetyNote()}</div>
+</div>
+${finalCta({ waMsg, formHref, title: `${ad} kombiniz ${c.code} mı gösteriyor?`, text: 'Kodu ve modeli iletin; ekiplerimiz gelip baksın. Arızayı yerinde tespit eder, ücreti işlemden önce bildiririz.' })}`;
+  const desc = `${etiket} hata kodu: ${c.meaning}. ${ad} kılavuzuna göre olası nedenler, güvenli kontroller ve Ankara’da servis desteği.`;
+  return page({
+    path,
+    title: `${etiket} Hata Kodu ve Çözümü | Kombi 7/24`,
+    description: desc.length > 170 ? desc.slice(0, 166).replace(/\s+\S*$/, '') + '…' : desc,
+    body,
+    crumbs,
+    waMsg,
+    pageType: 'model-code',
+    pageKey: `${m.marka}/${m.slug}/${normCode(c.code)}`,
+    schema: [{ '@type': 'TechArticle', headline: `${etiket} hata kodu`, about: { '@type': 'Product', name: ad, brand: { '@type': 'Brand', name: b.name } }, inLanguage: 'tr-TR', dateModified: KAYNAK_TARIHI, ...(kaynak ? { citation: kaynak.url } : {}) }],
+  });
 }

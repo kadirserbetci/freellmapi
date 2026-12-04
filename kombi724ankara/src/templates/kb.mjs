@@ -40,7 +40,7 @@ export const sahneHero = (key, { eager = false } = {}) => html`<figure class="kb
 const diagramFig = (a, { eager = false } = {}) => html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(a.diagram)}" width="400" height="650" alt="${esc(a.diagramAlt || `Kombi kesit şeması: ${a.title}`)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"><figcaption>Özgün şematik çizim · genel yerleşimi gösterir, modele göre değişir.</figcaption></figure>`;
 
 // Kod sayfalarındaki dört adımın süs çizimi (metin zaten adımı anlatır)
-const flowArt = (key) => html`<span class="codeflow__art" aria-hidden="true">${sahneImg(key, { alt: '', cls: 'codeflow__img' })}</span>`;
+export const flowArt = (key) => html`<span class="codeflow__art" aria-hidden="true">${sahneImg(key, { alt: '', cls: 'codeflow__img' })}</span>`;
 
 const thumb = (a) => {
   if (a.image && imageManifest[a.image]) return img(a.image, '', { sizes: '(min-width: 1000px) 300px, (min-width: 700px) 45vw, 92vw' });
@@ -76,7 +76,7 @@ const sourcesBlock = (sources, updated) => html`<section class="kb-sources" aria
   <p class="kb-sources__date">Son güncelleme: <time datetime="${updated}">${trDate(updated)}</time></p>
 </section>`;
 
-const safetyNote = () => html`<aside class="note note--tehlike"><p class="note__title">Güvenlik</p><p>Gaz tesisatı, gaz valfi, baca, yanma odası, elektronik kart ve emniyet düzeneklerine kullanıcı müdahalesi yapılmamalıdır. Gaz kokusu alırsanız cihazı ve elektrik anahtarlarını çalıştırmayın, ana gaz vanasını kapatın, ortamı havalandırın ve <a href="tel:187">187 Doğal Gaz Acil</a> hattını arayın.</p></aside>`;
+export const safetyNote = () => html`<aside class="note note--tehlike"><p class="note__title">Güvenlik</p><p>Gaz tesisatı, gaz valfi, baca, yanma odası, elektronik kart ve emniyet düzeneklerine kullanıcı müdahalesi yapılmamalıdır. Gaz kokusu alırsanız cihazı ve elektrik anahtarlarını çalıştırmayın, ana gaz vanasını kapatın, ortamı havalandırın ve <a href="tel:187">187 Doğal Gaz Acil</a> hattını arayın.</p></aside>`;
 
 const relatedLinks = (title, items) => (items?.length ? html`<nav class="side-links" aria-label="${title}"><p class="side-links__title">${title}</p><ul>${items.map(
   (a) => html`<li><a href="${a.path}">${icon(a.icon || 'chev-r')}<span>${esc(a.shortTitle || a.title)}</span></a></li>`
@@ -372,6 +372,21 @@ export function searchIndex(blogPosts, services) {
 export const anchor = codeAnchor;
 
 // ---------------------------------------------------------------------------
+// Hata kodu bulucu: marka → model → kod. Veri /servis-modelleri.json (yalnızca doğrulanmış model kodları).
+// Sonuç modele özel kod sayfasına gider; kod listede yoksa model sayfasına ve servis kaydına yönlendirir.
+export const kodBulucu = ({ id = 'kodbul' } = {}) => html`<form class="kodbul" data-kodbul action="/servis-kaydi/" aria-labelledby="${id}-baslik">
+  <h2 id="${id}-baslik">Kombinizin hata kodunu modele göre bulun</h2>
+  <p>Markayı ve modeli seçin, ekrandaki kodu yazın. Kodun anlamını yalnızca o modelin kılavuzundan gösteririz.</p>
+  <div class="kodbul__alanlar">
+    <label>Marka<select name="marka" required><option value="">Marka seçin</option>${BRANDS.map((b) => html`<option>${esc(b.name)}</option>`)}</select></label>
+    <label>Model<select name="model" required disabled><option value="">Önce marka seçin</option></select></label>
+    <label>Hata kodu<input name="kod" list="${id}-kodlar" autocomplete="off" placeholder="örn. F.28" disabled maxlength="12"><datalist id="${id}-kodlar"></datalist></label>
+    <button class="btn btn--ember" type="submit">${icon('search', 'ico ico--sm')}<span>Kodu göster</span></button>
+  </div>
+  <p class="kodbul__sonuc" data-kodbul-sonuc aria-live="polite"></p>
+</form>`;
+
+// ---------------------------------------------------------------------------
 // Hata kodları
 export function codesHub() {
   const crumbs = [HOME, CODES];
@@ -385,6 +400,7 @@ export function codesHub() {
   })}
 ${independentBox()}
 <div class="wrap section">
+  ${kodBulucu()}
   <div class="prose prose--wide">
     <aside class="note note--dikkat"><p class="note__title">Önemli</p><p>Aynı kod, aynı markanın farklı modellerinde farklı anlama gelebilir. Kodun sizin cihazınızdaki anlamı için cihazın kullanma kılavuzunu esas alın. Kod reset sonrası tekrar ediyorsa kombiyi zorlamayın ve servis talebi oluşturun.</p></aside>
   </div>

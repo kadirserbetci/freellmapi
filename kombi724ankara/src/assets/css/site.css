@@ -2257,3 +2257,24 @@ body:has(.final-cta) .footer__cta { display: none; }
 .envrozet--ok { background: var(--ok-soft); color: #174a2d; }
 .envrozet--kismi { background: #e8eef7; color: var(--navy); }
 .envrozet--bekle { background: var(--warn-soft); color: #5c3600; }
+
+/* Modele özel hata kodu: sonuç paneli */
+.kodsonuc { margin: 0 0 22px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-l); background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--ember); box-shadow: var(--shadow-1); }
+.kodsonuc__k { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 4px 10px; border-radius: 999px; background: #fdecea; color: #8e2418; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.kodsonuc h2 { font-size: clamp(1.25rem, 1.05rem + .9vw, 1.7rem); margin: 0 0 10px; }
+.kodsonuc p { max-width: 75ch; }
+.kodsonuc__btns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 16px; }
+@media (min-width: 640px) { .kodsonuc__btns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .kodsonuc__btns { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Hata kodu bulucu: marka → model → kod */
+.kodbul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-l); background: var(--navy); color: #fff; }
+.kodbul h2 { color: #fff; margin: 0; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); }
+.kodbul p { margin: 0; color: rgba(255, 255, 255, .86); }
+.kodbul__alanlar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 800px) { .kodbul__alanlar { grid-template-columns: 1fr 1fr 1fr auto; align-items: end; } }
+.kodbul label { display: grid; gap: 4px; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.kodbul select, .kodbul input { min-height: 48px; padding: 10px 12px; border-radius: var(--radius-s); border: 1px solid transparent; font: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--navy); background: #fff; }
+.kodbul select:disabled, .kodbul input:disabled { opacity: .6; }
+.kodbul__sonuc { min-height: 1.4em; font-weight: 600; }
+.kodbul__sonuc a { color: #fff; }

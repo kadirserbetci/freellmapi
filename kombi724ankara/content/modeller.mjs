@@ -73,6 +73,19 @@ export const modeller = [
     ],
     kod: { tur: 'vg2', liste: VG2_41, kaynak: { ad: 'DemirDöküm ademiX montaj ve bakım kılavuzu, Ek C “Arıza kodları”', url: DD + '/downloads/ademix-montaj-ve-bakm-klavuzu-3072083.pdf' } } },
 
+  // Eski / arşiv modeller: üreticinin sitesinde belge veya ürün kaydı bulunan, ayrıntıları doğrulanmayı bekleyen aileler.
+  // Teknik tablo ve kod tablosu eklenene kadar sayfaları noindex kalır (modelIndeksli).
+  { marka: 'demirdokum', slug: 'atromix', ad: 'atromiX', varyantlar: ['P 20', 'P 24', 'P 28'], durum: 'belirsiz', url: 'https://demirdokum.com.tr/products/demirdokum-atromix-27328.html',
+    not: 'Sürüm adları üreticinin ürün bilgi fişindeki “atromiX P 20 / P 24 / P 28 - A/2 (H-TR)” tanımlarından alınmıştır.',
+    kilavuzlar: [
+      { ad: 'Ürün bilgi fişi', url: 'https://demirdokum.com.tr/downloads/atromix-urun-bilgi-fisi-2963492.pdf' },
+      { ad: 'Kullanma kılavuzu (İngilizce)', url: 'https://demirdokum.com.tr/downloads/atromix-operating-instructions-eng-2954606.pdf' },
+    ] },
+  { marka: 'demirdokum', slug: 'nitron-plus', ad: 'Nitron Plus', varyantlar: ['H24', 'H28'], durum: 'eski', url: 'https://urunler.demirdokum.com.tr/home/wall-hung-boilers/nitron-plus/technicial-specifications',
+    not: 'Üreticinin teknik özellik sayfası bu modeli yoğuşmasız (non-condense) olarak tanımlar ve 21.04.2018 tarihli ErP düzenlemesi nedeniyle yoğuşmasız kombilerin Türkiye’de satılamadığını belirtir.' },
+  { marka: 'demirdokum', slug: 'nitron', ad: 'Nitron', varyantlar: [], durum: 'eski', url: 'https://demirdokum.com.tr/products/demirdokum-nitron-12736.html',
+    not: 'Üreticinin ürün arşivinde kaydı bulunan Nitron ailesidir; sürüm ve teknik bilgiler doğrulanmayı bekliyor.' },
+
   // ---------------------------------------------------------------- Protherm
   { marka: 'protherm', slug: 'lynx-condens', ad: 'Lynx Condens', varyantlar: ['24 kW', '28 kW'], durum: 'uretimde', url: PR + '/yogusmali-kombiler/lynx-condens',
     kilavuzlar: [
