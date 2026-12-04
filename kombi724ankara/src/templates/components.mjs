@@ -486,6 +486,7 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
     <div class="sform__actions">
       <button class="btn btn--wa btn--lg sform__submit" type="submit" data-track="whatsapp_click" data-loc="servis-formu">${icon('whatsapp')}<span>WhatsApp ile Gönder</span></button>
       <p class="sform__note">${icon('lock', 'ico ico--sm')}WhatsApp’a yönlendirileceksiniz. Bilgileriniz sitemizde saklanmaz.</p>
+      <p class="sform__note">${icon('shield', 'ico ico--sm')}Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir. Kesin ücret, arıza tespitinden sonra işlemden önce bildirilir.</p>
     </div>
     <div class="sform__done" tabindex="-1" hidden data-done>
       <p class="sform__done-title">${icon('check')}WhatsApp mesajınız hazırlandı</p>

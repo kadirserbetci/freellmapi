@@ -150,7 +150,7 @@ ${independentBox()}
     )}</ul>
     ${modeller.some((m) => m.marka === b.slug) ? html`<h2 id="modeller">${esc(b.name)} kombi modelleri</h2>
     <p>Model sayfalarında yalnızca o modelin kılavuzundaki hata kodları ve üreticinin teknik özellik tablosu yer alır.</p>
-    <ul class="chips">${modeller.filter((m) => m.marka === b.slug).map((m) => html`<li><a class="chip" href="${modelYolu(m)}">${icon('gear', 'ico ico--sm')}${esc(m.ad)}</a></li>`)}</ul>
+    <ul class="chips">${modeller.filter((m) => m.marka === b.slug).map((m) => html`<li><a class="chip chip--model" href="${modelYolu(m)}">${icon('gear', 'ico ico--sm')}${esc(m.ad)}</a></li>`)}</ul>
     <p><a class="link-strong" href="${MODELLER_YOLU}#${b.slug}">Tüm kombi modelleri${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
     ${sample.length ? html`<h2>Sık görülen ${esc(b.name)} hata kodları</h2>
     <p>Aşağıdaki kodlar ${esc(codes.sources.map((s) => s.models).join(', '))} için üreticinin belgelerinden derlenmiştir. Aynı kod farklı modellerde farklı anlama gelebilir; tablonun tamamında model kapsamını görebilirsiniz.</p>

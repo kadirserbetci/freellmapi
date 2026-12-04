@@ -15,7 +15,7 @@ import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
 import { brandLogoMarquee, brandLogoRow, factsBand } from './markalar.mjs';
 import { BRANDS } from '../content/markalar.mjs';
-import { HIZMETLER, UCRET_YOLU, ADIMLAR } from './hesaplayici.mjs';
+import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -218,7 +218,7 @@ ${section({
     <div class="price__text">
       <p class="eyebrow">Fiyat teklifi</p>
       <h2 id="ucret-baslik">Fiyat teklifini WhatsApp’tan alın</h2>
-      <p class="price__lead">${icon('shield', 'ico')}<span><strong>Ücret cihaz görüldükten sonra, işlemden önce bildirilir.</strong> Onayınız olmadan işlem yapılmaz, parça değiştirilmez.</span></p>
+      <p class="price__lead">${icon('shield', 'ico')}<span><strong>Ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir.</strong> Onayınız olmadan işlem yapılmaz, parça değiştirilmez. Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir.</span></p>
       <p class="muted">Telefonda tek bir rakam söylemek yerine kombinizin bilgilerine göre teklif veriyoruz. Teklifi belirleyen başlıca etkenler:</p>
       <ul class="price__factors">${PRICE_FACTORS.map(([t, d]) => html`<li>${icon('check', 'ico')}<span><strong>${t}.</strong> ${d}</span></li>`)}</ul>
       <div class="cta-row">
@@ -227,11 +227,9 @@ ${section({
       </div>
     </div>
     <div class="ucret price__calc" aria-labelledby="ucret-adim1">
-      <ol class="ucret__ilerleme" aria-hidden="true">${ADIMLAR.map((a, i) => html`<li${i === 0 ? ' class="is-aktif"' : ''}><span>${i + 1}</span>${a}</li>`)}</ol>
-      <div class="ucret__cubuk price__cubuk" aria-hidden="true"><span></span></div>
-      <h3 class="ucret__baslik" id="ucret-adim1"><span class="ucret__no">1</span>Hangi hizmet için teklif istiyorsunuz?</h3>
+      <h3 class="ucret__baslik" id="ucret-adim1"><span class="ucret__no">${icon('whatsapp', 'ico ico--sm')}</span>Hangi hizmet için teklif istiyorsunuz?</h3>
       <ul class="ucret__secenekler price__secim">${HIZMETLER.map((h) => html`<li><a class="ucret__kart" href="${UCRET_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="ucret-${h.id}"><span class="ucret__kart-ic"><span class="ucret__ikon">${icon(h.ikon, 'ico')}</span><span class="ucret__kart-metin"><strong>${h.ad}</strong><small>${h.alt}</small></span></span></a></li>`)}</ul>
-      <p class="price__calc-not">${icon('whatsapp', 'ico ico--sm')}Seçiminizle teklif formu açılır; kombinizin markası ve ilçeniz sorulur. Talebiniz hazır bir WhatsApp mesajı olarak açılır.</p>
+      <p class="price__calc-not">${icon('whatsapp', 'ico ico--sm')}Seçiminizle teklif formu açılır; markanızı, ilçenizi ve notunuzu yazarsınız. Talebiniz WhatsApp’ta açılır; size kabataslak bir ücret tahmini iletiriz.</p>
     </div>
   </div>
 </section>
@@ -271,7 +269,7 @@ ${section({
         <ul class="aside-points">
           <li>${icon('check')}Yaklaşık 1 dakikada doldurulur</li>
           <li>${icon('check')}Hata kodunu veya fotoğrafı eklerseniz hazırlıklı geliriz</li>
-          <li>${icon('check')}Ücret cihaz görüldükten sonra, işlemden önce bildirilir</li>
+          <li>${icon('check')}Ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir</li>
           <li>${icon('check')}Bilgileriniz sitemizde saklanmaz</li>
         </ul>
         <figure class="form-layout__art">${sahneImg('sayfa-servis-kaydi')}</figure>
@@ -726,6 +724,7 @@ export function contactPage() {
       <ul class="dotlist">
         <li>Servis talepleri ${site.hours.label} alınır; ziyaret zamanı birlikte belirlenir.</li>
         <li>Ücret bilgisi işlemden önce paylaşılır; onayınız olmadan parça değiştirilmez.</li>
+        <li>Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir; tespitten sonra onarım kararı sizindir.</li>
         <li>Gaz kokusu gibi acil durumlarda önce 187 Doğal Gaz Acil hattını arayın.</li>
       </ul>
       ${site.social.length ? html`<h2>Sosyal medya</h2>

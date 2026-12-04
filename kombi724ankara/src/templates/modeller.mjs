@@ -110,7 +110,7 @@ export function modelPage(m) {
     ...(basincKod ? [{ q: `${ad} su basıncıyla ilgili hangi kodu verir?`, a: `Bu modelde ${basincKod.code} kodu “${basincKod.meaning}” durumunu gösterir. ${NOT.b}` }] : []),
     ...(m.varyantlar.length ? [{ q: `${ad} hangi kapasitelerde üretilir?`, a: `Üreticinin yayımladığı bilgilere göre ${ad} ${m.varyantlar.join(', ')} sürümleriyle sunulur. Cihazınızın tam modeli kombinin üzerindeki bilgi etiketinde yazar.` }] : []),
     { q: `${ad} kombim garantideyse ne yapmalıyım?`, a: 'Garanti süresi devam eden cihazlarda işlemleri üreticinin yetkili servisine yaptırmanızı öneririz; garanti şartlarınızı kontrol edin. Garantisi bitmiş cihazlarda bakım, arıza tespiti ve onarım için bize ulaşabilirsiniz.' },
-    { q: `${ad} servis ücreti ne kadar?`, a: 'Ücret yapılacak işleme, parça ihtiyacına ve adresinizin merkeze uzaklığına göre değişir. Fiyat teklifi formundan hazır bir WhatsApp mesajıyla teklif isteyebilirsiniz; kesin ücret cihaz görüldükten sonra, işlemden önce bildirilir.' },
+    { q: `${ad} servis ücreti ne kadar?`, a: 'Ücret yapılacak işleme, parça ihtiyacına ve adresinizin merkeze uzaklığına göre değişir. Fiyat teklifi formundan hazır bir WhatsApp mesajıyla teklif isteyebilirsiniz; kesin ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir.' },
   ];
 
   const kodTablo = kodlar.length ? html`<h2 id="hata-kodlari">${esc(ad)} hata kodları (${kodlar.length})</h2>

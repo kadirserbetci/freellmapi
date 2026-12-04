@@ -293,6 +293,8 @@ html[data-menu-open] { overflow: hidden; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
 .chip .ico { color: var(--ember); }
+.chip--model { text-transform: none; }
+.prose .chips li + li { margin-top: 0; }
 .chip:hover { border-color: var(--navy); }
 .chips--dark .chip { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .22); color: #fff; }
 .chips--dark .chip:hover { background: rgba(255, 255, 255, .14); border-color: #fff; }
@@ -2222,3 +2224,8 @@ body:has(.final-cta) .footer__cta { display: none; }
 .modelkod h2 { margin-top: 0; }
 .modelkod .codes-wrap { background: #fff; border-radius: 14px; }
 .modelkod .note--kaynak, .modelkod .callout { max-width: 880px; }
+/* Tek sayfalık fiyat teklifi formu */
+.teklif--tek .ucret__izgara { gap: 16px; margin-bottom: 18px; }
+.teklif--tek .ucret__hata { display: block; margin: 2px 0 0; }
+.teklif--tek .ucret__hata[hidden] { display: none; }
+.teklif--tek .ucret__baslik { margin-bottom: 8px; }
