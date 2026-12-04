@@ -83,10 +83,37 @@ function ozetSatirlari(oz) {
   return out;
 }
 
-const fotoKart = (m, { eager = false } = {}) => html`<figure class="modelfoto">
-  ${img('ai-kombi-tamiri', `${tamAd(m)} için temsilî kombi servisi görseli`, { loading: eager ? 'eager' : 'lazy', cls: 'modelfoto__img', sizes: '(min-width: 1000px) 420px, 92vw' })}
+// Model fotoğrafları: content/model-fotolari.json (scripts/model-foto.py ile eşleştirilir). Yalnızca o modelin
+// kendi fotoğrafı gösterilir; fotoğrafı olmayan modelde temsilî görsel "Model fotoğrafı bekleniyor" notuyla kalır.
+let FOTO = {};
+export const setModelFotolari = (f) => (FOTO = f || {});
+export const modelFotolari = (m) => FOTO[`${m.marka}/${m.slug}`] || [];
+export const FOTO_TUR = { on: 'Önden görünüm', panel: 'Kontrol paneli', etiket: 'Model etiketi', parca: 'Parça', ic: 'İç aksam', cihaz: 'Montajlı cihaz' };
+const fotoAlt = (m, f) => `${tamAd(m)} kombi: ${FOTO_TUR[f.tur].toLocaleLowerCase('tr')}`;
+
+const fotoKart = (m, { eager = false } = {}) => {
+  const [ana] = modelFotolari(m);
+  const opts = { loading: eager ? 'eager' : 'lazy', cls: 'modelfoto__img', sizes: '(min-width: 1000px) 420px, 92vw' };
+  return ana
+    ? html`<figure class="modelfoto">
+  ${img(ana.ad, fotoAlt(m, ana), opts)}
+  <figcaption><span class="modelfoto__ok">${icon('camera', 'ico ico--sm')}Gerçek fotoğraf</span> ${esc(tamAd(m))}, ${esc(FOTO_TUR[ana.tur].toLocaleLowerCase('tr'))}. ${esc(ana.kaynak)}.</figcaption>
+</figure>`
+    : html`<figure class="modelfoto">
+  ${img('ai-kombi-tamiri', `${tamAd(m)} için temsilî kombi servisi görseli`, opts)}
   <figcaption><span class="modelfoto__bekle">${icon('info', 'ico ico--sm')}Model fotoğrafı bekleniyor</span> Temsilî görsel; ${esc(tamAd(m))} cihazının kendisi değildir.</figcaption>
 </figure>`;
+};
+
+/** İkinci ve sonraki fotoğraflar için galeri (ilk fotoğraf üst bölümde gösterilir) */
+const fotoGaleri = (m) => {
+  const f = modelFotolari(m);
+  return f.length > 1
+    ? html`<h2 id="fotograflar">${esc(tamAd(m))} fotoğrafları</h2>
+    <ul class="modelgaleri">${f.map((x) => html`<li><figure>${img(x.ad, fotoAlt(m, x), { sizes: '(min-width: 1000px) 260px, 46vw' })}<figcaption>${esc(FOTO_TUR[x.tur])}</figcaption></figure></li>`)}</ul>
+    <p class="modelgaleri__not">Fotoğraflar ${esc(f[0].kaynak.toLocaleLowerCase('tr'))} olup yalnızca bu modele aittir.</p>`
+    : '';
+};
 
 const durumMetni = (m) => (m.durum === 'eski' ? 'Üreticinin güncel ürün listesinde yer almıyor (kılavuzu yayında)' : 'Üreticinin güncel ürün listesinde');
 
@@ -153,6 +180,7 @@ ${independentBox()}
       <tbody>${oz.satirlar.map((r) => (r.length === 1 ? html`<tr class="spec__grup"><th colspan="${oz.kolonlar.length + 1}" scope="colgroup">${esc(r[0])}</th></tr>` : html`<tr><th scope="row">${esc(r[0])}${r[1] ? html` <small>(${esc(r[1])})</small>` : ''}</th>${r.slice(2).map((v) => html`<td>${esc(v)}</td>`)}</tr>`))}</tbody>
     </table></div>
     <p class="muted">Kaynak: ${oz.kaynaklar.map((u, i) => html`${i ? ', ' : ''}<a href="${u}" rel="noopener nofollow" target="_blank">üreticinin ürün sayfası</a>`)}</p>` : ''}
+    ${fotoGaleri(m)}
   </article>
   <div class="content-grid__side">${sideCard({ waMsg, formHref, loc: 'model-yan' })}</div>
 </div>
@@ -255,3 +283,60 @@ ${finalCta({ waMsg, formHref: '/servis-kaydi/', title: 'Modeliniz listede yok mu
 
 /** Marka sayfasında model listesi */
 export const markaModelleri = (slug) => modeller.filter((m) => m.marka === slug);
+
+// ---------------------------------------------------------------- Yönetim: görsel envanteri (noindex, site haritası dışı)
+export const ENVANTER_YOLU = '/yonetim/gorsel-envanteri/';
+let BEKLEYEN = [];
+export const setBekleyenFotolar = (b) => (BEKLEYEN = b || []);
+// Hizmet fotoğrafı kategorileri ve bugünkü durumları. "gercek": işletmenin kendi saha fotoğrafları (scripts/images.py → OWN).
+const HIZMET_FOTO = [
+  ['Kombi marka görselleri', 'Markaların resmî logoları kullanılıyor (yalnızca cihaz markasını belirtmek için)', 'tamam'],
+  ['Kombi bakımı', 'Gerçek saha fotoğrafı var (1); daha fazla fotoğraf faydalı olur', 'kismi'],
+  ['Kombi tamiri ve arıza tespiti', 'Gerçek saha fotoğrafı var (1)', 'kismi'],
+  ['Kombi revizyonu', 'Gerçek saha fotoğrafı var (1)', 'kismi'],
+  ['Petek temizliği', 'Gerçek saha fotoğrafı var (1)', 'kismi'],
+  ['Anakart tamiri', 'Yalnızca temsilî görsel; gerçek fotoğraf bekleniyor', 'eksik'],
+  ['Yedek parçalar', 'Yalnızca temsilî görsel ve çizimler; gerçek parça fotoğrafı bekleniyor', 'eksik'],
+  ['Teknik ekipman', 'Gerçek fotoğraf bekleniyor', 'eksik'],
+  ['Teknisyen fotoğrafları', 'Yalnızca yapay zekâ ile üretilmiş temsilî görsel; gerçek ekip fotoğrafı bekleniyor', 'eksik'],
+  ['Atölye ve işletme', 'Gerçek fotoğraf bekleniyor', 'eksik'],
+  ['Öncesi ve sonrası', 'Gerçek fotoğraf bekleniyor (bakım, petek temizliği, revizyon)', 'eksik'],
+];
+const DURUM_ROZET = { tamam: ['ok', 'Hazır'], kismi: ['kismi', 'Kısmen'], eksik: ['bekle', 'Bekleniyor'] };
+
+export function gorselEnvanteriPage() {
+  const hazir = modeller.filter((m) => modelFotolari(m).length);
+  const crumbs = [HOME, { name: 'Görsel envanteri', path: ENVANTER_YOLU }];
+  const rozet = (k) => html`<span class="envrozet envrozet--${DURUM_ROZET[k][0]}">${DURUM_ROZET[k][1]}</span>`;
+  const body = html`${pageHero({
+    crumbs,
+    h1: 'Görsel envanteri',
+    lead: `Hangi model ve hizmet için gerçek fotoğraf olduğunu, hangisinin beklendiğini gösterir. ${modeller.length} modelin ${hazir.length} tanesinde model fotoğrafı var. Bu sayfa arama motorlarına kapalıdır.`,
+  })}
+<div class="wrap section">
+  <div class="prose prose--wide">
+    <h2 id="nasil">Fotoğraf nasıl eklenir?</h2>
+    <ol>
+      <li>Kombinin önden, kontrol paneli ve bilgi etiketi fotoğraflarını çekin. Yalnızca kendi çektiğiniz ya da kullanım izni olan fotoğrafları gönderin; üretici ve başka sitelerin görselleri kullanılmaz.</li>
+      <li>Dosya adına marka ve modeli yazın: <code>demirdokum-nitromix-on.jpg</code>, <code>vaillant-ecotec-pure-panel.jpg</code>, <code>bosch-condens-2200i-w-etiket.jpg</code>. Tür sözcükleri: <code>on</code>, <code>panel</code>, <code>etiket</code>, <code>parca</code>, <code>ic</code>, <code>cihaz</code>.</li>
+      <li>Fotoğrafları sohbette Claude’a gönderin ya da <code>gelen/model-fotolari/</code> klasörüne koyup <code>python3 scripts/model-foto.py</code> çalıştırın. Adı tek bir modelle tam eşleşen fotoğraf o modelin sayfasına yerleşir; emin olunamayanlar aşağıdaki “Onay bekleyenler” listesine düşer ve yayına girmez.</li>
+    </ol>
+    ${BEKLEYEN.length ? html`<h2 id="onay">Onay bekleyenler (${BEKLEYEN.length})</h2>
+    <ul class="dotlist">${BEKLEYEN.map((b) => html`<li><code>${esc(b.dosya)}</code>${b.adaylar.length ? html` — olası modeller: ${esc(b.adaylar.join(', '))}` : ' — model anlaşılamadı'}</li>`)}</ul>` : ''}
+    <h2 id="hizmet">Hizmet fotoğrafları</h2>
+    <div class="table-scroll"><table class="envtablo"><thead><tr><th scope="col">Kategori</th><th scope="col">Durum</th><th scope="col">Açıklama</th></tr></thead>
+      <tbody>${HIZMET_FOTO.map(([k, a, d]) => html`<tr><th scope="row">${esc(k)}</th><td>${rozet(d)}</td><td>${esc(a)}</td></tr>`)}</tbody></table></div>
+    <h2 id="modeller">Model fotoğrafları</h2>
+    ${BRANDS.filter((b) => modeller.some((m) => m.marka === b.slug)).map((b) => {
+      const liste = modeller.filter((m) => m.marka === b.slug);
+      return html`<h3>${esc(b.name)} <small>(${liste.filter((m) => modelFotolari(m).length).length}/${liste.length})</small></h3>
+    <div class="table-scroll"><table class="envtablo"><thead><tr><th scope="col">Model</th><th scope="col">Durum</th><th scope="col">Önerilen dosya adı</th></tr></thead>
+      <tbody>${liste.map((m) => {
+        const f = modelFotolari(m);
+        return html`<tr><th scope="row"><a href="${modelYolu(m)}">${esc(m.ad)}</a></th><td>${rozet(f.length ? 'tamam' : 'eksik')}${f.length ? html` <small>${esc(f.map((x) => FOTO_TUR[x.tur]).join(', '))}</small>` : ''}</td><td><code>${esc(`${m.marka}-${m.slug}-on.jpg`)}</code></td></tr>`;
+      })}</tbody></table></div>`;
+    })}
+  </div>
+</div>`;
+  return page({ path: ENVANTER_YOLU, title: 'Görsel envanteri | Kombi 7/24 Ankara', description: 'Model ve hizmet fotoğraflarının durumu (yönetim sayfası).', body, crumbs, noindex: true, pageType: 'yonetim' });
+}

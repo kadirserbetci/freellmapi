@@ -2237,3 +2237,23 @@ body:has(.final-cta) .footer__cta { display: none; }
 .sform__onizleme { flex-basis: 100%; font-size: var(--fs-small); }
 .sform__onizleme summary { cursor: pointer; font-weight: 600; color: var(--navy); }
 .sform__onizleme pre { white-space: pre-wrap; font: inherit; background: var(--ok-soft); border: 1px solid #bfe0cb; border-radius: var(--radius-s); padding: 12px 14px; margin: 8px 0 0; max-height: 320px; overflow: auto; }
+
+/* Model fotoğrafları: gerçek fotoğraf rozeti ve galeri */
+.modelfoto__ok { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 2px 10px; border-radius: 999px; background: var(--ok-soft); color: #174a2d; font-weight: 700; }
+.modelgaleri, .prose .modelgaleri { list-style: none; margin: 16px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.prose .modelgaleri li { margin: 0; padding: 0; }
+.prose .modelgaleri li::before { content: none; }
+.modelgaleri figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.modelgaleri img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.modelgaleri figcaption { padding: 8px 10px; font-size: var(--fs-xs); color: var(--muted); }
+.modelgaleri__not { font-size: var(--fs-xs); color: var(--muted); }
+
+/* Yönetim: görsel envanteri */
+.envtablo { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.envtablo th, .envtablo td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.envtablo thead th { font-size: var(--fs-xs); color: var(--muted); }
+.envtablo code { font-size: .85em; overflow-wrap: anywhere; }
+.envrozet { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
+.envrozet--ok { background: var(--ok-soft); color: #174a2d; }
+.envrozet--kismi { background: #e8eef7; color: var(--navy); }
+.envrozet--bekle { background: var(--warn-soft); color: #5c3600; }

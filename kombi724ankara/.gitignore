@@ -10,3 +10,5 @@ node_modules/
 src/images-src/ai/foto/.referans/
 src/images-src/ai/foto/.indirilen
 src/images-src/ai/foto/.adaylar/
+# Model fotoğraflarının ham hâlleri (scripts/model-foto.py işler; yalnızca hazırlanan sürümler depoya girer)
+gelen/

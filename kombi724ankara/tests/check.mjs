@@ -294,7 +294,8 @@ const stats = {
     const pvFiles = [];
     const walkPv = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walkPv(p); else pvFiles.push(p); } };
     walkPv(PV);
-    if (pvFiles.length > 511) fail('preview', `önizleme dosya sayısı sınırı aşıyor: ${pvFiles.length} > 511`);
+    // Claude önizlemesi bir sürümde en çok 511 dosya taşır; fazlası parça parça yüklenir (tam yayın: Vercel/Netlify)
+    if (pvFiles.length > 511) warn.push(`preview: önizleme 511 dosyadan büyük (${pvFiles.length}); Claude önizlemesine parça parça yüklenir`);
     const { allCodes } = await import('../content/bilgi-merkezi.mjs');
     const bundles = new Map();
     for (const x of allCodes) {

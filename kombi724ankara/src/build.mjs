@@ -23,7 +23,7 @@ import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
 import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
-import { modelPage, modelHubPage, modelIndeksli, modelKodlari } from './templates/modeller.mjs';
+import { modelPage, modelHubPage, modelIndeksli, modelKodlari, setModelFotolari, setBekleyenFotolar, gorselEnvanteriPage, ENVANTER_YOLU } from './templates/modeller.mjs';
 import { modeller, modelYolu, MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
@@ -44,7 +44,13 @@ const write = (rel, content) => {
   const file = join(OUT, rel);
   mkdirSync(dirname(file), { recursive: true });
   // Yapay zekâ fotoğrafları: sayfanın ilgili bölümüne (content/foto-plani.mjs)
-  if (rel.endsWith('index.html')) content = fotolariYerlestir('/' + rel.slice(0, -'index.html'.length), content);
+  if (rel.endsWith('index.html')) {
+    const yeni = fotolariYerlestir('/' + rel.slice(0, -'index.html'.length), content);
+    // Önizlemede sonradan eklenen fotoğraflar da yalnızca WebP ve dosya-göreli bağlantı kullanır
+    content = PREVIEW && yeni !== content
+      ? relativize(yeni.replace(/<source type="image\/avif"[^>]*>/g, '').replace(/ srcset="[^"]*"/g, '').replace(/ sizes="[^"]*"/g, ''), '/' + rel.slice(0, -'index.html'.length))
+      : yeni;
+  }
   writeFileSync(file, content);
 };
 const copy = (from, rel) => {
@@ -99,14 +105,26 @@ if (PREVIEW) {
 
 // Görseller
 const imgDir = join(SRC, 'assets/img');
-setImageManifest(JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8')));
+const IMG_MANIFEST = JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'));
+// Model fotoğrafları (scripts/model-foto.py): content/model-fotolari.json → src/assets/img/modeller/
+const okuJson = (f, yok) => (existsSync(join(ROOT, f)) ? JSON.parse(readFileSync(join(ROOT, f), 'utf8')) : yok);
+const MODEL_FOTO = okuJson('content/model-fotolari.json', {});
+for (const liste of Object.values(MODEL_FOTO)) for (const f of liste) IMG_MANIFEST[f.ad] = { w: f.w, h: f.h, widths: f.widths };
+setModelFotolari(MODEL_FOTO);
+setBekleyenFotolar(okuJson('content/model-fotolari-bekleyen.json', []));
+setImageManifest(IMG_MANIFEST);
+{
+  const dir = join(imgDir, 'modeller');
+  const keep = new Set(Object.values(MODEL_FOTO).flat().map((f) => `${f.ad.split('/')[1]}-${f.widths[f.widths.length - 1]}.webp`));
+  if (existsSync(dir)) for (const f of readdirSync(dir)) if (!PREVIEW || keep.has(f)) copy(join(dir, f), `images/modeller/${f}`);
+}
 // Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede yalnızca WebP kullanılır.
 {
   // Önizleme yayını 512 dosyayla sınırlı: önizlemede her görselin yalnızca en geniş WebP sürümü kullanılır.
   const imgManifest = JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'));
   const previewKeep = new Set(Object.entries(imgManifest).map(([n, m]) => `${n}-${m.widths[m.widths.length - 1]}.webp`));
   for (const f of readdirSync(imgDir)) {
-    if (f.endsWith('.json')) continue;
+    if (f.endsWith('.json') || f === 'modeller') continue; // model fotoğrafları yukarıda kopyalanır
     if (CC_IMAGES.has(f.replace(/(-\d+)?\.(webp|avif|jpg)$/, ''))) continue; // stok fotoğraflar kullanılmıyor
     if (PREVIEW && !previewKeep.has(f)) continue;
     copy(join(imgDir, f), `images/${f}`);
@@ -225,6 +243,7 @@ add(UCRET_YOLU, ucretPage(), { priority: 0.9, changefreq: 'weekly' });
 add(MODELLER_YOLU, modelHubPage(), { priority: 0.8, changefreq: 'weekly' });
 // Teknik tablosu ya da doğrulanmış kod tablosu olmayan model sayfaları noindex ve site haritası dışı
 for (const m of modeller) add(modelYolu(m), modelPage(m), { priority: 0.7, sitemap: modelIndeksli(m) });
+add(ENVANTER_YOLU, gorselEnvanteriPage(), { sitemap: false });
 add('/sss/', P.faqPage(), { priority: 0.6 });
 add('/gorsel-kaynaklari/', P.creditsPage(), { priority: 0.2, changefreq: 'yearly' });
 for (const slug of Object.keys(legalPages)) add(`/${slug}/`, P.legalPage(slug), { priority: 0.2, changefreq: 'yearly' });
@@ -466,7 +485,7 @@ if (!PREVIEW) {
   // Güvenlik başlıkları: CSP site bölümlerine ayrı ayrı uygulanır; böylece /yonetim/ altındaki içerik yönetim
   // aracı (Decap CMS) kendi daha geniş politikasıyla çalışabilir (Netlify aynı başlığı birleştirdiği için).
   const common = `  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n  Cross-Origin-Opener-Policy: same-origin\n`;
-  const sections = [...new Set(pages.map((p) => p.path.split('/')[1]).filter((x) => x && !x.endsWith('.html')))].sort();
+  const sections = [...new Set(pages.map((p) => p.path.split('/')[1]).filter((x) => x && x !== 'yonetim' && !x.endsWith('.html')))].sort();
   const cmsCsp = [
     "default-src 'self'",
     "script-src 'self' 'unsafe-eval' https://unpkg.com",
