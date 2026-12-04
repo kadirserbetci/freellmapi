@@ -2229,3 +2229,8 @@ body:has(.final-cta) .footer__cta { display: none; }
 .teklif--tek .ucret__hata { display: block; margin: 2px 0 0; }
 .teklif--tek .ucret__hata[hidden] { display: none; }
 .teklif--tek .ucret__baslik { margin-bottom: 8px; }
+
+/* Servis kaydı: WhatsApp mesajı önizlemesi */
+.sform__onizleme { flex-basis: 100%; font-size: var(--fs-small); }
+.sform__onizleme summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+.sform__onizleme pre { white-space: pre-wrap; font: inherit; background: var(--ok-soft); border: 1px solid #bfe0cb; border-radius: var(--radius-s); padding: 12px 14px; margin: 8px 0 0; max-height: 320px; overflow: auto; }

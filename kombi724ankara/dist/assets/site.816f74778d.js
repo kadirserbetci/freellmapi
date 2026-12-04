@@ -207,7 +207,7 @@
 
   function collect(form) {
     var d = {};
-    ['ad', 'telefon', 'ilce', 'mahalle', 'adres', 'marka', 'model', 'ariza', 'tarih', 'saat', 'aciklama'].forEach(function (n) {
+    ['ad', 'telefon', 'ilce', 'mahalle', 'adres', 'marka', 'model', 'kod', 'ariza', 'tarih', 'saat', 'aciklama'].forEach(function (n) {
       d[n] = form.elements[n] ? clean(form.elements[n].value) : '';
     });
     d.telefon = formatPhone(d.telefon);
@@ -215,6 +215,7 @@
     d.fotoSayisi = f && f.files ? f.files.length : 0;
     var pref = form.querySelector('input[name="iletisim"]:checked');
     d.iletisim = pref ? pref.value : '';
+    d.kaynak = form.getAttribute('data-kaynak') || '';
     return d;
   }
 
@@ -230,12 +231,13 @@
       'Adres: ' + d.adres,
       'Marka: ' + d.marka,
       'Model: ' + (d.model || '-'),
+      'Hata kodu: ' + (d.kod || '-'),
       'Talep: ' + d.ariza,
       'Tercih edilen zaman: ' + (zaman || 'Fark etmez'),
       'Fotoğraf: ' + (d.fotoSayisi ? d.fotoSayisi + ' adet (sohbete eklenecek)' : '-'),
       'Not: ' + (d.aciklama || '-'),
       'İletişim tercihi: ' + (d.iletisim || 'Fark etmez'),
-    ].join('\n');
+    ].concat(d.kaynak ? ['Geldiği sayfa: ' + d.kaynak] : []).join('\n');
   }
   function waUrl(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
@@ -266,10 +268,51 @@
       if (qs.get('telefon') && form.elements.telefon) form.elements.telefon.value = qs.get('telefon').slice(0, 20);
       var notlar = [];
       if (qs.get('konu')) notlar.push('Konu: ' + qs.get('konu').slice(0, 240));
-      if (qs.get('kod')) notlar.push('Hata kodu: ' + qs.get('kod').slice(0, 12));
+      if (qs.get('kod') && form.elements.kod) form.elements.kod.value = qs.get('kod').slice(0, 12);
       if (notlar.length && form.elements.aciklama && !form.elements.aciklama.value) form.elements.aciklama.value = notlar.join('\n');
       if (qs.get('kod') && !qs.get('hizmet')) setSel('ariza', 'Kombi ekranında hata / arıza kodu var');
+      // Geldiği sayfa: aynı sitedeki önceki sayfa (model, hata kodu, fiyat teklifi vb.)
+      var ref = document.referrer && new URL(document.referrer);
+      if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) form.setAttribute('data-kaynak', ref.pathname);
     } catch (e) { /* eski tarayıcılar */ }
+
+    // Marka → model → hata kodu zinciri (veri ilk ihtiyaçta yüklenir)
+    var SM = null, yukleniyor = null;
+    var mListe = $('[data-model-liste]', form), kListe = $('[data-kod-liste]', form), kAcik = $('[data-kod-aciklama]', form);
+    var kAcikIlk = kAcik ? kAcik.textContent : '';
+    function veri() {
+      if (SM || yukleniyor) return yukleniyor || Promise.resolve(SM);
+      yukleniyor = fetch('/servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; return j; }).catch(function () { SM = {}; return SM; });
+      return yukleniyor;
+    }
+    function secenekler(liste, ogeler) { liste.textContent = ''; ogeler.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; if (o[1]) op.label = o[1]; liste.appendChild(op); }); }
+    function seciliModel() {
+      var ms = (SM && SM[form.elements.marka.value]) || []; var q = trNorm(form.elements.model.value);
+      return q ? ms.filter(function (m) { return trNorm(m.ad) === q || q.indexOf(trNorm(m.ad)) > -1; }).sort(function (a, b) { return b.ad.length - a.ad.length; })[0] : null;
+    }
+    function zincir() {
+      if (!mListe || !form.elements.kod) return;
+      var ms = (SM && SM[form.elements.marka.value]) || [];
+      secenekler(mListe, ms.map(function (m) { return [m.ad]; }));
+      var m = seciliModel(); var kodlar = m ? m.kodlar : [];
+      secenekler(kListe, kodlar.map(function (k) { return [k[0], k[1].slice(0, 70)]; }));
+      var kq = trNorm(form.elements.kod.value).replace(/[\s.\-]/g, '');
+      var k = kq && kodlar.filter(function (x) { return trNorm(x[0]).replace(/[\s.\-]/g, '') === kq; })[0];
+      if (kAcik) kAcik.textContent = k ? (m.ad + ' kılavuzuna göre: ' + k[1] + '. Kesin neden yerinde tespit edilir.') : (m ? (kodlar.length ? m.ad + ' için ' + kodlar.length + ' kod listelendi.' : m.ad + ' için doğrulanmış kod tablomuz yok; ekrandaki kodu yazmanız yeterli.') : kAcikIlk);
+    }
+    ['marka', 'model', 'kod'].forEach(function (n) {
+      var el = form.elements[n]; if (!el) return;
+      el.addEventListener('focus', veri);
+      el.addEventListener(n === 'marka' ? 'change' : 'input', function () { veri().then(zincir); });
+    });
+    if (form.elements.marka && form.elements.marka.value) veri().then(zincir);
+
+    // Mesaj önizlemesi
+    var onizleme = $('[data-wa-onizleme]', form);
+    if (onizleme) {
+      var onizle = function () { onizleme.textContent = waMessage(collect(form)); };
+      form.addEventListener('input', onizle); form.addEventListener('change', onizle); onizle();
+    }
 
     // Alan bazında doğrulama: alan bırakıldığında ve hatalı alan düzeltilirken
     Object.keys(RULES).forEach(function (n) {

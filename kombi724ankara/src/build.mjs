@@ -23,7 +23,7 @@ import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
 import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
-import { modelPage, modelHubPage, modelIndeksli } from './templates/modeller.mjs';
+import { modelPage, modelHubPage, modelIndeksli, modelKodlari } from './templates/modeller.mjs';
 import { modeller, modelYolu, MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
@@ -203,6 +203,15 @@ for (const x of allCodes) {
   if (codeSlugOf(x.path) === 'kod') throw new Error(`Kod adresi önizleme paketiyle çakışıyor: ${x.path}`);
   if (PREVIEW) codePages.push({ x, html: KBT.codePage(x) });
   else add(x.path, KBT.codePage(x), { priority: 0.6 });
+}
+// Servis kaydı formu: marka → model → hata kodu zinciri (yalnızca doğrulanmış model kodları)
+{
+  const SM = {};
+  for (const m of modeller) {
+    const b = BRANDS.find((x) => x.slug === m.marka);
+    (SM[b.name] ||= []).push({ ad: m.ad, yol: modelYolu(m), kodlar: modelKodlari(m).kodlar.map((c) => [c.code, c.meaning]) });
+  }
+  write('servis-modelleri.json', JSON.stringify(SM));
 }
 write('arama-dizini.json', codeAlias(JSON.stringify(KBT.searchIndex(posts, services))));
 const blogPages = Math.ceil(posts.length / BT.PER_PAGE);

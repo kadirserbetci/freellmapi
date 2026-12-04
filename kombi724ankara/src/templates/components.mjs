@@ -426,8 +426,15 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       </div>
       <div class="field">
         <label for="${id}-model">Kombi Modeli <small>(opsiyonel)</small></label>
-        <input id="${id}-model" name="model" type="text" maxlength="80" placeholder="Etiketteki model adı" aria-describedby="${id}-model-hint">
-        <p class="field__hint" id="${id}-model-hint">Kombinin altındaki veya ön kapağındaki etikette yazar.</p>
+        <input id="${id}-model" name="model" type="text" maxlength="80" placeholder="Etiketteki model adı" list="${id}-modeller" autocomplete="off" aria-describedby="${id}-model-hint" data-model-girdi>
+        <datalist id="${id}-modeller" data-model-liste></datalist>
+        <p class="field__hint" id="${id}-model-hint">Markayı seçince modeller listelenir. Etikette yazan adı da yazabilirsiniz.</p>
+      </div>
+      <div class="field">
+        <label for="${id}-kod">Ekrandaki Hata Kodu <small>(opsiyonel)</small></label>
+        <input id="${id}-kod" name="kod" type="text" maxlength="12" placeholder="Ör. F.28" list="${id}-kodlar" autocomplete="off" aria-describedby="${id}-kod-hint">
+        <datalist id="${id}-kodlar" data-kod-liste></datalist>
+        <p class="field__hint" id="${id}-kod-hint" data-kod-aciklama>Modelinizi seçerseniz o modelin kodları listelenir.</p>
       </div>
       <div class="field field--full">
         <label for="${id}-ariza">Arıza / Talep Türü <span class="req" aria-hidden="true">*</span></label>
@@ -485,6 +492,7 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
     </div>
     <div class="sform__actions">
       <button class="btn btn--wa btn--lg sform__submit" type="submit" data-track="whatsapp_click" data-loc="servis-formu">${icon('whatsapp')}<span>WhatsApp ile Gönder</span></button>
+      <details class="sform__onizleme"><summary>WhatsApp mesajını önizle</summary><pre data-wa-onizleme></pre></details>
       <p class="sform__note">${icon('lock', 'ico ico--sm')}WhatsApp’a yönlendirileceksiniz. Bilgileriniz sitemizde saklanmaz.</p>
       <p class="sform__note">${icon('shield', 'ico ico--sm')}Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir. Kesin ücret, arıza tespitinden sonra işlemden önce bildirilir.</p>
     </div>
