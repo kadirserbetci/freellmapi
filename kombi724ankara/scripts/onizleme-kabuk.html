@@ -1,0 +1,15 @@
+<title>Kombi 7/24 Ankara Önizleme</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta http-equiv="refresh" content="0;url=ana-sayfa/index.html">
+<style>
+/* Önizleme girişi: araç çubuğu yok; site, canlı adresteki gibi doğrudan tam ekran açılır. */
+:root { --bg: #FFFFFF; --fg: #0B2545; --muted: #4E607A; --accent: #D2401C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #FFFFFF; --fg: #0B2545; } }
+:root[data-theme="dark"] { --bg: #FFFFFF; --fg: #0B2545; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; place-items: center; padding: 0 16px; }
+a { color: var(--accent); font-weight: 600; }
+p { margin: 0; color: var(--muted); text-align: center; }
+</style>
+<p>Site açılıyor… <a href="ana-sayfa/index.html">Açılmazsa dokunun</a></p>
+<script>location.replace('ana-sayfa/index.html');</script>

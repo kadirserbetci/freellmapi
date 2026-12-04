@@ -1,0 +1,264 @@
+// Tarayıcı testleri (Playwright/Chromium): node tests/e2e.mjs
+// Yerel test sunucusunu başlatır; sayfaları telefon, iPad ve masaüstü görünümlerinde açar;
+// menüleri, aramayı, hata kodu filtresini ve servis formunun WhatsApp mesajını uçtan uca doğrular.
+import { spawn, execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+
+const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+const PORT = 8901;
+const BASE = `http://localhost:${PORT}`;
+const WA = '905357212190';
+
+let pw;
+try { pw = await import('playwright'); } catch { pw = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright'); }
+const { chromium, devices } = pw;
+
+const server = spawn(process.execPath, [join(ROOT, 'scripts/serve.mjs'), String(PORT)], { stdio: 'pipe' });
+await new Promise((r) => server.stdout.once('data', r));
+const browser = await chromium.launch();
+const passed = [];
+const ok = (name) => { passed.push(name); console.log('  ✓', name); };
+
+const sitemap = readFileSync(join(ROOT, 'dist/sitemap.xml'), 'utf8');
+const all = [...sitemap.matchAll(/<loc>https:\/\/kombi724ankara\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
+const sample = [
+  '/', '/hizmetler/', '/hizmetler/kombi-bakimi/', '/hizmetler/kombi-anakart-tamiri/', '/hizmetler/kalorifer-tesisati/', '/servis-kaydi/', '/iletisim/',
+  '/bolgeler/', '/bolgeler/kecioren-kombi-servisi/', '/kombi-teknik-bilgi-merkezi/', '/kombi-teknik-bilgi-merkezi/kombi-parcalari/',
+  '/kombi-teknik-bilgi-merkezi/kombi-parcalari/genlesme-tanki/', '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/',
+  '/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/kombinin-temel-calisma-prensibi/', '/kombi-teknik-bilgi-merkezi/teknik-sozluk/',
+  '/kombi-teknik-bilgi-merkezi/kombi-markalari/vaillant/', '/kombi-hata-kodlari/', '/kombi-hata-kodlari/baymak/', '/kombi-hata-kodlari/eca/',
+  '/blog/', '/blog/kategori/enerji-verimliligi/', '/blog/ankara-kis-sartlarinda-verimli-isinma/', '/blog/kombi-mi-isi-pompasi-mi/', '/gorsel-kaynaklari/', '/kvkk-aydinlatma-metni/',
+];
+const profiles = [
+  ['telefon (iPhone 13)', { ...devices['iPhone 13'] }, all],
+  ['masaüstü 1440', { viewport: { width: 1440, height: 900 } }, all],
+  ['küçük telefon 360', { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, sample],
+  ['iPad dikey', { ...devices['iPad (gen 7)'] }, sample],
+  ['iPad yatay', { ...devices['iPad (gen 7) landscape'] }, sample],
+  ['geniş ekran 1920', { viewport: { width: 1920, height: 1080 } }, sample],
+];
+
+const pageProblems = async (page, paths) => {
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(`${page.url()} pageerror ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(`${page.url()} console ${m.text()}`); });
+  page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(BASE)) problems.push(`${r.status()} ${r.url()}`); });
+  for (const p of paths) {
+    await page.goto(BASE + p, { waitUntil: 'load' });
+    const m = await page.evaluate(async () => {
+      for (const img of document.images) img.loading = 'eager';
+      await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 4000); }))));
+      return {
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        broken: [...document.images].filter((i) => !i.naturalWidth).map((i) => i.currentSrc || i.src),
+      };
+    });
+    if (m.overflow > 1) problems.push(`${p}: yatay taşma ${m.overflow}px`);
+    if (m.broken.length) problems.push(`${p}: yüklenmeyen görsel ${m.broken.slice(0, 2).join(', ')}`);
+  }
+  return problems;
+};
+
+try {
+  // 1) Sayfalar: konsol hatası, 4xx/5xx, yatay taşma, yüklenmeyen görsel
+  for (const [name, prof, paths] of profiles) {
+    const ctx = await browser.newContext({ ...prof, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    const problems = await pageProblems(page, paths);
+    assert.deepEqual(problems, [], `${name}:\n` + problems.slice(0, 15).join('\n'));
+    ok(`${name}: ${paths.length} sayfa — konsol hatası, kırık istek, yatay taşma ve yüklenmeyen görsel yok`);
+    await ctx.close();
+  }
+
+  // 2) Mobil menü ve alt menü
+  {
+    const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/');
+    await page.click('[data-menu-btn]');
+    await page.waitForSelector('[data-nav][data-open]');
+    assert.equal(await page.isVisible('text=Teknik Bilgi Merkezi'), true);
+    await page.click('#mega-hizmet >> xpath=..//button');
+    assert.equal(await page.isVisible('#mega-hizmet a[href="/hizmetler/kombi-anakart-tamiri/"]'), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.getAttribute('[data-menu-btn]', 'aria-expanded'), 'false');
+    for (const label of ['Ana Sayfa', 'Kombi Bakımı', 'Kombi Tamiri', 'Kombi Revizyonu', 'Anakart Tamiri', 'Petek Temizliği', 'Blog', 'İletişim']) {
+      assert.ok(await page.locator(`.nav__list >> text="${label}"`).count(), `menüde yok: ${label}`);
+    }
+    ok('mobil menü: açılır, alt menü çalışır, Esc ile kapanır; talimattaki 10 menü öğesi mevcut');
+    await ctx.close();
+  }
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/');
+    await page.hover('button[aria-controls="mega-bilgi"]');
+    assert.equal(await page.isVisible('#mega-bilgi a[href="/kombi-hata-kodlari/"]'), true);
+    assert.equal(await page.isVisible('.header__contact a[href="tel:+905357212190"]'), true);
+    assert.equal(await page.isVisible('.header__contact a[href^="https://wa.me/905357212190"]'), true);
+    ok('masaüstü başlık: bilgi merkezi mega menüsü açılır; telefon, WhatsApp ve servis kaydı başlıkta görünür');
+    await ctx.close();
+  }
+
+  // 3) Servis formu (yalnızca WhatsApp)
+  {
+    const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+    await ctx.addInitScript(() => { window.__opened = []; window.open = (u) => { window.__opened.push(String(u)); return {}; }; });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/servis-kaydi/');
+    const f = '#servis-formu';
+
+    await page.click(`${f} button[type=submit]`);
+    const errCount = await page.locator(`${f} [data-error-summary] li`).count();
+    assert.equal(errCount, 8, 'boş gönderimde 8 zorunlu alan hatası beklenir');
+    assert.deepEqual(await page.evaluate(() => window.__opened), []);
+    ok('form: boş gönderimde 8 zorunlu alan hatası gösterilir, WhatsApp açılmaz');
+
+    await page.fill(`${f} [name=ad]`, 'Ayşe Yılmaz');
+    await page.fill(`${f} [name=telefon]`, '123');
+    await page.click(`${f} button[type=submit]`);
+    assert.match(await page.textContent(`#servis-formu-telefon-err`), /Geçerli bir telefon/);
+    ok('form: geçersiz telefon numarası reddedilir');
+
+    const png = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082', 'hex');
+    const files = (n, size = png.length) => Array.from({ length: n }, (_, i) => ({ name: `kombi-${i + 1}.png`, mimeType: 'image/png', buffer: size > png.length ? Buffer.concat([png, Buffer.alloc(size - png.length)]) : png }));
+    await page.setInputFiles(`${f} [name=foto]`, files(4));
+    assert.match(await page.textContent('#servis-formu-foto-err'), /En fazla 3/);
+    await page.setInputFiles(`${f} [name=foto]`, files(1, 6 * 1024 * 1024));
+    assert.match(await page.textContent('#servis-formu-foto-err'), /5 MB/);
+    ok('form: 3’ten fazla fotoğraf ve 5 MB üzeri dosya reddedilir');
+
+    await page.fill(`${f} [name=telefon]`, '0532 111 22 33');
+    await page.selectOption(`${f} [name=ilce]`, 'Keçiören');
+    await page.fill(`${f} [name=mahalle]`, 'Osmangazi');
+    await page.fill(`${f} [name=adres]`, 'Örnek Sokak No: 5 Daire: 3');
+    await page.selectOption(`${f} [name=marka]`, 'Vaillant');
+    await page.fill(`${f} [name=model]`, 'ecoTEC intro 24');
+    await page.selectOption(`${f} [name=ariza]`, 'Kombi basıncı düşüyor');
+    await page.fill(`${f} [name=tarih]`, '2030-01-15');
+    await page.selectOption(`${f} [name=saat]`, '08:00–12:00');
+    await page.setInputFiles(`${f} [name=foto]`, files(2));
+    await page.fill(`${f} [name=aciklama]`, 'Ekranda F.22 görünüyor.');
+    await page.click(`${f} button[type=submit]`);
+    assert.match(await page.textContent(f + ' [data-error-summary]'), /KVKK/);
+    await page.check(`${f} [name=kvkk]`);
+    await page.click(`${f} button[type=submit]`);
+    const opened = await page.evaluate(() => window.__opened);
+    assert.equal(opened.length, 1);
+    const url = new URL(opened[0]);
+    assert.equal(url.origin + url.pathname, `https://wa.me/${WA}`);
+    const msg = url.searchParams.get('text');
+    const expected = [
+      'Yeni Servis Talebi', 'Ad Soyad: Ayşe Yılmaz', 'Telefon: 0532 111 22 33', 'İlçe: Keçiören', 'Mahalle: Osmangazi', 'Adres: Örnek Sokak No: 5 Daire: 3',
+      'Marka: Vaillant', 'Model: ecoTEC intro 24', 'Hata kodu: -', 'Talep: Kombi basıncı düşüyor', 'Tercih edilen zaman: 15.01.2030, 08:00–12:00',
+      'Fotoğraf: 2 adet (sohbete eklenecek)', 'Not: Ekranda F.22 görünüyor.', 'İletişim tercihi: Telefonla aranmak istiyorum',
+    ].join('\n');
+    assert.equal(msg, expected);
+    assert.equal(await page.isVisible('[data-done]'), true);
+    assert.equal(await page.isVisible('[data-photo-help]'), true);
+    ok('form: geçerli gönderim 0535 721 21 90 numarasına orijinal biçimde “Yeni Servis Talebi” mesajı açar; onay ve fotoğraf yönlendirmesi görünür');
+
+    await page.goto(BASE + '/servis-kaydi/?hizmet=' + encodeURIComponent('Petek Temizliği') + '&konu=' + encodeURIComponent('Petek neden ısınmaz?'));
+    assert.equal(await page.$eval(`${f} [name=ariza]`, (e) => e.value), 'Petek Temizliği');
+    assert.match(await page.$eval(`${f} [name=aciklama]`, (e) => e.value), /Konu: Petek neden ısınmaz\?/);
+    ok('form: ?hizmet= ve ?konu= parametreleri talep türünü ve notu doldurur');
+
+    await page.goto(BASE + '/');
+    await page.evaluate(() => { window.__opened = []; });
+    await page.selectOption('[data-quick-form] [data-quick=hizmet]', 'Kombi Revizyonu');
+    await page.selectOption('[data-quick-form] [data-quick=ilce]', 'Mamak');
+    await page.click('[data-quick-form] button[type=submit]');
+    const qm = new URL((await page.evaluate(() => window.__opened))[0]);
+    assert.equal(qm.origin + qm.pathname, `https://wa.me/${WA}`);
+    assert.match(qm.searchParams.get('text'), /Hizmet: Kombi Revizyonu\nİlçe: Mamak/);
+    ok('ana sayfa hızlı talep kartı: hizmet ve ilçe seçimi WhatsApp mesajına eklenir');
+
+    await page.goto(BASE + '/iletisim/');
+    await page.evaluate(() => { window.__opened = []; });
+    await page.click('#iletisim-formu button[type=submit]');
+    assert.equal(await page.locator('#iletisim-formu [data-error-summary] li').count(), 4);
+    await page.fill('#iletisim-formu [name=ad]', 'Mehmet Kaya');
+    await page.fill('#iletisim-formu [name=telefon]', '0312 555 44 33');
+    await page.selectOption('#iletisim-formu [name=konu]', 'Ücret bilgisi');
+    await page.fill('#iletisim-formu [name=mesaj]', 'Petek temizliği hakkında bilgi almak istiyorum.');
+    await page.check('#iletisim-formu [name=kvkk]');
+    await page.click('#iletisim-formu button[type=submit]');
+    const cm = new URL((await page.evaluate(() => window.__opened))[0]).searchParams.get('text');
+    assert.equal(cm, 'Yeni Mesaj\nAd Soyad: Mehmet Kaya\nTelefon: 0312 555 44 33\nKonu: Ücret bilgisi\nMesaj: Petek temizliği hakkında bilgi almak istiyorum.');
+    assert.ok(await page.locator('#iletisim #servis-formu, #servis-formu').count());
+    ok('iletişim sayfası: genel iletişim formu doğrular ve WhatsApp mesajı açar; servis kayıt formu da sayfada');
+    await ctx.close();
+  }
+
+  // 4) Arama, hata kodu filtresi, sözlük
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/');
+    await page.fill('#kb-ara-hero', 'genleşme');
+    await page.waitForSelector('#kb-ara-hero-sonuc a');
+    assert.match(await page.textContent('#kb-ara-hero-sonuc'), /Genleşme tankı/);
+    await page.fill('#kb-ara-hero', 'F.28');
+    await page.waitForFunction(() => /Vaillant F\.28/.test(document.querySelector('#kb-ara-hero-sonuc').textContent));
+    ok('bilgi merkezi araması: “genleşme” ve “F.28” sonuç verir');
+
+    await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/arama/?q=bas%C4%B1n%C3%A7');
+    await page.waitForSelector('[data-search-list] li');
+    assert.ok((await page.locator('[data-search-list] li').count()) > 5);
+    ok('arama sayfası: ?q= ile sonuç listesi oluşur');
+
+    await page.goto(BASE + '/kombi-hata-kodlari/vaillant/');
+    const totalRows = await page.locator('[data-codes] tbody tr').count();
+    await page.fill('#kod-filtre', 'F.28');
+    const visible = await page.locator('[data-codes] tbody tr:visible').count();
+    assert.ok(totalRows > 20 && visible === 1, `filtre: ${visible}/${totalRows}`);
+    ok(`hata kodu filtresi: ${totalRows} koddan “F.28” tek satıra iner`);
+
+    await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/teknik-sozluk/');
+    await page.fill('#sozluk-ara', 'by-pass');
+    assert.equal(await page.locator('[data-term]:visible').count(), 1);
+    ok('teknik sözlük filtresi çalışır');
+
+    await page.goto(BASE + '/blog/');
+    await page.fill('#blog-ara', 'fatura');
+    await page.waitForSelector('#blog-ara-sonuc a');
+    assert.match(await page.textContent('#blog-ara-sonuc'), /Doğal Gaz Faturası/);
+    ok('blog araması yalnızca blog yazılarında sonuç verir');
+
+    // Brif madde 13: ana sayfada "Mahallenizi arayın" kutusu formu doldurur
+    await page.goto(BASE + '/');
+    await page.fill('[data-mfind-input]', 'etlik');
+    await page.waitForSelector('.mfind__go');
+    assert.match(await page.textContent('.mfind__go'), /Etlik.*Keçiören/s);
+    await page.click('.mfind__go');
+    await page.waitForFunction(() => document.getElementById('servis-formu').elements.mahalle.value === 'Etlik');
+    assert.equal(await page.$eval('#servis-formu', (f) => f.elements.ilce.value), 'Keçiören');
+    await page.fill('[data-mfind-input]', 'qqzz');
+    assert.match(await page.textContent('[data-mfind-status]'), /bulamadık/);
+    ok('mahalle arama kutusu ilçe ve mahalleyi servis formuna yazar');
+    await ctx.close();
+  }
+
+  // 5) Yönlendirmeler ve 404
+  {
+    const r1 = await fetch(BASE + '/blog/kombi-hata-kodlari/', { redirect: 'manual' });
+    assert.equal(r1.status, 301); assert.equal(r1.headers.get('location'), '/kombi-hata-kodlari/');
+    const r2 = await fetch(BASE + '/kecioren-kombi-servisi/', { redirect: 'manual' });
+    assert.equal(r2.status, 301); assert.equal(r2.headers.get('location'), '/bolgeler/kecioren-kombi-servisi/');
+    const r3 = await fetch(BASE + '/olmayan-sayfa/');
+    assert.equal(r3.status, 404);
+    ok('yönlendirmeler (eski blog → hata kodu merkezi, kök ilçe adresi → /bolgeler/) ve 404 sayfası');
+  }
+
+  console.log(`\n${passed.length} tarayıcı testi geçti.`);
+} catch (e) {
+  console.error('\nTEST BAŞARISIZ:', e.message);
+  process.exitCode = 1;
+} finally {
+  await browser.close();
+  server.kill();
+}

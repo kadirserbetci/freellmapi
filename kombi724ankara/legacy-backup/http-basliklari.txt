@@ -1,0 +1,32 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 301 
+content-type: text/plain; charset=utf-8
+date: Mon, 30 Nov 2026 23:11:22 GMT
+location: https://kombi724ankara.com/
+server: Netlify
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-nf-request-id: 01M8QBMASKK6N908HA94HW1KV5
+content-length: 42
+
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+accept-ranges: bytes
+age: 1
+cache-control: public,max-age=0,must-revalidate
+cache-status: "Netlify Edge"; fwd=miss; fwd-status=200; stored
+content-security-policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; form-action 'self' https://wa.me; upgrade-insecure-requests
+content-type: text/html; charset=UTF-8
+date: Mon, 30 Nov 2026 23:11:23 GMT
+etag: "a3f74333cac2f194a216cdfcdbc38e1f-ssl"
+permissions-policy: geolocation=(), microphone=(), camera=()
+referrer-policy: strict-origin-when-cross-origin
+server: Netlify
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-nf-request-id: 01M8QBMB86W9PQ4M4SMAA5QDVG
+content-length: 34126
+
