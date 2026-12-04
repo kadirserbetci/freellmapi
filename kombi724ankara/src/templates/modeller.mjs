@@ -101,7 +101,7 @@ export function modelPage(m) {
   const crumbs = [HOME, HUB, { name: b.name, path: brandPath(b.slug) }, { name: m.ad, path }];
   const waMsg = `Merhaba, Kombi 7/24 Ankara internet sitesi üzerinden ulaşıyorum. ${ad} kombim için teknik servis desteği almak istiyorum.`;
   const formHref = `/servis-kaydi/?marka=${encodeURIComponent(b.name)}&model=${encodeURIComponent(m.ad)}`;
-  const ucretHref = `${UCRET_YOLU}?hizmet=tamir&marka=${b.slug}&model=${encodeURIComponent(m.ad)}`;
+  const ucretHref = `${UCRET_YOLU}?hizmet=servis&marka=${b.slug}&model=${encodeURIComponent(m.ad)}`;
   const ozet = ozetSatirlari(oz);
   const ornek = kodlar.find((c) => /F\.0?28$|^E0?1$|^F0?1$|^A01$/.test(c.code)) || kodlar[0];
   const basincKod = kodlar.find((c) => /basın|su az|su yok/i.test(c.meaning));

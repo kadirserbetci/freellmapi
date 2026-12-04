@@ -1,7 +1,10 @@
-// Kombi servisi fiyat teklifi (/fiyat-teklifi/): hizmet seçimi → kombi bilgisi → durum → ilçe → hazır WhatsApp mesajı.
+// Kombi servisi fiyat teklifi (/fiyat-teklifi/): hizmet → kombi markası → ayrıntılar → ilçe → hazır WhatsApp mesajı.
 // İşletme kararı: sitede hiçbir hizmet için tutar veya aralık yazılmaz. Fiyat, WhatsApp'tan teklif olarak verilir;
 // kesin ücret cihaz görüldükten sonra, işlemden önce bildirilir. content/fiyatlar.json sitede gösterilmez
 // (yalnızca "ücreti etkileyen etkenler" metni okunur).
+// Yapı işletme sahibinin belirlediği ana bölümlerdir: servis ücreti, kombi bakımı, petek temizliği,
+// kombi bakımı + petek temizliği, kombi revizyonu, anakart tamiri, parça değişimi. Yalnızca marka sorulur;
+// model isteğe bağlı ve bilgi amaçlıdır. Parça değişiminde sorun ya da parça elle yazılır (biri yeterli).
 import { readFileSync } from 'node:fs';
 import { site } from '../config.mjs';
 import { esc, html } from '../lib/html.mjs';
@@ -11,59 +14,42 @@ import { breadcrumbs, ctaTrio, callBtn, faqList, sahneImg, waHref, orderedDistri
 import { BRANDS } from '../content/markalar.mjs';
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
 import { kb } from '../../content/bilgi-merkezi.mjs';
-import { modeller as katalog } from '../../content/modeller.mjs';
-import { modelKodlari } from './modeller.mjs';
 
 export const TEKLIF_YOLU = '/fiyat-teklifi/';
 export const UCRET_YOLU = TEKLIF_YOLU; // eski ad; diğer şablonlar bu adı kullanır
-export const ESKI_UCRET_YOLU = '/servis-ucreti-hesapla/';
 
 const etkenler = JSON.parse(readFileSync(new URL('../../content/fiyatlar.json', import.meta.url), 'utf8')).etkenler || [];
+const PARCA_KOK = '/kombi-teknik-bilgi-merkezi/kombi-parcalari/';
+const kbParca = Object.fromEntries((kb.categories.find((c) => c.slug === 'kombi-parcalari')?.items || []).map((a) => [a.slug, a.path]));
 
-// Bilgi merkezindeki parça sayfaları (hizmet listesinde bağlantı için)
-const parcaSayfasi = Object.fromEntries((kb.categories.find((c) => c.slug === 'kombi-parcalari')?.items || []).map((a) => [a.slug, a.path]));
+const MARKA_SATIRI = 'Kombi markam: \nİlçem: ';
+// Ana bölümler, işletmenin belirlediği sırayla. "form": servis kaydı formundaki talep türü.
+export const ANA_HIZMETLER = [
+  { id: 'servis', ad: 'Servis ücreti', alt: 'Teknisyenin adrese gelip kombiyi incelemesi ve arızayı tespit etmesi', ikon: 'search', form: 'Kombi Arıza Tespiti', sayfa: '/hizmetler/kombi-ariza-tespiti/',
+    wa: `Merhaba, Kombi 7/24 Ankara. Kombim için servis ücretini öğrenmek istiyorum.\nKombideki sorun: \n${MARKA_SATIRI}` },
+  { id: 'bakim', ad: 'Kombi bakımı', alt: 'Yıllık bakım, temizlik ve güvenlik kontrolleri', ikon: 'wrench', form: 'Kombi Yıllık Bakımı', sayfa: '/hizmetler/kombi-bakimi/' },
+  { id: 'petek', ad: 'Petek temizliği', alt: 'Makineyle kalorifer tesisatı ve petek temizliği', ikon: 'radiator', form: 'Petek Temizliği', sayfa: '/hizmetler/petek-temizligi/' },
+  { id: 'bakim-petek', ad: 'Kombi bakımı + petek temizliği', alt: 'İkisi aynı ziyarette', ikon: 'heat', form: 'Kombi Yıllık Bakımı' },
+  { id: 'revizyon', ad: 'Kombi revizyonu', alt: 'Eskiyen kombinin kapsamlı elden geçirilmesi', ikon: 'cycle', form: 'Kombi Revizyonu', sayfa: '/hizmetler/kombi-revizyonu/' },
+  { id: 'anakart', ad: 'Anakart tamiri', alt: 'Elektronik kartın onarımı', ikon: 'code', form: 'Kombi Anakart Tamiri', sayfa: '/hizmetler/kombi-anakart-tamiri/' },
+  { id: 'parca', ad: 'Parça değişimi', alt: 'Sorunu ya da değişecek parçayı yazın', ikon: 'gear', form: 'Parça Değişimi', sayfa: '#parca-degisimi',
+    wa: `Merhaba, Kombi 7/24 Ankara. Kombim için parça değişimi teklifi almak istiyorum.\nSorun: \nDeğişecek parça (biliyorsam): \n${MARKA_SATIRI}` },
+].map((h) => ({ wa: `Merhaba, Kombi 7/24 Ankara. ${h.ad} için fiyat teklifi almak istiyorum.\n${MARKA_SATIRI}`, ...h }));
+export const HIZMETLER = ANA_HIZMETLER; // ana sayfadaki kısa liste
 
-// Verdiğimiz bütün hizmetler. "form": servis kaydı formundaki talep türü; "sayfa": ayrıntı sayfası.
-// "one": ana sayfadaki kısa listede gösterilir. Liste A'dan Z'ye sıralanır (Türkçe alfabe).
-const HAM = [
-  { id: 'bakim', ad: 'Kombi bakımı', alt: 'Yıllık bakım ve kontrol', ikon: 'wrench', form: 'Kombi Yıllık Bakımı', sayfa: '/hizmetler/kombi-bakimi/', one: 1, tur: 'bakim' },
-  { id: 'tamir', ad: 'Kombi tamiri', alt: 'Arıza onarımı', ikon: 'gear', form: 'Kombi Tamiri / Onarım', sayfa: '/hizmetler/kombi-tamirati/', one: 1, tur: 'ariza' },
-  { id: 'tespit', ad: 'Arıza tespiti', alt: 'Sorunun yerinde belirlenmesi', ikon: 'search', form: 'Kombi Arıza Tespiti', sayfa: '/hizmetler/kombi-ariza-tespiti/', one: 1, tur: 'ariza' },
-  { id: 'revizyon', ad: 'Kombi revizyonu', alt: 'Kapsamlı yenileme', ikon: 'cycle', form: 'Kombi Revizyonu', sayfa: '/hizmetler/kombi-revizyonu/', one: 1, tur: 'revizyon' },
-  { id: 'anakart-tamiri', ad: 'Anakart (elektronik kart) tamiri', alt: 'Kart üzerinde onarım', ikon: 'code', form: 'Kombi Anakart Tamiri', sayfa: '/hizmetler/kombi-anakart-tamiri/', one: 1, tur: 'ariza' },
-  { id: 'anakart-degisimi', ad: 'Anakart değişimi', alt: 'Yeni kartın takılması', ikon: 'code', form: 'Kombi Anakart Tamiri', sayfa: parcaSayfasi['elektronik-ana-kart'], one: 1, tur: 'ariza' },
-  { id: 'petek', ad: 'Petek temizliği', alt: 'Makineli tesisat temizliği', ikon: 'radiator', form: 'Petek Temizliği', sayfa: '/hizmetler/petek-temizligi/', one: 1, tur: 'petek' },
-  { id: 'kis-hazirlik', ad: 'Kışa hazırlık paketi', alt: 'Kombi bakımı ve petek temizliği', ikon: 'heat', form: 'Kombi Yıllık Bakımı', one: 1, tur: 'bakim petek' },
-  { id: 'revizyon-bakim', ad: 'Revizyon ve bakım', alt: 'Tek ziyarette', ikon: 'board', form: 'Kombi Revizyonu', one: 1, tur: 'revizyon' },
-  { id: 'pompa', ad: 'Sirkülasyon pompası değişimi', alt: 'Suyu tesisatta dolaştıran pompa', ikon: 'cycle', sayfa: parcaSayfasi['sirkulasyon-pompasi'], tur: 'ariza' },
-  { id: 'fan', ad: 'Fan motoru değişimi', alt: 'Yanma havası ve baca gazı fanı', ikon: 'gear', sayfa: parcaSayfasi['fan-motoru'], tur: 'ariza' },
-  { id: 'esanjor', ad: 'Ana eşanjör değişimi', alt: 'Isıtma eşanjörünün yenilenmesi', ikon: 'heat', sayfa: parcaSayfasi['ana-esanjor'], tur: 'ariza' },
-  { id: 'esanjor-temizlik', ad: 'Eşanjör kireç temizliği', alt: 'Kireç ve tortunun giderilmesi', ikon: 'brush', sayfa: parcaSayfasi['ana-esanjor'], tur: 'ariza' },
-  { id: 'uc-yollu-vana', ad: 'Üç yollu vana değişimi', alt: 'Isıtma ve sıcak su geçişi', ikon: 'pipe', sayfa: parcaSayfasi['uc-yollu-vana'], tur: 'ariza' },
-  { id: 'genlesme-tanki', ad: 'Genleşme tankı değişimi', alt: 'Basınç dalgalanmasını dengeleyen tank', ikon: 'gauge', sayfa: parcaSayfasi['genlesme-tanki'], tur: 'ariza' },
-  { id: 'gaz-valfi', ad: 'Gaz valfi değişimi', alt: 'Brülöre giden gazı ayarlayan valf', ikon: 'pipe', sayfa: parcaSayfasi['gaz-valfi'], tur: 'ariza' },
-  { id: 'plakali-esanjor', ad: 'Plakalı (sıcak su) eşanjör değişimi', alt: 'Kullanım suyunu ısıtan eşanjör', ikon: 'tap', sayfa: parcaSayfasi['plakali-esanjor'], tur: 'ariza' },
-  { id: 'ntc', ad: 'NTC sıcaklık sensörü değişimi', alt: 'Su sıcaklığını ölçen sensör', ikon: 'gauge', sayfa: parcaSayfasi['ntc-sensoru'], tur: 'ariza' },
-  { id: 'basinc-sensoru', ad: 'Su basınç sensörü değişimi', alt: 'Tesisat basıncını ölçen sensör', ikon: 'gauge', sayfa: parcaSayfasi['su-basinc-sensoru'], tur: 'ariza' },
-  { id: 'akis-sensoru', ad: 'Akış (debi) sensörü değişimi', alt: 'Sıcak su kullanımını algılayan sensör', ikon: 'drop', sayfa: parcaSayfasi['debi-sensoru'], tur: 'ariza' },
-  { id: 'elektrot', ad: 'Ateşleme ve iyonizasyon elektrodu değişimi', alt: 'Kıvılcım ve alev algılama', ikon: 'heat', sayfa: parcaSayfasi['atesleme-elektrodu'], tur: 'ariza' },
-  { id: 'emniyet-ventili', ad: 'Emniyet ventili değişimi', alt: 'Aşırı basınçta suyu tahliye eden ventil', ikon: 'shield', sayfa: parcaSayfasi['emniyet-ventili'], tur: 'ariza' },
-  { id: 'hava-purjoru', ad: 'Otomatik hava purjörü değişimi', alt: 'Tesisattaki havayı atan purjör', ikon: 'drop', sayfa: parcaSayfasi['otomatik-hava-purjoru'], tur: 'ariza' },
-  { id: 'yogusma-sifonu', ad: 'Yoğuşma sifonu temizliği ve değişimi', alt: 'Yoğuşmalı kombilerde', ikon: 'drop', sayfa: parcaSayfasi['kondens-sifonu'], tur: 'ariza' },
-  { id: 'brulor', ad: 'Brülör temizliği ve değişimi', alt: 'Alevin oluştuğu bölüm', ikon: 'brush', sayfa: parcaSayfasi.bruler, tur: 'ariza' },
-];
+// Değiştirdiğimiz kombi parçaları (bilgi merkezindeki parça sayfalarıyla eşleşir), A'dan Z'ye
 const tr = (a, b) => a.localeCompare(b, 'tr', { sensitivity: 'base' });
-export const TUM_HIZMETLER = HAM.map((h) => ({ form: 'Parça Değişimi', ...h })).sort((a, b) => tr(a.ad, b.ad));
-export const DIGER = { id: 'diger', ad: 'Diğer / emin değilim', alt: 'Bize anlatın', ikon: 'info', form: 'Genel Servis Talebi', tur: 'ariza' };
-// Ana sayfadaki kısa liste (öne çıkan hizmetler, A'dan Z'ye)
-export const HIZMETLER = [...TUM_HIZMETLER.filter((h) => h.one), DIGER];
-
-// Belirtiler (genel teknik bilgi; kesin teşhis değildir)
-const BELIRTILER = [
-  ['calismiyor', 'Kombi hiç çalışmıyor'], ['sicak-su', 'Sıcak su vermiyor'], ['petek', 'Petekleri ısıtmıyor'], ['su-akitiyor', 'Su akıtıyor'],
-  ['basinc-dusuyor', 'Basınç düşüyor'], ['basinc-yukseliyor', 'Basınç sürekli yükseliyor'], ['ses', 'Ses yapıyor'], ['atesleme', 'Ateşleme yapmıyor'],
-  ['hata-kodu', 'Hata kodu veriyor'], ['kapaniyor', 'Sürekli kapanıyor'], ['diger', 'Diğer'],
-];
+export const PARCALAR = [
+  ['Akış türbini', 'akis-turbini'], ['Ana eşanjör', 'ana-esanjor'], ['Anakart (elektronik ana kart)', 'elektronik-ana-kart'],
+  ['Ateşleme elektrodu', 'atesleme-elektrodu'], ['Baca seti', 'baca-sistemi'], ['Brülör', 'bruler'], ['Debi sensörü', 'debi-sensoru'],
+  ['Doldurma musluğu', 'doldurma-muslugu'], ['Emniyet ventili', 'emniyet-ventili'], ['Fan motoru', 'fan-motoru'], ['Gaz valfi', 'gaz-valfi'],
+  ['Genleşme tankı', 'genlesme-tanki'], ['Hava prosestatı', 'hava-prosestati'], ['İyonizasyon elektrodu', 'iyonizasyon-elektrodu'],
+  ['Kondens (yoğuşma) sifonu', 'kondens-sifonu'], ['Limit termostat', 'limit-termostat'], ['Manometre', 'manometre'],
+  ['NTC sıcaklık sensörü', 'ntc-sensoru'], ['Otomatik hava purjörü', 'otomatik-hava-purjoru'], ['Plakalı eşanjör', 'plakali-esanjor'],
+  ['Sigorta', 'sigorta'], ['Sirkülasyon pompası', 'sirkulasyon-pompasi'], ['Su akış anahtarı', 'su-akis-anahtari'],
+  ['Su basınç sensörü', 'su-basinc-sensoru'], ['Tesisat filtresi', 'tesisat-filtresi'], ['Üç yollu vana', 'uc-yollu-vana'], ['Yoğuşma gideri', 'yogusma-gideri'],
+].map(([ad, slug]) => ({ ad, slug, sayfa: kbParca[slug] })).sort((a, b) => tr(a.ad, b.ad));
+const parcaMesaji = (ad) => `Merhaba, Kombi 7/24 Ankara. Kombimde ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)} değişimi için fiyat teklifi almak istiyorum.\nSorun: \n${MARKA_SATIRI}`;
 
 // İstemcinin ihtiyaç duyduğu veri (sayfaya JSON olarak gömülür). Tutar içermez.
 const veri = () => {
@@ -75,35 +61,19 @@ const veri = () => {
       return (t.codes || []).map((c) => [c.code, c.meaning, kapsam]);
     });
   }
-  // Model kataloğundaki modellerin kendi kılavuzlarından gelen kodlar
-  for (const m of katalog) {
-    if (m.kod?.tur !== 'vg2' && m.kod?.tur !== 'vg3') continue;
-    const ad = `${BRANDS.find((b) => b.slug === m.marka).name} ${m.ad}`;
-    (kodlar[m.marka] ||= []).push(...modelKodlari(m).kodlar.map((c) => [c.code, c.meaning, ad]));
-  }
-  const modeller = {};
-  for (const m of katalog) (modeller[m.marka] ||= []).push(m.ad);
-  for (const b of codeBrands) {
-    const adlar = b.sources.map((s) => s.models).filter(Boolean).flatMap((x) => x.split(/\s*;\s*/));
-    modeller[b.slug] = [...new Set([...(modeller[b.slug] || []), ...adlar])];
-  }
   return {
     wa: site.whatsapp.number,
     tel: site.phone.e164,
-    hizmet: Object.fromEntries([...TUM_HIZMETLER, DIGER].map((h) => [h.id, [h.ad, h.form, h.tur]])),
-    belirti: Object.fromEntries(BELIRTILER),
+    hizmet: Object.fromEntries(ANA_HIZMETLER.map((h) => [h.id, [h.ad, h.form]])),
     markalar: Object.fromEntries(BRANDS.map((b) => [b.slug, b.name])),
     kodlar,
-    modeller,
   };
 };
 
-const kart = (name, x, type = 'checkbox') => html`<label class="ucret__kart" data-hizmet-ad="${esc(x.ad)}"><input type="${type}" name="${name}" value="${x.id}"><span class="ucret__kart-ic"><span class="ucret__ikon">${icon(x.ikon, 'ico')}</span><span class="ucret__kart-metin"><strong>${x.ad}</strong>${x.alt ? html`<small>${x.alt}</small>` : ''}</span></span></label>`;
-const cip = (name, items, type = 'radio') => html`<div class="ucret__cipler">${items.map(
-  ([v, t]) => html`<label class="ucret__cip"><input type="${type}" name="${name}" value="${v}"><span>${t}</span></label>`
-)}</div>`;
+const hizmetKart = (h) => html`<label class="ucret__kart teklif__secenek teklif__secenek--${h.id}"><input type="checkbox" name="hizmet" value="${h.id}"><span class="ucret__kart-ic"><span class="ucret__ikon">${icon(h.ikon, 'ico')}</span><span class="ucret__kart-metin"><strong>${h.ad}</strong><small>${h.alt}</small></span></span></label>`;
+const markaKart = (b) => html`<label class="teklif__marka"><input type="radio" name="marka" value="${b.slug}"><span class="teklif__marka-ic"><img src="/images/markalar/${b.logo.file}" width="${b.logo.w}" height="${b.logo.h}" alt="${esc(b.name)}" loading="lazy" decoding="async"></span></label>`;
 
-export const ADIMLAR = ['Hizmet', 'Cihaz', 'Durum', 'Bölge', 'Mesaj'];
+export const ADIMLAR = ['Hizmet', 'Marka', 'Ayrıntı', 'Bölge', 'Mesaj'];
 
 function sihirbaz() {
   return html`<form class="ucret teklif" id="teklif-sihirbazi" data-ucret novalidate aria-label="Fiyat teklifi talebi">
@@ -112,64 +82,45 @@ function sihirbaz() {
   <p class="sr-only" aria-live="polite" data-ucret-durum></p>
 
   <fieldset class="ucret__adim is-aktif" data-adim="1">
-    <legend class="ucret__baslik"><span class="ucret__no">1</span>Hangi hizmetler için teklif istiyorsunuz?</legend>
-    <p class="ucret__alt-not">Birden fazla seçebilirsiniz. Liste A’dan Z’ye sıralıdır.</p>
-    <label class="search search--sm teklif__ara">${icon('search', 'ico ico--sm')}<span class="sr-only">Hizmet ara</span><input type="search" placeholder="Hizmet ara (ör. pompa, petek)" autocomplete="off" data-hizmet-ara></label>
-    <div class="ucret__secenekler teklif__hizmetler" data-hizmet-liste>${TUM_HIZMETLER.map((h) => kart('hizmet', h))}${kart('hizmet', DIGER)}</div>
-    <p class="ucret__bos" data-hizmet-bos hidden>Aradığınız hizmet listede yoksa “Diğer / emin değilim”i seçin; mesajınızda anlatın.</p>
+    <legend class="ucret__baslik"><span class="ucret__no">1</span>Hangi hizmet için teklif istiyorsunuz?</legend>
+    <p class="ucret__alt-not">Birden fazla seçebilirsiniz. Arızanın ne olduğunu bilmiyorsanız “Servis ücreti”ni seçin.</p>
+    <div class="teklif__hizmetler">${ANA_HIZMETLER.map(hizmetKart)}</div>
+    <p class="teklif__bilgi" data-birlesti hidden>${icon('info', 'ico ico--sm')}<span>Kombi bakımı ve petek temizliğini birlikte seçtiniz; “Kombi bakımı + petek temizliği” olarak işaretlendi.</span></p>
     <p class="ucret__hata" data-hata="hizmet" hidden>Devam etmek için en az bir hizmet seçin.</p>
   </fieldset>
 
   <fieldset class="ucret__adim" data-adim="2" hidden>
-    <legend class="ucret__baslik"><span class="ucret__no">2</span>Kombinizi tanıyalım</legend>
-    <div class="ucret__izgara">
-      <label class="field"><span class="field__label">Marka</span>
-        <select name="marka"><option value="">Marka seçin</option>${BRANDS.map((b) => html`<option value="${b.slug}">${esc(b.name)}</option>`)}<option value="diger">Diğer / bilmiyorum</option></select>
-      </label>
-      <label class="field"><span class="field__label">Model <small>(biliyorsanız)</small></span>
-        <input type="text" name="model" list="ucret-modeller" maxlength="60" autocomplete="off" placeholder="Ör. etiket üzerindeki model adı">
-        <datalist id="ucret-modeller"></datalist>
-      </label>
-    </div>
-    <p class="ucret__alt-baslik">Kombi tipi</p>
-    ${cip('tip', [['standart', 'Yoğuşmasız (standart)'], ['yogusmali', 'Yoğuşmalı'], ['bilinmiyor', 'Bilmiyorum']])}
-    <p class="ucret__alt-baslik">Cihaz yaşı</p>
-    ${cip('yas', [['0-5', '0–5 yıl'], ['5-10', '5–10 yıl'], ['10+', '10 yıldan eski'], ['bilinmiyor', 'Bilmiyorum']])}
-    <p class="ucret__ipucu">${icon('info', 'ico ico--sm')}Model adı genellikle kombinin alt kapağındaki veya yan yüzündeki etikette yazar.</p>
+    <legend class="ucret__baslik"><span class="ucret__no">2</span>Kombinizin markası</legend>
+    <div class="teklif__markalar">${BRANDS.map(markaKart)}<label class="teklif__marka teklif__marka--diger"><input type="radio" name="marka" value="diger"><span class="teklif__marka-ic">Diğer / bilmiyorum</span></label></div>
+    <p class="ucret__hata" data-hata="marka" hidden>Kombinizin markasını seçin. Bilmiyorsanız “Diğer / bilmiyorum”u seçin.</p>
+    <label class="field teklif__model"><span class="field__label">Model <small>(isteğe bağlı, bilgi amaçlı)</small></span>
+      <input type="text" name="model" maxlength="60" autocomplete="off" placeholder="Ör. kombinin etiketinde yazan model adı">
+    </label>
   </fieldset>
 
   <fieldset class="ucret__adim" data-adim="3" hidden>
-    <legend class="ucret__baslik"><span class="ucret__no">3</span>Biraz daha bilgi</legend>
-    <div data-bolum="ariza">
-      <p class="ucret__alt-baslik">Kombinizde ne oluyor? <small>(birden fazla seçebilirsiniz)</small></p>
-      ${cip('belirti', BELIRTILER, 'checkbox')}
+    <legend class="ucret__baslik"><span class="ucret__no">3</span>Ayrıntılar</legend>
+    <p class="teklif__parca-not" data-bolum="parca" hidden>${icon('gear', 'ico ico--sm')}<span><strong>Parça değişimi:</strong> sorunu ya da değişecek parçayı yazın. İkisinden biri yeterli.</span></p>
+    <label class="field"><span class="field__label"><span data-sorun-etiket="parca" hidden>Sorun ne?</span><span data-sorun-etiket="genel">Kombideki sorun veya notunuz <small>(isteğe bağlı)</small></span></span>
+      <textarea name="sorun" rows="3" maxlength="400" placeholder="Ör. kombi su akıtıyor, basınç sürekli düşüyor, sıcak su gelmiyor"></textarea>
+    </label>
+    <div data-bolum="parca" hidden>
+      <label class="field teklif__parca"><span class="field__label">Değişecek parça <small>(biliyorsanız)</small></span>
+        <input type="text" name="parca" list="teklif-parcalar" maxlength="80" autocomplete="off" placeholder="Ör. sirkülasyon pompası">
+        <datalist id="teklif-parcalar">${PARCALAR.map((p) => html`<option value="${p.ad}"></option>`)}</datalist>
+      </label>
+      <p class="ucret__hata" data-hata="parca" hidden>Parça değişimi için sorunu ya da değişecek parçayı yazın.</p>
+    </div>
+    <div data-bolum="kod" hidden>
       <label class="field ucret__kod"><span class="field__label">Ekrandaki hata kodu <small>(varsa)</small></span>
         <input type="text" name="kod" list="ucret-kodlar" maxlength="12" autocomplete="off" placeholder="Ör. F.28, E01">
         <datalist id="ucret-kodlar"></datalist>
       </label>
       <div class="ucret__kod-bilgi" data-kod-bilgi hidden></div>
     </div>
-    <div data-bolum="bakim" hidden>
-      <p class="ucret__alt-baslik">Son bakım ne zaman yapıldı?</p>
-      ${cip('sonBakim', [['1yil', '1 yıl içinde'], ['1-2', '1–2 yıl önce'], ['2+', '2 yıldan önce'], ['bilinmiyor', 'Bilmiyorum']])}
-    </div>
     <div data-bolum="petek" hidden>
-      <div class="ucret__izgara">
-        <label class="field"><span class="field__label">Petek sayısı</span>
-          <span class="ucret__sayac"><button type="button" data-sayac="-1" aria-label="Azalt">−</button><input name="petekSayisi" type="number" inputmode="numeric" min="1" max="40" value="6"><button type="button" data-sayac="1" aria-label="Artır">+</button></span>
-        </label>
-        <label class="field"><span class="field__label">Ev büyüklüğü <small>(isteğe bağlı)</small></span>
-          <select name="ev"><option value="">Seçin</option><option>1+1</option><option>2+1</option><option>3+1</option><option>4+1 ve üzeri</option><option>Müstakil / dubleks</option></select>
-        </label>
-      </div>
-      <p class="ucret__alt-baslik">Daha önce petek temizliği yapıldı mı?</p>
-      ${cip('onceki', [['2yil', 'Son 2 yılda'], ['eski', '2 yıldan önce'], ['hic', 'Hiç yapılmadı'], ['bilinmiyor', 'Bilmiyorum']])}
-    </div>
-    <div data-bolum="revizyon" hidden>
-      <p class="ucret__alt-baslik">Cihaz şu an</p>
-      ${cip('calisma', [['calisiyor', 'Sorunsuz çalışıyor'], ['sorunlu', 'Çalışıyor ama sorunlu'], ['calismiyor', 'Çalışmıyor']])}
-      <label class="field"><span class="field__label">Bilinen sorunlar veya daha önce değişen parçalar <small>(isteğe bağlı)</small></span>
-        <textarea name="gecmis" rows="3" maxlength="300" placeholder="Ör. geçen yıl pompa değişti, zaman zaman basınç düşüyor"></textarea>
+      <label class="field teklif__petek"><span class="field__label">Petek sayısı</span>
+        <span class="ucret__sayac"><button type="button" data-sayac="-1" aria-label="Azalt">−</button><input name="petekSayisi" type="number" inputmode="numeric" min="1" max="40" value="6"><button type="button" data-sayac="1" aria-label="Artır">+</button></span>
       </label>
     </div>
   </fieldset>
@@ -198,39 +149,44 @@ function sihirbaz() {
 <script type="application/json" id="ucret-verisi">${JSON.stringify(veri()).replace(/</g, '\\u003c')}</script>`;
 }
 
-// Hizmete özel WhatsApp teklif mesajı
-export const teklifMesaji = (ad) => `Merhaba, Kombi 7/24 Ankara. ${ad} için fiyat teklifi almak istiyorum.\nKombi markam / modelim: \nİlçem: `;
-
-// A'dan Z'ye tam liste, harfe göre gruplu
-function tumListe() {
-  const gruplar = [];
-  for (const h of TUM_HIZMETLER) {
-    const harf = h.ad.charAt(0).toLocaleUpperCase('tr');
-    const son = gruplar[gruplar.length - 1];
-    if (son && son.harf === harf) son.liste.push(h);
-    else gruplar.push({ harf, liste: [h] });
-  }
-  return html`<nav class="hizmet-az__harfler" aria-label="Harfe göre git">${gruplar.map((g) => html`<a href="#hizmet-${g.harf.toLocaleLowerCase('tr')}">${g.harf}</a>`)}</nav>
-  <div class="hizmet-az">${gruplar.map((g) => html`<section class="hizmet-az__grup" id="hizmet-${g.harf.toLocaleLowerCase('tr')}" aria-label="${g.harf} harfi">
-    <p class="hizmet-az__harf" aria-hidden="true">${g.harf}</p>
-    <ul class="hizmet-az__liste">${g.liste.map((h) => html`<li class="hizmet-az__oge">
-      <span class="hizmet-az__ikon">${icon(h.ikon, 'ico')}</span>
-      <span class="hizmet-az__metin"><strong>${h.sayfa ? html`<a href="${h.sayfa}">${h.ad}</a>` : h.ad}</strong><small>${h.alt}</small></span>
-      <span class="hizmet-az__eylem">
-        <a class="hizmet-az__wa" href="${waHref(teklifMesaji(h.ad))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-liste">${icon('whatsapp', 'ico ico--sm')}<span>Teklif al</span><span class="sr-only">: ${h.ad}</span></a>
-        <a class="hizmet-az__form" href="${TEKLIF_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="teklif-liste" aria-label="${h.ad}: teklif formuyla ayrıntı ekleyin">${icon('form', 'ico ico--sm')}</a>
-      </span>
-    </li>`)}</ul>
-  </section>`)}</div>`;
+// Sayfanın alt bölümü: ana hizmetler ve parça değişimi paneli
+const eylem = (h, loc) => html`<div class="hizmet-ana__eylem">
+      <a class="hizmet-ana__wa" href="${waHref(h.wa)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}">${icon('whatsapp', 'ico ico--sm')}<span>Teklif al</span><span class="sr-only">: ${h.ad}</span></a>
+      <a class="hizmet-ana__form" href="${TEKLIF_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="${loc}">Formla<span class="sr-only"> ${h.ad} teklifi al</span></a>
+    </div>`;
+function hizmetBolumu() {
+  const ana = ANA_HIZMETLER.filter((h) => h.id !== 'parca');
+  const parca = ANA_HIZMETLER.find((h) => h.id === 'parca');
+  return html`<ul class="hizmet-ana">${ana.map((h) => html`<li class="hizmet-ana__oge hizmet-ana__oge--${h.id}">
+    <span class="hizmet-ana__ikon">${icon(h.ikon, 'ico')}</span>
+    <div class="hizmet-ana__metin">
+      <h3>${h.sayfa ? html`<a href="${h.sayfa}">${h.ad}</a>` : h.ad}</h3>
+      <p>${h.alt}</p>
+    </div>
+    ${eylem(h, `teklif-${h.id}`)}
+  </li>`)}</ul>
+  <div class="parca-panel" id="parca-degisimi">
+    <div class="parca-panel__bas">
+      <span class="hizmet-ana__ikon">${icon(parca.ikon, 'ico')}</span>
+      <div class="hizmet-ana__metin">
+        <h3>Parça değişimi</h3>
+        <p>Kombinizdeki sorunu yazın. Hangi parçanın değişeceğini biliyorsanız parçayı yazın; ikisinden biri yeterli. Parça, kombi görüldükten ve onayınız alındıktan sonra değiştirilir.</p>
+      </div>
+      ${eylem(parca, 'teklif-parca')}
+    </div>
+    <p class="parca-panel__baslik" id="parca-liste-baslik"><strong>Değiştirdiğimiz kombi parçaları</strong> <span>A’dan Z’ye. Parçaya dokunun; o parça için hazır WhatsApp mesajı açılır.</span></p>
+    <ul class="parca-panel__liste" aria-labelledby="parca-liste-baslik">${PARCALAR.map((p) => html`<li><a class="parca-cip" href="${waHref(parcaMesaji(p.ad))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-parca-${p.slug}">${icon('whatsapp', 'ico ico--sm')}<span>${p.ad}</span><span class="sr-only"> değişimi için teklif al</span></a></li>`)}</ul>
+    <p class="parca-panel__dip">Listede olmayan bir parça mı? “Teklif al” ile parçanın adını yazın. <a class="link-strong" href="${PARCA_KOK}">Parçalar ne işe yarar? Bilgi merkezinde okuyun</a></p>
+  </div>`;
 }
 
 const SSS = [
-  { q: 'Fiyat teklifini nasıl alırım?', a: 'Teklif istediğiniz hizmetleri seçin, kombinizin markasını ve ilçenizi belirtin. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; göndermeniz yeterlidir. Mesajı aldıktan sonra size dönüş yapar, teklifimizi iletiriz.' },
-  { q: 'Teklif için hangi bilgiler gerekli?', a: 'Kombinin markası ve modeli, varsa ekrandaki hata kodu, yaşadığınız sorun ve ilçeniz yeterlidir. Model etiketinin ya da ekranın fotoğrafını WhatsApp’tan eklerseniz daha isabetli teklif verebiliriz.' },
+  { q: 'Fiyat teklifini nasıl alırım?', a: 'Teklif istediğiniz hizmeti ve kombinizin markasını seçin, ilçenizi belirtin. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; göndermeniz yeterlidir. Mesajınızı aldıktan sonra teklifimizi WhatsApp’tan iletiriz.' },
+  { q: 'Arızanın ne olduğunu bilmiyorum, hangisini seçmeliyim?', a: '“Servis ücreti”ni seçin ve kombideki sorunu kısaca yazın. Teknisyenimiz adrese gelip kombiyi inceler, arızayı tespit eder; yapılacak işlemi ve ücretini işlemden önce size söyler.' },
+  { q: 'Parça değişimi için ne yazmalıyım?', a: 'Kombinizdeki sorunu (ör. “su akıtıyor”, “sıcak su gelmiyor”) ya da hangi parçanın değişeceğini biliyorsanız parçanın adını yazın. İkisinden biri yeterlidir. Parça, kombi görüldükten ve onayınız alındıktan sonra değiştirilir.' },
+  { q: 'Model bilgisini yazmak zorunda mıyım?', a: 'Hayır. Kombinizin markası yeterlidir. Modeli biliyorsanız bilgi amaçlı yazabilirsiniz.' },
   { q: 'Kesin ücret ne zaman belli olur?', a: 'Kesin ücret, cihaz görüldükten sonra arızanın, parça ihtiyacının ve işçiliğin netleşmesiyle belirlenir ve işlemden önce size bildirilir. Onayınız olmadan işlem yapılmaz, parça değiştirilmez.' },
-  { q: 'Aynı hizmetin ücreti neden kombiden kombiye değişir?', a: 'Kombinin markası, modeli ve kapasitesi, yoğuşmalı olup olmaması, cihazın yaşı ve durumu, parça ihtiyacı ve adresinizin merkezimize uzaklığı ücreti etkiler. Bu yüzden teklifi kombinizin bilgilerine göre veriyoruz.' },
-  { q: 'Hata kodum listede yoksa ne yapmalıyım?', a: 'Kodu ve kombinizin modelini WhatsApp mesajınıza yazın ya da ekranın fotoğrafını gönderin. Aynı kod farklı modellerde farklı anlama gelebildiğinden kodu modelinizin kılavuzuna göre değerlendiririz.' },
-  { q: 'Kombi revizyonuna neler dahil?', a: 'Revizyon, cihazın durumuna göre kapsamlı bakım, yıpranan parçaların kontrolü ve onayınızla gerekli parçaların yenilenmesini kapsar. Her cihazda aynı parçalar değişmez; yapılacak işlemler ve kapsam cihaz görüldükten sonra size açıklanır.' },
+  { q: 'Kombi bakımı ile petek temizliğini birlikte yaptırabilir miyim?', a: 'Evet. “Kombi bakımı + petek temizliği”ni seçin; ikisi aynı ziyarette yapılır. Teklif için petek sayınızı yazmanız yeterlidir.' },
 ];
 
 export function ucretPage() {
@@ -238,8 +194,8 @@ export function ucretPage() {
   const body = html`<section class="phero phero--light phero--compact ucret-hero">
   <div class="wrap">${breadcrumbs(crumbs)}
     <h1>Kombi Servisi Fiyat Teklifi Alın</h1>
-    <p class="phero__lead">Hizmetleri, kombinizi ve ilçenizi seçin; teklif talebiniz hazır bir WhatsApp mesajı olarak açılsın. <strong>Kesin ücret cihaz görüldükten sonra, işlemden önce bildirilir.</strong></p>
-    <p class="ucret-hero__baglanti"><a class="link-strong" href="#hizmetler">${icon('book', 'ico ico--sm')}Verdiğimiz bütün hizmetler (A’dan Z’ye)</a></p>
+    <p class="phero__lead">Hizmeti ve kombinizin markasını seçin; teklif talebiniz hazır bir WhatsApp mesajı olarak açılsın. <strong>Kesin ücret cihaz görüldükten sonra, işlemden önce bildirilir.</strong></p>
+    <p class="ucret-hero__baglanti"><a class="link-strong" href="#hizmetler">${icon('book', 'ico ico--sm')}Hizmetlerimiz ve değiştirdiğimiz parçalar</a></p>
   </div>
 </section>
 <section class="section section--tight ucret-bolum" aria-label="Teklif formu">
@@ -249,7 +205,7 @@ export function ucretPage() {
       <figure class="ucret-yan__gorsel">${sahneImg('sayfa-servis-kaydi')}</figure>
       <h2 class="ucret-yan__baslik">Teklif nasıl verilir?</h2>
       <ol class="steps-inline">
-        <li>Hizmetleri ve kombi bilgilerinizi seçin; mesajınız hazırlanır.</li>
+        <li>Hizmeti ve kombinizin markasını seçin; mesajınız hazırlanır.</li>
         <li>Mesajı WhatsApp’tan gönderin. Talebinizi inceleyip size teklifimizi iletiriz.</li>
         <li>Teknisyenimiz kombinizi yerinde inceler. Kesin ücret işlemden önce bildirilir; onayınız olmadan işlem yapılmaz.</li>
       </ol>
@@ -259,9 +215,9 @@ export function ucretPage() {
 </section>
 <section class="section section--alt" id="hizmetler" aria-labelledby="hizmetler-baslik">
   <div class="wrap">
-    <div class="section__head"><h2 id="hizmetler-baslik">Verdiğimiz bütün hizmetler: A’dan Z’ye</h2>
-      <p class="section__intro">Ankara’da tüm marka ve model kombiler için bakım, onarım, revizyon, parça değişimi ve petek temizliği. Bir hizmetin yanındaki “Teklif al” bağlantısı, o hizmet için hazır bir WhatsApp mesajı açar.</p></div>
-    ${tumListe()}
+    <div class="section__head"><h2 id="hizmetler-baslik">Teklif alabileceğiniz hizmetler</h2>
+      <p class="section__intro">Ankara’da tüm marka kombiler için. Sitede ücret yazmıyoruz; teklifi kombinizin bilgilerine göre WhatsApp’tan veriyoruz. “Teklif al” o hizmet için hazır bir mesaj açar.</p></div>
+    ${hizmetBolumu()}
   </div>
 </section>
 <section class="section" aria-labelledby="etken-baslik">
@@ -279,7 +235,7 @@ export function ucretPage() {
   return page({
     path: TEKLIF_YOLU,
     title: 'Kombi Servisi Fiyat Teklifi | Kombi 7/24 Ankara',
-    description: 'Kombi bakımı, tamiri, revizyon, anakart, petek temizliği ve parça değişimi için WhatsApp’tan fiyat teklifi alın. Ankara’da verdiğimiz bütün kombi servis hizmetleri A’dan Z’ye.',
+    description: 'Servis ücreti, kombi bakımı, petek temizliği, revizyon, anakart tamiri ve parça değişimi için WhatsApp’tan fiyat teklifi alın. Ankara’da tüm marka kombiler.',
     body,
     crumbs,
     pageType: 'tool',

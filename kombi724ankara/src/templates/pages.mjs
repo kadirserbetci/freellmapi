@@ -40,7 +40,7 @@ import {
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
 // Hizmet sayfasından fiyat teklifi formuna: hizmet önceden seçili gelir
-const UCRET_HIZMET = { 'kombi-bakimi': 'bakim', 'kombi-tamirati': 'tamir', 'kombi-ariza-tespiti': 'tespit', 'kombi-revizyonu': 'revizyon', 'kombi-anakart-tamiri': 'anakart-tamiri', 'petek-temizligi': 'petek' };
+const UCRET_HIZMET = { 'kombi-bakimi': 'bakim', 'kombi-tamirati': 'servis', 'kombi-ariza-tespiti': 'servis', 'kombi-revizyonu': 'revizyon', 'kombi-anakart-tamiri': 'anakart', 'petek-temizligi': 'petek' };
 
 export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'light' }) => html`<section class="phero phero--${tone}">
   <div class="wrap">
@@ -223,7 +223,7 @@ ${section({
       <ul class="price__factors">${PRICE_FACTORS.map(([t, d]) => html`<li>${icon('check', 'ico')}<span><strong>${t}.</strong> ${d}</span></li>`)}</ul>
       <div class="cta-row">
         <a class="btn btn--wa" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>WhatsApp’tan teklif iste</span></a>
-        <a class="btn btn--outline" href="${UCRET_YOLU}#hizmetler">${icon('book')}<span>Bütün hizmetler (A’dan Z’ye)</span></a>
+        <a class="btn btn--outline" href="${UCRET_YOLU}#hizmetler">${icon('book')}<span>Hizmetler ve parçalar</span></a>
       </div>
     </div>
     <div class="ucret price__calc" aria-labelledby="ucret-adim1">
@@ -231,7 +231,7 @@ ${section({
       <div class="ucret__cubuk price__cubuk" aria-hidden="true"><span></span></div>
       <h3 class="ucret__baslik" id="ucret-adim1"><span class="ucret__no">1</span>Hangi hizmet için teklif istiyorsunuz?</h3>
       <ul class="ucret__secenekler price__secim">${HIZMETLER.map((h) => html`<li><a class="ucret__kart" href="${UCRET_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="ucret-${h.id}"><span class="ucret__kart-ic"><span class="ucret__ikon">${icon(h.ikon, 'ico')}</span><span class="ucret__kart-metin"><strong>${h.ad}</strong><small>${h.alt}</small></span></span></a></li>`)}</ul>
-      <p class="price__calc-not">${icon('whatsapp', 'ico ico--sm')}Seçiminizle teklif formu açılır; kombi markası, durum ve ilçe sorulur. Talebiniz hazır bir WhatsApp mesajı olarak açılır.</p>
+      <p class="price__calc-not">${icon('whatsapp', 'ico ico--sm')}Seçiminizle teklif formu açılır; kombinizin markası ve ilçeniz sorulur. Talebiniz hazır bir WhatsApp mesajı olarak açılır.</p>
     </div>
   </div>
 </section>
