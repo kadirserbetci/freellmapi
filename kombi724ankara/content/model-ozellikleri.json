@@ -1,0 +1,4014 @@
+{
+ "_aciklama": "Üreticilerin Türkiye sitelerindeki ürün sayfalarında yayımlanan teknik özellik tabloları (2026-12-03 tarihinde alındı). Değerler değiştirilmeden aktarılmıştır; yalnızca fiyat, taksit ve etiket bağlantısı satırları çıkarılmıştır. Güncelleme: scripts/ yerine elle; kaynak bağlantısına bakın.",
+ "tarih": "2026-12-03",
+ "modeller": {
+  "demirdokum/isomix": {
+   "kolonlar": [
+    "30 Isıtma / 35 Sıcak Su"
+   ],
+   "satirlar": [
+    [
+     "Isıtma Özellikleri"
+    ],
+    [
+     "Anma ısı gücü",
+     "kW",
+     "30"
+    ],
+    [
+     "Isıtma mevsimsel verimlilik sınıfı",
+     "",
+     "A"
+    ],
+    [
+     "Isıtma mevsimsel verimliliği (ƞs)",
+     "%",
+     "94"
+    ],
+    [
+     "Maksimum ısı gücü (80-60°C) (P4)",
+     "kW",
+     "29,9"
+    ],
+    [
+     "Minimum ısı gücü (80-60°C)",
+     "kW",
+     "3,5"
+    ],
+    [
+     "Anma ısı gücü verimliliği (ƞs)",
+     "%",
+     "88,1"
+    ],
+    [
+     "%30 kısmi yükte anma ısı gücü (P1)",
+     "kW",
+     "10,0"
+    ],
+    [
+     "%30 kısmi verimlilik (n1)",
+     "%",
+     "98,6"
+    ],
+    [
+     "Isıtma sıcaklık ayar aralığı",
+     "°C",
+     "azm. 75"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "lt",
+     "12"
+    ],
+    [
+     "Maksimum çalışma basıncı",
+     "bar",
+     "3"
+    ],
+    [
+     "Sıcak Su Özellikleri"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL"
+    ],
+    [
+     "Sıcak su mevsimsel verimlilik sınıfı",
+     "",
+     "A"
+    ],
+    [
+     "Sıcak su kapasitesi",
+     "kW",
+     "34,8"
+    ],
+    [
+     "Sıcak su verimliliği",
+     "%",
+     "87"
+    ],
+    [
+     "Kullanım suyu ayar aralığı",
+     "°C",
+     "45-65"
+    ],
+    [
+     "Minimum su debisi",
+     "lt/dk",
+     "1"
+    ],
+    [
+     "Maksimum sıcak su debisi (ΔT=30°C)",
+     "lt/dk",
+     "23"
+    ],
+    [
+     "Maksimum sıcak su basıncı",
+     "bar",
+     "10"
+    ],
+    [
+     "Minimum sıcak su basıncı",
+     "bar",
+     "0,3"
+    ],
+    [
+     "Diğer Özellikler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "47"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230V/50Hz"
+    ],
+    [
+     "Elektrik koruma sınıfı",
+     "",
+     "IPX4D"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60/100"
+    ],
+    [
+     "Boyutlar (yxgxd)",
+     "mm",
+     "893x470x582"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "65 kg, 114 kg (çalışmaya hazır durumda)"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6"
+    ],
+    [
+     "Yıllık elektrik tüketimi",
+     "kWh",
+     "55"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.demirdokum.com.tr/urunler/demirdokum-isomix-duvar-tipi-yogusmal-kombi-34880.html"
+   ]
+  },
+  "demirdokum/nitromix-ioni": {
+   "kolonlar": [
+    "P24/26-CS/1",
+    "P28/36-CS/1",
+    "P34/36-CS/1"
+   ],
+   "satirlar": [
+    [
+     "Isıtma Gücü(50-30) (kW)",
+     "",
+     "2,7-25,9",
+     "3,6-30,5",
+     "3,8-36,0"
+    ],
+    [
+     "Isıtma Gücü (80-60) (kW)",
+     "",
+     "2,5-23,8",
+     "3,5-28,0",
+     "3,5-34,0"
+    ],
+    [
+     "Kullanım Suyu Isıl Yükü (kW)",
+     "",
+     "26,6",
+     "36,6",
+     "36,6"
+    ],
+    [
+     "Minimum Su Debisi(l/dk)",
+     "",
+     "1,5",
+     "1,5",
+     "1,5"
+    ],
+    [
+     "Spesifik Akış D (ΔT = 30 K)(l/dk)",
+     "",
+     "12,3",
+     "17",
+     "17"
+    ],
+    [
+     "%30 anma ısı gücünde verimlilik",
+     "",
+     "%98,8",
+     "%98,5",
+     "%98,6"
+    ],
+    [
+     "Genleşme Tankı Kapasitesi (litre)",
+     "",
+     "8",
+     "8",
+     "8"
+    ],
+    [
+     "Max. Çalışma Basıncı (bar)",
+     "",
+     "3",
+     "3",
+     "3"
+    ],
+    [
+     "Isıtma Verimliliği",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Eşanjör Malzemesi",
+     "",
+     "Paslanmaz Çelik",
+     "Paslanmaz Çelik",
+     "Paslanmaz Çelik"
+    ],
+    [
+     "Ambalajsız Ürün Boyutu (mm) (YxDxG)",
+     "",
+     "740 x 345 x 418",
+     "740 x 345 x 418",
+     "740 x 345 x 418"
+    ],
+    [
+     "Gaz Kategorisi",
+     "",
+     "Doğalgaz",
+     "Doğalgaz",
+     "Doğalgaz"
+    ],
+    [
+     "Gidiş Suyu Sıcaklığı Ayar Aralığı (ºC)",
+     "",
+     "15-75",
+     "15-75",
+     "15-75"
+    ],
+    [
+     "Sıcak Su Sıcaklığı Ayar Aralığı (ºC)",
+     "",
+     "35-60",
+     "35-60",
+     "35-60"
+    ],
+    [
+     "Min – Maks. Sıcak Su Basıncı (bar)",
+     "",
+     "0,7-8",
+     "0,7-8",
+     "0,7-8"
+    ],
+    [
+     "Ağırlık (kg)",
+     "",
+     "30,5",
+     "33,5",
+     "34,0"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.demirdokum.com.tr/urunler/demirdokum-nitromix-ioni-duvar-tipi-yogusmal-kombi-46533.html"
+   ]
+  },
+  "demirdokum/nitromix": {
+   "kolonlar": [
+    "24",
+    "28",
+    "35"
+   ],
+   "satirlar": [
+    [
+     "Isitma"
+    ],
+    [
+     "Anma ısı gücü",
+     "kW",
+     "22",
+     "26",
+     "34"
+    ],
+    [
+     "Isıtma mevsimsel verimlilik sınıfı",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Isıtma mevsimsel verimliliği (ƞs)",
+     "%",
+     "92",
+     "93",
+     "93"
+    ],
+    [
+     "Maksimum ısı gücü (80-60°C) (P4)",
+     "kW",
+     "22,4",
+     "26,3",
+     "34,1"
+    ],
+    [
+     "Minimum ısı gücü (80-60°C)",
+     "kW",
+     "5,8",
+     "6,3",
+     "6,5"
+    ],
+    [
+     "Anma ısı gücü verimliliği (80-60°C) (ƞ4)",
+     "%",
+     "87,8",
+     "87,9",
+     "88"
+    ],
+    [
+     "%30 kısmi yükte anma ısı gücü (P1)",
+     "kW",
+     "7,6",
+     "8,8",
+     "11,5"
+    ],
+    [
+     "%30 kısmi yükte verimlilik (ƞ1)",
+     "%",
+     "97,3",
+     "97,6",
+     "97,7"
+    ],
+    [
+     "Isıtma sıcaklık ayar aralığı",
+     "°C",
+     "10-75",
+     "10-75",
+     "10-75"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "lt",
+     "7",
+     "7",
+     "8"
+    ],
+    [
+     "Maksimum çalışma basıncı",
+     "bar",
+     "3",
+     "3",
+     "3"
+    ],
+    [
+     "Sicak su"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XL",
+     "XL"
+    ],
+    [
+     "Sıcak su mevsimsel verimlilik sınıfı",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak su verimliliği",
+     "%",
+     "86",
+     "86",
+     "86"
+    ],
+    [
+     "Kullanım suyu ayar aralığı",
+     "°C",
+     "38-60",
+     "38-60",
+     "38-60"
+    ],
+    [
+     "Minimum su debisi",
+     "lt/dk",
+     "1,5",
+     "1,5",
+     "1,5"
+    ],
+    [
+     "Maksimum sıcak su debisi (ΔT=30°C)",
+     "lt/dk",
+     "11",
+     "12,5",
+     "15"
+    ],
+    [
+     "Maksimum sıcak su basıncı",
+     "bar",
+     "8",
+     "8",
+     "8"
+    ],
+    [
+     "Minimum sıcak su basıncı",
+     "bar",
+     "0,8",
+     "0,8",
+     "0,8"
+    ],
+    [
+     "Di̇ğer özelli̇kler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "51",
+     "52",
+     "56"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230V/50Hz",
+     "230V/50Hz",
+     "230V/50Hz"
+    ],
+    [
+     "Elektrik koruma sınıfı",
+     "",
+     "IPX4D",
+     "IPX4D",
+     "IPX4D"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60/100",
+     "60/100",
+     "60/100"
+    ],
+    [
+     "Boyutlar (yxgxd)",
+     "mm",
+     "740x420x310",
+     "740x420x340",
+     "740x420x340"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "32,3",
+     "34",
+     "35,5"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "5",
+     "5",
+     "5"
+    ],
+    [
+     "Yıllık elektrik tüketimi",
+     "kWh",
+     "46",
+     "46",
+     "46"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.demirdokum.com.tr/urunler/demirdokum-nitromix-duvar-tipi-hermetik-yogusmal-kombi-13952.html"
+   ]
+  },
+  "demirdokum/vintomix": {
+   "kolonlar": [
+    "P 24",
+    "P 28"
+   ],
+   "satirlar": [
+    [
+     "Isıtma Özellikleri"
+    ],
+    [
+     "Anma ısı gücü",
+     "kW",
+     "24",
+     "28"
+    ],
+    [
+     "Isıtma mevsimsel verimlilik sınıfı",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Isıtma mevsimsel verimliliği (ƞs)",
+     "%",
+     "92",
+     "93"
+    ],
+    [
+     "75-55 C’de anma ısıl güç aralığı (min-max)",
+     "kW",
+     "3,5 - 23,4",
+     "4 – 27,3"
+    ],
+    [
+     "50-30 C’de anma ısıl güç aralığı (min- max)",
+     "kW",
+     "3,8 – 25,5",
+     "4,5 – 29,6"
+    ],
+    [
+     "Anma ısı gücü verimliliği (80-60°C) (ƞ4)",
+     "%",
+     "87",
+     "87,6"
+    ],
+    [
+     "%30 kısmi yükte anma ısı gücü (P1)",
+     "kW",
+     "7,8",
+     "9,1"
+    ],
+    [
+     "%30 kısmi yükte verimlilik (ƞ1)",
+     "°C",
+     "96,9",
+     "97,6"
+    ],
+    [
+     "Isıtma sıcaklık ayar aralığı",
+     "°C",
+     "35 - 75",
+     "35 - 75"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "lt",
+     "8",
+     "8"
+    ],
+    [
+     "Maksimum çalışma basıncı",
+     "bar",
+     "3",
+     "3"
+    ],
+    [
+     "Sıcak Su Özellikleri"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XL"
+    ],
+    [
+     "Sıcak su mevsimsel verimlilik sınıfı",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak su verimliliği",
+     "%",
+     "86",
+     "85"
+    ],
+    [
+     "Kullanım suyu ayar aralığı",
+     "°C",
+     "35-55",
+     "35-55"
+    ],
+    [
+     "Minimum su debisi",
+     "lt/dk",
+     "1,7",
+     "1,7"
+    ],
+    [
+     "Maksimum sıcak su debisi (ΔT=30°C)",
+     "lt/dk",
+     "11,5",
+     "13,4"
+    ],
+    [
+     "Maksimum sıcak su basıncı",
+     "bar",
+     "10",
+     "10"
+    ],
+    [
+     "Minimum sıcak su basıncı",
+     "bar",
+     "0,3",
+     "0,3"
+    ],
+    [
+     "Diğer Özellikler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "53",
+     "54"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230V/50Hz",
+     "230V/50Hz"
+    ],
+    [
+     "Elektrik koruma sınıfı",
+     "",
+     "IPX5",
+     "IPX5"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60/100",
+     "60/100"
+    ],
+    [
+     "Boyutlar (yxgxd)",
+     "mm",
+     "626x400x270",
+     "626x400x270"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "25,2",
+     "27,4"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6",
+     "6"
+    ],
+    [
+     "Yıllık elektrik tüketimi",
+     "kWh",
+     "43",
+     "46"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.demirdokum.com.tr/urunler/yeni-vintomix-yogusmal-kombi-35456.html"
+   ]
+  },
+  "demirdokum/ademix": {
+   "kolonlar": [
+    "P 24 kW",
+    "P 28 kW"
+   ],
+   "satirlar": [
+    [
+     "Isıtma Özellikleri"
+    ],
+    [
+     "Anma ısı gücü",
+     "kW",
+     "24,0",
+     "28,0"
+    ],
+    [
+     "Isıtma mevsimsel verimlilik sınıfı",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Isıtma mevsimsel verimliliği (ƞs)",
+     "%",
+     "92",
+     "93"
+    ],
+    [
+     "75-55 C’de anma ısıl güç aralığı (min-max)",
+     "kW",
+     "3,5 - 23,4",
+     "4 – 27,3"
+    ],
+    [
+     "50-30 C’de anma ısıl güç aralığı (min- max)",
+     "kW",
+     "3,8 – 25,5",
+     "4,5 – 29,6"
+    ],
+    [
+     "Anma ısı gücü verimliliği (80-60 °C) (η4)",
+     "%",
+     "87",
+     "87,6"
+    ],
+    [
+     "%30 kısmi yükte anma ısı gücü (P1)",
+     "kW",
+     "7,8",
+     "9,1"
+    ],
+    [
+     "%30 kısmi yükte verimlilik (ƞ1)",
+     "%",
+     "96,9",
+     "97,6"
+    ],
+    [
+     "Isıtma sıcaklık ayar aralığı",
+     "°C",
+     "35 - 75",
+     "35 - 75"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "lt",
+     "8",
+     "8"
+    ],
+    [
+     "Maksimum çalışma basıncı",
+     "bar",
+     "3",
+     "3"
+    ],
+    [
+     "Sıcak Su Özellikleri"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XL"
+    ],
+    [
+     "Sıcak su mevsimsel verimlilik sınıfı",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak su verimliliği",
+     "%",
+     "86",
+     "85"
+    ],
+    [
+     "Kullanım suyu ayar aralığı",
+     "°C",
+     "35-55",
+     "35-55"
+    ],
+    [
+     "Minimum su debisi",
+     "lt/dk",
+     "1,7",
+     "1,7"
+    ],
+    [
+     "Maksimum sıcak su debisi (ΔT=30°C)",
+     "lt/dk",
+     "11,5",
+     "13,4"
+    ],
+    [
+     "Maksimum sıcak su basıncı",
+     "bar",
+     "10",
+     "10"
+    ],
+    [
+     "Minimum sıcak su basıncı",
+     "bar",
+     "0,3",
+     "0,3"
+    ],
+    [
+     "Diğer Özellikler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "53",
+     "54"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230V/50Hz",
+     "230V/50Hz"
+    ],
+    [
+     "Elektrik koruma sınıfı",
+     "",
+     "IPX5",
+     "IPX5"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60/100",
+     "60/100"
+    ],
+    [
+     "Boyutlar (yxgxd)",
+     "mm",
+     "626x400x270",
+     "626x400x270"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "25,2",
+     "27,4"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6",
+     "6"
+    ],
+    [
+     "Yıllık elektrik tüketimi",
+     "kWh",
+     "43",
+     "46"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.demirdokum.com.tr/urunler/yeni-ademix-yogusmal-kombi-35520.html"
+   ]
+  },
+  "protherm/lynx-condens": {
+   "kolonlar": [
+    "Lynx Condens 24",
+    "Lynx Condens 28"
+   ],
+   "satirlar": [
+    [
+     "Isıtma"
+    ],
+    [
+     "Anma Gücü",
+     "kW",
+     "24",
+     "28"
+    ],
+    [
+     "Isıtma mevsimsel verimlilik sınıfı (A++ - G)",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Isıtma mevsimsel verimliliği",
+     "%",
+     "92",
+     "93"
+    ],
+    [
+     "Anma ısı gücü yüksek sıcaklık işletiminde",
+     "kW",
+     "24,1",
+     "27,6"
+    ],
+    [
+     "Min. ısı gücü (80-60°C)",
+     "kW",
+     "5,9",
+     "7"
+    ],
+    [
+     "Anma ısı gücünde ve yüksek sıcaklıkta verim",
+     "%",
+     "87,8",
+     "88,3"
+    ],
+    [
+     "%30 anma ısı gücünde ve düşük sıcaklık ısı gücü",
+     "kW",
+     "8,1",
+     "9,2"
+    ],
+    [
+     "%30 anma ısı gücünde ve düşük sıcaklık ta verim",
+     "%",
+     "97,5",
+     "97,8"
+    ],
+    [
+     "Isıtma sıcaklık ayar aralığı",
+     "°C",
+     "10-80",
+     "10-80"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "lt",
+     "8",
+     "8"
+    ],
+    [
+     "Maks.çalışma basıncı",
+     "bar",
+     "3",
+     "3"
+    ],
+    [
+     "Sıcak Su"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XL"
+    ],
+    [
+     "Sıcak su mevsimsel verimlilik sınıfı (A - G)",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak su verimliliği",
+     "%",
+     "85",
+     "85"
+    ],
+    [
+     "Sıcak su maks. ısı gücü",
+     "kW",
+     "24,1",
+     "27,6"
+    ],
+    [
+     "Kullanım suyu ayar aralığı",
+     "°C",
+     "35-60",
+     "35-60"
+    ],
+    [
+     "Min. su debisi",
+     "lt/dk.",
+     "2",
+     "2"
+    ],
+    [
+     "Maks. sıcak su debisi (ΔT = 30 °C)",
+     "lt/dk.",
+     "11,4",
+     "13,2"
+    ],
+    [
+     "Maks. sıcak su basıncı",
+     "bar",
+     "8",
+     "8"
+    ],
+    [
+     "Min. sıcak su basıncı",
+     "bar",
+     "0,3",
+     "0,3"
+    ],
+    [
+     "Diğer Özellikler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "51",
+     "52"
+    ],
+    [
+     "Elektrik besleme",
+     "",
+     "230V/50Hz",
+     "230V/50Hz"
+    ],
+    [
+     "Elektrik koruma sınıfı",
+     "",
+     "IPX4D",
+     "IPX4D"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60/100",
+     "60/100"
+    ],
+    [
+     "Boyutlar (YxGx D)",
+     "mm",
+     "700 X 390 X 280",
+     "700 X 390 X 280"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "29,9",
+     "29,9"
+    ],
+    [
+     "Nox Sınıfı",
+     "",
+     "5",
+     "5"
+    ],
+    [
+     "Yıllık elektrik tüketimi",
+     "kWh",
+     "30",
+     "36"
+    ],
+    [
+     "Yıllık yakıt tüketimi",
+     "GJ",
+     "17",
+     "17"
+    ],
+    [
+     "Yıllık enerji tüketimi",
+     "kWh",
+     "11.695",
+     "13.505"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.protherm.com.tr/yogusmali-kombiler/lynx-condens"
+   ]
+  },
+  "protherm/puma-condens": {
+   "kolonlar": [
+    "Protherm Puma Condens 24/24",
+    "Protherm Puma Condens 28/28"
+   ],
+   "satirlar": [
+    [
+     "Isıtma"
+    ],
+    [
+     "Anma Gücü",
+     "kW",
+     "24",
+     "28"
+    ],
+    [
+     "Isıtma mevsimsel verimlilik sınıfı",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Isıtma mevsimsel verimliliği",
+     "%",
+     "92",
+     "93"
+    ],
+    [
+     "75-55 C’de anma ısıl güç aralığı (min-max)",
+     "kW",
+     "3,5 - 23,4",
+     "4 - 27,3"
+    ],
+    [
+     "50-30 C’de anma ısıl güç aralığı (min- max)",
+     "kW",
+     "3,8 – 25,5",
+     "4,5 - 29,6"
+    ],
+    [
+     "Anma ısı gücü verimliliği (80-6 0°C) (*4)",
+     "%",
+     "87",
+     "87,6"
+    ],
+    [
+     "%30 kısmi yükte anma ısı gücü (40 -30°C) (*2)",
+     "kW",
+     "7,8",
+     "9,1"
+    ],
+    [
+     "%30 kısmi yükte verimlilik (40-30°C) (*5)",
+     "%",
+     "97",
+     "97,6"
+    ],
+    [
+     "Isıtma sıcaklık ayar aralığı",
+     "°C",
+     "35-75",
+     "35-75"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "lt",
+     "8",
+     "8"
+    ],
+    [
+     "Maks.çalışma basıncı",
+     "bar",
+     "3",
+     "3"
+    ],
+    [
+     "Sıcak Su"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XL"
+    ],
+    [
+     "Sıcak su mevsimsel verimlilik sınıfı (A++ - G)",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak su verimliliği (*8)",
+     "%",
+     "86",
+     "85"
+    ],
+    [
+     "Kullanım suyu ayar aralığı",
+     "°C",
+     "35-55",
+     "35-55"
+    ],
+    [
+     "Min. su debisi",
+     "lt/dk.",
+     "1,7",
+     "1,7"
+    ],
+    [
+     "Maks. sıcak su debisi (ΔT = 30 °C)",
+     "lt/dk.",
+     "11,5",
+     "13,4"
+    ],
+    [
+     "Maks. sıcak su basıncı",
+     "bar",
+     "10",
+     "10"
+    ],
+    [
+     "Min. sıcak su basıncı",
+     "bar",
+     "0,3",
+     "0,3"
+    ],
+    [
+     "Diğer Özellikler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "53",
+     "54"
+    ],
+    [
+     "Elektrik besleme",
+     "",
+     "230V/50Hz",
+     "230V/50Hz"
+    ],
+    [
+     "Elektrik koruma sınıfı",
+     "",
+     "IPX5",
+     "IPX5"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60/100",
+     "60/100"
+    ],
+    [
+     "Boyutlar (YxGx D)",
+     "mm",
+     "626x400x270",
+     "626x400x270"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "25,2",
+     "27,4"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6",
+     "6"
+    ],
+    [
+     "Yıllık elektirik tüketimi (*8)",
+     "kWh",
+     "43",
+     "46"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.protherm.com.tr/yogusmali-kombiler/protherm-puma-condens"
+   ]
+  },
+  "baymak/duotec": {
+   "kolonlar": [
+    "DUOTEC 33",
+    "DUOTEC 42",
+    "DUOTEC 45"
+   ],
+   "satirlar": [
+    [
+     "Isitma özelli̇kleri̇"
+    ],
+    [
+     "Mevsimsel ısıtma verimlilik sınıfı (ErP)",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Mevsimsel ısıtma verimliliği (ns)",
+     "%",
+     "91",
+     "93",
+     "93"
+    ],
+    [
+     "Nominal ısı gücü (Prated)",
+     "kW",
+     "30",
+     "39",
+     "41"
+    ],
+    [
+     "Maksimum ısı gücü - merkezi ısıtma 80-60°C (P4)",
+     "kW",
+     "29,7",
+     "38,8",
+     "41,3"
+    ],
+    [
+     "Minimum ısı gücü - merkezi ısıtma 80-60°C",
+     "kW",
+     "5,2",
+     "9,1",
+     "9,7"
+    ],
+    [
+     "Anma ısı gücü verimliliği 80-60 (n4)",
+     "%",
+     "86,3",
+     "87,4",
+     "87,4"
+    ],
+    [
+     "%30 kısmi yükte anma ısı gücü (P1)",
+     "kW",
+     "9,9",
+     "13",
+     "13,8"
+    ],
+    [
+     "%30 kısmi yükte verimlilik (n1)",
+     "%",
+     "95,7",
+     "97,6",
+     "97,6"
+    ],
+    [
+     "Maksimum ısı gücü - merkezi ısıtma 50-30°C",
+     "kW",
+     "32,4",
+     "42",
+     "45"
+    ],
+    [
+     "Minimum ısı gücü - merkezi ısıtma 50-30°C",
+     "kW",
+     "5,9",
+     "9,8",
+     "10,8"
+    ],
+    [
+     "Mahal ısıtma için yıllık enerji tüketimi",
+     "GJ",
+     "94",
+     "121",
+     "128"
+    ],
+    [
+     "Merkezi ısıtma devresi maksimum basıncı",
+     "bar",
+     "3",
+     "3",
+     "3"
+    ],
+    [
+     "Genleşme tankı kapasitesi",
+     "l",
+     "10",
+     "12",
+     "12"
+    ],
+    [
+     "Sicak su özelli̇kleri̇"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XL",
+     "XL"
+    ],
+    [
+     "Mevsimsel sıcak su verimlilik sınıfı",
+     "",
+     "B",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak su verimliliği",
+     "%",
+     "69,0",
+     "81,08",
+     "81,44"
+    ],
+    [
+     "Su ısıtma için yıllık elektrik enerjisi kullanımı",
+     "kWh",
+     "42,958",
+     "38,430",
+     "37,990"
+    ],
+    [
+     "Su ısıtma için yıllık yakıt tüketimi",
+     "GJ",
+     "21,405",
+     "18,248",
+     "18,171"
+    ],
+    [
+     "Kullanım suyu debisi",
+     "l/dk",
+     "14,2",
+     "18",
+     "18,6"
+    ],
+    [
+     "Min kullanım suyu çıkışı",
+     "l/dk",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "Kullanım suyu devresi max basıncı",
+     "bar",
+     "8",
+     "8",
+     "8"
+    ],
+    [
+     "Kullanım suyu devresi min dinamik basıncı",
+     "bar",
+     "0,15",
+     "0,15",
+     "0,15"
+    ],
+    [
+     "Di̇ğer özelli̇kler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "49",
+     "54",
+     "55"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60 / 100",
+     "60 / 100",
+     "60 / 100"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6",
+     "6",
+     "6"
+    ],
+    [
+     "Besleme gerilimi",
+     "V / Hz",
+     "230 / 50",
+     "230 / 50",
+     "230 / 50"
+    ],
+    [
+     "Elektrik yükü",
+     "W",
+     "145",
+     "145",
+     "145"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "37",
+     "38",
+     "38"
+    ],
+    [
+     "Boyutlar (YxGxD)",
+     "mm",
+     "802x450x340",
+     "802x450x340",
+     "802x450x340"
+    ],
+    [
+     "Elektriksel koruma",
+     "",
+     "IP X4D",
+     "IP X4D",
+     "IP X4D"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/kombiler/baymak-duotec-tam-yogusmali-kombi"
+   ]
+  },
+  "baymak/duotec-compact": {
+   "kolonlar": [
+    "DUOTEC COMPACT 24",
+    "DUOTEC COMPACT 30"
+   ],
+   "satirlar": [
+    [
+     "Isitma özelli̇kleri̇"
+    ],
+    [
+     "Mevsimsel ısıtma verimlilik sınıfı (ErP)",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Mevsimsel ısıtma verimliliği (ns)",
+     "%",
+     "92",
+     "92"
+    ],
+    [
+     "Nominal ısı gücü (Prated)",
+     "kW",
+     "22",
+     "28"
+    ],
+    [
+     "Maksimum ısı gücü - merkezi ısıtma 80-60°C (P4)",
+     "kW",
+     "21,7",
+     "27,7"
+    ],
+    [
+     "Minimum ısı gücü - merkezi ısıtma 80-60°C",
+     "kW",
+     "4,2",
+     "5,5"
+    ],
+    [
+     "Anma ısı gücü verimliliği 80-60 (n4)",
+     "%",
+     "86,3",
+     "86,1"
+    ],
+    [
+     "%30 kısmi yükte anma ısı gücü (P1)",
+     "kw",
+     "7,3",
+     "9,4"
+    ],
+    [
+     "%30 kısmi yükte verimlilik (n1)",
+     "%",
+     "96,9",
+     "96,8"
+    ],
+    [
+     "Maksimum ısı gücü - merkezi ısıtma 50-30°C",
+     "kW",
+     "23,7",
+     "30,4"
+    ],
+    [
+     "Minimum ısı gücü - merkezi ısıtma 50-30°C",
+     "kW",
+     "4,7",
+     "6,1"
+    ],
+    [
+     "Mahal ısıtma için yıllık enerji tüketimi",
+     "GJ",
+     "68",
+     "87"
+    ],
+    [
+     "Merkezi ısıtma devresi maksimum basıncı",
+     "bar",
+     "3",
+     "3"
+    ],
+    [
+     "Genleşme tankı kapasitesi",
+     "l",
+     "7",
+     "7"
+    ],
+    [
+     "Sicak su özelli̇kleri̇"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XL"
+    ],
+    [
+     "Mevsimsel sıcak su verimlilik sınıfı",
+     "",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak su verimliliği",
+     "%",
+     "85,2",
+     "84,4"
+    ],
+    [
+     "Su ısıtma için yıllık elektrik enerjisi kullanımı",
+     "kWh",
+     "30",
+     "30"
+    ],
+    [
+     "Su ısıtma için yıllık yakıt tüketimi",
+     "GJ",
+     "17,935",
+     "18,201"
+    ],
+    [
+     "Kullanım suyu debisi",
+     "l/dk",
+     "11",
+     "14,5"
+    ],
+    [
+     "Min kullanım suyu çıkışı",
+     "l/dk",
+     "2",
+     "2"
+    ],
+    [
+     "Kullanım suyu devresi max basıncı",
+     "bar",
+     "8",
+     "8"
+    ],
+    [
+     "Kullanım suyu devresi min dinamik basıncı",
+     "bar",
+     "0,15",
+     "0,15"
+    ],
+    [
+     "Di̇ğer özelli̇kler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "52",
+     "52"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60 / 100",
+     "60 / 100"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6",
+     "6"
+    ],
+    [
+     "Besleme gerilimi",
+     "V / Hz",
+     "230 / 50",
+     "230 / 50"
+    ],
+    [
+     "Elektrik yükü",
+     "W",
+     "97",
+     "97"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "28",
+     "29"
+    ],
+    [
+     "Boyutlar (YxGxD)",
+     "mm",
+     "700x395x275",
+     "700x395x275"
+    ],
+    [
+     "Elektriksel koruma",
+     "",
+     "IP X4D",
+     "IP X4D"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/kombiler/baymak-duotec-compact-tam-yogusmali-kombi"
+   ]
+  },
+  "baymak/duotec-plus": {
+   "kolonlar": [
+    "DUOTEC PLUS 24",
+    "DUOTEC PLUS 30",
+    "DUOTEC PLUS 35",
+    "DUOTEC PLUS 40"
+   ],
+   "satirlar": [
+    [
+     "Isitma özelli̇kleri̇"
+    ],
+    [
+     "Mevsimsel ısıtma verimlilik sınıfı (ErP)",
+     "",
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Mevsimsel ısıtma verimliliği (ηs)",
+     "%",
+     "94",
+     "94",
+     "94",
+     "94"
+    ],
+    [
+     "Nominal ısı gücü - merkezi ısıtma 80-60°C (Pn)",
+     "kW",
+     "20",
+     "24",
+     "28",
+     "32"
+    ],
+    [
+     "Minimum güç - merkezi ısıtma 80-60°C (Pn)",
+     "kW",
+     "2,4",
+     "3",
+     "3,5",
+     "3,9"
+    ],
+    [
+     "Nominal ısı gücü verimliliği 80-60 (η4)",
+     "%",
+     "88",
+     "87,9",
+     "87,9",
+     "87,9"
+    ],
+    [
+     "Nominal %30 kısmi yükte anma ısı gücü (P1)",
+     "kW",
+     "6,8",
+     "8,1",
+     "9,5",
+     "10,8"
+    ],
+    [
+     "Nominal %30 kısmi yükte verimlilik (η1)",
+     "%",
+     "99,3",
+     "98,8",
+     "98,8",
+     "98,7"
+    ],
+    [
+     "Nominal ısı gücü - merkezi ısıtma 50-30°C (Pn)",
+     "kW",
+     "21,8",
+     "26,1",
+     "30,6",
+     "34,9"
+    ],
+    [
+     "Minimum güç - merkezi ısıtma 50-30°C (Pn)",
+     "kW",
+     "2,6",
+     "3,3",
+     "3,8",
+     "4,2"
+    ],
+    [
+     "Mahal ısıtma için yıllık enerji tüketimi",
+     "GJ",
+     "61",
+     "74",
+     "86",
+     "98"
+    ],
+    [
+     "Merkezi ısıtma devresi maksimum basıncı",
+     "bar",
+     "3",
+     "3",
+     "3",
+     "3"
+    ],
+    [
+     "Genleşme tankı kapasitesi",
+     "l",
+     "10",
+     "10",
+     "10",
+     "10"
+    ],
+    [
+     "Sicak su özelli̇kleri̇"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XXL",
+     "XXL",
+     "XXL"
+    ],
+    [
+     "Mevsimsel sıcak su verimlilik sınıfı",
+     "",
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak kullanım suyu ısı gücü (Pn) - DHW",
+     "kW",
+     "24",
+     "30",
+     "35",
+     "39"
+    ],
+    [
+     "Sıcak su verimliliği (ηwh)",
+     "%",
+     "89",
+     "89",
+     "89",
+     "87"
+    ],
+    [
+     "Su ısıtma için yıllık elektrik enerjisi kullanımı (AEC)",
+     "kWh",
+     "43",
+     "49",
+     "39",
+     "48"
+    ],
+    [
+     "Su ısıtma için yıllık yakıt tüketimi (AEC)",
+     "GJ",
+     "17",
+     "21",
+     "22",
+     "22"
+    ],
+    [
+     "Kullanım suyu debisi (ΔT = 25 °C)",
+     "l/dk",
+     "13,8",
+     "17,2",
+     "20,1",
+     "22,4"
+    ],
+    [
+     "Spesifik debi (D)",
+     "l/dk",
+     "11,5",
+     "14,3",
+     "16,7",
+     "18,6"
+    ],
+    [
+     "Minimum su debisi",
+     "l/dk",
+     "2",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "Kullanım suyu devresi max basıncı",
+     "bar",
+     "8",
+     "8",
+     "8",
+     "8"
+    ],
+    [
+     "Kullanım suyu devresi min dinamik basıncı",
+     "bar",
+     "0,15",
+     "0,15",
+     "0,15",
+     "0,15"
+    ],
+    [
+     "Di̇ğer özelli̇kler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "49",
+     "51",
+     "54",
+     "54"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60 / 100",
+     "60 / 100",
+     "60 / 100",
+     "60 / 100"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6",
+     "6",
+     "6",
+     "6"
+    ],
+    [
+     "Besleme gerilimi",
+     "V / Hz",
+     "230 / 50",
+     "230 / 50",
+     "230 / 50",
+     "230 / 50"
+    ],
+    [
+     "Elektrik yükü",
+     "W",
+     "78",
+     "100",
+     "92",
+     "105"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "27,2",
+     "27,2",
+     "28,2",
+     "28,2"
+    ],
+    [
+     "Boyutlar (YxGxD)",
+     "mm",
+     "700x395x285",
+     "700x395x285",
+     "700x395x285",
+     "700x395x285"
+    ],
+    [
+     "Elektriksel koruma",
+     "",
+     "IP X5D",
+     "IP X5D",
+     "IP X5D",
+     "IP X5D"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/kombiler/baymak-duotec-plus-kombi"
+   ]
+  },
+  "baymak/lunatec": {
+   "kolonlar": [
+    "LUNATEC 24",
+    "LUNATEC 30",
+    "LUNATEC 35"
+   ],
+   "satirlar": [
+    [
+     "Isitma özelli̇kleri̇"
+    ],
+    [
+     "Mevsimsel ısıtma verimlilik sınıfı (ErP)",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Mevsimsel ısıtma verimliliği (ns)",
+     "%",
+     "94",
+     "94",
+     "94"
+    ],
+    [
+     "Nominal ısı gücü - merkezi ısıtma 80-60°C (Pn)",
+     "kW",
+     "22,0",
+     "27,1",
+     "30"
+    ],
+    [
+     "Minimum güç - merkezi ısıtma 80-60°C (Pn)",
+     "kW",
+     "4,8",
+     "5,8",
+     "7,3"
+    ],
+    [
+     "Nominal ısı gücü verimliliği 80-60 (n4)",
+     "%",
+     "88,1",
+     "87,9",
+     "88,1"
+    ],
+    [
+     "Nominal %30 kısmi yükte anma ısı gücü (P1)",
+     "kW",
+     "7,4",
+     "9,1",
+     "10,1"
+    ],
+    [
+     "Nominal %30 kısmi yükte verimlilik (n1)",
+     "%",
+     "98,9",
+     "98,8",
+     "98,8"
+    ],
+    [
+     "Nominal ısı gücü - merkezi ısıtma 50-30°C (Pn)",
+     "kW",
+     "23,9",
+     "29,5",
+     "32,5"
+    ],
+    [
+     "Minimum güç - merkezi ısıtma 50-30°C (Pn)",
+     "kW",
+     "5,2",
+     "6,3",
+     "7,9"
+    ],
+    [
+     "Mahal ısıtma için yıllık enerji tüketimi",
+     "GJ",
+     "67",
+     "83",
+     "92"
+    ],
+    [
+     "Merkezi ısıtma devresi maksimum basıncı",
+     "bar",
+     "3",
+     "3",
+     "3"
+    ],
+    [
+     "Genleşme tankı kapasitesi",
+     "l",
+     "7",
+     "7",
+     "7"
+    ],
+    [
+     "Sicak su özelli̇kleri̇"
+    ],
+    [
+     "Sıcak su yük profili",
+     "",
+     "XL",
+     "XL",
+     "XXL"
+    ],
+    [
+     "Mevsimsel sıcak su verimlilik sınıfı",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Sıcak kullanım suyu - DHW",
+     "kW",
+     "24,0",
+     "29,1",
+     "35,0"
+    ],
+    [
+     "Sıcak su verimliliği",
+     "%",
+     "88",
+     "88",
+     "86"
+    ],
+    [
+     "Su ısıtma için yıllık elektrik enerjisi kullanımı",
+     "kWh",
+     "33",
+     "34",
+     "37"
+    ],
+    [
+     "Su ısıtma için yıllık yakıt tüketimi",
+     "GJ",
+     "17",
+     "17",
+     "22"
+    ],
+    [
+     "Kullanım suyu debisi (△T = 25°C)",
+     "l/dk",
+     "13,8",
+     "16,7",
+     "20,1"
+    ],
+    [
+     "Min kullanım suyu çıkışı",
+     "l/dk",
+     "1,5",
+     "1,5",
+     "1,5"
+    ],
+    [
+     "Kullanım suyu devresi max basıncı",
+     "bar",
+     "8",
+     "8",
+     "8"
+    ],
+    [
+     "Kullanım suyu devresi min dinamik basıncı",
+     "bar",
+     "0,15",
+     "0,15",
+     "0,15"
+    ],
+    [
+     "Di̇ğer özelli̇kler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "51",
+     "52",
+     "52"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60 / 100",
+     "60 / 100",
+     "60 / 100"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6",
+     "6",
+     "6"
+    ],
+    [
+     "Besleme gerilimi",
+     "V / Hz",
+     "230 / 50",
+     "230 / 50",
+     "230 / 50"
+    ],
+    [
+     "Elektrik yükü",
+     "W",
+     "78",
+     "92",
+     "110"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "28",
+     "29,5",
+     "30"
+    ],
+    [
+     "Boyutlar (YxGxD)",
+     "mm",
+     "700x395x285",
+     "700x395x285",
+     "700x395x285"
+    ],
+    [
+     "Elektriksel koruma",
+     "",
+     "IP X5D",
+     "IP X5D",
+     "IP X5D"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/kombiler/baymak-lunatec-tam-yogusmali-kombi"
+   ]
+  },
+  "baymak/duotec-dhw": {
+   "kolonlar": [
+    "DUOTEC 42 DHW"
+   ],
+   "satirlar": [
+    [
+     "Isitma özelli̇kleri̇"
+    ],
+    [
+     "Mevsimsel ısıtma verimlilik sınıfı (ErP)",
+     "",
+     "A"
+    ],
+    [
+     "Mevsimsel ısıtma verimliliği (ns)",
+     "%",
+     "93"
+    ],
+    [
+     "Nominal ısı gücü (Prated)",
+     "kW",
+     "39"
+    ],
+    [
+     "Maksimum ısı gücü - merkezi ısıtma 80-60°C (P4)",
+     "kW",
+     "38,7"
+    ],
+    [
+     "Minimum ısı gücü - merkezi ısıtma 80-60°C",
+     "kW",
+     "9,1"
+    ],
+    [
+     "Anma ısı gücü verimliliği 80-60 (n4)",
+     "%",
+     "87,4"
+    ],
+    [
+     "%30 kısmi yükte anma ısı gücü (P1)",
+     "kW",
+     "13"
+    ],
+    [
+     "%30 kısmi yükte verimlilik (n1)",
+     "%",
+     "97,6"
+    ],
+    [
+     "Maksimum ısı gücü - merkezi ısıtma 50-30°C",
+     "kW",
+     "42"
+    ],
+    [
+     "Minimum ısı gücü - merkezi ısıtma 50-30°C",
+     "kW",
+     "9,8"
+    ],
+    [
+     "Mahal ısıtma için yıllık enerji tüketimi",
+     "GJ",
+     "121"
+    ],
+    [
+     "Merkezi ısıtma devresi maksimum basıncı",
+     "bar",
+     "3"
+    ],
+    [
+     "Genleşme tankı kapasitesi",
+     "l",
+     "12"
+    ],
+    [
+     "Di̇ğer özelli̇kler"
+    ],
+    [
+     "Ses gücü",
+     "dB(A)",
+     "54"
+    ],
+    [
+     "Standart baca ölçüsü",
+     "mm",
+     "60 / 100"
+    ],
+    [
+     "NOx sınıfı",
+     "",
+     "6"
+    ],
+    [
+     "Besleme gerilimi",
+     "V / Hz",
+     "230 / 50"
+    ],
+    [
+     "Elektrik yükü",
+     "W",
+     "145"
+    ],
+    [
+     "Net ağırlık",
+     "kg",
+     "49"
+    ],
+    [
+     "Boyutlar (YxGxD)",
+     "mm",
+     "802x450x340"
+    ],
+    [
+     "Elektriksel koruma",
+     "",
+     "IP X4D"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.baymak.com.tr/urunler/isitma-sistemleri/kombiler/baymak-duotec-dhw-tam-yogusmali-kombi"
+   ]
+  },
+  "buderus/logamax-plus-gb022i2": {
+   "kolonlar": [
+    "GB022i.2-20 KD H"
+   ],
+   "satirlar": [
+    [
+     "Min. nominal ısıl yük (80/60 °C)",
+     "",
+     "4,8 kW"
+    ],
+    [
+     "Maks. nominal ısıl yük (80/60 °C)",
+     "",
+     "20 kW"
+    ],
+    [
+     "Maks. nominal ısıl yük (50/30 °C)",
+     "",
+     "21,2 kW"
+    ],
+    [
+     "Maksimum kapasitesinin 30 %'unda ve düşük sıcaklık çalışmasında",
+     "",
+     "6,7 kW"
+    ],
+    [
+     "Maks. gidiş suyu sıcaklığı",
+     "",
+     "82°C"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "",
+     "6 l"
+    ],
+    [
+     "Maksimum nominal ısıl yük, ısıtma",
+     "",
+     "20,4 kW"
+    ],
+    [
+     "Elektrik bağlantısı",
+     "",
+     "230 V"
+    ],
+    [
+     "Elektrik frekansı",
+     "",
+     "50 Hz"
+    ],
+    [
+     "Koruma sınıfı (EN 60529)",
+     "",
+     "IPX4D (B23/B53:IPX0)"
+    ],
+    [
+     "Maks. elektrik güç çekişi",
+     "",
+     "28 W"
+    ],
+    [
+     "Net ağırlık",
+     "",
+     "36 kg"
+    ],
+    [
+     "Genişlik",
+     "",
+     "400 mm"
+    ],
+    [
+     "Yükseklik",
+     "",
+     "713 mm"
+    ],
+    [
+     "Derinlik",
+     "",
+     "300 mm"
+    ],
+    [
+     "Isıtma tesisatı gidiş suyu/dönüş suyu hattı bağlantısı",
+     "",
+     "3/4 Zoll"
+    ],
+    [
+     "Gaz bağlantısı",
+     "",
+     "3/4 Zoll"
+    ],
+    [
+     "Gidiş suyu hattı ve dönüş suyu hattı bağlantısı",
+     "",
+     "1/2 Zoll"
+    ],
+    [
+     "Mevsimsel mahal ısıtma enerji verimliliği",
+     "",
+     "94 %"
+    ],
+    [
+     "Su ısıtması enerji verimliliği",
+     "",
+     "85 %"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.buderus.com/tr/tr/ocs/bireysel-urunler/logamax-plus-gb022i2-993617-p/"
+   ]
+  },
+  "buderus/logamax-plus-gb122i2": {
+   "kolonlar": [
+    "GB122i.2-24 KD H"
+   ],
+   "satirlar": [
+    [
+     "Min. nominal ısıl yük (80/60 °C)",
+     "",
+     "3 kW"
+    ],
+    [
+     "Maks. nominal ısıl yük (50/30 °C)",
+     "",
+     "25 kW"
+    ],
+    [
+     "Maksimum kapasitesinin 30 %'unda ve düşük sıcaklık çalışmasında",
+     "",
+     "8,0 kW"
+    ],
+    [
+     "Maksimum nominal ısıl yük, ısıtma",
+     "",
+     "24,5 kW"
+    ],
+    [
+     "Elektrik bağlantısı",
+     "",
+     "230 V"
+    ],
+    [
+     "Elektrik frekansı",
+     "",
+     "50 Hz"
+    ],
+    [
+     "Koruma sınıfı (EN 60529)",
+     "",
+     "IPX4D, (B23/B33:IPX0D)"
+    ],
+    [
+     "Maks. elektrik güç çekişi",
+     "",
+     "110 W"
+    ],
+    [
+     "Net ağırlık",
+     "",
+     "36 kg"
+    ],
+    [
+     "Mevsimsel mahal ısıtma enerji verimliliği",
+     "",
+     "94 %"
+    ],
+    [
+     "Su ısıtması enerji verimliliği",
+     "",
+     "86 %"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.buderus.com/tr/tr/ocs/bireysel-urunler/logamax-plus-gb122i2-20532584-p/"
+   ]
+  },
+  "vaillant/ecotec-intro": {
+   "kolonlar": [
+    "VUW 24/24 AS/2-1 (H-TR)",
+    "VUW 28/28 AS/2-1 (H-TR)"
+   ],
+   "satirlar": [
+    [
+     "ErP Mevsimsel alan ısıtma enerji verimliliği",
+     "",
+     "92 %",
+     "93 %"
+    ],
+    [
+     "ErP Sıcak su hazırlama enerji verimliliği",
+     "",
+     "86 %",
+     "85 %"
+    ],
+    [
+     "Yanma ısı çıkışı 50/30 °C (G20) (Min. - Maks.)",
+     "",
+     "3,8 - 25,5 kW",
+     "4,5 - 29,6 kW"
+    ],
+    [
+     "Yanma ısı çıkışı 75/55 °C (G20) (Min. - Maks.)",
+     "",
+     "3,5 - 23,4 kW",
+     "4 - 27,3 kW"
+    ],
+    [
+     "Yanma ısı çıkışı (G20) (sıcak su konumunu) (Maks.)",
+     "",
+     "24 kW",
+     "28 kW"
+    ],
+    [
+     "Verimlilik (G20) (EN 15502'ye göre %30)",
+     "",
+     "107,4 %",
+     "108,2 %"
+    ],
+    [
+     "Verimlilik (G20) (sıcak su konumunu)",
+     "",
+     "98 %",
+     "98 %"
+    ],
+    [
+     "Enerji kaynağı bağlantısı Şunun için: G20",
+     "",
+     "2,54 m³/h",
+     "2,96 m³/h"
+    ],
+    [
+     "Özel Oran D (Δt = 30 K)",
+     "",
+     "11,5 l/min",
+     "13,4 l/min"
+    ],
+    [
+     "Elektrik tüketimi (Maks.)",
+     "",
+     "90 W",
+     "90 W"
+    ],
+    [
+     "Elektrik tüketimi (Bekleme konumu)",
+     "",
+     "1,7 W",
+     "1,7 W"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230 V (50 Hz)",
+     "230 V (50 Hz)"
+    ],
+    [
+     "Koruma türü1",
+     "",
+     "IPX5D",
+     "IPX5D"
+    ],
+    [
+     "Yoğuşma suyu miktarı Şurada: 50/30 °C",
+     "",
+     "2,4 l/h",
+     "2,8 l/h"
+    ],
+    [
+     "Pompa Debisi / Pompa basma yüksekliği Şurada: ΔT=20 K",
+     "",
+     "1.008 l/h / 207 mbar",
+     "1.176 l/h / 122 mbar"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "",
+     "8 l",
+     "8 l"
+    ],
+    [
+     "Genleşme Tankı Basıncı",
+     "",
+     "0,75 bar",
+     "0,75 bar"
+    ],
+    [
+     "Bağlantı ölçüsü Doğal Gaz",
+     "",
+     "½″",
+     "½″"
+    ],
+    [
+     "Bağlantı ölçüsü Isıtma (Akış, Dönüş devresi)",
+     "",
+     "¾″",
+     "¾″"
+    ],
+    [
+     "Bağlantı ölçüsü Soğuk su, Kullanım Sıcak suyu",
+     "",
+     "¾″",
+     "¾″"
+    ],
+    [
+     "Bağlantı ölçüsü Yanma havası, Atık gaz",
+     "",
+     "Ø 80/80 mm",
+     "Ø 80/80 mm"
+    ],
+    [
+     "Yükseklik / Genişlik / Derinlik",
+     "",
+     "626 mm / 400 mm / 270 mm",
+     "626 mm / 400 mm / 270 mm"
+    ],
+    [
+     "Ağırlık",
+     "",
+     "25,2 kg",
+     "27,4 kg"
+    ],
+    [
+     "Akış Sıcaklığı (Maks.)",
+     "",
+     "75 °C",
+     "75 °C"
+    ],
+    [
+     "Çalışma Basıncı Isıtma (Maks.)",
+     "",
+     "3 bar",
+     "3 bar"
+    ],
+    [
+     "Gaz Kategorisi",
+     "",
+     "I2H",
+     "I2H"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.vaillant.com.tr/urunler/ecotec-intro-2/"
+   ]
+  },
+  "vaillant/ecotec-pure": {
+   "kolonlar": [
+    "VUW 236/7-2 (H-TR)",
+    "VUW 286/7-2 (H-TR)"
+   ],
+   "satirlar": [
+    [
+     "ErP Mevsimsel alan ısıtma enerji verimliliği",
+     "",
+     "92 %",
+     "92 %"
+    ],
+    [
+     "ErP Sıcak su hazırlama enerji verimliliği",
+     "",
+     "86 %",
+     "86 %"
+    ],
+    [
+     "Yanma ısı çıkışı 50/30 °C (G20) (Min. - Maks.)",
+     "",
+     "7,2 - 20,2 kW",
+     "8,3 - 26,1 kW"
+    ],
+    [
+     "Yanma ısı çıkışı 80/60 °C (G20) (Min. - Maks.)",
+     "",
+     "6,5 - 18,5 kW",
+     "7,5 - 24 kW"
+    ],
+    [
+     "Yanma ısı çıkışı (G20) (sıcak su konumunu) (Maks.)",
+     "",
+     "24 kW",
+     "28 kW"
+    ],
+    [
+     "Verimlilik (EN 15502'ye göre %30)",
+     "",
+     "107,8 %",
+     "107,8 %"
+    ],
+    [
+     "Enerji kaynağı bağlantısı Şunun için: G20",
+     "",
+     "2,6 m³/h",
+     "3 m³/h"
+    ],
+    [
+     "Özel Oran D (Δt = 30 K)",
+     "",
+     "11,5 l/min",
+     "13,5 l/min"
+    ],
+    [
+     "Elektrik tüketimi Şu dahil: Pompa (sıcak su konumunu) (Maks.)",
+     "",
+     "100 W",
+     "110 W"
+    ],
+    [
+     "Elektrik tüketimi Şu dahil: Pompa (Bekleme konumu)",
+     "",
+     "1,6 W",
+     "1,8 W"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230 V (50 Hz)",
+     "230 V (50 Hz)"
+    ],
+    [
+     "Koruma türü1",
+     "",
+     "IPX4D",
+     "IPX4D"
+    ],
+    [
+     "Yoğuşma suyu miktarı Şurada: 50/30 °C",
+     "",
+     "1,91 l/h",
+     "2,48 l/h"
+    ],
+    [
+     "Pompa Debisi / Pompa basma yüksekliği Şurada: ΔT=20 K",
+     "",
+     "797 l/h / 250 mbar",
+     "1.033 l/h / 250 mbar"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "",
+     "8 l",
+     "8 l"
+    ],
+    [
+     "Genleşme Tankı Basıncı",
+     "",
+     "0,75 bar",
+     "0,75 bar"
+    ],
+    [
+     "Bağlantı ölçüsü Doğal Gaz",
+     "",
+     "½″",
+     "½″"
+    ],
+    [
+     "Bağlantı ölçüsü Isıtma (Akış, Dönüş devresi)",
+     "",
+     "¾″",
+     "¾″"
+    ],
+    [
+     "Bağlantı ölçüsü Soğuk su, Kullanım Sıcak suyu",
+     "",
+     "¾″",
+     "¾″"
+    ],
+    [
+     "Bağlantı ölçüsü Yanma havası, Atık gaz",
+     "",
+     "Ø 60/100 mm",
+     "Ø 60/100 mm"
+    ],
+    [
+     "Bağlantı ölçüsü Yoğuşma Suyu Gideri (Min.)",
+     "",
+     "Ø 21,5 mm",
+     "Ø 21,5 mm"
+    ],
+    [
+     "Yükseklik / Genişlik / Derinlik",
+     "",
+     "720 mm / 440 mm / 338 mm",
+     "720 mm / 440 mm / 338 mm"
+    ],
+    [
+     "Ağırlık",
+     "",
+     "30,8 kg",
+     "30,8 kg"
+    ],
+    [
+     "Ağırlık, işletime hazır",
+     "",
+     "33,5 kg",
+     "33,5 kg"
+    ],
+    [
+     "Akış Sıcaklığı (Maks.)",
+     "",
+     "85 °C",
+     "85 °C"
+    ],
+    [
+     "Çalışma Basıncı Isıtma (Maks.)",
+     "",
+     "3 bar",
+     "3 bar"
+    ],
+    [
+     "Gaz Kategorisi",
+     "",
+     "I2H",
+     "I2H"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.vaillant.com.tr/urunler/ecotec-pure-vuw-7/"
+   ]
+  },
+  "vaillant/ecotec-pro": {
+   "kolonlar": [
+    "VUW TR 236/5-3",
+    "VUW TR 286/5-3"
+   ],
+   "satirlar": [
+    [
+     "ErP Mevsimsel alan ısıtma enerji verimliliği",
+     "",
+     "93 %",
+     "94 %"
+    ],
+    [
+     "ErP Sıcak su hazırlama enerji verimliliği",
+     "",
+     "84 %",
+     "86 %"
+    ],
+    [
+     "Yanma ısı çıkışı 50/30 °C (G20) (Min. - Maks.)",
+     "",
+     "5,7 - 20,0 kW",
+     "7,0 - 25,9 kW"
+    ],
+    [
+     "Yanma ısı çıkışı 80/60 °C (G20) (Min. - Maks.)",
+     "",
+     "5,2 - 18,5 kW",
+     "6,2 - 24 kW"
+    ],
+    [
+     "Yanma ısı çıkışı (G20) (sıcak su konumunu) (Maks.)",
+     "",
+     "23,0 kW",
+     "28 kW"
+    ],
+    [
+     "Verimlilik (G20) (EN 15502'ye göre %30)",
+     "",
+     "106 %",
+     "109,4 %"
+    ],
+    [
+     "Verimlilik (G20) (sıcak su konumunu)",
+     "",
+     "98 %",
+     "98 %"
+    ],
+    [
+     "Enerji kaynağı bağlantısı Şunun için: G20",
+     "",
+     "2,5 m³/h",
+     "3 m³/h"
+    ],
+    [
+     "Özel Oran D (Δt = 30 K)",
+     "",
+     "11,0 l/min",
+     "13,4 l/min"
+    ],
+    [
+     "Elektrik tüketimi (sıcak su konumunu) (Maks.)",
+     "",
+     "80 W",
+     "85 W"
+    ],
+    [
+     "Elektrik tüketimi (Isıtma modu) (Maks.)",
+     "",
+     "64 W",
+     "67 W"
+    ],
+    [
+     "Elektrik tüketimi (%30)",
+     "",
+     "40 W",
+     "35 W"
+    ],
+    [
+     "Elektrik tüketimi (Bekleme konumu)",
+     "",
+     "﹤ 2 W",
+     "﹤ 2 W"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230 V (50 Hz)",
+     "230 V (50 Hz)"
+    ],
+    [
+     "Koruma türü1",
+     "",
+     "IPX4D",
+     "IPX4D"
+    ],
+    [
+     "Yoğuşma suyu miktarı Şurada: 50/30 °C",
+     "",
+     "1,9 l/h",
+     "2,5 l/h"
+    ],
+    [
+     "Pompa Debisi / Pompa basma yüksekliği Şurada: ΔT=20 K",
+     "",
+     "796 l/h / 250 mbar",
+     "1.032 l/h / 250 mbar"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "",
+     "10 l",
+     "10 l"
+    ],
+    [
+     "Genleşme Tankı Basıncı",
+     "",
+     "0,75 bar",
+     "0,75 bar"
+    ],
+    [
+     "Bağlantı ölçüsü Doğal Gaz",
+     "",
+     "Ø 15 mm",
+     "Ø 15 mm"
+    ],
+    [
+     "Bağlantı ölçüsü Isıtma (Akış, Dönüş devresi)",
+     "",
+     "Ø 22 mm",
+     "Ø 22 mm"
+    ],
+    [
+     "Bağlantı ölçüsü Soğuk su, Kullanım Sıcak suyu",
+     "",
+     "G ¾″",
+     "G ¾″"
+    ],
+    [
+     "Bağlantı ölçüsü Yanma havası, Atık gaz",
+     "",
+     "Ø 60/100 mm",
+     "Ø 60/100 mm"
+    ],
+    [
+     "Yükseklik / Genişlik / Derinlik",
+     "",
+     "720 mm / 440 mm / 338 mm",
+     "720 mm / 440 mm / 338 mm"
+    ],
+    [
+     "Ağırlık",
+     "",
+     "35 kg",
+     "34,7 kg"
+    ],
+    [
+     "Akış Sıcaklığı (Maks.)",
+     "",
+     "85 °C",
+     "85 °C"
+    ],
+    [
+     "Çalışma Basıncı Isıtma (Maks.)",
+     "",
+     "3 bar",
+     "3 bar"
+    ],
+    [
+     "Gaz Kategorisi",
+     "",
+     "I2H",
+     "I2H"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.vaillant.com.tr/urunler/ecotec-pro-vuw-tr-5/"
+   ]
+  },
+  "vaillant/ecotec-plus": {
+   "kolonlar": [
+    "VUW 26CS/1-5 (N-TR)",
+    "VUW 32CS/1-5 (N-TR)",
+    "VUW 36CS/1-5 (N-TR)",
+    "VUW 40CS/1-5 (N-TR)"
+   ],
+   "satirlar": [
+    [
+     "ErP Mevsimsel alan ısıtma enerji verimliliği",
+     "",
+     "94 %",
+     "94 %",
+     "94 %",
+     "94 %"
+    ],
+    [
+     "ErP Sıcak su hazırlama enerji verimliliği",
+     "",
+     "85 %",
+     "85 %",
+     "84 %",
+     "85 %"
+    ],
+    [
+     "Yanma ısı çıkışı 50/30 °C (G20) (Min. - Maks.)",
+     "",
+     "2,7 - 21,0 kW",
+     "3,9 - 27,0 kW",
+     "3,9 - 33,3 kW",
+     "4,3 - 37,7 kW"
+    ],
+    [
+     "Yanma ısı çıkışı 80/60 °C (G20) (Min. - Maks.)",
+     "",
+     "2,4 - 19,7 kW",
+     "3,5 - 25,0 kW",
+     "3,5 - 29,9 kW",
+     "4,0 - 34,8 kW"
+    ],
+    [
+     "Yanma ısı çıkışı (G20) (sıcak su konumunu) (Maks.)",
+     "",
+     "26 kW",
+     "31,8 kW",
+     "35,6 kW",
+     "39,7 kW"
+    ],
+    [
+     "Verimlilik (G20) (EN 15502'ye göre %30)",
+     "",
+     "110 %",
+     "110 %",
+     "110 %",
+     "110 %"
+    ],
+    [
+     "Verimlilik (G20) (sıcak su konumunu)",
+     "",
+     "98 %",
+     "98 %",
+     "98 %",
+     "98 %"
+    ],
+    [
+     "Enerji kaynağı bağlantısı Şunun için: G20",
+     "",
+     "2,8 m³/h",
+     "3,4 m³/h",
+     "3,9 m³/h",
+     "4,3 m³/h"
+    ],
+    [
+     "Özel Oran D (Δt = 30 K)",
+     "",
+     "12,4 l/min",
+     "15,1 l/min",
+     "17,0 l/min",
+     "18,9 l/min"
+    ],
+    [
+     "Elektrik tüketimi Şu dahil: Pompa (sıcak su konumunu) (Maks.)",
+     "",
+     "103 W",
+     "95 W",
+     "110 W",
+     "125 W"
+    ],
+    [
+     "Elektrik tüketimi Şu dahil: Pompa (Isıtma modu) (Maks.)",
+     "",
+     "55 W",
+     "60 W",
+     "90 W",
+     "95 W"
+    ],
+    [
+     "Elektrik tüketimi Şu dahil: Pompa (Bekleme konumu)",
+     "",
+     "2 W",
+     "﹤ 2 W",
+     "﹤ 2 W",
+     "﹤ 2 W"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230 V (50 Hz)",
+     "230 V (50 Hz)",
+     "230 V (50 Hz)",
+     "230 V (50 Hz)"
+    ],
+    [
+     "Koruma türü1",
+     "",
+     "IPX4D",
+     "IPX4D",
+     "IPX4D",
+     "IPX4D"
+    ],
+    [
+     "Yoğuşma suyu miktarı Şurada: 50/30 °C",
+     "",
+     "2,04 l/h",
+     "2,55 l/h",
+     "3,06 l/h",
+     "3,56 l/h"
+    ],
+    [
+     "Pompa Debisi / Pompa basma yüksekliği Şurada: ΔT=20 K",
+     "",
+     "849 l/h / 250 mbar",
+     "1.068 l/h / 250 mbar",
+     "1.281 l/h / 250 mbar",
+     "1.498 l/h / 250 mbar"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "",
+     "10 l",
+     "10 l",
+     "10 l",
+     "10 l"
+    ],
+    [
+     "Genleşme Tankı Basıncı",
+     "",
+     "0,75 bar",
+     "0,75 bar",
+     "0,75 bar",
+     "0,75 bar"
+    ],
+    [
+     "Bağlantı ölçüsü Doğal Gaz",
+     "",
+     "Ø 15 mm",
+     "Ø 15 mm",
+     "Ø 15 mm",
+     "Ø 15 mm"
+    ],
+    [
+     "Bağlantı ölçüsü Isıtma (Akış, Dönüş devresi)",
+     "",
+     "G ¾″",
+     "G ¾″",
+     "G ¾″",
+     "G ¾″"
+    ],
+    [
+     "Bağlantı ölçüsü Yanma havası, Atık gaz",
+     "",
+     "Ø 60/100 mm",
+     "Ø 60/100 mm",
+     "Ø 80/125 mm",
+     "Ø 80/125 mm"
+    ],
+    [
+     "Bağlantı ölçüsü Soğuk su, Kullanım Sıcak suyu",
+     "",
+     "G ¾″",
+     "G ¾″",
+     "G ¾″",
+     "G ¾″"
+    ],
+    [
+     "Yükseklik / Genişlik / Derinlik",
+     "",
+     "720 mm / 440 mm / 348 mm",
+     "720 mm / 440 mm / 348 mm",
+     "720 mm / 440 mm / 348 mm",
+     "720 mm / 440 mm / 382 mm"
+    ],
+    [
+     "Ağırlık",
+     "",
+     "32",
+     "36 kg",
+     "37 kg",
+     "40 kg"
+    ],
+    [
+     "Akış Sıcaklığı (Maks.)",
+     "",
+     "85 °C",
+     "85 °C",
+     "85 °C",
+     "85 °C"
+    ],
+    [
+     "Çalışma Basıncı Isıtma (Maks.)",
+     "",
+     "3 bar",
+     "3 bar",
+     "3 bar",
+     "3 bar"
+    ],
+    [
+     "Gaz Kategorisi",
+     "",
+     "I2H",
+     "I2H",
+     "I2H",
+     "I2H"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.vaillant.com.tr/urunler/ecotec-plus-vuw-1/"
+   ]
+  },
+  "vaillant/ecotec-exclusive": {
+   "kolonlar": [
+    "VUW 36 kW"
+   ],
+   "satirlar": [
+    [
+     "ErP Mevsimsel alan ısıtma enerji verimliliği",
+     "",
+     "94 %"
+    ],
+    [
+     "ErP Sıcak su hazırlama enerji verimliliği",
+     "",
+     "91 %"
+    ],
+    [
+     "Yanma ısı çıkışı 50/30 °C (G20) (Min. - Maks.)",
+     "",
+     "3,4 - 27,1 kW"
+    ],
+    [
+     "Yanma ısı çıkışı 80/60 °C (G20) (Min. - Maks.)",
+     "",
+     "3,0 - 25,0 kW"
+    ],
+    [
+     "Yanma ısı çıkışı (G20) (sıcak su konumunu) (Maks.)",
+     "",
+     "36,4 kW"
+    ],
+    [
+     "Verimlilik (G20) (EN 15502'ye göre %30)",
+     "",
+     "110 %"
+    ],
+    [
+     "Verimlilik (G20) (sıcak su konumunu)",
+     "",
+     "98 %"
+    ],
+    [
+     "Enerji kaynağı bağlantısı Şunun için: G20",
+     "",
+     "3,6 m³/h"
+    ],
+    [
+     "Özel Oran D (Δt = 30 K)",
+     "",
+     "17,6 l/min"
+    ],
+    [
+     "Elektrik tüketimi (sıcak su konumunu) (Maks.)",
+     "",
+     "113 W"
+    ],
+    [
+     "Elektrik tüketimi (Bekleme konumu)",
+     "",
+     "2 W"
+    ],
+    [
+     "Elektrik beslemesi",
+     "",
+     "230 V (50 Hz)"
+    ],
+    [
+     "Koruma türü1",
+     "",
+     "IPX4D"
+    ],
+    [
+     "İçindekiler Isıtma devresi",
+     "",
+     "2,6 l"
+    ],
+    [
+     "Yoğuşma suyu miktarı Şurada: 50/30 °C",
+     "",
+     "2,55 l/h"
+    ],
+    [
+     "Pompa Debisi / Pompa basma yüksekliği Şurada: ΔT=20 K",
+     "",
+     "1.074 l/h / 250 mbar"
+    ],
+    [
+     "Genleşme tankı hacmi",
+     "",
+     "10 l"
+    ],
+    [
+     "Genleşme Tankı Basıncı",
+     "",
+     "0,75 bar"
+    ],
+    [
+     "Bağlantı ölçüsü Doğal Gaz",
+     "",
+     "Ø 15 mm"
+    ],
+    [
+     "Bağlantı ölçüsü Isıtma (Akış, Dönüş devresi)",
+     "",
+     "G ¾″"
+    ],
+    [
+     "Bağlantı ölçüsü Yanma havası, Atık gaz",
+     "",
+     "Ø 60/100 mm"
+    ],
+    [
+     "Bağlantı ölçüsü Soğuk su, Kullanım Sıcak suyu",
+     "",
+     "G ¾″"
+    ],
+    [
+     "Yükseklik / Genişlik / Derinlik",
+     "",
+     "720 mm / 440 mm / 382 mm"
+    ],
+    [
+     "Ağırlık",
+     "",
+     "41 kg"
+    ],
+    [
+     "Akış Sıcaklığı (Maks.)",
+     "",
+     "85 °C"
+    ],
+    [
+     "Çalışma Basıncı Isıtma (Maks.)",
+     "",
+     "3 bar"
+    ],
+    [
+     "Gaz Kategorisi",
+     "",
+     "I2H"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.vaillant.com.tr/urunler/ecotec-exclusive-vuw-1/"
+   ]
+  },
+  "alarko/smart-fit": {
+   "kolonlar": [
+    "SMF 25",
+    "SMF 30",
+    "SMF 35"
+   ],
+   "satirlar": [
+    [
+     "Tip",
+     "",
+     "Yoğuşmalı Kombi",
+     "Yoğuşmalı Kombi",
+     "Yoğuşmalı Kombi"
+    ],
+    [
+     "Temel Fonksiyon",
+     "",
+     "Isıtma + Sıcak Su",
+     "Isıtma + Sıcak Su",
+     "Isıtma + Sıcak Su"
+    ],
+    [
+     "Isıtma Kapasitesi (kW)",
+     "",
+     "24,30",
+     "28,1",
+     "34,9"
+    ],
+    [
+     "Enerji Sınıfı - Isıtma",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Enerji Verimliliği - Isıtma (%)",
+     "",
+     "92",
+     "92,21",
+     "91"
+    ],
+    [
+     "Maksimum Güçte Verim (50-30°C / 80-60°C Isıtma Şartlarında) (%)",
+     "",
+     "97,90 / 87,65",
+     "97,96 / 87,77",
+     "96,35 / 87,70"
+    ],
+    [
+     "Kullanım Suyu Debisi (l/dk)",
+     "",
+     "14",
+     "18",
+     "18"
+    ],
+    [
+     "Su Isıtma Beyan Edilen Yük Profili",
+     "",
+     "XL",
+     "XL",
+     "XL"
+    ],
+    [
+     "Enerji Sınıfı - Su Isıtma",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Enerji Verimliliği - Su Isıtma (%)",
+     "",
+     "86",
+     "86",
+     "85"
+    ],
+    [
+     "Gaz-Hava Karışım Sistemi",
+     "",
+     "Premiks, her kapasitede ideal karışım",
+     "Premiks, her kapasitede ideal karışım",
+     "Premiks, her kapasitede ideal karışım"
+    ],
+    [
+     "Fan",
+     "",
+     "Modülasyonlu",
+     "Modülasyonlu",
+     "Modülasyonlu"
+    ],
+    [
+     "Ana Eşanjör Malzemesi",
+     "",
+     "Paslanmaz çelik",
+     "Paslanmaz çelik",
+     "Paslanmaz çelik"
+    ],
+    [
+     "Kullanım Suyu Üretimi",
+     "",
+     "Paslanmaz çelik plaka eşanjörde",
+     "Paslanmaz çelik plaka eşanjörde",
+     "Paslanmaz çelik plaka eşanjörde"
+    ],
+    [
+     "Sirkülasyon Pompası",
+     "",
+     "Değişken devirli, yüksek enerji sınıfı",
+     "Değişken devirli, yüksek enerji sınıfı",
+     "Değişken devirli, yüksek enerji sınıfı"
+    ],
+    [
+     "Genleşme Tankı Hacmi (litre)",
+     "",
+     "8",
+     "8",
+     "8"
+    ],
+    [
+     "Genişlik/Yükseklik/Derinlik(mm)",
+     "",
+     "437/642/259",
+     "437/642/259",
+     "437/642/259"
+    ],
+    [
+     "Ağırlık (Net-kg)",
+     "",
+     "28,9",
+     "30,8",
+     "32"
+    ],
+    [
+     "Ses Seviyesi İç Ortam LWA (dB)",
+     "",
+     "54",
+     "54",
+     "57"
+    ],
+    [
+     "Maksimum Elektrik Tüketimi (W)",
+     "",
+     "82",
+     "84",
+     "117"
+    ],
+    [
+     "Standart Yatay Konsantrik Baca Seti Çapı (mm)",
+     "",
+     "60 / 100",
+     "60 / 100",
+     "60 / 100"
+    ],
+    [
+     "NOx Sınıfı",
+     "",
+     "6",
+     "6",
+     "6"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-smart-fit--25-premiks-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-smart-fit--30-premiks-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-smart-fit--35-premiks-tam-yogusmali-kombi"
+   ]
+  },
+  "alarko/super-fit": {
+   "kolonlar": [
+    "SUF 24",
+    "SUF 28",
+    "SUF 35"
+   ],
+   "satirlar": [
+    [
+     "Tip",
+     "",
+     "Yoğuşmalı Kombi",
+     "Yoğuşmalı Kombi",
+     "Yoğuşmalı Kombi"
+    ],
+    [
+     "Temel Fonksiyon",
+     "",
+     "Isıtma + Sıcak Su",
+     "Isıtma + Sıcak Su",
+     "Isıtma + Sıcak Su"
+    ],
+    [
+     "Isıtma Kapasitesi (kW)",
+     "",
+     "24,30",
+     "27,90",
+     "34,90"
+    ],
+    [
+     "Enerji Sınıfı - Isıtma",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Enerji Verimliliği - Isıtma (%)",
+     "",
+     "92",
+     "92",
+     "91"
+    ],
+    [
+     "Maksimum Güçte Verim (50-30°C / 80-60°C Isıtma Şartlarında) (%)",
+     "",
+     "97,90 / 87,65",
+     "97,42 / 88,32",
+     "96,97 / 87,61"
+    ],
+    [
+     "Kullanım Suyu Debisi (l/dk)",
+     "",
+     "13",
+     "14",
+     "16"
+    ],
+    [
+     "Su Isıtma Beyan Edilen Yük Profili",
+     "",
+     "XL",
+     "XL",
+     "XL"
+    ],
+    [
+     "Enerji Sınıfı - Su Isıtma",
+     "",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Enerji Verimliliği - Su Isıtma (%)",
+     "",
+     "86",
+     "86",
+     "85"
+    ],
+    [
+     "Gaz-Hava Karışım Sistemi",
+     "",
+     "Premiks, her kapasitede ideal karışım",
+     "Premiks, her kapasitede ideal karışım",
+     "Premiks, her kapasitede ideal karışım"
+    ],
+    [
+     "Fan",
+     "",
+     "Modülasyonlu",
+     "Modülasyonlu",
+     "Modülasyonlu"
+    ],
+    [
+     "Ana Eşanjör Malzemesi",
+     "",
+     "Paslanmaz çelik",
+     "Paslanmaz çelik",
+     "Paslanmaz çelik"
+    ],
+    [
+     "Kullanım Suyu Üretimi",
+     "",
+     "Paslanmaz çelik plaka eşanjörde",
+     "Paslanmaz çelik plaka eşanjörde",
+     "Paslanmaz çelik plaka eşanjörde"
+    ],
+    [
+     "Sirkülasyon Pompası",
+     "",
+     "Değişken devirli, yüksek enerji sınıfı",
+     "Değişken devirli, yüksek enerji sınıfı",
+     "Değişken devirli, yüksek enerji sınıfı"
+    ],
+    [
+     "Genleşme Tankı Hacmi (litre)",
+     "",
+     "8",
+     "8",
+     "8"
+    ],
+    [
+     "Genişlik/Yükseklik/Derinlik(mm)",
+     "",
+     "437/640/256",
+     "437/640/256",
+     "437/640/256"
+    ],
+    [
+     "Ağırlık (Net-kg)",
+     "",
+     "29",
+     "31",
+     "32"
+    ],
+    [
+     "Ses Seviyesi İç Ortam LWA (dB)",
+     "",
+     "54",
+     "54",
+     "57"
+    ],
+    [
+     "Maksimum Elektrik Tüketimi (W)",
+     "",
+     "82",
+     "84",
+     "117"
+    ],
+    [
+     "Standart Yatay Konsantrik Baca Seti Çapı (mm)",
+     "",
+     "60 / 100",
+     "60 / 100",
+     "60 / 100"
+    ],
+    [
+     "NOx Sınıfı",
+     "",
+     "6",
+     "6",
+     "6"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-super-fit-suf-24-premiks-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-super-fit-suf-28-premiks-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-super-fit-suf-35-premiks-tam-yogusmali-kombi"
+   ]
+  },
+  "alarko/seradens-super": {
+   "kolonlar": [
+    "SRS 20",
+    "SRS 24",
+    "SRS 28",
+    "SRS 36"
+   ],
+   "satirlar": [
+    [
+     "Tip",
+     "",
+     "Yoğuşmalı Kombi",
+     "Yoğuşmalı Kombi",
+     "Yoğuşmalı Kombi",
+     "Yoğuşmalı Kombi"
+    ],
+    [
+     "Temel Fonksiyon",
+     "",
+     "Isıtma + Sıcak Su",
+     "Isıtma + Sıcak Su",
+     "Isıtma + Sıcak Su",
+     "Isıtma + Sıcak Su"
+    ],
+    [
+     "Isıtma Kapasitesi (kW)",
+     "",
+     "20,10",
+     "24,10",
+     "27,90",
+     "35,30"
+    ],
+    [
+     "Enerji Sınıfı - Isıtma",
+     "",
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Enerji Verimliliği - Isıtma (%)",
+     "",
+     "93",
+     "93",
+     "93",
+     "93"
+    ],
+    [
+     "Maksimum Güçte Verim (50-30°C / 80-60°C Isıtma Şartlarında) (%)",
+     "",
+     "97,30 / 87,40",
+     "96,90 / 86,70",
+     "97,90 / 87,10",
+     "97,40 / 86,90"
+    ],
+    [
+     "Kullanım Suyu Debisi (l/dk)",
+     "",
+     "11,5",
+     "13",
+     "14",
+     "18"
+    ],
+    [
+     "Su Isıtma Beyan Edilen Yük Profili",
+     "",
+     "XL",
+     "XL",
+     "XL",
+     "XXL"
+    ],
+    [
+     "Enerji Sınıfı - Su Isıtma",
+     "",
+     "A",
+     "A",
+     "A",
+     "A"
+    ],
+    [
+     "Enerji Verimliliği - Su Isıtma (%)",
+     "",
+     "85",
+     "89",
+     "86",
+     "86"
+    ],
+    [
+     "Gaz-Hava Karışım Sistemi",
+     "",
+     "Premiks, her kapasitede ideal karışım",
+     "Premiks, her kapasitede ideal karışım",
+     "Premiks, her kapasitede ideal karışım",
+     "Premiks, her kapasitede ideal karışım"
+    ],
+    [
+     "Fan",
+     "",
+     "Modülasyonlu",
+     "Modülasyonlu",
+     "Modülasyonlu",
+     "Modülasyonlu"
+    ],
+    [
+     "Ana Eşanjör Malzemesi",
+     "",
+     "Paslanmaz çelik",
+     "Paslanmaz çelik",
+     "Paslanmaz çelik",
+     "Paslanmaz çelik"
+    ],
+    [
+     "Kullanım Suyu Üretimi",
+     "",
+     "Paslanmaz çelik plaka eşanjörde",
+     "Paslanmaz çelik plaka eşanjörde",
+     "Paslanmaz çelik plaka eşanjörde",
+     "Paslanmaz çelik plaka eşanjörde"
+    ],
+    [
+     "Sirkülasyon Pompası",
+     "",
+     "Değişken devirli, yüksek enerji sınıfı",
+     "Değişken devirli, yüksek enerji sınıfı",
+     "Değişken devirli, yüksek enerji sınıfı",
+     "Değişken devirli, yüksek enerji sınıfı"
+    ],
+    [
+     "Genleşme Tankı Hacmi (litre)",
+     "",
+     "8",
+     "8",
+     "10",
+     "10"
+    ],
+    [
+     "Genişlik/Yükseklik/Derinlik(mm)",
+     "",
+     "437/640/296",
+     "437/640/296",
+     "437/640/296",
+     "437/640/296"
+    ],
+    [
+     "Ağırlık (Net-kg)",
+     "",
+     "29",
+     "30",
+     "30",
+     "32"
+    ],
+    [
+     "Ses Seviyesi İç Ortam LWA (dB)",
+     "",
+     "39",
+     "40",
+     "40",
+     "42"
+    ],
+    [
+     "Maksimum Elektrik Tüketimi (W)",
+     "",
+     "113",
+     "120",
+     "121",
+     "123"
+    ],
+    [
+     "Standart Yatay Konsantrik Baca Seti Çapı (mm)",
+     "",
+     "60 / 100",
+     "60 / 100",
+     "60 / 100",
+     "60 / 100"
+    ],
+    [
+     "NOx Sınıfı",
+     "",
+     "6",
+     "6",
+     "6",
+     "6"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-seradens-super-srs-20-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-seradens-super-srs-24-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-seradens-super-srs-28-tam-yogusmali-kombi",
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-seradens-super-srs-36-tam-yogusmali-kombi"
+   ]
+  },
+  "alarko/seradens-super-plus": {
+   "kolonlar": [
+    "SSP 20"
+   ],
+   "satirlar": [
+    [
+     "Tip",
+     "",
+     "Yoğuşmalı Kombi"
+    ],
+    [
+     "Temel Fonksiyon",
+     "",
+     "Isıtma + Sıcak Su"
+    ],
+    [
+     "Isıtma Kapasitesi (kW)",
+     "",
+     "20,18"
+    ],
+    [
+     "Enerji Sınıfı - Isıtma",
+     "",
+     "A"
+    ],
+    [
+     "Enerji Verimliliği - Isıtma (%)",
+     "",
+     "94"
+    ],
+    [
+     "Maksimum Güçte Verim (50-30°C / 80-60°C Isıtma Şartlarında) (%)",
+     "",
+     "97,30 / 88,00"
+    ],
+    [
+     "Kullanım Suyu Debisi (l/dk)",
+     "",
+     "12"
+    ],
+    [
+     "Su Isıtma Beyan Edilen Yük Profili",
+     "",
+     "XL"
+    ],
+    [
+     "Enerji Sınıfı - Su Isıtma",
+     "",
+     "A"
+    ],
+    [
+     "Enerji Verimliliği - Su Isıtma (%)",
+     "",
+     "91"
+    ],
+    [
+     "Gaz-Hava Karışım Sistemi",
+     "",
+     "Premiks, her kapasitede ideal karışım"
+    ],
+    [
+     "Fan",
+     "",
+     "Modülasyonlu"
+    ],
+    [
+     "Ana Eşanjör Malzemesi",
+     "",
+     "Paslanmaz çelik"
+    ],
+    [
+     "Kullanım Suyu Üretimi",
+     "",
+     "Paslanmaz çelik ana eşanjör ek bataryasından sonra paslanmaz çelik plaka eşanjörde"
+    ],
+    [
+     "Sirkülasyon Pompası",
+     "",
+     "Değişken devirli, yüksek enerji sınıfı"
+    ],
+    [
+     "Genleşme Tankı Hacmi (litre)",
+     "",
+     "8"
+    ],
+    [
+     "Genişlik/Yükseklik/Derinlik(mm)",
+     "",
+     "437/640/302"
+    ],
+    [
+     "Ağırlık (Net-kg)",
+     "",
+     "33"
+    ],
+    [
+     "Ses Seviyesi İç Ortam LWA (dB)",
+     "",
+     "39"
+    ],
+    [
+     "Maksimum Elektrik Tüketimi (W)",
+     "",
+     "125"
+    ],
+    [
+     "Standart Yatay Konsantrik Baca Seti Çapı (mm)",
+     "",
+     "60 / 100"
+    ],
+    [
+     "NOx Sınıfı",
+     "",
+     "6"
+    ]
+   ],
+   "kaynaklar": [
+    "https://www.alarko-carrier.com.tr/urun/kombi/alarko-seradens-super-plus-ssp-20-cift-yogusmali-kombi"
+   ]
+  }
+ }
+}

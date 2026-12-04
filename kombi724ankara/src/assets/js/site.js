@@ -756,5 +756,18 @@
     requestAnimationFrame(update);
   })();
 
+  // Model kataloğu (/kombiler/): model adına göre süz
+  (function () {
+    var f = $('[data-model-ara]'); if (!f) return;
+    var input = $('input', f); var bos = $('[data-model-bos]');
+    f.addEventListener('submit', function (e) { e.preventDefault(); });
+    input.addEventListener('input', function () {
+      var q = trNorm(input.value); var n = 0;
+      $$('[data-model]').forEach(function (li) { var ok = !q || trNorm(li.getAttribute('data-model')).indexOf(q) > -1; li.hidden = !ok; if (ok) n++; });
+      $$('.modelgrup').forEach(function (g) { g.hidden = !$$('[data-model]', g).some(function (li) { return !li.hidden; }); });
+      if (bos) bos.hidden = n > 0;
+    });
+  })();
+
   setupConsent();
 })();

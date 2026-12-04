@@ -14,6 +14,7 @@ import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
 import { brandGuides } from '../../content/marka-rehberleri.mjs';
 import { kb, KB_ROOT, CODES_ROOT } from '../../content/bilgi-merkezi.mjs';
 import { mahalleSayisi } from '../content/mahalleler.mjs';
+import { modeller, modelYolu, MODELLER_YOLU } from '../../content/modeller.mjs';
 
 const HUB = { name: 'Kombi Markaları', path: '/markalar/' };
 const codesOf = (slug) => codeBrands.find((b) => b.slug === slug);
@@ -147,6 +148,10 @@ ${independentBox()}
     <ul class="service-rows service-rows--compact">${services.map(
       (s) => html`<li><a class="service-row" href="/hizmetler/${s.slug}/"><span class="service-row__icon">${icon(s.icon)}</span><span><strong>${esc(b.name)} ${s.name.replace(/^Kombi /, 'kombi ').replace(/^Petek/, 'petek')}</strong></span>${icon('chev-r', 'ico')}</a></li>`
     )}</ul>
+    ${modeller.some((m) => m.marka === b.slug) ? html`<h2 id="modeller">${esc(b.name)} kombi modelleri</h2>
+    <p>Model sayfalarında yalnızca o modelin kılavuzundaki hata kodları ve üreticinin teknik özellik tablosu yer alır.</p>
+    <ul class="chips">${modeller.filter((m) => m.marka === b.slug).map((m) => html`<li><a class="chip" href="${modelYolu(m)}">${icon('gear', 'ico ico--sm')}${esc(m.ad)}</a></li>`)}</ul>
+    <p><a class="link-strong" href="${MODELLER_YOLU}#${b.slug}">Tüm kombi modelleri${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
     ${sample.length ? html`<h2>Sık görülen ${esc(b.name)} hata kodları</h2>
     <p>Aşağıdaki kodlar ${esc(codes.sources.map((s) => s.models).join(', '))} için üreticinin belgelerinden derlenmiştir. Aynı kod farklı modellerde farklı anlama gelebilir; tablonun tamamında model kapsamını görebilirsiniz.</p>
     <div class="table-scroll"><table class="codes-mini"><thead><tr><th>Kod</th><th>Anlamı</th></tr></thead><tbody>${sample.map((c) => html`<tr><td><strong>${esc(c.code)}</strong></td><td>${esc(c.meaning)}</td></tr>`)}</tbody></table></div>

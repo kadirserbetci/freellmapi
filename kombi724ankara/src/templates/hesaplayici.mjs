@@ -10,6 +10,8 @@ import { breadcrumbs, ctaTrio, callBtn, faqList, sahneImg } from './components.m
 import { BRANDS } from '../content/markalar.mjs';
 import { brands as codeBrands } from '../../content/hata-kodlari.mjs';
 import { kb } from '../../content/bilgi-merkezi.mjs';
+import { modeller as katalog } from '../../content/modeller.mjs';
+import { modelKodlari } from './modeller.mjs';
 
 export const UCRET_YOLU = '/servis-ucreti-hesapla/';
 export const TASLAK_GOSTER = process.env.TASLAK_FIYAT === '1';
@@ -81,16 +83,23 @@ export const BELIRTILER = [
 const veri = () => {
   const kodlar = {};
   for (const b of codeBrands) {
-    const tablolar = b.tables || [{ codes: b.codes, sources: b.sources }];
+    const tablolar = b.groups ? b.groups.map((g) => ({ ...g, sources: b.sources })) : [{ codes: b.codes, sources: b.sources }];
     kodlar[b.slug] = tablolar.flatMap((t) => {
-      const kapsam = t.title || (t.sources || b.sources || []).map((s) => s.models).filter(Boolean).join(', ');
+      const kapsam = t.title || (t.sources || []).map((s) => s.models).filter(Boolean).join(', ');
       return (t.codes || []).map((c) => [c.code, c.meaning, PARCA_FIYAT[c.part] || '', kapsam]);
     });
   }
+  // Model kataloğundaki modellerin kendi kılavuzlarından gelen kodlar (marka tablosunda olmayanlar)
+  for (const m of katalog) {
+    if (m.kod?.tur !== 'vg2' && m.kod?.tur !== 'vg3') continue;
+    const ad = `${BRANDS.find((b) => b.slug === m.marka).name} ${m.ad}`;
+    (kodlar[m.marka] ||= []).push(...modelKodlari(m).kodlar.map((c) => [c.code, c.meaning, PARCA_FIYAT[c.part] || '', ad]));
+  }
   const modeller = {};
+  for (const m of katalog) (modeller[m.marka] ||= []).push(m.ad);
   for (const b of codeBrands) {
-    const t = b.tables || [{ sources: b.sources }];
-    modeller[b.slug] = [...new Set(t.flatMap((x) => (x.sources || b.sources || []).map((s) => s.models)).filter(Boolean).flatMap((m) => m.split(/\s*\/\s*|\s*;\s*/)))];
+    const adlar = b.sources.map((s) => s.models).filter(Boolean).flatMap((x) => x.split(/\s*;\s*/));
+    modeller[b.slug] = [...new Set([...(modeller[b.slug] || []), ...adlar])];
   }
   return {
     wa: site.whatsapp.number,

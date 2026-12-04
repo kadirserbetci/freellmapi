@@ -1,0 +1,165 @@
+// Kombi model kataloğu: /kombiler/ ve /kombiler/<marka>/<model>/ sayfalarının veri kaynağı.
+//
+// KURALLAR
+// - Model listesi üreticilerin Türkiye sitelerindeki güncel ürün sayfalarından alınmıştır (KAYNAK_TARIHI).
+//   "durum: 'eski'" modeller üreticinin sitesinde artık listelenmeyen, ancak kılavuzu yayında olan cihazlardır.
+// - Teknik özellikler content/model-ozellikleri.json dosyasındadır (üretici tablosu, değiştirilmeden).
+// - Hata kodları yalnızca o modelin kendi kılavuzundan gösterilir. Kodu doğrulanmamış modelde kod uydurulmaz.
+// - Üretici ürün fotoğrafları izinsiz kullanılmaz. Fotoğrafı olmayan model "Fotoğraf bekleniyor" olarak listelenir
+//   (yönetim paneli → görsel envanteri). İşletmenin kendi çektiği fotoğraflar content/gorseller.json ile eşleştirilir.
+// - Ne teknik özelliği ne de doğrulanmış kod tablosu olan model sayfası noindex olur ve site haritasına girmez.
+
+export const KAYNAK_TARIHI = '2026-12-03';
+export const MODELLER_YOLU = '/kombiler/';
+
+// Kod kaynağı türleri:
+//   { tur: 'vg2' | 'vg3', liste: [...], kaynak }      → content/kod-aileleri.mjs sözlüğünden
+//   { tur: 'tablo', marka, grup?, etiket? }           → content/hata-kodlari.mjs içindeki mevcut doğrulanmış tablo
+const VG2_41 = ['F.00', 'F.01', 'F.10', 'F.11', 'F.13', 'F.20', 'F.22', 'F.23', 'F.24', 'F.25', 'F.27', 'F.28', 'F.29', 'F.32', 'F.33', 'F.46', 'F.49', 'F.61', 'F.62', 'F.63', 'F.64', 'F.65', 'F.67', 'F.68', 'F.70', 'F.71', 'F.72', 'F.73', 'F.74', 'F.75', 'F.76', 'F.77', 'F.78', 'F.83', 'F.84', 'F.85', 'F.86', 'F.87', 'F.88', 'F.89', 'F.97'];
+const VG3_ISOMIX = ['F.000', 'F.001', 'F.002', 'F.003', 'F.010', 'F.011', 'F.012', 'F.013', 'F.020', 'F.022', 'F.023', 'F.024', 'F.025', 'F.027', 'F.028', 'F.029', 'F.032', 'F.035', 'F.040', 'F.042', 'F.044', 'F.047', 'F.049', 'F.057', 'F.061', 'F.062', 'F.063', 'F.064', 'F.065', 'F.067', 'F.068', 'F.070', 'F.071', 'F.072', 'F.073', 'F.074', 'F.075', 'F.076', 'F.077', 'F.078', 'F.080', 'F.081', 'F.083', 'F.084', 'F.085', 'F.087', 'F.088', 'F.089', 'F.092', 'F.095', 'F.096', 'F.097', 'F.105', 'F.194', 'F.195', 'F.196', 'F.317', 'F.318', 'F.320', 'F.321', 'F.322', 'F.323', 'F.324', 'F.325', 'F.326', 'F.327', 'F.330', 'F.334', 'F.336', 'F.337', 'F.338', 'F.342', 'F.343', 'F.344', 'F.363', 'F.707', 'F.905'];
+const VG3_IONI = ['F.000', 'F.001', 'F.002', 'F.003', 'F.010', 'F.011', 'F.012', 'F.013', 'F.020', 'F.022', 'F.023', 'F.024', 'F.025', 'F.027', 'F.028', 'F.029', 'F.032', 'F.035', 'F.040', 'F.042', 'F.044', 'F.047', 'F.049', 'F.057', 'F.061', 'F.062', 'F.063', 'F.064', 'F.065', 'F.067', 'F.068', 'F.070', 'F.071', 'F.072', 'F.074', 'F.075', 'F.076', 'F.077', 'F.078', 'F.080', 'F.081', 'F.083', 'F.084', 'F.085', 'F.087', 'F.088', 'F.089', 'F.092', 'F.095', 'F.096', 'F.097', 'F.105', 'F.110', 'F.194', 'F.195', 'F.196', 'F.228', 'F.229', 'F.235', 'F.281', 'F.291', 'F.317', 'F.318', 'F.320', 'F.321', 'F.322', 'F.323', 'F.324', 'F.325', 'F.326', 'F.327', 'F.330', 'F.334', 'F.336', 'F.337', 'F.338', 'F.342', 'F.343', 'F.344', 'F.347', 'F.363', 'F.707', 'F.905'];
+
+const DD = 'https://www.demirdokum.com.tr';
+const PR = 'https://www.protherm.com.tr';
+const VA = 'https://www.vaillant.com.tr/urunler/';
+const BY = 'https://www.baymak.com.tr/urunler/isitma-sistemleri/kombiler/';
+const BO = 'https://www.bosch-homecomfort.com/tr/tr/ocs/residential/';
+const BU = 'https://www.buderus.com/tr/tr/ocs/bireysel-urunler/';
+const VI = 'https://www.viessmann.com.tr/tr/urunlerimiz/gaz-yakitli-kazanlar-ve-kombiler/';
+const AR = 'https://www.ariston.com/tr-tr/%C3%BCr%C3%BCnler/kombiler/yogusmali-duvar-tipi-kombi/';
+const AF = 'https://airfel.com/tr/tr/category/kombi/';
+const AL = 'https://www.alarko-carrier.com.tr/urun/kombi/';
+
+export const modeller = [
+  // ---------------------------------------------------------------- Vaillant
+  { marka: 'vaillant', slug: 'ecotec-intro', ad: 'ecoTEC intro', varyantlar: ['24 kW', '28 kW'], durum: 'uretimde', url: VA + 'ecotec-intro-2/',
+    kilavuzlar: [{ ad: 'Montaj ve bakım kılavuzu', url: 'https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf' }],
+    kod: { tur: 'tablo', marka: 'vaillant' } },
+  { marka: 'vaillant', slug: 'ecotec-pure', ad: 'ecoTEC pure', varyantlar: ['VUW 236/7-2', 'VUW 286/7-2'], durum: 'uretimde', url: VA + 'ecotec-pure-vuw-7/' },
+  { marka: 'vaillant', slug: 'ecotec-pro', ad: 'ecoTEC pro', varyantlar: ['VUW TR 236/5-3', 'VUW TR 286/5-3'], durum: 'uretimde', url: VA + 'ecotec-pro-vuw-tr-5/' },
+  { marka: 'vaillant', slug: 'ecotec-plus', ad: 'ecoTEC plus', varyantlar: ['26 kW', '32 kW', '36 kW', '40 kW'], durum: 'uretimde', url: VA + 'ecotec-plus-vuw-1/' },
+  { marka: 'vaillant', slug: 'ecotec-exclusive', ad: 'ecoTEC exclusive', varyantlar: ['36 kW'], durum: 'uretimde', url: VA + 'ecotec-exclusive-vuw-1/' },
+
+  // ---------------------------------------------------------------- DemirDöküm
+  { marka: 'demirdokum', slug: 'isomix', ad: 'isomiX', varyantlar: ['30 kW ısıtma / 35 kW sıcak su'], durum: 'uretimde', url: DD + '/urunler/demirdokum-isomix-duvar-tipi-yogusmal-kombi-34880.html',
+    not: 'Dahili boylerli (depolu) yoğuşmalı kombi.',
+    kilavuzlar: [
+      { ad: 'Montaj ve bakım kılavuzu', url: DD + '/downloads/products-1/isomix-mklz-0020294190-05-2557201.pdf' },
+      { ad: 'Kullanma kılavuzu', url: DD + '/downloads/products-1/isomix-kklz-0020294213-03-2557202.pdf' },
+    ],
+    kod: { tur: 'vg3', liste: VG3_ISOMIX, kaynak: { ad: 'DemirDöküm isomiX montaj ve bakım kılavuzu (0020294190_05), “Arıza kodları”', url: DD + '/downloads/products-1/isomix-mklz-0020294190-05-2557201.pdf' } } },
+  { marka: 'demirdokum', slug: 'nitromix-ioni', ad: 'nitromiX ioni', varyantlar: ['P24/26-CS/1', 'P28/36-CS/1', 'P34/36-CS/1'], durum: 'uretimde', url: DD + '/urunler/demirdokum-nitromix-ioni-duvar-tipi-yogusmal-kombi-46533.html',
+    kilavuzlar: [
+      { ad: 'Montaj ve bakım kılavuzu', url: DD + '/downloads/montaj-ve-bakm-klavuzu-2951232.pdf' },
+      { ad: 'Kullanma kılavuzu', url: DD + '/downloads/kullanma-klavuzu-2951233.pdf' },
+    ],
+    kod: { tur: 'vg3', liste: VG3_IONI, kaynak: { ad: 'DemirDöküm nitromiX ioni montaj ve bakım kılavuzu (8000012397_02), “Arıza kodları”', url: DD + '/downloads/montaj-ve-bakm-klavuzu-2951232.pdf' } } },
+  { marka: 'demirdokum', slug: 'nitromix', ad: 'nitromiX', aile: 'Nitromix P', varyantlar: ['24', '28', '35'], durum: 'uretimde', url: DD + '/urunler/demirdokum-nitromix-duvar-tipi-hermetik-yogusmal-kombi-13952.html',
+    kilavuzlar: [
+      { ad: 'Montaj kılavuzu', url: DD + '/downloads/products-1/nitromix-mk-0020309469-02-2557204.pdf' },
+      { ad: 'Kullanma kılavuzu', url: DD + '/downloads/nitromix-kk-0020309468-01-2557203.pdf' },
+    ],
+    kod: { tur: 'tablo', marka: 'demirdokum', etiket: '(Nitromix P)' } },
+  { marka: 'demirdokum', slug: 'vintomix', ad: 'vintomiX', varyantlar: ['P 24', 'P 28'], durum: 'uretimde', url: DD + '/urunler/yeni-vintomix-yogusmal-kombi-35456.html',
+    kilavuzlar: [
+      { ad: 'Montaj ve bakım kılavuzu', url: DD + '/downloads/vintomix-montaj-ve-bakm-klavuzu-3072080.pdf' },
+      { ad: 'Kullanma kılavuzu', url: DD + '/downloads/vintomix-kullanma-klavuzu-3072079.pdf' },
+    ],
+    kod: { tur: 'vg2', liste: VG2_41, kaynak: { ad: 'DemirDöküm vintomiX montaj ve bakım kılavuzu, Ek C “Arıza kodları”', url: DD + '/downloads/vintomix-montaj-ve-bakm-klavuzu-3072080.pdf' } } },
+  { marka: 'demirdokum', slug: 'ademix', ad: 'ademiX', varyantlar: ['P 24', 'P 28'], durum: 'uretimde', url: DD + '/urunler/yeni-ademix-yogusmal-kombi-35520.html',
+    kilavuzlar: [
+      { ad: 'Montaj ve bakım kılavuzu', url: DD + '/downloads/ademix-montaj-ve-bakm-klavuzu-3072083.pdf' },
+      { ad: 'Kullanma kılavuzu', url: DD + '/downloads/ademix-kullanm-klavuzu-3072082.pdf' },
+    ],
+    kod: { tur: 'vg2', liste: VG2_41, kaynak: { ad: 'DemirDöküm ademiX montaj ve bakım kılavuzu, Ek C “Arıza kodları”', url: DD + '/downloads/ademix-montaj-ve-bakm-klavuzu-3072083.pdf' } } },
+
+  // ---------------------------------------------------------------- Protherm
+  { marka: 'protherm', slug: 'lynx-condens', ad: 'Lynx Condens', varyantlar: ['24 kW', '28 kW'], durum: 'uretimde', url: PR + '/yogusmali-kombiler/lynx-condens',
+    kilavuzlar: [
+      { ad: 'Montaj ve bakım kılavuzu', url: PR + '/_temp/9f5d42a3-1164-4218-9071-c17074493302.pdf' },
+      { ad: 'Kullanım kılavuzu', url: PR + '/_temp/7ba8cc34-c05a-44d9-90c1-607f1a2c579d.pdf' },
+    ],
+    kod: { tur: 'tablo', marka: 'protherm' } },
+  { marka: 'protherm', slug: 'puma-condens', ad: 'Puma Condens', varyantlar: ['24/24', '28/28'], durum: 'uretimde', url: PR + '/yogusmali-kombiler/protherm-puma-condens',
+    kilavuzlar: [
+      { ad: 'Montaj ve bakım kılavuzu', url: PR + '/_temp/protherm-puma-condens-montaj-bakim-kilavuzu.pdf' },
+      { ad: 'Kullanma kılavuzu', url: PR + '/_temp/protherm-puma-condens-kullanma-kilavuzu.pdf' },
+    ],
+    kod: { tur: 'vg2', liste: VG2_41, kaynak: { ad: 'Protherm Puma Condens montaj ve bakım kılavuzu, “Arıza kodları”', url: PR + '/_temp/protherm-puma-condens-montaj-bakim-kilavuzu.pdf' } } },
+  { marka: 'protherm', slug: 'gepard-condens', ad: 'Gepard Condens', varyantlar: [], durum: 'uretimde', url: PR + '/yogusmali-kombiler/gepard-condens' },
+
+  // ---------------------------------------------------------------- Baymak
+  { marka: 'baymak', slug: 'duotec', ad: 'Duotec', varyantlar: ['24', '28', '33', '42', '45'], durum: 'uretimde', url: BY + 'baymak-duotec-tam-yogusmali-kombi',
+    not: 'Üreticinin ürün sayfasındaki teknik tablo 33, 42 ve 45 kW sürümlerini gösterir; kılavuz 24 ve 28 kW sürümlerini de kapsar.',
+    kilavuzlar: [{ ad: 'Montaj ve kullanma kılavuzu (24-28-33-42-45)', url: 'https://www.baymak.com.tr/media/2904/300032122-kullanma-kilavuzu-baymak-duotec-24-28-33-42-45_r2.pdf' }],
+    kod: { tur: 'tablo', marka: 'baymak', grup: 'Duotec 24 / 28 / 33 / 42 / 45' } },
+  { marka: 'baymak', slug: 'duotec-compact', ad: 'Duotec Compact', varyantlar: ['24', '30'], durum: 'uretimde', url: BY + 'baymak-duotec-compact-tam-yogusmali-kombi' },
+  { marka: 'baymak', slug: 'duotec-plus', ad: 'Duotec Plus', varyantlar: ['24', '30', '35', '40'], durum: 'uretimde', url: BY + 'baymak-duotec-plus-kombi' },
+  { marka: 'baymak', slug: 'lunatec', ad: 'Lunatec', varyantlar: ['24', '30', '35'], durum: 'uretimde', url: BY + 'baymak-lunatec-tam-yogusmali-kombi' },
+  { marka: 'baymak', slug: 'duotec-dhw', ad: 'Duotec 42 DHW', varyantlar: ['42'], durum: 'uretimde', url: BY + 'baymak-duotec-dhw-tam-yogusmali-kombi' },
+  { marka: 'baymak', slug: 'luna-avant-24-fx', ad: 'Luna Avant 24 FX', varyantlar: ['24'], durum: 'eski', url: 'https://www.baymak.com.tr/media/4057/baymak-luna-avant-24-fx-yogusmali-kombi-kullanma-kilavuzu.pdf',
+    kilavuzlar: [{ ad: 'Kullanma kılavuzu', url: 'https://www.baymak.com.tr/media/4057/baymak-luna-avant-24-fx-yogusmali-kombi-kullanma-kilavuzu.pdf' }],
+    kod: { tur: 'tablo', marka: 'baymak', grup: 'Luna Avant 24 FX' } },
+
+  // ---------------------------------------------------------------- Bosch
+  { marka: 'bosch', slug: 'condens-1200-w', ad: 'Condens 1200 W', varyantlar: ['20 kW', '24 kW', '28 kW', '32 kW'], durum: 'uretimde', url: BO + 'condens-1200-w-19601186-p/' },
+  { marka: 'bosch', slug: 'condens-2200i-w', ad: 'Condens 2200i W', varyantlar: [], durum: 'uretimde', url: BO + 'condens-2200i-w-20526808-p/' },
+  { marka: 'bosch', slug: 'condens-5700i-w', ad: 'Condens 5700i W', varyantlar: [], durum: 'uretimde', url: BO + 'condens-5700i-w-20234716-p/' },
+
+  // ---------------------------------------------------------------- Buderus
+  { marka: 'buderus', slug: 'logamax-plus-gb022i2', ad: 'Logamax plus GB022i.2', varyantlar: [], durum: 'uretimde', url: BU + 'logamax-plus-gb022i2-993617-p/' },
+  { marka: 'buderus', slug: 'logamax-plus-gb062', ad: 'Logamax plus GB062', varyantlar: [], durum: 'uretimde', url: BU + 'logamax-plus-gb062-735154-p/',
+    not: 'Hata kodu tablosu GB062-24 KD H V2 sürümünün kılavuzundandır.',
+    kilavuzlar: [{ ad: 'GB062-24 KD H V2 montaj ve bakım kılavuzu', url: 'https://www.buderus.com/ocsmedia/optimized/full/o346720v52_6720864811.pdf' }],
+    kod: { tur: 'tablo', marka: 'buderus' } },
+  { marka: 'buderus', slug: 'logamax-plus-gb122i2', ad: 'Logamax plus GB122i.2', varyantlar: [], durum: 'uretimde', url: BU + 'logamax-plus-gb122i2-20532584-p/' },
+  { marka: 'buderus', slug: 'logamax-plus-gb172i', ad: 'Logamax plus GB172i', varyantlar: [], durum: 'uretimde', url: BU + 'logamax-plus-gb172i-735157-p/' },
+  { marka: 'buderus', slug: 'logamax-plus-gb172i2', ad: 'Logamax plus GB172i.2', varyantlar: [], durum: 'uretimde', url: BU + 'logamax-plus-gb172i2-20176696-p/' },
+  { marka: 'buderus', slug: 'logamax-plus-gb182i2', ad: 'Logamax plus GB182i.2', varyantlar: [], durum: 'uretimde', url: BU + 'logamax-plus-gb182i2-20234976-p/', not: 'Wi-Fi bağlantılı sürümü de üreticinin sitesinde ayrıca listelenir.' },
+
+  // ---------------------------------------------------------------- ECA
+  { marka: 'eca', slug: 'confeo-premix', ad: 'Confeo Premix', varyantlar: ['14', '20', '24', '28', '30', '35 kW'], durum: 'uretimde', url: 'https://eca.com.tr/isitma-sogutma/kombiler/yogusmali/confeo-premix',
+    kilavuzlar: [{ ad: 'Kullanım kılavuzu', url: 'https://eca.com.tr/uploads/documents//bac/0bb94501-0b67-4fc8-bda7-b43e754ca37c.pdf' }],
+    kod: { tur: 'tablo', marka: 'eca' } },
+  { marka: 'eca', slug: 'proteus-premix', ad: 'Proteus Premix', varyantlar: [], durum: 'uretimde', url: 'https://eca.com.tr/isitma-sogutma/kombiler/yogusmali/proteus-premix' },
+  { marka: 'eca', slug: 'citius-premix', ad: 'Citius Premix', varyantlar: [], durum: 'uretimde', url: 'https://eca.com.tr/isitma-sogutma/kombiler/yogusmali/citius-premix' },
+
+  // ---------------------------------------------------------------- Viessmann
+  { marka: 'viessmann', slug: 'vitodens-100-w', ad: 'Vitodens 100-W / 111-W', varyantlar: [], durum: 'uretimde', url: VI + 'vitodens-100-w-vitodens-111-w.html' },
+  { marka: 'viessmann', slug: 'vitodens-111-f', ad: 'Vitodens 111-F', varyantlar: [], durum: 'uretimde', url: VI + 'vitodens-111-f.html', not: 'Sıcak kullanım suyu depolu, yere duran kombi.' },
+  { marka: 'viessmann', slug: 'vitodens-trend', ad: 'Vitodens Trend', varyantlar: ['19 kW', '25 kW'], durum: 'uretimde', url: VI + 'vitodens-trend.html' },
+  { marka: 'viessmann', slug: 'vitodens-connect', ad: 'Vitodens Connect', varyantlar: [], durum: 'uretimde', url: VI + 'vitodens-connect.html' },
+  { marka: 'viessmann', slug: 'vitodens-classic', ad: 'Vitodens Classic', varyantlar: [], durum: 'uretimde', url: VI + 'vitodens-classic.html' },
+  { marka: 'viessmann', slug: 'vitodens-200-w', ad: 'Vitodens 200-W', varyantlar: [], durum: 'uretimde', url: VI + 'vitodens-200w.html',
+    not: 'Hata kodu tablosu Viessmann Türkiye’nin Vitotronic kontrol üniteli Vitodens 200-W ve 300-W sayfasındandır.',
+    kod: { tur: 'tablo', marka: 'viessmann' } },
+
+  // ---------------------------------------------------------------- Ariston
+  { marka: 'ariston', slug: 'clas-one', ad: 'Clas One', varyantlar: [], durum: 'uretimde', url: AR + 'clas-one/' },
+  { marka: 'ariston', slug: 'genus-one', ad: 'Genus One', varyantlar: [], durum: 'uretimde', url: AR + 'genus-one/' },
+  { marka: 'ariston', slug: 'cares-s', ad: 'Cares S', varyantlar: [], durum: 'uretimde', url: AR + 'cares-s/' },
+
+  // ---------------------------------------------------------------- Ferroli
+  { marka: 'ferroli', slug: 'bluehelix-tech', ad: 'Bluehelix Tech', varyantlar: [], durum: 'uretimde', url: 'https://www.ferroli.com.tr/bluehelix-tech-69902' },
+  { marka: 'ferroli', slug: 'bluehelix-trio', ad: 'Bluehelix Trio', varyantlar: [], durum: 'uretimde', url: 'https://www.ferroli.com.tr/bluehelix-trio-d729b5' },
+  { marka: 'ferroli', slug: 'bluehelix-prima-24-c', ad: 'BlueHelix Prima 24 C', varyantlar: ['24 kW'], durum: 'eski', url: 'https://media.ferroli.com/media/1583493420.pdf',
+    kilavuzlar: [{ ad: 'Kullanım, montaj ve bakım kılavuzu (İngilizce)', url: 'https://media.ferroli.com/media/1583493420.pdf' }],
+    kod: { tur: 'tablo', marka: 'ferroli' } },
+
+  // ---------------------------------------------------------------- Airfel
+  { marka: 'airfel', slug: 'maestro-optimum-premix', ad: 'Maestro Optimum Premix', varyantlar: ['20 kW', '24 kW'], durum: 'uretimde', url: AF + 'maestro-optimum' },
+  { marka: 'airfel', slug: 'maestro-power-premix', ad: 'Maestro Power Premix', varyantlar: ['23 kW', '26 kW', '30 kW', '36 kW'], durum: 'uretimde', url: AF + 'maestro-power-premix',
+    kilavuzlar: [{ ad: 'Kullanım kılavuzu', url: 'https://airfel.com/uploads/files/Maestro-power-kullanim_k%C4%B1lavuzu.pdf' }],
+    kod: { tur: 'tablo', marka: 'airfel' } },
+  { marka: 'airfel', slug: 'maestro-smart-premix', ad: 'Maestro Smart Premix', varyantlar: ['24 kW', '28 kW'], durum: 'uretimde', url: AF + 'maestro-smart-premix' },
+
+  // ---------------------------------------------------------------- Alarko
+  { marka: 'alarko', slug: 'smart-fit', ad: 'Smart Fit', varyantlar: ['25', '30', '35'], durum: 'uretimde', url: AL + 'alarko-smart-fit--25-premiks-tam-yogusmali-kombi',
+    kilavuzlar: [{ ad: 'Montaj ve kullanma kılavuzu (İngilizce)', url: 'https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/kullanim-kilavuzu/en-kullanim-kilavuzu/SmartFit-Kombi-KK-2024-en.pdf' }],
+    kod: { tur: 'tablo', marka: 'alarko' } },
+  { marka: 'alarko', slug: 'super-fit', ad: 'Super Fit SUF', varyantlar: ['24', '28', '35'], durum: 'uretimde', url: AL + 'alarko-super-fit-suf-24-premiks-tam-yogusmali-kombi' },
+  { marka: 'alarko', slug: 'seradens-super', ad: 'Seradens Super SRS', varyantlar: ['20', '24', '28', '36'], durum: 'uretimde', url: AL + 'alarko-seradens-super-srs-24-tam-yogusmali-kombi' },
+  { marka: 'alarko', slug: 'seradens-super-plus', ad: 'Seradens Super Plus SSP', varyantlar: ['20'], durum: 'uretimde', url: AL + 'alarko-seradens-super-plus-ssp-20-cift-yogusmali-kombi', not: 'Üretici bu modeli “çift yoğuşmalı” olarak tanımlar.' },
+];
+
+export const modelYolu = (m) => `${MODELLER_YOLU}${m.marka}/${m.slug}/`;

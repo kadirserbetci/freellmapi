@@ -23,6 +23,8 @@ import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
 import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
+import { modelPage, modelHubPage, modelIndeksli } from './templates/modeller.mjs';
+import { modeller, modelYolu, MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
@@ -211,6 +213,9 @@ add('/hakkimizda/', P.aboutPage(), { priority: 0.5, changefreq: 'yearly' });
 add('/iletisim/', P.contactPage(), { priority: 0.7, changefreq: 'yearly' });
 add('/servis-kaydi/', P.formPage(), { priority: 0.8, changefreq: 'yearly' });
 add(UCRET_YOLU, ucretPage(), { priority: 0.9, changefreq: 'weekly' });
+add(MODELLER_YOLU, modelHubPage(), { priority: 0.8, changefreq: 'weekly' });
+// Teknik tablosu ya da doğrulanmış kod tablosu olmayan model sayfaları noindex ve site haritası dışı
+for (const m of modeller) add(modelYolu(m), modelPage(m), { priority: 0.7, sitemap: modelIndeksli(m) });
 add('/sss/', P.faqPage(), { priority: 0.6 });
 add('/gorsel-kaynaklari/', P.creditsPage(), { priority: 0.2, changefreq: 'yearly' });
 for (const slug of Object.keys(legalPages)) add(`/${slug}/`, P.legalPage(slug), { priority: 0.2, changefreq: 'yearly' });

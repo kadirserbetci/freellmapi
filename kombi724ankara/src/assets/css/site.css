@@ -2096,3 +2096,52 @@ body:has(.final-cta) .footer__cta { display: none; }
 .ucret-etken__liste .ico { color: var(--ok); flex: none; margin-top: 3px; }
 .wrap--narrow { max-width: 880px; }
 .hero__ucret { margin: 14px 0 0; }
+
+/* ---------------------------------------------------------------- Kombi model kataloğu (/kombiler/) */
+.callout--bilgi { background: var(--cold-soft); border: 1px solid #c4d6ec; color: var(--text); }
+.callout--bilgi p { display: block; }
+.callout--bilgi p + p { margin-top: 8px; }
+.modelcard { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px -28px rgba(11, 37, 69, .45); }
+.modelfoto { position: relative; margin: 0; }
+.modelfoto__img img, img.modelfoto__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.modelfoto figcaption { padding: 10px 14px; font-size: var(--fs-xs); color: var(--muted); border-bottom: 1px solid var(--line); line-height: 1.45; }
+.modelfoto__bekle { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 2px 10px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+.modelcard__facts { list-style: none; margin: 0; padding: 6px 14px 12px; }
+.modelcard__facts li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: var(--fs-small); }
+.modelcard__facts li:last-child { border-bottom: 0; }
+.modelcard__facts span { color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; }
+.modelcard__facts strong { color: var(--navy); }
+.modelcard__facts .brandlogo { height: 26px; width: auto; }
+.modelozet { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 18px 0 8px; padding: 0; }
+.modelozet li { padding: 12px 14px; border-radius: 12px; background: var(--porcelain); border-left: 4px solid var(--ember); }
+.modelozet span { display: block; font-size: var(--fs-xs); color: var(--muted); }
+.modelozet strong { display: block; margin-top: 2px; color: var(--navy); font-size: 1rem; }
+.spec { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.spec caption { caption-side: bottom; padding-top: 8px; text-align: left; font-size: var(--fs-xs); color: var(--muted); }
+.spec th, .spec td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.spec thead th { background: var(--navy); color: #fff; font-size: var(--fs-xs); letter-spacing: .04em; white-space: nowrap; }
+.spec tbody th { font-weight: 600; color: var(--text); min-width: 210px; }
+.spec tbody th small { font-weight: 400; color: var(--muted); }
+.spec tbody tr:nth-child(even):not(.spec__grup) { background: var(--porcelain); }
+.spec__grup th { background: var(--ember-soft); color: var(--ember-strong); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .08em; }
+.spec td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.modelnav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 28px; padding: 12px 16px; border-radius: 14px; background: var(--porcelain); font-weight: 600; font-size: var(--fs-small); }
+.modelnav a { color: var(--navy); text-decoration: none; }
+.modelnav a:hover { color: var(--ember-strong); text-decoration: underline; }
+.modelgrup { margin: 0 0 40px; scroll-margin-top: 90px; }
+.modelgrup h2 { display: flex; align-items: center; gap: 14px; font-size: var(--fs-h3); }
+.modelgrup__logo { display: inline-flex; align-items: center; justify-content: center; width: 92px; height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.modelgrup__logo .brandlogo { max-height: 30px; width: auto; }
+.modelgrid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; padding: 0; }
+.modeltile { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--navy); text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.modeltile:hover { border-color: var(--ember); transform: translateY(-2px); box-shadow: 0 12px 26px -18px rgba(224, 52, 0, .55); }
+.modeltile strong { font-size: 1.08rem; }
+.modeltile__alt { font-size: var(--fs-xs); color: var(--muted); }
+.modeltile__rozetler { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.rozet { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--mist); color: var(--navy); font-size: .74rem; font-weight: 700; }
+.rozet--kod { background: var(--ember); color: #fff; }
+.rozet--soluk { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .modeltile { transition: none; } .modeltile:hover { transform: none; } }
+.modelkod h2 { margin-top: 0; }
+.modelkod .codes-wrap { background: #fff; border-radius: 14px; }
+.modelkod .note--kaynak, .modelkod .callout { max-width: 880px; }
