@@ -15,6 +15,7 @@ import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
 import { brandLogoMarquee, brandLogoRow, factsBand } from './markalar.mjs';
 import { BRANDS } from '../content/markalar.mjs';
+import { HIZMETLER, UCRET_YOLU, ADIMLAR } from './hesaplayici.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -218,14 +219,20 @@ ${section({
       <p class="eyebrow">Ücret şeffaflığı</p>
       <h2 id="ucret-baslik">Kombi bakımı ne kadar?</h2>
       <p class="price__lead">${icon('shield', 'ico')}<span><strong>Ücret cihaz görüldükten sonra, işlemden önce bildirilir.</strong> Onayınız olmadan işlem yapılmaz, parça değiştirilmez.</span></p>
-      <p class="muted">Telefonda tek bir rakam söylemek yerine kombinizi görüp ne yapılması gerektiğini açıklıyoruz. Ücreti belirleyen başlıca etkenler:</p>
+      <p class="muted">Hesaplayıcı yaklaşık bir aralık gösterir. Kesin ücreti belirleyen başlıca etkenler:</p>
+      <ul class="price__factors">${PRICE_FACTORS.map(([t, d]) => html`<li>${icon('check', 'ico')}<span><strong>${t}.</strong> ${d}</span></li>`)}</ul>
       <div class="cta-row">
-        <a class="btn btn--ember" href="/servis-ucreti-hesapla/" data-track="ucret_click" data-loc="ucret">${icon('gauge')}<span>ÜCRETİNİ HESAPLA</span></a>
         <a class="btn btn--wa-outline" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>WhatsApp’tan sor</span></a>
         <a class="btn btn--outline" href="/blog/kombi-bakim-ucretini-etkileyen-faktorler/">${icon('book')}<span>Ücreti etkileyen faktörler</span></a>
       </div>
     </div>
-    <ol class="price__factors">${PRICE_FACTORS.map(([t, d], i) => html`<li><span class="price__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`)}</ol>
+    <div class="ucret price__calc" aria-labelledby="ucret-adim1">
+      <ol class="ucret__ilerleme" aria-hidden="true">${ADIMLAR.map((a, i) => html`<li${i === 0 ? ' class="is-aktif"' : ''}><span>${i + 1}</span>${a}</li>`)}</ol>
+      <div class="ucret__cubuk price__cubuk" aria-hidden="true"><span></span></div>
+      <h3 class="ucret__baslik" id="ucret-adim1"><span class="ucret__no">1</span>Hangi hizmete ihtiyacınız var?</h3>
+      <ul class="ucret__secenekler price__secim">${HIZMETLER.map((h) => html`<li><a class="ucret__kart" href="${UCRET_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="ucret-${h.id}"><span class="ucret__kart-ic"><span class="ucret__ikon">${icon(h.ikon, 'ico')}</span><span class="ucret__kart-metin"><strong>${h.ad}</strong><small>${h.alt}</small></span></span></a></li>`)}</ul>
+      <p class="price__calc-not">${icon('clock', 'ico ico--sm')}Seçiminizle hesaplayıcı açılır; kombi markası, durum ve ilçe sorulur. Yaklaşık 1 dakika sürer.</p>
+    </div>
   </div>
 </section>
 

@@ -127,7 +127,7 @@ const cip = (name, items, type = 'radio') => html`<div class="ucret__cipler">${i
   ([v, t]) => html`<label class="ucret__cip"><input type="${type}" name="${name}" value="${v}"><span>${t}</span></label>`
 )}</div>`;
 
-const ADIMLAR = ['Hizmet', 'Cihaz', 'Durum', 'Bölge', 'Sonuç'];
+export const ADIMLAR = ['Hizmet', 'Cihaz', 'Durum', 'Bölge', 'Sonuç'];
 
 function sihirbaz() {
   return html`<form class="ucret" id="ucret-sihirbazi" data-ucret novalidate aria-label="Servis ücreti hesaplayıcı">
@@ -263,7 +263,7 @@ export function ucretPage() {
   const crumbs = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Servis Ücreti Hesaplayıcı', path: UCRET_YOLU }];
   const body = html`<section class="phero phero--light phero--compact ucret-hero">
   <div class="wrap">${breadcrumbs(crumbs)}
-    <p class="eyebrow">Şeffaf ücret · 4 adımda</p>
+    <p class="eyebrow">Şeffaf ücret · 4 soruda</p>
     <h1>Kombi Servis Ücreti Hesaplayıcı</h1>
     <p class="phero__lead">Hizmeti, kombinizi ve ilçenizi seçin; yaklaşık ücret aralığını hemen görün. <strong>Kesin ücret cihaz görüldükten sonra, işlemden önce bildirilir.</strong></p>
     ${taslakVar ? html`<p class="callout callout--taslak">${icon('alert', 'ico')}<span><strong>Önizleme:</strong> “TASLAK” işaretli tutarlar 2026 piyasa araştırmasına dayanır ve işletme onayı bekler. Canlı sitede yalnızca işletmenin onayladığı tutarlar gösterilir.</span></p>` : ''}

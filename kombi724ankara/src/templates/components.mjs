@@ -112,7 +112,7 @@ export const header = (current = '') => {
   <nav class="nav" id="site-nav" aria-label="Ana menü" data-nav>
     <div class="wrap nav__inner">
       <ul class="nav__list">
-        <li class="nav__item"><a href="/"${current === '/' ? ' aria-current="page"' : ''}>Ana Sayfa</a></li>
+        <li class="nav__item nav__item--home"><a href="/"${current === '/' ? ' aria-current="page"' : ''}>Ana Sayfa</a></li>
         <li class="nav__item nav__item--sub">
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-hizmet" data-sub-toggle${svcCur ? ' data-current' : ''}>Kombi Servisi${icon('chev-d', 'ico ico--sm')}</button>
           <div class="mega" id="mega-hizmet" data-sub>
@@ -138,8 +138,9 @@ export const header = (current = '') => {
           </div>
         </li>
         ${direct.map(([href, text]) => html`<li class="nav__item"><a href="${href}"${isCur(href)}>${text}</a></li>`)}
+        <li class="nav__item nav__item--ucret"><a href="/servis-ucreti-hesapla/"${isCur('/servis-ucreti-hesapla/')} data-track="ucret_click" data-loc="menu">${icon('gauge', 'ico ico--sm')}Ücret Hesapla</a></li>
         <li class="nav__item nav__item--sub">
-          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bilgi" data-sub-toggle${kbCur ? ' data-current' : ''}>Teknik Bilgi Merkezi${icon('chev-d', 'ico ico--sm')}</button>
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bilgi" data-sub-toggle${kbCur ? ' data-current' : ''}>Bilgi Merkezi${icon('chev-d', 'ico ico--sm')}</button>
           <div class="mega mega--kb" id="mega-bilgi" data-sub>
             <div class="mega__inner">
               <div class="mega__col mega__col--wide">
