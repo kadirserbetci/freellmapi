@@ -9,6 +9,8 @@
 /hizmetler/kombi-servisi/* /hizmetler/  301
 /hizmetler/kombi-ariza-tamiri/* /hizmetler/kombi-tamirati/  301
 /hizmetler/ariza-tespiti/* /hizmetler/kombi-ariza-tespiti/  301
+/servis-ucreti-hesapla /fiyat-teklifi/  301
+/servis-ucreti-hesapla/* /fiyat-teklifi/  301
 /hizmetler/kombi-teknik-kontrol/* /hizmetler/kombi-ariza-tespiti/  301
 /hizmetler/kalorifer-tesisati/* /hizmetler/petek-temizligi/  301
 /hizmetler/parca-degisimi/* /hizmetler/kombi-tamirati/  301

@@ -110,7 +110,7 @@ export function modelPage(m) {
     ...(basincKod ? [{ q: `${ad} su basıncıyla ilgili hangi kodu verir?`, a: `Bu modelde ${basincKod.code} kodu “${basincKod.meaning}” durumunu gösterir. ${NOT.b}` }] : []),
     ...(m.varyantlar.length ? [{ q: `${ad} hangi kapasitelerde üretilir?`, a: `Üreticinin yayımladığı bilgilere göre ${ad} ${m.varyantlar.join(', ')} sürümleriyle sunulur. Cihazınızın tam modeli kombinin üzerindeki bilgi etiketinde yazar.` }] : []),
     { q: `${ad} kombim garantideyse ne yapmalıyım?`, a: 'Garanti süresi devam eden cihazlarda işlemleri üreticinin yetkili servisine yaptırmanızı öneririz; garanti şartlarınızı kontrol edin. Garantisi bitmiş cihazlarda bakım, arıza tespiti ve onarım için bize ulaşabilirsiniz.' },
-    { q: `${ad} servis ücreti ne kadar?`, a: 'Ücret yapılacak işleme, parça ihtiyacına ve adresinizin merkeze uzaklığına göre değişir. Ücret hesaplayıcıdan yaklaşık aralığı görebilirsiniz; kesin ücret cihaz görüldükten sonra, işlemden önce bildirilir.' },
+    { q: `${ad} servis ücreti ne kadar?`, a: 'Ücret yapılacak işleme, parça ihtiyacına ve adresinizin merkeze uzaklığına göre değişir. Fiyat teklifi formundan hazır bir WhatsApp mesajıyla teklif isteyebilirsiniz; kesin ücret cihaz görüldükten sonra, işlemden önce bildirilir.' },
   ];
 
   const kodTablo = kodlar.length ? html`<h2 id="hata-kodlari">${esc(ad)} hata kodları (${kodlar.length})</h2>
@@ -130,7 +130,7 @@ export function modelPage(m) {
     crumbs,
     h1: `${brandNameHtml(b)} ${esc(m.ad)} kombi servisi${kodlar.length ? ' ve arıza kodları' : ''}`,
     lead: `Ankara’da ${esc(ad)} kombilerin bakımı, arıza tespiti, onarımı ve revizyonu için profesyonel teknik servis. ${kodlar.length ? `Bu sayfada modelin kılavuzundaki ${kodlar.length} hata kodunu, ` : 'Bu sayfada '}${oz ? 'üreticinin teknik özellik tablosunu ' : ''}ve servis seçeneklerini bulabilirsiniz.`,
-    ctas: html`${ctaTrio({ loc: 'model-hero', waMsg, formHref })}<p class="hero__ucret"><a class="link-strong" href="${ucretHref}">${icon('gauge', 'ico ico--sm')}${esc(m.ad)} için yaklaşık ücreti hesaplayın${icon('chev-r', 'ico ico--sm')}</a></p>`,
+    ctas: html`${ctaTrio({ loc: 'model-hero', waMsg, formHref })}<p class="hero__ucret"><a class="link-strong" href="${ucretHref}">${icon('tag', 'ico ico--sm')}${esc(m.ad)} için fiyat teklifi alın${icon('chev-r', 'ico ico--sm')}</a></p>`,
     media: html`<div class="modelcard">
       ${fotoKart(m, { eager: true })}
       <ul class="modelcard__facts">
@@ -168,7 +168,7 @@ ${independentBox()}
       ['/hizmetler/kombi-revizyonu/', 'cycle', `${m.ad} revizyonu`],
       ['/hizmetler/petek-temizligi/', 'radiator', 'Petek (kalorifer tesisatı) temizliği'],
     ].map(([h, i, t]) => html`<li><a class="service-row" href="${h}"><span class="service-row__icon">${icon(i)}</span><span><strong>${esc(t)}</strong></span>${icon('chev-r', 'ico')}</a></li>`)}</ul>
-    <p><a class="btn btn--navy btn--wrap" href="${ucretHref}">${icon('gauge', 'ico ico--sm')}<span>Ücret hesapla</span></a></p>
+    <p><a class="btn btn--navy btn--wrap" href="${ucretHref}">${icon('tag', 'ico ico--sm')}<span>Fiyat teklifi al</span></a></p>
     ${m.kilavuzlar?.length ? html`<h2>Kılavuzlar ve üretici bağlantıları</h2>
     <ul class="dotlist">${m.kilavuzlar.map((k) => html`<li><a href="${k.url}" rel="noopener nofollow" target="_blank">${esc(ad)} — ${esc(k.ad)}</a> (PDF, üretici)</li>`)}<li><a href="${m.url}" rel="noopener nofollow" target="_blank">Üreticinin ${esc(m.ad)} sayfası</a></li></ul>` : html`<p><a href="${m.url}" rel="noopener nofollow" target="_blank">Üreticinin ${esc(m.ad)} sayfası</a></p>`}
     <h2>Servis öncesi yapabilecekleriniz</h2>

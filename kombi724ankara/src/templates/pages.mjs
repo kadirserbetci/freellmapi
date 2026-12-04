@@ -39,7 +39,7 @@ import {
 } from './components.mjs';
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
-// Hizmet sayfasından ücret hesaplayıcıya: hizmet önceden seçili gelir
+// Hizmet sayfasından fiyat teklifi formuna: hizmet önceden seçili gelir
 const UCRET_HIZMET = { 'kombi-bakimi': 'bakim', 'kombi-tamirati': 'tamir', 'kombi-ariza-tespiti': 'tespit', 'kombi-revizyonu': 'revizyon', 'kombi-anakart-tamiri': 'anakart-tamiri', 'petek-temizligi': 'petek' };
 
 export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'light' }) => html`<section class="phero phero--${tone}">
@@ -84,7 +84,7 @@ const PRICE_FACTORS = [
   ['Cihazın durumu', 'Uzun süre bakım görmemiş, kireçlenmiş ya da kurumlanmış cihazda temizlik daha uzun sürer.'],
   ['Parça ihtiyacı', 'Değişmesi gereken parça varsa gerekçesi ve ücreti önceden söylenir; onayınız alınır.'],
 ];
-const PRICE_MSG = 'Merhaba, Kombi 7/24 Ankara. Kombim için fiyat bilgisi almak istiyorum. Kombi markam/modelim: ';
+const PRICE_MSG = 'Merhaba, Kombi 7/24 Ankara. Kombim için fiyat teklifi almak istiyorum.\nİhtiyacım olan hizmet: \nKombi markam / modelim: \nİlçem: ';
 const codeBrandLinks = BRANDS.map((b) => [`/kombi-hata-kodlari/${b.slug}/`, b.name]);
 
 // Ana sayfa: "Mahallenizi arayın" kutusu (brif: mahalle bulununca servis formu o ilçe ve mahalleyle dolar).
@@ -123,7 +123,7 @@ export function homePage(posts = []) {
       </div>
       <p class="hero__links">
         <a class="hero__link" href="#kayit" data-track="form_cta_click" data-loc="hero">${icon('form', 'ico ico--sm')}SERVİS KAYDI OLUŞTUR</a>
-        <a class="hero__link" href="/servis-ucreti-hesapla/" data-track="ucret_click" data-loc="hero-fiyat">${icon('tag', 'ico ico--sm')}ÜCRET HESAPLA</a>
+        <a class="hero__link" href="${UCRET_YOLU}" data-track="ucret_click" data-loc="hero-fiyat">${icon('tag', 'ico ico--sm')}FİYAT TEKLİFİ AL</a>
       </p>
       <ul class="hero__facts">
         <li>${icon('gear', 'ico ico--sm')}Tüm marka ve model kombiler</li>
@@ -216,22 +216,22 @@ ${section({
 <section class="section section--alt price" id="ucret" aria-labelledby="ucret-baslik">
   <div class="wrap price__grid">
     <div class="price__text">
-      <p class="eyebrow">Ücret şeffaflığı</p>
-      <h2 id="ucret-baslik">Kombi bakımı ne kadar?</h2>
+      <p class="eyebrow">Fiyat teklifi</p>
+      <h2 id="ucret-baslik">Fiyat teklifini WhatsApp’tan alın</h2>
       <p class="price__lead">${icon('shield', 'ico')}<span><strong>Ücret cihaz görüldükten sonra, işlemden önce bildirilir.</strong> Onayınız olmadan işlem yapılmaz, parça değiştirilmez.</span></p>
-      <p class="muted">Hesaplayıcı yaklaşık bir aralık gösterir. Kesin ücreti belirleyen başlıca etkenler:</p>
+      <p class="muted">Telefonda tek bir rakam söylemek yerine kombinizin bilgilerine göre teklif veriyoruz. Teklifi belirleyen başlıca etkenler:</p>
       <ul class="price__factors">${PRICE_FACTORS.map(([t, d]) => html`<li>${icon('check', 'ico')}<span><strong>${t}.</strong> ${d}</span></li>`)}</ul>
       <div class="cta-row">
-        <a class="btn btn--wa-outline" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>WhatsApp’tan sor</span></a>
-        <a class="btn btn--outline" href="/blog/kombi-bakim-ucretini-etkileyen-faktorler/">${icon('book')}<span>Ücreti etkileyen faktörler</span></a>
+        <a class="btn btn--wa" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>WhatsApp’tan teklif iste</span></a>
+        <a class="btn btn--outline" href="${UCRET_YOLU}#hizmetler">${icon('book')}<span>Bütün hizmetler (A’dan Z’ye)</span></a>
       </div>
     </div>
     <div class="ucret price__calc" aria-labelledby="ucret-adim1">
       <ol class="ucret__ilerleme" aria-hidden="true">${ADIMLAR.map((a, i) => html`<li${i === 0 ? ' class="is-aktif"' : ''}><span>${i + 1}</span>${a}</li>`)}</ol>
       <div class="ucret__cubuk price__cubuk" aria-hidden="true"><span></span></div>
-      <h3 class="ucret__baslik" id="ucret-adim1"><span class="ucret__no">1</span>Hangi hizmete ihtiyacınız var?</h3>
+      <h3 class="ucret__baslik" id="ucret-adim1"><span class="ucret__no">1</span>Hangi hizmet için teklif istiyorsunuz?</h3>
       <ul class="ucret__secenekler price__secim">${HIZMETLER.map((h) => html`<li><a class="ucret__kart" href="${UCRET_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="ucret-${h.id}"><span class="ucret__kart-ic"><span class="ucret__ikon">${icon(h.ikon, 'ico')}</span><span class="ucret__kart-metin"><strong>${h.ad}</strong><small>${h.alt}</small></span></span></a></li>`)}</ul>
-      <p class="price__calc-not">${icon('clock', 'ico ico--sm')}Seçiminizle hesaplayıcı açılır; kombi markası, durum ve ilçe sorulur. Yaklaşık 1 dakika sürer.</p>
+      <p class="price__calc-not">${icon('whatsapp', 'ico ico--sm')}Seçiminizle teklif formu açılır; kombi markası, durum ve ilçe sorulur. Talebiniz hazır bir WhatsApp mesajı olarak açılır.</p>
     </div>
   </div>
 </section>
@@ -420,7 +420,7 @@ export function servicePage(s) {
     h1: s.h1,
     lead: s.lead,
     media,
-    ctas: html`${ctaTrio({ loc: 'hizmet-hero', waMsg, formHref })}${UCRET_HIZMET[s.slug] ? html`<p class="hero__ucret"><a class="link-strong" href="/servis-ucreti-hesapla/?hizmet=${UCRET_HIZMET[s.slug]}" data-track="ucret_click" data-loc="hizmet-hero">${icon('gauge', 'ico ico--sm')}Yaklaşık ücreti hesaplayın${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}`,
+    ctas: html`${ctaTrio({ loc: 'hizmet-hero', waMsg, formHref })}${UCRET_HIZMET[s.slug] ? html`<p class="hero__ucret"><a class="link-strong" href="${UCRET_YOLU}?hizmet=${UCRET_HIZMET[s.slug]}" data-track="ucret_click" data-loc="hizmet-hero">${icon('tag', 'ico ico--sm')}Bu hizmet için fiyat teklifi alın${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}`,
   })}
 <div class="wrap content-grid">
   <article class="prose">

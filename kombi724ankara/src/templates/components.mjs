@@ -46,7 +46,7 @@ export const topbar = () => html`<div class="topbar">
     <a class="topbar__status" href="/servis-kaydi/" data-track="form_click" data-loc="topbar"><span class="live-dot" aria-hidden="true"></span>7/24 SERVİS TALEBİ</a>
     <p class="topbar__meta">${icon('pin')}Keçiören merkezli, Ankara’nın 9 ilçesinde profesyonel kombi servisi</p>
     <p class="topbar__links">
-      <a href="/servis-ucreti-hesapla/">${icon('gauge')}Ücret hesapla</a>
+      <a href="/fiyat-teklifi/">${icon('tag')}Fiyat teklifi</a>
       <a href="/kombi-hata-kodlari/">${icon('code')}Hata kodları</a>
       <a href="/markalar/">${icon('tag')}Markalar</a>
       <a href="/bolgeler/">${icon('map')}Hizmet bölgeleri</a>
@@ -138,7 +138,7 @@ export const header = (current = '') => {
           </div>
         </li>
         ${direct.map(([href, text]) => html`<li class="nav__item"><a href="${href}"${isCur(href)}>${text}</a></li>`)}
-        <li class="nav__item nav__item--ucret"><a href="/servis-ucreti-hesapla/"${isCur('/servis-ucreti-hesapla/')} data-track="ucret_click" data-loc="menu">${icon('gauge', 'ico ico--sm')}Ücret Hesapla</a></li>
+        <li class="nav__item nav__item--ucret"><a href="/fiyat-teklifi/"${isCur('/fiyat-teklifi/')} data-track="ucret_click" data-loc="menu">${icon('tag', 'ico ico--sm')}Fiyat Teklifi</a></li>
         <li class="nav__item nav__item--sub">
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bilgi" data-sub-toggle${kbCur ? ' data-current' : ''}>Bilgi Merkezi${icon('chev-d', 'ico ico--sm')}</button>
           <div class="mega mega--kb" id="mega-bilgi" data-sub>

@@ -403,6 +403,8 @@ if (!PREVIEW) {
     '/hizmetler/kombi-servisi/* /hizmetler/  301',
     '/hizmetler/kombi-ariza-tamiri/* /hizmetler/kombi-tamirati/  301',
     '/hizmetler/ariza-tespiti/* /hizmetler/kombi-ariza-tespiti/  301',
+    '/servis-ucreti-hesapla /fiyat-teklifi/  301',
+    '/servis-ucreti-hesapla/* /fiyat-teklifi/  301',
     '/hizmetler/kombi-teknik-kontrol/* /hizmetler/kombi-ariza-tespiti/  301',
     '/hizmetler/kalorifer-tesisati/* /hizmetler/petek-temizligi/  301',
     '/hizmetler/parca-degisimi/* /hizmetler/kombi-tamirati/  301',
@@ -566,7 +568,7 @@ ${BT.blogCategories.map((c) => `          - { label: ${yq(c.name)}, value: ${c.s
               - { label: SEO başlığı, name: title, widget: string, required: false }
               - { label: Meta açıklama, name: description, widget: text, required: false }
       - name: fiyatlar
-        label: Fiyat yönetimi (ücret hesaplayıcı)
+        label: Fiyat notları (sitede gösterilmez)
         file: kombi724ankara/content/fiyatlar.json
         editor: { preview: false }
         fields:

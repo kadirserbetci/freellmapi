@@ -416,7 +416,7 @@ html[data-menu-open] { overflow: hidden; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field--full { grid-column: 1 / -1; }
 .field > label, .choice > legend { font-weight: 650; font-size: var(--fs-small); color: var(--navy); }
-.field input[type="text"], .field input[type="tel"], .field select, .field textarea {
+.field input[type="text"], .field input[type="tel"], .field input[type="number"], .field input[type="search"], .field select, .field textarea {
   width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid #b9c4d2; border-radius: var(--radius-s); background: #fff;
   font-size: 1rem; line-height: 1.4; transition: border-color .15s, box-shadow .15s; appearance: none; -webkit-appearance: none;
 }
@@ -1997,7 +1997,6 @@ body:has(.final-cta) .footer__cta { display: none; }
 .foto__not { display: block; margin-top: 2px; color: var(--steel); font-size: 0.8em; letter-spacing: 0.01em; }
 
 /* ------------------------------------------------------------------ servis ücreti hesaplayıcı */
-.ucret-hero .callout--taslak { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 16px; border-radius: var(--radius-s); background: var(--warn-soft); border: 1px solid #f1d49f; color: #5c3600; font-size: var(--fs-small); max-width: 760px; }
 .ucret-duzen { display: grid; gap: clamp(24px, 4vw, 44px); align-items: start; }
 @media (min-width: 1000px) { .ucret-duzen { grid-template-columns: minmax(0, 1fr) 320px; } }
 .ucret { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); padding: clamp(18px, 3.4vw, 36px); box-shadow: 0 24px 60px -32px rgba(11, 37, 69, .35); }
@@ -2063,53 +2062,59 @@ body:has(.final-cta) .footer__cta { display: none; }
 .ucret__ozet li { display: grid; padding: 8px 12px; border-radius: 12px; background: var(--porcelain); border: 1px solid var(--line); font-size: .82rem; }
 .ucret__ozet li span { color: var(--muted); font-size: .72rem; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; }
 .ucret__ozet li strong { color: var(--navy); }
-.ucret__buyuk { position: relative; padding: clamp(20px, 3.5vw, 30px); border-radius: var(--radius-l); color: #fff; overflow: hidden;
-  background: radial-gradient(circle at 90% 0%, rgba(224, 52, 0, .55), transparent 55%), radial-gradient(circle at 0% 100%, rgba(58, 110, 165, .45), transparent 50%), var(--navy); }
-.ucret__buyuk .fiyat-rozet { position: absolute; top: 14px; right: 14px; }
-.ucret__buyuk-etiket { margin: 0; color: var(--muted-on-navy); font-weight: 650; font-size: .9rem; letter-spacing: .04em; }
-.ucret__buyuk-tutar { margin: 6px 0 10px; font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 800; font-stretch: 112%; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.ucret__buyuk-tutar small { font-size: .5em; color: var(--ember-on-navy); }
-.ucret__buyuk-metin { margin: 8px 0 12px; font-size: 1.15rem; }
-.ucret__buyuk-not { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: var(--fs-small); color: #dfe6f1; }
-.ucret__buyuk-not .ico { color: var(--ember-on-navy); flex: none; margin-top: 2px; }
-.ucret__dokum { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-s); overflow: hidden; }
-.ucret__dokum li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: var(--fs-small); }
-.ucret__dokum li + li { border-top: 1px solid var(--line); }
-.ucret__dokum--olasi li { background: var(--porcelain); }
-.ucret__tutar { font-weight: 750; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ucret__tutar.is-bos { color: var(--ember-strong); }
-.ucret__notlar { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: var(--fs-small); color: var(--muted); }
-.ucret__notlar li { display: flex; gap: 8px; }
-.ucret__notlar .ico { color: var(--cold); flex: none; margin-top: 2px; }
-.ucret__oneri { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; padding: 14px 16px; border-radius: var(--radius-s); background: var(--ok-soft); border: 1px solid #bfe0cb; color: #174a2d; font-size: var(--fs-small); }
-.ucret__oneri .ico { color: var(--ok); flex: none; margin-top: 2px; }
-.ucret__eylemler { display: grid; gap: 10px; margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
-.ucret__eylemler .btn { justify-content: center; }
-.ucret__mesaj { margin-top: 16px; font-size: var(--fs-small); }
-.ucret__mesaj summary { cursor: pointer; font-weight: 650; color: var(--navy); }
-.ucret__mesaj pre { white-space: pre-wrap; font-family: inherit; background: var(--porcelain); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px 14px; margin: 10px 0; }
+.ucret__eylemler { display: grid; gap: 10px; margin-top: 24px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 520px) { .ucret__eylemler { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ucret__eylemler > :first-child { grid-column: 1 / -1; } }
+.ucret__eylemler .btn { justify-content: center; white-space: normal; text-align: center; }
 .ucret-yan { display: grid; gap: 16px; }
 @media (min-width: 1000px) { .ucret-yan { position: sticky; top: 96px; } }
 .ucret-yan__gorsel { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--porcelain); }
 .ucret-yan__baslik { font-size: 1.15rem; }
-.fiyat-rozet { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #ffd166; color: #5c3600; font-size: .66rem; font-weight: 800; letter-spacing: .08em; font-style: normal; }
-.fiyat-rozet--kucuk { padding: 1px 6px; font-size: .6rem; text-transform: uppercase; }
-.fiyat-rehber { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
-.fiyat-rehber__kutu { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-.fiyat-rehber__kutu h3 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin: 0 0 10px; }
-.fiyat-rehber__kutu h3 + ul + h3 { margin-top: 22px; }
-.fiyat-rehber__kutu h3 .ico { color: var(--ember); }
-.fiyat-rehber__kutu h3 small { font-weight: 500; color: var(--muted); font-size: .8rem; }
-.fiyat-rehber__kutu ul { list-style: none; margin: 0; padding: 0; }
-.fiyat-rehber__satir { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: var(--fs-small); }
-.fiyat-rehber__satir:last-child { border-bottom: 0; }
-.fiyat-rehber__ad small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
-.fiyat-rehber__ad a { color: var(--navy); text-decoration-color: var(--ember); text-underline-offset: 3px; }
-.fiyat-rehber__tutar { font-weight: 750; color: var(--navy); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-.fiyat-rehber__tutar.is-bos { color: var(--ember-strong); font-weight: 650; }
-.fiyat-rehber__ilceler { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; font-size: .78rem; }
-.fiyat-rehber__ilceler span { padding: 4px 10px; border-radius: 999px; background: var(--porcelain); border: 1px solid var(--line); }
-.fiyat-rehber__ilceler em { font-style: normal; color: var(--muted); }
+/* Fiyat teklifi: tutar gösterilmez; mesaj WhatsApp'ta açılır */
+.ucret__alt-not { margin: -8px 0 14px; color: var(--muted); font-size: var(--fs-small); }
+.teklif .teklif__ara { max-width: none; margin: 0 0 14px; box-shadow: none; }
+.teklif .teklif__ara .ico { color: var(--muted); flex: none; }
+.teklif .teklif__ara input { min-height: 36px; }
+.teklif .teklif__hizmetler { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; max-height: 520px; overflow-y: auto; padding: 4px 6px 4px 2px; margin: 0 -6px 0 0; overscroll-behavior: contain; }
+.teklif .teklif__hizmetler .ucret__kart-ic { padding: 10px 12px; gap: 10px; border-radius: 12px; }
+.teklif .teklif__hizmetler .ucret__kart:hover .ucret__kart-ic { transform: none; }
+.teklif .teklif__hizmetler .ucret__ikon { width: 34px; height: 34px; border-radius: 10px; }
+.teklif .teklif__hizmetler .ucret__kart-metin strong { font-size: .9rem; }
+.teklif .teklif__hizmetler .ucret__kart-metin small { font-size: .76rem; }
+.teklif .teklif__hizmetler .ucret__kart-ic::after { content: ""; flex: none; width: 20px; height: 20px; margin-left: auto; border: 1.5px solid #b9c4d2; border-radius: 6px; background: #fff; }
+.teklif .teklif__hizmetler input:checked + .ucret__kart-ic::after { border-color: var(--ember); background: var(--ember) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.ucret__bos { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--radius-s); background: var(--porcelain); border: 1px dashed #b9c4d2; font-size: var(--fs-small); }
+.teklif .ucret__ozet { margin-bottom: 16px; }
+.teklif__mesaj { margin-top: 4px; }
+.teklif__mesaj .field__label small { font-weight: 500; color: var(--muted); }
+.teklif .teklif__mesaj textarea { min-height: 210px; font-size: .95rem; line-height: 1.5; background: #f5fbf7; border-color: #bfe0cb; }
+.teklif__not { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border-radius: var(--radius-s); background: var(--ok-soft); border: 1px solid #bfe0cb; color: #174a2d; font-size: var(--fs-small); }
+.teklif__not .ico { color: var(--ok); flex: none; margin-top: 2px; }
+.teklif .ucret__eylemler .btn--wa .ico { stroke: none; }
+.ucret-hero__baglanti { margin: 14px 0 0; }
+.ucret-hero__baglanti .ico { color: var(--ember); }
+/* A'dan Z'ye hizmet listesi */
+.hizmet-az__harfler { position: sticky; top: calc(var(--header-h) + 8px); z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; padding: 10px 0; background: var(--porcelain); }
+.hizmet-az__harfler a { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--navy); font-weight: 750; text-decoration: none; }
+.hizmet-az__harfler a:hover { border-color: var(--ember); color: var(--ember-strong); }
+.hizmet-az { display: grid; gap: 26px; }
+.hizmet-az__grup { display: grid; gap: 10px; scroll-margin-top: 140px; }
+@media (min-width: 760px) { .hizmet-az__grup { grid-template-columns: 64px minmax(0, 1fr); gap: 18px; } }
+.hizmet-az__harf { margin: 0; font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--ember); font-stretch: 112%; }
+.hizmet-az__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.hizmet-az__oge { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.hizmet-az__ikon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--porcelain); color: var(--ember); }
+.hizmet-az__metin { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.hizmet-az__metin strong { color: var(--navy); font-size: .98rem; line-height: 1.3; }
+.hizmet-az__metin strong a { color: inherit; text-decoration-color: var(--ember); text-underline-offset: 3px; }
+.hizmet-az__metin small { color: var(--muted); font-size: .8rem; }
+.hizmet-az__eylem { flex: none; display: flex; gap: 6px; }
+.hizmet-az__wa, .hizmet-az__form { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: 10px; font-size: .85rem; font-weight: 700; text-decoration: none; }
+.hizmet-az__wa { padding: 0 12px; background: var(--wa, #1f9d55); color: #fff; }
+.hizmet-az__wa:hover { background: var(--wa-strong); }
+.hizmet-az__wa .ico { stroke: none; }
+.hizmet-az__form { width: 40px; border: 1px solid var(--line); color: var(--navy); background: #fff; }
+.hizmet-az__form:hover { border-color: var(--navy); }
+@media (max-width: 420px) { .hizmet-az__oge { flex-wrap: wrap; } .hizmet-az__eylem { width: 100%; } .hizmet-az__wa { flex: 1; } }
 .ucret-etken { display: grid; gap: 24px; }
 @media (min-width: 900px) { .ucret-etken { grid-template-columns: 1fr 1fr; align-items: start; } }
 .ucret-etken__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
