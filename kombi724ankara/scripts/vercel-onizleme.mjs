@@ -145,7 +145,7 @@ if (d.status === 400 && d.body?.error?.code === 'missing_files') {
     for (let deneme = 1; ; deneme++) {
       const r = await api('POST', `/v2/files${q ? '?' + q : ''}`, { file: f.path, headers: [`x-vercel-digest: ${f.sha}`] });
       if (r.status < 300) break;
-      if (deneme >= 4) throw new Error(`${f.file} yüklenemedi: ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`);
+      if (deneme >= 4) throw new Error(`${f.file} yüklenemedi: ${r.status} ${JSON.stringify(r.body).slice(0, 400)}`);
       await new Promise((ok) => setTimeout(ok, 1000 * deneme));
     }
     if (++biten % 100 === 0) console.log(`  ${biten}/${yukle.length}`);
