@@ -57,6 +57,8 @@ const SORUNLAR = [
   ['alert', 'Kombim ses yapıyor', 'Vınlama, tıkırtı ya da kaynama sesi'], ['cycle', 'Kombim sürekli kapanıyor', 'Çalışıp duruyor, sık sık devreden çıkıyor'],
   ['gauge', 'Kombimin basıncı sürekli yükseliyor', 'İbre 3 bara yaklaşıyor, ventilden su atıyor'], ['tap', 'Kombimin sıcak suyu bir ısınıp bir soğuyor', 'Duşta su sıcak ile soğuk arasında gidip geliyor'],
   ['board', 'Kombimin ekranı yanmıyor', 'Elektrik var ama ekran ve ışıklar sönük'], ['pipe', 'Kombim soğukta arızaya geçiyor', 'Ayazda dışarıdaki yoğuşma gider borusu donmuş olabilir'],
+  ['flame', 'Kombim ateşlerken patlama sesi yapıyor', 'Yanarken “pat” diye ses geliyor'], ['tap', 'Kombimin sıcak suyu az akıyor', 'Su ısınıyor ama musluktan zayıf geliyor'],
+  ['radiator', 'Peteklerimin altı soğuk kalıyor', 'Üstü ısınıyor, altı soğuk; tesisat kirlenmiş olabilir'], ['wrench', 'Kombimin bakımı geçti', 'Son bakımın üzerinden bir yıldan fazla geçti'],
 ];
 const sorunMesaji = (t) => `Merhaba, Kombi 7/24 Ankara. ${t}. Fiyat teklifi almak istiyorum.\n${MARKA_SATIRI}`;
 const sorunBolumu = () => html`<ul class="symptoms teklif-sorunlar">${SORUNLAR.map(([ik, t, d]) => html`<li><a class="symptom" href="${waHref(sorunMesaji(t))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-sorun">
