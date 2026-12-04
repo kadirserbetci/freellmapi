@@ -1280,52 +1280,59 @@ h1, h2, h3 { letter-spacing: .01em; overflow-wrap: break-word; hyphens: manual; 
 
 
 /* Hizmet bölgesi haritası */
-.areamap { margin: 0; }
+.areamap { margin: 0; container: areamap / inline-size; }
+.areamap__svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.areamap__dis { fill: rgba(246, 248, 251, .62); }
+.areamap__ilce { fill: rgba(11, 37, 69, .05); stroke: var(--navy); stroke-width: 1.6; stroke-opacity: .55; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.areamap__ilce--aktif { fill: rgba(224, 52, 0, .16); stroke: var(--ember); stroke-opacity: 1; stroke-width: 2.4; }
+.areamap__sinir { fill: none; stroke: var(--ember); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.areamap__pins { list-style: none; margin: 0; padding: 0; }
+/* Geniş harita: eşit genişlikte ilçe etiketleri (genişlik ve yerler derlemede: areaMapCss) */
+.areamap__pin { position: absolute; z-index: 2; transform: translate(-50%, -50%); }
+.areamap__pin a { display: flex; align-items: center; justify-content: center; gap: .45em; padding: .4em .55em; border-radius: 999px; background: #fff; color: var(--navy); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; line-height: 1; white-space: nowrap; box-shadow: 0 4px 12px rgba(11, 37, 69, .22); font-size: .6rem; }
+.areamap__dot { width: .7em; height: .7em; border-radius: 50%; background: var(--navy); flex: none; font-size: inherit; color: transparent; overflow: hidden; transition: transform .2s ease; }
+.areamap__pin a:hover, .areamap__pin a:focus-visible { background: var(--navy); color: #fff; }
+.areamap__pin a:hover .areamap__dot, .areamap__pin a:focus-visible .areamap__dot { background: var(--ember); transform: scale(1.2); }
+.areamap__pin--active a { background: var(--navy); color: #fff; }
+.areamap__pin--active .areamap__dot { background: var(--ember); }
+.areamap__pin--home { transform: translate(-1.05em, -50%); }
+.areamap__pin--home a { background: var(--ember); color: #fff; justify-content: flex-start; }
+.areamap__pin--home .areamap__dot { background: #fff; animation: pulse-ring-dot 2.4s ease-out infinite; }
+.areamap__lejant { display: none; }
+/* Dar harita (telefon, ilçe sayfası): ilçenin içine sığan numaralı işaretler + altta eşit kutulu ilçe listesi */
+@container areamap (max-width: 880px) {
+  .areamap .areamap__pin { width: auto; }
+  .areamap .areamap__pin a { padding: 0; background: none; box-shadow: none; font-size: 11px; }
+  .areamap__pin a:hover, .areamap__pin a:focus-visible { background: none; }
+  .areamap__pin .areamap__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .areamap__dot { width: 22px; height: 22px; display: grid; place-items: center; color: #fff; font-weight: 800; border: 2px solid #fff; box-shadow: 0 3px 8px rgba(11, 37, 69, .35); }
+  .areamap__pin--active .areamap__dot { background: var(--ember); width: 26px; height: 26px; }
+  .areamap__pin--home { transform: translate(-50%, -50%); }
+  .areamap__pin--home a { background: none; }
+  .areamap__pin--home .areamap__dot { width: 14px; height: 14px; background: var(--ember); }
+  .areamap__lejant { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 5px; list-style: none; margin: 10px 0 0; padding: 0; }
+  .areamap__lejant a { display: flex; align-items: center; gap: 5px; height: 100%; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius-s); background: #fff; color: var(--navy); font-weight: 700; font-size: .72rem; text-decoration: none; }
+  .areamap__lejant a:hover { border-color: var(--navy); }
+  .areamap__no { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-size: .7rem; font-weight: 800; }
+  .areamap__lejant--aktif a { border-color: var(--ember); }
+  .areamap__lejant--aktif .areamap__no { background: var(--ember); }
+  .areamap__lejant--merkez .areamap__no { width: 12px; height: 12px; margin: 4px; background: var(--ember); box-shadow: 0 0 0 3px rgba(224, 52, 0, .2); }
+}
+@media (prefers-reduced-motion: reduce) { .areamap__pin--home .areamap__dot { animation: none; } }
 .areamap__map { position: relative; border-radius: var(--radius-l); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 22px 48px rgba(11, 37, 69, .12); background: #e9eef3; }
 .areamap__img { display: block; width: 100%; height: auto; filter: grayscale(.85) contrast(1.05) brightness(1.04); }
 .areamap__map::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 37, 69, .06), rgba(11, 37, 69, .14)); pointer-events: none; }
-.areamap__pins { list-style: none; margin: 0; padding: 0; }
-.areamap__pin { position: absolute; z-index: 2; transform: translate(-50%, -50%); }
-.areamap__pin a { display: flex; align-items: center; gap: 6px; text-decoration: none; }
-.areamap__dot { width: 18px; height: 18px; border-radius: 50%; background: var(--navy); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(11, 37, 69, .35); flex: none; transition: transform .2s ease; }
-.areamap__label { position: absolute; left: calc(100% - 4px); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--navy); font-weight: 800; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 6px 16px rgba(11, 37, 69, .18); transition: background .2s ease, color .2s ease; }
-.areamap__pin a:hover .areamap__dot, .areamap__pin a:focus-visible .areamap__dot { transform: scale(1.25); background: var(--ember); }
-.areamap__pin a:hover .areamap__label, .areamap__pin a:focus-visible .areamap__label { background: var(--navy); color: #fff; }
-.areamap__pin--home .areamap__dot { background: var(--ember); width: 22px; height: 22px; animation: pulse-ring-dot 2.4s ease-out infinite; }
-.areamap__pin--home .areamap__label { background: var(--ember); color: #fff; }
 @keyframes pulse-ring-dot { 0% { box-shadow: 0 0 0 0 rgba(224, 52, 0, .55); } 100% { box-shadow: 0 0 0 18px rgba(224, 52, 0, 0); } }
 .areamap__cap { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; color: var(--muted); font-size: .88rem; }
 .areamap__cap .ico { color: var(--ember); flex: none; margin-top: 2px; }
 .areamap__cap a { color: inherit; }
-@media (max-width: 640px) {
-  .areamap__dot { width: 12px; height: 12px; border-width: 2px; }
-  .areamap__pin--home .areamap__dot { width: 14px; height: 14px; }
-  .areamap__label { font-size: .62rem; padding: 2px 6px; left: calc(100% - 2px); }
-}
-@media (prefers-reduced-motion: reduce) { .areamap__pin--home .areamap__dot { animation: none; } }
 .district__count { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; color: var(--ember-strong); font-weight: 700; font-size: .85rem; }
 /* Sayfa sonunda kapanış çağrısı varsa alt bilgideki ikinci çağrı bandı gösterilmez */
 body:has(.final-cta) .footer__cta { display: none; }
 .contact-map { grid-column: 1 / -1; min-width: 0; }
-.areamap__pin--left .areamap__label { left: auto; right: calc(100% - 4px); }
-@media (max-width: 640px) { .areamap__label { font-size: .56rem; letter-spacing: .02em; } .areamap__pin--left .areamap__label { right: calc(100% - 2px); } }
 
-/* İlçe sayfası: vurgulu hizmet bölgesi haritası */
-.areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) { opacity: .55; }
-.areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) .areamap__dot { width: 12px; height: 12px; border-width: 2px; }
-.areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) .areamap__label { font-size: .68rem; padding: 2px 7px; box-shadow: none; }
-.areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home):hover { opacity: 1; }
-.areamap__pin--active { z-index: 3; }
-.areamap__pin--active .areamap__dot { width: 24px; height: 24px; background: var(--ember); animation: pulse-ring-dot 2.4s ease-out infinite; }
-.areamap__pin--active .areamap__label { background: var(--navy); color: #fff; font-size: .9rem; }
 .areamap--compact .areamap__cap { font-size: .78rem; margin-top: 8px; }
 .phero__media .areamap__map { box-shadow: 0 18px 40px rgba(11, 37, 69, .14); }
-@media (max-width: 640px) {
-
-  .areamap__pin--active .areamap__dot { width: 16px; height: 16px; }
-  .areamap__pin--active .areamap__label { font-size: .66rem; }
-}
-@media (prefers-reduced-motion: reduce) { .areamap__pin--active .areamap__dot { animation: none; } }
 
 /* Alt bilgi: tam genişlikte marka satırı */
 .footer__brands { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; padding-block: 18px; border-top: 1px solid rgba(255, 255, 255, .1); }
@@ -1363,10 +1370,6 @@ body:has(.final-cta) .footer__cta { display: none; }
 @media (prefers-reduced-motion: reduce) { .footer__chev { transition: none; } }
 @media (max-width: 480px) { .btn { padding-block: 10px; } }
 
-/* Vurgulu haritada pasif ilçe etiketleri yalnızca üzerine gelince / odakta görünür (metin ekran okuyucuda kalır) */
-.areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) .areamap__label { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-.areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) a:hover .areamap__label,
-.areamap--focus .areamap__pin:not(.areamap__pin--active):not(.areamap__pin--home) a:focus-visible .areamap__label { opacity: 1; z-index: 4; }
 
 /* Ana sayfa: Rakamlarla bandı */
 .facts { background: radial-gradient(circle at 15% 0%, rgba(224, 52, 0, .22), transparent 45%), var(--navy); color: #fff; padding-block: clamp(40px, 6vw, 64px); }

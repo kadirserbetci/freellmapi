@@ -612,27 +612,45 @@ const areaPos = ([lat, lng]) => ({
   y: (((mercY(areaMeta.north) - mercY(lat)) / (mercY(areaMeta.north) - mercY(areaMeta.south))) * 100).toFixed(2),
 });
 const SHOP = 'merkez';
-// Komşu etiketlerle çakışmaması için etiketi noktanın soluna yazılan ilçeler
-const LABEL_LEFT = new Set(['yenimahalle', 'altindag', 'pursaklar']);
-export const areaMapCss = () =>
-  [...orderedDistricts.map((d) => [d.slug, areaPos(d.geo)]), [SHOP, areaPos([site.geo.lat, site.geo.lng])]]
-    .map(([k, p]) => `.areamap__pin--${k}{left:${p.x}%;top:${p.y}%}`).join('');
+// Geniş haritada eşit genişlikte ilçe adı etiketleri (her biri kendi ilçesinin sınırı içinde); dar haritada
+// (telefon, ilçe sayfası) ilçenin içine sığan numaralı işaretler ve haritanın altında eşit kutulu ilçe listesi.
+// Yerler ve genişlik scripts/bolge-haritasi.py tarafından hesaplanır.
+const ETIKET_G = areaMeta.etiketGenislik;
+export const areaMapCss = () => {
+  const m = areaPos([site.geo.lat, site.geo.lng]);
+  if (Math.abs(m.x - areaMeta.merkez.x) > 0.3 || Math.abs(m.y - areaMeta.merkez.y) > 0.3)
+    throw new Error('Harita merkezi config.mjs site.geo ile uyuşmuyor: scripts/bolge-haritasi.py içindeki MERKEZ değerini güncelleyin.');
+  const pos = (k, p) => `.areamap__pin--${k}{left:${p.x}%;top:${p.y}%}`;
+  return `.areamap__pin{width:${ETIKET_G}%}.areamap__pin a{font-size:calc(${ETIKET_G}cqw / 10.5)}`
+    + orderedDistricts.map((d) => pos(d.slug, areaMeta.etiketler[d.slug])).join('') + pos(SHOP, areaMeta.merkez)
+    + `@container areamap (max-width: 880px){${orderedDistricts.map((d) => pos(d.slug, areaMeta.noktalar[d.slug])).join('')}}`;
+};
+const ilceSvg = (active) => html`<svg class="areamap__svg" viewBox="0 0 ${areaMeta.width} ${areaMeta.height}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="areamap__dis" fill-rule="evenodd" d="M0 0H${areaMeta.width}V${areaMeta.height}H0Z${areaMeta.genelSinir}"/>
+      ${orderedDistricts.map((d) => html`<path class="areamap__ilce${d.slug === active ? ' areamap__ilce--aktif' : ''}" d="${areaMeta.ilceYollari[d.slug]}"/>`)}
+      <path class="areamap__sinir" d="${areaMeta.genelSinir}"/>
+    </svg>`;
 
 // eager: harita ilk ekrandaysa (ilçe sayfası kapağı) yüksek öncelikle yüklenir; diğer yerlerde tembel yüklenir.
 export const serviceAreaMap = ({ active, compact = false, eager = false } = {}) => {
   const act = orderedDistricts.find((d) => d.slug === active);
   const alt = act
-    ? `${act.name} ilçesinin Ankara’daki konumunu ve Kombi 7/24 Ankara’nın Keçiören Osmangazi’deki merkezini gösteren harita`
-    : 'Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçeyi ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası';
+    ? `${act.name} ilçesinin sınırlarını, Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçeyi ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası`
+    : 'Kombi 7/24 Ankara’nın hizmet verdiği 9 ilçenin sınırlarını, hizmet alanının dış sınırını ve Keçiören Osmangazi’deki merkezini gösteren Ankara haritası';
   return html`<figure class="areamap${act ? ' areamap--focus' : ''}${compact ? ' areamap--compact' : ''}">
   <div class="areamap__map">
     <img class="areamap__img" src="/images/harita/bolge-haritasi.webp" srcset="/images/harita/bolge-haritasi-600.webp 600w, /images/harita/bolge-haritasi-900.webp 900w, /images/harita/bolge-haritasi.webp 1200w" sizes="${compact ? '(min-width: 900px) 520px, 92vw' : '(min-width: 1200px) 1140px, 94vw'}" width="${areaMeta.width}" height="${areaMeta.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">
+    ${ilceSvg(active)}
     <ul class="areamap__pins">
-      ${orderedDistricts.map((d) => html`<li class="areamap__pin areamap__pin--${d.slug}${LABEL_LEFT.has(d.slug) ? ' areamap__pin--left' : ''}${d.slug === active ? ' areamap__pin--active' : ''}"><a href="/bolgeler/${d.path}/"${d.slug === active ? ' aria-current="page"' : ''}><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">${d.name}<span class="sr-only"> kombi servisi</span></span></a></li>`)}
-      <li class="areamap__pin areamap__pin--${SHOP} areamap__pin--home"><a href="/iletisim/"><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">Merkezimiz</span></a></li>
+      ${orderedDistricts.map((d, i) => html`<li class="areamap__pin areamap__pin--${d.slug}${d.slug === active ? ' areamap__pin--active' : ''}"><a href="/bolgeler/${d.path}/"${d.slug === active ? ' aria-current="page"' : ''}><span class="areamap__dot" aria-hidden="true">${i + 1}</span><span class="areamap__label">${d.name}<span class="sr-only"> kombi servisi</span></span></a></li>`)}
+      <li class="areamap__pin areamap__pin--${SHOP} areamap__pin--home areamap__pin--${areaMeta.merkezYon}"><a href="/iletisim/"><span class="areamap__dot" aria-hidden="true"></span><span class="areamap__label">Merkezimiz</span></a></li>
     </ul>
   </div>
-  <figcaption class="areamap__cap">${icon('pin', 'ico ico--sm')}<span>${compact ? '' : 'Noktalar ilçe merkezlerini gösterir; her ilçenin tüm mahallelerine hizmet veriyoruz. '}Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar.</span></figcaption>
+  <ol class="areamap__lejant" aria-label="Hizmet verdiğimiz ilçeler">
+    ${orderedDistricts.map((d, i) => html`<li${d.slug === active ? ' class="areamap__lejant--aktif"' : ''}><a href="/bolgeler/${d.path}/"><span class="areamap__no" aria-hidden="true">${i + 1}</span>${d.name}</a></li>`)}
+    <li class="areamap__lejant--merkez"><a href="/iletisim/"><span class="areamap__no" aria-hidden="true"></span>Merkezimiz</a></li>
+  </ol>
+  <figcaption class="areamap__cap">${icon('pin', 'ico ico--sm')}<span>${compact ? '' : 'İnce çizgiler ilçe sınırlarını, turuncu çizgi hizmet verdiğimiz alanın tamamını gösterir; 9 ilçenin tüm mahallelerine geliyoruz. '}Harita ve sınır verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar; sınırlar resmî değildir.</span></figcaption>
 </figure>`;
 };
 
