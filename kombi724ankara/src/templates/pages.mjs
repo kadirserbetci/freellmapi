@@ -358,6 +358,38 @@ ${finalCta({ formHref: '#kayit' })}`;
 
 // ---------------------------------------------------------------------------
 // HİZMETLER
+// /hizmetler/: bakım, arıza tespiti ve tamir, revizyon, petek temizliği karşılaştırması.
+// Masaüstünde tablo, telefonda hizmet başına kart (aynı işaretleme, CSS ile).
+const KARSILASTIRMA = [
+  { ad: 'Kombi bakımı', ikon: 'wrench', yol: '/hizmetler/kombi-bakimi/', teklif: 'bakim',
+    ne: 'Her yıl, ısıtma sezonundan önce; kombi sorunsuz çalışırken de.',
+    yapilan: 'Yanma odası, brülör, fan, elektrot ve emniyet kontrolleri; temizlik ve ayarlar.',
+    amac: 'Arızayı önlemek; güvenli ve verimli çalışma.' },
+  { ad: 'Arıza tespiti ve tamir', ikon: 'gear', yol: '/hizmetler/kombi-tamirati/', teklif: 'servis',
+    ne: 'Kombi çalışmıyor, hata kodu veriyor, su akıtıyor ya da ses yapıyorsa.',
+    yapilan: 'Arıza yerinde tespit edilir, ücret bildirilir; onayınızla onarım veya parça değişimi.',
+    amac: 'Mevcut arızayı gidermek.' },
+  { ad: 'Kombi revizyonu', ikon: 'cycle', yol: '/hizmetler/kombi-revizyonu/', teklif: 'revizyon',
+    ne: 'Yaşı ilerlemiş, sık arıza yapan ya da uzun süre bakımsız kalmış kombilerde.',
+    yapilan: 'Aşınan parçalar kontrol edilir, yenilenecekler belirlenip size açıklanır; onayınızla yenileme ve çalışma testleri.',
+    amac: 'Kombinin ömrünü uzatmak, sık arızanın önüne geçmek.' },
+  { ad: 'Petek temizliği', ikon: 'radiator', yol: '/hizmetler/petek-temizligi/', teklif: 'petek',
+    ne: 'Petekler geç ısınıyor, altları soğuk kalıyor ya da tesisat suyu kirliyse.',
+    yapilan: 'Tesisattaki tortu ve çamur uygun ekipmanla temizlenir.',
+    amac: 'Peteklerin eşit ve hızlı ısınması.' },
+];
+const hizmetKarsilastirma = () => html`<div class="kars" role="table" aria-label="Hizmet karşılaştırması">
+  <div class="kars__satir kars__satir--bas" role="row"><span role="columnheader" class="kars__bos"></span>${['Ne zaman?', 'Ne yapılır?', 'Amaç', ''].map((t) => html`<span role="columnheader">${t}</span>`)}</div>
+  ${KARSILASTIRMA.map((h) => html`<div class="kars__satir" role="row">
+    <a class="kars__ad" role="rowheader" href="${h.yol}"><span class="kars__ikon">${icon(h.ikon)}</span><strong>${esc(h.ad)}</strong></a>
+    <p role="cell"><span class="kars__etiket">Ne zaman?</span>${esc(h.ne)}</p>
+    <p role="cell"><span class="kars__etiket">Ne yapılır?</span>${esc(h.yapilan)}</p>
+    <p role="cell"><span class="kars__etiket">Amaç</span>${esc(h.amac)}</p>
+    <p role="cell" class="kars__eylem"><a class="link-strong" href="${UCRET_YOLU}?hizmet=${h.teklif}">${icon('tag', 'ico ico--sm')}Fiyat teklifi al</a></p>
+  </div>`)}
+</div>
+<p class="kars__not">${icon('info', 'ico ico--sm')}Kış öncesinde bakım ve petek temizliği aynı ziyarette yapılabilir. <a href="${UCRET_YOLU}?hizmet=bakim-petek">İkisi için birlikte teklif alın</a>.</p>`;
+
 export function servicesHub() {
   const crumbs = [HOME, { name: 'Kombi Servisi', path: '/hizmetler/' }];
   const group = (title, intro, list, layout) => section({
@@ -377,6 +409,7 @@ export function servicesHub() {
     ctas: ctaTrio({ loc: 'hizmetler-hero' }),
   })}
   ${group('Ana hizmetler', '', byGroup('ana'), 'cards')}
+  ${section({ title: 'Hangi hizmete ihtiyacınız var?', headId: 'karsilastirma', intro: 'Dört hizmet birbirine karıştırılabiliyor. Ne zaman gerektiğine ve ne yapıldığına bakarak seçin; emin değilseniz kombinizi tarif edin, birlikte karar verelim.', body: hizmetKarsilastirma() })}
   ${section({ cls: 'section--alt', title: 'Hizmet sürecimiz', headId: 'surec', intro: 'Servis talebinden teslime kadar süreç dört adımda ilerler.', body: processSteps() })}
   ${section({ title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}
   ${section({ cls: 'section--alt', title: 'Hizmet bölgelerimiz', headId: 'bolgeler', intro: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine hizmet veriyoruz.', body: districtGrid({ headingLevel: 3 }) })}

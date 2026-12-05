@@ -2284,3 +2284,24 @@ body:has(.final-cta) .footer__cta { display: none; }
 @media (min-width: 1000px) { .kodbul__dugmeler { grid-template-columns: repeat(4, auto); justify-content: start; } }
 .kodbul__dugmeler .btn { justify-content: center; }
 .kodbul__tum { margin: 6px 0 0 !important; }
+
+/* /hizmetler/: hizmet karşılaştırması (masaüstünde tablo, telefonda kart) */
+.kars { display: grid; gap: 12px; }
+.kars__satir { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.kars__satir--bas, .kars__bos { display: none; }
+.kars__satir p { margin: 0; font-size: var(--fs-small); line-height: 1.5; }
+.kars__etiket { display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
+.kars__ad { display: flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; font-size: 1.05rem; margin-bottom: 4px; }
+.kars__ad:hover strong { text-decoration: underline; }
+.kars__ikon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ember-soft, #fdeee8); color: var(--ember); flex: none; }
+.kars__ikon .ico { width: 20px; height: 20px; }
+.kars__eylem { padding-top: 4px; }
+.kars__not { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 16px 0 0; font-size: var(--fs-small); color: var(--muted); }
+@media (min-width: 1000px) {
+  .kars { gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+  .kars__satir { grid-template-columns: 1.1fr 1.2fr 1.6fr 1.1fr .9fr; gap: 20px; align-items: start; border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 18px 20px; }
+  .kars__satir--bas { display: grid; border-top: 0; background: var(--navy); color: #fff; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .03em; padding-block: 12px; }
+  .kars__bos { display: block; }
+  .kars__etiket { display: none; }
+  .kars__ad { margin: 0; }
+}
