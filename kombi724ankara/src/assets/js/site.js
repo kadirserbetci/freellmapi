@@ -908,6 +908,9 @@
       gruplar[g].setAttribute('aria-controls', gruplar[g].getAttribute('href').slice(1));
       gruplar[g].addEventListener('click', function (e) { e.preventDefault(); sec(this, true); });
     }
+    // #tani-<grup> bağlantısıyla gelinirse o grup açık başlar.
+    var ilk = location.hash && kutu.querySelector('[data-tani-grup][href="' + location.hash.replace(/"/g, '') + '"]');
+    if (ilk) sec(ilk, true);
   })();
 
   // Bakım hatırlatıcısı: tarih yalnızca burada hesaplanır; hiçbir yere gönderilmez.
