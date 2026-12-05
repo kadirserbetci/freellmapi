@@ -44,6 +44,9 @@ ${S('tag', '<path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-9 9z"/><circle cx="7.5
 ${S('leaf', '<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>')}
 ${S('camera', '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}
 ${S('lock', '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>')}
+${S('power', '<path d="M12 3v8"/><path d="M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/>')}
+${S('sound', '<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}
+${S('chart', '<path d="M4 4v16h16"/><path d="M8 16v-3M12 16V9M16 16v-6"/>')}
 ${S('calendar', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/>')}
 ${S('board', '<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="7" y="9" width="4" height="4"/><path d="M14 9h3m-3 3h3m-10 4h10"/>')}
 ${S('pipe', '<path d="M3 8h8a3 3 0 0 1 3 3v10M3 12h7a0 0 0 0 1 0 0v9"/><path d="M14 4h7m-7 4h7"/>')}

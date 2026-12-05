@@ -2305,3 +2305,50 @@ body:has(.final-cta) .footer__cta { display: none; }
   .kars__etiket { display: none; }
   .kars__ad { margin: 0; }
 }
+
+/* Bakım hatırlatıcısı (kombi bakımı sayfası) */
+.hatirlat__kutu { border: 1px solid var(--line); border-left: 4px solid var(--ember); border-radius: var(--radius); background: #fff; padding: 20px; margin-top: 14px; }
+.hatirlat__form { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; align-items: end; }
+.hatirlat__alan { display: grid; gap: 6px; font-weight: 600; font-size: var(--fs-small); color: var(--navy); }
+.hatirlat__alan select { min-height: 46px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: inherit; font-weight: 500; background: #fff; color: var(--ink, #14213d); }
+.hatirlat__tekrar { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; font-size: var(--fs-small); }
+.hatirlat__tekrar input { width: 20px; height: 20px; accent-color: var(--navy); }
+.prose .hatirlat__sonuc { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--ok-soft); }
+.hatirlat__sonuc strong { color: var(--navy); }
+.hatirlat__eylem { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.prose .hatirlat__eylem a.btn { text-decoration: none; color: var(--navy); }
+.hatirlat__eylem .btn[disabled], .hatirlat__eylem .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.prose .hatirlat__not { margin: 14px 0 0; font-size: var(--fs-small); color: var(--muted); }
+@media (max-width: 520px) { .hatirlat__eylem .btn { flex: 1 1 100%; justify-content: center; } }
+
+/* Arıza bulucu (arıza rehberi ana sayfası) */
+.tani { margin: 0 0 40px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 24px; box-shadow: 0 10px 30px rgba(11, 37, 69, .06); }
+.tani__giris h2 { margin: 0 0 6px; font-size: var(--fs-h3, 1.35rem); }
+.tani__giris p { margin: 0; color: var(--muted); max-width: 68ch; }
+.tani__gruplar { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.tani__grup { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--navy); font-weight: 600; text-decoration: none; background: #fff; transition: border-color .15s ease, background-color .15s ease; }
+.tani__grup .ico { flex: none; color: var(--ember); }
+.tani__grup:hover { border-color: var(--navy); }
+.tani__grup[aria-expanded="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.tani__grup[aria-expanded="true"] .ico { color: var(--ember-on-navy, #ff8a5c); }
+.tani__grup--acil { border-color: var(--ember); background: var(--ember-soft); }
+.tani__grup--acil[aria-expanded="true"] { background: var(--ember-strong); border-color: var(--ember-strong); }
+.tani__grup--acil[aria-expanded="true"] .ico { color: #fff; }
+.tani__panel { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); outline: none; }
+.tani__panel h3 { margin: 0 0 4px; font-size: 1.1rem; display: flex; gap: 8px; align-items: center; }
+.tani__soru { margin: 0 0 12px; color: var(--muted); }
+.tani__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tani__liste a { display: grid; gap: 2px; align-content: start; height: 100%; padding: 12px 14px; border-radius: 10px; background: var(--porcelain); text-decoration: none; color: var(--navy); border: 1px solid transparent; }
+.tani__liste a:hover { border-color: var(--navy); }
+.tani__liste strong { font-weight: 700; }
+.tani__liste span { font-size: var(--fs-small); color: var(--muted); }
+.tani__ek { margin: 12px 0 0; }
+.tani__panel--acil { border-top-color: var(--ember); }
+.tani__panel--acil h3 { color: var(--ember-strong); }
+.tani__panel--acil ol { margin: 8px 0 10px; padding-left: 1.3em; }
+.tani__panel--acil li { margin: 4px 0; font-weight: 600; }
+.tani__panel--acil p { margin: 0; color: var(--muted); font-size: var(--fs-small); }
+.tani__alt { margin: 20px 0 0; font-size: var(--fs-small); color: var(--muted); }
+.tani__alt a, .tani__panel--acil a { color: var(--navy); font-weight: 700; }
+.tani:not(.tani--js) .tani__panel h3 { scroll-margin-top: 90px; }
+@media (max-width: 520px) { .tani { padding: 18px; } .tani__gruplar { grid-template-columns: 1fr 1fr; } .tani__grup { font-size: .92rem; padding: 10px; } }

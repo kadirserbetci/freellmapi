@@ -434,6 +434,29 @@ export function servicesHub() {
 // Hizmet infografiği hangi bölümün başında görünür (bölüm sırası, 0'dan)
 const SAHNE_BOLUM = { 'kombi-tamirati': 2, 'kombi-bakimi': 1, 'kombi-revizyonu': 2, 'kombi-anakart-tamiri': 1, 'petek-temizligi': 1, 'kombi-ariza-tespiti': 1 };
 
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+/** Bakım hatırlatıcısı: tarih yalnızca tarayıcıda hesaplanır, hiçbir veri gönderilmez (site.js). */
+function bakimHatirlatici() {
+  return html`<section class="hatirlat" aria-labelledby="hatirlat" data-hatirlat data-tel="${site.phone.display}" data-url="${abs('/hizmetler/kombi-bakimi/')}" hidden>
+    <h2 id="hatirlat">Bir sonraki bakımı takviminize ekleyin</h2>
+    <p>Son bakımın yapıldığı ayı seçin, bir yıl sonrası için telefonunuzun takvimine hatırlatma ekleyin. Hesap yalnızca tarayıcınızda yapılır; seçtiğiniz tarih bize ya da başka bir yere gönderilmez.</p>
+    <div class="hatirlat__kutu">
+      <form class="hatirlat__form" data-hatirlat-form>
+        <label class="hatirlat__alan"><span>Son bakım ayı</span><select name="ay">${AYLAR.map((a, i) => html`<option value="${i}">${a}</option>`)}</select></label>
+        <label class="hatirlat__alan"><span>Yıl</span><select name="yil"></select></label>
+        <label class="hatirlat__tekrar"><input type="checkbox" name="tekrar" checked> Her yıl aynı ayda yeniden hatırlat</label>
+      </form>
+      <p class="hatirlat__sonuc" data-hatirlat-sonuc aria-live="polite"></p>
+      <div class="hatirlat__eylem">
+        <button type="button" class="btn btn--navy" data-hatirlat-ics>${icon('calendar', 'ico')}<span>Takvime ekle</span></button>
+        <a class="btn btn--outline" href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener" data-hatirlat-google>${icon('calendar', 'ico')}<span>Google Takvim</span></a>
+        <a class="btn btn--outline" href="/servis-kaydi/?hizmet=${encodeURIComponent('Kombi Yıllık Bakımı')}" data-hatirlat-randevu hidden>${icon('wrench', 'ico')}<span>Bakım randevusu iste</span></a>
+      </div>
+      <p class="hatirlat__not">“Takvime ekle” düğmesi bir takvim dosyası indirir; iPhone, Android ve Outlook takvimleri bu dosyayı açar. Bakımı ısıtma sezonu başlamadan, eylül–ekim aylarında yaptırmak randevu bulmayı kolaylaştırır.</p>
+    </div>
+  </section>`;
+}
+
 export function servicePage(s) {
   const path = `/hizmetler/${s.slug}/`;
   const crumbs = [HOME, { name: 'Kombi Servisi', path: '/hizmetler/' }, { name: s.name, path }];
@@ -458,6 +481,7 @@ export function servicePage(s) {
     <nav class="toc" aria-label="Bu sayfada"><p class="toc__title">Bu sayfada</p><ol>${toc.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}<li><a href="#sss">Sık sorulan sorular</a></li></ol></nav>
     ${s.sections.map((sec, i) => html`<section aria-labelledby="b${i + 1}"><h2 id="b${i + 1}">${sec.h2}</h2>${i === Math.min(SAHNE_BOLUM[s.slug] ?? -1, s.sections.length - 1) ? sahneFig(`hizmet-${s.slug}`, { cls: 'sahne-fig--wide' }) : ''}${sec.html}</section>`)}
     ${s.image && s.illus ? html`<div class="illus-inline">${illustrations[s.illus]()}</div>` : ''}
+    ${s.slug === 'kombi-bakimi' ? bakimHatirlatici() : ''}
     <section aria-labelledby="sss"><h2 id="sss">Sık sorulan sorular</h2>${faqList(s.faq, { idPrefix: 's' })}</section>
   </article>
   <div class="content-grid__side">${sideCard({ waMsg, formHref, loc: 'hizmet-yan' })}</div>

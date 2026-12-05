@@ -467,5 +467,621 @@
   "targets": [
    "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/yogusma-gideri/#gorevi"
   ]
+ },
+ {
+  "name": "foto-alev-algilama-sistemi--gorevi",
+  "src": "ai/foto/alev-algilama-sistemi--gorevi.jpg",
+  "title": "Açılmış kombide brülörün üzerindeki alev algılama elektrodunu gösteren teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/alev-algilama-sistemi/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/alev-algilama-sistemi/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-atesleme-elektrodu--gorevi",
+  "src": "ai/foto/atesleme-elektrodu--gorevi.jpg",
+  "title": "Sökülmüş ateşleme elektrodunun uç aralığını kontrol eden teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/atesleme-elektrodu/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/atesleme-elektrodu/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-bruler--gorevi",
+  "src": "ai/foto/bruler--gorevi.jpg",
+  "title": "Açılmış kombide brülörü fırçayla temizleyen teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/bruler/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/bruler/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-iyonizasyon-elektrodu--gorevi",
+  "src": "ai/foto/iyonizasyon-elektrodu--gorevi.jpg",
+  "title": "Sökülmüş iyonizasyon elektrodunun ucunu temizleyen teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/iyonizasyon-elektrodu/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/iyonizasyon-elektrodu/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-plakali-esanjor--gorevi",
+  "src": "ai/foto/plakali-esanjor--gorevi.jpg",
+  "title": "Açılmış kombinin alt kısmındaki plakalı eşanjörü gösteren teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/plakali-esanjor/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/plakali-esanjor/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-tesisat-filtresi--gorevi",
+  "src": "ai/foto/tesisat-filtresi--gorevi.jpg",
+  "title": "Kombinin dönüş hattındaki tesisat filtresini açan teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/tesisat-filtresi/#gorevi",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-parcalari/tesisat-filtresi/#gorevi"
+  ]
+ },
+ {
+  "name": "foto-kombi-alev-algilamiyor--belirtiler",
+  "src": "ai/foto/kombi-alev-algilamiyor--belirtiler.jpg",
+  "title": "Kombinin reset tuşuna bir kez basan ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-alev-algilamiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-alev-algilamiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-alevi-kesiyor--belirtiler",
+  "src": "ai/foto/kombi-alevi-kesiyor--belirtiler.jpg",
+  "title": "Kombinin altındaki gaz vanasının açık olduğunu kontrol eden ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-alevi-kesiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-alevi-kesiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-asiri-isiniyor--belirtiler",
+  "src": "ai/foto/kombi-asiri-isiniyor--belirtiler.jpg",
+  "title": "Kombinin altındaki aşırı ısınmış boruya yaklaşan el",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-asiri-isiniyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-asiri-isiniyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-atesleme-yapmiyor--belirtiler",
+  "src": "ai/foto/kombi-atesleme-yapmiyor--belirtiler.jpg",
+  "title": "Kombinin tuşuna basan, hırkalı ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-atesleme-yapmiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-atesleme-yapmiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-basinc-dusuruyor--belirtiler",
+  "src": "ai/foto/kombi-basinc-dusuruyor--belirtiler.jpg",
+  "title": "İbresi düşük basınç bölgesinde duran kombi manometresi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-basinc-yukseltiyor--belirtiler",
+  "src": "ai/foto/kombi-basinc-yukseltiyor--belirtiler.jpg",
+  "title": "Yüksek basınç gösteren manometre ve damlayan emniyet ventili",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-yukseltiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-yukseltiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-calisip-duruyor--belirtiler",
+  "src": "ai/foto/kombi-calisip-duruyor--belirtiler.jpg",
+  "title": "Kısa sürede çalışıp duran kombiyi izleyen ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-calisip-duruyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-calisip-duruyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-devreye-girmiyor--belirtiler",
+  "src": "ai/foto/kombi-devreye-girmiyor--belirtiler.jpg",
+  "title": "Kombi devreye girmediği için battaniyeye sarınmış aile",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-devreye-girmiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-devreye-girmiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-donma-korumasina-geciyor--belirtiler",
+  "src": "ai/foto/kombi-donma-korumasina-geciyor--belirtiler.jpg",
+  "title": "Camı buz tutmuş kapalı balkona kurulu kombi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-donma-korumasina-geciyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-donma-korumasina-geciyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-dusuk-basincta-calismiyor--belirtiler",
+  "src": "ai/foto/kombi-dusuk-basincta-calismiyor--belirtiler.jpg",
+  "title": "Fenerle kombinin manometresine bakan ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-dusuk-basincta-calismiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-dusuk-basincta-calismiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-ekranda-hata-gosteriyor--belirtiler",
+  "src": "ai/foto/kombi-ekranda-hata-gosteriyor--belirtiler.jpg",
+  "title": "Uyarı simgesi gösteren kombi ekranı",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ekranda-hata-gosteriyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ekranda-hata-gosteriyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-elektrik-almiyor--belirtiler",
+  "src": "ai/foto/kombi-elektrik-almiyor--belirtiler.jpg",
+  "title": "Kombiye elektrik gelmediği için sigorta kutusunu kontrol eden ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-elektrik-almiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-elektrik-almiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-fazla-gaz-yakiyor--belirtiler",
+  "src": "ai/foto/kombi-fazla-gaz-yakiyor--belirtiler.jpg",
+  "title": "Doğal gaz faturasını inceleyen ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-fazla-gaz-yakiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-fazla-gaz-yakiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-gec-isitiyor--belirtiler",
+  "src": "ai/foto/kombi-gec-isitiyor--belirtiler.jpg",
+  "title": "Ilık kalan peteğe dokunan kadın",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-gec-isitiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-gec-isitiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-hata-kodu-veriyor--belirtiler",
+  "src": "ai/foto/kombi-hata-kodu-veriyor--belirtiler.jpg",
+  "title": "Kombi ekranındaki uyarıyı telefonla fotoğraflayan el",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-hata-kodu-veriyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-hata-kodu-veriyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-kisa-araliklarla-calisiyor--belirtiler",
+  "src": "ai/foto/kombi-kisa-araliklarla-calisiyor--belirtiler.jpg",
+  "title": "Kısa aralıklarla çalışan kombiyi saatle izleyen ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-kisa-araliklarla-calisiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-kisa-araliklarla-calisiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-petekleri-isitmiyor--belirtiler",
+  "src": "ai/foto/kombi-petekleri-isitmiyor--belirtiler.jpg",
+  "title": "Soğuk kalan peteğe dokunan el",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-peteklerin-tamamini-isitmiyor--belirtiler",
+  "src": "ai/foto/kombi-peteklerin-tamamini-isitmiyor--belirtiler.jpg",
+  "title": "Peteklerin sıcaklığını kızılötesi termometreyle karşılaştıran teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-peteklerin-tamamini-isitmiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-peteklerin-tamamini-isitmiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-pompa-sesi--belirtiler",
+  "src": "ai/foto/kombi-pompa-sesi--belirtiler.jpg",
+  "title": "Pompa sesini stetoskopla dinleyen teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-pompa-sesi/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-pompa-sesi/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-reset-istiyor--belirtiler",
+  "src": "ai/foto/kombi-reset-istiyor--belirtiler.jpg",
+  "title": "Kombinin reset tuşuna basan parmak",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-reset-istiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-reset-istiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-ses-yapiyor--belirtiler",
+  "src": "ai/foto/kombi-ses-yapiyor--belirtiler.jpg",
+  "title": "Kombiden gelen sesi dinleyen ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ses-yapiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ses-yapiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-sicak-su-dalgali--belirtiler",
+  "src": "ai/foto/kombi-sicak-su-dalgali--belirtiler.jpg",
+  "title": "Duşta suyun sıcaklığını eliyle kontrol eden kişi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-dalgali/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-dalgali/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-sicak-su-vermiyor--belirtiler",
+  "src": "ai/foto/kombi-sicak-su-vermiyor--belirtiler.jpg",
+  "title": "Mutfak musluğundan soğuk akan su",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-vermiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-vermiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-sicak-suya-gecmiyor--belirtiler",
+  "src": "ai/foto/kombi-sicak-suya-gecmiyor--belirtiler.jpg",
+  "title": "Musluk açık olduğu hâlde çalışmayan kombi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-suya-gecmiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-suya-gecmiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-sigorta-attiriyor--belirtiler",
+  "src": "ai/foto/kombi-sigorta-attiriyor--belirtiler.jpg",
+  "title": "Kombi çalışınca atan sigorta şalteri",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sigorta-attiriyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sigorta-attiriyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-su-akitiyor--belirtiler",
+  "src": "ai/foto/kombi-su-akitiyor--belirtiler.jpg",
+  "title": "Kombinin altından damlayan su ve altına konmuş kap",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-akitiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-akitiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-su-eksiltiyor--belirtiler",
+  "src": "ai/foto/kombi-su-eksiltiyor--belirtiler.jpg",
+  "title": "Doldurma musluğuyla kombiye su ekleyen ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-eksiltiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-eksiltiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-surekli-kapaniyor--belirtiler",
+  "src": "ai/foto/kombi-surekli-kapaniyor--belirtiler.jpg",
+  "title": "Kendiliğinden kapanan kombi ve soğuk petek",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-surekli-kapaniyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-surekli-kapaniyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-suyu-isitmadan-devreden-cikiyor--belirtiler",
+  "src": "ai/foto/kombi-suyu-isitmadan-devreden-cikiyor--belirtiler.jpg",
+  "title": "Suyu ısıtmadan devreden çıkan kombiye bakan ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-suyu-isitmadan-devreden-cikiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-suyu-isitmadan-devreden-cikiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-kombi-yuksek-basinca-cikiyor--belirtiler",
+  "src": "ai/foto/kombi-yuksek-basinca-cikiyor--belirtiler.jpg",
+  "title": "Emniyet ventilinden su atan kombinin altındaki ıslaklık",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-yuksek-basinca-cikiyor/#belirtiler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-yuksek-basinca-cikiyor/#belirtiler"
+  ]
+ },
+ {
+  "name": "foto-dis-hava-sensoru-ve-isitma-egrisi--isitma-egrisi",
+  "src": "ai/foto/dis-hava-sensoru-ve-isitma-egrisi--isitma-egrisi.jpg",
+  "title": "Binanın gölgeli cephesine takılmış dış hava sensörü",
+  "where": "/kombi-teknik-bilgi-merkezi/enerji-verimliligi/dis-hava-sensoru-ve-isitma-egrisi/#isitma-egrisi",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/enerji-verimliligi/dis-hava-sensoru-ve-isitma-egrisi/#isitma-egrisi"
+  ]
+ },
+ {
+  "name": "foto-isi-kayiplari-nereden-olur--binadan-kayip",
+  "src": "ai/foto/isi-kayiplari-nereden-olur--binadan-kayip.jpg",
+  "title": "Kışın eski pencerelerinden ısı kaçan apartman",
+  "where": "/kombi-teknik-bilgi-merkezi/enerji-verimliligi/isi-kayiplari-nereden-olur/#binadan-kayip",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/enerji-verimliligi/isi-kayiplari-nereden-olur/#binadan-kayip"
+  ]
+ },
+ {
+  "name": "foto-kombi-dogal-gaz-tuketimi-nasil-azaltilir--oncelik-sirasiyla-yapilacaklar",
+  "src": "ai/foto/kombi-dogal-gaz-tuketimi-nasil-azaltilir--oncelik-sirasiyla-yapilacaklar.jpg",
+  "title": "Termostatik vana başını ayarlayan el",
+  "where": "/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir/#oncelik-sirasiyla-yapilacaklar",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir/#oncelik-sirasiyla-yapilacaklar"
+  ]
+ },
+ {
+  "name": "foto-kombi-kapasitesi-nasil-secilir--iki-ihtiyac-tek-cihaz",
+  "src": "ai/foto/kombi-kapasitesi-nasil-secilir--iki-ihtiyac-tek-cihaz.jpg",
+  "title": "Ev planı üzerinden kombi seçimini konuşan teknisyen ve ev sahibi",
+  "where": "/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombi-kapasitesi-nasil-secilir/#iki-ihtiyac-tek-cihaz",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombi-kapasitesi-nasil-secilir/#iki-ihtiyac-tek-cihaz"
+  ]
+ },
+ {
+  "name": "foto-kombinin-dusuk-verimle-calismasinin-nedenleri--teknik-nedenler",
+  "src": "ai/foto/kombinin-dusuk-verimle-calismasinin-nedenleri--teknik-nedenler.jpg",
+  "title": "Baca gazı analiz cihazıyla ölçüm yapan teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombinin-dusuk-verimle-calismasinin-nedenleri/#teknik-nedenler",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/enerji-verimliligi/kombinin-dusuk-verimle-calismasinin-nedenleri/#teknik-nedenler"
+  ]
+ },
+ {
+  "name": "foto-termostatik-vana-ile-oda-bazli-isitma--her-oda-ayni-sicakligi-istemez",
+  "src": "ai/foto/termostatik-vana-ile-oda-bazli-isitma--her-oda-ayni-sicakligi-istemez.jpg",
+  "title": "Yatak odasında termostatik vanalı petek",
+  "where": "/kombi-teknik-bilgi-merkezi/enerji-verimliligi/termostatik-vana-ile-oda-bazli-isitma/#her-oda-ayni-sicakligi-istemez",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/enerji-verimliligi/termostatik-vana-ile-oda-bazli-isitma/#her-oda-ayni-sicakligi-istemez"
+  ]
+ },
+ {
+  "name": "foto-yogusmali-kombi-verimi-nasil-artirilir--anahtar-donus-suyu-sicakligi",
+  "src": "ai/foto/yogusmali-kombi-verimi-nasil-artirilir--anahtar-donus-suyu-sicakligi.jpg",
+  "title": "Mutfak duvarındaki yoğuşmalı kombi ve düzgün tesisatı",
+  "where": "/kombi-teknik-bilgi-merkezi/enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir/#anahtar-donus-suyu-sicakligi",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir/#anahtar-donus-suyu-sicakligi"
+  ]
+ },
+ {
+  "name": "foto-baca-gazi-analizi-nedir--ne-olculur",
+  "src": "ai/foto/baca-gazi-analizi-nedir--ne-olculur.jpg",
+  "title": "Kombi bacasına analiz probu yerleştiren teknisyen",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-bakimi/baca-gazi-analizi-nedir/#ne-olculur",
+  "tool": "Yapay zekâ ile üretildi (sdapi)",
+  "widths": [
+   560,
+   960
+  ],
+  "targets": [
+   "foto:/kombi-teknik-bilgi-merkezi/kombi-bakimi/baca-gazi-analizi-nedir/#ne-olculur"
+  ]
  }
 ]

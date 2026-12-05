@@ -1,4 +1,5 @@
 // Kombi Teknik Bilgi Merkezi, hata kodu kütüphanesi ve marka rehberi şablonları.
+import { arizaBulucu } from './sihirbaz.mjs';
 import { site } from '../config.mjs';
 import { serviceBySlug } from '../content/services.mjs';
 import { esc, html, stripTags, trDate } from '../lib/html.mjs';
@@ -323,6 +324,7 @@ export function kbCategoryPage(cat) {
   })}
 <div class="wrap section kb-cat">
   ${cat.intro ? html`<div class="prose kb-cat__intro">${md(cat.intro)}</div>` : ''}
+  ${cat.slug === 'kombi-arizalari' ? arizaBulucu() : ''}
   ${cat.qaGroups ? qaGroupsHtml(groups) : groups.map((g, gi) => html`${g.title ? html`<h2 class="kb-cat__group" id="grup-${gi + 1}">${esc(g.title)}</h2>` : ''}<ul class="kcards kcards--4">${g.items.map((a) => kbCard(a, { headingLevel: g.title ? 3 : 2 }))}</ul>`)}
 </div>
 ${section({ cls: 'section--alt', title: 'Diğer kategoriler', headId: 'diger-kat', body: html`<ul class="chips">${kb.categories.filter((c) => c !== cat).map((c) => html`<li><a class="chip" href="${c.path}">${icon(c.icon, 'ico ico--sm')}${esc(c.name)}</a></li>`)}</ul>` })}

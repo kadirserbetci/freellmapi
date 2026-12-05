@@ -887,5 +887,133 @@
     f.kod.addEventListener('change', goster);
   })();
 
+  // Arıza bulucu: belirti grubu seçilince yalnızca o grubun seçenekleri görünür.
+  (function () {
+    var kutu = document.querySelector('[data-tani]');
+    if (!kutu) return;
+    var gruplar = kutu.querySelectorAll('[data-tani-grup]');
+    var paneller = kutu.querySelectorAll('[data-tani-panel]');
+    kutu.classList.add('tani--js');
+    for (var i = 0; i < paneller.length; i++) paneller[i].hidden = true;
+    function sec(a, odak) {
+      var id = a.getAttribute('href').slice(1);
+      for (var j = 0; j < gruplar.length; j++) gruplar[j].setAttribute('aria-expanded', gruplar[j] === a ? 'true' : 'false');
+      for (var k = 0; k < paneller.length; k++) paneller[k].hidden = paneller[k].id !== id;
+      var p = document.getElementById(id);
+      if (odak && p) { p.focus({ preventScroll: true }); p.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); }
+      if (window.gtag) try { window.gtag('event', 'ariza_bulucu', { grup: a.getAttribute('data-tani-grup') }); } catch (e) { /* yok */ }
+    }
+    for (var g = 0; g < gruplar.length; g++) {
+      gruplar[g].setAttribute('aria-expanded', 'false');
+      gruplar[g].setAttribute('aria-controls', gruplar[g].getAttribute('href').slice(1));
+      gruplar[g].addEventListener('click', function (e) { e.preventDefault(); sec(this, true); });
+    }
+  })();
+
+  // Bakım hatırlatıcısı: tarih yalnızca burada hesaplanır; hiçbir yere gönderilmez.
+  (function () {
+    var kutu = document.querySelector('[data-hatirlat]');
+    if (!kutu) return;
+    var f = kutu.querySelector('[data-hatirlat-form]');
+    var sonuc = kutu.querySelector('[data-hatirlat-sonuc]');
+    var google = kutu.querySelector('[data-hatirlat-google]');
+    var randevu = kutu.querySelector('[data-hatirlat-randevu]');
+    var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    var bugun = new Date();
+    for (var y = bugun.getFullYear(); y >= bugun.getFullYear() - 4; y--) {
+      var o = document.createElement('option'); o.value = y; o.textContent = y; f.yil.appendChild(o);
+    }
+    f.ay.value = String(bugun.getMonth());
+    var tel = kutu.getAttribute('data-tel') || '';
+    var url = kutu.getAttribute('data-url') || '';
+    var iki = function (n) { return (n < 10 ? '0' : '') + n; };
+    var gun = function (d) { return d.getFullYear() + iki(d.getMonth() + 1) + iki(d.getDate()); };
+    function hesapla() {
+      var son = new Date(+f.yil.value, +f.ay.value, 1);
+      var sonraki = new Date(son.getFullYear() + 1, son.getMonth(), 1);
+      var buAy = new Date(bugun.getFullYear(), bugun.getMonth(), 1);
+      // Bir yıldan uzun süre geçtiyse hatırlatma gelecek ayın başına kurulur.
+      var gecti = sonraki < buAy;
+      var hedef = gecti ? new Date(bugun.getFullYear(), bugun.getMonth() + 1, 1) : sonraki;
+      return { son: son, sonraki: sonraki, hedef: hedef, gecti: gecti, gelecek: son > buAy };
+    }
+    function metin(h) {
+      return 'Son bakım: ' + AY[h.son.getMonth()] + ' ' + h.son.getFullYear() + '. Yıllık kombi bakımı zamanı.\nRandevu için Kombi 7/24 Ankara: ' + tel + '\n' + url;
+    }
+    function guncelle() {
+      var h = hesapla();
+      var ad = AY[h.hedef.getMonth()] + ' ' + h.hedef.getFullYear();
+      sonuc.textContent = '';
+      var b = document.createElement('strong');
+      if (h.gelecek) {
+        b.textContent = 'Seçtiğiniz ay henüz gelmedi.';
+        sonuc.appendChild(b);
+        sonuc.appendChild(document.createTextNode(' Son bakımın yapıldığı ayı seçin.'));
+      } else if (h.gecti) {
+        b.textContent = 'Son bakımın üzerinden bir yıldan fazla geçmiş.';
+        sonuc.appendChild(b);
+        sonuc.appendChild(document.createTextNode(' Bakım zamanı gelmiş görünüyor. Hatırlatmayı ' + ad + ' başına kurarız; isterseniz hemen randevu isteyebilirsiniz.'));
+      } else {
+        b.textContent = 'Sonraki bakım: ' + ad;
+        sonuc.appendChild(b);
+        sonuc.appendChild(document.createTextNode(' (son bakımdan bir yıl sonra).'));
+      }
+      randevu.hidden = !h.gecti;
+      var tekrar = f.tekrar.checked;
+      var bitis = new Date(h.hedef.getFullYear(), h.hedef.getMonth(), 2);
+      google.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Kombi bakımı zamanı') +
+        '&dates=' + gun(h.hedef) + '/' + gun(bitis) + '&details=' + encodeURIComponent(metin(h)) + (tekrar ? '&recur=' + encodeURIComponent('RRULE:FREQ=YEARLY') : '');
+      kutu.querySelector('[data-hatirlat-ics]').disabled = h.gelecek;
+      google.setAttribute('aria-disabled', h.gelecek ? 'true' : 'false');
+      return h;
+    }
+    function ics() {
+      var h = guncelle();
+      if (h.gelecek) return;
+      var kac = function (s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
+      var simdi = new Date();
+      var damga = simdi.getUTCFullYear() + iki(simdi.getUTCMonth() + 1) + iki(simdi.getUTCDate()) + 'T' + iki(simdi.getUTCHours()) + iki(simdi.getUTCMinutes()) + '00Z';
+      var satir = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kombi 7/24 Ankara//Bakim hatirlatma//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:bakim-' + gun(h.hedef) + '-' + simdi.getTime() + '@kombi724ankara.com',
+        'DTSTAMP:' + damga,
+        'DTSTART;VALUE=DATE:' + gun(h.hedef),
+        'DTEND;VALUE=DATE:' + gun(new Date(h.hedef.getFullYear(), h.hedef.getMonth(), h.hedef.getDate() + 1)),
+        f.tekrar.checked ? 'RRULE:FREQ=YEARLY' : '',
+        'SUMMARY:' + kac('Kombi bakımı zamanı'),
+        'DESCRIPTION:' + kac(metin(h)),
+        'URL:' + url,
+        'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + kac('Kombi bakımı zamanı'), 'TRIGGER;RELATED=START:PT10H', 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].filter(Boolean).map(function (l) {
+        // RFC 5545: 75 baytı aşan satırlar katlanır (UTF-8 karakterler bölünmeden).
+        var out = '', n = 0;
+        for (var i = 0; i < l.length; i++) {
+          var c = l[i], b = encodeURIComponent(c).replace(/%../g, 'x').length;
+          if (n + b > 73) { out += '\r\n '; n = 1; }
+          out += c; n += b;
+        }
+        return out;
+      }).join('\r\n') + '\r\n';
+      var blob = new Blob([satir], { type: 'text/calendar;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'kombi-bakim-hatirlatma.ics';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      if (window.gtag) try { window.gtag('event', 'bakim_hatirlatma', { yontem: 'ics' }); } catch (e) { /* yok */ }
+    }
+    f.addEventListener('change', guncelle);
+    f.addEventListener('submit', function (e) { e.preventDefault(); });
+    kutu.querySelector('[data-hatirlat-ics]').addEventListener('click', ics);
+    google.addEventListener('click', function (e) {
+      if (google.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+      if (window.gtag) try { window.gtag('event', 'bakim_hatirlatma', { yontem: 'google' }); } catch (er) { /* yok */ }
+    });
+    guncelle();
+    kutu.hidden = false;
+  })();
+
   setupConsent();
 })();

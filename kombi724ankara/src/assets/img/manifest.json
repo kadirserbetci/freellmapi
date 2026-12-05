@@ -725,5 +725,357 @@
    560,
    960
   ]
+ },
+ "foto-alev-algilama-sistemi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-atesleme-elektrodu--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-bruler--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-iyonizasyon-elektrodu--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-plakali-esanjor--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-tesisat-filtresi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-alev-algilamiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-alevi-kesiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-asiri-isiniyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-atesleme-yapmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-basinc-dusuruyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-basinc-yukseltiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-calisip-duruyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-devreye-girmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-donma-korumasina-geciyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-dusuk-basincta-calismiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-ekranda-hata-gosteriyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-elektrik-almiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-fazla-gaz-yakiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-gec-isitiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-hata-kodu-veriyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-kisa-araliklarla-calisiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-petekleri-isitmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-peteklerin-tamamini-isitmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-pompa-sesi--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-reset-istiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-ses-yapiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-sicak-su-dalgali--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-sicak-su-vermiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-sicak-suya-gecmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-sigorta-attiriyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-su-akitiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-su-eksiltiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-surekli-kapaniyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-suyu-isitmadan-devreden-cikiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-yuksek-basinca-cikiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-dis-hava-sensoru-ve-isitma-egrisi--isitma-egrisi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-isi-kayiplari-nereden-olur--binadan-kayip": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-dogal-gaz-tuketimi-nasil-azaltilir--oncelik-sirasiyla-yapilacaklar": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-kapasitesi-nasil-secilir--iki-ihtiyac-tek-cihaz": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombinin-dusuk-verimle-calismasinin-nedenleri--teknik-nedenler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-termostatik-vana-ile-oda-bazli-isitma--her-oda-ayni-sicakligi-istemez": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-yogusmali-kombi-verimi-nasil-artirilir--anahtar-donus-suyu-sicakligi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-baca-gazi-analizi-nedir--ne-olculur": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
  }
 }
