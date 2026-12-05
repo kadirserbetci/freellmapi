@@ -72,6 +72,10 @@ export const modeller = [
       { ad: 'Kullanma kılavuzu', url: DD + '/downloads/ademix-kullanm-klavuzu-3072082.pdf' },
     ],
     kod: { tur: 'vg2', liste: VG2_41, kaynak: { ad: 'DemirDöküm ademiX montaj ve bakım kılavuzu, Ek C “Arıza kodları”', url: DD + '/downloads/ademix-montaj-ve-bakm-klavuzu-3072083.pdf' } } },
+  // Güncel ürün listesinde yok (2026-12-04); üreticinin sitesindeki kullanma kılavuzu (0020301215_00) sürümleri ve iki kullanıcı kodunu verir.
+  { marka: 'demirdokum', slug: 'atromix', ad: 'Atromix', varyantlar: ['P 20 – A/2', 'P 24 – A/2', 'P 28 – A/2'], durum: 'eski', url: DD + '/downloads/atromix-operating-instructions-eng-2954606.pdf',
+    kilavuzlar: [{ ad: 'Kullanma kılavuzu (İngilizce, 0020301215_00)', url: DD + '/downloads/atromix-operating-instructions-eng-2954606.pdf' }],
+    not: 'Üreticinin kullanma kılavuzundaki arıza tablosunda iki kod tanımlıdır: F.22 ısıtma tesisatında su eksikliğini, F.28 art arda başarısız ateşleme denemelerinden sonra cihazın arıza konumuna geçtiğini gösterir. Tam arıza kodu tablosu bu belgede yer almadığı için ayrıca kod listesi yayımlamıyoruz.' },
 
   // ---------------------------------------------------------------- Protherm
   { marka: 'protherm', slug: 'lynx-condens', ad: 'Lynx Condens', varyantlar: ['24 kW', '28 kW'], durum: 'uretimde', url: PR + '/yogusmali-kombiler/lynx-condens',
