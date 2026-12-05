@@ -2257,3 +2257,7 @@ body:has(.final-cta) .footer__cta { display: none; }
 .envrozet--ok { background: var(--ok-soft); color: #174a2d; }
 .envrozet--kismi { background: #e8eef7; color: var(--navy); }
 .envrozet--bekle { background: var(--warn-soft); color: #5c3600; }
+/* Blog yazısı bilgi satırı: ayırıcı nokta satır başına düşmesin diye boşlukla ayrılır */
+.phero__meta--yazi { gap: 4px 16px; }
+.phero__meta--yazi span { display: inline-flex; align-items: center; gap: 5px; }
+.birim { text-transform: none; }

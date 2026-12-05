@@ -283,6 +283,11 @@ const markForeign = (s) => s.replace(/<(h[1-3]|strong|a class="btn[^"]*"|span cl
   /<(h[1-3]|strong|a|span)\b/.test(inner) && open.startsWith('h') === false ? m
     : `<${open}${attrs}>${inner.replace(/(^|>)([^<]+)/g, (mm, gt, text) => gt + text.replace(FOREIGN_BRANDS, '<span lang="en">$1</span>'))}</${close}>`);
 
+// Büyük harfe çevrilen başlıklarda birimler yazıldığı gibi kalsın (“kWh”, “KWH” olmasın)
+const BIRIM = /(^|[\s(])(kWh|kW|kcal\/h|mbar|m³)(?=[\s,.?)!:;]|$)/g;
+const markUnits = (s) => s.replace(/<(h[1-3])([^>]*)>([\s\S]*?)<\/\1>/g, (m, t, a, inner) =>
+  `<${t}${a}>${inner.replace(/(^|>)([^<]+)/g, (mm, gt, text) => gt + text.replace(BIRIM, '$1<span class="birim">$2</span>'))}</${t}>`);
+
 // Önizleme: CSS/JS gömülür, yalnızca WebP kullanılır, bağlantılar dosya-göreli olur.
 const previewize = (html, path) => relativize(codeAlias(html
   .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
@@ -297,7 +302,7 @@ const previewize = (html, path) => relativize(codeAlias(html
   .replace(/<iframe class="mapbox__frame"[^>]*><\/iframe>/g, '')), path);
 
 for (const p of pages) {
-  const html = markForeign(p.html);
+  const html = markUnits(markForeign(p.html));
   write(pageFile(p.path), PREVIEW ? previewize(html, p.path) : html);
 }
 

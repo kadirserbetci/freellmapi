@@ -173,7 +173,7 @@ export function blogPost(p, all) {
     h1: esc(p.title),
     lead: esc(p.description),
     media,
-    extra: html`<p class="phero__meta">${cat ? html`<a href="/blog/kategori/${cat.slug}/">${esc(cat.name)}</a> · ` : ''}Yayın: <time datetime="${p.date}">${trDate(p.date)}</time> · Güncelleme: <time datetime="${p.updated}">${trDate(p.updated)}</time> · ${p.readMin} dk okuma</p>`,
+    extra: html`<p class="phero__meta phero__meta--yazi">${cat ? html`<a href="/blog/kategori/${cat.slug}/">${esc(cat.name)}</a>` : ''}<span>${icon('calendar', 'ico ico--sm')}Yayın: <time datetime="${p.date}">${trDate(p.date)}</time></span><span>Güncelleme: <time datetime="${p.updated}">${trDate(p.updated)}</time></span><span>${icon('clock', 'ico ico--sm')}${p.readMin} dk okuma</span></p>`,
   })}
 <div class="wrap content-grid">
   <article class="prose blog-article" data-progress>

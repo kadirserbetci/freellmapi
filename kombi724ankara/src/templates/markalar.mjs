@@ -146,7 +146,7 @@ ${independentBox()}
     ${guide?.about ? html`<p>${guide.about}</p>` : ''}
     <h2>${esc(b.name)} kombiler için verdiğimiz hizmetler</h2>
     <ul class="service-rows service-rows--compact">${services.map(
-      (s) => html`<li><a class="service-row" href="/hizmetler/${s.slug}/"><span class="service-row__icon">${icon(s.icon)}</span><span><strong>${esc(b.name)} ${s.name.replace(/^Kombi /, 'kombi ').replace(/^Petek/, 'petek')}</strong></span>${icon('chev-r', 'ico')}</a></li>`
+      (s) => html`<li><a class="service-row" href="/hizmetler/${s.slug}/"><span class="service-row__icon">${icon(s.icon)}</span><span><strong>${/^Petek/.test(s.name) ? esc(s.name[0] + s.name.slice(1).toLocaleLowerCase('tr')) : html`${esc(b.name)} ${s.name.toLocaleLowerCase('tr')}`}</strong></span>${icon('chev-r', 'ico')}</a></li>`
     )}</ul>
     ${modeller.some((m) => m.marka === b.slug) ? html`<h2 id="modeller">${esc(b.name)} kombi modelleri</h2>
     <p>Model sayfalarında yalnızca o modelin kılavuzundaki hata kodları ve üreticinin teknik özellik tablosu yer alır.</p>
