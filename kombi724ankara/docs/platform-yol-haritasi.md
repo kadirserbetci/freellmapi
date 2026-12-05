@@ -1,23 +1,34 @@
 # Kombi 7/24 Ankara — dijital servis platformu yol haritası
 
-Son güncelleme: 2026-12-03. Brif: "Kapsamlı dijital teknik servis platformu" ve "Fotoğraf ve görsel yönetim projesi".
+Son güncelleme: 2026-12-05. Brif: "Kapsamlı dijital teknik servis platformu" ve "Fotoğraf ve görsel yönetim projesi".
 
 ## Durum özeti
 
 | Aşama | Konu | Durum |
 |---|---|---|
-| 1 | Mevcut site denetimi (726 sayfa, statik üretici, Decap içerik yönetimi, WhatsApp formu) | Tamam |
-| 9 | Servis ücreti hesaplayıcı `/servis-ucreti-hesapla/` + Şeffaf Fiyat Rehberi | **Tamam (fiyatlar onay bekliyor)** |
-| 10 | Servis kaydı: hesaplayıcıdan, hizmet ve hata kodundan ön doldurma | Kısmen (marka→model→kod zinciri model kataloğuyla gelecek) |
+| 1 | Mevcut site denetimi (statik üretici, Decap içerik yönetimi, WhatsApp formu) | Tamam (şu an 779 sayfa) |
+| 9 | Fiyat teklifi `/fiyat-teklifi/` (tutarsız, WhatsApp ile kabataslak ücret tahmini) | **Tamam** — sitede hiçbir tutar yazmaz (işletme kararı, aşağıda) |
+| 10 | Servis kaydı: marka→model→kod zinciri, sayfadan ön doldurma, mesaj önizleme | Tamam |
 | 8 | Fixi araştırması ve fiyat içe aktarma | CSV içe aktarma hazır (`scripts/fiyat-ice-aktar.mjs`); resmî API bulunamadı |
-| 18 | Yönetici paneli: fiyat yönetimi | Decap'e eklendi (`/yonetim/icerik/` → SEO ayarları → Fiyat yönetimi); GitHub girişi kurulumu bekliyor |
-| 2–6 | Model kataloğu, model sayfaları, model bazlı hata kodları | Sırada |
-| 4, 12 | Görsel yönetimi, envanter, yükleme/eşleştirme | Sırada |
-| 7 | Fotoğraflı yedek parça kataloğu | Parça sayfaları var; fotoğraf ve fiyat bağlantısı sırada |
-| 11 | İlçe ve mahalle sayfaları | Var (9 ilçe, mahalle listeleri); geliştirme sırada |
+| 18 | Yönetici paneli: fiyat yönetimi | Decap'te var; tutarlar sitede gösterilmediği için yalnızca iç kayıt |
+| 2–6 | Model kataloğu, model sayfaları, model bazlı hata kodları, hata kodu bulucu | Tamam |
+| 4, 12 | Görsel yönetimi: `/yonetim/gorsel-envanteri/`, `scripts/model-foto.py` | Tamam; işletme fotoğrafları bekleniyor |
+| 15 | Hizmet karşılaştırma tablosu (bakım, tamir, revizyon, petek) | Tamam |
+| 16 | Bakım hatırlatma: kombi bakımı sayfasında takvime ekleme (.ics, Google Takvim) | Tamam — veri toplanmaz; SMS/WhatsApp hatırlatması için açık rıza + sunucu gerekir |
+| 17 | Arıza bulucu: belirtiden arıza rehberine; gaz kokusunda 187 | Tamam (`/kombi-teknik-bilgi-merkezi/kombi-arizalari/`) |
+| 7 | Fotoğraflı yedek parça kataloğu | Parça sayfaları var; gerçek parça fotoğrafları bekleniyor |
+| 11 | İlçe ve mahalle sayfaları | Var (9 ilçe, mahalle listeleri, sınır haritası) |
 | 13–14 | 1.000+ sayfa SEO denetimi, son testler | Her aşamada sürüyor |
 
-## Ücret hesaplayıcı nasıl çalışır?
+## Fiyat kararı (2026-12-04)
+
+İşletme sahibinin talimatı: **sitede hiçbir zaman ücret veya fiyat yazılmaz.**
+- Fiyat teklifi aracı tutar göstermez; ziyaretçiyi WhatsApp'a yönlendirir ve "kabataslak ücret tahmini" ister.
+- Metin: ücret kombi görüldükten, arıza tespiti yapıldıktan sonra kesinleşir; her ziyarette ziyaret ücreti alınır.
+- Aşağıdaki hesaplayıcı ve taslak aralıklar yalnızca iç kayıt olarak durur; canlı ve önizleme derlemeleri tutar yayımlamaz.
+- Brifteki min/maks aralıklar ve 12.000–15.000 TL revizyon rakamı bu kararla çelişir; işletme onayı olmadan yayımlanmaz.
+
+## Ücret hesaplayıcı nasıl çalışır? (iç kayıt; tutarlar yayımlanmaz)
 
 - Tek veri kaynağı: `content/fiyatlar.json` (yönetim panelinden de düzenlenir).
 - Her kalemin `durum` alanı var:
