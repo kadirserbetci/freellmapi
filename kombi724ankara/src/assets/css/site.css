@@ -2261,3 +2261,26 @@ body:has(.final-cta) .footer__cta { display: none; }
 .phero__meta--yazi { gap: 4px 16px; }
 .phero__meta--yazi span { display: inline-flex; align-items: center; gap: 5px; }
 .birim { text-transform: none; }
+
+/* Hata kodu bulucu: marka → model → kod; sonuç kartı ve servis düğmeleri */
+.kodbul { padding: 28px 0 8px; }
+.kodbul__kutu { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; padding: 22px; box-shadow: 0 10px 30px rgba(11, 37, 69, .06); }
+.kodbul__giris h2 { margin: 0 0 6px; font-size: var(--fs-h3, 1.35rem); }
+.kodbul__giris p { margin: 0; color: var(--muted); font-size: var(--fs-small); max-width: 70ch; }
+.kodbul__form { display: grid; gap: 12px; margin-top: 18px; }
+@media (min-width: 760px) { .kodbul__form { grid-template-columns: 1fr 1fr 1fr; } }
+.kodbul__alan { display: grid; gap: 6px; font-size: var(--fs-small); font-weight: 700; color: var(--navy); }
+.kodbul__alan select, .kodbul__alan input { height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: inherit; font-weight: 500; color: var(--ink, var(--navy)); background: #fff; width: 100%; min-width: 0; }
+.kodbul__alan input { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.kodbul__alan :disabled { background: var(--surface-2, #f3f6f9); color: var(--muted); }
+.kodbul__sonuc { margin-top: 18px; padding: 18px; border-radius: 12px; background: var(--surface-2, #f3f6f9); border-left: 4px solid var(--ember); }
+.kodbul__sonuc h3 { margin: 2px 0 8px; font-size: 1.15rem; }
+.kodbul__sonuc p { margin: 0 0 8px; font-size: var(--fs-small); line-height: 1.55; }
+.kodbul__etiket { font-size: var(--fs-xs) !important; font-weight: 700; color: var(--ember-strong); }
+.kodbul__anlam { font-weight: 600; color: var(--navy); }
+.kodbul__uyari { padding: 10px 12px; border-radius: 8px; background: var(--warn-soft); color: #5c3600; }
+.kodbul__dugmeler { display: grid; gap: 8px; margin: 14px 0 6px; }
+@media (min-width: 560px) { .kodbul__dugmeler { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .kodbul__dugmeler { grid-template-columns: repeat(4, auto); justify-content: start; } }
+.kodbul__dugmeler .btn { justify-content: center; }
+.kodbul__tum { margin: 6px 0 0 !important; }

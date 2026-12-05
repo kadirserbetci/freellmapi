@@ -384,6 +384,7 @@ export function codesHub() {
     media: html`<figure class="phero__fig phero__fig--sahne">${sahneImg('sayfa-hata-kodlari', { loading: 'eager', priority: true })}</figure>`,
   })}
 ${independentBox()}
+<!--KOD-BULUCU-->
 <div class="wrap section">
   <div class="prose prose--wide">
     <aside class="note note--dikkat"><p class="note__title">Önemli</p><p>Aynı kod, aynı markanın farklı modellerinde farklı anlama gelebilir. Kodun sizin cihazınızdaki anlamı için cihazın kullanma kılavuzunu esas alın. Kod reset sonrası tekrar ediyorsa kombiyi zorlamayın ve servis talebi oluşturun.</p></aside>

@@ -812,5 +812,80 @@
     });
   })();
 
+  // ---------------------------------------------------------------- Hata kodu bulucu: marka → model → kod → sonuç ve servis seçenekleri
+  (function () {
+    var kutu = $('[data-kodbul]');
+    if (!kutu || !window.fetch) return;
+    var form = $('[data-kodbul-form]', kutu), sonuc = $('[data-kodbul-sonuc]', kutu);
+    var f = form.elements, SM = {}, yuklendi = null;
+    var KOK = root.getAttribute('data-kok') || '/';
+    var yolu = function (p) { return KOK === '/' ? p : KOK + p.replace(/^\//, '').replace(/\/$/, '/index.html').replace(/\/index\.html(\?|#|$)/, '/index.html$1'); };
+    var sade = function (t) { return trNorm(t).replace(/[\s.\-]/g, ''); };
+    function veri() {
+      yuklendi = yuklendi || fetch(KOK + 'servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; }).catch(function () { SM = {}; });
+      return yuklendi;
+    }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function model() { return ((SM[f.marka.value] || []).filter(function (m) { return m.ad === f.model.value; }))[0]; }
+    function modelleriDoldur() {
+      var ms = (SM[f.marka.value] || []).filter(function (m) { return m.kodlar.length; });
+      f.model.textContent = '';
+      f.model.appendChild(new Option(ms.length ? 'Model seçin' : 'Önce marka seçin', ''));
+      ms.forEach(function (m) { f.model.appendChild(new Option(m.ad + ' (' + m.kodlar.length + ' kod)', m.ad)); });
+      f.model.disabled = !ms.length;
+      if (ms.length === 1) f.model.value = ms[0].ad;
+      kodlariDoldur();
+    }
+    function kodlariDoldur() {
+      var m = model(), dl = $('#kodbul-kodlar');
+      dl.textContent = '';
+      f.kod.disabled = !m;
+      f.kod.value = '';
+      if (m) m.kodlar.forEach(function (k) { var o = document.createElement('option'); o.value = k[0]; o.label = k[1].slice(0, 70); dl.appendChild(o); });
+      goster();
+    }
+    function dugme(href, cls, metin, ikon) {
+      var a = el('a', 'btn ' + cls); a.href = href;
+      if (ikon) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ico'); s.setAttribute('aria-hidden', 'true'); var u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + ikon); s.appendChild(u); a.appendChild(s); }
+      a.appendChild(el('span', '', metin)); return a;
+    }
+    function goster() {
+      var m = model(), q = sade(f.kod.value);
+      sonuc.textContent = '';
+      if (!m || !q) { sonuc.hidden = true; return; }
+      var k = m.kodlar.filter(function (x) { return sade(x[0]) === q; })[0];
+      var marka = f.marka.value, tam = marka + ' ' + m.ad, kod = k ? k[0] : f.kod.value.trim().toUpperCase().slice(0, 12);
+      var slug = (m.yol.split('/')[2] || '');
+      sonuc.hidden = false;
+      sonuc.appendChild(el('p', 'kodbul__etiket', k ? 'Kılavuzda tanımlı kod' : 'Kod bu modelin listesinde yok'));
+      sonuc.appendChild(el('h3', '', tam + ' kombinizde ' + kod + ' hata kodu'));
+      if (k) {
+        sonuc.appendChild(el('p', 'kodbul__anlam', m.ad + ' kılavuzuna göre bu kod şu durumu gösterir: “' + k[1] + '”.'));
+        sonuc.appendChild(el('p', '', 'Aynı belirtiye farklı arızalar yol açabilir; kesin nedenin belirlenmesi için cihazın yerinde incelenmesi gerekir. Kombi 7/24 Ankara teknik ekibinden arıza tespiti ve servis desteği isteyebilirsiniz.'));
+        if (/gaz|alev|ateşleme|yanma|duman|baca/i.test(k[1])) sonuc.appendChild(el('p', 'kodbul__uyari', 'Gaz kokusu alıyorsanız kombiyi çalıştırmayın, elektrik düğmelerine dokunmayın; ortamdan çıkıp güvenli bir yerden 187 Doğal Gaz Acil hattını arayın.'));
+      } else {
+        sonuc.appendChild(el('p', '', 'Yazdığınız kod ' + tam + ' kılavuzundaki listede bulunmuyor. Kodun yazılışını (nokta, sıfır, harf) kontrol edin ya da ekrandaki kodu bize iletin; cihazın kılavuzuna göre değerlendirelim.'));
+      }
+      var not = tam + ' kombimde ' + kod + ' hata kodu var.';
+      var bar = el('div', 'kodbul__dugmeler');
+      bar.appendChild(dugme(yolu('/servis-kaydi/') + '?marka=' + encodeURIComponent(marka) + '&model=' + encodeURIComponent(m.ad) + '&kod=' + encodeURIComponent(kod), 'btn--ember', 'Servis kaydı oluştur', 'form'));
+      bar.appendChild(dugme('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, Kombi 7/24 Ankara. ' + not + (k ? ' (Kılavuzdaki anlamı: ' + k[1] + ')' : '') + ' Bilgi almak istiyorum.'), 'btn--wa', 'WhatsApp’tan bilgi al', 'whatsapp'));
+      var tel = $('a[href^="tel:"]');
+      if (tel) bar.appendChild(dugme(tel.getAttribute('href'), 'btn--navy', 'Hemen ara', 'phone'));
+      bar.appendChild(dugme(yolu('/fiyat-teklifi/') + '?hizmet=servis&marka=' + encodeURIComponent(slug) + '&model=' + encodeURIComponent(m.ad) + '&kod=' + encodeURIComponent(kod), 'btn--outline', 'Fiyat teklifi al', 'tag'));
+      sonuc.appendChild(bar);
+      var tum = el('a', 'link-strong', m.ad + ' modelinin tüm hata kodları'); tum.href = yolu(m.yol) + '#hata-kodlari';
+      var p = el('p', 'kodbul__tum'); p.appendChild(tum); sonuc.appendChild(p);
+      if (window.gtag) try { window.gtag('event', 'kod_bulucu', { marka: marka, kod: kod, bulundu: !!k }); } catch (e) { /* yok */ }
+    }
+    kutu.hidden = false;
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    f.marka.addEventListener('focus', veri);
+    f.marka.addEventListener('change', function () { veri().then(modelleriDoldur); });
+    f.model.addEventListener('change', kodlariDoldur);
+    f.kod.addEventListener('input', goster);
+    f.kod.addEventListener('change', goster);
+  })();
+
   setupConsent();
 })();

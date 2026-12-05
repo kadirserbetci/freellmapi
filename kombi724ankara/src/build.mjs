@@ -23,7 +23,7 @@ import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
 import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
-import { modelPage, modelHubPage, modelIndeksli, modelKodlari, setModelFotolari, setBekleyenFotolar, gorselEnvanteriPage, ENVANTER_YOLU } from './templates/modeller.mjs';
+import { modelPage, modelHubPage, modelIndeksli, modelKodlari, setModelFotolari, setBekleyenFotolar, gorselEnvanteriPage, ENVANTER_YOLU, kodBulucu } from './templates/modeller.mjs';
 import { modeller, modelYolu, MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
@@ -302,7 +302,7 @@ const previewize = (html, path) => relativize(codeAlias(html
   .replace(/<iframe class="mapbox__frame"[^>]*><\/iframe>/g, '')), path);
 
 for (const p of pages) {
-  const html = markUnits(markForeign(p.html));
+  const html = markUnits(markForeign(p.html)).replace('<!--KOD-BULUCU-->', () => kodBulucu());
   write(pageFile(p.path), PREVIEW ? previewize(html, p.path) : html);
 }
 

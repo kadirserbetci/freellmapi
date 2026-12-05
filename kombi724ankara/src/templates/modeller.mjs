@@ -248,6 +248,7 @@ export function modelHubPage() {
     extra: html`<form class="search" role="search" data-model-ara><label class="sr-only" for="model-ara">Model ara</label><input id="model-ara" type="search" placeholder="Model adı yazın (örn. vintomiX, Duotec)" autocomplete="off"></form>`,
   })}
 ${independentBox()}
+${kodBulucu()}
 <div class="wrap section">
   <nav class="modelnav" aria-label="Markalar">${BRANDS.map((b) => html`<a href="#${b.slug}">${brandNameHtml(b)}</a>`)}</nav>
   ${BRANDS.map((b) => {
@@ -339,4 +340,27 @@ export function gorselEnvanteriPage() {
   </div>
 </div>`;
   return page({ path: ENVANTER_YOLU, title: 'Görsel envanteri | Kombi 7/24 Ankara', description: 'Model ve hizmet fotoğraflarının durumu (yönetim sayfası).', body, crumbs, noindex: true, pageType: 'yonetim' });
+}
+
+// ---------------------------------------------------------------- Hata kodu bulucu (marka → model → kod)
+// Yalnızca doğrulanmış kod tablosu olan modeller listelenir; veri /servis-modelleri.json (site.js ilk kullanımda yükler).
+// JavaScript yoksa bölüm gizli kalır; markaya göre kod tabloları sayfada zaten listelidir.
+export function kodBulucu({ baslik = 'Modelinize göre hata kodunu bulun' } = {}) {
+  const markalar = BRANDS.filter((b) => modeller.some((m) => m.marka === b.slug && modelKodlari(m).kodlar.length));
+  return html`<section class="kodbul" aria-labelledby="kodbul-baslik" data-kodbul hidden>
+  <div class="wrap">
+    <div class="kodbul__kutu">
+      <div class="kodbul__giris">
+        <h2 id="kodbul-baslik">${esc(baslik)}</h2>
+        <p>Markayı, modeli ve ekrandaki kodu seçin. Kodun yalnızca o modelin kılavuzundaki anlamını gösteririz; başka modelin açıklamasını kullanmayız.</p>
+      </div>
+      <form class="kodbul__form" data-kodbul-form>
+        <label class="kodbul__alan"><span>1. Marka</span><select name="marka"><option value="">Marka seçin</option>${markalar.map((b) => html`<option value="${esc(b.name)}">${esc(b.name)}</option>`)}</select></label>
+        <label class="kodbul__alan"><span>2. Model</span><select name="model" disabled><option value="">Önce marka seçin</option></select></label>
+        <label class="kodbul__alan"><span>3. Ekrandaki kod</span><input name="kod" list="kodbul-kodlar" maxlength="12" autocomplete="off" placeholder="Örn. F.28" disabled><datalist id="kodbul-kodlar"></datalist></label>
+      </form>
+      <div class="kodbul__sonuc" data-kodbul-sonuc aria-live="polite" hidden></div>
+    </div>
+  </div>
+</section>`;
 }
