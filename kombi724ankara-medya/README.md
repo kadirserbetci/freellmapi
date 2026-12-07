@@ -68,3 +68,21 @@ npm run whatsapp   # WhatsApp Business: 2 kapak seçeneği (1920×1080), profil 
 - Görsel taşma payıyla birlikte sayfanın tamamını kaplar; bütün yazılar 3 mm güvenli alanın içindedir.
 
 - **"Beyaz eşya" ifadesi** yalnızca basılı malzemede ve WhatsApp görsellerinde kullanılır; sitede kullanılmaz.
+
+## Dükkân tabelası
+
+`npm run tabela` (`scripts/tabela.py` → `scripts/tabela-cikti.cjs`) şunları üretir (`out/tabela/`):
+
+| Dosya | Ne için |
+|---|---|
+| `tabela-400x100-baski.pdf` / `.svg` | Ana tabela, matbaa dosyası: 400×100 cm + her kenarda 2 cm taşma payı (404×104 cm), tam ölçü |
+| `bayrak-60x60-baski.pdf` / `.svg` | Bayrak (duvara dik, çift yüzlü) tabela: 60×60 cm + 2 cm taşma payı; iki yüz aynı dosyadan basılır |
+| `*-kontrol.png` | Kırmızı kesim çizgisi, mavi güvenli alan (kenarlardan 5 cm) |
+| `*-onizleme.png`, `cephe-onizleme.png` | Yalnızca bakmak için: tabela ve dükkân cephesinde görünümü |
+
+- **Tamamen vektördür.** Yazılar Archivo fontundan eğriye dönüştürülmüştür, PDF'te font ve resim yoktur; her boyutta keskin basılır.
+- **Logo** sitenin resmî dosyasıdır (`kombi724ankara/public/brand/logo-yatay-dark.svg`, `logo-dikey-dark.svg`), yalnızca orantılı büyütülmüştür.
+- **Ölçü:** Ana tabela 4:1 oranındadır; 300×75, 480×120, 500×125 cm gibi aynı orandaki ölçülere doğrudan büyütülüp küçültülebilir. Farklı oran gerekirse `ana_tabela(W, H)` yeniden çalıştırılır (yerleşim ölçüye göre hesaplanır).
+- **Okunurluk (400×100):** Telefon numarasının büyük harf yüksekliği 11 cm, "KOMBİ 7/24" yaklaşık 12 cm; sokak karşısından rahat okunur.
+- **Renkler** (ekran değerleri, sitenin belirteçleri): lacivert `#0B2545`, kor turuncusu `#E03400`, açık turuncu `#FF7A45`, çelik `#B9C5D8`, WhatsApp yeşili `#1FA855`. Baskı öncesi matbaadan renk provası istenmelidir.
+- **İçerik:** Fiyat, "yetkili servis" ifadesi ve üretici logosu yoktur. Hizmetler: kombi bakımı, arıza tespiti ve tamir, petek temizliği, kombi revizyonu.
