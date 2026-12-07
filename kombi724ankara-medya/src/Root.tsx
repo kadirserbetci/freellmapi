@@ -8,6 +8,7 @@ import { WhatsAppKapakFoto } from "./WhatsAppKapakFoto";
 import { ONIZLEME, WhatsAppOnizleme } from "./WhatsAppOnizleme";
 import { WhatsAppProfil, WhatsAppProfilFoto } from "./WhatsAppProfil";
 import { KAPAK, PROFIL } from "./whatsapp-ortak";
+import { TabelaAnimasyon, TABELA_VIDEO } from "./tabela/TabelaAnimasyon";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -36,6 +37,19 @@ export const RemotionRoot: React.FC = () => {
         width={KARTVIZIT_VIDEO.w}
         height={KARTVIZIT_VIDEO.h}
       />
+      {/* KOMBİ BEYAZ EŞYA ANKARA tabelası: animasyonlu sürüm (dijital kullanım) */}
+      {(["lacivert", "beyaz"] as const).map((duzen) => (
+        <Composition
+          key={duzen}
+          id={`TabelaAnimasyon-${duzen}`}
+          component={TabelaAnimasyon}
+          durationInFrames={TABELA_VIDEO.sure}
+          fps={TABELA_VIDEO.fps}
+          width={TABELA_VIDEO.w}
+          height={TABELA_VIDEO.h}
+          defaultProps={{ duzen }}
+        />
+      ))}
       {/* Kontrol: profil dairesinin yeri */}
       <Still id="WhatsAppKapakGuvenliAlan" component={WhatsAppKapak} width={KAPAK.w} height={KAPAK.h} defaultProps={{ guvenliAlan: true }} />
       <Still id="WhatsAppKapakFotoGuvenliAlan" component={WhatsAppKapakFoto} width={KAPAK.w} height={KAPAK.h} defaultProps={{ guvenliAlan: true }} />

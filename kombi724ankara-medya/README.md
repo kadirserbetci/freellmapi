@@ -86,3 +86,22 @@ npm run whatsapp   # WhatsApp Business: 2 kapak seçeneği (1920×1080), profil 
 - **Okunurluk (400×100):** Telefon numarasının büyük harf yüksekliği 11 cm, "KOMBİ 7/24" yaklaşık 12 cm; sokak karşısından rahat okunur.
 - **Renkler** (ekran değerleri, sitenin belirteçleri): lacivert `#0B2545`, kor turuncusu `#E03400`, açık turuncu `#FF7A45`, çelik `#B9C5D8`, WhatsApp yeşili `#1FA855`. Baskı öncesi matbaadan renk provası istenmelidir.
 - **İçerik:** Fiyat, "yetkili servis" ifadesi ve üretici logosu yoktur. Hizmetler: kombi bakımı, arıza tespiti ve tamir, petek temizliği, kombi revizyonu.
+
+## "KOMBİ BEYAZ EŞYA ANKARA" tabelası (düz, güneşe dayanıklı)
+
+`npm run tabela-kbe` (Chromium yolu gerekiyorsa `--browser-executable` ekleyin) şunları üretir (`out/tabela-kbe/`, her biri `lacivert-` ve `beyaz-` önekli iki renk düzeninde):
+
+| Dosya | Ne için |
+|---|---|
+| `*-tabela-400x100-baski.pdf` / `.svg` | Ana tabela, matbaa dosyası: 400×100 cm + 2 cm taşma payı, tam ölçü, tamamen vektör |
+| `*-bayrak-60x60-baski.pdf` / `.svg` | Bayrak (duvara dik, çift yüzlü) tabela |
+| `*-tabela-400x100-kontrol.png` | Kesim çizgisi ve güvenli alan kontrolü |
+| `*-tabela-400x100-onizleme.png`, `*-cephe-onizleme.png` | Görünüm ve dükkân cephesinde önizleme |
+| `*-tabela-animasyon.mp4` | Animasyonlu sürüm (1920×480, 8 sn): WhatsApp durumu, Instagram, ekran. Duvardaki tabela hareket etmez. |
+
+- **İçerik (büyük harf):** KOMBİ / BEYAZ EŞYA / ANKARA, PROFESYONEL SERVİS, BAKIM · ONARIM · TAMİRAT · REVİZYON, telefon hapı + yapışık WhatsApp rozeti, KOMBI724ANKARA.COM, alt bantta KOMBİ BAKIM VE TAMİRİ · BEYAZ EŞYA TAMİRİ · PETEK TEMİZLİĞİ. Anakart tamiri yazılmaz.
+- **Yazı yükseklikleri (büyük harf):** isim 10,9 cm, telefon 11,2 cm, hizmetler 6,4 cm, sözcükler ve site 4,4–4,6 cm.
+- **Güneşe dayanıklılık:** fotoğraf ve renk geçişi yok; düz renkler (lacivert, beyaz, turuncu, WhatsApp yeşili). Her öğe SVG'de ayrı katman: tabela baskısız, dış mekân dökme (cast) folyo kesimiyle yapılabilir. Baskı yapılacaksa UV dayanımlı mürekkep ve UV koruyucu laminasyon istenmelidir. Güneşte en hızlı solan turuncu küçük alanlarda; doğrudan güneş alan cephe için **beyaz zeminli** düzen önerilir.
+- **Logo sembolü** sitenin resmî sembolüdür; gösterge yayı aynı geometride dolguya çevrildi (folyo kesim için).
+- Bu isim ve "beyaz eşya" ifadesi yalnızca dükkân tabelası içindir; kombi724ankara.com sitesine girmez. Fiyat ve "yetkili" ifadesi yoktur.
+- Animasyon katmanları `src/tabela/katmanlar.json` (betik üretir), bileşen `src/tabela/TabelaAnimasyon.tsx`.

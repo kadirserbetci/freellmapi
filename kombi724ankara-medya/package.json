@@ -34,7 +34,8 @@
     "sticker-magnet": "remotion still Kartvizit out/kartvizit-baski-600dpi.png --scale=2.3622 && remotion still StickerOnizleme out/sticker-onizleme.png --scale=1.5 && remotion still MagnetOnizleme out/magnet-onizleme.png --scale=1.5 && uv run --quiet --no-project --with reportlab python scripts/baski-pdf.py out/kartvizit-baski-600dpi.png out/sticker-baski.pdf \"Sticker 85x55 mm\" && uv run --quiet --no-project --with reportlab python scripts/baski-pdf.py out/kartvizit-baski-600dpi.png out/magnet-baski.pdf \"Buzdolabı magneti 85x55 mm\"",
     "kartvizit-video": "remotion render KartvizitVideo out/kartvizit-video.mp4 --codec=h264 --crf=18",
     "whatsapp": "remotion still WhatsAppKapak out/whatsapp-1-kapak-grafik.png && remotion still WhatsAppProfil out/whatsapp-1-profil-logo.png && remotion still WhatsAppOnizleme out/whatsapp-1-onizleme.png && remotion still WhatsAppKapakFoto out/whatsapp-2-kapak-teknisyen.png && remotion still WhatsAppOnizlemeFoto out/whatsapp-2-onizleme.png && remotion still WhatsAppProfilFoto out/whatsapp-ek-profil-teknisyen.png",
-    "tabela": "python3 scripts/tabela.py && node scripts/tabela-cikti.cjs"
+    "tabela": "python3 scripts/tabela.py && node scripts/tabela-cikti.cjs",
+    "tabela-kbe": "python3 scripts/tabela-kbe.py && node scripts/tabela-cikti.cjs out/tabela-kbe && remotion render TabelaAnimasyon-lacivert out/tabela-kbe/lacivert-tabela-animasyon.mp4 --codec=h264 --crf=18 && remotion render TabelaAnimasyon-beyaz out/tabela-kbe/beyaz-tabela-animasyon.mp4 --codec=h264 --crf=18"
   },
   "allowScripts": {
     "esbuild": false

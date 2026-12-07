@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const DIR = path.join(__dirname, '..', 'out', 'tabela');
+const DIR = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, '..', 'out', 'tabela');
 const svgBoyut = (svg) => svg.match(/width="([\d.]+)cm" height="([\d.]+)cm"/).slice(1).map(Number);
 const sayfa = (svg) => `<!doctype html><meta charset="utf-8"><style>@page{margin:0}html,body{margin:0;padding:0}svg{display:block}</style>${svg}`;
 
