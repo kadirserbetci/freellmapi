@@ -181,7 +181,7 @@ def cephe(ana, bay):
     """Önizleme: dükkân cephesinde ana tabela + yandan görünen bayrak tabela (1 birim = 1 cm)."""
     W, H = 660, 430
     aw, ah, ag = ana
-    bs, _, bg = bay
+    bs, _, bg = bay if bay else (0, 0, '')
     sx, sy = (W - aw) / 2, 112           # ana tabelanın sol üst köşesi
     vitrin_y = sy + ah + 14
     kald = H - 40                        # kaldırım çizgisi
@@ -190,7 +190,7 @@ def cephe(ana, bay):
     cam_bolme = ''.join(f'<rect x="{x}" y="{vitrin_y}" width="5" height="{kald - vitrin_y}" fill="#3c4552"/>' for x in (sx + 130, sx + 265))
     # Bayrak tabela: duvara dik durduğu için yandan, eğik görünür.
     bx, by = sx - 52, sy - 8
-    bayrak_g = (f'<rect x="{bx - 4}" y="{by + 18}" width="40" height="3" fill="#2a2f38"/>'
+    bayrak_g = '' if not bs else (f'<rect x="{bx - 4}" y="{by + 18}" width="40" height="3" fill="#2a2f38"/>'
                 f'<g transform="matrix(0.62 -0.16 0 1 {bx + 8} {by + 30})"><rect x="-2" y="-2" width="{bs + 4}" height="{bs + 4}" fill="#2a2f38"/>'
                 f'<g transform="scale(1)">{bg}</g></g>')
     govde = (
