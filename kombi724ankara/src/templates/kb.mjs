@@ -597,7 +597,7 @@ export function codePage(x) {
     crumbs,
     h1: `${esc(label)} hata kodu`,
     lead: html`<strong>${esc(c.meaning)}.</strong> Bu açıklama ${esc(b.name)} ${esc(scope)} için üreticinin yayımladığı belgeye dayanır; aynı kod başka ${esc(b.name)} modellerinde farklı anlama gelebilir.`,
-    extra: html`<div class="cta-row">${callBtn({ cls: 'btn btn--ember', label: 'WHATSAPP’TAN ARA', loc: 'kod-hero' })}${waBtn({ cls: 'btn btn--wa', label: 'WHATSAPP’TAN ULAŞ', msg: waMsg, loc: 'kod-hero' })}</div>`,
+    extra: html`<div class="eylemler">${callBtn({ kart: true, loc: 'kod-hero' })}${waBtn({ kart: true, label: 'WhatsApp’tan Yazın', msg: waMsg, loc: 'kod-hero' })}</div>`,
     media: html`<div class="codecard" aria-hidden="true"><span class="codecard__brand">${esc(b.name)}</span><span class="codecard__code">${esc(c.code)}</span><span class="codecard__scope">${esc(scope)}</span></div>`,
   })}
 ${independentBox()}

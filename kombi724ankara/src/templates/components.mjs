@@ -23,21 +23,46 @@ const byGroup = (g) => services.filter((s) => s.group === g);
 
 // ---------------------------------------------------------------------------
 // İletişim düğmeleri
-export const callBtn = ({ cls = 'btn btn--navy', label = 'WhatsApp’tan Ara', showNumber = true, loc = 'genel' } = {}) =>
-  html`<a class="${cls}" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="${loc}">${icon('whatsapp')}<span>${label}${
-    showNumber ? html`<span class="btn__num">${site.phone.display}</span>` : ''
-  }</span></a>`;
+// Eylem kartları: büyük, ne olacağını söyleyen dokunma alanları (ara / yaz / servis kaydı / gönder).
+const eylemIc = (ikon, baslik, alt, rozet = false) =>
+  html`<span class="eylem__ikon">${icon(ikon)}${rozet ? html`<span class="eylem__rozet">${icon('whatsapp')}</span>` : ''}</span><span class="eylem__metin"><strong>${baslik}</strong><small>${alt}</small></span>${icon('chev-r', 'ico eylem__ok')}`;
 
-export const waBtn = ({ cls = 'btn btn--wa', label = 'WhatsApp’tan Yazın', msg, loc = 'genel' } = {}) =>
-  html`<a class="${cls}" href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}">${icon('whatsapp')}<span>${label}</span></a>`;
+export const araKart = ({ loc = 'genel' } = {}) =>
+  html`<a class="eylem eylem--ara" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="${loc}">${eylemIc('phone', 'WhatsApp’tan Ara', `Sesli arama · ${site.phone.display}`, true)}</a>`;
 
-export const formBtn = ({ cls = 'btn btn--ember', label = 'Servis Kaydı Oluştur', href = '/servis-kaydi/', loc = 'genel' } = {}) =>
-  html`<a class="${cls}" href="${href}" data-track="form_cta_click" data-loc="${loc}">${icon('form')}<span>${label}</span></a>`;
+export const yazKart = ({ msg, loc = 'genel', baslik = 'WhatsApp’tan Yazın', alt = 'Mesajınız hazır yazılı açılır' } = {}) =>
+  html`<a class="eylem eylem--yaz" href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}">${eylemIc('whatsapp', baslik, alt)}</a>`;
 
-export const ctaTrio = ({ loc, waMsg, formHref, theme = 'light' } = {}) => html`<div class="cta-row">
-  ${formBtn({ href: formHref, loc })}
-  ${callBtn({ cls: theme === 'dark' ? 'btn btn--light' : 'btn btn--navy', loc })}
-  ${waBtn({ msg: waMsg, loc })}
+export const formKart = ({ href = '/servis-kaydi/', loc = 'genel', baslik = 'Servis Kaydı Oluştur' } = {}) =>
+  html`<a class="eylem eylem--form" href="${href}" data-track="form_cta_click" data-loc="${loc}">${eylemIc('form', baslik, '1 dakikada doldurun, WhatsApp’tan gönderin')}</a>`;
+
+export const gonderKart = ({ loc = 'genel', sinif = '' } = {}) =>
+  html`<button class="eylem eylem--gonder ${sinif}" type="submit" data-track="whatsapp_click" data-loc="${loc}">${eylemIc('whatsapp', 'WhatsApp ile Gönder', 'Talebiniz hazır mesaj olarak WhatsApp’ta açılır')}</button>`;
+
+// Alt alta dizilen (btn--block) düğmeler kendiliğinden eylem kartı olur; kart:true/false ile zorlanabilir.
+const kartMi = (cls, kart) => (kart === undefined ? /btn--block/.test(cls) : kart);
+
+export const callBtn = ({ cls = 'btn btn--navy', label = 'WhatsApp’tan Ara', showNumber = true, loc = 'genel', kart } = {}) =>
+  kartMi(cls, kart)
+    ? araKart({ loc })
+    : html`<a class="${cls}" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="${loc}">${icon('whatsapp')}<span>${label}${
+        showNumber ? html`<span class="btn__num">${site.phone.display}</span>` : ''
+      }</span></a>`;
+
+export const waBtn = ({ cls = 'btn btn--wa', label = 'WhatsApp’tan Yazın', msg, loc = 'genel', kart } = {}) =>
+  kartMi(cls, kart)
+    ? yazKart({ msg, loc, baslik: label })
+    : html`<a class="${cls}" href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}">${icon('whatsapp')}<span>${label}</span></a>`;
+
+export const formBtn = ({ cls = 'btn btn--ember', label = 'Servis Kaydı Oluştur', href = '/servis-kaydi/', loc = 'genel', kart } = {}) =>
+  kartMi(cls, kart)
+    ? formKart({ href, loc, baslik: label })
+    : html`<a class="${cls}" href="${href}" data-track="form_cta_click" data-loc="${loc}">${icon('form')}<span>${label}</span></a>`;
+
+export const ctaTrio = ({ loc, waMsg, formHref, theme = 'light' } = {}) => html`<div class="eylemler eylemler--${theme}">
+  ${araKart({ loc })}
+  ${yazKart({ msg: waMsg, loc })}
+  ${formKart({ href: formHref, loc })}
 </div>`;
 
 // ---------------------------------------------------------------------------
@@ -160,9 +185,9 @@ export const header = (current = '') => {
         <li class="nav__item"><a href="/iletisim/"${isCur('/iletisim/')}>İletişim</a></li>
       </ul>
       <div class="nav__mobile-cta">
-        ${formBtn({ cls: 'btn btn--ember btn--block', loc: 'menu' })}
         ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'menu' })}
         ${waBtn({ cls: 'btn btn--wa btn--block', loc: 'menu' })}
+        ${formBtn({ cls: 'btn btn--ember btn--block', loc: 'menu' })}
         <p class="nav__note">${icon('clock')}Servis talepleri ${site.hours.label} alınır.</p>
       </div>
     </div>
@@ -363,10 +388,10 @@ export const finalCta = ({ title = 'Kombinizle ilgili teknik destek mi gerekiyor
 export const sideCard = ({ waMsg, formHref = '/servis-kaydi/', loc = 'yan' } = {}) => html`<aside class="side-card" aria-label="Servis talebi">
   <p class="side-card__title">Servis talebi oluşturun</p>
   <p class="side-card__text">Talepler ${site.hours.label} alınır. Size seçtiğiniz yoldan dönüş yaparız.</p>
-  <div class="side-card__actions">
-    ${formBtn({ cls: 'btn btn--ember btn--block', href: formHref, loc })}
-    ${callBtn({ cls: 'btn btn--navy btn--block', loc })}
-    ${waBtn({ cls: 'btn btn--wa btn--block', msg: waMsg, loc })}
+  <div class="side-card__actions eylemler eylemler--dikey">
+    ${araKart({ loc })}
+    ${yazKart({ msg: waMsg, loc })}
+    ${formKart({ href: formHref, loc })}
   </div>
   <p class="side-card__note">${icon('shield', 'ico ico--sm')}Ücret bilgisi işlemden önce paylaşılır; onayınız olmadan parça değiştirilmez.</p>
 </aside>`;
@@ -492,7 +517,7 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       </div>
     </div>
     <div class="sform__actions">
-      <button class="btn btn--wa btn--lg sform__submit" type="submit" data-track="whatsapp_click" data-loc="servis-formu">${icon('whatsapp')}<span>WhatsApp ile Gönder</span></button>
+      ${gonderKart({ loc: 'servis-formu', sinif: 'sform__submit' })}
       <details class="sform__onizleme"><summary>WhatsApp mesajını önizle</summary><pre data-wa-onizleme></pre></details>
       <p class="sform__note">${icon('lock', 'ico ico--sm')}WhatsApp’a yönlendirileceksiniz. Bilgileriniz sitemizde saklanmaz.</p>
       <p class="sform__note">${icon('shield', 'ico ico--sm')}Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir. Kesin ücret, arıza tespitinden sonra işlemden önce bildirilir.</p>

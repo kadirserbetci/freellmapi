@@ -33,7 +33,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   </article></li>`;
 };
 import {
-  telHref, waHref, waServiceMsg, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
+  telHref, waHref, waServiceMsg, araKart, yazKart, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
   sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI,
 } from './components.mjs';
@@ -117,9 +117,9 @@ export function homePage(posts = []) {
     <div class="hero__text">
       <h1 id="hero-baslik" class="hero__title" lang="tr">Ankara Kombi Servisi</h1>
       <p class="hero__promise">${site.heroPromise}</p>
-      <div class="cta-row cta-row--hero">
-        <a class="btn btn--ember btn--lg btn--pulse" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="hero">${icon('whatsapp')}<span>WHATSAPP’TAN ARA</span></a>
-        ${waBtn({ cls: 'btn btn--ghost-light btn--lg', label: 'WHATSAPP’TAN ULAŞ', loc: 'hero', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.' })}
+      <div class="eylemler eylemler--hero">
+        ${araKart({ loc: 'hero' })}
+        ${yazKart({ loc: 'hero', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.' })}
       </div>
       ${site.whatsapp.callLink ? '' : html`<p class="hero__ipucu">${icon('whatsapp', 'ico ico--sm')}WhatsApp sohbeti açılınca sağ üstteki telefon simgesine dokunarak sesli arayın.</p>`}
       <p class="hero__links">
@@ -148,7 +148,7 @@ export function homePage(posts = []) {
       <label class="quick__field"><span>İlçe</span>
         <select data-quick="ilce"><option value="">Seçiniz</option>${formDistricts.map((d) => html`<option>${d}</option>`)}</select></label>
       <input type="hidden" name="text" value="${site.whatsapp.defaultMessage}">
-      <button class="btn btn--wa" type="submit" data-track="whatsapp_click" data-loc="hizli-talep">${icon('whatsapp', 'ico ico--sm')}<span>WHATSAPP’TAN GÖNDER</span></button>
+      ${gonderKart({ loc: 'hizli-talep' })}
     </form>
   </div>
 </section>
@@ -198,7 +198,7 @@ ${section({
       </ul>
       <div class="why__cta">
         <p><strong>Kombinizde ne olduğunu anlatın.</strong> Olası nedenleri telefonda konuşalım; yapılacak işlemi ve ücreti cihazı gördükten sonra, işlemden önce söyleyelim.</p>
-        <div class="cta-row">${callBtn({ cls: 'btn btn--ember', loc: 'neden-biz' })}${waBtn({ cls: 'btn btn--wa', label: 'WHATSAPP’TAN YAZIN', loc: 'neden-biz' })}</div>
+        <div class="eylemler">${araKart({ loc: 'neden-biz' })}${yazKart({ loc: 'neden-biz' })}</div>
       </div>
     </div>
     <figure class="mosaic">
@@ -768,7 +768,7 @@ export function contactPage() {
           <div class="field field--full"><label class="check"><input id="iletisim-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="iletisim-formu-kvkk-err"><span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; mesajımın WhatsApp üzerinden iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span></label><p class="field__err" id="iletisim-formu-kvkk-err" hidden></p></div>
         </div>
         <div class="sform__actions">
-          <button class="btn btn--wa btn--lg sform__submit" type="submit" data-track="whatsapp_click" data-loc="iletisim-formu">${icon('whatsapp')}<span>WhatsApp ile Gönder</span></button>
+          ${gonderKart({ loc: 'iletisim-formu', sinif: 'sform__submit' })}
           <p class="sform__note">${icon('lock', 'ico ico--sm')}WhatsApp’a yönlendirileceksiniz.</p>
         </div>
         <div class="sform__done" tabindex="-1" hidden data-done><p class="sform__done-title">${icon('check')}Mesajınız hazırlandı</p><p>Açılan WhatsApp penceresinde gönder düğmesine dokunmayı unutmayın.</p></div>
@@ -944,7 +944,7 @@ export function notFoundPage() {
     <figure class="notfound__art">${sahneImg('sayfa-404', { loading: 'eager', priority: true })}</figure>
     <h1>Aradığınız sayfa bulunamadı</h1>
     <p class="phero__lead">Sayfa taşınmış ya da adres hatalı yazılmış olabilir. Aşağıdaki bağlantılardan devam edebilir ya da kombinizle ilgili doğrudan bize ulaşabilirsiniz.</p>
-    <div class="cta-row">${formBtn({ loc: '404' })}${callBtn({ loc: '404' })}${waBtn({ loc: '404' })}</div>
+    ${ctaTrio({ loc: '404' })}
     ${chipLinks([
       { href: '/', text: 'Ana sayfa' },
       { href: '/hizmetler/', text: 'Kombi servisi hizmetleri' },
