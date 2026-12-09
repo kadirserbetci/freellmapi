@@ -205,7 +205,7 @@ const stats = {
     if (!existsSync(f)) { fail(x.path, 'hata kodu sayfası üretilmemiş'); continue; }
     const h = readFileSync(f, 'utf8');
     if (!/Ekiplerimiz gelsin baksın/.test(h)) fail(x.path, '"Ekiplerimiz gelsin baksın" bölümü yok');
-    if (!/class="codeflow__btns">[\s\S]*?data-wa-ara[\s\S]*?href="https:\/\/wa\.me\/[^"]*\?text=[\s\S]*?href="\/servis-kaydi\/\?hizmet=/.test(h)) fail(x.path, 'Ara → WhatsApp → Servis kaydı sırası yok');
+    if (!/class="codeflow__btns">[\s\S]*?href="tel:[\s\S]*?href="https:\/\/wa\.me\/[^"]*\?text=[\s\S]*?href="\/servis-kaydi\/\?hizmet=/.test(h)) fail(x.path, 'Ara → WhatsApp → Servis kaydı sırası yok');
     if (!h.includes('adı geçen markaların yetkili servisi değildir')) fail(x.path, 'bağımsız servis bildirimi yok');
   }
   const brandSlugs = [...new Set(allCodes.map((x) => x.b.slug))];

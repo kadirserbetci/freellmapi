@@ -33,7 +33,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   </article></li>`;
 };
 import {
-  telHref, waHref, waServiceMsg, araKart, yazKart, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
+  telHref, waHref, waServiceMsg, ikili, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
   sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI,
 } from './components.mjs';
@@ -117,12 +117,11 @@ export function homePage(posts = []) {
     <div class="hero__text">
       <h1 id="hero-baslik" class="hero__title" lang="tr">Ankara Kombi Servisi</h1>
       <p class="hero__promise">${site.heroPromise}</p>
-      <div class="eylemler eylemler--hero">
-        ${araKart({ loc: 'hero' })}
-        ${yazKart({ loc: 'hero', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.' })}
+      <div class="eylemler eylemler--dikey eylemler--hero">
+        ${ikili({ loc: 'hero', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.' })}
+        ${formKart({ href: '#kayit', loc: 'hero' })}
       </div>
       <p class="hero__links">
-        <a class="hero__link" href="#kayit" data-track="form_cta_click" data-loc="hero">${icon('form', 'ico ico--sm')}SERVİS KAYDI OLUŞTUR</a>
         <a class="hero__link" href="${UCRET_YOLU}" data-track="ucret_click" data-loc="hero-fiyat">${icon('tag', 'ico ico--sm')}FİYAT TEKLİFİ AL</a>
       </p>
       <ul class="hero__facts">
@@ -197,7 +196,7 @@ ${section({
       </ul>
       <div class="why__cta">
         <p><strong>Kombinizde ne olduğunu anlatın.</strong> Olası nedenleri telefonda konuşalım; yapılacak işlemi ve ücreti cihazı gördükten sonra, işlemden önce söyleyelim.</p>
-        <div class="eylemler">${araKart({ loc: 'neden-biz' })}${yazKart({ loc: 'neden-biz' })}</div>
+        ${ikili({ loc: 'neden-biz' })}
       </div>
     </div>
     <figure class="mosaic">
@@ -334,7 +333,7 @@ ${section({
       <div class="faqhome__body">
         <h3 id="sss-sor">Sorunuz burada yok mu?</h3>
         <p>Kombinizin markasını, belirtiyi ve varsa ekrandaki kodu iletin; size dönüş yapalım. Talepler 7 gün 24 saat alınır.</p>
-        <div class="faqhome__ctas">${callBtn({ cls: 'btn btn--ember btn--block', loc: 'sss-yan' })}${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN SORUN', loc: 'sss-yan', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili bir sorum var: ' })}</div>
+        <div class="faqhome__ctas">${ikili({ loc: 'sss-yan', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili bir sorum var: ' })}</div>
       </div>
     </aside>
   </div>`,
@@ -707,17 +706,17 @@ export function contactPage() {
   const body = html`${pageHero({
     crumbs,
     h1: 'İletişim',
-    lead: 'Servis talepleri 7 gün 24 saat alınır. En hızlı yol WhatsApp’tan sesli aramadır; dilerseniz WhatsApp’tan yazabilir ya da online servis kaydı oluşturabilirsiniz.',
+    lead: 'Servis talepleri 7 gün 24 saat alınır. En hızlı yol telefondur; dilerseniz WhatsApp’tan yazabilir ya da online servis kaydı oluşturabilirsiniz.',
     media: html`<figure class="phero__fig phero__fig--sahne">${sahneImg('sayfa-iletisim', { loading: 'eager', priority: true })}</figure>`,
   })}
 <div class="wrap">
   <ul class="contact-cards">
     <li class="contact-card contact-card--phone">
-      ${icon('whatsapp', 'ico ico--xl')}
-      <h2>WhatsApp’tan sesli arama</h2>
-      <p class="contact-card__value"><a href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="iletisim">${site.phone.display}</a></p>
+      ${icon('phone', 'ico ico--xl')}
+      <h2>Telefon</h2>
+      <p class="contact-card__value"><a href="${telHref}" data-track="phone_click" data-loc="iletisim">${site.phone.display}</a></p>
       <p>Servis talepleri ve acil arızalar için ${site.hours.label}.</p>
-      ${callBtn({ cls: 'btn btn--navy btn--block', label: 'WhatsApp’tan Sesli Ara', showNumber: false, loc: 'iletisim' })}
+      ${callBtn({ cls: 'btn btn--navy btn--block', label: 'Telefon Et', showNumber: false, loc: 'iletisim' })}
     </li>
     <li class="contact-card contact-card--wa">
       ${icon('whatsapp', 'ico ico--xl')}
@@ -812,7 +811,7 @@ export function formPage() {
   const body = html`<section class="phero phero--light phero--compact">
   <div class="wrap">${breadcrumbs(crumbs)}
     <h1>Online Servis Kaydı</h1>
-    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını WhatsApp’tan sesli arayabilirsiniz.</p>
+    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${telHref}" data-track="phone_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını arayabilirsiniz.</p>
   </div>
 </section>
 <section class="section section--form section--tight" id="servis-kaydi" aria-label="Servis kayıt formu">
