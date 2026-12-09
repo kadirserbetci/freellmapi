@@ -121,7 +121,6 @@ export function homePage(posts = []) {
         ${araKart({ loc: 'hero' })}
         ${yazKart({ loc: 'hero', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.' })}
       </div>
-      ${site.whatsapp.callLink ? '' : html`<p class="hero__ipucu">${icon('whatsapp', 'ico ico--sm')}WhatsApp sohbeti açılınca sağ üstteki telefon simgesine dokunarak sesli arayın.</p>`}
       <p class="hero__links">
         <a class="hero__link" href="#kayit" data-track="form_cta_click" data-loc="hero">${icon('form', 'ico ico--sm')}SERVİS KAYDI OLUŞTUR</a>
         <a class="hero__link" href="${UCRET_YOLU}" data-track="ucret_click" data-loc="hero-fiyat">${icon('tag', 'ico ico--sm')}FİYAT TEKLİFİ AL</a>
@@ -715,10 +714,10 @@ export function contactPage() {
   <ul class="contact-cards">
     <li class="contact-card contact-card--phone">
       ${icon('whatsapp', 'ico ico--xl')}
-      <h2>WhatsApp’tan arama</h2>
+      <h2>WhatsApp’tan sesli arama</h2>
       <p class="contact-card__value"><a href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="iletisim">${site.phone.display}</a></p>
       <p>Servis talepleri ve acil arızalar için ${site.hours.label}.</p>
-      ${callBtn({ cls: 'btn btn--navy btn--block', label: 'WhatsApp’tan Ara', showNumber: false, loc: 'iletisim' })}
+      ${callBtn({ cls: 'btn btn--navy btn--block', label: 'WhatsApp’tan Sesli Ara', showNumber: false, loc: 'iletisim' })}
     </li>
     <li class="contact-card contact-card--wa">
       ${icon('whatsapp', 'ico ico--xl')}
@@ -813,7 +812,7 @@ export function formPage() {
   const body = html`<section class="phero phero--light phero--compact">
   <div class="wrap">${breadcrumbs(crumbs)}
     <h1>Online Servis Kaydı</h1>
-    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını WhatsApp’tan arayabilirsiniz.</p>
+    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını WhatsApp’tan sesli arayabilirsiniz.</p>
   </div>
 </section>
 <section class="section section--form section--tight" id="servis-kaydi" aria-label="Servis kayıt formu">

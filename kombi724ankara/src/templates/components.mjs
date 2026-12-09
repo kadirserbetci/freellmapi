@@ -28,7 +28,7 @@ const eylemIc = (ikon, baslik, alt, rozet = false) =>
   html`<span class="eylem__ikon">${icon(ikon)}${rozet ? html`<span class="eylem__rozet">${icon('whatsapp')}</span>` : ''}</span><span class="eylem__metin"><strong>${baslik}</strong><small>${alt}</small></span>${icon('chev-r', 'ico eylem__ok')}`;
 
 export const araKart = ({ loc = 'genel' } = {}) =>
-  html`<a class="eylem eylem--ara" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="${loc}">${eylemIc('phone', 'WhatsApp’tan Ara', `Sesli arama · ${site.phone.display}`, true)}</a>`;
+  html`<a class="eylem eylem--ara" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="${loc}">${eylemIc('phone', 'WhatsApp’tan Sesli Ara', site.whatsapp.callLink ? `Sesli arama · ${site.phone.display}` : 'Sohbette telefon simgesine dokunun', true)}</a>`;
 
 export const yazKart = ({ msg, loc = 'genel', baslik = 'WhatsApp’tan Yazın', alt = 'Mesajınız hazır yazılı açılır' } = {}) =>
   html`<a class="eylem eylem--yaz" href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}">${eylemIc('whatsapp', baslik, alt)}</a>`;
@@ -42,7 +42,7 @@ export const gonderKart = ({ loc = 'genel', sinif = '' } = {}) =>
 // Alt alta dizilen (btn--block) düğmeler kendiliğinden eylem kartı olur; kart:true/false ile zorlanabilir.
 const kartMi = (cls, kart) => (kart === undefined ? /btn--block/.test(cls) : kart);
 
-export const callBtn = ({ cls = 'btn btn--navy', label = 'WhatsApp’tan Ara', showNumber = true, loc = 'genel', kart } = {}) =>
+export const callBtn = ({ cls = 'btn btn--navy', label = 'WhatsApp’tan Sesli Ara', showNumber = true, loc = 'genel', kart } = {}) =>
   kartMi(cls, kart)
     ? araKart({ loc })
     : html`<a class="${cls}" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="${loc}">${icon('whatsapp')}<span>${label}${
@@ -122,13 +122,13 @@ export const header = (current = '') => {
   <div class="wrap header__top">
     ${brandLink()}
     <div class="header__contact">
-      <a class="hline" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="header"><span class="hline__ico">${icon('whatsapp')}</span><span class="hline__text"><small>WhatsApp’tan arayın</small><strong>${site.phone.display}</strong></span></a>
+      <a class="hline" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="header"><span class="hline__ico">${icon('whatsapp')}</span><span class="hline__text"><small>WhatsApp’tan sesli arayın</small><strong>${site.phone.display}</strong></span></a>
       ${waBtn({ cls: 'btn btn--wa-outline header__wa', label: 'WhatsApp', loc: 'header' })}
       ${formBtn({ cls: 'btn btn--ember header__cta', loc: 'header' })}
     </div>
     <div class="header__mobile">
       <a class="icon-btn icon-btn--wa" href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="header-mobil" aria-label="WhatsApp ile yazın">${icon('whatsapp')}</a>
-      <a class="icon-btn icon-btn--wa-ara" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="header-mobil" aria-label="WhatsApp’tan ara: ${site.phone.display}">${icon('phone')}</a>
+      <a class="icon-btn icon-btn--wa-ara" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="header-mobil" aria-label="WhatsApp’tan sesli ara: ${site.phone.display}">${icon('phone')}</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
         <span class="menu-btn__open">${icon('menu')}<span class="sr-only">Menüyü aç</span></span>
         <span class="menu-btn__close">${icon('close')}<span class="sr-only">Menüyü kapat</span></span>
@@ -500,7 +500,7 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       <fieldset class="field field--full choice">
         <legend>İletişim Tercihi</legend>
         <div class="choice__row">
-          <label class="choice__opt"><input type="radio" name="iletisim" value="WhatsApp’tan sesli aranmak istiyorum" checked><span>${icon('whatsapp', 'ico ico--sm')}WhatsApp’tan arayın</span></label>
+          <label class="choice__opt"><input type="radio" name="iletisim" value="WhatsApp’tan sesli aranmak istiyorum" checked><span>${icon('whatsapp', 'ico ico--sm')}WhatsApp’tan sesli arayın</span></label>
           <label class="choice__opt"><input type="radio" name="iletisim" value="WhatsApp’tan yazılmasını istiyorum"><span>${icon('whatsapp', 'ico ico--sm')}WhatsApp’tan yazın</span></label>
         </div>
       </fieldset>
@@ -524,7 +524,7 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
     </div>
     <div class="sform__done" tabindex="-1" hidden data-done>
       <p class="sform__done-title">${icon('check')}WhatsApp mesajınız hazırlandı</p>
-      <p>Açılan WhatsApp penceresinde <strong>gönder</strong> düğmesine dokunmayı unutmayın. WhatsApp açılmadıysa <a href="#" data-wa-again target="_blank" rel="noopener">buraya dokunun</a> veya <a href="${telHref}" target="_blank" rel="noopener" data-wa-ara>${site.phone.display}</a> numarasını WhatsApp’tan arayın.</p>
+      <p>Açılan WhatsApp penceresinde <strong>gönder</strong> düğmesine dokunmayı unutmayın. WhatsApp açılmadıysa <a href="#" data-wa-again target="_blank" rel="noopener">buraya dokunun</a> veya <a href="${telHref}" target="_blank" rel="noopener" data-wa-ara>${site.phone.display}</a> numarasını WhatsApp’tan sesli arayın.</p>
       <div class="sform__photos" data-photo-help hidden>
         <p><strong>Fotoğraflarınızı ekleyin:</strong> WhatsApp sohbetinde ataç (📎) veya kamera simgesine dokunarak seçtiğiniz fotoğrafları gönderin.</p>
         <button class="btn btn--wa-outline" type="button" data-photo-share hidden>${icon('camera')}<span>Fotoğrafları WhatsApp’ta paylaş</span></button>
@@ -606,7 +606,7 @@ export const footer = () => {
 // ---------------------------------------------------------------------------
 // Mobilde sabit iletişim çubuğu + masaüstünde WhatsApp düğmesi
 export const actionBar = (waMsg) => html`<nav class="action-bar" aria-label="Hızlı iletişim">
-  <a class="action-bar__btn action-bar__btn--call" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="sabit-cubuk">${icon('whatsapp')}<span>Ara</span></a>
+  <a class="action-bar__btn action-bar__btn--call" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="sabit-cubuk" aria-label="WhatsApp’tan sesli ara">${icon('whatsapp')}<span>Ara</span></a>
   <a class="action-bar__btn action-bar__btn--wa" href="${waHref(waMsg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="sabit-cubuk">${icon('whatsapp')}<span>Yaz</span></a>
   <a class="action-bar__btn action-bar__btn--form" href="/servis-kaydi/" data-track="form_cta_click" data-loc="sabit-cubuk">${icon('form')}<span>Servis Kaydı</span></a>
 </nav>
