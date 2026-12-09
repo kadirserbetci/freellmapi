@@ -2410,7 +2410,21 @@ body:has(.final-cta) .footer__cta { display: none; }
   .eylem--tel .eylem__ikon::after { animation: none; opacity: 0; }
 }
 
-/* Alt çubuk: WhatsApp'tan Ara · Yaz + Servis Kaydı Aç */
-.action-bar__btn { min-height: 54px; }
-.action-bar__iki { display: grid; line-height: 1.1; text-align: left; font-size: 1rem; }
-.action-bar__iki small { font-size: .72rem; font-weight: 600; opacity: .9; }
+/* Alt çubuk: WhatsApp'tan ara · yaz (büyük numara) + Servis Kaydı Aç */
+.action-bar { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); }
+.action-bar__btn { min-height: 56px; gap: 7px; padding-inline: 8px; }
+.action-bar__iki { display: grid; gap: 1px; line-height: 1.1; text-align: left; }
+.action-bar__iki small { font-size: .7rem; font-weight: 600; opacity: .92; }
+.action-bar__iki strong { font-size: 1.12rem; font-weight: 800; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.action-bar__btn--form span { font-size: .9rem; }
+@media (max-width: 379px) { .action-bar__iki strong { font-size: 1rem; } .action-bar__btn--form span { font-size: .8rem; } }
+/* Üstteki yeşil kartta numara daha büyük */
+.eylem__metin .eylem__numara { font-size: 1.55rem; }
+@container eylem (max-width: 230px) { .eylem__metin .eylem__numara { font-size: 1.36rem; } }
+@container eylem (max-width: 195px) { .eylem__metin .eylem__numara { font-size: 1.14rem; } }
+/* "Ara · yaz" yazısı büyük harf ve daha iri */
+.action-bar__iki small { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0; opacity: 1; }
+.eylem--yaz .eylem__metin small { font-size: .95rem; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; opacity: 1; }
+@container eylem (max-width: 230px) { .eylem--yaz .eylem__metin small { font-size: .84rem; } }
+@media (max-width: 379px) { .action-bar__iki small { font-size: .72rem; } }
+@media (max-width: 379px) { .action-bar { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .action-bar__btn { gap: 5px; padding-inline: 6px; } .action-bar__iki small { font-size: .7rem; } .action-bar__btn--form span { font-size: .78rem; } }
