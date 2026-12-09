@@ -2359,7 +2359,8 @@ body:has(.final-cta) .footer__cta { display: none; }
    Telefon Et + WhatsApp'tan Mesaj tek düğmede (.ikili), altında Servis Kaydı Aç, formda WhatsApp ile Gönder. */
 .eylemler { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .eylemler--dikey { grid-template-columns: 1fr; }
-.final-cta .eylemler { width: min(100%, 520px); }
+.final-cta .eylemler { width: 100%; }
+@media (min-width: 1000px) { .final-cta__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); } }
 .eylemler--hero { margin-top: 28px; max-width: 600px; }
 .eylemler--kod { max-width: 600px; }
 .eylem { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 70px; padding: 11px 14px 11px 11px; border: 0; border-radius: 18px; text-align: left; text-decoration: none; font: inherit; line-height: 1.2; cursor: pointer; box-shadow: 0 10px 22px -14px rgba(6, 20, 40, .55); transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
@@ -2392,19 +2393,19 @@ body:has(.final-cta) .footer__cta { display: none; }
 .eylem--form { background: var(--navy); color: #fff; }
 .eylem--form:hover { background: var(--navy-2, #13335c); }
 .eylem--form .eylem__ikon { color: var(--ember); }
-.final-cta .eylem--form, .hero .eylem--form { background: #fff; color: var(--navy); }
-.final-cta .eylem--form:hover, .hero .eylem--form:hover { background: #eef3f9; }
-.final-cta .eylem--form .eylem__ikon, .hero .eylem--form .eylem__ikon { background: var(--ember); color: #fff; }
-.final-cta .eylem--form small, .hero .eylem--form small { color: var(--muted); opacity: 1; }
+.final-cta .eylem--form, .hero .eylem--form, .codeflow__btns .eylem--form { background: #fff; color: var(--navy); }
+.final-cta .eylem--form:hover, .hero .eylem--form:hover, .codeflow__btns .eylem--form:hover { background: #eef3f9; }
+.final-cta .eylem--form .eylem__ikon, .hero .eylem--form .eylem__ikon, .codeflow__btns .eylem--form .eylem__ikon { background: var(--ember); color: #fff; }
+.final-cta .eylem--form small, .hero .eylem--form small, .codeflow__btns .eylem--form small { color: var(--muted); opacity: 1; }
 .eylem--gonder { flex: 1 1 100%; min-height: 78px; margin-top: 4px; }
 .eylem--gonder.sform__submit { min-width: 0; }
-/* İkili: tek düğme, iki yarım (dar alanda alt alta) */
-.ikili { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 26px -14px rgba(6, 20, 40, .6); }
-.ikili > .eylem { border-radius: 0; box-shadow: none; min-height: 76px; }
-.ikili > .eylem:hover { transform: none; box-shadow: none; }
-.ikili > .eylem:active { transform: none; box-shadow: inset 0 3px 10px rgba(0, 0, 0, .25); }
-.ikili > .eylem:focus-visible { outline-offset: -4px; outline-color: #fff; }
-.ikili .eylem__ok { display: none; }
+/* WhatsApp düğmesi: telefon + WhatsApp + mesaj simgeleri, büyük numara */
+.eylem__uclu { display: inline-flex; align-items: center; gap: 3px; flex: none; height: 46px; padding: 0 11px; border-radius: 999px; background: #fff; color: var(--wa); }
+.eylem .eylem__uclu .ico { width: 19px; height: 19px; stroke: currentColor; stroke-width: 2.1; }
+.eylem .eylem__uclu .ico:nth-child(2) { width: 27px; height: 27px; stroke: none; }
+.eylem__metin .eylem__numara { font-size: 1.32rem; letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eylem--yaz { min-height: 76px; }
+@container eylem (max-width: 190px) { .eylem__metin .eylem__numara { font-size: 1.12rem; } }
 @media (prefers-reduced-motion: reduce) {
   .eylem, .eylem__ok { transition: none; }
   .eylem--tel .eylem__ikon::after { animation: none; opacity: 0; }
