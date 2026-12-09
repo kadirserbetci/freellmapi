@@ -870,8 +870,8 @@
       var bar = el('div', 'kodbul__dugmeler');
       bar.appendChild(dugme(yolu('/servis-kaydi/') + '?marka=' + encodeURIComponent(marka) + '&model=' + encodeURIComponent(m.ad) + '&kod=' + encodeURIComponent(kod), 'btn--ember', 'Servis kaydı oluştur', 'form'));
       bar.appendChild(dugme('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, Kombi 7/24 Ankara. ' + not + (k ? ' (Kılavuzdaki anlamı: ' + k[1] + ')' : '') + ' Bilgi almak istiyorum.'), 'btn--wa', 'WhatsApp’tan bilgi al', 'whatsapp'));
-      var tel = $('a[href^="tel:"]');
-      if (tel) bar.appendChild(dugme(tel.getAttribute('href'), 'btn--navy', 'Hemen ara', 'phone'));
+      var tel = $('a[data-wa-ara]');
+      if (tel) { var ara = dugme(tel.getAttribute('href'), 'btn--navy', 'WhatsApp’tan ara', 'whatsapp'); ara.target = '_blank'; ara.rel = 'noopener'; bar.appendChild(ara); }
       bar.appendChild(dugme(yolu('/fiyat-teklifi/') + '?hizmet=servis&marka=' + encodeURIComponent(slug) + '&model=' + encodeURIComponent(m.ad) + '&kod=' + encodeURIComponent(kod), 'btn--outline', 'Fiyat teklifi al', 'tag'));
       sonuc.appendChild(bar);
       var tum = el('a', 'link-strong', m.ad + ' modelinin tüm hata kodları'); tum.href = yolu(m.yol) + '#hata-kodlari';

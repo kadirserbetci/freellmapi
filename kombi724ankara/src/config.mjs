@@ -18,6 +18,9 @@ export const site = {
   },
   whatsapp: {
     number: '905357212190',
+    // WhatsApp > Aramalar > Arama bağlantısı oluştur (sesli) ile alınan https://call.whatsapp.com/voice/... bağlantısı.
+    // Boşsa arama düğmeleri WhatsApp sohbetini açar; müşteri sohbetteki telefon simgesiyle sesli arar.
+    callLink: '',
     defaultMessage:
       'Merhaba, Kombi 7/24 Ankara internet sitesi üzerinden ulaşıyorum. Kombimle ilgili teknik servis desteği almak istiyorum.',
   },

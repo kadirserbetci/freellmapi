@@ -1516,6 +1516,11 @@ body:has(.final-cta) .footer__cta { display: none; }
 .btn--ghost-light { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .7); }
 .btn--ghost-light:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
 .btn--ghost-light .ico { stroke: none; }
+[data-wa-ara] .ico { stroke: none; }
+.icon-btn--wa-ara { color: #1fa855; }
+.icon-btn--wa-ara .ico { stroke: currentColor; }
+.hero__ipucu { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: #c9d6e8; font-size: .9rem; line-height: 1.4; }
+.hero__ipucu .ico { color: #25d366; stroke: none; }
 .hero__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; }
 .hero__link { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 750; font-size: .92rem; letter-spacing: .05em; text-decoration: none; background: linear-gradient(var(--ember-on-navy), var(--ember-on-navy)) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size .3s cubic-bezier(.2, .7, .2, 1); }
 .hero__link:hover, .hero__link:focus-visible { background-size: 100% 2px; }

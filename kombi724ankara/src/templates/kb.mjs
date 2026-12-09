@@ -568,7 +568,7 @@ export { diagramParts };
 const codeWaMsg = (b, c) => waMsgFor(`${b.name} kombim ${c.code} hata kodu veriyor (${c.meaning}).`);
 const codeFormHref = (b, c, model) => `/servis-kaydi/?hizmet=${encodeURIComponent('Kombi Arıza Tespiti')}&marka=${encodeURIComponent(b.name)}${model ? `&model=${encodeURIComponent(model.slice(0, 60))}` : ''}&konu=${encodeURIComponent(`${b.name} ${c.code} hata kodu`)}#servis-formu`;
 const codeFixStrip = (b, c, cp, model) => html`<div class="codefix"><p class="codefix__t">Kod tekrar ediyorsa <strong>ekiplerimiz gelsin baksın</strong></p><div class="codefix__btns">
-<a class="codefix__btn codefix__btn--call" href="${telHref}" data-track="phone_click" data-loc="kod-satir">${icon('phone', 'ico ico--sm')}<span>Ara</span></a>
+<a class="codefix__btn codefix__btn--call" href="${telHref}" target="_blank" rel="noopener" data-wa-ara data-track="wa_call_click" data-loc="kod-satir">${icon('whatsapp', 'ico ico--sm')}<span>Ara</span></a>
 <a class="codefix__btn codefix__btn--wa" href="${waHref(codeWaMsg(b, c))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="kod-satir">${icon('whatsapp', 'ico ico--sm')}<span>WhatsApp</span></a>
 <a class="codefix__btn codefix__btn--form" href="${codeFormHref(b, c, model)}" data-track="form_cta_click" data-loc="kod-satir">${icon('form', 'ico ico--sm')}<span>Servis kaydı</span></a>
 </div><a class="codefix__more" href="${cp}">${esc(c.code)} ayrıntıları${icon('chev-r', 'ico ico--sm')}</a></div>`;
@@ -597,7 +597,7 @@ export function codePage(x) {
     crumbs,
     h1: `${esc(label)} hata kodu`,
     lead: html`<strong>${esc(c.meaning)}.</strong> Bu açıklama ${esc(b.name)} ${esc(scope)} için üreticinin yayımladığı belgeye dayanır; aynı kod başka ${esc(b.name)} modellerinde farklı anlama gelebilir.`,
-    extra: html`<div class="cta-row">${callBtn({ cls: 'btn btn--ember', label: 'HEMEN ARA', loc: 'kod-hero' })}${waBtn({ cls: 'btn btn--wa', label: 'WHATSAPP’TAN ULAŞ', msg: waMsg, loc: 'kod-hero' })}</div>`,
+    extra: html`<div class="cta-row">${callBtn({ cls: 'btn btn--ember', label: 'WHATSAPP’TAN ARA', loc: 'kod-hero' })}${waBtn({ cls: 'btn btn--wa', label: 'WHATSAPP’TAN ULAŞ', msg: waMsg, loc: 'kod-hero' })}</div>`,
     media: html`<div class="codecard" aria-hidden="true"><span class="codecard__brand">${esc(b.name)}</span><span class="codecard__code">${esc(c.code)}</span><span class="codecard__scope">${esc(scope)}</span></div>`,
   })}
 ${independentBox()}
@@ -608,7 +608,7 @@ ${independentBox()}
     <li class="codeflow__step codeflow__step--siz">${flowArt('kod-siz')}<span class="codeflow__k">${icon('check', 'ico ico--sm')}Siz ne yapabilirsiniz?</span><h2>${svc ? 'Müdahale etmeyin' : 'Güvenli kontroller'}</h2><p>${esc(c.user)}</p></li>
     <li class="codeflow__step codeflow__step--biz">${flowArt('kod-biz')}<span class="codeflow__k">${icon('wrench', 'ico ico--sm')}Çözüm</span><h2>Ekiplerimiz gelsin baksın</h2><p>${svc ? 'Bu kod cihazın iç aksamında ölçüm ve kontrol gerektirir.' : 'Kontrollerden sonra kod tekrar ediyorsa sorun cihazın içindedir.'} Teknisyenimiz arızayı yerinde ölçümle tespit eder; ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir.</p>
       <div class="codeflow__btns">
-        ${callBtn({ cls: 'btn btn--ember btn--block', label: 'HEMEN ARA', loc: 'kod-cozum' })}
+        ${callBtn({ cls: 'btn btn--ember btn--block', label: 'WHATSAPP’TAN ARA', loc: 'kod-cozum' })}
         ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN ULAŞ', msg: waMsg, loc: 'kod-cozum' })}
         ${formBtn({ cls: 'btn btn--navy btn--block', label: 'SERVİS KAYDI OLUŞTUR', href: formHref, loc: 'kod-cozum' })}
       </div></li>
