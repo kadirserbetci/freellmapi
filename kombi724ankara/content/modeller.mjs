@@ -182,10 +182,11 @@ export const ONCEKI_SERILER = {
     'turboMAX pro',
     'atmoMAX plus',
     'atmoMAX pro',
+    'ecoTEC classic',
   ],
   demirdokum: [
     'Nitron', 'Nitron Plus', 'Nitron Condense', 'Atron', 'Atron Condense', 'Sargon Condense',
-    'Neva', 'Nepto', 'Kalisto', 'Adonis', 'Aden', 'Termostar', 'Milenyum Plus',
+    'Neva', 'Nepto', 'Kalisto', 'Adonis', 'Aden', 'Termostar', 'Milenyum Plus', 'Vinto',
   ],
   baymak: [
     'Luna Duo-tec',
@@ -199,31 +200,37 @@ export const ONCEKI_SERILER = {
     'Eco',
     'Main',
     'Ocean', 'Novadens', 'Lambert LPY',
+    'Luna Eco', 'Falke', 'Star Instant', 'Lambert LX',
   ],
-  bosch: ['Condens 2000 W', 'Condens 7000i W'],
-  buderus: ['Logamax plus GB062', 'Logamax plus GB072', 'Logamax U072', 'Logamax U052', 'Logamax U054'],
-  eca: ['Calora Premix', 'Proteus', 'Confeo', 'Calora', 'Fortius', 'White Plus', 'Arceus'],
-  viessmann: ['Vitodens 100-W', 'Vitodens 050-W', 'Vitopend 100-W'],
+  bosch: ['Condens 2000 W', 'Condens 7000i W', 'Classic Condense', 'Eurosmart'],
+  buderus: ['Logamax plus GB062', 'Logamax plus GB072', 'Logamax U072', 'Logamax U052', 'Logamax U054',
+    'Logamax plus GB022', 'Logamax plus GB032', 'Logamax plus GB112', 'Logamax U042', 'Logamax U062', 'Logamax U122'],
+  eca: ['Calora Premix', 'Proteus', 'Confeo', 'Calora', 'Fortius', 'White Plus', 'Arceus',
+    'Confeo Plus', 'Calora Plus', 'Eurostar', 'Citius', 'Felis', 'Scot'],
+  viessmann: ['Vitodens 100-W', 'Vitodens 050-W', 'Vitopend 100-W', 'Vitopend 200-W'],
   ariston: [
     'Clas Premium Evo', 'Genus Premium Evo', 'Alteas One',
     'Clas Evo', 'Genus Evo', 'Egis Plus', 'Matis',
     'Alteas X', 'Genus X', 'Clas X', 'Cares X',
+    'Genus', 'Microtec', 'HS X',
   ],
   protherm: [
     'Gepard Condens', 'Jaguar Condens', 'Panther Condens', 'Panther', 'Tiger',
-    'Lynx', 'Leopard', 'Gepard',
+    'Lynx', 'Leopard', 'Gepard', 'Jaguar',
   ],
   ferroli: [
     'Bluehelix Pro', 'Divacondens', 'Divacondens D Plus', 'Domicondens', 'Domicompact', 'Divatop',
     'Divatech', 'Econcept', 'Econcept Tech', 'Domina N', 'Domina Oasi',
     'Diva', 'Divaproject', 'Modena', 'New Elite', 'Fereasy', 'Feb Comfort', 'Leone',
+    'Domiproject', 'Divatop Micro', 'Arena',
   ],
-  airfel: ['DigiFEL Premix', 'Digifix Duo', 'Compy MX2', 'Integrity', 'Integrity Plus', 'Integrity Instant', 'Dialog'],
-  alarko: ['Serena'],
+  airfel: ['DigiFEL Premix', 'Digifix Duo', 'Compy MX2', 'Integrity', 'Integrity Plus', 'Integrity Instant', 'Dialog',
+    'Digifel Duo', 'Digifix'],
+  alarko: ['Serena', 'Atak', 'Minea'],
 };
 
 // Listede güç seçeneği yazılmaz: adın içindeki güç/tip eki çıkarılır (ör. "Luna Avant 24 FX" → "Luna Avant").
-const LISTE_ADI = { 'Luna Avant 24 FX': 'Luna Avant', 'BlueHelix Prima 24 C': 'Bluehelix Prima' };
+const LISTE_ADI = { 'Luna Avant 24 FX': 'Luna Avant', 'BlueHelix Prima 24 C': 'Bluehelix Prima', 'Duotec 42 DHW': 'Duotec DHW' };
 
 /** Markanın tüm modelleri (güncel + önceki), yalnızca ad: [{ ad, eski }] */
 export const markaModelListesi = (marka) => {
