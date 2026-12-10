@@ -167,6 +167,24 @@ try {
     assert.match(await page.$eval(`${f} [name=aciklama]`, (e) => e.value), /Konu: Petek neden ısınmaz\?/);
     ok('form: ?hizmet= ve ?konu= parametreleri talep türünü ve notu doldurur');
 
+    await page.goto(BASE + '/kombiler/');
+    await page.click('#baymak .seri >> nth=0');
+    await page.waitForURL(/\/servis-kaydi\//);
+    assert.equal(await page.$eval(`${f} [name=marka]`, (e) => e.value), 'Baymak');
+    assert.equal(await page.$eval(`${f} [name=model]`, (e) => e.value), 'Duotec');
+    ok('modeller: model listesindeki model servis kaydını marka ve modelle hazır açar');
+
+    await page.goto(BASE + '/kombi-hata-kodlari/');
+    await page.selectOption('[data-kodbul-form] [name=marka]', 'Vaillant');
+    await page.waitForFunction(() => !document.querySelector('[data-kodbul-form] [name=kod]').disabled);
+    await page.fill('[data-kodbul-form] [name=kod]', 'F.28');
+    assert.match(await page.textContent('[data-kodbul-sonuc]'), /Genel anlamı: “Ateşleme başarısız/);
+    assert.match(await page.textContent('[data-kodbul-sonuc]'), /ekibimiz gelsin/);
+    await page.fill('[data-kodbul-form] [name=kod]', 'F.22');
+    assert.match(await page.textContent('[data-kodbul-sonuc]'), /ekibimiz gelsin/);
+    assert.match(await page.textContent('[data-kodbul-sonuc]'), /1,5 bar/);
+    ok('kod bulucu: marka ve kodla genel anlamı gösterir');
+
     await page.goto(BASE + '/');
     await page.evaluate(() => { window.__opened = []; });
     await page.selectOption('[data-quick-form] [data-quick=hizmet]', 'Kombi Revizyonu');

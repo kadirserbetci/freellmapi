@@ -511,4 +511,41 @@ export const brands = [
 // Sıra merkezi marka listesine göre (src/content/markalar.mjs)
 brands.sort((a, b) => BRAND_SLUGS.indexOf(a.slug) - BRAND_SLUGS.indexOf(b.slug));
 
+// Kodlar marka başına tek, genel bir tabloda gösterilir; modele göre ayrı bölüm yazılmaz.
+// Aynı kod farklı cihaz serilerinin kılavuzlarında farklı anlamdaysa anlamlar birlikte verilir (anlamlar[]).
+// Eski model gruplu adresler yönlendirme için b.eskiGruplar'da saklanır.
+const kodAnahtari = (code) => code.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, '');
+const SERVIS_DIL = /servis gerektirir/i;
+for (const b of brands) {
+  if (!b.groups) continue;
+  const birlesik = new Map();
+  for (const g of b.groups) for (const c of g.codes) {
+    const k = kodAnahtari(c.code);
+    const m = birlesik.get(k);
+    if (!m) { birlesik.set(k, { ...c, anlamlar: [c.meaning], nedenler: [c.causes] }); continue; }
+    if (!m.anlamlar.includes(c.meaning)) m.anlamlar.push(c.meaning);
+    if (!m.nedenler.includes(c.causes)) m.nedenler.push(c.causes);
+    if (SERVIS_DIL.test(c.user) && !SERVIS_DIL.test(m.user)) m.user = c.user;
+    if (!m.part && c.part) m.part = c.part;
+  }
+  b.eskiGruplar = b.groups;
+  b.codes = [...birlesik.values()]
+    .map(({ anlamlar, nedenler, ...c }) => ({ ...c, meaning: anlamlar.join(' / '), causes: nedenler.join('; '), ...(anlamlar.length > 1 ? { anlamlar } : {}) }))
+    .sort((x, y) => x.code.localeCompare(y.code, 'tr', { numeric: true }));
+  delete b.groups;
+}
+
 export const brandBySlug = Object.fromEntries(brands.map((b) => [b.slug, b]));
+
+// Kodlarda kullanıcıya tek şey söylenir: kendisi müdahale etmesin, servis kaydı açsın, ekibimiz gelsin baksın.
+// Su basıncıyla ilgili kodlar dahil. Basınç bilgisi (1,5 bar) kod tablolarının başında/sonunda genel not olarak verilir.
+export const EKIP_GELSIN = 'Kombiye kendiniz müdahale etmeyin. Servis kaydı açın ya da bizi arayın; ekibimiz gelsin, kombinize baksın.';
+export const BASINC_NOTU = 'Kombi çalışmıyorken ve içindeki su soğukken basınç göstergesi 1,5 bar civarında olmalıdır.';
+const SU_KODU = /su (çok )?az|su yok|su eksik|yetersiz su(?! sirk)|kuru yanma|basıncı (çok )?düşük|düşük (su |sistem )?basınc|su basıncı hatalı/i;
+export const suKoduMu = (c) => SU_KODU.test(c.meaning) && !/otomatik doldurma/i.test(c.meaning);
+// Kodlar marka genelinde anlatılır: anlamın içindeki model etiketleri (ör. "(Nitromix P)") çıkarılır.
+const MODEL_ETIKETI = /\s*\((Nitromix|Duotec|Luna|ecoTEC|Condens|Logamax|Vitodens|Clas|Genus|Panther|Lynx|Proteus|Bluehelix|Divacondens)[^)]*\)/g;
+for (const b of brands) for (const c of b.codes || []) {
+  c.meaning = c.meaning.replace(MODEL_ETIKETI, '');
+  c.user = EKIP_GELSIN;
+}

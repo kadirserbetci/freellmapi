@@ -167,3 +167,73 @@ export const modeller = [
 ];
 
 export const modelYolu = (m) => `${MODELLER_YOLU}${m.marka}/${m.slug}/`;
+
+// Üreticinin güncel listesinde artık yer almayan, Türkiye'de kullanılmış önceki modeller (yalnızca model adı;
+// güç seçeneği yazılmaz). Kaynak: üretici fiyat listeleri ve kılavuzları, yedek parça uyumluluk listeleri ve
+// servis kayıtlarında geçen model adları (2026-12-10 taraması).
+// İşletme sahibinin onayıyla genişletilebilir; listede olmayan model servis kaydında elle yazılabilir.
+export const ONCEKI_SERILER = {
+  vaillant: [
+    'turboTEC plus',
+    'turboTEC pro',
+    'atmoTEC plus',
+    'atmoTEC pro',
+    'turboMAX plus',
+    'turboMAX pro',
+    'atmoMAX plus',
+    'atmoMAX pro',
+  ],
+  demirdokum: [
+    'Nitron', 'Nitron Plus', 'Nitron Condense', 'Atron', 'Atron Condense', 'Sargon Condense',
+    'Neva', 'Nepto', 'Kalisto', 'Adonis', 'Aden', 'Termostar', 'Milenyum Plus',
+  ],
+  baymak: [
+    'Luna Duo-tec',
+    'Luna 3 Comfort',
+    'Luna 3',
+    'Luna',
+    'Luna 5',
+    'Eco Four',
+    'Eco 3 Compact',
+    'Eco 5',
+    'Eco',
+    'Main',
+    'Ocean', 'Novadens', 'Lambert LPY',
+  ],
+  bosch: ['Condens 2000 W', 'Condens 7000i W'],
+  buderus: ['Logamax plus GB062', 'Logamax plus GB072', 'Logamax U072', 'Logamax U052', 'Logamax U054'],
+  eca: ['Calora Premix', 'Proteus', 'Confeo', 'Calora', 'Fortius', 'White Plus', 'Arceus'],
+  viessmann: ['Vitodens 100-W', 'Vitodens 050-W', 'Vitopend 100-W'],
+  ariston: [
+    'Clas Premium Evo', 'Genus Premium Evo', 'Alteas One',
+    'Clas Evo', 'Genus Evo', 'Egis Plus', 'Matis',
+    'Alteas X', 'Genus X', 'Clas X', 'Cares X',
+  ],
+  protherm: [
+    'Gepard Condens', 'Jaguar Condens', 'Panther Condens', 'Panther', 'Tiger',
+    'Lynx', 'Leopard', 'Gepard',
+  ],
+  ferroli: [
+    'Bluehelix Pro', 'Divacondens', 'Divacondens D Plus', 'Domicondens', 'Domicompact', 'Divatop',
+    'Divatech', 'Econcept', 'Econcept Tech', 'Domina N', 'Domina Oasi',
+    'Diva', 'Divaproject', 'Modena', 'New Elite', 'Fereasy', 'Feb Comfort', 'Leone',
+  ],
+  airfel: ['DigiFEL Premix', 'Digifix Duo', 'Compy MX2', 'Integrity', 'Integrity Plus', 'Integrity Instant', 'Dialog'],
+  alarko: ['Serena'],
+};
+
+// Listede güç seçeneği yazılmaz: adın içindeki güç/tip eki çıkarılır (ör. "Luna Avant 24 FX" → "Luna Avant").
+const LISTE_ADI = { 'Luna Avant 24 FX': 'Luna Avant', 'BlueHelix Prima 24 C': 'Bluehelix Prima' };
+
+/** Markanın tüm modelleri (güncel + önceki), yalnızca ad: [{ ad, eski }] */
+export const markaModelListesi = (marka) => {
+  const gorulen = new Set();
+  const out = [];
+  const ekle = (ad, eski) => {
+    const k = ad.toLocaleLowerCase('tr');
+    if (!gorulen.has(k)) { gorulen.add(k); out.push({ ad, eski }); }
+  };
+  for (const m of modeller.filter((x) => x.marka === marka)) ekle(LISTE_ADI[m.ad] || m.ad, m.durum === 'eski');
+  for (const ad of ONCEKI_SERILER[marka] || []) ekle(ad, true);
+  return out;
+};

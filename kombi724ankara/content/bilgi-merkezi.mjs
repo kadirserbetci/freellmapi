@@ -86,10 +86,13 @@ export const normCode = (code) => asciiTr(code).replace(/[^a-z0-9]+/g, '-').repl
 const groupShort = (t) => (t ? asciiTr(t).split(/[^a-z0-9]+/).filter((w) => w && !/^\d/.test(w)).slice(0, 2).join('-') : '');
 export const codeSlug = (code, group) => (group ? groupShort(group) + '-' : '') + normCode(code);
 export const codePath = (brandSlug, code, group) => `${CODES_ROOT}${brandSlug}/${codeSlug(code, group)}/`;
-// Tüm doğrulanmış kodlar, sayfa yollarıyla birlikte
-export const allCodes = codeBrands.filter((x) => x.verified).flatMap((b) =>
-  (b.groups || [{ title: '', codes: b.codes }]).flatMap((g) => g.codes.map((c, i) => ({ b, g, c, i, path: codePath(b.slug, c.code, b.groups ? g.title : ''), scope: g.title || b.sources.map((s) => s.models).join(', ') })))
-);
+// Tüm doğrulanmış kodlar, sayfa yollarıyla birlikte (marka başına tek genel tablo)
+export const allCodes = codeBrands.filter((x) => x.verified).flatMap((b) => {
+  const g = { title: '', codes: b.codes };
+  return b.codes.map((c, i) => ({ b, g, c, i, path: codePath(b.slug, c.code, ''), scope: '' }));
+});
+// Eski model gruplu kod adresleri → yeni genel kod adresi (301)
+export const eskiKodYonlendirmeleri = [...new Map(codeBrands.flatMap((b) => (b.eskiGruplar || []).flatMap((g) => g.codes.map((c) => [codePath(b.slug, c.code, g.title), codePath(b.slug, c.code, '')])))).entries()].filter(([a, b]) => a !== b);
 
 export const codeAnchor = (code, group) => (group ? group.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').slice(0, 14) + '-' : '') + code.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

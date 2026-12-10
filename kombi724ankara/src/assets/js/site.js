@@ -286,19 +286,16 @@
       return yukleniyor;
     }
     function secenekler(liste, ogeler) { liste.textContent = ''; ogeler.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; if (o[1]) op.label = o[1]; liste.appendChild(op); }); }
-    function seciliModel() {
-      var ms = (SM && SM[form.elements.marka.value]) || []; var q = trNorm(form.elements.model.value);
-      return q ? ms.filter(function (m) { return trNorm(m.ad) === q || q.indexOf(trNorm(m.ad)) > -1; }).sort(function (a, b) { return b.ad.length - a.ad.length; })[0] : null;
-    }
+    function markaVerisi() { return (SM && SM[form.elements.marka.value]) || { modeller: [], kodlar: [] }; }
     function zincir() {
       if (!mListe || !form.elements.kod) return;
-      var ms = (SM && SM[form.elements.marka.value]) || [];
-      secenekler(mListe, ms.map(function (m) { return [m.ad]; }));
-      var m = seciliModel(); var kodlar = m ? m.kodlar : [];
+      var mv = markaVerisi(), marka = form.elements.marka.value;
+      secenekler(mListe, mv.modeller.map(function (ad) { return [ad]; }));
+      var kodlar = mv.kodlar;
       secenekler(kListe, kodlar.map(function (k) { return [k[0], k[1].slice(0, 70)]; }));
       var kq = trNorm(form.elements.kod.value).replace(/[\s.\-]/g, '');
       var k = kq && kodlar.filter(function (x) { return trNorm(x[0]).replace(/[\s.\-]/g, '') === kq; })[0];
-      if (kAcik) kAcik.textContent = k ? (m.ad + ' kılavuzuna göre: ' + k[1] + '. Kesin neden yerinde tespit edilir.') : (m ? (kodlar.length ? m.ad + ' için ' + kodlar.length + ' kod listelendi.' : m.ad + ' için doğrulanmış kod tablomuz yok; ekrandaki kodu yazmanız yeterli.') : kAcikIlk);
+      if (kAcik) kAcik.textContent = k ? (marka + ' kombilerde genel anlamı: ' + k[1] + '. ' + 'Kendiniz müdahale etmeyin; ekibimiz gelsin, baksın.') : (marka ? (kodlar.length ? marka + ' için ' + kodlar.length + ' genel kod listelendi.' : 'Bu marka için kod tablomuz yok; ekrandaki kodu yazmanız yeterli.') : kAcikIlk);
     }
     ['marka', 'model', 'kod'].forEach(function (n) {
       var el = form.elements[n]; if (!el) return;
@@ -812,7 +809,7 @@
     });
   })();
 
-  // ---------------------------------------------------------------- Hata kodu bulucu: marka → model → kod → sonuç ve servis seçenekleri
+  // ---------------------------------------------------------------- Hata kodu bulucu: marka → kod → genel anlam ve servis seçenekleri
   (function () {
     var kutu = $('[data-kodbul]');
     if (!kutu || !window.fetch) return;
@@ -826,20 +823,11 @@
       return yuklendi;
     }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-    function model() { return ((SM[f.marka.value] || []).filter(function (m) { return m.ad === f.model.value; }))[0]; }
-    function modelleriDoldur() {
-      var ms = (SM[f.marka.value] || []).filter(function (m) { return m.kodlar.length; });
-      f.model.textContent = '';
-      f.model.appendChild(new Option(ms.length ? 'Model seçin' : 'Önce marka seçin', ''));
-      ms.forEach(function (m) { f.model.appendChild(new Option(m.ad + ' (' + m.kodlar.length + ' kod)', m.ad)); });
-      f.model.disabled = !ms.length;
-      if (ms.length === 1) f.model.value = ms[0].ad;
-      kodlariDoldur();
-    }
+    function marka() { return SM[f.marka.value] || null; }
     function kodlariDoldur() {
-      var m = model(), dl = $('#kodbul-kodlar');
+      var m = marka(), dl = $('#kodbul-kodlar');
       dl.textContent = '';
-      f.kod.disabled = !m;
+      f.kod.disabled = !(m && m.kodlar.length);
       f.kod.value = '';
       if (m) m.kodlar.forEach(function (k) { var o = document.createElement('option'); o.value = k[0]; o.label = k[1].slice(0, 70); dl.appendChild(o); });
       goster();
@@ -850,39 +838,39 @@
       a.appendChild(el('span', '', metin)); return a;
     }
     function goster() {
-      var m = model(), q = sade(f.kod.value);
+      var m = marka(), q = sade(f.kod.value);
       sonuc.textContent = '';
       if (!m || !q) { sonuc.hidden = true; return; }
       var k = m.kodlar.filter(function (x) { return sade(x[0]) === q; })[0];
-      var marka = f.marka.value, tam = marka + ' ' + m.ad, kod = k ? k[0] : f.kod.value.trim().toUpperCase().slice(0, 12);
-      var slug = (m.yol.split('/')[2] || '');
+      var mAd = f.marka.value, kod = k ? k[0] : f.kod.value.trim().toUpperCase().slice(0, 12);
       sonuc.hidden = false;
-      sonuc.appendChild(el('p', 'kodbul__etiket', k ? 'Kılavuzda tanımlı kod' : 'Kod bu modelin listesinde yok'));
-      sonuc.appendChild(el('h3', '', tam + ' kombinizde ' + kod + ' hata kodu'));
+      sonuc.appendChild(el('p', 'kodbul__etiket', k ? 'Genel kod tablosunda var' : 'Kod tabloda yok'));
+      sonuc.appendChild(el('h3', '', mAd + ' kombide ' + kod + ' hata kodu'));
       if (k) {
-        sonuc.appendChild(el('p', 'kodbul__anlam', m.ad + ' kılavuzuna göre bu kod şu durumu gösterir: “' + k[1] + '”.'));
-        sonuc.appendChild(el('p', '', 'Aynı belirtiye farklı arızalar yol açabilir; kesin nedenin belirlenmesi için cihazın yerinde incelenmesi gerekir. Kombi 7/24 Ankara teknik ekibinden arıza tespiti ve servis desteği isteyebilirsiniz.'));
+        sonuc.appendChild(el('p', 'kodbul__anlam', 'Genel anlamı: “' + k[1] + '”.'));
+        sonuc.appendChild(el('p', 'kodbul__ne', 'Kombiye kendiniz müdahale etmeyin. Servis kaydı açın ya da bizi arayın; ekibimiz gelsin, kombinize baksın.'));
+        sonuc.appendChild(el('p', 'kodbul__not', 'Bilgi: Kombi çalışmıyorken ve içindeki su soğukken basınç göstergesi 1,5 bar civarında olmalıdır.'));
         if (/gaz|alev|ateşleme|yanma|duman|baca/i.test(k[1])) sonuc.appendChild(el('p', 'kodbul__uyari', 'Gaz kokusu alıyorsanız kombiyi çalıştırmayın, elektrik düğmelerine dokunmayın; ortamdan çıkıp güvenli bir yerden 187 Doğal Gaz Acil hattını arayın.'));
       } else {
-        sonuc.appendChild(el('p', '', 'Yazdığınız kod ' + tam + ' kılavuzundaki listede bulunmuyor. Kodun yazılışını (nokta, sıfır, harf) kontrol edin ya da ekrandaki kodu bize iletin; cihazın kılavuzuna göre değerlendirelim.'));
+        sonuc.appendChild(el('p', '', 'Yazdığınız kod ' + mAd + ' genel kod tablomuzda bulunmuyor. Kombiye kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.'));
       }
-      var not = tam + ' kombimde ' + kod + ' hata kodu var.';
+      var not = mAd + ' kombimde ' + kod + ' hata kodu var.';
       var bar = el('div', 'kodbul__dugmeler');
-      bar.appendChild(dugme(yolu('/servis-kaydi/') + '?marka=' + encodeURIComponent(marka) + '&model=' + encodeURIComponent(m.ad) + '&kod=' + encodeURIComponent(kod), 'btn--ember', 'Servis kaydı oluştur', 'form'));
-      bar.appendChild(dugme('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, Kombi 7/24 Ankara. ' + not + (k ? ' (Kılavuzdaki anlamı: ' + k[1] + ')' : '') + ' Bilgi almak istiyorum.'), 'btn--wa', 'WhatsApp’tan bilgi al', 'whatsapp'));
+      bar.appendChild(dugme(yolu('/servis-kaydi/') + '?marka=' + encodeURIComponent(mAd) + '&kod=' + encodeURIComponent(kod) + '#servis-formu', 'btn--ember', 'Servis kaydı oluştur', 'form'));
+      bar.appendChild(dugme('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, Kombi 7/24 Ankara. ' + not + (k ? ' (Genel anlamı: ' + k[1] + ')' : '') + ' Bilgi almak istiyorum.'), 'btn--wa', 'WhatsApp’tan bilgi al', 'whatsapp'));
       var tel = $('a[href^="tel:"]');
       if (tel) bar.appendChild(dugme(tel.getAttribute('href'), 'btn--navy', 'Telefon et', 'phone'));
-      bar.appendChild(dugme(yolu('/fiyat-teklifi/') + '?hizmet=servis&marka=' + encodeURIComponent(slug) + '&model=' + encodeURIComponent(m.ad) + '&kod=' + encodeURIComponent(kod), 'btn--outline', 'Fiyat teklifi al', 'tag'));
       sonuc.appendChild(bar);
-      var tum = el('a', 'link-strong', m.ad + ' modelinin tüm hata kodları'); tum.href = yolu(m.yol) + '#hata-kodlari';
-      var p = el('p', 'kodbul__tum'); p.appendChild(tum); sonuc.appendChild(p);
-      if (window.gtag) try { window.gtag('event', 'kod_bulucu', { marka: marka, kod: kod, bulundu: !!k }); } catch (e) { /* yok */ }
+      if (k && k[2] || m.yol) {
+        var tum = el('a', 'link-strong', k && k[2] ? mAd + ' ' + k[0] + ' kodunun ayrıntıları' : mAd + ' hata kodlarının tamamı'); tum.href = yolu(k && k[2] ? k[2] : m.yol);
+        var p = el('p', 'kodbul__tum'); p.appendChild(tum); sonuc.appendChild(p);
+      }
+      if (window.gtag) try { window.gtag('event', 'kod_bulucu', { marka: mAd, kod: kod, bulundu: !!k }); } catch (e) { /* yok */ }
     }
     kutu.hidden = false;
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     f.marka.addEventListener('focus', veri);
-    f.marka.addEventListener('change', function () { veri().then(modelleriDoldur); });
-    f.model.addEventListener('change', kodlariDoldur);
+    f.marka.addEventListener('change', function () { veri().then(kodlariDoldur); });
     f.kod.addEventListener('input', goster);
     f.kod.addEventListener('change', goster);
   })();
@@ -1016,6 +1004,59 @@
     });
     guncelle();
     kutu.hidden = false;
+  })();
+
+  // İmleç efektleri: kartlarda ışık, rota/özellik kartlarında hafif eğim, ana sayfa hero'sunda sıcak parıltı.
+  // Yalnızca fareli cihazlarda ve hareket azaltma tercihi yoksa çalışır.
+  (function () {
+    var mm = window.matchMedia;
+    if (!mm || !mm('(hover: hover) and (pointer: fine)').matches || mm('(prefers-reduced-motion: reduce)').matches) return;
+    var KART = '.route, .feature, .kcard, .eylem, .seri, .post-card, .brandcard';
+    var EGIK = '.route, .feature';
+    $$(KART).forEach(function (el) { el.classList.add('isik'); });
+    var aktif = null, kare = 0, son = null;
+    function uygula() {
+      kare = 0;
+      if (!aktif || !son) return;
+      var r = aktif.getBoundingClientRect();
+      var x = (son.clientX - r.left) / r.width, y = (son.clientY - r.top) / r.height;
+      aktif.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      aktif.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      if (aktif.matches(EGIK)) {
+        aktif.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+        aktif.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+      }
+    }
+    function birak(el) {
+      el.classList.remove('is-egik');
+      el.style.removeProperty('--rx'); el.style.removeProperty('--ry');
+    }
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target.closest && e.target.closest('.isik');
+      if (el !== aktif) {
+        if (aktif) birak(aktif);
+        aktif = el;
+        if (aktif && aktif.matches(EGIK)) aktif.classList.add('is-egik');
+      }
+      son = e;
+      if (aktif && !kare) kare = requestAnimationFrame(uygula);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { if (aktif) birak(aktif); aktif = null; });
+
+    var hero = $('[data-hero-isi]');
+    if (hero) {
+      var hk = 0, hs = null;
+      hero.addEventListener('pointermove', function (e) {
+        hs = e;
+        if (hk) return;
+        hk = requestAnimationFrame(function () {
+          hk = 0;
+          var r = hero.getBoundingClientRect();
+          hero.style.setProperty('--gx', ((hs.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+          hero.style.setProperty('--gy', ((hs.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+        });
+      }, { passive: true });
+    }
   })();
 
   setupConsent();

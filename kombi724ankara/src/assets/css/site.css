@@ -2428,3 +2428,147 @@ body:has(.final-cta) .footer__cta { display: none; }
 @container eylem (max-width: 230px) { .eylem--yaz .eylem__metin small { font-size: .84rem; } }
 @media (max-width: 379px) { .action-bar__iki small { font-size: .72rem; } }
 @media (max-width: 379px) { .action-bar { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .action-bar__btn { gap: 5px; padding-inline: 6px; } .action-bar__iki small { font-size: .7rem; } .action-bar__btn--form span { font-size: .78rem; } }
+/* Model listesi: her model servis kaydına gider */
+.modelgrid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.modeltile__git { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; font-size: .8rem; font-weight: 800; color: var(--ember); }
+.modeltile:hover .modeltile__git { text-decoration: underline; text-underline-offset: 3px; }
+.modelgrup__alt { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+/* Genel kod tablosu: seriye göre değişen anlamlar ve kaynakça */
+.anlamlar { margin: 0; padding-left: 1.1em; }
+.anlamlar li + li { margin-top: 4px; }
+.anlamlar__not { display: block; margin-top: 6px; color: var(--muted); font-size: var(--fs-xs); }
+.kaynakca { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.kaynakca summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+.kaynakca[open] summary { margin-bottom: 10px; }
+.kaynakca p { margin: 10px 0 0; color: var(--muted); font-size: var(--fs-sm); }
+
+/* ---------------------------------------------------------------- v5: sinematik hero, kor parçacıkları, ışık takibi, kaydırma çubuğu */
+:root { --alev-mavi: #3d8bfd; --kor-1: #ff6a1a; --kor-2: #ffb347; }
+
+/* Sayfa üstünde kaydırma ilerleme çizgisi (yalnızca destekleyen tarayıcılarda) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::after { content: ""; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 300; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0);
+      background: linear-gradient(90deg, var(--ember), var(--kor-2) 55%, var(--alev-mavi)); animation: kaydirma-cizgi linear both; animation-timeline: scroll(root); }
+    @keyframes kaydirma-cizgi { to { transform: scaleX(1); } }
+  }
+}
+
+/* Üst bilgi: kaydırınca buzlu cam */
+@supports (backdrop-filter: blur(1px)) {
+  .site-header.is-scrolled { background: rgba(255, 255, 255, .84); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+}
+
+/* Hero: ısı ışığı, kor parçacıkları, yavaş kamera hareketi */
+.hero--v5 { isolation: isolate; }
+.hero__isi { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .9;
+  background:
+    radial-gradient(520px circle at var(--gx, 78%) var(--gy, 70%), rgba(255, 106, 26, .22), transparent 62%),
+    radial-gradient(420px circle at 12% 110%, rgba(61, 139, 253, .22), transparent 65%); transition: background-position .2s; }
+.kor { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.kor i { position: absolute; bottom: -12px; left: var(--x, 50%); width: var(--s, 5px); height: var(--s, 5px); border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0, var(--kor-2) 35%, var(--kor-1) 70%, transparent 72%); box-shadow: 0 0 10px 2px rgba(255, 122, 40, .55); opacity: 0; }
+.kor i:nth-child(1) { --x: 6%; --s: 4px; --d: 9s; --g: 0s; --sw: 18px; }
+.kor i:nth-child(2) { --x: 14%; --s: 6px; --d: 12s; --g: 2.1s; --sw: -22px; }
+.kor i:nth-child(3) { --x: 21%; --s: 3px; --d: 8s; --g: 4.3s; --sw: 14px; }
+.kor i:nth-child(4) { --x: 29%; --s: 5px; --d: 11s; --g: 1.2s; --sw: -16px; }
+.kor i:nth-child(5) { --x: 36%; --s: 4px; --d: 10s; --g: 6s; --sw: 20px; }
+.kor i:nth-child(6) { --x: 44%; --s: 7px; --d: 13s; --g: 3.2s; --sw: -24px; }
+.kor i:nth-child(7) { --x: 51%; --s: 3px; --d: 9s; --g: 7.4s; --sw: 12px; }
+.kor i:nth-child(8) { --x: 58%; --s: 5px; --d: 12s; --g: .6s; --sw: -18px; }
+.kor i:nth-child(9) { --x: 64%; --s: 4px; --d: 10s; --g: 5.1s; --sw: 22px; }
+.kor i:nth-child(10) { --x: 70%; --s: 6px; --d: 14s; --g: 2.7s; --sw: -20px; }
+.kor i:nth-child(11) { --x: 76%; --s: 3px; --d: 8s; --g: 8.2s; --sw: 16px; }
+.kor i:nth-child(12) { --x: 82%; --s: 5px; --d: 11s; --g: 1.8s; --sw: -14px; }
+.kor i:nth-child(13) { --x: 87%; --s: 4px; --d: 9s; --g: 6.6s; --sw: 18px; }
+.kor i:nth-child(14) { --x: 92%; --s: 6px; --d: 13s; --g: 3.9s; --sw: -22px; }
+.kor i:nth-child(15) { --x: 96%; --s: 3px; --d: 10s; --g: 9s; --sw: 12px; }
+.kor i:nth-child(16) { --x: 40%; --s: 4px; --d: 12s; --g: 10.4s; --sw: -12px; }
+@keyframes kor-yuksel {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+  12% { opacity: .95; }
+  60% { opacity: .7; }
+  100% { transform: translate3d(var(--sw, 16px), -78vh, 0) scale(.35); opacity: 0; }
+}
+@keyframes kamera { from { transform: scale(1.06) translate3d(0, 0, 0); } to { transform: scale(1.15) translate3d(-2.2%, -1.6%, 0); } }
+@keyframes baslik-perde { from { clip-path: inset(0 0 100% 0); transform: translateY(28px); } to { clip-path: inset(-10% -5% -10% -5%); transform: none; } }
+@keyframes isi-cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero--v5 .hero__title { position: relative; }
+.hero--v5 .hero__title::after { content: ""; display: block; width: min(260px, 60%); height: 5px; margin-top: 18px; border-radius: 99px; transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--ember), var(--kor-2), var(--alev-mavi)); background-size: 200% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .kor i { animation: kor-yuksel var(--d, 10s) linear var(--g, 0s) infinite; }
+  .hero--v5 .hero__img { animation: kamera 26s ease-in-out infinite alternate; transform-origin: 62% 38%; }
+  .hero--v5 .hero__title { animation: baslik-perde 1s cubic-bezier(.2, .7, .2, 1) .05s both; }
+  .hero--v5 .hero__title::after { animation: isi-cizgi .9s cubic-bezier(.2, .7, .2, 1) .7s both, isi-akis 6s linear 1.6s infinite; }
+  @keyframes isi-akis { to { background-position: -200% 0; } }
+}
+@media (max-width: 899px) { .kor i:nth-child(n+10) { display: none; } }
+
+/* Ana sayfa yönlendirme kartları: gerçekçi fotoğraf, alt gölge, ışık takibi */
+.route--art .route__art { position: relative; aspect-ratio: 16 / 9; background: var(--navy); border-bottom: 0; }
+.route--art .route__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 37, 69, 0) 45%, rgba(11, 37, 69, .55)); pointer-events: none; }
+.route--art .route__img { object-position: 50% 35%; }
+.route--art .route__row { position: relative; }
+.route--art .route__icon { margin-top: -38px; position: relative; z-index: 2; box-shadow: 0 10px 22px -8px rgba(11, 37, 69, .55); border: 3px solid #fff; }
+.routes__not { margin-top: 14px; color: var(--muted); }
+
+/* Kartlarda imleci izleyen ışık (yalnızca fareyle) */
+@media (hover: hover) and (pointer: fine) {
+  .isik { position: relative; }
+  .isik::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .35s ease;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 140, 60, .16), rgba(61, 139, 253, .06) 45%, transparent 70%); }
+  .isik:hover::after { opacity: 1; }
+  .route.is-egik, .feature.is-egik { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); transition: transform .12s linear, box-shadow .3s ease; }
+}
+
+/* Fotoğraflarda kaydırmaya bağlı hafif derinlik (yalnızca destekleyen tarayıcılarda) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .feature__media img, .why__photo img, .mosaic__grid img { scale: 1.12; animation: derinlik linear both; animation-timeline: view(); }
+    @keyframes derinlik { from { translate: 0 -5%; } to { translate: 0 5%; } }
+  }
+}
+
+/* Telefonda alt çubuk yumuşakça girer */
+@media (prefers-reduced-motion: no-preference) {
+  .action-bar { animation: cubuk-gir .6s cubic-bezier(.2, .7, .2, 1) .5s both; }
+  @keyframes cubuk-gir { from { transform: translateY(110%); } }
+  /* Ana yeşil WhatsApp kartında ara sıra geçen parıltı */
+  .eylemler--hero .eylem--yaz { position: relative; overflow: hidden; }
+  .eylemler--hero .eylem--yaz::before { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .32) 50%, transparent 65%); animation: parilti 6s ease-in-out 2.2s infinite; }
+  @keyframes parilti { 0%, 70% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+}
+
+/* Marka hata kodu sayfası: örnek arızalar ve ne yapmalı */
+.kodornek { margin: 0 0 32px; }
+.kodornek h2 { margin: 0 0 8px; }
+.kodornek > p { max-width: 70ch; }
+.kodornek__liste { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.kodornek__liste li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.kodornek__liste .code-pill { flex: none; }
+.kodornek__ne { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.kodornek__ne p { margin: 0; padding: 14px 16px; border-radius: 12px; background: #e9f2ff; border-left: 4px solid var(--alev-mavi, #3d8bfd); }
+.kodornek__ne p + p { background: #fff1e8; border-left-color: var(--ember); }
+.kodbul__ne { font-weight: 600; }
+
+/* Model listesi: yalnızca model adları; her kart servis kaydına gider */
+.serilist__t { margin: 22px 0 10px; font-size: 1.05rem; color: var(--muted); font-weight: 700; }
+.serigrid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.serigrid > li { display: flex; }
+.seri { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; color: var(--navy); text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.seri:hover, .seri:focus-visible { border-color: var(--ember); box-shadow: 0 12px 26px -18px rgba(224, 52, 0, .55); transform: translateY(-2px); }
+.seri__bas { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.seri__ad { font-size: 1.05rem; }
+.seri__rozet { flex: none; font-size: var(--fs-xs); color: #1d6b3a; background: #e6f5ec; padding: 2px 8px; border-radius: 999px; }
+.seri--eski .seri__rozet { color: var(--muted); background: #eef1f5; }
+.seri__git { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--ember); font-weight: 700; font-size: .92rem; }
+.seri:hover .seri__git { text-decoration: underline; }
+.serilist__alt { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 16px 18px; border-radius: 14px; background: #fff4ec; border: 1px dashed #f0b48f; }
+.serilist__alt p { margin: 0; flex: 1 1 280px; }
+@media (max-width: 600px) { .serigrid { grid-template-columns: 1fr 1fr; gap: 8px; } .seri { padding: 12px; gap: 8px; } .seri__bas { flex-direction: column; align-items: flex-start; gap: 4px; } .seri__ad { font-size: .98rem; } .seri__git { font-size: .84rem; } }
+.seri__bas { flex-direction: column; align-items: flex-start; gap: 6px; }
+/* Hızlı talep formu: WhatsApp düğmesi masaüstünde sıkışmasın */
+@media (min-width: 760px) { .quick .eylem--gonder { min-width: 290px; } }
+@media (min-width: 760px) and (max-width: 1099px) { .quick { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .quick__title, .quick .eylem--gonder { grid-column: 1 / -1; } }

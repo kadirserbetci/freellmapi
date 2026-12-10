@@ -23,12 +23,12 @@ import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
 import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
-import { modelPage, modelHubPage, modelIndeksli, modelKodlari, setModelFotolari, setBekleyenFotolar, gorselEnvanteriPage, ENVANTER_YOLU, kodBulucu } from './templates/modeller.mjs';
-import { modeller, modelYolu, MODELLER_YOLU } from '../content/modeller.mjs';
+import { modelHubPage, gorselEnvanteriPage, ENVANTER_YOLU, kodBulucu, servisModelVerisi } from './templates/modeller.mjs';
+import { MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
-import { kb, KB_ROOT, CODES_ROOT, setBlogIndex, allCodes, codeAnchor } from '../content/bilgi-merkezi.mjs';
+import { kb, KB_ROOT, CODES_ROOT, setBlogIndex, allCodes, codeAnchor, eskiKodYonlendirmeleri } from '../content/bilgi-merkezi.mjs';
 import { brands as codeBrands } from '../content/hata-kodlari.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -106,25 +106,15 @@ if (PREVIEW) {
 // Görseller
 const imgDir = join(SRC, 'assets/img');
 const IMG_MANIFEST = JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'));
-// Model fotoğrafları (scripts/model-foto.py): content/model-fotolari.json → src/assets/img/modeller/
-const okuJson = (f, yok) => (existsSync(join(ROOT, f)) ? JSON.parse(readFileSync(join(ROOT, f), 'utf8')) : yok);
-const MODEL_FOTO = okuJson('content/model-fotolari.json', {});
-for (const liste of Object.values(MODEL_FOTO)) for (const f of liste) IMG_MANIFEST[f.ad] = { w: f.w, h: f.h, widths: f.widths };
-setModelFotolari(MODEL_FOTO);
-setBekleyenFotolar(okuJson('content/model-fotolari-bekleyen.json', []));
+// Model fotoğrafı kullanılmaz (modeller yalnızca liste halinde, servis kaydına yönlendirir)
 setImageManifest(IMG_MANIFEST);
-{
-  const dir = join(imgDir, 'modeller');
-  const keep = new Set(Object.values(MODEL_FOTO).flat().map((f) => `${f.ad.split('/')[1]}-${f.widths[f.widths.length - 1]}.webp`));
-  if (existsSync(dir)) for (const f of readdirSync(dir)) if (!PREVIEW || keep.has(f)) copy(join(dir, f), `images/modeller/${f}`);
-}
 // Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede yalnızca WebP kullanılır.
 {
   // Önizleme yayını 512 dosyayla sınırlı: önizlemede her görselin yalnızca en geniş WebP sürümü kullanılır.
   const imgManifest = JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'));
   const previewKeep = new Set(Object.entries(imgManifest).map(([n, m]) => `${n}-${m.widths[m.widths.length - 1]}.webp`));
   for (const f of readdirSync(imgDir)) {
-    if (f.endsWith('.json') || f === 'modeller') continue; // model fotoğrafları yukarıda kopyalanır
+    if (f.endsWith('.json') || f === 'modeller') continue; // model fotoğrafları kullanılmıyor
     if (CC_IMAGES.has(f.replace(/(-\d+)?\.(webp|avif|jpg)$/, ''))) continue; // stok fotoğraflar kullanılmıyor
     if (PREVIEW && !previewKeep.has(f)) continue;
     copy(join(imgDir, f), `images/${f}`);
@@ -222,15 +212,8 @@ for (const x of allCodes) {
   if (PREVIEW) codePages.push({ x, html: KBT.codePage(x) });
   else add(x.path, KBT.codePage(x), { priority: 0.6 });
 }
-// Servis kaydı formu: marka → model → hata kodu zinciri (yalnızca doğrulanmış model kodları)
-{
-  const SM = {};
-  for (const m of modeller) {
-    const b = BRANDS.find((x) => x.slug === m.marka);
-    (SM[b.name] ||= []).push({ ad: m.ad, yol: modelYolu(m), kodlar: modelKodlari(m).kodlar.map((c) => [c.code, c.meaning]) });
-  }
-  write('servis-modelleri.json', JSON.stringify(SM));
-}
+// Servis kaydı formu ve kod bulucu: marka → modeller ve markanın genel hata kodları
+write('servis-modelleri.json', JSON.stringify(servisModelVerisi()));
 write('arama-dizini.json', codeAlias(JSON.stringify(KBT.searchIndex(posts, services))));
 const blogPages = Math.ceil(posts.length / BT.PER_PAGE);
 for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/`, BT.blogIndex(posts, n), { priority: n === 1 ? 0.7 : 0.4, changefreq: 'weekly' });
@@ -241,8 +224,6 @@ add('/iletisim/', P.contactPage(), { priority: 0.7, changefreq: 'yearly' });
 add('/servis-kaydi/', P.formPage(), { priority: 0.8, changefreq: 'yearly' });
 add(UCRET_YOLU, ucretPage(), { priority: 0.9, changefreq: 'weekly' });
 add(MODELLER_YOLU, modelHubPage(), { priority: 0.8, changefreq: 'weekly' });
-// Teknik tablosu ya da doğrulanmış kod tablosu olmayan model sayfaları noindex ve site haritası dışı
-for (const m of modeller) add(modelYolu(m), modelPage(m), { priority: 0.7, sitemap: modelIndeksli(m) });
 add(ENVANTER_YOLU, gorselEnvanteriPage(), { sitemap: false });
 add('/sss/', P.faqPage(), { priority: 0.6 });
 add('/gorsel-kaynaklari/', P.creditsPage(), { priority: 0.2, changefreq: 'yearly' });
@@ -458,6 +439,10 @@ if (!PREVIEW) {
     '/servis-kaydi.html /servis-kaydi/  301',
     '/tesekkurler/* /servis-kaydi/  301',
     '/kayit /#kayit  301',
+    '# Model sayfaları kaldırıldı: modeller /kombiler/ listesinde, servis kaydına yönlendirir',
+    ...BRANDS.map((b) => `/kombiler/${b.slug}/* /kombiler/#${b.slug}  301`),
+    '# Modele göre ayrılmış eski hata kodu sayfaları → markanın genel kod sayfası',
+    ...eskiKodYonlendirmeleri.map(([eski, yeni]) => `${eski} ${yeni}  301`),
     '# Eski görseller',
     '/images/gercek-2.jpg /images/saha-kontrol.jpg  301',
     '/images/gercek-3.jpg /images/saha-kontrol.jpg  301',

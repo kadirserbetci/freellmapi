@@ -59,12 +59,12 @@ export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'li
 
 // Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
 const ROUTES = [
-  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ana-rota-calismiyor'],
-  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ana-rota-bakim'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ana-rota-petek'],
-  ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ana-rota-kod'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Güvenli kontroller ve servis gerektiren durumlar.', 'ana-rota-su'],
-  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ana-rota-ucret'],
+  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-kombi-tamiri'],
+  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-kombi-bakimi'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ai-petek-temizleme-makinesi'],
+  ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ai-kombi-ariza-tespiti'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Güvenli kontroller ve servis gerektiren durumlar.', 'ai-kombi-manometre'],
+  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ai-ankara-kombi-servisi'],
 ];
 
 // Ana sayfa hizmet kartları: "neler yapılır" (hizmet sayfalarındaki adımların özeti)
@@ -111,8 +111,10 @@ export function homePage(posts = []) {
   const ana = byGroup('ana');
   const latest = posts.slice(0, 3);
   const body = html`
-<section class="hero hero--v4 hero--photo" aria-labelledby="hero-baslik">
+<section class="hero hero--v4 hero--photo hero--v5" aria-labelledby="hero-baslik" data-hero-isi>
   <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__isi" aria-hidden="true"></div>
+  <div class="kor" aria-hidden="true">${Array.from({ length: 16 }, () => html`<i></i>`)}</div>
   <div class="wrap hero__grid">
     <div class="hero__text">
       <h1 id="hero-baslik" class="hero__title" lang="tr">Ankara Kombi Servisi</h1>
@@ -155,10 +157,11 @@ export function homePage(posts = []) {
   <div class="wrap">
     <h2 id="yonlendirme-baslik" class="routes__title">Ne yapmak istiyorsunuz?</h2>
     <ul class="routes__grid">${ROUTES.map(([href, ic, t, d, art]) => html`<li><a class="route route--art" href="${href}">
-      <span class="route__art" aria-hidden="true">${sahneImg(art, { alt: '', cls: 'route__img' })}</span>
+      <span class="route__art" aria-hidden="true">${img(art, '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 46vw, 92vw', cls: 'route__img' })}</span>
       <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
       <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
     </a></li>`)}</ul>
+    <p class="credit routes__not">Kart görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
   </div>
 </section>
 
