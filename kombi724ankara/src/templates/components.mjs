@@ -558,8 +558,8 @@ export const footer = () => {
       <p class="footer__cta-text">Talepler ${site.hours.label} alınır. Ücret bilgisi işlemden önce paylaşılır.</p>
     </div>
     <div class="footer__cta-actions">
-      ${formBtn({ cls: 'btn btn--ember', loc: 'footer' })}
-      ${waBtn({ cls: 'btn btn--wa', loc: 'footer', label: 'WhatsApp’tan Ulaşın' })}
+      ${yazKart({ loc: 'footer' })}
+      ${formKart({ loc: 'footer' })}
     </div>
   </div>
   <div class="wrap footer__grid">
@@ -568,7 +568,6 @@ export const footer = () => {
       <p>Ankara’da kombi bakım, onarım, revizyon, anakart tamiri ve petek temizliği hizmetleri veren profesyonel kombi teknik servisi. Keçiören merkezli, Ankara’nın 9 ilçesinde hizmet.</p>
       <ul class="footer__contact">
         <li>${icon('whatsapp')}<a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="footer">${site.phone.display}</a> <small>(WhatsApp’tan ara · yaz)</small></li>
-        <li>${icon('whatsapp')}<a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="footer">WhatsApp ile yazın</a></li>
         ${site.email ? html`<li>${icon('mail')}<a href="mailto:${site.email}">${site.email}</a></li>` : ''}
         <li>${icon('pin')}<a href="${site.mapsUrl}" target="_blank" rel="noopener">${site.address.street}, ${site.address.district} / ${site.address.city}</a></li>
         <li>${icon('clock')}<span>Servis talepleri: ${site.hours.label}</span></li>

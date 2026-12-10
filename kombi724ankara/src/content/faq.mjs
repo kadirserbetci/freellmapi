@@ -43,7 +43,7 @@ export const generalFaq = [
   },
   {
     q: 'Servis kaydı nasıl oluşturulur?',
-    a: 'Sitedeki servis kaydı formunu doldurabilir, 0535 721 21 90 numarasını arayabilir ya da WhatsApp üzerinden yazabilirsiniz. Formda ad soyad, telefon, ilçe ve mahalle, kombi markası ve yaşadığınız sorunu belirtmeniz yeterlidir. Talebiniz alındıktan sonra ekibimiz sizinle iletişime geçer.',
+    a: 'Sitedeki servis kaydı formunu doldurabilir, 0535 721 21 90 numarasından WhatsApp’tan arayabilir ya da yazabilirsiniz. Formda ad soyad, telefon, ilçe ve mahalle, kombi markası ve yaşadığınız sorunu belirtmeniz yeterlidir. Talebiniz alındıktan sonra ekibimiz sizinle iletişime geçer.',
     link: { href: '/servis-kaydi/', text: 'Servis kaydı oluşturun' },
   },
   {

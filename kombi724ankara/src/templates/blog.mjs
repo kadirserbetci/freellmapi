@@ -6,7 +6,7 @@ import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { markdown } from '../lib/markdown.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { section, faqList, finalCta, sideCard, img, formBtn, waBtn, chipLinks } from './components.mjs';
+import { section, faqList, finalCta, sideCard, img, formBtn, waBtn, chipLinks, yazKart, formKart } from './components.mjs';
 import { pageHero, HOME, postCard } from './pages.mjs';
 import { searchBox } from './kb.mjs';
 import { blogCategories, blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
@@ -181,7 +181,7 @@ export function blogPost(p, all) {
     ${p.html}
     <div class="kb-cta">
       <div><p class="kb-cta__title">Kombiniz için destek mi gerekiyor?</p><p>Ankara’nın 9 ilçesinde kombi servisi. Talepler ${site.hours.label} alınır.</p></div>
-      <div class="kb-cta__actions">${formBtn({ href: formHref, loc: 'blog-ic' })}${waBtn({ msg: waMsg, loc: 'blog-ic', label: 'WhatsApp' })}</div>
+      <div class="kb-cta__actions eylemler eylemler--dikey">${yazKart({ msg: waMsg, loc: 'blog-ic' })}${formKart({ href: formHref, loc: 'blog-ic' })}</div>
     </div>
     ${p.faq.length ? html`<section aria-labelledby="sss"><h2 id="sss">Sık sorulan sorular</h2>${faqList(p.faq, { idPrefix: 'b' })}</section>` : ''}
     <section class="kb-sources" aria-labelledby="kaynakca">

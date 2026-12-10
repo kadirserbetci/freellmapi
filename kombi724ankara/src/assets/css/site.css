@@ -2519,3 +2519,62 @@ body:has(.final-cta) .footer__cta { display: none; }
 .contact-card--wa { border-color: rgba(37, 211, 102, .4); background: linear-gradient(180deg, #f1fbf4, #fff 60%); }
 .contact-card--wa p:not(.contact-card__value) { flex: 1; }
 .site-footer li small { opacity: .7; font-size: .78rem; }
+
+/* ------------------------------------------------------------------ tasarım turu 5 */
+
+/* Hata kodu tabloları: telefonda kapalı satır (kod + anlamı), dokununca ayrıntı */
+.codes__ac { display: none; }
+@media (max-width: 799px) {
+  .codes--acc tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 14px 16px; cursor: pointer; transition: background-color .15s ease; }
+  .codes--acc tr:hover { background: #f8fafc; }
+  .codes--acc tr.is-open { cursor: default; background: #fbfcfe; }
+  .codes--acc th { grid-column: 1; grid-row: 1 / span 2; width: auto; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .codes--acc td { grid-column: 2; padding: 0; }
+  .codes--acc td[data-label="Anlamı"] { font-weight: 650; color: var(--navy); font-size: .95rem; line-height: 1.4; }
+  .codes--acc td[data-label="Anlamı"]::before { display: none; }
+  .codes--acc tr:not(.is-open) td:not([data-label="Anlamı"]) { display: none; }
+  .codes--acc tr.is-open td:not([data-label="Anlamı"]) { grid-column: 1 / -1; margin-top: 6px; }
+  .codes__ac { display: inline-flex; align-items: center; gap: 2px; min-height: 30px; padding: 0 6px 0 9px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); font: inherit; font-size: .72rem; font-weight: 750; cursor: pointer; white-space: nowrap; }
+  .codes__ac svg { transition: transform .2s ease; }
+  .codes--acc tr.is-open .codes__ac { border-color: var(--navy); }
+  .codes--acc tr.is-open .codes__ac svg { transform: rotate(180deg); }
+  .codes--acc .codefix { margin-top: 12px; }
+}
+/* Bilgisayarda kod satırındaki servis kutusu sade: yalnızca düğmeler */
+@media (min-width: 800px) {
+  .codes .codefix { margin-top: 10px; padding: 0; background: none; border: 0; }
+  .codes .codefix__t { display: none; }
+  .codes .codefix__btn { min-height: 32px; font-size: .74rem; }
+  .codes .codefix__more { margin-top: 6px; }
+}
+
+/* Tablolar telefonda sağdan kesilmesin: yatay kaydırma */
+.spec-scroll, .table-wrap, .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* Teknik özellik tablosu: telefonda sığsın; sığmazsa kaydırma gölgesi ipucu verir */
+.table-scroll { background:
+  linear-gradient(90deg, #fff 30%, rgba(255,255,255,0)) left / 28px 100% no-repeat local,
+  linear-gradient(270deg, #fff 30%, rgba(255,255,255,0)) right / 28px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%, rgba(11,37,69,.18), transparent) left / 12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%, rgba(11,37,69,.18), transparent) right / 12px 100% no-repeat scroll; }
+@media (max-width: 599px) {
+  .spec { font-size: .82rem; }
+  .spec th, .spec td { padding: 8px 9px; }
+  .spec tbody th { min-width: 132px; }
+  .spec td { white-space: normal; min-width: 92px; overflow-wrap: anywhere; }
+  .spec thead th { white-space: normal; }
+}
+/* Blog içi ve alt bilgi çağrı alanları: eylem kartları (lacivert zeminde beyaz servis kaydı kartı) */
+.kb-cta .eylem, .footer__cta .eylem { text-decoration: none !important; }
+.kb-cta .eylem--form, .footer__cta .eylem--form { background: #fff; color: var(--navy); }
+.kb-cta .eylem--form:hover, .footer__cta .eylem--form:hover { background: #eef3f9; }
+.kb-cta .eylem--form .eylem__ikon, .footer__cta .eylem--form .eylem__ikon { background: var(--ember); color: #fff; }
+.kb-cta .eylem--form small, .footer__cta .eylem--form small { color: var(--muted); opacity: 1; }
+.kb-cta .eylem--yaz, .kb-cta .eylem--yaz strong, .kb-cta .eylem--yaz small { color: #fff !important; }
+.kb-cta .eylem strong { color: inherit; }
+@media (min-width: 720px) { .kb-cta { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; } }
+.kb-cta__actions.eylemler { display: grid; gap: 10px; }
+.footer__cta-actions { display: grid; gap: 10px; width: 100%; max-width: 460px; }
+@media (min-width: 1000px) { .footer__cta { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); } }
+/* Yeşil kartta yazı her bağlamda beyaz (okunurluk) */
+.eylem--yaz .eylem__metin strong, .eylem--yaz .eylem__metin small, .eylem--gonder .eylem__metin strong, .eylem--gonder .eylem__metin small { color: #fff; }
+.nav__item--ucret > a { justify-content: flex-start; }

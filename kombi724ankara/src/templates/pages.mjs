@@ -724,7 +724,7 @@ export function contactPage() {
     <div class="location__text">
       <h2 class="location__title">${icon('pin')}Adres</h2>
       <address>${site.address.street}<br>${site.address.postalCode} ${site.address.district} / ${site.address.city}</address>
-      <p class="muted">Ekip sahada olabileceği için gelmeden önce aramanızı öneririz.</p>
+      <p class="muted">Ekip sahada olabileceği için gelmeden önce WhatsApp’tan aramanızı veya yazmanızı öneririz.</p>
       ${site.email ? html`<p>${icon('mail')} <a href="mailto:${site.email}">${site.email}</a></p>` : ''}
     </div>
     <div class="location__actions">

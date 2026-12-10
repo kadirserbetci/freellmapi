@@ -291,7 +291,7 @@ ${section({
   intro: 'Kodlar yalnızca üreticinin yayımladığı belgelerden alınır; her tabloda kaynak belge ve kapsadığı modeller belirtilir.',
   body: brandChips(),
 })}
-${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde tespit edelim. Servis talebinizi oluşturun ya da hemen arayın.' })}`;
+${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde tespit edelim. Servis talebinizi oluşturun ya da WhatsApp’tan hemen arayın veya yazın.' })}`;
   return page({
     path: KB_ROOT,
     title: 'Kombi Teknik Bilgi Merkezi | Parçalar, Arızalar, Hata Kodları',

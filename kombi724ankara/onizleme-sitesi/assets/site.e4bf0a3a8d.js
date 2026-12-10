@@ -1016,5 +1016,35 @@
     kutu.hidden = false;
   })();
 
+  // Hata kodu tabloları: telefonda her kod tek satır (kod + anlamı); dokununca ayrıntılar açılır
+  (function () {
+    var tablolar = document.querySelectorAll('[data-codes]');
+    if (!tablolar.length) return;
+    var hedef = (location.hash || '').slice(1);
+    Array.prototype.forEach.call(tablolar, function (tb) {
+      tb.classList.add('codes--acc');
+      Array.prototype.forEach.call(tb.querySelectorAll('tbody tr'), function (tr) {
+        var th = tr.querySelector('th'); if (!th) return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'codes__ac'; b.setAttribute('aria-expanded', 'false');
+        b.innerHTML = '<span>Ayrıntılar</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+        th.appendChild(b);
+        var ac = function (acik) { tr.classList.toggle('is-open', acik); b.setAttribute('aria-expanded', acik ? 'true' : 'false'); b.firstChild.textContent = acik ? 'Kapat' : 'Ayrıntılar'; };
+        b.addEventListener('click', function (e) { e.stopPropagation(); ac(!tr.classList.contains('is-open')); });
+        tr.addEventListener('click', function (e) {
+          if (tr.classList.contains('is-open') || e.target.closest('a, button')) return;
+          ac(true);
+        });
+        if (hedef && tr.id === hedef) ac(true);
+      });
+    });
+    // Tek sonuç kalınca aç
+    var filtre = document.getElementById('kod-filtre');
+    if (filtre) filtre.addEventListener('input', function () {
+      var gorunen = document.querySelectorAll('[data-codes] tbody tr:not([hidden])');
+      if (gorunen.length === 1) { var tr = gorunen[0]; var b = tr.querySelector('.codes__ac'); if (b && !tr.classList.contains('is-open')) b.click(); }
+    });
+  })();
+
   setupConsent();
 })();
