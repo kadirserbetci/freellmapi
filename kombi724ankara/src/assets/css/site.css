@@ -674,7 +674,7 @@ html[data-menu-open] { overflow: hidden; }
 .footer__contact { list-style: none; display: grid; gap: 10px; margin-top: 20px; }
 .footer__contact li { display: flex; gap: 10px; align-items: flex-start; }
 .footer__contact .ico { width: 18px; height: 18px; margin-top: 3px; color: var(--ember-on-navy); flex: none; }
-.footer__contact li:nth-child(2) .ico { stroke: none; color: #4fd38a; }
+.footer__contact li:first-child .ico { stroke: none; color: #4fd38a; }
 .footer__contact a { color: #fff; text-decoration: none; }
 .footer__contact a:hover { text-decoration: underline; }
 .footer__title { color: #fff; font-weight: 700; font-stretch: 108%; margin-bottom: 12px; font-size: 1rem; }
@@ -2578,3 +2578,19 @@ body:has(.final-cta) .footer__cta { display: none; }
 /* Yeşil kartta yazı her bağlamda beyaz (okunurluk) */
 .eylem--yaz .eylem__metin strong, .eylem--yaz .eylem__metin small, .eylem--gonder .eylem__metin strong, .eylem--gonder .eylem__metin small { color: #fff; }
 .nav__item--ucret > a { justify-content: flex-start; }
+
+/* ------------------------------------------------------------------ tasarım turu 6 */
+/* Ana sayfa "Ne yapmak istiyorsunuz?": telefonda iki sütunlu, kısa kartlar */
+@media (max-width: 559px) {
+  .routes__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .route--art .route__art { aspect-ratio: 4 / 3; }
+  .route--art .route__row { padding: 10px 12px 12px; gap: 0; }
+  .route--art .route__icon, .route--art .route__chev, .route--art .route__text span { display: none; }
+  .route--art .route__text strong { font-size: .9rem; line-height: 1.25; }
+}
+/* Fiyat teklifi: uzun sorun listesi telefonda kısaltılır */
+.teklif-sorunlar__daha { display: none; }
+@media (max-width: 759px) {
+  .teklif-sorunlar.is-kisa > li:nth-child(n+7) { display: none; }
+  .teklif-sorunlar__daha { display: flex; justify-content: center; margin-top: 12px; }
+}

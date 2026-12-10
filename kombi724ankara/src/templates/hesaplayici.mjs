@@ -18,7 +18,6 @@ export const TEKLIF_YOLU = '/fiyat-teklifi/';
 export const UCRET_YOLU = TEKLIF_YOLU; // eski ad; diğer şablonlar bu adı kullanır
 
 const etkenler = JSON.parse(readFileSync(new URL('../../content/fiyatlar.json', import.meta.url), 'utf8')).etkenler || [];
-const PARCA_KOK = '/kombi-teknik-bilgi-merkezi/kombi-parcalari/';
 const kbParca = Object.fromEntries((kb.categories.find((c) => c.slug === 'kombi-parcalari')?.items || []).map((a) => [a.slug, a.path]));
 
 const MARKA_SATIRI = 'Kombi markam: \nİlçem: ';
@@ -63,7 +62,6 @@ const sorunMesaji = (t) => `Merhaba, Kombi 7/24 Ankara. ${t}. Fiyat teklifi alma
 const sorunBolumu = () => html`<ul class="symptoms teklif-sorunlar">${SORUNLAR.map(([ik, t, d]) => html`<li><a class="symptom" href="${waHref(sorunMesaji(t))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-sorun">
   <span class="symptom__icon">${icon(ik, 'ico')}</span><span class="symptom__text"><strong>${t}</strong><span>${d}</span></span>
   <span class="teklif-sorunlar__al">${icon('whatsapp', 'ico ico--sm')}Fiyat teklifi al</span></a></li>`)}</ul>`;
-const parcaMesaji = (ad) => `Merhaba, Kombi 7/24 Ankara. Kombimde ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)} değişimi için fiyat teklifi almak istiyorum.\nSorun: \n${MARKA_SATIRI}`;
 
 // Servis kaydı formundaki "Arıza / talep türü" seçenekleri + fiyat teklifi ana bölümleri + ek belirtiler
 const TALEP_HIZMET = ['Servis ücreti', 'Kombi yıllık bakımı', 'Petek temizliği', 'Kombi bakımı + petek temizliği', 'Kombi revizyonu', 'Anakart tamiri',
@@ -147,9 +145,6 @@ function hizmetBolumu() {
       </div>
       ${eylem(parca, 'teklif-parca')}
     </div>
-    <p class="parca-panel__baslik" id="parca-liste-baslik"><strong>Değiştirdiğimiz kombi parçaları</strong> <span>A’dan Z’ye. Parçaya dokunun; o parça için hazır WhatsApp mesajı açılır.</span></p>
-    <ul class="parca-panel__liste" aria-labelledby="parca-liste-baslik">${PARCALAR.map((p) => html`<li><a class="parca-cip" href="${waHref(parcaMesaji(p.ad))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-parca-${p.slug}">${icon('whatsapp', 'ico ico--sm')}<span>${p.ad}</span><span class="sr-only"> değişimi için teklif al</span></a></li>`)}</ul>
-    <p class="parca-panel__dip">Listede olmayan bir parça mı? “Teklif al” ile parçanın adını yazın. <a class="link-strong" href="${PARCA_KOK}">Parçalar ne işe yarar? Bilgi merkezinde okuyun</a></p>
   </div>`;
 }
 
@@ -170,7 +165,7 @@ export function ucretPage() {
   <div class="wrap">${breadcrumbs(crumbs)}
     <h1>Kombi Servisi Fiyat Teklifi Alın</h1>
     <p class="phero__lead">Hizmeti ve kombinizin markasını seçin; WhatsApp’tan size kabataslak bir ücret tahmini iletelim. <strong>Kesin ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir.</strong></p>
-    <p class="ucret-hero__baglanti"><a class="link-strong" href="#hizmetler">${icon('book', 'ico ico--sm')}Hizmetlerimiz ve değiştirdiğimiz parçalar</a></p>
+    <p class="ucret-hero__baglanti"><a class="link-strong" href="#hizmetler">${icon('book', 'ico ico--sm')}Teklif alabileceğiniz hizmetler</a></p>
   </div>
 </section>
 <section class="section section--tight ucret-bolum" aria-label="Teklif formu">

@@ -1046,5 +1046,18 @@
     });
   })();
 
+  // Uzun sorun listesi (fiyat teklifi): telefonda ilk 6 madde, gerisi "Diğer sorunlar" ile açılır
+  (function () {
+    var ul = document.querySelector('.teklif-sorunlar');
+    if (!ul || ul.children.length <= 7) return;
+    var kalan = ul.children.length - 6;
+    ul.classList.add('is-kisa');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn--outline btn--block teklif-sorunlar__daha';
+    b.textContent = 'Diğer ' + kalan + ' sorunu göster';
+    b.addEventListener('click', function () { ul.classList.remove('is-kisa'); b.remove(); });
+    ul.parentNode.insertBefore(b, ul.nextSibling);
+  })();
+
   setupConsent();
 })();

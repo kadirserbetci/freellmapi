@@ -222,7 +222,7 @@ ${section({
       <ul class="price__factors">${PRICE_FACTORS.map(([t, d]) => html`<li>${icon('check', 'ico')}<span><strong>${t}.</strong> ${d}</span></li>`)}</ul>
       <div class="cta-row">
         <a class="btn btn--wa" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>WhatsApp’tan teklif iste</span></a>
-        <a class="btn btn--outline" href="${UCRET_YOLU}#hizmetler">${icon('book')}<span>Hizmetler ve parçalar</span></a>
+        <a class="btn btn--outline" href="${UCRET_YOLU}#hizmetler">${icon('book')}<span>Teklif alabileceğiniz hizmetler</span></a>
       </div>
     </div>
     <div class="ucret price__calc" aria-labelledby="ucret-adim1">
