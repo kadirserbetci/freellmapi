@@ -146,6 +146,8 @@ for (const dir of PREVIEW ? ['markalar', 'harita'] : ['markalar', 'harita', 'og'
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
   }
 }
+// Saha videoları (işletmenin kendi çekimleri, sessiz)
+for (const f of readdirSync(join(SRC, 'assets/video'))) copy(join(SRC, 'assets/video', f), `video/${f}`);
 // Kesit şemaları (özgün SVG)
 for (const [name, svg] of Object.entries(KBT.diagramFiles(boilerDiagram))) write(`images/sema/${name}.svg`, svg);
 // Özgün sahne çizimleri (content/sahneler.mjs). Önizlemede sayfalara gömülür; yalnızca kod akışı çizimleri dosya olarak yazılır.
@@ -237,6 +239,7 @@ for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/
 for (const c of BT.blogCategories) add(`/blog/kategori/${c.slug}/`, BT.blogCategoryPage(c, posts), { priority: 0.5, changefreq: 'weekly' });
 for (const p of posts) add(`/blog/${p.slug}/`, BT.blogPost(p, posts), { priority: 0.6, lastmod: p.updated });
 add('/hakkimizda/', P.aboutPage(), { priority: 0.5, changefreq: 'yearly' });
+add('/calismalarimiz/', P.workPage(), { priority: 0.6, changefreq: 'monthly' });
 add('/iletisim/', P.contactPage(), { priority: 0.7, changefreq: 'yearly' });
 add('/servis-kaydi/', P.formPage(), { priority: 0.8, changefreq: 'yearly' });
 add(UCRET_YOLU, ucretPage(), { priority: 0.9, changefreq: 'weekly' });

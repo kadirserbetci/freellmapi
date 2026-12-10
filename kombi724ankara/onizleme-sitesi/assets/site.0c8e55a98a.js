@@ -449,7 +449,7 @@
   var indexPromise = null;
   function loadIndex(link) {
     if (!indexPromise) {
-      var url = link ? link.href : '/arama-dizini.json';
+      var url = link ? link.href : '/freellmapi/kombi724ankara/onizleme-sitesi/arama-dizini.json';
       indexPromise = fetch(url).then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); }).then(function (list) {
         var base = url.replace(/arama-dizini\.json.*$/, '');
         return list.map(function (it) {
@@ -1059,5 +1059,29 @@
     ul.parentNode.insertBefore(b, ul.nextSibling);
   })();
 
-  setupConsent();
+  // Sahadan çalışmalarımız: fotoğrafı büyütme penceresi
+(function () {
+  var links = document.querySelectorAll('a[data-buyut]');
+  if (!links.length || typeof HTMLDialogElement === 'undefined') return;
+  var d = document.createElement('dialog');
+  d.className = 'buyutec';
+  d.innerHTML = '<button type="button" class="buyutec__kapat" aria-label="Kapat">×</button><img alt=""><p></p>';
+  document.body.appendChild(d);
+  var im = d.querySelector('img'), cap = d.querySelector('p');
+  d.querySelector('button').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var src = a.querySelector('img');
+      im.src = a.getAttribute('href');
+      im.alt = src ? src.alt : '';
+      var st = a.closest('figure') && a.closest('figure').querySelector('figcaption strong');
+      cap.textContent = st ? st.textContent : '';
+      d.showModal();
+    });
+  });
+})();
+
+setupConsent();
 })();

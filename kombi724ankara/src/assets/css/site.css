@@ -2594,3 +2594,35 @@ body:has(.final-cta) .footer__cta { display: none; }
   .teklif-sorunlar.is-kisa > li:nth-child(n+7) { display: none; }
   .teklif-sorunlar__daha { display: flex; justify-content: center; margin-top: 12px; }
 }
+
+/* ---- tasarım turu 7: sahadan çalışmalarımız ---- */
+.saha-videolar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); gap: 20px; justify-content: start; }
+.saha-video { margin: 0; }
+.saha-video video { display: block; width: 100%; height: auto; aspect-ratio: 464 / 832; max-height: 72svh; object-fit: cover; border-radius: var(--radius); background: #0f1c2e; box-shadow: 0 10px 30px rgb(15 28 46 / .14); }
+.saha-video figcaption { margin-top: 10px; font-size: var(--fs-sm, .92rem); color: var(--muted); line-height: 1.5; }
+.saha-video figcaption strong { display: block; color: var(--ink, #0f1c2e); font-size: 1rem; margin-bottom: 2px; }
+.saha-tek { display: grid; gap: 14px; max-width: 340px; }
+.saha-tek p { margin: 0; }
+.saha-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.saha-grid figure { margin: 0; height: 100%; display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 rgb(15 28 46 / .06), 0 8px 24px rgb(15 28 46 / .07); }
+.saha-grid__foto { display: block; overflow: hidden; background: var(--mist); cursor: zoom-in; }
+.saha-grid__foto img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.saha-grid__foto:hover img { transform: scale(1.04); }
+.saha-grid figcaption { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; font-size: var(--fs-sm, .92rem); color: var(--muted); line-height: 1.5; }
+.saha-grid figcaption strong { color: var(--ink, #0f1c2e); font-size: 1rem; }
+.saha-grid figcaption .link-strong { margin-top: auto; padding-top: 4px; }
+@media (max-width: 559px) {
+  .saha-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .saha-grid figcaption { padding: 10px 10px 12px; font-size: .8rem; }
+  .saha-grid figcaption span { display: none; }
+  .saha-grid figcaption strong { font-size: .88rem; }
+  .saha-videolar { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .saha-video figcaption { font-size: .8rem; }
+}
+.gallery__more { margin: 20px 0 0; }
+.buyutec { border: 0; padding: 0; background: transparent; max-width: min(94vw, 900px); max-height: 94svh; }
+.buyutec::backdrop { background: rgb(10 18 30 / .86); }
+.buyutec img { display: block; max-width: 100%; max-height: 86svh; width: auto; height: auto; border-radius: 10px; margin: 0 auto; }
+.buyutec p { margin: 10px 0 0; color: #fff; text-align: center; font-size: .95rem; }
+.buyutec__kapat { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #0f1c2e; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .saha-grid__foto img { transition: none; } }

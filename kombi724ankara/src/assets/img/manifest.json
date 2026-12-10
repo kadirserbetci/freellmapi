@@ -44,6 +44,77 @@
    1600
   ]
  },
+ "saha-fan-degisimi": {
+  "w": 900,
+  "h": 1200,
+  "widths": [
+   480,
+   720,
+   900
+  ]
+ },
+ "saha-yanma-odasi-olcum": {
+  "w": 900,
+  "h": 1200,
+  "widths": [
+   480,
+   720,
+   900
+  ]
+ },
+ "saha-kombi-montaj": {
+  "w": 1000,
+  "h": 1620,
+  "widths": [
+   480,
+   720,
+   1000
+  ]
+ },
+ "saha-brulor-alev": {
+  "w": 960,
+  "h": 1280,
+  "widths": [
+   480,
+   720,
+   960
+  ]
+ },
+ "saha-baca": {
+  "w": 822,
+  "h": 1100,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "saha-yanma-odasi-temizlik": {
+  "w": 800,
+  "h": 1500,
+  "widths": [
+   480,
+   720,
+   800
+  ]
+ },
+ "saha-eski-kombi": {
+  "w": 960,
+  "h": 1400,
+  "widths": [
+   480,
+   720,
+   960
+  ]
+ },
+ "saha-yogusmali": {
+  "w": 840,
+  "h": 1240,
+  "widths": [
+   480,
+   720,
+   840
+  ]
+ },
  "kombi-teknisyen-ayar": {
   "w": 1024,
   "h": 612,

@@ -161,6 +161,7 @@ export const header = (current = '') => {
               ${megaCol('Diğer', [
                 { href: '/markalar/', text: 'Hizmet verdiğimiz markalar', icon: 'tag' },
                 { href: '/bolgeler/', text: 'Hizmet bölgeleri', icon: 'pin' },
+                { href: '/calismalarimiz/', text: 'Sahadan çalışmalarımız', icon: 'check' },
                 { href: '/hakkimizda/', text: 'Hakkımızda', icon: 'shield' },
                 { href: '/sss/', text: 'Sıkça sorulan sorular', icon: 'info' },
               ])}
@@ -579,7 +580,7 @@ export const footer = () => {
     ${col('Blog', [['/blog/', 'Tüm yazılar'], ...blogCategories.map((c) => [`/blog/kategori/${c.slug}/`, c.name])], 'Blog kategorileri')}
     <div class="footer__col">
       ${col('Hizmet bölgeleri', orderedDistricts.map((d) => [`/bolgeler/${d.path}/`, `${d.name} kombi servisi`]))}
-      ${col('Kurumsal', [['/hakkimizda/', 'Hakkımızda'], ['/iletisim/', 'İletişim'], ['/sss/', 'Sıkça sorulan sorular'], ['/gorsel-kaynaklari/', 'Görsel kaynakları']])}
+      ${col('Kurumsal', [['/hakkimizda/', 'Hakkımızda'], ['/calismalarimiz/', 'Sahadan çalışmalarımız'], ['/iletisim/', 'İletişim'], ['/sss/', 'Sıkça sorulan sorular'], ['/gorsel-kaynaklari/', 'Görsel kaynakları']])}
     </div>
   </div>
   <nav class="wrap footer__brands" aria-label="Hizmet verdiğimiz kombi markaları">

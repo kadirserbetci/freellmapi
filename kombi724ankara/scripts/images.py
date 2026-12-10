@@ -24,6 +24,15 @@ OWN = {
     'saha-ariza': ('saha-ariza.jpg', (0, 120, 1000, 1000), [], (480, 720, 1000)),
     'saha-revizyon': ('saha-revizyon.jpg', (180, 90, 900, 880), [], (480, 720)),
     'saha-petek': ('saha-petek.jpg', None, [], (480, 800, 1200, 1600)),
+    # Aralık 2026 saha fotoğrafları: cihaz üzerindeki marka yazıları kaynak dosyada bulanıklaştırıldı
+    'saha-fan-degisimi': ('saha-fan-degisimi.jpg', (0, 120, 900, 1320), [], (480, 720, 900)),
+    'saha-yanma-odasi-olcum': ('saha-yanma-odasi-olcum.jpg', (0, 0, 900, 1200), [], (480, 720, 900)),
+    'saha-kombi-montaj': ('saha-kombi-montaj.jpg', (80, 80, 1080, 1700), [], (480, 720, 1000)),
+    'saha-brulor-alev': ('saha-brulor-alev.jpg', (100, 500, 1060, 1780), [], (480, 720, 960)),
+    'saha-baca': ('saha-baca.jpg', (330, 450, 1152, 1550), [], (480, 720)),
+    'saha-yanma-odasi-temizlik': ('saha-yanma-odasi-temizlik.jpg', (200, 0, 1000, 1500), [], (480, 720, 800)),
+    'saha-eski-kombi': ('saha-eski-kombi.jpg', (100, 100, 1060, 1500), [], (480, 720, 960)),
+    'saha-yogusmali': ('saha-yogusmali.jpg', (30, 60, 870, 1300), [], (480, 720, 840)),
 }
 CC = {
     # Kahraman ve hizmet görselleri (Heatable, CC BY 2.0) — kapşondaki küçük rozet ve kombi logoları rötuşlandı

@@ -16,6 +16,7 @@ import { searchBox as kbSearchBox } from './kb.mjs';
 import { brandLogoMarquee, brandLogoRow, factsBand } from './markalar.mjs';
 import { BRANDS } from '../content/markalar.mjs';
 import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
+import { sahaFotolari, sahaVideolari } from '../content/saha-isleri.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -35,7 +36,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
 import {
   telHref, waHref, waServiceMsg, ikili, yazKart, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
-  sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI,
+  sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI, imageManifest,
 } from './components.mjs';
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
@@ -202,12 +203,12 @@ ${section({
     <figure class="mosaic">
       <figcaption class="mosaic__tag">${icon('check', 'ico ico--sm')}Sahadan gerçek kareler</figcaption>
       <ul class="mosaic__grid">
-        <li class="mosaic__a">${img('saha-kontrol', 'Ön kapağı açılmış kombide elektronik ve hidrolik bölüm kontrolü', { sizes: '(min-width: 1000px) 300px, 46vw' })}</li>
-        <li class="mosaic__b">${img('saha-bakim', 'Kombi bakımı sırasında yanma odası kontrolü', { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
-        <li class="mosaic__c">${img('saha-ariza', 'Ön kapağı açılmış kombide yanma odası ve eşanjör kontrolü', { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
+        <li class="mosaic__a">${img('saha-fan-degisimi', 'Teknisyen arızalı fan motorunu kombiden söküyor', { sizes: '(min-width: 1000px) 300px, 46vw' })}</li>
+        <li class="mosaic__b">${img('saha-brulor-alev', 'Kapağı açık kombide brülör alevi kontrolü', { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
+        <li class="mosaic__c">${img('saha-yanma-odasi-temizlik', 'Bakım için açılmış yanma odası ve brülör', { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
         <li class="mosaic__d">${img('saha-petek', 'Petek temizleme makinesiyle kalorifer tesisatı temizliği', { sizes: '(min-width: 1000px) 300px, 46vw' })}</li>
       </ul>
-      <p class="mosaic__note">Kombi 7/24 Ankara saha fotoğrafları. Sitedeki diğer anlatım görselleri yapay zekâ ile üretilmiştir ve ayrıca belirtilir.</p>
+      <p class="mosaic__note">Kombi 7/24 Ankara saha fotoğrafları. Sitedeki diğer anlatım görselleri yapay zekâ ile üretilmiştir ve ayrıca belirtilir. <a class="link-strong" href="/calismalarimiz/">Tüm fotoğraf ve videolar${icon('chev-r', 'ico ico--sm')}</a></p>
     </figure>
   </div>`,
 })}
@@ -479,6 +480,12 @@ export function servicePage(s) {
   </article>
   <div class="content-grid__side">${sideCard({ waMsg, formHref, loc: 'hizmet-yan' })}</div>
 </div>
+${s.slug === 'petek-temizligi' ? section({
+  title: 'Sahadan: makineli petek temizliği',
+  headId: 'sahadan',
+  intro: 'Ekibimizin çektiği video. Makineden dönen suyun rengi, peteklerde biriken çamuru gösteriyor.',
+  body: html`<div class="saha-tek">${sahaVideo(sahaVideolari[0])}<p><a class="link-strong" href="/calismalarimiz/">Tüm fotoğraf ve videolar${icon('chev-r', 'ico ico--sm')}</a></p></div>`,
+}) : ''}
 ${section({
   cls: 'section--alt',
   title: 'Hizmet sürecimiz',
@@ -682,11 +689,12 @@ export function aboutPage() {
   <div class="content-grid__side">${sideCard({ loc: 'hakkimizda-yan' })}</div>
 </div>
 ${section({ cls: 'section--alt', title: 'Sahadan kareler', headId: 'saha', body: html`<div class="gallery">
-  <figure>${img('saha-kontrol', 'Ön kapağı açık kombinin iç aksamında kontrol', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>İç aksam kontrolü</figcaption></figure>
-  <figure>${img('saha-bakim', 'Bakım için açılmış kombinin fan ve brülör bölümü', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Periyodik bakım</figcaption></figure>
-  <figure>${img('saha-ariza', 'Yanma odası ve eşanjör', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Yanma odası ve eşanjör</figcaption></figure>
-  <figure>${img('saha-revizyon', 'Fan ve yanma grubu', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Fan ve yanma grubu</figcaption></figure>
-</div>` })}
+  <figure>${img('saha-fan-degisimi', 'Arızalı fan motorunun sökülmesi', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Fan motoru değişimi</figcaption></figure>
+  <figure>${img('saha-yanma-odasi-olcum', 'Bakım sırasında eşanjör ve yanma odası kontrolü', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Eşanjör ve yanma kontrolü</figcaption></figure>
+  <figure>${img('saha-brulor-alev', 'Brülör alevi kontrolü', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Alev ve brülör kontrolü</figcaption></figure>
+  <figure>${img('saha-yogusmali', 'Yoğuşmalı kombide iç aksam kontrolü', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Yoğuşmalı kombi servisi</figcaption></figure>
+</div>
+<p class="gallery__more"><a class="btn btn--outline" href="/calismalarimiz/">${icon('chev-r')}<span>Tüm fotoğraf ve videolar</span></a></p>` })}
 ${factsBand()}
 ${section({ title: 'Hizmet bölgemiz', headId: 'bolge', intro: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine hizmet veriyoruz. İlçenize dokunarak o bölgenin sayfasını açabilirsiniz.', body: serviceAreaMap() })}
 ${section({ cls: 'section--alt', title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}
@@ -832,11 +840,53 @@ export function formPage() {
 }
 
 // ---------------------------------------------------------------------------
+// SAHADAN ÇALIŞMALARIMIZ (işletmenin kendi fotoğraf ve videoları)
+const buyukSurum = (name) => { const m = imageManifest[name]; return `/images/${name}-${m.widths[m.widths.length - 1]}.webp`; };
+export const sahaVideo = (v) => html`<figure class="saha-video">
+  <video controls playsinline preload="none" muted width="${v.w}" height="${v.h}" poster="/video/${v.dosya}.jpg" aria-label="${esc(v.baslik)}"><source src="/video/${v.dosya}.mp4" type="video/mp4"></video>
+  <figcaption><strong>${esc(v.baslik)}</strong> ${esc(v.aciklama)}</figcaption>
+</figure>`;
+export function workPage() {
+  const crumbs = [HOME, { name: 'Sahadan çalışmalarımız', path: '/calismalarimiz/' }];
+  const body = html`${pageHero({
+    crumbs,
+    h1: 'Sahadan çalışmalarımız',
+    lead: 'Ankara’da yaptığımız işlerden gerçek fotoğraflar ve videolar: fan değişimi, yanma odası bakımı, alev kontrolü, makineli petek temizliği. Hepsi kendi ekibimizin çektiği kareler.',
+    ctas: ctaTrio({ loc: 'calismalar-hero' }),
+  })}
+${section({ title: 'Videolar', headId: 'videolar', intro: 'Videolar sessizdir; oynatmak için dokunun.', body: html`<div class="saha-videolar">${sahaVideolari.map(sahaVideo)}</div>` })}
+${section({ cls: 'section--alt', title: 'Fotoğraflar', headId: 'fotograflar', intro: 'Büyütmek için fotoğrafa dokunun. Cihazların üzerindeki marka yazıları gizlenmiştir; markaların yetkili servisi değiliz.', body: html`<ul class="saha-grid">${sahaFotolari.map((f) => html`<li><figure>
+  <a class="saha-grid__foto" href="${buyukSurum(f.img)}" data-buyut aria-label="${esc(f.baslik)} fotoğrafını büyüt">${img(f.img, f.aciklama, { sizes: '(min-width: 1100px) 340px, (min-width: 640px) 45vw, 92vw' })}</a>
+  <figcaption><strong>${esc(f.baslik)}</strong><span>${esc(f.aciklama)}</span><a class="link-strong" href="${f.hizmet}">İlgili hizmet${icon('chev-r', 'ico ico--sm')}</a></figcaption>
+</figure></li>`)}</ul>` })}
+${finalCta({ title: 'Kombiniz için de servis mi gerekiyor?', text: 'Arızayı WhatsApp’tan yazın ya da fotoğrafını gönderin; uygun saatte adresinize gelelim.', loc: 'calismalar-son' })}`;
+  return page({
+    path: '/calismalarimiz/',
+    title: 'Sahadan Çalışmalarımız: Kombi Servis Fotoğraf ve Videoları | Kombi 7/24 Ankara',
+    description: 'Kombi 7/24 Ankara ekibinin sahadan gerçek fotoğrafları ve videoları: fan değişimi, yanma odası bakımı, alev kontrolü ve makineli petek temizliği.',
+    body,
+    crumbs,
+    pageType: 'about',
+    schema: sahaVideolari.map((v) => ({
+      '@type': 'VideoObject',
+      name: v.baslik,
+      description: v.aciklama,
+      thumbnailUrl: abs(`/video/${v.dosya}.jpg`),
+      contentUrl: abs(`/video/${v.dosya}.mp4`),
+      uploadDate: '2026-12-08',
+      duration: v.sure,
+      publisher: { '@id': businessId },
+    })),
+  });
+}
+
+// ---------------------------------------------------------------------------
 // GÖRSEL KAYNAKLARI (CC BY / CC BY-SA atıf koşulu)
 export function creditsPage() {
   const crumbs = [HOME, { name: 'Görsel kaynakları', path: '/gorsel-kaynaklari/' }];
   const own = [
     ['saha-kontrol', 'Kombi kontrolü'], ['saha-bakim', 'Kombi bakımı'], ['saha-ariza', 'Arıza tespiti'], ['saha-revizyon', 'Revizyon çalışması'], ['saha-petek', 'Makineli petek temizliği'],
+    ...sahaFotolari.map((f) => [f.img, f.baslik]),
   ];
   const body = html`${pageHero({
     crumbs,
