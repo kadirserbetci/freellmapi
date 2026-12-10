@@ -1065,15 +1065,16 @@
   if (!links.length || typeof HTMLDialogElement === 'undefined') return;
   var d = document.createElement('dialog');
   d.className = 'buyutec';
-  d.innerHTML = '<button type="button" class="buyutec__kapat" aria-label="Kapat">×</button><img alt=""><p></p>';
+  d.innerHTML = '<button type="button" class="buyutec__kapat" aria-label="Kapat">×</button><p></p>';
   document.body.appendChild(d);
-  var im = d.querySelector('img'), cap = d.querySelector('p');
+  var im = document.createElement('img'), cap = d.querySelector('p');
   d.querySelector('button').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   links.forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var src = a.querySelector('img');
+      if (!im.parentNode) d.insertBefore(im, cap);
       im.src = a.getAttribute('href');
       im.alt = src ? src.alt : '';
       var st = a.closest('figure') && a.closest('figure').querySelector('figcaption strong');
