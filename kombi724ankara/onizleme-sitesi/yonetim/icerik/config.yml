@@ -47,7 +47,7 @@ collections:
         name: cover
         widget: select
         hint: 'Lisanslı görsel havuzundan seçin. Yeni görsel eklemek için scripts/images.py ve research/gorsel-kaynaklari.md güncellenmelidir.'
-        options: ['ai-ankara-kombi-servisi', 'ai-kapak-teknisyen', 'ai-kombi-ana-esanjor', 'ai-kombi-anakart-tamiri', 'ai-kombi-ariza-tespiti', 'ai-kombi-bakimi', 'ai-kombi-genlesme-tanki', 'ai-kombi-manometre', 'ai-kombi-plakali-esanjor', 'ai-kombi-revizyonu', 'ai-kombi-tamiri', 'ai-kombi-uc-yollu-vana', 'ai-petek-temizleme-makinesi', 'akilli-termostat', 'alev-yakin', 'baca-kontrol', 'bakir-tesisat', 'buzlanmis-tesisat', 'devre-karti', 'devre-karti-yakin', 'donmus-boru', 'dus-sicak-su', 'gaz-alevi', 'gaz-alevi-halka', 'gaz-alevi-koyu', 'isinma-maliyeti', 'karli-ev', 'kart-tamiri-lehim', 'kis-apartman', 'kombi-alt-kontrol', 'kombi-modern-duvar', 'kombi-mutfak-genis', 'kombi-panel-ekran', 'kombi-reset-dugmesi', 'kombi-teknisyen-ayar', 'kombi-teknisyen-kontrol', 'kombi-yakin-teknisyen', 'kondens-borusu', 'kondens-borusu-donma', 'kondens-isitici-kablo', 'lehim-calismasi', 'manometre-bar', 'petek-anahtari', 'petek-bosaltma', 'petek-hava-alma', 'petek-hava-alma-teknisyen', 'petek-teknisyen', 'petek-teknisyen-vana', 'saha-ariza', 'saha-bakim', 'saha-kontrol', 'saha-petek', 'saha-revizyon', 'servis-ziyareti', 'sirkulasyon-pompasi', 'termomanometre', 'termostat-ayari', 'termostatik-vana', 'termostatik-vana-hesap', 'tesisat-baglantilari']
+        options: ['ai-ankara-kombi-servisi', 'ai-kapak-teknisyen', 'ai-kombi-ana-esanjor', 'ai-kombi-anakart-tamiri', 'ai-kombi-ariza-tespiti', 'ai-kombi-bakimi', 'ai-kombi-genlesme-tanki', 'ai-kombi-manometre', 'ai-kombi-plakali-esanjor', 'ai-kombi-revizyonu', 'ai-kombi-tamiri', 'ai-kombi-uc-yollu-vana', 'ai-petek-temizleme-makinesi', 'akilli-termostat', 'alev-yakin', 'baca-kontrol', 'bakir-tesisat', 'buzlanmis-tesisat', 'devre-karti', 'devre-karti-yakin', 'donmus-boru', 'dus-sicak-su', 'foto-akis-turbini--gorevi', 'foto-alev-algilama-sistemi--gorevi', 'foto-ana-esanjor--gorevi', 'foto-atesleme-elektrodu--gorevi', 'foto-baca-gazi-analizi-nedir--ne-olculur', 'foto-baca-sistemi--gorevi', 'foto-bruler--gorevi', 'foto-debi-sensoru--gorevi', 'foto-dis-hava-sensoru-ve-isitma-egrisi--isitma-egrisi', 'foto-doldurma-muslugu--gorevi', 'foto-elektronik-ana-kart--gorevi', 'foto-emniyet-ventili--gorevi', 'foto-fan-motoru--gorevi', 'foto-gaz-dagitim-sistemi--gorevi', 'foto-gaz-valfi--gorevi', 'foto-genlesme-tanki--gorevi', 'foto-hava-prosestati--gorevi', 'foto-isi-kayiplari-nereden-olur--binadan-kayip', 'foto-iyonizasyon-elektrodu--gorevi', 'foto-kombi-alev-algilamiyor--belirtiler', 'foto-kombi-alevi-kesiyor--belirtiler', 'foto-kombi-asiri-isiniyor--belirtiler', 'foto-kombi-atesleme-yapmiyor--belirtiler', 'foto-kombi-basinc-dusuruyor--belirtiler', 'foto-kombi-basinc-yukseltiyor--belirtiler', 'foto-kombi-calisip-duruyor--belirtiler', 'foto-kombi-devreye-girmiyor--belirtiler', 'foto-kombi-dogal-gaz-tuketimi-nasil-azaltilir--oncelik-sirasiyla-yapilacaklar', 'foto-kombi-donma-korumasina-geciyor--belirtiler', 'foto-kombi-dusuk-basincta-calismiyor--belirtiler', 'foto-kombi-ekranda-hata-gosteriyor--belirtiler', 'foto-kombi-elektrik-almiyor--belirtiler', 'foto-kombi-fazla-gaz-yakiyor--belirtiler', 'foto-kombi-gec-isitiyor--belirtiler', 'foto-kombi-hata-kodu-veriyor--belirtiler', 'foto-kombi-kapasitesi-nasil-secilir--iki-ihtiyac-tek-cihaz', 'foto-kombi-kisa-araliklarla-calisiyor--belirtiler', 'foto-kombi-petekleri-isitmiyor--belirtiler', 'foto-kombi-peteklerin-tamamini-isitmiyor--belirtiler', 'foto-kombi-pompa-sesi--belirtiler', 'foto-kombi-reset-istiyor--belirtiler', 'foto-kombi-ses-yapiyor--belirtiler', 'foto-kombi-sicak-su-dalgali--belirtiler', 'foto-kombi-sicak-su-vermiyor--belirtiler', 'foto-kombi-sicak-suya-gecmiyor--belirtiler', 'foto-kombi-sigorta-attiriyor--belirtiler', 'foto-kombi-su-akitiyor--belirtiler', 'foto-kombi-su-eksiltiyor--belirtiler', 'foto-kombi-surekli-kapaniyor--belirtiler', 'foto-kombi-suyu-isitmadan-devreden-cikiyor--belirtiler', 'foto-kombi-yuksek-basinca-cikiyor--belirtiler', 'foto-kombinin-dusuk-verimle-calismasinin-nedenleri--teknik-nedenler', 'foto-kondens-sifonu--gorevi', 'foto-limit-termostat--gorevi', 'foto-manometre--gorevi', 'foto-ntc-sensoru--gorevi', 'foto-otomatik-hava-purjoru--gorevi', 'foto-plakali-esanjor--gorevi', 'foto-sicaklik-sensorleri--gorevi', 'foto-sigorta--gorevi', 'foto-sirkulasyon-pompasi--gorevi', 'foto-su-akis-anahtari--gorevi', 'foto-su-basinc-sensoru--gorevi', 'foto-termostatik-vana-ile-oda-bazli-isitma--her-oda-ayni-sicakligi-istemez', 'foto-tesisat-filtresi--gorevi', 'foto-uc-yollu-vana--gorevi', 'foto-yogusma-gideri--gorevi', 'foto-yogusmali-kombi-verimi-nasil-artirilir--anahtar-donus-suyu-sicakligi', 'gaz-alevi', 'gaz-alevi-halka', 'gaz-alevi-koyu', 'isinma-maliyeti', 'karli-ev', 'kart-tamiri-lehim', 'kis-apartman', 'kombi-alt-kontrol', 'kombi-modern-duvar', 'kombi-mutfak-genis', 'kombi-panel-ekran', 'kombi-reset-dugmesi', 'kombi-teknisyen-ayar', 'kombi-teknisyen-kontrol', 'kombi-yakin-teknisyen', 'kondens-borusu', 'kondens-borusu-donma', 'kondens-isitici-kablo', 'lehim-calismasi', 'manometre-bar', 'petek-anahtari', 'petek-bosaltma', 'petek-hava-alma', 'petek-hava-alma-teknisyen', 'petek-teknisyen', 'petek-teknisyen-vana', 'saha-ariza', 'saha-bakim', 'saha-kontrol', 'saha-petek', 'saha-revizyon', 'servis-ziyareti', 'sirkulasyon-pompasi', 'termomanometre', 'termostat-ayari', 'termostatik-vana', 'termostatik-vana-hesap', 'tesisat-baglantilari']
       - { label: Kapak görseli açıklaması (alt metin), name: coverAlt, widget: string }
       - { label: Öne çıkan, name: featured, widget: boolean, required: false, default: false }
       - { label: İlgili hizmetler (virgülle), name: services, widget: string, required: false, hint: 'ör. kombi-bakimi, petek-temizligi' }
@@ -73,3 +73,81 @@ collections:
                 options: ['kombi-tamirati', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi', 'kombi-ariza-tespiti']
               - { label: SEO başlığı, name: title, widget: string, required: false }
               - { label: Meta açıklama, name: description, widget: text, required: false }
+      - name: fiyatlar
+        label: Fiyat notları (sitede gösterilmez)
+        file: kombi724ankara/content/fiyatlar.json
+        editor: { preview: false }
+        fields:
+          - { label: Açıklama, name: _aciklama, widget: hidden }
+          - { label: Son güncelleme, name: guncelleme, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+          - { label: Onaylayan, name: onaylayan, widget: string, required: false }
+          - { label: 'Fiyatlar KDV dahil mi?', name: kdvDahil, widget: boolean, required: false }
+          - { label: Yuvarlama (TL), name: yuvarlama, widget: number, value_type: int }
+          - { label: Kaynaklar, name: kaynaklar, widget: hidden }
+          - label: Hizmetler
+            name: hizmetler
+            widget: list
+            summary: '{{fields.ad}} — {{fields.min}}–{{fields.max}} TL ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string, hint: 'Değiştirmeyin (hesaplayıcı bu adı kullanır).' }
+              - { label: Ad, name: ad, widget: string }
+              - { label: Açıklama, name: aciklama, widget: text, required: false }
+              - { label: En düşük (TL), name: min, widget: number, value_type: int, required: false }
+              - { label: En yüksek (TL), name: max, widget: number, value_type: int, required: false }
+              - { label: Durum, name: durum, widget: select, options: [ { label: 'Onaylı (canlıda görünür)', value: onayli }, { label: 'Taslak (yalnızca önizleme)', value: taslak }, { label: 'Boş (Teklif alın)', value: bos } ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Parça değişimleri (parça + işçilik)
+            name: parcalar
+            widget: list
+            summary: '{{fields.ad}} — {{fields.min}}–{{fields.max}} TL ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string, hint: 'Değiştirmeyin (hesaplayıcı bu adı kullanır).' }
+              - { label: Ad, name: ad, widget: string }
+              - { label: En düşük (TL), name: min, widget: number, value_type: int, required: false }
+              - { label: En yüksek (TL), name: max, widget: number, value_type: int, required: false }
+              - { label: Durum, name: durum, widget: select, options: [ { label: 'Onaylı (canlıda görünür)', value: onayli }, { label: 'Taslak (yalnızca önizleme)', value: taslak }, { label: 'Boş (Teklif alın)', value: bos } ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Ulaşım bedeli kademeleri
+            name: ulasim
+            widget: list
+            summary: '{{fields.ad}} — {{fields.min}}–{{fields.max}} TL ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string, hint: 'Değiştirmeyin (hesaplayıcı bu adı kullanır).' }
+              - { label: Ad, name: ad, widget: string }
+              - { label: En düşük (TL), name: min, widget: number, value_type: int, required: false }
+              - { label: En yüksek (TL), name: max, widget: number, value_type: int, required: false }
+              - { label: Durum, name: durum, widget: select, options: [ { label: 'Onaylı (canlıda görünür)', value: onayli }, { label: 'Taslak (yalnızca önizleme)', value: taslak }, { label: 'Boş (Teklif alın)', value: bos } ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Petek temizliği
+            name: petek
+            widget: object
+            fields:
+              - { label: Ad, name: ad, widget: string }
+              - { label: Açıklama, name: aciklama, widget: text }
+              - { label: Petek başı en düşük (TL), name: petekBasiMin, widget: number, value_type: int, required: false }
+              - { label: Petek başı en yüksek (TL), name: petekBasiMax, widget: number, value_type: int, required: false }
+              - { label: En az petek sayısı, name: asgariPetek, widget: number, value_type: int }
+              - { label: Büyük petek katsayısı, name: buyukPetekKatsayi, widget: number, value_type: float }
+              - { label: Hiç temizlenmemiş tesisat katsayısı, name: ilkTemizlikKatsayi, widget: number, value_type: float }
+              - { label: Durum, name: durum, widget: select, options: [ onayli, taslak, bos ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: Paketler
+            name: paketler
+            widget: list
+            summary: '{{fields.ad}} — %{{fields.indirimYuzde}} ({{fields.durum}})'
+            fields:
+              - { label: Kimlik, name: id, widget: string }
+              - { label: Ad, name: ad, widget: string }
+              - { label: İçerik, name: icerik, widget: string }
+              - { label: İndirim (%), name: indirimYuzde, widget: number, value_type: int }
+              - { label: Durum, name: durum, widget: select, options: [ onayli, taslak, bos ] }
+              - { label: Kaynak, name: kaynak, widget: string, required: false }
+          - label: İlçeler ve mesafe kademeleri
+            name: bolgeler
+            widget: list
+            summary: '{{fields.ilce}} — {{fields.km}} km ({{fields.kademe}})'
+            fields:
+              - { label: İlçe, name: ilce, widget: string }
+              - { label: Merkeze uzaklık (km), name: km, widget: string }
+              - { label: Kademe, name: kademe, widget: select, options: [ yakin, orta, uzak ] }
+          - { label: Fiyatı etkileyen unsurlar, name: etkenler, widget: list, field: { label: Unsur, name: unsur, widget: string } }

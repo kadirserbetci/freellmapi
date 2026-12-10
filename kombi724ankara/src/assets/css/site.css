@@ -2428,3 +2428,80 @@ body:has(.final-cta) .footer__cta { display: none; }
 @container eylem (max-width: 230px) { .eylem--yaz .eylem__metin small { font-size: .84rem; } }
 @media (max-width: 379px) { .action-bar__iki small { font-size: .72rem; } }
 @media (max-width: 379px) { .action-bar { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .action-bar__btn { gap: 5px; padding-inline: 6px; } .action-bar__iki small { font-size: .7rem; } .action-bar__btn--form span { font-size: .78rem; } }
+
+/* ------------------------------------------------------------------ tasarım turu 4
+   Hızlı talep kutusu, alt çubuk, dar kutularda yeşil WhatsApp kartı, iki yollu servis talebi, telefonda süreç zaman çizelgesi */
+
+/* Hızlı servis talebi: gönder kartı sıkışmasın */
+.quick .eylem--gonder { margin-top: 0; min-height: 64px; }
+@media (min-width: 760px) {
+  .quick { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 12px 16px; }
+  .quick__title, .quick .eylem--gonder { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .quick { grid-template-columns: auto minmax(0, 1.25fr) minmax(0, 1fr) minmax(300px, auto); padding: 16px 16px 16px 24px; }
+  .quick__title, .quick .eylem--gonder { grid-column: auto; }
+  .quick__title { padding-right: 8px; border-right: 1px solid var(--line); margin-right: 4px; height: 48px; align-self: end; }
+}
+
+/* Alt çubuk: büyük harfli "WhatsApp'tan ara · yaz" tam sığsın */
+.action-bar { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+.action-bar__btn--wa { justify-content: flex-start; padding-inline: 12px 8px; }
+.action-bar__btn--wa > .ico { width: 26px; height: 26px; flex: none; }
+.action-bar__iki { min-width: 0; }
+.action-bar__iki small { font-size: clamp(.66rem, 2.85vw, .8rem); white-space: nowrap; }
+.action-bar__iki strong { font-size: clamp(1rem, 4.6vw, 1.2rem); }
+.action-bar__btn--form { flex-direction: column; gap: 2px; padding-inline: 6px; line-height: 1.1; }
+.action-bar__btn--form span { font-size: clamp(.72rem, 3.1vw, .86rem); text-align: center; white-space: normal; }
+@media (max-width: 379px) {
+  .action-bar { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  .action-bar__iki small { font-size: .64rem; }
+  .action-bar__btn--form span { font-size: .72rem; }
+}
+
+/* Dar kutularda (SSS yan kartı, alt bilgi çağrısı) yeşil kart: üçlü simge küçülür, yazı iki satıra düzgün iner */
+.eylem--yaz { container: yazkart / inline-size; }
+@container yazkart (max-width: 330px) {
+  .eylem--yaz .eylem__uclu { height: 40px; padding: 0 8px; gap: 2px; }
+  .eylem--yaz .eylem__uclu .ico { width: 15px; height: 15px; }
+  .eylem--yaz .eylem__uclu .ico:nth-child(2) { width: 22px; height: 22px; }
+  .eylem--yaz .eylem__ok { display: none; }
+}
+@container yazkart (max-width: 270px) {
+  .eylem--yaz .eylem__uclu .ico:not(:nth-child(2)) { display: none; }
+  .eylem--yaz .eylem__uclu { width: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+}
+.eylem--yaz .eylem__metin small { text-wrap: balance; }
+
+/* 7/24 servis talebi: iki yol (WhatsApp + servis kaydı), eşit ve ferah */
+@media (min-width: 760px) { .talep__ways--iki { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.talep__ways--iki .talep__way { gap: 12px; padding: 24px; }
+.talep__ways--iki .talep__way p { margin-bottom: 6px; }
+.talep__way--wa { position: relative; overflow: hidden; border-color: rgba(37, 211, 102, .35); background: linear-gradient(180deg, #f1fbf4 0%, #fff 55%); }
+.talep__way--wa::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--wa); }
+.talep__way--wa .talep__num { background: var(--wa); }
+.talep__ways--iki .eylem--form { background: var(--navy); color: #fff; }
+.talep__ways--iki .eylem--form .eylem__ikon { background: #fff; color: var(--ember); }
+.talep__ways--iki .eylem--form small { color: #fff; opacity: .88; }
+
+/* Servis nasıl işler: telefonda dikey zaman çizelgesi (kart yığını yerine) */
+@media (max-width: 639px) {
+  .process-wrap .process { gap: 0; }
+  .process-wrap .process__step { display: grid; grid-template-columns: 52px minmax(0, 1fr) 92px; column-gap: 14px; align-items: start; padding: 0 0 26px; background: transparent; border: 0; text-align: left; }
+  .process-wrap .process__step:not(:last-child)::before { content: ''; position: absolute; left: 25px; top: 58px; bottom: 4px; width: 2px; border-radius: 2px; background: linear-gradient(var(--ember), rgba(224, 52, 0, .15)); }
+  .process-wrap .process__num { grid-row: 1 / span 2; margin: 0; }
+  .process-wrap .process__step h3 { grid-column: 2; align-self: center; margin: 4px 0 6px; font-size: 1.02rem; }
+  .process-wrap .process__step p { grid-column: 2 / span 2; margin: 0; }
+  .process-wrap .process__art { grid-column: 3; grid-row: 1; max-width: none; padding-top: 0; }
+  .process-wrap .process__step .process__img { width: 92px; border-radius: 10px; }
+}
+
+/* Telefonda ana sayfa: yeşil WhatsApp kartı ilk ekranda görünsün */
+@media (max-width: 599px) {
+  .hero--photo .hero__img { height: clamp(190px, 31svh, 300px); object-position: 63% 26%; }
+  .hero--photo .hero__text { margin-top: -36px; }
+  .hero--photo .hero__title { margin-top: 8px; font-size: clamp(1.9rem, 8.6vw, 2.6rem); }
+  .hero--photo .hero__promise { margin-top: 8px; font-size: .95rem; line-height: 1.5; }
+  .hero--photo .eylemler--hero { margin-top: 16px; }
+}
+@media (min-width: 1100px) { .final-cta__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); } }

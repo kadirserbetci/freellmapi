@@ -33,7 +33,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   </article></li>`;
 };
 import {
-  telHref, waHref, waServiceMsg, ikili, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
+  telHref, waHref, waServiceMsg, ikili, yazKart, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
   sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI,
 } from './components.mjs';
@@ -241,24 +241,18 @@ ${section({
       <h2 id="talep-baslik" class="talep__title">7/24 KOMBİ SERVİS TALEBİ</h2>
       <p class="talep__lead">Gece ya da gündüz, size uygun yolu seçin. Talebinizi aldıktan sonra sizi arar, arızayı dinler ve ziyaret zamanını birlikte planlarız.</p>
     </div>
-    <ol class="talep__ways">
-      <li class="talep__way">
+    <ol class="talep__ways talep__ways--iki">
+      <li class="talep__way talep__way--wa">
         <span class="talep__num" aria-hidden="true">1</span>
-        <h3>Telefonla arayın</h3>
-        <p>Arızayı anlatın, hangi kontrolleri yapabileceğinizi birlikte bakalım.</p>
-        ${callBtn({ cls: 'btn btn--ember btn--block', loc: 'talep247' })}
+        <h3>WhatsApp’tan arayın veya yazın</h3>
+        <p>Tek numara: WhatsApp’tan sesli arayın ya da ekrandaki kodun, kombinin fotoğrafını gönderin; hazırlıklı gelelim.</p>
+        ${yazKart({ loc: 'talep247', msg: 'Merhaba, Kombi 7/24 Ankara. 7/24 kombi servis talebi oluşturmak istiyorum.' })}
       </li>
       <li class="talep__way">
         <span class="talep__num" aria-hidden="true">2</span>
-        <h3>WhatsApp’tan yazın</h3>
-        <p>Ekrandaki kodun ya da kombinin fotoğrafını gönderin, hazırlıklı gelelim.</p>
-        ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN ULAŞ', loc: 'talep247', msg: 'Merhaba, Kombi 7/24 Ankara. 7/24 kombi servis talebi oluşturmak istiyorum.' })}
-      </li>
-      <li class="talep__way">
-        <span class="talep__num" aria-hidden="true">3</span>
         <h3>Servis kaydı açın</h3>
         <p>Aşağıdaki formu yaklaşık 1 dakikada doldurun; talep WhatsApp mesajı olarak hazırlanır.</p>
-        <a class="btn btn--navy btn--block" href="#servis-formu" data-track="form_cta_click" data-loc="talep247">${icon('form')}<span>SERVİS KAYDI OLUŞTUR</span></a>
+        ${formKart({ href: '#servis-formu', loc: 'talep247' })}
       </li>
     </ol>
     <div class="form-layout talep__form">
@@ -827,8 +821,8 @@ export function formPage() {
       </ol>
       <p class="small-note">Bilgileriniz sitemizde saklanmaz; yalnızca WhatsApp mesajınızla bize ulaşır.</p>
       <div class="aside-call">
-        <p>Telefonla iletmek isterseniz</p>
-        ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'servis-kaydi-yan' })}
+        <p>Form yerine konuşmak isterseniz</p>
+        ${yazKart({ loc: 'servis-kaydi-yan' })}
       </div>
     </div>
   </div>
