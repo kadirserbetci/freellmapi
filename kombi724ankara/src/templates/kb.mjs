@@ -564,12 +564,11 @@ export function diagramFiles(boilerDiagram) {
 export { diagramParts };
 
 // ---------------------------------------------------------------------------
-// "Ekiplerimiz gelsin baksın": her kodun altında Ara → WhatsApp → Servis kaydı yönlendirmesi
+// "Ekiplerimiz gelsin baksın": her kodun altında WhatsApp (ara · yaz) → Servis kaydı yönlendirmesi
 const codeWaMsg = (b, c) => waMsgFor(`${b.name} kombim ${c.code} hata kodu veriyor (${c.meaning}).`);
 const codeFormHref = (b, c, model) => `/servis-kaydi/?hizmet=${encodeURIComponent('Kombi Arıza Tespiti')}&marka=${encodeURIComponent(b.name)}${model ? `&model=${encodeURIComponent(model.slice(0, 60))}` : ''}&konu=${encodeURIComponent(`${b.name} ${c.code} hata kodu`)}#servis-formu`;
 const codeFixStrip = (b, c, cp, model) => html`<div class="codefix"><p class="codefix__t">Kod tekrar ediyorsa <strong>ekiplerimiz gelsin baksın</strong></p><div class="codefix__btns">
-<a class="codefix__btn codefix__btn--call" href="${telHref}" data-track="phone_click" data-loc="kod-satir">${icon('phone', 'ico ico--sm')}<span>Ara</span></a>
-<a class="codefix__btn codefix__btn--wa" href="${waHref(codeWaMsg(b, c))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="kod-satir">${icon('whatsapp', 'ico ico--sm')}<span>WhatsApp</span></a>
+<a class="codefix__btn codefix__btn--wa" href="${waHref(codeWaMsg(b, c))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="kod-satir">${icon('whatsapp', 'ico ico--sm')}<span>WhatsApp’tan ara · yaz</span></a>
 <a class="codefix__btn codefix__btn--form" href="${codeFormHref(b, c, model)}" data-track="form_cta_click" data-loc="kod-satir">${icon('form', 'ico ico--sm')}<span>Servis kaydı</span></a>
 </div><a class="codefix__more" href="${cp}">${esc(c.code)} ayrıntıları${icon('chev-r', 'ico ico--sm')}</a></div>`;
 

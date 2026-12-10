@@ -98,9 +98,8 @@ try {
     await page.goto(BASE + '/');
     await page.hover('button[aria-controls="mega-bilgi"]');
     assert.equal(await page.isVisible('#mega-bilgi a[href="/kombi-hata-kodlari/"]'), true);
-    assert.equal(await page.isVisible('.header__contact a[href="tel:+905357212190"]'), true);
     assert.equal(await page.isVisible('.header__contact a[href^="https://wa.me/905357212190"]'), true);
-    ok('masaüstü başlık: bilgi merkezi mega menüsü açılır; telefon, WhatsApp ve servis kaydı başlıkta görünür');
+    ok('masaüstü başlık: bilgi merkezi mega menüsü açılır; WhatsApp (ara · yaz) ve servis kaydı başlıkta görünür');
     await ctx.close();
   }
 

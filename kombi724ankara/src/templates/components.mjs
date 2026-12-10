@@ -51,10 +51,11 @@ export const eylemSeti = ({ loc, waMsg, formHref, theme = 'light' } = {}) =>
 // Alt alta dizilen (btn--block) düğmeler kendiliğinden eylem kartı olur; kart:true/false ile zorlanabilir.
 const kartMi = (cls, kart) => (kart === undefined ? /btn--block/.test(cls) : kart);
 
-export const callBtn = ({ cls = 'btn btn--navy', label = 'Telefon Et', showNumber = true, loc = 'genel', kart } = {}) =>
+// Arama düğmeleri de WhatsApp'a gider (işletme kararı: tek kanal, tek yeşil düğme).
+export const callBtn = ({ cls = 'btn btn--wa', label = 'WhatsApp’tan ara · yaz', showNumber = true, loc = 'genel', kart, msg } = {}) =>
   kartMi(cls, kart)
-    ? telKart({ loc })
-    : html`<a class="${cls}" href="${telHref}" data-track="phone_click" data-loc="${loc}">${icon('phone')}<span>${label}${
+    ? yazKart({ loc, msg })
+    : html`<a class="${cls.replace(/btn--(navy|light|ember)/, 'btn--wa')}" href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}">${icon('whatsapp')}<span>${label}${
         showNumber ? html`<span class="btn__num">${site.phone.display}</span>` : ''
       }</span></a>`;
 
@@ -127,13 +128,11 @@ export const header = (current = '') => {
   <div class="wrap header__top">
     ${brandLink()}
     <div class="header__contact">
-      <a class="hline" href="${telHref}" data-track="phone_click" data-loc="header"><span class="hline__ico">${icon('phone')}</span><span class="hline__text"><small>Servis hattı</small><strong>${site.phone.display}</strong></span></a>
-      ${waBtn({ cls: 'btn btn--wa-outline header__wa', label: 'WhatsApp', loc: 'header' })}
+      <a class="hline hline--wa" href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="header" aria-label="WhatsApp’tan telefon edin veya yazın: ${site.phone.display}"><span class="hline__ico">${icon('whatsapp')}</span><span class="hline__text"><small>WhatsApp’tan ara · yaz</small><strong>${site.phone.display}</strong></span></a>
       ${formBtn({ cls: 'btn btn--ember header__cta', loc: 'header' })}
     </div>
     <div class="header__mobile">
       <a class="icon-btn icon-btn--wa" href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="header-mobil" aria-label="WhatsApp ile yazın">${icon('whatsapp')}</a>
-      <a class="icon-btn" href="${telHref}" data-track="phone_click" data-loc="header-mobil" aria-label="Telefon et: ${site.phone.display}">${icon('phone')}</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
         <span class="menu-btn__open">${icon('menu')}<span class="sr-only">Menüyü aç</span></span>
         <span class="menu-btn__close">${icon('close')}<span class="sr-only">Menüyü kapat</span></span>
@@ -560,7 +559,6 @@ export const footer = () => {
     </div>
     <div class="footer__cta-actions">
       ${formBtn({ cls: 'btn btn--ember', loc: 'footer' })}
-      ${callBtn({ cls: 'btn btn--light', loc: 'footer' })}
       ${waBtn({ cls: 'btn btn--wa', loc: 'footer', label: 'WhatsApp’tan Ulaşın' })}
     </div>
   </div>
@@ -569,7 +567,7 @@ export const footer = () => {
       ${brandLink({ light: true })}
       <p>Ankara’da kombi bakım, onarım, revizyon, anakart tamiri ve petek temizliği hizmetleri veren profesyonel kombi teknik servisi. Keçiören merkezli, Ankara’nın 9 ilçesinde hizmet.</p>
       <ul class="footer__contact">
-        <li>${icon('phone')}<a href="${telHref}" data-track="phone_click" data-loc="footer">${site.phone.display}</a></li>
+        <li>${icon('whatsapp')}<a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="footer">${site.phone.display}</a> <small>(WhatsApp’tan ara · yaz)</small></li>
         <li>${icon('whatsapp')}<a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="footer">WhatsApp ile yazın</a></li>
         ${site.email ? html`<li>${icon('mail')}<a href="mailto:${site.email}">${site.email}</a></li>` : ''}
         <li>${icon('pin')}<a href="${site.mapsUrl}" target="_blank" rel="noopener">${site.address.street}, ${site.address.district} / ${site.address.city}</a></li>

@@ -192,7 +192,7 @@ ${section({
         <li>${icon('gauge', 'ico ico--lg')}<div><h3>Önce teşhis, sonra işlem</h3><p>Kombi çalıştırılarak kontrol edilir; arızanın nedeni bulunmadan parça değişimine gidilmez.</p></div></li>
         <li>${icon('shield', 'ico ico--lg')}<div><h3>Ücret önceden, onay sizden</h3><p>Yapılacak işlem ve ücret işlemden önce paylaşılır. Onayınız olmadan parça değiştirilmez.</p></div></li>
         <li>${icon('check', 'ico ico--lg')}<div><h3>Test ederek teslim</h3><p>İşlem sonrası kombi ısıtma ve sıcak su modlarında çalıştırılır, basınç ve bağlantılar kontrol edilir.</p></div></li>
-        <li>${icon('clock', 'ico ico--lg')}<div><h3>7/24 servis talebi</h3><p>Telefonla arayın, WhatsApp’tan yazın ya da online servis kaydı oluşturun.</p></div></li>
+        <li>${icon('clock', 'ico ico--lg')}<div><h3>7/24 servis talebi</h3><p>WhatsApp’tan arayın veya yazın ya da online servis kaydı oluşturun.</p></div></li>
       </ul>
       <div class="why__cta">
         <p><strong>Kombinizde ne olduğunu anlatın.</strong> Olası nedenleri telefonda konuşalım; yapılacak işlemi ve ücreti cihazı gördükten sonra, işlemden önce söyleyelim.</p>
@@ -700,24 +700,17 @@ export function contactPage() {
   const body = html`${pageHero({
     crumbs,
     h1: 'İletişim',
-    lead: 'Servis talepleri 7 gün 24 saat alınır. En hızlı yol telefondur; dilerseniz WhatsApp’tan yazabilir ya da online servis kaydı oluşturabilirsiniz.',
+    lead: 'Servis talepleri 7 gün 24 saat alınır. En hızlı yol WhatsApp’tır: aynı numaradan sesli arayabilir ya da yazabilirsiniz. Dilerseniz online servis kaydı da oluşturabilirsiniz.',
     media: html`<figure class="phero__fig phero__fig--sahne">${sahneImg('sayfa-iletisim', { loading: 'eager', priority: true })}</figure>`,
   })}
 <div class="wrap">
   <ul class="contact-cards">
-    <li class="contact-card contact-card--phone">
-      ${icon('phone', 'ico ico--xl')}
-      <h2>Telefon</h2>
-      <p class="contact-card__value"><a href="${telHref}" data-track="phone_click" data-loc="iletisim">${site.phone.display}</a></p>
-      <p>Servis talepleri ve acil arızalar için ${site.hours.label}.</p>
-      ${callBtn({ cls: 'btn btn--navy btn--block', label: 'Telefon Et', showNumber: false, loc: 'iletisim' })}
-    </li>
     <li class="contact-card contact-card--wa">
       ${icon('whatsapp', 'ico ico--xl')}
-      <h2>WhatsApp</h2>
+      <h2>WhatsApp’tan arayın veya yazın</h2>
       <p class="contact-card__value">${site.phone.display}</p>
-      <p>Hata kodunun ya da kombinin fotoğrafını gönderebilirsiniz.</p>
-      ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WhatsApp’tan Yazın', loc: 'iletisim' })}
+      <p>Servis talepleri ve acil arızalar için ${site.hours.label}. WhatsApp’tan sesli arayabilir, hata kodunun ya da kombinin fotoğrafını gönderebilirsiniz.</p>
+      ${yazKart({ loc: 'iletisim' })}
     </li>
     <li class="contact-card contact-card--form">
       ${icon('form', 'ico ico--xl')}
@@ -805,7 +798,7 @@ export function formPage() {
   const body = html`<section class="phero phero--light phero--compact">
   <div class="wrap">${breadcrumbs(crumbs)}
     <h1>Online Servis Kaydı</h1>
-    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${telHref}" data-track="phone_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını arayabilirsiniz.</p>
+    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını WhatsApp’tan arayabilirsiniz.</p>
   </div>
 </section>
 <section class="section section--form section--tight" id="servis-kaydi" aria-label="Servis kayıt formu">
@@ -905,7 +898,7 @@ export function faqPage() {
       ${ctaTrio({ loc: 'sss-bos' })}
     </div>
     <aside class="faqhub__ask">
-      <div><p class="faqhub__ask-title">Sorunuz burada yok mu?</p><p>Telefonla arayın, WhatsApp’tan yazın ya da servis kaydı oluşturun. Talepler 7 gün 24 saat alınır.</p></div>
+      <div><p class="faqhub__ask-title">Sorunuz burada yok mu?</p><p>WhatsApp’tan arayın veya yazın ya da servis kaydı oluşturun. Talepler 7 gün 24 saat alınır.</p></div>
       ${ctaTrio({ loc: 'sss-alt' })}
     </aside>
   </div>

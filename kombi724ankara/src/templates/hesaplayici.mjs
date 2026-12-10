@@ -117,7 +117,6 @@ function sihirbaz() {
   <p class="teklif__not teklif__not--servis">${icon('info', 'ico ico--sm')}<span>Servis ücreti; teknisyenimizin adresinize gelişi, kombinizin incelenmesi ve arıza tespiti için alınan ziyaret ücretidir. Tespitten sonra yapılacak işlemi ve ücretini size bildiririz; onarım kararı sizindir.</span></p>
   <div class="ucret__eylemler">
     <a class="btn btn--wa btn--lg" href="${waHref('Merhaba, Kombi 7/24 Ankara. Fiyat teklifi almak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-form" data-wa-git>${icon('whatsapp')}<span>WhatsApp ile fiyat teklifi al</span></a>
-    ${callBtn({ cls: 'btn btn--navy btn--lg', loc: 'teklif-form' })}
   </div>
 </form>
 <script type="application/json" id="ucret-verisi">${JSON.stringify(veri()).replace(/</g, '\\u003c')}</script>`;

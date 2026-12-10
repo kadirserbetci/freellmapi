@@ -2505,3 +2505,17 @@ body:has(.final-cta) .footer__cta { display: none; }
   .hero--photo .eylemler--hero { margin-top: 16px; }
 }
 @media (min-width: 1100px) { .final-cta__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); } }
+
+/* Başlık: "Servis hattı" yerine yeşil WhatsApp satırı (ara · yaz) */
+.hline--wa .hline__ico { background: var(--wa); color: #fff; box-shadow: 0 6px 14px -6px rgba(18, 140, 60, .7); }
+.hline--wa .hline__ico .ico { stroke: none; width: 22px; height: 22px; }
+.hline--wa small { color: #0f7a3a; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+.hline--wa:hover strong { color: #0f7a3a; }
+.hline--wa { padding: 4px 14px 4px 4px; border-radius: 999px; border: 1.5px solid rgba(37, 211, 102, .45); background: #f1fbf4; transition: background-color .16s ease, border-color .16s ease; }
+.hline--wa:hover { background: #e3f7ea; border-color: var(--wa); }
+@media (min-width: 1100px) and (max-width: 1279px) { .hline.hline--wa { display: inline-flex; padding-right: 4px; } .hline--wa .hline__text { display: none; } }
+/* İletişim: iki kart (WhatsApp + servis kaydı) */
+@media (min-width: 800px) { .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.contact-card--wa { border-color: rgba(37, 211, 102, .4); background: linear-gradient(180deg, #f1fbf4, #fff 60%); }
+.contact-card--wa p:not(.contact-card__value) { flex: 1; }
+.site-footer li small { opacity: .7; font-size: .78rem; }
