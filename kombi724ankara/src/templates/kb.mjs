@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Kombi Teknik Bilgi Merkezi, hata kodu kütüphanesi ve marka rehberi şablonları.
 import { arizaBulucu } from './sihirbaz.mjs';
 import { site } from '../config.mjs';
@@ -703,11 +704,15 @@ const modelTablo = (m) => {
 
 const parcaLink = (p) => { const a = p[0] && articleByKey[`kombi-parcalari/${p[0]}`]; return a ? html`<a class="mt-parca" href="${a.path}">${esc(p[1])}</a>` : html`<span class="mt-parca">${esc(p[1])}</span>`; };
 // Birleşik kod tablosu: kod | anlam + tür + açıklama + kontrol edilen parçalar
-const kodTablo = (m) => html`<div class="codes-wrap"><table class="codes codes--model codes--rehber" data-codes><caption class="sr-only">${esc(mAd(m))} arıza kodları, anlamları ve açıklamaları</caption><thead><tr><th scope="col">Kod</th><th scope="col">Anlamı ve açıklaması</th></tr></thead><tbody>${m.kodlar.map((r) => html`<tr data-tur="${r.tur}"><th scope="row" data-label="Kod"><span class="code-pill${r.kod.length > 9 ? ' code-pill--uzun' : ''}">${esc(r.kod)}</span></th><td class="kt-hucre"><p class="kt-anlam"><span class="mt-tur mt-tur--${r.tur}">${esc(REHBER_TURLER[r.tur] || 'Diğer')}</span><strong>${esc(r.anlam)}</strong></p>${r.aciklama ? html`<p class="kt-aciklama">${esc(r.aciklama)}</p>` : ''}${r.parca.length ? html`<p class="kt-parca"><span class="kt-parca__t">Kontrol edilen parçalar</span><span class="mt-parcalar">${r.parca.map(parcaLink)}</span></p>` : ''}</td></tr>`)}</tbody></table></div>`;
+const kodTablo = (m) => html`<div class="codes-wrap"><table class="codes codes--model codes--rehber" data-codes><caption class="sr-only">${esc(mAd(m))} arıza kodları, anlamları ve açıklamaları</caption><thead><tr><th scope="col">Kod</th><th scope="col">Anlamı, açıklaması ve çözümü</th></tr></thead><tbody>${m.kodlar.map((r) => html`<tr data-tur="${r.tur}"><th scope="row" data-label="Kod"><span class="code-pill${r.kod.length > 9 ? ' code-pill--uzun' : ''}">${esc(r.kod)}</span></th><td class="kt-hucre"><p class="kt-anlam"><span class="mt-tur mt-tur--${r.tur}">${esc(REHBER_TURLER[r.tur] || 'Diğer')}</span><strong>${esc(r.anlam)}</strong></p><div class="kt-blok"><p class="kt-blok__t">Ne anlama gelir?</p><p class="kt-aciklama">${esc(r.ne)}</p></div><div class="kt-blok kt-blok--cozum"><p class="kt-blok__t">${icon('check', 'ico ico--sm')}Nasıl düzeltilir?${r.cozumGenel ? html`<span class="kt-genel">genel öneri</span>` : ''}</p><p class="kt-aciklama">${esc(r.cozum)}</p></div>${r.parca.length ? html`<p class="kt-parca"><span class="kt-parca__t">Kontrol edilen parçalar</span><span class="mt-parcalar">${r.parca.map(parcaLink)}</span></p>` : ''}</td></tr>`)}</tbody></table></div>`;
 // Marka logosu; logosu olmayan markada yazı işareti
+const KOD_LOGO = JSON.parse(readFileSync(new URL('../content/kod-logolari.json', import.meta.url), 'utf8'));
 export const markaLogo = (slug, name, { eager = false } = {}) => {
   const b = BRANDS.find((x) => x.slug === slug);
-  return b?.logo ? brandLogo(b, { eager }) : html`<span class="wordmark wordmark--${slug}" role="img" aria-label="${esc(name)}">${markaH(slug, name)}</span>`;
+  if (b?.logo) return brandLogo(b, { eager });
+  const k = KOD_LOGO[slug];
+  if (k) return html`<img class="brandlogo brandlogo--foto" src="/images/markalar/${k.file}" width="${k.w}" height="${k.h}" alt="${esc(name)} logosu" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+  return html`<span class="wordmark wordmark--${slug}" role="img" aria-label="${esc(name)}">${markaH(slug, name)}</span>`;
 };
 const modelGorsel = (m, g, i, { eager = false } = {}) => html`<img src="${g.src}" width="${g.w}" height="${g.h}" alt="${esc(mAd(m))} kombi ${i ? `görseli ${i + 1}` : 'kontrol paneli'}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 const modelHeroMedya = (m) => (m.gorseller.length ? html`<figure class="mfoto"><div class="mfoto__cerceve">${modelGorsel(m, m.gorseller[0], 0, { eager: true })}</div><figcaption><span class="mfoto__logo">${markaLogo(m.markaSlug, m.marka, { eager: true })}</span><span>${esc(m.model === m.marka ? m.marka : m.model)}</span></figcaption></figure>` : '');
@@ -747,7 +752,7 @@ export function modelMarkaPage(b) {
   const body = html`${kodCubugu(b.slug)}${pageHero({
     crumbs,
     h1: html`${markaH(b.slug, b.name)} kombi arıza kodları`,
-    lead: `${esc(b.name)} kombiler için ${b.modeller.length > 1 ? `${b.modeller.length} modelin` : 'markanın'} arıza kodu tablosu. Modelinizi seçin; ekrandaki kodun ya da ışıkların anlamını görün. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.`,
+    lead: `${esc(b.name)} kombiler için ${b.modeller.length > 1 ? `${b.modeller.length} modelin` : 'markanın'} arıza kodu tablosu. Modelinizi seçin; ekrandaki kodun anlamını ve nasıl düzeltildiğini görün. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.`,
     media: markaKartiMedya(b.slug, b.name, b.modeller.length > 1 ? `${b.modeller.length} model` : `${mSatir(b.modeller[0])} kayıt`),
   })}
 ${independentBox()}
@@ -792,7 +797,7 @@ export function modelPage(m) {
   })}
 ${independentBox()}
 <div class="wrap section">
-  ${m.kodlar.length ? html`<div class="kt-bas"><h2 class="kb-cat__group" id="tablo">${mAdH(m)} arıza kodları ve açıklamaları</h2><p class="kt-ozet">${m.kodlar.length} kod${m.kodlar.filter((r) => r.aciklama).length ? `, ${m.kodlar.filter((r) => r.aciklama).length} açıklamalı` : ''}. ${MODEL_KAYNAK_NOTU}</p></div>
+  ${m.kodlar.length ? html`<div class="kt-bas"><h2 class="kb-cat__group" id="tablo">${mAdH(m)} arıza kodları ve açıklamaları</h2><p class="kt-ozet">${m.kodlar.length} kodun her biri için ne anlama geldiği ve nasıl düzeltildiği. ${MODEL_KAYNAK_NOTU}</p></div>
   ${turFiltre(m)}
   ${kodTablo(m)}` : ''}
   ${m.tur === 'gosterge' && m.satirlar.length ? html`<h2 class="kb-cat__group"${m.kodlar.length ? ' id="tablo-2"' : ' id="tablo"'}>${mAdH(m)} ışık ve arıza tablosu</h2>

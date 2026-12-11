@@ -3172,3 +3172,11 @@ a.mt-parca:hover { border-color: var(--navy); background: var(--mist); }
   .codes.codes--model.codes--rehber tbody tr:not(.mt-grup) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .codes.codes--model.codes--rehber tbody tr:not(.mt-grup) > th, .codes.codes--model.codes--rehber tbody tr:not(.mt-grup) > td { grid-column: 1; grid-row: auto; width: auto; padding: 0; }
 }
+/* Kod açıklaması: ne anlama gelir / nasıl düzeltilir */
+.kt-blok { margin-top: 10px; }
+.kt-blok__t { display: flex; align-items: center; gap: 6px; margin: 0 0 2px; font-size: .78rem; font-weight: 750; color: var(--muted); }
+.kt-blok--cozum { padding: 10px 14px; border-left: 3px solid #1d6b41; border-radius: 0 8px 8px 0; background: #f1f8f4; }
+.kt-blok--cozum .kt-blok__t { color: #1d6b41; }
+.kt-blok .kt-aciklama { margin: 0; }
+.brandlogo--foto { border-radius: 4px; }
+.kt-genel { margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: #fff; font-size: .68rem; font-weight: 650; color: var(--muted); }

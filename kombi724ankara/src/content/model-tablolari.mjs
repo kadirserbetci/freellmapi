@@ -76,6 +76,27 @@ const TUR_DESEN = [
   [/kart|eeprom|iletişim|yazılım|voltaj|gerilim|elektrik|röle|pcb|dahili/, 'elektronik'], [/normal çalışma|bekleme|stand-?by|bilgi/, 'bilgi'],
 ];
 const turBul = (t) => (TUR_DESEN.find(([d]) => d.test(t.toLocaleLowerCase('tr'))) || [0, 'diger'])[1];
+// Açıklamayı "ne anlama gelir" ve "nasıl düzeltilir" cümlelerine ayır. Rehberde karşılığı olmayan kısım,
+// kodun türüne göre yazılmış genel açıklamayla tamamlanır (genel: true; sayfada ayrıca belirtilir).
+const COZUM_DESEN = /(m[ae]l[iı](sin[iı]z)?\b|meniz|manız|\b(resetle|reset at|kontrol ed|emin olun|bas[ıi]n|basma|basıp|kapat|çevir|deneyin|açın|açık bırak|temizle|değiştir|bekleyin|aray|başvur|servis kaydı|yapılmal|yaptır)|gerek(ir|mektedir|ebilir)|tavsiye|önerilir)/i;
+const GENEL = {
+  atesleme: ['Kombi brülörde alevi algılayamadığında ya da ateşleme başarısız olduğunda bu kodu verir. Gaz beslemesi, ateşleme ve iyonizasyon elektrotları, gaz valfi veya elektronik kart kaynaklı olabilir.', 'Ana gaz vanasının açık olduğundan ve evdeki ocağın yandığından emin olun. Kombiyi bir kez resetleyin. Kod yeniden gelirse elektrot, gaz valfi ve kartın ölçümle kontrol edilmesi gerekir; servis kaydı açın.'],
+  basinc: ['Tesisattaki su basıncı ya da su dolaşımıyla ilgili bir sorunu gösterir. Basıncın düşmesi, pompa, akış sensörü veya tıkalı tesisat ve filtre bu koda yol açabilir.', 'Manometreye bakın; kombi soğukken basınç 1 ile 1,5 bar arasında olmalıdır. Düşükse kombinin altındaki doldurma musluğundan 1,5 bara kadar su basın ve musluğu mutlaka kapatın. Basınç sık düşüyorsa tesisatta kaçak olabilir; servis kaydı açın.'],
+  isinma: ['Kombi suyu güvenlik sınırının üzerine çıktığında limit termostat ya da sıcaklık sensörü cihazı durdurur. Su dolaşımının zayıflaması, kapalı vanalar, pompa veya eşanjör tıkanıklığı neden olabilir.', 'Petek ve tesisat vanalarının açık olduğunu kontrol edin, kombinin soğumasını bekleyip bir kez resetleyin. Kod tekrar ederse pompa, eşanjör ve sensörlerin kontrol edilmesi gerekir; servis kaydı açın.'],
+  baca: ['Atık gazın dışarı atılmasıyla ilgili bir sorunu gösterir. Fan, hava presostatı, baca bağlantısı ya da tıkalı baca bu koda yol açabilir.', 'Dışarıdaki baca çıkışının kapanmadığını, buz ya da engel olmadığını gözle kontrol edin ve kombiyi bir kez resetleyin. Baca ve fana kendiniz müdahale etmeyin; kod tekrar ederse servis kaydı açın.'],
+  sensor: ['Sıcaklık sensörlerinden (NTC) birinin arızalandığını, kablosunun koptuğunu ya da kısa devre yaptığını gösterir.', 'Kombiyi kapatıp açarak bir kez resetleyin. Kod sürüyorsa sensör ve kablosunun ölçülerek kontrol edilmesi, gerekirse sensörün değiştirilmesi gerekir; servis kaydı açın.'],
+  elektronik: ['Elektronik kart, besleme gerilimi ya da kartlar arası iletişimle ilgili bir sorunu gösterir.', 'Kombinin elektriğini 1-2 dakika kesip yeniden verin; prizin ve topraklamanın sağlam olduğundan emin olun. Kod tekrar ederse kartın ölçümle kontrol edilmesi gerekir; servis kaydı açın.'],
+  bilgi: ['Bu kod bir arıza değildir; kombinin o anki çalışma durumunu bildirir.', 'Genellikle müdahale gerekmez; durum kendiliğinden sona erer. Kod uzun süre ekranda kalırsa servis kaydı açın.'],
+  diger: ['Kodun anlamı yukarıda yazıldığı gibidir; kesin nedeni cihaz üzerinde ölçümle belirlenir.', 'Kombiyi bir kez resetleyin. Kod yeniden gelirse kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.'],
+};
+const aciklamaAyir = (r) => {
+  const cumleler = (r.aciklama || '').split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+  const cozum = [], ne = [];
+  for (const c of cumleler) (r.ek ? ne : COZUM_DESEN.test(c) ? cozum : ne).push(c);
+  const bilgi = /arıza (durumu )?değil|normal çalışma|uyarı değil/i.test(`${r.anlam} ${ne.join(' ')}`);
+  const g = bilgi ? GENEL.bilgi : GENEL[r.tur] || GENEL.diger;
+  return { ne: ne.join(' ') || g[0], neGenel: !ne.length, cozum: cozum.join(' ') || g[1], cozumGenel: !cozum.length };
+};
 const kn = (k) => String(k).toLocaleUpperCase('tr').replace(/[^A-Z0-9ÇĞİÖŞÜ]/g, '');
 for (const m of _modeller) {
   const liste = (m.rehber || []).map((r) => ({ ...r }));
@@ -96,6 +117,7 @@ for (const m of _modeller) {
       liste.push({ kod, anlam: anlam[0].toLocaleUpperCase('tr') + anlam.slice(1), aciklama: ek.length ? `${ek.join('. ')}.` : '', parca: [], tur: turBul(anlam), ek: true });
     }
   }
+  for (const r of liste) Object.assign(r, aciklamaAyir(r));
   m.kodlar = liste;
   m.gorseller ||= [];
 }
