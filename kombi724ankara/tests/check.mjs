@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, 'dist');
 const SITE = 'https://kombi724ankara.com';
-const WA_ARA = 'https://wa.me/905357212190'; // iletişim yalnızca WhatsApp: tel: bağlantısı yalnızca 187/112 acil hatları
+const WA_ARA = 'https://wa.me/905357212190'; // iletişim WhatsApp'tan; tel: yalnızca 187/112 acil hatları ve işletme sahibinin onayıyla ana ekrandaki "Hemen Ara" düğmesi
 const WA = '905357212190';
 const { site: CFG } = await import('../src/config.mjs');
 const NOTICE = CFG.independentNotice;
