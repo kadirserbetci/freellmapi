@@ -13,7 +13,7 @@
 <link rel="preload" href="/assets/archivo-tr-latin.e262eb37f9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/archivo-tr-ext.69d14e3bcf.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.c846cb58c3.css">
+<link rel="stylesheet" href="/assets/site.e622a262ef.css">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -181,7 +181,7 @@
     <div class="phero__grid">
       <div class="phero__text">
         <h1>İletişim</h1>
-        <p class="phero__lead">Servis talepleri 7 gün 24 saat alınır. En hızlı yol telefondur; dilerseniz WhatsApp’tan yazabilir ya da online servis kaydı oluşturabilirsiniz.</p>
+        <p class="phero__lead">Servis talepleri 7 gün 24 saat alınır. En hızlı yol WhatsApp’tır: arayabilir ya da yazabilirsiniz; dilerseniz online servis kaydı da oluşturabilirsiniz.</p>
         
         
       </div>
@@ -243,7 +243,7 @@
             <select id="iletisim-formu-konu" name="konu"><option>Genel bilgi</option><option>Ücret bilgisi</option><option>Randevu değişikliği</option><option>Öneri / şikâyet</option><option>Diğer</option></select></div>
           <div class="field field--full"><label for="iletisim-formu-mesaj">Mesajınız <span class="req" aria-hidden="true">*</span></label>
             <textarea id="iletisim-formu-mesaj" name="mesaj" rows="4" required maxlength="1000" placeholder="Mesajınızı yazın" aria-describedby="iletisim-formu-mesaj-err"></textarea><p class="field__err" id="iletisim-formu-mesaj-err" hidden></p></div>
-          <div class="field field--full"><label class="check"><input id="iletisim-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="iletisim-formu-kvkk-err"><span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; mesajımın WhatsApp üzerinden iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span></label><p class="field__err" id="iletisim-formu-kvkk-err" hidden></p></div>
+          <div class="field field--full"><label class="check"><input id="iletisim-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="iletisim-formu-kvkk-err"><span>Mesajımın WhatsApp (Meta; sunucuları yurt dışında) üzerinden Kombi 7/24 Ankara’ya iletilmesine açık rıza veriyorum. <span class="req" aria-hidden="true">*</span></span></label><p class="field__err" id="iletisim-formu-kvkk-err" hidden></p><p class="check__not">Kişisel verileriniz <a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında, yalnızca bu mesaj için işlenir.</p></div>
         </div>
         <div class="sform__actions">
           <button class="eylem eylem--gonder sform__submit" type="submit" data-track="whatsapp_click" data-loc="iletisim-formu"><span class="eylem__ikon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span class="eylem__rozet"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mesaj"/></svg></span></span><span class="eylem__metin"><strong>WhatsApp ile Gönder</strong><small>Talebiniz hazır mesaj olarak WhatsApp’ta açılır</small></span><svg class="ico eylem__ok" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></button>
@@ -271,7 +271,7 @@
   <div class="mapbox__map">
     <img class="mapbox__img" src="/images/harita/konum-haritasi.webp" srcset="/images/harita/konum-haritasi-800.webp 800w, /images/harita/konum-haritasi.webp 1200w" sizes="(min-width: 1200px) 1140px, 100vw" width="1200" height="600" loading="lazy" decoding="async" alt="Kombi 7/24 Ankara’nın Keçiören Osmangazi Mahallesi Aşıkpaşa Caddesi’ndeki konumunu gösteren harita">
     <span class="mapbox__marker" aria-hidden="true"><span class="mapbox__pulse"></span><svg class="ico ico--xl" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><b>KOMBİ 7/24 ANKARA</b></span>
-    <iframe class="mapbox__frame" src="https://www.google.com/maps?cid=7141340254868759488&amp;output=embed&amp;hl=tr" title="Kombi 7/24 Ankara konumu – Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div class="mapbox__izin" data-harita="https://www.google.com/maps?cid=7141340254868759488&amp;output=embed&amp;hl=tr"><button class="btn btn--navy btn--sm" type="button" data-harita-ac><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Google Haritalar’ı yükle</span></button><small>Yüklediğinizde Google çerez kullanabilir. <a href="/cerez-politikasi/#ucuncu-taraf">Ayrıntılar</a></small></div>
   </div>
   <figcaption class="mapbox__cap"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Osmangazi Mahallesi Aşıkpaşa Caddesi 143C, 06280 Keçiören / Ankara</span><small>Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar · Google Haritalar</small></figcaption>
 </figure><p class="gmaps__note"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Haritadaki işletme kartından Google puanımızı ve <a href="https://www.google.com/maps?cid=7141340254868759488" target="_blank" rel="noopener">müşteri yorumlarını</a> görebilirsiniz.</p></div>
@@ -385,9 +385,10 @@
       <div class="field field--full">
         <label class="check">
           <input id="servis-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="servis-formu-kvkk-err">
-          <span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; servis talebim için bilgilerimin WhatsApp üzerinden Kombi 7/24 Ankara’ya iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span>
+          <span>Servis talebimin WhatsApp (Meta; sunucuları yurt dışında) üzerinden Kombi 7/24 Ankara’ya iletilmesine açık rıza veriyorum. <span class="req" aria-hidden="true">*</span></span>
         </label>
         <p class="field__err" id="servis-formu-kvkk-err" hidden></p>
+        <p class="check__not">Kişisel verileriniz <a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında, yalnızca bu servis talebi için işlenir. WhatsApp kullanmak istemezseniz Keçiören’deki adresimize uğrayabilirsiniz.</p>
       </div>
     </div>
     <div class="sform__actions">
@@ -509,8 +510,9 @@
       <li><a href="/gizlilik-politikasi/">Gizlilik Politikası</a></li>
       <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
       <li><a href="/kullanim-sartlari/">Kullanım Şartları</a></li>
+      <li><a href="/yasal-bilgiler/">Künye, telif ve marka bildirimi</a></li>
     </ul>
-    <p>© 2026 Kombi 7/24 Ankara. Tüm hakları saklıdır.</p>
+    <p>© 2026 Kombi 7/24 Ankara. Sitedeki metin, fotoğraf ve tasarımlar 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur; izinsiz kopyalanamaz. Kombi marka adları ve logoları sahiplerine aittir.</p>
     <p class="footer__note">Kombi 7/24 Ankara bağımsız bir kombi teknik servisidir; adı geçen markaların yetkili servisi değildir. Marka adları yalnızca hizmet verdiğimiz cihazları belirtmek için kullanılır. Garanti süresi devam eden cihazlarda garanti şartlarınızı kontrol edin.</p>
   </div>
 </footer>
@@ -520,6 +522,6 @@
 </nav>
 <a class="wa-float" href="https://wa.me/905357212190?text=Merhaba%2C%20Kombi%207%2F24%20Ankara%20internet%20sitesi%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum.%20Kombimle%20ilgili%20teknik%20servis%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="yuzen-buton" aria-label="WhatsApp ile yazın"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
 
-<script src="/assets/site.fd95888ea9.js" defer></script>
+<script src="/assets/site.64950d7a67.js" defer></script>
 </body>
 </html>
