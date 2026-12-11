@@ -761,15 +761,16 @@ export function modelPage(m) {
   const body = html`${pageHero({
     crumbs,
     h1: html`${mAdH(m)} arıza kodları`,
-    lead: m.tur === 'gosterge'
+    lead: (m.tip ? `Cihaz tipi: ${esc(m.tip)}. ` : '') + (m.tur === 'gosterge'
       ? `${esc(ad)} kombilerde arıza, ekrandaki ışıkların yanma biçimiyle gösterilir. Tabloda ${n} ışık durumunun anlamını bulun. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.`
-      : `${esc(ad)} kombilerde ekranda görülen ${n} arıza kodunun anlamı. Kodu tabloda bulun; kombinize kendiniz müdahale etmeyin. Servis kaydı açın, ekibimiz gelsin, kombinize baksın.`,
+      : `${esc(ad)} kombilerde ekranda görülen ${n} arıza kodunun anlamı. Kodu tabloda bulun; kombinize kendiniz müdahale etmeyin. Servis kaydı açın, ekibimiz gelsin, kombinize baksın.`),
     extra: searchBox({ id: 'kod-filtre', scope: 'tablo', placeholder: m.tur === 'gosterge' ? 'Arıza yazın: sensör, fan…' : 'Kodu yazın' }),
     media: markaKartiMedya(m.markaSlug, m.marka, m.model === m.marka ? `${n} kayıt` : m.model),
   })}
 ${independentBox()}
 <div class="wrap section">
   <div class="prose prose--wide"><aside class="note note--dikkat"><p class="note__title">Kaynak hakkında</p><p>${MODEL_KAYNAK_NOTU} Kesin anlam için cihazınızın kılavuzunu esas alın.</p></aside></div>
+  ${m.grup.uyeler.length > 1 ? html`<aside class="mt-ortak"><p class="mt-ortak__t">${icon('info', 'ico ico--sm')}Bu tablo kaynakta şu modellerle ortak verilmiştir</p><ul class="mt-ortak__l">${m.grup.uyeler.map((u) => (u === m ? html`<li><span aria-current="page">${esc(u.model)}</span></li>` : html`<li><a href="${u.path}">${esc(u.model)}</a></li>`))}</ul></aside>` : ''}
   <h2 class="kb-cat__group" id="tablo">${mAdH(m)} ${m.tur === 'gosterge' ? 'ışık ve arıza tablosu' : 'arıza kodu tablosu'}</h2>
   ${m.tur === 'gosterge' ? ledLejant() : ''}
   ${modelTablo(m)}

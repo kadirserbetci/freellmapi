@@ -3047,3 +3047,15 @@ body:has(.final-cta) .footer__cta { display: none; }
   .mt-cta { padding: 4px 0 0; background: none; color: var(--text); }
   .mt-cta__t { color: var(--navy); }
 }
+.mt-ortak { margin: 0 0 22px; padding: 14px 18px; border: 1px dashed #b9c6d6; border-radius: var(--radius); background: #f7f9fb; }
+.mt-ortak__t { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: var(--fs-small); font-weight: 700; color: var(--navy); }
+.mt-ortak__l { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.mt-ortak__l a, .mt-ortak__l span { display: inline-block; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: var(--fs-small); font-weight: 650; color: var(--navy); text-decoration: none; }
+.mt-ortak__l a:hover { border-color: var(--navy); }
+.mt-ortak__l [aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
+@media (max-width: 599px) {
+  .mcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mcard { grid-template-columns: minmax(0, 1fr); padding: 11px 12px 11px 14px; align-content: start; }
+  .mcard .ico { display: none; }
+  .mcard__ad { font-size: .92rem; line-height: 1.25; }
+}
