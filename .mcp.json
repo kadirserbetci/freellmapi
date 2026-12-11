@@ -3,6 +3,25 @@
     "chrome-devtools": {
       "command": "npx",
       "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+    "shadcn": {
+      "command": "sh",
+      "args": ["-c", "cd client && exec npx -y shadcn@latest mcp"]
+    },
+    "magicui": {
+      "command": "npx",
+      "args": ["-y", "@magicuidesign/mcp@latest"]
+    },
+    "creator-mcp": {
+      "type": "http",
+      "url": "https://creator.mcp.lottiefiles.com/mcp"
+    },
+    "stitch": {
+      "type": "http",
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "${STITCH_API_KEY:-set-STITCH_API_KEY}"
+      }
     }
   }
 }
