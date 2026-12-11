@@ -34,7 +34,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   </article></li>`;
 };
 import {
-  waAraHref, waIkon, waHref, waServiceMsg, ikili, araKart, yazKartKisa, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
+  waAraHref, waAraIpucu, waIkon, waHref, waServiceMsg, ikili, araKart, yazKartKisa, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
   sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI,
 } from './components.mjs';
@@ -149,10 +149,11 @@ export function homePage(posts = []) {
           <span class="gx__wa-ok">${icon('chev-r', 'ico')}</span>
         </a>
         <div class="gx__ikili">
-          <a class="gx__ara" href="tel:${site.phone.e164}" data-track="phone_click" data-loc="hero">${icon('phone', 'ico')}<span><strong>Hemen Ara</strong><small>Tek dokunuşla arayın</small></span></a>
+          <a class="gx__ara" href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="hero" title="${waAraIpucu}" aria-label="WhatsApp’tan arayın: ${site.phone.display}">${icon('whatsapp', 'ico')}<span><strong>WhatsApp’tan Ara</strong><small>${site.phone.display}</small></span></a>
           <a class="gx__kayit" href="#kayit" data-track="form_cta_click" data-loc="hero">${icon('form', 'ico')}<span><strong>Servis Kaydı</strong><small>1 dakikada oluşturun</small></span></a>
         </div>
       </div>
+      <p class="gx__ipucu">${icon('info', 'ico')}<span>WhatsApp’tan Ara sohbeti açar; aramak için sohbetteki telefon simgesine dokunun.</span></p>
       <div class="gx__sorun">
         <p class="gx__sorun-bas">${icon('whatsapp', 'ico')}Sorununuzu seçin, mesajınız WhatsApp’ta hazır olsun</p>
         <ul>${HERO_SORUN.map(([ic, t, msg]) => html`<li><a href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-sorun">${icon(ic, 'ico')}<span>${t}</span></a></li>`)}</ul>

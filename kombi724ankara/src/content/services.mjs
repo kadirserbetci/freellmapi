@@ -9,7 +9,7 @@ const table = (head, rows) =>
     .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`)
     .join('')}</tbody></table></div>`;
 
-const safety = `<aside class="callout callout--danger" aria-label="Gaz kokusu uyarısı"><p><strong>Gaz kokusu alırsanız</strong> kombiyi çalıştırmaya çalışmayın, elektrik anahtarlarına ve prizlere dokunmayın, gaz vanasını kapatın, pencereleri açın ve binadan çıkarak <a href="tel:187">187 Doğal Gaz Acil</a> hattını arayın. Bu durum teknik servisten önce acil müdahale gerektirir.</p></aside>`;
+const safety = `<aside class="callout callout--danger" aria-label="Gaz kokusu uyarısı"><p><strong>Gaz kokusu alırsanız</strong> kombiyi çalıştırmaya çalışmayın, elektrik anahtarlarına ve prizlere dokunmayın, gaz vanasını kapatın, pencereleri açın ve binadan çıkarak <strong>187 Doğal Gaz Acil</strong> hattını arayın. Bu durum teknik servisten önce acil müdahale gerektirir.</p></aside>`;
 
 import { newServices } from './services-new.mjs';
 

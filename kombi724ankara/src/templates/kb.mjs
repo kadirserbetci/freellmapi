@@ -77,7 +77,7 @@ const sourcesBlock = (sources, updated) => html`<section class="kb-sources" aria
   <p class="kb-sources__date">Son güncelleme: <time datetime="${updated}">${trDate(updated)}</time></p>
 </section>`;
 
-const safetyNote = () => html`<aside class="note note--tehlike"><p class="note__title">Güvenlik</p><p>Gaz tesisatı, gaz valfi, baca, yanma odası, elektronik kart ve emniyet düzeneklerine kullanıcı müdahalesi yapılmamalıdır. Gaz kokusu alırsanız cihazı ve elektrik anahtarlarını çalıştırmayın, ana gaz vanasını kapatın, ortamı havalandırın ve <a href="tel:187">187 Doğal Gaz Acil</a> hattını arayın.</p></aside>`;
+const safetyNote = () => html`<aside class="note note--tehlike"><p class="note__title">Güvenlik</p><p>Gaz tesisatı, gaz valfi, baca, yanma odası, elektronik kart ve emniyet düzeneklerine kullanıcı müdahalesi yapılmamalıdır. Gaz kokusu alırsanız cihazı ve elektrik anahtarlarını çalıştırmayın, ana gaz vanasını kapatın, ortamı havalandırın ve <strong>187 Doğal Gaz Acil</strong> hattını arayın.</p></aside>`;
 
 const relatedLinks = (title, items) => (items?.length ? html`<nav class="side-links" aria-label="${title}"><p class="side-links__title">${title}</p><ul>${items.map(
   (a) => html`<li><a href="${a.path}">${icon(a.icon || 'chev-r')}<span>${esc(a.shortTitle || a.title)}</span></a></li>`

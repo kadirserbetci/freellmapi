@@ -14,8 +14,8 @@ Statik site üreticisi: `node src/build.mjs` → `dist/`. Kontrol: `node tests/c
 
 ## İletişim kuralı
 
-- İletişim WhatsApp'tan yapılır. Siteye yeni `tel:` bağlantısı eklenmez.
-- İki istisna var:
-  - Acil hatlar: 187 ve 112.
-  - Ana ekrandaki "Hemen Ara" düğmesi. İşletme sahibinin onayıyla işletme hattını (0535 721 21 90) doğrudan telefonla arar.
+- Arama ve mesaj yalnızca WhatsApp'tan yapılır. Sitede hiçbir `tel:` bağlantısı olmaz.
+- Telefon numarası görünür. Dokunulduğunda WhatsApp hattına (wa.me) yönlendirir.
+- "WhatsApp'tan Ara" düğmesi sohbeti açar. Sesli arama, sohbetteki telefon simgesinden yapılır.
+- 187 ve 112 gibi acil numaralar düz metin olarak yazılır, bağlantı olmaz. Bu, işletme sahibinin kararıdır.
 - `tests/check.mjs` ve `tests/e2e.mjs` bu kuralı denetler.

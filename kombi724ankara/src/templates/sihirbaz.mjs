@@ -78,7 +78,7 @@ export function arizaBulucu() {
       <ol>
         <li>Kombiyi, ocağı ve elektrik anahtarlarını çalıştırmayın; fişe dokunmayın.</li>
         <li>Ana gaz vanasını kapatın, kapı ve pencereleri açın.</li>
-        <li>Binadan çıkın ve dışarıdan <a href="tel:187">187 Doğal Gaz Acil</a> hattını arayın.</li>
+        <li>Binadan çıkın ve dışarıdan <strong>187 Doğal Gaz Acil</strong> hattını arayın.</li>
       </ol>
       <p>Gaz kaçağı kombi servisinin değil, doğal gaz acil ekibinin işidir. Tesisat güvenli bulunduktan sonra kombinin kontrolü için bize ulaşabilirsiniz.</p>
     </div>`

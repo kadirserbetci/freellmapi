@@ -367,7 +367,7 @@ export const selfCheck = () => html`<section class="section section--check" aria
         <li><span><strong>Ekrandaki kodu</strong> not edin. Kombiyi en fazla bir kez resetleyin; hata tekrar ediyorsa denemeyi bırakın.</span></li>
       </ol>
       <aside class="callout callout--danger" aria-label="Gaz kokusu uyarısı">
-        <p>${icon('alert')}<span><strong>Gaz kokusu alırsanız</strong> kombiyi çalıştırmayın, elektrik anahtarlarına dokunmayın, gaz vanasını kapatın, ortamı havalandırın ve <a href="tel:187">187 Doğal Gaz Acil</a> hattını arayın.</span></p>
+        <p>${icon('alert')}<span><strong>Gaz kokusu alırsanız</strong> kombiyi çalıştırmayın, elektrik anahtarlarına dokunmayın, gaz vanasını kapatın, ortamı havalandırın ve <strong>187 Doğal Gaz Acil</strong> hattını arayın.</span></p>
       </aside>
     </div>
   </div>
