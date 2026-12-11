@@ -101,6 +101,18 @@ const work = mkdtempSync(join(arg('--tmp', tmpdir()), 'vercel-'));
 const site = join(work, 'site');
 cpSync(DIST, site, { recursive: true });
 const htmlCount = noindexYap(site);
+// Paylaşım kartı görseli önizlemenin kendi adresinden okunsun (canlı sitedeki eski görsel yerine)
+const ONIZLEME_URL = `https://${arg('--name', 'kombi724ankara-onizleme')}.vercel.app`;
+(function ogDuzelt(d) {
+  for (const n of readdirSync(d)) {
+    const p = join(d, n);
+    if (statSync(p).isDirectory()) { ogDuzelt(p); continue; }
+    if (!n.endsWith('.html')) continue;
+    const s = readFileSync(p, 'utf8');
+    const t = s.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")https:\/\/kombi724ankara\.com\//g, `$1${ONIZLEME_URL}/`);
+    if (t !== s) writeFileSync(p, t);
+  }
+})(site);
 
 // 2) vercel.json
 const headers = basliklariCevir(readFileSync(join(site, '_headers'), 'utf8'));
