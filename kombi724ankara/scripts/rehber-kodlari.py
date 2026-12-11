@@ -1,10 +1,11 @@
 # Kombi ve Şofben Hata Kodları Rehberi (servis uygulaması derlemesi, PDF) → src/content/rehber-kodlari.json
 # Kullanım: python3 -I scripts/rehber-kodlari.py <ham.json> src/content/rehber-kodlari.json
 #   ham.json: PDF'ten pdfplumber ile çıkarılan marka/model/kod/kısa anlam/ayrıntı listesi.
-# Ayrıntı metni sitede yayımlanmaz (kaynağın kendi anlatımı; ayrıca kullanıcıya müdahale tarifi içerir).
-# Yalnızca kod, kısa anlam ve ayrıntıda adı geçen parçalar (olası nedenler) alınır.
+# Kod, kısa anlam, ayrıntılı açıklama ve açıklamada adı geçen parçalar (olası nedenler) alınır.
+# İşletme sahibinin kararı (2026-12): rehberdeki açıklamalar ve fotoğraflar (logolu olanlar dahil) işletmeye aittir,
+# doğrulanmıştır ve yalnızca hata kodu sayfalarında kullanılır.
 # Site kuralları: şofben bölümü (site yalnızca kombi), sitede yer almayan markalar (Beko, Daikin, WarmHaus) ve
-# kod tablosu olmayan modeller alınmaz. Görseller (üretici fotoğrafı, logolu kılavuz sayfası) alınmaz.
+# kod tablosu olmayan modeller alınmaz. Fotoğraflar src/assets/kodfoto/ altına webp olarak yazılır (3. argüman: ham görsel klasörü).
 import json, re, sys
 
 ham = json.load(open(sys.argv[1], encoding='utf-8'))
@@ -86,7 +87,11 @@ for m in ham:
         if gorunen.lower().startswith(on.lower() + ' '): gorunen = gorunen[len(on) + 1:]; break
     if model in GENEL: gorunen = ad
     anahtar = (slug, low(re.sub(r'[^\wçğıöşüÇĞİÖŞÜ]', '', gorunen)))
-    if anahtar in gorulen: continue
+    gorseller = [g['dosya'].replace('.jpg', '').replace('-', '_') + '.webp' for g in m.get('gorseller', [])]
+    if anahtar in gorulen:
+        onceki = next(x for x in modeller if (x['markaSlug'], low(re.sub(r'[^\wçğıöşüÇĞİÖŞÜ]', '', x['model']))) == anahtar)
+        onceki['gorseller'] += [g for g in gorseller if g not in onceki['gorseller']]
+        continue
     gorulen.add(anahtar)
     satirlar = []; tekrar = set()
     for c in kodlar:
@@ -100,11 +105,28 @@ for m in ham:
             if re.search(desen, metin) and pad not in ps:
                 ps.add(pad); parca.append([pslug, pad])
         tur = next((t for d, t, _ in TUR if re.search(d, low(c['anlam']))), None) or next((t for d, t, _ in TUR if re.search(d, metin)), 'diger')
-        satirlar.append({'kod': kod, 'anlam': anlam, 'parca': parca[:5], 'tur': tur})
-    modeller.append({'markaSlug': slug, 'marka': ad, 'model': gorunen, 'sayfa': m['sayfa'], 'satirlar': satirlar})
+        aciklama = re.sub(r'\s+', ' ', c.get('metin', '')).strip().replace('prosestat', 'presostat').replace('Prosestat', 'Presostat')
+        # Başka bir servise yönlendiren cümleler, site kuralı gereği kendi yönlendirmemizle değiştirilir.
+        aciklama = re.sub(r'(?<=[.!?])(?=[A-ZÇĞİÖŞÜ])', ' ', aciklama)
+        aciklama = ' '.join('Hata devam ederse servis kaydı açın; ekibimiz gelsin, kombinize baksın.' if re.search(r'yetkili servis|\w+ Servisi|beko|daikin|warmhaus|vestel', c_, re.I) else c_
+                            for c_ in re.split(r'(?<=[.!?])\s+', aciklama))
+        if aciklama and aciklama[-1] not in '.!?:': aciklama += '.'
+        if aciklama: aciklama = aciklama[:1].upper() + aciklama[1:]
+        satirlar.append({'kod': kod, 'anlam': anlam, 'aciklama': aciklama, 'parca': parca[:5], 'tur': tur})
+    modeller.append({'markaSlug': slug, 'marka': ad, 'model': gorunen, 'sayfa': m['sayfa'], 'gorseller': gorseller, 'satirlar': satirlar})
 
 turler = {t: a for _, t, a in TUR}; turler['diger'] = 'Diğer'
-json.dump({'kaynak': 'Servis uygulaması derlemesi (Kombi ve Şofben Hata Kodları Rehberi); üretici kılavuzuyla birebir doğrulanmadı.', 'turler': turler, 'modeller': modeller},
+if len(sys.argv) > 3:  # fotoğraflar → webp (en geniş 960 px)
+    import os
+    from PIL import Image
+    hedef = 'src/assets/kodfoto'; os.makedirs(hedef, exist_ok=True)
+    for m in modeller:
+        for g in m['gorseller']:
+            kaynak = os.path.join(sys.argv[3], g.replace('_', '-').replace('.webp', '.jpg'))
+            im = Image.open(kaynak).convert('RGB'); im.thumbnail((960, 960))
+            im.save(os.path.join(hedef, g), 'WEBP', quality=74, method=6)
+        m['gorselOlcu'] = [list(Image.open(os.path.join(hedef, g)).size) for g in m['gorseller']]
+json.dump({'kaynak': 'Kombi ve Şofben Hata Kodları Rehberi (işletme arşivi)', 'turler': turler, 'modeller': modeller},
           open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
 print(len(modeller), 'model;', sum(len(m['satirlar']) for m in modeller), 'kod;', len({m['markaSlug'] for m in modeller}), 'marka')

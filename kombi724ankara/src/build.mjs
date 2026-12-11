@@ -127,10 +127,11 @@ for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple
 if (existsSync(join(brandDir, 'favicon.ico'))) copy(join(brandDir, 'favicon.ico'), 'favicon.ico');
 if (existsSync(join(brandDir, 'og-kapak.jpg'))) copy(join(brandDir, 'og-kapak.jpg'), 'images/og-kapak.jpg');
 copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
+// kodfoto: hata kodu rehberindeki model fotoğrafları (işletme arşivi; yalnızca hata kodu sayfalarında).
 // Marka logoları (üreticilerin resmî sitelerinden, kurumsal renkleriyle; yalnızca cihaz markasını belirtmek için),
 // statik konum ve bölge haritaları (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
 // Paylaşım kartları (scripts/og-kartlari.mjs) yalnızca canlı derlemede: önizlemede gerekmez, dosya sınırı var.
-for (const dir of PREVIEW ? ['markalar', 'harita', 'video'] : ['markalar', 'harita', 'video', 'og']) {
+for (const dir of PREVIEW ? ['markalar', 'harita', 'video', 'kodfoto'] : ['markalar', 'harita', 'video', 'kodfoto', 'og']) {
   for (const f of readdirSync(join(SRC, 'assets', dir))) {
     if (f.endsWith('.json') || (PREVIEW && /-\d+\.webp$/.test(f))) continue; // önizlemede yalnızca büyük sürüm
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
