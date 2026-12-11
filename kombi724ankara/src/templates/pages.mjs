@@ -81,11 +81,11 @@ const SAHA = {
 const sahaFig = (n, sizes = '(min-width: 900px) 300px, 46vw') => html`<figure class="saha-kare">${img(n, SAHA[n][0], { sizes })}<figcaption>${SAHA[n][1]}</figcaption></figure>`;
 /** Hizmet sayfalarında "Sahadan" şeridi: o işe ait gerçek kareler (petek temizliğinde video) */
 const SAHA_HIZMET = {
-  'kombi-tamirati': ['saha-ariza', 'saha-acik', 'saha-test'],
+  'kombi-tamirati': ['saha-fan', 'saha-ariza', 'saha-test'],
   'kombi-bakimi': ['saha-esanjor', 'saha-baca', 'saha-test'],
   'kombi-ariza-tespiti': ['saha-panel', 'saha-acik', 'saha-test'],
   'kombi-revizyonu': ['saha-esanjor', 'saha-fan', 'saha-acik'],
-  'kombi-anakart-tamiri': ['saha-teknisyen', 'saha-panel', 'saha-test'],
+  'kombi-anakart-tamiri': ['saha-panel', 'saha-acik', 'saha-test'],
 };
 const petekVideo = () => html`<figure class="saha-video">
   <video src="/images/video/petek-temizligi.mp4" poster="/images/video/petek-temizligi.jpg" width="540" height="960" muted loop playsinline controls preload="none" data-oto aria-label="Makineli petek temizliğinde peteklerden çıkan kirli suyun boşaltılması"></video>
@@ -544,9 +544,11 @@ export function servicePage(s) {
   const crumbs = [HOME, { name: 'Kombi Servisi', path: '/hizmetler/' }, { name: s.name, path }];
   const formHref = `/servis-kaydi/?hizmet=${encodeURIComponent(s.formValue)}`;
   const waMsg = s.wa || waServiceMsg(s.name);
-  const credit = creditByImage[s.image];
-  const media = s.image
-    ? html`<figure class="phero__fig">${img(s.image, s.imageAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${s.image.startsWith('saha-') ? gercekRozet() : ''}${credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${s.image}">${esc(credit.license)}</a></figcaption>` : s.image.startsWith('ai-') ? html`<figcaption class="credit">Temsilî görsel, yapay zekâ ile üretildi · <a href="/gorsel-kaynaklari/#${s.image}">Görsel kaynakları</a></figcaption>` : ''}</figure>`
+  const ust = s.ustGorsel || s.image;
+  const ustAlt = s.ustGorsel ? s.ustAlt : s.imageAlt;
+  const credit = creditByImage[ust];
+  const media = ust
+    ? html`<figure class="phero__fig${ust.startsWith('saha-') ? ` phero__fig--gercek phero__fig--${ust}` : ''}">${img(ust, ustAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${ust.startsWith('saha-') ? gercekRozet() : ''}${credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${ust}">${esc(credit.license)}</a></figcaption>` : ust.startsWith('ai-') ? html`<figcaption class="credit">Temsilî görsel, yapay zekâ ile üretildi · <a href="/gorsel-kaynaklari/#${ust}">Görsel kaynakları</a></figcaption>` : ''}</figure>`
     : html`<div class="illus-tile illus-tile--hero">${illustrations[s.illus]()}</div>`;
   const toc = s.sections.map((sec, i) => ({ id: `b${i + 1}`, text: sec.h2 }));
   const related = s.related.map((r) => serviceBySlug[r]);
