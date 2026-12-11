@@ -18,49 +18,168 @@
   ]
  },
  {
-  "name": "ai-ankara-kombi-servisi",
-  "src": "ai/hero/ankara-kombi-servisi.webp",
-  "title": "Mutfaktaki kombinin kontrol panelini ayarlayan teknisyen",
-  "where": "Yedek (kullanılmıyor)",
-  "targets": []
- },
- {
-  "name": "ai-kombi-tamiri",
-  "src": "ai/kombi-tamiri/kombi-tamiri.webp",
-  "title": "Kapağı açık kombinin iç aksamında tornavidayla onarım yapan teknisyen",
-  "where": "Kombi Tamiri",
+  "name": "ai-ekip-bakim",
+  "src": "ai/ekip/bakim.jpg",
+  "title": "Kapağı açılmış kombinin yanma odasını fırça ve vakumla temizleyen Kombi 7/24 Ankara teknisyeni",
+  "where": "Kombi Bakımı",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
   "targets": [
-   "hizmet:kombi-tamirati"
-  ]
- },
- {
-  "name": "ai-kombi-bakimi",
-  "src": "ai/kombi-bakimi/kombi-bakimi.webp",
-  "title": "Kapağı açık kombinin brülör bölümünü fırçayla temizleyen teknisyen",
-  "where": "Blog (kombi bakımı yazıları)",
-  "targets": [
+   "hizmet:kombi-bakimi",
    "blog:kombi-bakimi-ne-siklikla-yapilmali",
    "blog:kombi-bakim-ucretini-etkileyen-faktorler"
   ]
  },
  {
-  "name": "ai-kombi-revizyonu",
-  "src": "ai/kombi-revizyonu/kombi-revizyonu.webp",
-  "title": "Açık kombinin önünde örtü üzerine dizilmiş pompa, eşanjör ve vana gibi yedek parçalar",
+  "name": "ai-ekip-yanma",
+  "src": "ai/ekip/yanma.jpg",
+  "title": "Brülörde alev yanarken yanma kontrolü yapan, analiz cihazı tutan teknisyen",
+  "where": "Kombi Tamiri",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "targets": [
+   "hizmet:kombi-tamirati"
+  ]
+ },
+ {
+  "name": "ai-ekip-olcum",
+  "src": "ai/ekip/olcum.jpg",
+  "title": "Kapağı açık kombinin kontrol kutusunda multimetreyle ölçüm yapan teknisyen",
+  "where": "Kombi Arıza Tespiti",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "targets": [
+   "hizmet:kombi-ariza-tespiti",
+   "blog:kombi-hata-kodu-dogru-nasil-okunur",
+   "blog:kombi-bakiminda-teknisyene-sorulacak-sorular"
+  ]
+ },
+ {
+  "name": "ai-ekip-revizyon",
+  "src": "ai/ekip/revizyon.jpg",
+  "title": "Tezgâhta eşanjör, pompa ve hidrolik blok gibi kombi parçalarını temizleyip yenileyen teknisyen",
   "where": "Kombi Revizyonu",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
   "targets": [
    "hizmet:kombi-revizyonu",
    "blog:kombide-en-sik-degisen-parcalar"
   ]
  },
  {
-  "name": "ai-kombi-anakart-tamiri",
-  "src": "ai/anakart-tamiri/kombi-anakart-tamiri.webp",
-  "title": "Kombi elektronik kartını ölçü aleti ve havyayla inceleyen teknisyen",
+  "name": "ai-ekip-anakart",
+  "src": "ai/ekip/anakart.jpg",
+  "title": "Büyüteçli lamba altında kombi elektronik kartında lehim yapan teknisyen",
   "where": "Kombi Anakart Tamiri",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
   "targets": [
    "hizmet:kombi-anakart-tamiri"
   ]
+ },
+ {
+  "name": "ai-ekip-basinc",
+  "src": "ai/ekip/basinc.jpg",
+  "title": "Kombinin tesisat bağlantılarına basınç test cihazı bağlayıp ölçüm yapan teknisyen",
+  "where": "Ana sayfa: su akıtıyor / basınç düşüyor kartı",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "targets": []
+ },
+ {
+  "name": "ai-ekip-tesisat",
+  "src": "ai/ekip/tesisat.jpg",
+  "title": "Kombi altındaki tesisattan leğene boşaltılan çamurlu suyu kontrol eden teknisyen",
+  "where": "Petek ve tesisat yazıları",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "targets": [
+   "blog:petek-temizligi-ne-zaman-yapilmali",
+   "blog:petek-temizligi-oncesi-ve-sonrasi"
+  ]
+ },
+ {
+  "name": "ai-ekip-teknisyen",
+  "src": "ai/ekip/teknisyen.jpg",
+  "title": "Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen",
+  "where": "Blog: arızayı servise anlatma",
+  "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
+  "widths": [
+   480,
+   739
+  ],
+  "targets": [
+   "blog:kombi-arizasini-servise-nasil-anlatirsiniz"
+  ],
+  "box": [
+   455,
+   40,
+   1194,
+   533
+  ]
+ },
+ {
+  "name": "ai-ankara-kombi-servisi",
+  "src": "ai/hero/ankara-kombi-servisi.webp",
+  "title": "Mutfaktaki kombinin kontrol panelini ayarlayan teknisyen",
+  "where": "Blog kategori görseli ve yedek",
+  "targets": []
+ },
+ {
+  "name": "ai-kombi-tamiri",
+  "src": "ai/kombi-tamiri/kombi-tamiri.webp",
+  "title": "Kapağı açık kombinin iç aksamında tornavidayla onarım yapan teknisyen",
+  "where": "Blog kategori görseli ve yedek",
+  "targets": []
+ },
+ {
+  "name": "ai-kombi-bakimi",
+  "src": "ai/kombi-bakimi/kombi-bakimi.webp",
+  "title": "Kapağı açık kombinin brülör bölümünü fırçayla temizleyen teknisyen",
+  "where": "Blog kategori görseli ve yedek",
+  "targets": []
+ },
+ {
+  "name": "ai-kombi-revizyonu",
+  "src": "ai/kombi-revizyonu/kombi-revizyonu.webp",
+  "title": "Açık kombinin önünde örtü üzerine dizilmiş pompa, eşanjör ve vana gibi yedek parçalar",
+  "where": "Blog kategori görseli ve yedek",
+  "targets": []
+ },
+ {
+  "name": "ai-kombi-anakart-tamiri",
+  "src": "ai/anakart-tamiri/kombi-anakart-tamiri.webp",
+  "title": "Kombi elektronik kartını ölçü aleti ve havyayla inceleyen teknisyen",
+  "where": "Blog kategori görseli ve yedek",
+  "targets": []
  },
  {
   "name": "ai-petek-temizleme-makinesi",
@@ -69,7 +188,6 @@
   "where": "Petek Temizliği",
   "targets": [
    "hizmet:petek-temizligi",
-   "blog:petek-temizligi-ne-zaman-yapilmali",
    "blog:petek-temizligi-yontemleri-karsilastirma"
   ]
  },
@@ -77,12 +195,8 @@
   "name": "ai-kombi-ariza-tespiti",
   "src": "ai/kombi-tamiri/kombi-ariza-tespiti.webp",
   "title": "Kombinin baca bağlantısında baca gazı analiz cihazıyla ölçüm yapan teknisyen",
-  "where": "Kombi Arıza Tespiti",
-  "targets": [
-   "hizmet:kombi-ariza-tespiti",
-   "blog:kombi-bakiminda-teknisyene-sorulacak-sorular",
-   "blog:kombi-hata-kodu-dogru-nasil-okunur"
-  ]
+  "where": "Blog kategori görseli ve yedek",
+  "targets": []
  },
  {
   "name": "ai-kombi-manometre",

@@ -426,6 +426,77 @@
    2560
   ]
  },
+ "ai-ekip-bakim": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-yanma": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-olcum": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-revizyon": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-anakart": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-basinc": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-tesisat": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-teknisyen": {
+  "w": 739,
+  "h": 493,
+  "widths": [
+   480,
+   739
+  ]
+ },
  "ai-ankara-kombi-servisi": {
   "w": 1376,
   "h": 768,

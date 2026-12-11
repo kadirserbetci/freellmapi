@@ -167,7 +167,7 @@ export function blogPost(p, all) {
   const credit = creditByImage[p.cover];
   const toc = [...p.headings, ...(p.faq.length ? [{ id: 'sss', text: 'Sık sorulan sorular' }] : []), { id: 'kaynakca', text: 'Kaynakça' }];
   const media = !p.cover ? html`<figure class="phero__fig phero__fig--art">${coverArt(p, { label: `${p.title} – yazı kapağı`, uid: 'h' })}</figure>` : html`<figure class="phero__fig">${img(p.cover, p.coverAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${
-    credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${p.cover}">${esc(credit.license)}</a></figcaption>` : ''}</figure>`;
+    credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${p.cover}">${esc(credit.license)}</a></figcaption>` : p.cover.startsWith('ai-') ? html`<figcaption class="credit">Temsilî görsel, yapay zekâ ile üretildi · <a href="/gorsel-kaynaklari/#${p.cover}">Görsel kaynakları</a></figcaption>` : ''}</figure>`;
   const body = html`${pageHero({
     crumbs,
     h1: esc(p.title),

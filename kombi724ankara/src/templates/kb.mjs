@@ -28,7 +28,7 @@ export const diagramSrc = (name) => `/images/sema/${name}.svg`;
 export const mediaFor = (a, { eager = false, sizes = '(min-width: 1000px) 460px, 92vw', sahne = true } = {}) => {
   if (a.image && imageManifest[a.image]) {
     return html`<figure class="kb-fig">${img(a.image, a.imageAlt || a.title, { loading: eager ? 'eager' : 'lazy', sizes })}${
-      a.credit ? html`<figcaption>${a.imageCaption ? esc(a.imageCaption) + ' · ' : ''}${a.credit}</figcaption>` : a.imageCaption ? html`<figcaption>${esc(a.imageCaption)}</figcaption>` : ''
+      a.credit ? html`<figcaption>${a.imageCaption ? esc(a.imageCaption) + ' · ' : ''}${a.credit}</figcaption>` : /^(ai|foto)-/.test(a.image) ? html`<figcaption>${a.imageCaption ? esc(a.imageCaption) + ' · ' : ''}Temsilî görsel, yapay zekâ ile üretildi</figcaption>` : a.imageCaption ? html`<figcaption>${esc(a.imageCaption)}</figcaption>` : ''
     }</figure>`;
   }
   const s = sahne && sahneByHedef[a.path];
@@ -44,7 +44,7 @@ const diagramFig = (a, { eager = false } = {}) => html`<figure class="kb-fig kb-
 const flowArt = (key) => html`<span class="codeflow__art" aria-hidden="true">${sahneImg(key, { alt: '', cls: 'codeflow__img' })}</span>`;
 
 const thumb = (a) => {
-  if (a.image && imageManifest[a.image]) return img(a.image, '', { sizes: '(min-width: 1000px) 300px, (min-width: 700px) 45vw, 92vw' });
+  if (a.image && imageManifest[a.image]) return img(a.image, '', { sizes: '(min-width: 1000px) 300px, (min-width: 700px) 45vw, 92vw' }) + (/^(ai|foto)-/.test(a.image) ? '<span class="post-card__not">Temsilî görsel</span>' : '');
   const s = sahneByHedef[a.path];
   if (s) return sahneImg(s.key, { alt: '', cls: 'kcard__sahne' });
   if (a.thumbDiagram || a.diagram) return html`<img class="kcard__diagram" src="${diagramSrc(a.thumbDiagram || a.diagram)}" alt="" width="300" height="300" loading="lazy" decoding="async">`;

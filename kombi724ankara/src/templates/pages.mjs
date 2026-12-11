@@ -24,7 +24,7 @@ import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   const cat = blogCategoryBySlug[p.category];
   return html`<li><article class="post-card">
-    <a class="post-card__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${p.cover ? img(p.cover, '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw', loading: eager ? 'eager' : 'lazy' }) : coverArt(p)}</a>
+    <a class="post-card__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${p.cover ? img(p.cover, '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw', loading: eager ? 'eager' : 'lazy' }) + (p.cover.startsWith('ai-') ? '<span class="post-card__not">Temsilî görsel</span>' : '') : coverArt(p)}</a>
     <div class="post-card__body">
       ${cat ? html`<p class="post-card__cat"><a href="/blog/kategori/${cat.slug}/">${esc(cat.name)}</a></p>` : ''}
       <h${headingLevel} class="post-card__title"><a href="/blog/${p.slug}/">${esc(p.title)}</a></h${headingLevel}>
@@ -60,12 +60,12 @@ export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'li
 
 // Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
 const ROUTES = [
-  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-kombi-tamiri'],
-  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'saha-revizyon'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ai-petek-temizleme-makinesi'],
-  ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ai-kombi-ariza-tespiti'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-kombi-manometre'],
-  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ai-kombi-uc-yollu-vana'],
+  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-ekip-yanma'],
+  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-ekip-bakim'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ai-ekip-tesisat'],
+  ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ai-ekip-olcum'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-ekip-basinc'],
+  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ai-ekip-revizyon'],
 ];
 
 // Ana sayfa hizmet kartları: "neler yapılır" (hizmet sayfalarındaki adımların özeti)
@@ -162,7 +162,7 @@ export function homePage(posts = []) {
       <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
       <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
     </a></li>`)}</ul>
-    <p class="credit routes__not">Bakım kartındaki fotoğraf sahadan; diğer kart görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
+    <p class="credit routes__not">Kart görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
   </div>
 </section>
 
@@ -468,7 +468,7 @@ export function servicePage(s) {
   const waMsg = s.wa || waServiceMsg(s.name);
   const credit = creditByImage[s.image];
   const media = s.image
-    ? html`<figure class="phero__fig">${img(s.image, s.imageAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${s.image}">${esc(credit.license)}</a></figcaption>` : ''}</figure>`
+    ? html`<figure class="phero__fig">${img(s.image, s.imageAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${s.image}">${esc(credit.license)}</a></figcaption>` : s.image.startsWith('ai-') ? html`<figcaption class="credit">Temsilî görsel, yapay zekâ ile üretildi · <a href="/gorsel-kaynaklari/#${s.image}">Görsel kaynakları</a></figcaption>` : ''}</figure>`
     : html`<div class="illus-tile illus-tile--hero">${illustrations[s.illus]()}</div>`;
   const toc = s.sections.map((sec, i) => ({ id: `b${i + 1}`, text: sec.h2 }));
   const related = s.related.map((r) => serviceBySlug[r]);

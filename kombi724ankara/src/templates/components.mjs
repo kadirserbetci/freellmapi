@@ -274,7 +274,7 @@ export const sahneFig = (key, { cap, cls = '', loading = 'lazy', priority = fals
 export const featureCard = (s, { headingLevel = 3, does } = {}) => html`<article class="feature${does ? ' feature--does' : ''}">
   <a class="feature__media" href="/hizmetler/${s.slug}/" tabindex="-1" aria-hidden="true">${img(s.image, s.imageAlt, {
     sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw',
-  })}</a>
+  })}${s.image.startsWith('ai-') ? '<span class="post-card__not">Temsilî görsel</span>' : ''}</a>
   <div class="feature__body">
     <h${headingLevel} class="feature__title"><a href="/hizmetler/${s.slug}/">${s.name}</a></h${headingLevel}>
     <p>${s.short}</p>
