@@ -370,7 +370,7 @@ ${section({
     </div>
     ${kbSearchBox({ id: 'ana-kod-ara', scope: 'kod', placeholder: 'Kodu yazın (ör. F28, E01)' })}
     ${kombiEkrani()}
-    <ul class="codefind__brands">${codeBrandLinks.map(([href, name]) => html`<li><a href="${href}">${name}</a></li>`)}<li><a class="codefind__all" href="/kombi-hata-kodlari/">Tüm hata kodları${icon('chev-r', 'ico ico--sm')}</a></li></ul>
+    <ul class="codefind__brands">${codeBrandLinks.map(([href, name]) => html`<li><a href="${href}">${name}</a></li>`)}<li><a href="/sofben-hata-kodlari/">Şofben kodları</a></li><li><a class="codefind__all" href="/kombi-hata-kodlari/">Tüm hata kodları${icon('chev-r', 'ico ico--sm')}</a></li></ul>
   </div>
 </section>
 
@@ -540,6 +540,21 @@ function bakimHatirlatici() {
   </section>`;
 }
 
+
+// İç sayfalarda çalışma ilkeleri bandı (doğrulanabilir ilkeler; vaat değil, işleyiş)
+const ilkeBandi = (loc) => html`<section class="ilkeband" aria-labelledby="ilke-${loc}">
+  <div class="wrap">
+    <div class="ilkeband__bas"><h2 id="ilke-${loc}">Kombinize nasıl yaklaşıyoruz?</h2><p>Her serviste aynı dört kural geçerli. Ne yapılacağını ve ücretini işlemden önce bilirsiniz.</p></div>
+    <ol class="ilkeband__l">
+      <li><span class="ilkeband__ico">${icon('gauge', 'ico ico--lg')}</span><h3>Önce teşhis</h3><p>Kombi çalıştırılarak kontrol edilir; neden bulunmadan parça değişmez.</p></li>
+      <li><span class="ilkeband__ico">${icon('shield', 'ico ico--lg')}</span><h3>Ücret önceden</h3><p>İşlem ve ücret işlemden önce söylenir; onay vermezseniz işlem yapılmaz.</p></li>
+      <li><span class="ilkeband__ico">${icon('check', 'ico ico--lg')}</span><h3>Test ederek teslim</h3><p>Isıtma ve sıcak su çalıştırılır; basınç ve bağlantılar kontrol edilir.</p></li>
+      <li><span class="ilkeband__ico">${icon('clock', 'ico ico--lg')}</span><h3>7/24 talep</h3><p>Gece ya da gündüz WhatsApp’tan arayın, yazın veya servis kaydı açın.</p></li>
+    </ol>
+    <div class="ilkeband__cta">${ikili({ loc: `ilke-${loc}` })}</div>
+  </div>
+</section>`;
+
 export function servicePage(s) {
   const path = `/hizmetler/${s.slug}/`;
   const crumbs = [HOME, { name: 'Kombi Servisi', path: '/hizmetler/' }, { name: s.name, path }];
@@ -586,6 +601,7 @@ ${section({
     (r) => html`<li><a class="service-row" href="/hizmetler/${r.slug}/"><span class="service-row__icon">${icon(r.icon, 'ico ico--lg')}</span><span><strong>${r.name}</strong><span>${r.short}</span></span>${icon('chev-r', 'ico')}</a></li>`
   )}</ul>`,
 })}
+${ilkeBandi('hizmet')}
 ${section({
   cls: 'section--alt',
   title: `${s.name}: hizmet verdiğimiz markalar`,
@@ -692,6 +708,7 @@ export function districtPage(d) {
   </article>
   <div class="content-grid__side">${sideCard({ waMsg, formHref, loc: 'ilce-yan' })}</div>
 </div>
+${ilkeBandi('ilce')}
 ${section({
   cls: 'section--alt',
   title: `${d.locative} hizmet verdiğimiz markalar`,

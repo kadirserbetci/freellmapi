@@ -117,6 +117,7 @@ const KB_MENU = [
   ['/kombi-teknik-bilgi-merkezi/kombi-parcalari/', 'Kombi parçaları', 'wrench'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/', 'Kombi arızaları', 'alert'],
   ['/kombi-hata-kodlari/', 'Kombi hata kodları', 'code'],
+  ['/sofben-hata-kodlari/', 'Şofben hata kodları', 'code'],
   ['/kombi-teknik-bilgi-merkezi/kombi-bakimi/', 'Kombi bakımı', 'check'],
   ['/kombi-teknik-bilgi-merkezi/kombi-kullanimi/', 'Kombi kullanımı', 'gauge'],
   ['/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/', 'Petek ve tesisat', 'radiator'],

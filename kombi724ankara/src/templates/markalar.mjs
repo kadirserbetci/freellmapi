@@ -79,7 +79,7 @@ export const brandLogoMarquee = () => html`<section class="markabant" aria-label
 </section>`;
 
 /** Kompakt marka satırı (hizmet ve ilçe sayfaları): her çip marka servis sayfasına gider */
-export const brandLogoRow = () => html`${brandChips()}
+export const brandLogoRow = () => html`${brandLogoWall()}
 <p class="logorow__note">Listede olmayan markalar dahil tüm marka kombilere hizmet veriyoruz. <a class="link-strong" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a></p>`;
 
 /** Hata kodu ve rehber sayfaları için marka kartı: marka servis sayfasına bağlanır */
