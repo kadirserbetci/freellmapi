@@ -229,6 +229,25 @@ export const ONCEKI_SERILER = {
   alarko: ['Serena', 'Atak', 'Minea'],
 };
 
+// Kombi model ve arıza kodu kataloğu ön araştırmasından (2026-12-11) eklenen seriler: üreticilerin Türkiye
+// sayfaları ve servis model dizinlerinde geçen duvar tipi gazlı kombi aileleri. Güç seçeneği yazılmaz. Kazan,
+// elektrikli kombi, şofben ve ürün türü doğrulanmamış adlar (ör. Vaillant ecoCOMPACT, Buderus GB162/GB272,
+// E.C.A. Arceus yeni varyantları, Alarko Aldens/ATAG, Airfel Heatpro) listeye alınmadı.
+export const KATALOG_SERILERI = {
+  vaillant: ['turboMAX'],
+  demirdokum: ['Isofast', 'Isomix', 'Nanomix', 'Nitromix Ioni', 'Sargon', 'Sargon Premix', 'Solaris', 'Tayros', 'Themafast', 'Ventomix Condense', 'Volto'],
+  baymak: ['Eco Classic', 'Eco Nova', 'Eco 4', 'Luna 3 Avant', 'Luna 5 Avant', 'Nuvola 3 Comfort', 'Nuvola', 'Attivo', 'Energy', 'Falke Condense', 'Falke FX', 'Falke Master', 'İdee', 'Star', 'Star Bridge', 'Digitech', 'Quasar'],
+  bosch: ['Cerastar', 'Class 2000 W', 'Class 6000 W', 'Classic', 'Classic Plus', 'Classic Silver', 'Comfort', 'Comfort Condense', 'Comfort Exclusive', 'Condens 2300i W', 'Condens 2500 W', 'Euromaxx', 'Eurosmile', 'Eurostar'],
+  buderus: ['Logamax plus GB012', 'Logamax plus GB022i', 'Logamax plus GB042', 'Logamax plus GB122i', 'Logamax plus GB172', 'Logamax plus GB182i', 'Logamax U012', 'Logamax U022'],
+  eca: ['Confeo Premix Premium', 'Citius Plus', 'Confeo Dijital', 'Fortius Plus', 'Proteus Plus', 'Proteus Plus Blue', 'Calora Digital', 'Europlus', 'Gelios', 'Gelios Plus', 'Plustech', 'Kronos'],
+  viessmann: ['Vitodens 111-W', 'Vitodens 222-W', 'Vitopend 050-W', 'Vitopend 111-W'],
+  ariston: ['Cares Premium', 'Clas', 'Clas HE', 'Egis', 'Egis Premium', 'Genus Premium', 'Microcombi', 'Microgenus', 'Microgenus Plus', 'UNO'],
+  protherm: ['Leon'],
+  ferroli: ['Domitech', 'Ferella'],
+  airfel: ['Digifel Condense', 'Digifel Semi Condense', 'Ecofel', 'Family', 'Maestro Comfort', 'Maestro Optimum', 'Maestro Smart', 'Maestro Power', 'Minimax'],
+  alarko: ['Harmony', 'Seradens', 'Seradens Super', 'Seradens Super Plus', 'Seradens Premix', 'Super Comfort', 'Super Fit', 'Trendy'],
+};
+
 // Listede güç seçeneği yazılmaz: adın içindeki güç/tip eki çıkarılır (ör. "Luna Avant 24 FX" → "Luna Avant").
 const LISTE_ADI = { 'Luna Avant 24 FX': 'Luna Avant', 'BlueHelix Prima 24 C': 'Bluehelix Prima', 'Duotec 42 DHW': 'Duotec DHW' };
 
@@ -241,6 +260,6 @@ export const markaModelListesi = (marka) => {
     if (!gorulen.has(k)) { gorulen.add(k); out.push({ ad, eski }); }
   };
   for (const m of modeller.filter((x) => x.marka === marka)) ekle(LISTE_ADI[m.ad] || m.ad, m.durum === 'eski');
-  for (const ad of ONCEKI_SERILER[marka] || []) ekle(ad, true);
+  for (const ad of [...(ONCEKI_SERILER[marka] || []), ...(KATALOG_SERILERI[marka] || [])]) ekle(ad, true);
   return out;
 };

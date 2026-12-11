@@ -246,11 +246,16 @@ export const brands = [
     name: 'Alarko',
     verified: true,
     intro:
-      'Alarko Smart Fit serisi yoğuşmalı kombiler arızaları ekranda “E” ile başlayan iki haneli kodlarla gösterir (örneğin E01, E04). Aşağıdaki tablo Alarko Carrier’ın yayımladığı Smart Fit 25/30/35 montaj ve kullanma kılavuzundaki “Arıza teşhis – hata kodları” bölümünden derlenmiştir; başka Alarko modellerinde kodların anlamı farklı olabilir.',
+      'Alarko yoğuşmalı kombiler arızaları ekranda “E” ile başlayan iki haneli kodlarla gösterir (örneğin E01, E04). Aşağıdaki tablo Alarko Carrier’ın yayımladığı Smart Fit 25/30/35 ve Seradens Super Plus SSP 20/24/28/36 kılavuzlarındaki arıza kodları bölümlerinden derlenmiştir; başka Alarko modellerinde kodların anlamı farklı olabilir.',
     sources: [
       { title: 'Alarko Carrier, Smart Fit 25/30/35 gazlı kombi montaj ve kullanma kılavuzu (Kod A.1.6.1en, revizyon 05/01/2024), Bölüm 2.8 “Diagnosis-Error Codes”', url: 'https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/kullanim-kilavuzu/en-kullanim-kilavuzu/SmartFit-Kombi-KK-2024-en.pdf', models: 'Smart Fit 25, 30 ve 35' },
+      { title: 'Alarko Carrier, Seradens Super Plus SSP 20/24/28/36 kullanım ve montaj kılavuzu (Kod A.1.4.10, revizyon 09/02/2026), arıza kodları bölümü', url: 'https://www.alarko-carrier.com.tr/Data/Files/Dokumanlar/kullanim-kilavuzu/alarko-kombi-ssp-kk-2026-tr.pdf', models: 'Seradens Super Plus SSP 20, 24, 28 ve 36' },
     ],
-    codes: [
+    groups: [
+      {
+        title: 'Smart Fit',
+        yeni: true,
+        codes: [
       { code: 'E01', meaning: 'Alev yok veya hatalı alev algılandı', causes: 'Brülörde iyonizasyon akımı yok; uzun süre gaz gelmemiş tesisat, kapalı gaz vanası veya sayaç', user: 'Gaz sayacını ve kombinin gaz vanasını kontrol edin. Kombiyi kontrol panelindeki düğmeyle kapatıp açın; kod tekrar ederse bir kez daha deneyin. Sürerse servis çağırın.', part: 'iyonizasyon-elektrodu' },
       { code: 'E02', meaning: 'Limit termostat hatası', causes: 'Aşırı ısınma emniyeti devreye girdi', user: SERVICE, part: 'limit-termostat' },
       { code: 'E03', meaning: 'Baca emniyet (baca sigortası) arızası', causes: 'Atık gaz tahliyesi veya baca emniyet düzeneği', user: SERVICE, part: 'baca-sistemi' },
@@ -262,6 +267,21 @@ export const brands = [
       { code: 'E31', meaning: 'Uzaktan kumanda arızası', causes: 'Oda kumandasının pili veya kablosu', user: 'Uzaktan kumandanın pilini ve kablosunu kontrol edin; sürerse servis çağırın.', part: 'elektronik-ana-kart' },
       { code: 'E98', meaning: 'Şebeke beslemesi arızası', causes: 'Elektrik beslemesi', user: SERVICE, part: 'elektronik-ana-kart' },
       { code: 'E99', meaning: 'Emniyet arızası', causes: 'Cihazın emniyet devresi', user: SERVICE, part: 'elektronik-ana-kart' },
+        ],
+      },
+      {
+        title: 'Seradens Super Plus',
+        yeni: true,
+        codes: [
+          { code: 'E32', meaning: 'Ana kart iletişim arızası', causes: 'Ana kart ile bağlı birimler arasında iletişim kurulamıyor', user: SERVICE, part: 'elektronik-ana-kart' },
+          { code: 'E35', meaning: 'Alev algılama hatası', causes: 'Alev algılama devresinde sorun', user: SERVICE, part: 'alev-algilama-sistemi' },
+          { code: 'E41', meaning: 'Eşanjör sensörü arızası', causes: 'Eşanjör sensörü veya bağlantısı', user: SERVICE, part: 'ana-esanjor' },
+          { code: 'E44', meaning: 'Eşanjör sensörü arızası', causes: 'Eşanjör sensörü veya bağlantısı', user: SERVICE, part: 'ana-esanjor' },
+          { code: 'E46', meaning: 'Basınç sensörü arızası', causes: 'Su basınç sensörü veya bağlantısı', user: SERVICE, part: 'su-basinc-sensoru' },
+          { code: 'E47', meaning: 'Yüksek tesisat suyu basıncı', causes: 'Tesisat aşırı doldurulmuş veya ısınınca basınç yükseliyor', user: SERVICE, part: 'emniyet-ventili' },
+          { code: 'E62', meaning: 'Ekran kartı iletişim arızası', causes: 'Ekran kartı ile ana kart arasında iletişim yok', user: SERVICE, part: 'elektronik-ana-kart' },
+        ],
+      },
     ],
   },
   {
@@ -269,9 +289,10 @@ export const brands = [
     name: 'Protherm',
     verified: true,
     intro:
-      'Protherm Lynx Condens yoğuşmalı kombiler arızaları ekranda “F.” ile başlayan kodlarla gösterir (örneğin F.28). Aşağıdaki tablo Protherm Türkiye’nin yayımladığı Lynx Condens 24 kW ve 28 kW montaj ve bakım kılavuzundaki “Arıza kodları – Genel bakış” ekinden derlenmiştir. Kılavuz yetkili servis personeli içindir; başka Protherm modellerinde kodların anlamı farklı olabilir.',
+      'Protherm Lynx Condens yoğuşmalı kombiler arızaları ekranda “F.” ile başlayan kodlarla gösterir (örneğin F.28). Aşağıdaki tablo Protherm Türkiye’nin yayımladığı Lynx Condens 24 kW ve 28 kW montaj ve bakım kılavuzundaki “Arıza kodları – Genel bakış” ekinden derlenmiştir; Puma Condens 18/24 kullanma kılavuzu da F.22 ve F.28 kodlarını aynı anlamla verir. Kılavuz yetkili servis personeli içindir; başka Protherm modellerinde kodların anlamı farklı olabilir.',
     sources: [
       { title: 'Protherm, Lynx Condens 24 kW, 28 kW montaj ve bakım kılavuzu (0020277895_05), Ek D “Arıza kodları – Genel bakış”', url: 'https://www.protherm.com.tr/_temp/9f5d42a3-1164-4218-9071-c17074493302.pdf', models: 'Lynx Condens 24 kW ve 28 kW' },
+      { title: 'Protherm, Puma Condens 18/24 MKV-AS/1 kullanma kılavuzu, Ek A (F.22 ve F.28)', url: 'https://www.protherm.com.tr/_temp/protherm-puma-condens-kullanma-kilavuzu-18-24.pdf', models: 'Puma Condens 18/24 (yalnızca F.22 ve F.28)' },
     ],
     codes: [
       { code: 'F.00', meaning: 'Gidiş suyu sıcaklık sensörü arızası (bağlantı kopuk)', causes: 'NTC soketi gevşek veya takılı değil, kablo demetinde kopukluk, sensör arızalı', user: SERVICE, part: 'ntc-sensoru' },
@@ -390,11 +411,16 @@ export const brands = [
     name: 'E.C.A.',
     verified: true,
     intro:
-      'E.C.A. Confeo Premix yoğuşmalı kombiler arızaları “E” (kalıcı arıza, reset gerektirir) ve “F” (geçici arıza) ile başlayan kodlarla gösterir. Aşağıdaki tablo E.C.A.’nın yayımladığı Confeo Premix P 14–35 kW Türkçe kullanım kılavuzundaki hata kodları bölümünden derlenmiştir; başka E.C.A. modellerinde kodların anlamı farklı olabilir.',
+      'E.C.A. yoğuşmalı kombiler arızaları “E” (kalıcı arıza, reset gerektirir) ve “F” (geçici arıza) ile başlayan kodlarla gösterir. Aşağıdaki tablo E.C.A.’nın yayımladığı Confeo Premix P 14–35 kW ve Proteus Premix 14–45 kW Türkçe kılavuzlarındaki hata kodları bölümlerinden derlenmiştir. Aynı kod iki seride farklı anlama geliyorsa iki anlam birlikte verilir; başka E.C.A. modellerinde kodların anlamı farklı olabilir.',
     sources: [
       { title: 'E.C.A., Confeo Premix P 14/20/24/28/30/35 HM/HCH/HST yoğuşmalı kombi kullanım kılavuzu, “Hata kodları” bölümü', url: 'https://eca.com.tr/uploads/documents//bac/0bb94501-0b67-4fc8-bda7-b43e754ca37c.pdf', models: 'Confeo Premix P 14–35 kW' },
+      { title: 'E.C.A., Proteus Premix PPR 14/20/24/28/30/35/42/45 HM/HCH/HST kullanma ve montaj kılavuzu, Bölüm 12 “Hata kodları ve tanımları”', url: 'https://eca.com.tr/uploads/documents/aff/a1a45d25-44e3-4ca3-8001-786e45e7a0d3.pdf', models: 'Proteus Premix 14–45 kW' },
     ],
-    codes: [
+    groups: [
+      {
+        title: 'Confeo Premix P 14–35 kW',
+        yeni: true,
+        codes: [
       { code: 'E01', meaning: 'Ateşleme hatası', causes: 'Kombiye gaz gelmiyor', user: SAFE_GAS, part: 'atesleme-elektrodu' },
       { code: 'E02', meaning: 'Yanlış alev sinyali', causes: 'Gaz valfi kapalıyken brülörde alev algılandı', user: SAFE_RESET, part: 'alev-algilama-sistemi' },
       { code: 'E03', meaning: 'Aşırı sıcaklık uyarısı', causes: 'Gidiş veya dönüş sıcaklığı 90 °C’yi aştı', user: 'Tesisat vanalarından en az birinin açık olduğunu kontrol edin, bir kez reset yapın; tekrar ederse servis çağırın.', part: 'limit-termostat' },
@@ -431,6 +457,54 @@ export const brands = [
       { code: 'F53', meaning: 'Baca gazı sıcaklık sensörü hatası', causes: 'Sensörde kısa veya açık devre', user: SERVICE, part: 'baca-sistemi' },
       { code: 'F81', meaning: 'Sıcaklık sensörü sapma testi beklemesi', causes: 'Sıcaklık sensörleri arızalı olabilir', user: SERVICE, part: 'ntc-sensoru' },
       { code: 'F201', meaning: 'Anakart ile arayüz kartı iletişim hatası', causes: 'Kartlarda veya kablo bağlantısında sorun', user: SERVICE, part: 'elektronik-ana-kart' },
+        ],
+      },
+      {
+        title: 'Proteus Premix 14–45 kW',
+        yeni: true,
+        codes: [
+          { code: 'E01', meaning: 'Ateşleme hatası', causes: 'Kombiye gaz gelmiyor', user: SERVICE, part: 'atesleme-elektrodu' },
+          { code: 'E02', meaning: 'Yanlış alev sinyali', causes: 'Gaz valfi kapalıyken brülörde alev algılandı', user: SERVICE, part: 'alev-algilama-sistemi' },
+          { code: 'E03', meaning: 'Aşırı sıcaklık uyarısı', causes: 'Gidiş veya dönüş sıcaklığı 90 °C’yi aştı', user: SERVICE, part: 'limit-termostat' },
+          { code: 'E05', meaning: 'Fan geri bildirimi alınamıyor', causes: 'Fandan 1 dakikadan uzun süre geri bildirim gelmedi; fan veya fan kablosu', user: SERVICE, part: 'fan-motoru' },
+          { code: 'E06', meaning: 'Fan sinyal hatası', causes: 'Fanın ölçülen hızı 60 saniye boyunca belirlenen aralığın dışında kaldı', user: SERVICE, part: 'fan-motoru' },
+          { code: 'E07', meaning: 'Eşanjör yüksek sıcaklık hatası', causes: 'Baca gazı sıcaklığı yüksek', user: SERVICE, part: 'ana-esanjor' },
+          { code: 'E08', meaning: 'Alev devresi hatası', causes: 'Elektronik kart arızalı olabilir', user: SERVICE, part: 'elektronik-ana-kart' },
+          { code: 'E09', meaning: 'Gaz valfi geri bildirim vermiyor', causes: 'Gaz valfi arızalı olabilir', user: SERVICE, part: 'gaz-valfi' },
+          { code: 'E12', meaning: 'EEPROM kontrol hatası', causes: 'Elektronik kart arızalı olabilir', user: SERVICE, part: 'elektronik-ana-kart' },
+          { code: 'E15', meaning: 'Sıcaklık sensörleri ölçüm sapması', causes: 'Sıcaklık sensörleri arızalı olabilir', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'E16', meaning: 'Gidiş suyu sıcaklık sensörü hatası', causes: 'Gidiş sensöründe sıcaklık değişimi algılanmıyor', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'E17', meaning: 'Dönüş suyu sıcaklık sensörü hatası', causes: 'Dönüş sensöründe sıcaklık değişimi algılanmıyor', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'E18', meaning: 'Sıcaklık sensörü hatası', causes: 'Sensör üzerindeki sıcaklık değişimi çok fazla (30 °C)', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'E21', meaning: 'Analog-dijital çevirici (ADC) hatası', causes: 'Elektronik kart arızalı olabilir', user: SERVICE, part: 'elektronik-ana-kart' },
+          { code: 'E33', meaning: 'Dönüş suyu sıcaklık sensörü arızası', causes: 'Sensörde kısa devre veya açık devre', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'E35', meaning: 'Gidiş suyu sıcaklık sensörü arızası', causes: 'Sensörde kısa devre veya açık devre', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'E54', meaning: 'Sifon hatası', causes: 'Yoğuşma sifonunda sorun', user: SERVICE, part: 'yogusma-gideri' },
+          { code: 'E80', meaning: 'Gidiş-dönüş sensör kontrol hatası', causes: 'Dönüş sıcaklığı gidiş sıcaklığından yüksek', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'E82', meaning: 'Alev kaybı hatası (art arda 12’den fazla)', causes: 'Alev algılama sorunu', user: SERVICE, part: 'iyonizasyon-elektrodu' },
+          { code: 'E83', meaning: 'Ateşleme devresi hatası', causes: 'Alev algılama sorunu', user: SERVICE, part: 'atesleme-elektrodu' },
+          { code: 'F07', meaning: 'Aşırı baca gazı sıcaklığı', causes: 'Baca gazı sıcaklığı 95 °C’yi aştı', user: SERVICE, part: 'baca-sistemi' },
+          { code: 'F08', meaning: 'İyonizasyon bileşeni hatası', causes: 'İyonizasyon devresi bileşenlerinde sorun', user: SERVICE, part: 'iyonizasyon-elektrodu' },
+          { code: 'F13', meaning: 'Fazla resetleme', causes: 'Bir saat içinde 5’ten fazla reset', user: SERVICE, part: 'elektronik-ana-kart' },
+          { code: 'F22', meaning: 'Gaz valfi devresi hatası', causes: 'Elektronik kart arızalı olabilir', user: SERVICE, part: 'gaz-valfi' },
+          { code: 'F25', meaning: 'Elektronik kart arızası', causes: 'Elektronik kart yazılımı hatası', user: SERVICE, part: 'elektronik-ana-kart' },
+          { code: 'F34', meaning: 'Düşük besleme gerilimi', causes: 'Şebeke gerilimi 170 V’un altına düştü', user: SERVICE, part: 'elektronik-ana-kart' },
+          { code: 'F37', meaning: 'Düşük su basıncı', causes: 'Tesisat basıncı 0,4 bar’ın altına düştü', user: SERVICE, part: 'su-basinc-sensoru' },
+          { code: 'F39', meaning: 'Dış hava sensörü hatası', causes: 'Dış hava sensörü arızalı olabilir', user: SERVICE, part: 'sicaklik-sensorleri' },
+          { code: 'F40', meaning: 'Yüksek su basıncı', causes: 'Su basıncı 3 ± 0,3 bar’a ulaştı', user: SERVICE, part: 'emniyet-ventili' },
+          { code: 'F41', meaning: 'Otomatik doldurma hatası', causes: 'Otomatik doldurma sorunu', user: SERVICE, part: 'doldurma-muslugu' },
+          { code: 'F42', meaning: 'Otomatik su dolumu tamamlanmadı', causes: 'Doldurma beklenen sürede tamamlanamadı', user: SERVICE, part: 'doldurma-muslugu' },
+          { code: 'F43', meaning: 'Otomatik doldurma sonrası düşük basınç', causes: 'Doldurma kilitlenmesinde düşük basınç tekrarlıyor', user: SERVICE, part: 'doldurma-muslugu' },
+          { code: 'F47', meaning: 'Su basınç sensörü hatası', causes: 'Sensör takılı değil veya temassızlık', user: SERVICE, part: 'su-basinc-sensoru' },
+          { code: 'F50', meaning: 'Boyler sensörü hatası', causes: 'Boyler sensörü arızalı olabilir', user: SERVICE, part: 'sicaklik-sensorleri' },
+          { code: 'F51', meaning: 'PT1000 güneş enerjisi sensörü hatası', causes: 'PT1000 solar sensörü arızalı olabilir', user: SERVICE, part: 'sicaklik-sensorleri' },
+          { code: 'F52', meaning: 'Kullanım suyu sıcaklık sensörü hatası', causes: 'Sensör arızalı olabilir', user: SERVICE, part: 'sicaklik-sensorleri' },
+          { code: 'F53', meaning: 'Baca gazı sıcaklık sensörü hatası', causes: 'Sensörde kısa veya açık devre', user: SERVICE, part: 'baca-sistemi' },
+          { code: 'F58', meaning: 'Yüksek baca gazı sıcaklığında kilitlenme', causes: 'Bir ay içinde iki kez F07 hatası oluştu', user: SERVICE, part: 'baca-sistemi' },
+          { code: 'F64', meaning: 'Fan koruma hatası', causes: 'Fan ya da fan kablosu sorunu', user: SERVICE, part: 'fan-motoru' },
+          { code: 'F81', meaning: 'Sıcaklık sensörü sapma testi beklemesi', causes: 'Sıcaklık sensörleri arızalı olabilir', user: SERVICE, part: 'ntc-sensoru' },
+        ],
+      },
     ],
   },
   {
@@ -438,11 +512,16 @@ export const brands = [
     name: 'Airfel',
     verified: true,
     intro:
-      'Airfel Maestro Power yoğuşmalı kombiler arızaları tire ile ayrılmış iki parçalı kodlarla gösterir (örneğin 11-64, HJ-09). Aşağıdaki tablo Airfel’in yayımladığı Maestro Power Türkçe kullanım kılavuzundaki “Hata kodları ve muhtemel çözümleri” bölümünden derlenmiştir; başka Airfel modellerinde kodların anlamı farklı olabilir.',
+      'Airfel kombiler arıza kodlarını seriye göre farklı biçimlerde gösterir: Maestro Power tire ile ayrılmış iki parçalı kodlar (örneğin 11-64, HJ-09), Digifel Condense ise iki karakterli kodlar (örneğin LP, bC) kullanır. Aşağıdaki tablo Airfel’in yayımladığı bu iki serinin Türkçe kullanım kılavuzlarından derlenmiştir; başka Airfel modellerinde kodların anlamı farklı olabilir.',
     sources: [
       { title: 'Airfel, Maestro Power duvar tipi yoğuşmalı kazan kullanım kılavuzu (A2CPN023BATR, A2CPN026BATR, A2CPN030BATR, A2CPN036BATR), Bölüm 8 “Hata kodları ve muhtemel çözümleri”', url: 'https://airfel.com/uploads/files/Maestro-power-kullanim_k%C4%B1lavuzu.pdf', models: 'Maestro Power 23, 26, 30 ve 36 kW' },
+      { title: 'Airfel, Digifel Condense (A2CSC024BATR) duvar tipi yoğuşmalı kombi kullanım kılavuzu, Bölüm 6 “Arıza kodları çözüm teknikleri”', url: 'https://st-airfel.s3.amazonaws.com/Content/media/ProductImg/pdf/Digifel_Condense_kullanim_kilavuzu.pdf', models: 'Digifel Condense (A2CSC024BATR)' },
     ],
-    codes: [
+    groups: [
+      {
+        title: 'Maestro Power',
+        yeni: true,
+        codes: [
       { code: '10-64', meaning: 'Gaz valfi devresi hatası', causes: 'Gaz valfi veya devresi', user: SAFE_RESET, part: 'gaz-valfi' },
       { code: '11-64', meaning: 'Alev oluşmadı', causes: 'Gaz vanası kapalı veya gaz yok; üç başarısız ateşleme denemesi', user: SAFE_GAS, part: 'atesleme-elektrodu' },
       { code: '11-67', meaning: 'Alev kaybı', causes: 'Geçici hata; kombi tekrar devreye girer', user: 'Kombinin tekrar devreye girmesini bekleyin; tekrar ederse servis çağırın.', part: 'iyonizasyon-elektrodu' },
@@ -466,6 +545,36 @@ export const brands = [
       { code: 'JJ-64', meaning: 'Baca gazı sıcaklık sensörü hatası', causes: 'Sensör veya kablosu', user: SAFE_RESET, part: 'baca-sistemi' },
       { code: 'U4-67', meaning: 'Reset denetimi', causes: 'Çok sayıda reset', user: 'Kombinin elektriğini kesip yeniden açın; tekrar ederse servis çağırın.', part: 'elektronik-ana-kart' },
       { code: 'U5-01', meaning: 'Oda termostatı bağlantı hatası', causes: 'Termostat bağlantısı 3 dakikadan uzun süre kesik', user: 'Termostat bağlantısını kontrol edin; kombiyi kapatıp açın. Sürerse servis çağırın.', part: 'elektronik-ana-kart' },
+        ],
+      },
+      {
+        title: 'Digifel Condense',
+        yeni: true,
+        codes: [
+          { code: 'LP', meaning: 'Su basıncı düşük', causes: 'Tesisat basıncı 0,4 bar’ın altına düştü; tesisatta kaçak olabilir', user: SERVICE, part: 'su-basinc-sensoru' },
+          { code: 'HL', meaning: 'Limit termostat devrede', causes: 'Isıtma gidiş suyu sıcaklığı 90 °C’yi aştı; devam için reset gerekir', user: SERVICE, part: 'limit-termostat' },
+          { code: 'AF', meaning: 'Presostat devrede değil', causes: 'Baca sisteminde veya presostatta sorun', user: SERVICE, part: 'hava-prosestati' },
+          { code: 'Hb', meaning: 'Kalorifer NTC sensörü hatası', causes: 'Isıtma suyu sensöründe kısa devre', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'db', meaning: 'Kullanım suyu NTC sensörü hatası', causes: 'Kullanım sıcak suyu sensöründe kısa devre', user: SERVICE, part: 'sicaklik-sensorleri' },
+          { code: 'bC', meaning: 'Ateşleme veya brülör kontrol hatası', causes: 'Doğal gazda art arda üç, LPG’de bir başarısız ateşleme; devam için reset gerekir', user: SERVICE, part: 'atesleme-elektrodu' },
+          { code: 'AS', meaning: 'Presostat kontağı kapalı kalma (kararsızlık) hatası', causes: 'Fan çalışmadığı hâlde presostat kontağı 15 saniye kapalı kaldı', user: SERVICE, part: 'hava-prosestati' },
+          { code: 'Fr', meaning: 'Donma koruması', causes: 'Isıtma gidiş suyu sıcaklığı 1 °C’nin altına düştü', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'HP', meaning: 'Yüksek su basıncı', causes: 'Tesisat basıncı 2,8 bar’ı aştı', user: SERVICE, part: 'emniyet-ventili' },
+          { code: 'Ht', meaning: 'Kalorifer gidiş NTC aşırı ısınma', causes: 'Isıtma gidiş suyu sıcaklığı 88 °C’yi aştı', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'FL', meaning: 'Baca gazı NTC aşırı ısınma', causes: 'Baca gazı sıcaklığı 100 °C’yi aştı; devam için reset gerekir', user: SERVICE, part: 'baca-sistemi' },
+          { code: 'CL', meaning: 'Reküperatör yoğuşma suyu hatası', causes: 'Yoğuşma suyu seviye sensörü su algıladı; sifon ve yoğuşma hortumu kontrol edilir', user: SERVICE, part: 'yogusma-gideri' },
+          { code: 'FE', meaning: 'Fan encoder sinyali hatası', causes: 'Fan modülasyon sinyali 5 saniye boyunca istenen aralığın dışında kaldı', user: SERVICE, part: 'fan-motoru' },
+          { code: 'rb', meaning: 'Kalorifer dönüş NTC sensörü hatası', causes: 'Isıtma dönüş suyu sensöründe kısa devre', user: SERVICE, part: 'ntc-sensoru' },
+          { code: 'Fb', meaning: 'Baca gazı NTC sensörü hatası', causes: 'Baca gazı sensöründe kısa devre', user: SERVICE, part: 'baca-sistemi' },
+          { code: 'b2', meaning: 'İyonizasyon bileşeni hatası', causes: 'Alev sinyali 15 saniye boyunca algılanmadı', user: SERVICE, part: 'iyonizasyon-elektrodu' },
+          { code: 'b4', meaning: 'Beklenmeyen iyonizasyon (sahte alev) hatası', causes: 'Brülör kapalıyken en az 20 saniye boyunca alev algılandı', user: SERVICE, part: 'alev-algilama-sistemi' },
+          { code: 'b3', meaning: 'Gaz valfi geri besleme hatası', causes: 'Gaz valfi tahrik ve geri besleme kontrol devresinde hata; reset gerekir', user: SERVICE, part: 'gaz-valfi' },
+          { code: 'b5', meaning: 'Gaz valfi geri besleme hatası 2', causes: 'Gaz valfi tahrik ve geri besleme kontrol devresinde hata; reset gerekir', user: SERVICE, part: 'gaz-valfi' },
+          { code: 'b6', meaning: 'Beklenmeyen gaz valfi geri besleme hatası', causes: 'Gaz valfi tahrik ve geri besleme kontrol devresinde hata; reset gerekir', user: SERVICE, part: 'gaz-valfi' },
+          { code: 'LE', meaning: 'Düşük besleme gerilimi', causes: 'Şebeke gerilimi 170 V’un altına düştü', user: SERVICE, part: 'elektronik-ana-kart' },
+          { code: 'Fh', meaning: 'Yüksek baca gazı sıcaklığı uyarısı', causes: 'Baca gazı sıcaklığı 95 °C’yi aştı; 85 °C’nin altına inince kombi çalışmaya devam eder', user: SERVICE, part: 'baca-sistemi' },
+        ],
+      },
     ],
   },
   {
@@ -528,7 +637,7 @@ for (const b of brands) {
     if (SERVIS_DIL.test(c.user) && !SERVIS_DIL.test(m.user)) m.user = c.user;
     if (!m.part && c.part) m.part = c.part;
   }
-  b.eskiGruplar = b.groups;
+  b.eskiGruplar = b.groups.filter((g) => !g.yeni);
   b.codes = [...birlesik.values()]
     .map(({ anlamlar, nedenler, ...c }) => ({ ...c, meaning: anlamlar.join(' / '), causes: nedenler.join('; '), ...(anlamlar.length > 1 ? { anlamlar } : {}) }))
     .sort((x, y) => x.code.localeCompare(y.code, 'tr', { numeric: true }));
