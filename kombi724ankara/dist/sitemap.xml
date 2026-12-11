@@ -5677,12 +5677,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/demirdokum/model/compact-sofben/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/calora/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -5768,12 +5762,6 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/scot/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/sofben/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -7196,6 +7184,129 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-hata-kodlari/viessmann/model/vitopend-111/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hata-kodlari.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/berussa/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/demirdokum/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/eca/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/demirdokum/compact/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/eca/genel/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/airfel/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/arcelik/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/ariston/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/baymak/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/berussa/12-bhs/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/berussa/h16/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/daxom/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/demirdokum/genel/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/dias/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/eca/22-hs-11/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/eca/hgw-11/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/ferroli/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/gold-therm/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sofben-hata-kodlari/termodinamik/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

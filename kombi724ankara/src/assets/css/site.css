@@ -3201,3 +3201,8 @@ a.mt-parca:hover { border-color: var(--navy); background: var(--mist); }
 .mapbox__izin { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; width: max-content; max-width: calc(100% - 24px); padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 22px rgba(11,37,69,.16); text-align: center; }
 .mapbox__izin small { font-size: .74rem; color: var(--muted, #4a5a6e); }
 .check__not { margin: 6px 0 0; font-size: .82rem; color: var(--muted, #4a5a6e); }
+
+.gx__temsili { position: absolute; right: 10px; bottom: 10px; z-index: 3; padding: 3px 8px; border-radius: 999px; background: rgba(11,37,69,.72); color: #fff; font-size: .68rem; font-weight: 600; letter-spacing: .01em; }
+
+.sofben-yonlendir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 22px 0 6px; padding: 14px 18px; border-radius: var(--radius-l, 16px); background: #fff4ee; border: 1px solid #f6d2c2; }
+.sofben-yonlendir p { margin: 0; }

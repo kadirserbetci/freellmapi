@@ -4,7 +4,8 @@
 # Kod, kısa anlam, ayrıntılı açıklama ve açıklamada adı geçen parçalar (olası nedenler) alınır.
 # İşletme sahibinin kararı (2026-12): rehberdeki açıklamalar ve fotoğraflar (logolu olanlar dahil) işletmeye aittir,
 # doğrulanmıştır ve yalnızca hata kodu sayfalarında kullanılır.
-# Site kuralları: şofben bölümü (site yalnızca kombi), sitede yer almayan markalar (Beko, Daikin, WarmHaus) ve
+# Şofben bölümü ayrı listeye (sofben) yazılır; sitede ayrı "Şofben hata kodları" bölümünde gösterilir (işletme sahibinin kararı).
+# Site kuralları: sitede yer almayan markalar (Beko, Daikin, WarmHaus) ve
 # kod tablosu olmayan modeller alınmaz. Fotoğraflar src/assets/kodfoto/ altına webp olarak yazılır (3. argüman: ham görsel klasörü).
 import json, re, sys
 
@@ -26,6 +27,8 @@ MARKA = {  # PDF başlığı → (slug, ad)
 DISLA = {'Beko', 'Vestel', 'Daikin', 'WarmHaus'}
 # Başka marka başlığı altında listelenen modeller, adındaki markaya taşınır
 ON_EK = [('DemirDöküm ', 'demirdokum'), ('Baymak Brötje ', 'baymak'), ('Beko ', None), ('Daikin ', None)]
+SOFBEN_MARKA = {'Berussa 12 BHS': ('berussa', 'Berussa'), 'Berussa H16': ('berussa', 'Berussa'), 'Daxom': ('daxom', 'Daxom'), 'Dias': ('dias', 'Dias'),
+  'Eca 22 HS 11': ('eca', 'E.C.A.'), 'Eca Hgw 11': ('eca', 'E.C.A.'), 'Gold Therm': ('gold-therm', 'Gold Therm'), 'Demirdöküm': ('demirdokum', 'DemirDöküm')}
 GENEL = {'KITURAMI', 'AS ROYAL', 'Etna ETNA', 'EMKO kombi'}
 
 PARCA = [  # (desen, KB parça slug'ı, gösterilecek ad)
@@ -70,9 +73,10 @@ def cumle(s):
 
 modeller = []; gorulen = set()
 for m in ham:
-    if m.get('bolum') != 'kombi': continue
+    sofben = m.get('bolum') == 'sofben'
+    if not sofben and m.get('bolum') != 'kombi': continue
     if m['marka'] in DISLA: continue
-    slug, ad = MARKA[m['marka']]
+    slug, ad = SOFBEN_MARKA.get(m['marka']) or MARKA[m['marka']] if sofben else MARKA[m['marka']]
     model = m['model'].strip()
     for on, hedef in ON_EK:
         if model.startswith(on) and slug != hedef:
@@ -86,10 +90,15 @@ for m in ham:
     for on in (ad, m['marka'], 'DemirDöküm', 'Baymak', 'ECA', 'EMKO', 'Etna'):
         if gorunen.lower().startswith(on.lower() + ' '): gorunen = gorunen[len(on) + 1:]; break
     if model in GENEL: gorunen = ad
-    anahtar = (slug, low(re.sub(r'[^\wçğıöşüÇĞİÖŞÜ]', '', gorunen)))
+    if sofben:
+        gorunen = re.sub(r'\s*Şofben$', '', model)
+        for on in (ad, 'Eca', 'Berussa', 'Demirdöküm', 'DemirDöküm', m['marka']):
+            if gorunen.lower().startswith(on.lower()): gorunen = gorunen[len(on):].strip(); break
+        gorunen = gorunen or ad
+    anahtar = ('sofben' if sofben else '', slug, low(re.sub(r'[^\wçğıöşüÇĞİÖŞÜ]', '', gorunen)))
     gorseller = [g['dosya'].replace('.jpg', '').replace('-', '_') + '.webp' for g in m.get('gorseller', [])]
     if anahtar in gorulen:
-        onceki = next(x for x in modeller if (x['markaSlug'], low(re.sub(r'[^\wçğıöşüÇĞİÖŞÜ]', '', x['model']))) == anahtar)
+        onceki = next(x for x in modeller if ('sofben' if x.get('sofben') else '', x['markaSlug'], low(re.sub(r'[^\wçğıöşüÇĞİÖŞÜ]', '', x['model']))) == anahtar)
         onceki['gorseller'] += [g for g in gorseller if g not in onceki['gorseller']]
         continue
     gorulen.add(anahtar)
@@ -113,7 +122,7 @@ for m in ham:
         if aciklama and aciklama[-1] not in '.!?:': aciklama += '.'
         if aciklama: aciklama = aciklama[:1].upper() + aciklama[1:]
         satirlar.append({'kod': kod, 'anlam': anlam, 'aciklama': aciklama, 'parca': parca[:5], 'tur': tur})
-    modeller.append({'markaSlug': slug, 'marka': ad, 'model': gorunen, 'sayfa': m['sayfa'], 'gorseller': gorseller, 'satirlar': satirlar})
+    modeller.append({'markaSlug': slug, 'marka': ad, 'model': gorunen, 'sayfa': m['sayfa'], 'gorseller': gorseller, 'satirlar': satirlar, **({'sofben': True} if sofben else {})})
 
 turler = {t: a for _, t, a in TUR}; turler['diger'] = 'Diğer'
 if len(sys.argv) > 3:  # fotoğraflar → webp (en geniş 960 px)

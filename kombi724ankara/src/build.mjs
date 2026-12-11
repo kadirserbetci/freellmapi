@@ -219,6 +219,10 @@ for (const m of KBT.modeller) {
   if (PREVIEW) codePages.push({ bundle: MODEL_BUNDLE(m.markaSlug), key: m.slug, g: `Model kod tabloları · ${m.marka}`, html: KBT.modelPage(m) });
   else add(m.path, KBT.modelPage(m), { priority: 0.5 });
 }
+// Şofben hata kodları: ayrı bölüm (önizlemede de ayrı dosya; az sayıda sayfa)
+add(KBT.SOFBEN_ROOT, KBT.sofbenHub(), { priority: 0.7, changefreq: 'monthly' });
+for (const b of KBT.sofbenMarkalari) if (b.modeller.length > 1) add(`${KBT.SOFBEN_ROOT}${b.slug}/`, KBT.sofbenMarkaPage(b), { priority: 0.5 });
+for (const m of KBT.sofbenModeller) add(m.path, KBT.modelPage(m), { priority: 0.5 });
 // Servis kaydı formu ve kod bulucu: marka → modeller ve markanın genel hata kodları
 write('servis-modelleri.json', JSON.stringify(servisModelVerisi()));
 write('arama-dizini.json', codeAlias(JSON.stringify(KBT.searchIndex(posts, services))));

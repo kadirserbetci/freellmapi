@@ -12,7 +12,8 @@ export const REHBER_TURLER = rehber.turler;
 for (const m of veri.modeller) if (m.markaSlug === 'baretta') { m.markaSlug = 'beretta'; m.marka = 'Beretta'; }
 export const MODEL_KAYNAK_NOTU = 'Kodlar ve açıklamalar, ekiplerimizin sahada kullandığı servis arşivinden derlenmiştir. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.';
 
-export const modelPath = (m) => `${CODES_ROOT}${m.markaSlug}/model/${m.slug}/`;
+export const SOFBEN_ROOT = '/sofben-hata-kodlari/';
+export const modelPath = (m) => (m.sofben ? (m.sofbenTek ? `${SOFBEN_ROOT}${m.markaSlug}/` : `${SOFBEN_ROOT}${m.markaSlug}/${m.slug}/`) : `${CODES_ROOT}${m.markaSlug}/model/${m.slug}/`);
 // PDF'te bazı kodlar hane hane ayrık yazılmış ("1 01" → "101")
 const kodDuzelt = (m) => (m.tur === 'kod' ? m.satirlar.map((r) => (r[0] === '§' ? r : [String(r[0]).replace(/^(\d) ([0-9A-Z]\d)$/, '$1$2'), ...r.slice(1)])) : m.satirlar);
 // PDF'te birden çok model aynı tabloyla verilmiş; her model ayrı sayfa alır ("toplu yapma").
@@ -44,7 +45,7 @@ for (const m of veri.modeller) {
     let s2 = slug, i = 2;
     while (kullanilan.has(`${m.markaSlug}/${s2}`)) s2 = `${slug}-${i++}`;
     kullanilan.add(`${m.markaSlug}/${s2}`);
-    const x = { ...m, model: ad, tip, slug: s2, grup, satirlar: kodDuzelt(m) };
+    const x = { ...m, model: ad, tip, slug: s2, grup, satirlar: kodDuzelt(m), ...(/şofben/i.test(ad) ? { sofben: true } : {}) };
     x.path = modelPath(x);
     grup.uyeler.push(x);
     _modeller.push(x);
@@ -56,14 +57,15 @@ const gorselListe = (r) => (r.gorseller || []).map((f, i) => ({ src: `/images/ko
 const ilkler = new Map(_modeller.map((m) => [`${m.markaSlug}/${normAd(m.model, m.marka)}`, m]));
 for (const r of rehber.modeller) {
   const k = `${r.markaSlug}/${normAd(r.model, r.marka)}`;
-  const var_ = ilkler.get(k);
+  const var_ = r.sofben ? null : ilkler.get(k);
   if (var_ && !var_.rehber) { var_.rehber = r.satirlar; var_.gorseller = gorselListe(r); continue; }
   let slug = trSlug(r.model) || 'genel';
   if (slug === 'kod') slug = 'kod-model';
   let s2 = slug, i = 2;
-  while (kullanilan.has(`${r.markaSlug}/${s2}`)) s2 = `${slug}-${i++}`;
-  kullanilan.add(`${r.markaSlug}/${s2}`);
-  const x = { markaSlug: r.markaSlug, marka: r.marka, model: r.model, slug: s2, tip: '', tur: 'aciklama', basliklar: [], satirlar: [], rehber: r.satirlar, gorseller: gorselListe(r) };
+  const on = r.sofben ? 'sofben:' : '';
+  while (kullanilan.has(`${on}${r.markaSlug}/${s2}`)) s2 = `${slug}-${i++}`;
+  kullanilan.add(`${on}${r.markaSlug}/${s2}`);
+  const x = { markaSlug: r.markaSlug, marka: r.marka, model: r.model, slug: s2, tip: '', tur: 'aciklama', basliklar: [], satirlar: [], rehber: r.satirlar, gorseller: gorselListe(r), ...(r.sofben ? { sofben: true } : {}) };
   x.grup = { kaynak: r.model, uyeler: [x] };
   x.path = modelPath(x);
   _modeller.push(x);
@@ -89,8 +91,10 @@ const GENEL = {
   bilgi: ['Bu kod bir arıza değildir; kombinin o anki çalışma durumunu bildirir.', 'Genellikle müdahale gerekmez; durum kendiliğinden sona erer. Kod uzun süre ekranda kalırsa servis kaydı açın.'],
   diger: ['Kodun anlamı yukarıda yazıldığı gibidir; kesin nedeni cihaz üzerinde ölçümle belirlenir.', 'Kombiyi bir kez resetleyin. Kod yeniden gelirse kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.'],
 };
+const TR_BUYUK = (c) => (c === 'i' ? 'İ' : c === 'ı' ? 'I' : c.toLocaleUpperCase('tr'));
+const metinDuzelt = (t) => String(t || '').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\s+([.,;:!?])/g, '$1').replace(/([.!?])\s+([a-zçğıöşü])/g, (x, n, c) => `${n} ${TR_BUYUK(c)}`).replace(/^([a-zçğıöşü])/, (c) => TR_BUYUK(c)).replace(/\s{2,}/g, ' ').trim();
 const aciklamaAyir = (r) => {
-  const cumleler = (r.aciklama || '').split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+  const cumleler = metinDuzelt(r.aciklama).split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
   const cozum = [], ne = [];
   for (const c of cumleler) (r.ek ? ne : COZUM_DESEN.test(c) ? cozum : ne).push(c);
   const bilgi = /arıza (durumu )?değil|normal çalışma|uyarı değil/i.test(`${r.anlam} ${ne.join(' ')}`);
@@ -121,9 +125,30 @@ for (const m of _modeller) {
   m.kodlar = liste;
   m.gorseller ||= [];
 }
-export const modeller = _modeller;
+// PDF1 şofben modelleri: adres şofben bölümüne taşınır
+for (const m of _modeller) if (m.sofben) { if (m.model === 'Şofben') m.model = m.marka; else m.model = m.model.replace(/\s*şofben$/i, '') || m.marka; m.path = modelPath(m); }
+export const sofbenModeller = _modeller.filter((m) => m.sofben);
+export const modeller = _modeller.filter((m) => !m.sofben);
 for (const m of modeller) if (m.slug === 'kod') throw new Error(`Model adresi önizleme paketiyle çakışıyor: ${m.path}`);
 
+const markalaraGore = (liste) => {
+  const sira = new Map();
+  for (const m of liste) {
+    if (!sira.has(m.markaSlug)) sira.set(m.markaSlug, { slug: m.markaSlug, name: m.marka, modeller: [] });
+    sira.get(m.markaSlug).modeller.push(m);
+  }
+  for (const b of sira.values()) b.modeller.sort((a, c) => a.model.localeCompare(c.model, 'tr', { numeric: true }));
+  return [...sira.values()].sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+};
+export const sofbenMarkalari = markalaraGore(sofbenModeller);
+// Tek modelli şofben markasında model sayfası marka adresinde açılır; çok modellide marka adı taşıyan model "genel" olur
+for (const b of sofbenMarkalari) for (const m of b.modeller) {
+  m.slug = m.slug.replace(/-sofben$/, '');
+  if (b.modeller.length === 1) m.sofbenTek = true;
+  else if (m.model === m.marka || m.slug === 'sofben') m.slug = 'genel';
+  m.path = modelPath(m);
+}
+export const sofbenMarkasi = Object.fromEntries(sofbenMarkalari.map((b) => [b.slug, b]));
 const sira = new Map();
 for (const m of modeller) {
   if (!sira.has(m.markaSlug)) sira.set(m.markaSlug, { slug: m.markaSlug, name: m.marka, modeller: [] });

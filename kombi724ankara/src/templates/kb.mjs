@@ -13,12 +13,13 @@ import { brands as codeBrands, BASINC_NOTU } from '../../content/hata-kodlari.mj
 import { diagramParts } from './diagram.mjs';
 import { brandLogo, brandSideCard, brandNameHtml, independentBox, independentNote } from './markalar.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
-import { modeller, modelMarkalari, modelMarkasi, MODEL_KAYNAK_NOTU, REHBER_TURLER } from '../content/model-tablolari.mjs';
+import { modeller, modelMarkalari, modelMarkasi, MODEL_KAYNAK_NOTU, REHBER_TURLER, sofbenModeller, sofbenMarkalari, sofbenMarkasi, SOFBEN_ROOT } from '../content/model-tablolari.mjs';
 import { districts } from '../content/districts.mjs';
 import { mahalleler } from '../content/mahalleler.mjs';
 
 const KB = { name: 'Teknik Bilgi Merkezi', path: KB_ROOT };
 const CODES = { name: 'Kombi Hata Kodları', path: CODES_ROOT };
+const SOFBEN = { name: 'Şofben Hata Kodları', path: SOFBEN_ROOT };
 const md = (s) => markdown(s || '').html;
 const list = (items, cls = 'dotlist') => (items?.length ? html`<ul class="${cls}">${items.map((t) => html`<li>${md(t).replace(/^<p>|<\/p>$/g, '')}</li>`)}</ul>` : '');
 const waMsgFor = (phrase) => `Merhaba, Kombi 7/24 Ankara. ${phrase} Servis talebi oluşturmak istiyorum.`;
@@ -397,6 +398,7 @@ ${independentBox()}
   <h2 class="kb-cat__group" id="model-markalari">Modellere göre arıza kodu tabloları</h2>
   <p class="muted">Kombinizin markasını, ardından modelini seçin; kodların anlamı, açıklaması ve kontrol edilen parçalar açılır.</p>
   ${tumModelMarkalari()}
+  <aside class="sofben-yonlendir"><p><strong>Şofbeniniz mi kod veriyor?</strong> Şofben arıza kodlarını ayrı bir bölümde topladık.</p><a class="btn btn--outline btn--sm" href="${SOFBEN_ROOT}">Şofben hata kodları${icon('chev-r', 'ico ico--sm')}</a></aside>
   ${codeBrands.some((b) => !b.verified) ? html`<h2 class="kb-cat__group">Kaynak doğrulaması devam eden markalar</h2>
   <p class="muted">Bu markalar için üreticinin yayımladığı Türkçe bir kod tablosuna ulaşılamadığından kod listesi yayımlamıyoruz. Sayfalarda kodun nasıl yorumlanacağını ve ne yapmanız gerektiğini anlattık.</p>
   <ul class="brandchips">${codeBrands.filter((b) => !b.verified).map((b) => html`<li><a class="brandchip brandchip--pending" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>Kılavuz rehberi</span></a></li>`)}</ul>` : ''}
@@ -721,7 +723,7 @@ const turFiltre = (m) => {
   return html`<div class="mt-filtre" role="group" aria-label="Arıza türüne göre süz" data-tur-filtre><button type="button" class="mt-filtre__b" aria-pressed="true" data-tur="">Tümü <span>${m.kodlar.length}</span></button>${turler.map((t) => html`<button type="button" class="mt-filtre__b mt-filtre__b--${t}" aria-pressed="false" data-tur="${t}">${esc(REHBER_TURLER[t])} <span>${say[t]}</span></button>`)}</div>`;
 };
 // Hata kodları çubuğu: tüm kod sayfalarında markalar arasında hızlı geçiş
-export const kodCubugu = (aktif) => html`<nav class="kodcubuk" aria-label="Hata kodu markaları"><div class="wrap kodcubuk__ic"><a class="kodcubuk__ana${aktif ? '' : ' is-aktif'}" href="${CODES_ROOT}">${icon('alert', 'ico ico--sm')}<span>Hata kodları</span></a><ul class="kodcubuk__l">${modelMarkalari.map((b) => html`<li><a href="${CODES_ROOT}${b.slug}/"${b.slug === aktif ? ' aria-current="true" class="is-aktif"' : ''}>${esc(b.name)}</a></li>`)}</ul></div></nav>`;
+export const kodCubugu = (aktif) => html`<nav class="kodcubuk" aria-label="Hata kodu markaları"><div class="wrap kodcubuk__ic"><a class="kodcubuk__ana${aktif ? '' : ' is-aktif'}" href="${CODES_ROOT}">${icon('alert', 'ico ico--sm')}<span>Hata kodları</span></a><ul class="kodcubuk__l">${modelMarkalari.map((b) => html`<li><a href="${CODES_ROOT}${b.slug}/"${b.slug === aktif ? ' aria-current="true" class="is-aktif"' : ''}>${esc(b.name)}</a></li>`)}<li><a href="${SOFBEN_ROOT}">Şofben kodları</a></li></ul></div></nav>`;
 
 const ledLejant = () => html`<ul class="mt-lejant" aria-label="Işık işaretleri"><li><span class="led led--yanik" aria-hidden="true"></span>Yanıyor</li><li><span class="led led--yanip" aria-hidden="true"></span>Yanıp sönüyor</li><li><span class="led led--sonuk" aria-hidden="true"></span>Sönük</li><li><span class="led led--yok" aria-hidden="true"></span>Kaynakta okunamadı</li></ul>`;
 
@@ -774,50 +776,123 @@ ${finalCta({ waMsg, formHref: formHrefFor('Kombi Arıza Tespiti', `${b.name} hat
 export const tumModelMarkalari = () => html`<ul class="brandchips">${modelMarkalari.map((b) => html`<li><a class="brandchip brandchip--logo" href="${CODES_ROOT}${b.slug}/"><span class="brandchip__logo">${markaLogo(b.slug, b.name)}</span><strong>${markaH(b.slug, b.name)}</strong><span>${b.modeller.length} model · ${b.modeller.reduce((t, m) => t + mSatir(m), 0)} kod</span></a></li>`)}</ul>`;
 
 export function modelPage(m) {
-  const b = modelMarkasi[m.markaSlug];
-  const brandCodes = `${CODES_ROOT}${m.markaSlug}/`;
+  const sf = !!m.sofben;
+  const cihaz = sf ? 'şofben' : 'kombi';
+  const cihazlar = sf ? 'şofbenlerde' : 'kombilerde';
+  const cihaziniz = sf ? 'Şofbeninize' : 'Kombinize';
+  const b = sf ? sofbenMarkasi[m.markaSlug] : modelMarkasi[m.markaSlug];
+  const brandCodes = sf ? `${SOFBEN_ROOT}${m.markaSlug}/` : `${CODES_ROOT}${m.markaSlug}/`;
   const ad = mAd(m);
-  const crumbs = [HOME, CODES, { name: `${m.marka} hata kodları`, path: brandCodes }, { name: m.model === m.marka ? 'Arıza kodu tablosu' : m.model, path: m.path }];
-  const waMsg = waMsgFor(`${ad} kombim arıza kodu veriyor.`);
-  const formHref = modelFormHref(m);
+  const crumbs = sf
+    ? [HOME, SOFBEN, ...(m.sofbenTek ? [] : [{ name: `${m.marka} şofben`, path: brandCodes }]), { name: m.sofbenTek ? `${m.marka} şofben` : m.model === m.marka ? 'Genel kod tablosu' : m.model, path: m.path }]
+    : [HOME, CODES, { name: `${m.marka} hata kodları`, path: brandCodes }, { name: m.model === m.marka ? 'Arıza kodu tablosu' : m.model, path: m.path }];
+  const waMsg = waMsgFor(`${ad} ${cihaz}im arıza kodu veriyor.`);
+  const formHref = sf ? formHrefFor('Kombi Arıza Tespiti', `${ad} şofben arıza kodu`) : modelFormHref(m);
   const n = mSatir(m);
-  const genel = codeBrands.find((x) => x.slug === m.markaSlug && x.verified);
-  const body = html`${kodCubugu(m.markaSlug)}${pageHero({
+  const genel = !sf && codeBrands.find((x) => x.slug === m.markaSlug && x.verified);
+  const body = html`${sf ? sofbenCubugu(m.markaSlug) : kodCubugu(m.markaSlug)}${pageHero({
     crumbs,
-    h1: html`${mAdH(m)} arıza kodları`,
-    lead: (m.tip ? `Cihaz tipi: ${esc(m.tip)}. ` : '') + (m.rehber ? `${esc(ad)} kombilerde ekranda görülen ${n} arıza kodunun anlamı, açıklaması ve kontrol edilen parçalar. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.` : m.tur === 'gosterge'
-      ? `${esc(ad)} kombilerde arıza, ekrandaki ışıkların yanma biçimiyle gösterilir. Tabloda ${n} ışık durumunun anlamını bulun. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.`
-      : `${esc(ad)} kombilerde ekranda görülen ${n} arıza kodunun anlamı. Kodu tabloda bulun; kombinize kendiniz müdahale etmeyin. Servis kaydı açın, ekibimiz gelsin, kombinize baksın.`),
+    h1: sf ? html`${mAdH(m)} şofben arıza kodları` : html`${mAdH(m)} arıza kodları`,
+    lead: (m.tip ? `Cihaz tipi: ${esc(m.tip)}. ` : '') + (m.rehber ? `${esc(ad)} ${cihazlar} ekranda görülen ${n} arıza kodunun anlamı, açıklaması ve kontrol edilen parçalar. ${cihaziniz} kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, ${cihaz}inize baksın.` : m.tur === 'gosterge'
+      ? `${esc(ad)} kombilerde arıza, ekrandaki ışıkların yanma biçimiyle gösterilir. Tabloda ${n} ışık durumunun anlamını bulun. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, ${cihaz}inize baksın.`
+      : `${esc(ad)} ${cihazlar} ekranda görülen ${n} arıza kodunun anlamı. Kodu tabloda bulun; ${cihaziniz.toLowerCase()} kendiniz müdahale etmeyin. Servis kaydı açın, ekibimiz gelsin, ${cihaz}inize baksın.`),
     extra: searchBox({ id: 'kod-filtre', scope: 'tablo', placeholder: m.tur === 'gosterge' && !m.kodlar.length ? 'Arıza yazın: sensör, fan…' : 'Kodu ya da arızayı yazın' }),
-    media: modelHeroMedya(m) || markaKartiMedya(m.markaSlug, m.marka, m.model === m.marka ? `${n} kayıt` : m.model),
+    media: modelHeroMedya(m) || (sf ? html`<div class="brandhero brandhero--sm"><span class="brandhero__logo">${markaLogo(m.markaSlug, m.marka, { eager: true })}</span><small class="brandhero__note">${esc(m.model === m.marka ? 'Şofben' : `${m.model} şofben`)} · ${n} arıza kodu ve açıklaması</small></div>` : markaKartiMedya(m.markaSlug, m.marka, m.model === m.marka ? `${n} kayıt` : m.model)),
   })}
 ${independentBox()}
 <div class="wrap section">
-  ${m.kodlar.length ? html`<div class="kt-bas"><h2 class="kb-cat__group" id="tablo">${mAdH(m)} arıza kodları ve açıklamaları</h2><p class="kt-ozet">${m.kodlar.length} kodun her biri için ne anlama geldiği ve nasıl düzeltildiği. ${MODEL_KAYNAK_NOTU}</p></div>
+  ${m.kodlar.length ? html`<div class="kt-bas"><h2 class="kb-cat__group" id="tablo">${mAdH(m)} arıza kodları ve açıklamaları</h2><p class="kt-ozet">${m.kodlar.length} kodun her biri için ne anlama geldiği ve nasıl düzeltildiği. ${sf ? MODEL_KAYNAK_NOTU.replace('Kombinize', 'Şofbeninize').replace('kombinize', 'şofbeninize') : MODEL_KAYNAK_NOTU}</p></div>
   ${turFiltre(m)}
   ${kodTablo(m)}` : ''}
   ${m.tur === 'gosterge' && m.satirlar.length ? html`<h2 class="kb-cat__group"${m.kodlar.length ? ' id="tablo-2"' : ' id="tablo"'}>${mAdH(m)} ışık ve arıza tablosu</h2>
-  ${m.kodlar.length ? '' : html`<p class="kt-ozet">${MODEL_KAYNAK_NOTU}</p>`}
+  ${m.kodlar.length ? '' : html`<p class="kt-ozet">${sf ? MODEL_KAYNAK_NOTU.replace('Kombinize', 'Şofbeninize').replace('kombinize', 'şofbeninize') : MODEL_KAYNAK_NOTU}</p>`}
   ${ledLejant()}
   ${modelTablo(m)}` : ''}
   ${m.satirlar.length && m.grup.uyeler.length > 1 ? html`<aside class="mt-ortak"><p class="mt-ortak__t">${icon('info', 'ico ico--sm')}Aynı kod tablosunu kullanan modeller</p><ul class="mt-ortak__l">${m.grup.uyeler.map((u) => (u === m ? html`<li><span aria-current="page">${esc(u.model)}</span></li>` : html`<li><a href="${u.path}">${esc(u.model)}</a></li>`))}</ul></aside>` : ''}
   <p class="muted" data-codes-empty hidden>Aradığınız kod bu tabloda yok. Kodun yazılışını kontrol edin ya da servis kaydı açın.</p>
-  <div class="mt-cta"><p class="mt-cta__t">Kombiniz bu kodlardan birini mi gösteriyor? <strong>Ekiplerimiz gelsin baksın.</strong></p><div class="eylemler">${ikili({ msg: waMsg, loc: 'model-tablo' })}${formKart({ href: formHref, loc: 'model-tablo' })}</div></div>
+  <div class="mt-cta"><p class="mt-cta__t">${sf ? 'Şofbeniniz' : 'Kombiniz'} bu kodlardan birini mi gösteriyor? <strong>Ekiplerimiz gelsin baksın.</strong></p><div class="eylemler">${ikili({ msg: waMsg, loc: 'model-tablo' })}${formKart({ href: formHref, loc: 'model-tablo' })}</div></div>
   ${genel ? html`<p><a class="link-strong" href="${brandCodes}#tablo">${esc(m.marka)} genel hata kodu tablosu (üretici kaynaklı)${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
   ${modelGaleri(m)}
   <div class="prose prose--wide">${safetyNote()}</div>
 </div>
-${b.modeller.length > 1 ? section({ cls: 'section--alt', title: `Diğer ${m.marka} modelleri`, headId: 'diger-modeller', body: modelKartlari(b, { haric: m }) }) : ''}
-${finalCta({ waMsg, formHref, title: html`${mAdH(m)} kombiniz arıza mı veriyor?`, text: 'Kodu ve modeli iletin; arızayı yerinde tespit edip ücreti işlemden önce bildirelim.' })}`;
+${b.modeller.length > 1 ? section({ cls: 'section--alt', title: sf ? `Diğer ${m.marka} şofbenleri` : `Diğer ${m.marka} modelleri`, headId: 'diger-modeller', body: modelKartlari(b, { haric: m }) }) : ''}
+${finalCta({ waMsg, formHref, title: html`${mAdH(m)} ${cihaz}iniz arıza mı veriyor?`, text: 'Kodu ve modeli iletin; arızayı yerinde tespit edip ücreti işlemden önce bildirelim.' })}`;
   return page({
     path: m.path,
-    title: [`${ad} Arıza Kodları ve Anlamları | Kombi 7/24 Ankara`, `${ad} Arıza Kodları | Kombi 7/24 Ankara`, `${ad} Arıza Kodları | Kombi 7/24`].find((t) => t.length <= 75) || `${ad.slice(0, 44).replace(/[\s,]+\S*$/, '')} Arıza Kodları | Kombi 7/24`,
-    description: `${ad} kombi ${m.tur === 'gosterge' && !m.kodlar.length ? 'ışık ve arıza' : 'arıza kodu'} tablosu: ${n} kodun anlamı ve açıklaması. Kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.`.slice(0, 170),
+    title: sf ? `${ad} Şofben${!m.sofbenTek && m.model === m.marka ? ' Genel' : ''} Arıza Kodları | Kombi 7/24 Ankara` : [`${ad} Arıza Kodları ve Anlamları | Kombi 7/24 Ankara`, `${ad} Arıza Kodları | Kombi 7/24 Ankara`, `${ad} Arıza Kodları | Kombi 7/24`].find((t) => t.length <= 75) || `${ad.slice(0, 44).replace(/[\s,]+\S*$/, '')} Arıza Kodları | Kombi 7/24`,
+    description: `${ad} ${cihaz} ${m.tur === 'gosterge' && !m.kodlar.length ? 'ışık ve arıza' : 'arıza kodu'} tablosu: ${n} kodun anlamı ve açıklaması. Kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, ${cihaz}inize baksın.`.slice(0, 170),
     body,
     crumbs,
     waMsg,
     pageType: 'codes',
-    pageKey: m.markaSlug,
+    pageKey: sf ? `sofben-${m.markaSlug}` : m.markaSlug,
   });
 }
-export { modeller, modelMarkalari };
+export { modeller, modelMarkalari, sofbenModeller, sofbenMarkalari, SOFBEN_ROOT };
+
+// ---------------------------------------------------------------------------
+// Şofben hata kodları: kombiden ayrı bölüm
+export const sofbenCubugu = (aktif) => html`<nav class="kodcubuk" aria-label="Şofben markaları"><div class="wrap kodcubuk__ic"><a class="kodcubuk__ana${aktif ? '' : ' is-aktif'}" href="${SOFBEN_ROOT}">${icon('alert', 'ico ico--sm')}<span>Şofben kodları</span></a><ul class="kodcubuk__l">${sofbenMarkalari.map((b) => html`<li><a href="${SOFBEN_ROOT}${b.slug}/"${b.slug === aktif ? ' aria-current="true" class="is-aktif"' : ''}>${esc(b.name)}</a></li>`)}<li><a href="${CODES_ROOT}">Kombi kodları</a></li></ul></div></nav>`;
+const sofbenNotu = () => html`<aside class="note note--tehlike"><p class="note__title">Şofbende güvenlik</p><p>Şofben, banyoda ya da mutfakta yanma havasını ortamdan alır; baca bağlantısındaki bir sorun karbonmonoksit zehirlenmesine yol açabilir. Arıza kodu gördüğünüzde şofbeni tekrar tekrar çalıştırmayın, kapağını açmayın. Baş ağrısı, baş dönmesi ya da gaz kokusu fark ederseniz cihazı kapatın, ortamı havalandırın; gaz kokusunda <strong>187 Doğal Gaz Acil</strong>, zehirlenme şüphesinde <strong>112</strong>’yi arayın.</p></aside>`;
+const sofbenSay = (b) => b.modeller.reduce((t, m) => t + mSatir(m), 0);
+export const sofbenMarkaKartlari = () => html`<ul class="brandchips">${sofbenMarkalari.map((b) => html`<li><a class="brandchip brandchip--logo" href="${b.modeller.length === 1 ? b.modeller[0].path : `${SOFBEN_ROOT}${b.slug}/`}"><span class="brandchip__logo">${markaLogo(b.slug, b.name)}</span><strong>${markaH(b.slug, b.name)}</strong><span>${b.modeller.length > 1 ? `${b.modeller.length} model · ` : ''}${sofbenSay(b)} kod</span></a></li>`)}</ul>`;
+
+export function sofbenHub() {
+  const crumbs = [HOME, SOFBEN];
+  const waMsg = waMsgFor('Şofbenim ekranda hata kodu veriyor.');
+  const toplam = sofbenModeller.reduce((t, m) => t + mSatir(m), 0);
+  const body = html`${sofbenCubugu('')}${pageHero({
+    crumbs,
+    h1: 'Şofben hata kodları ve anlamları',
+    lead: `${sofbenMarkalari.length} markanın şofbenlerinde görülen ${toplam} arıza kodunun anlamı ve nasıl düzeltildiği. Markanızı seçin, kodu tabloda bulun. Şofbeninize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, şofbeninize baksın.`,
+    media: html`<figure class="phero__fig phero__fig--sahne">${sahneImg('sayfa-hata-kodlari', { loading: 'eager', priority: true })}</figure>`,
+  })}
+${independentBox()}
+<div class="wrap section">
+  <h2 class="kb-cat__group" id="sofben-markalari">Markaya göre şofben arıza kodları</h2>
+  <p class="muted">Şofbeninizin markasını seçin; kodların anlamı, açıklaması ve kontrol edilen parçalar açılır.</p>
+  ${sofbenMarkaKartlari()}
+  <div class="prose prose--wide">${sofbenNotu()}</div>
+  <p><a class="link-strong" href="${CODES_ROOT}">Kombi hata kodlarına geç${icon('chev-r', 'ico ico--sm')}</a></p>
+</div>
+${finalCta({ waMsg, formHref: formHrefFor('Kombi Arıza Tespiti', 'Şofben hata kodu'), title: 'Şofbeniniz hata kodu mu veriyor?', text: 'Markayı ve ekrandaki kodu iletin; arızayı yerinde tespit edip ücreti işlemden önce bildirelim.' })}`;
+  return page({
+    path: SOFBEN_ROOT,
+    title: 'Şofben Hata Kodları: Markalara Göre Anlamları | Kombi 7/24 Ankara',
+    description: `${sofbenMarkalari.map((b) => b.name).slice(0, 6).join(', ')} ve diğer markaların şofben hata kodları: ${toplam} kodun anlamı ve nasıl düzeltildiği. Kendiniz müdahale etmeyin; servis kaydı açın.`.slice(0, 170),
+    body,
+    crumbs,
+    waMsg,
+    pageType: 'codes-hub',
+  });
+}
+
+export function sofbenMarkaPage(b) {
+  const path = `${SOFBEN_ROOT}${b.slug}/`;
+  const crumbs = [HOME, SOFBEN, { name: `${b.name} şofben`, path }];
+  const waMsg = waMsgFor(`${b.name} şofbenim hata kodu veriyor.`);
+  const body = html`${sofbenCubugu(b.slug)}${pageHero({
+    crumbs,
+    h1: html`${markaH(b.slug, b.name)} şofben arıza kodları`,
+    lead: `${esc(b.name)} şofbenler için ${b.modeller.length} modelin arıza kodu tablosu. Modelinizi seçin; ekrandaki kodun anlamını ve nasıl düzeltildiğini görün. Şofbeninize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, şofbeninize baksın.`,
+    media: html`<div class="brandhero brandhero--sm"><span class="brandhero__logo">${markaLogo(b.slug, b.name, { eager: true })}</span><small class="brandhero__note">${b.modeller.length} şofben modeli · arıza kodları ve açıklamaları</small></div>`,
+  })}
+${independentBox()}
+<div class="wrap section">
+  <h2 class="sr-only">${esc(b.name)} şofben modelleri</h2>
+  ${modelKartlari(b)}
+  <div class="prose prose--wide">${sofbenNotu()}</div>
+</div>
+${section({ cls: 'section--alt', title: 'Diğer şofben markaları', headId: 'diger-markalar', body: sofbenMarkaKartlari() })}
+${finalCta({ waMsg, formHref: formHrefFor('Kombi Arıza Tespiti', `${b.name} şofben hata kodu`), title: `${b.name} şofbeniniz hata mı veriyor?`, text: 'Kodu ve modeli iletin; arızayı yerinde tespit edip işlemden önce bilgi verelim.' })}`;
+  return page({
+    path,
+    title: `${b.name} Şofben Arıza Kodları | Kombi 7/24 Ankara`,
+    description: `${b.name} şofben arıza kodları model model: ${b.modeller.map((m) => m.model).slice(0, 4).join(', ')}. Kodun anlamı ve ne yapmanız gerektiği.`.slice(0, 170),
+    body,
+    crumbs,
+    waMsg,
+    pageType: 'codes',
+    pageKey: `sofben-${b.slug}`,
+  });
+}

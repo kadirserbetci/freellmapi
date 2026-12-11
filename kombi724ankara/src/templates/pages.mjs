@@ -192,9 +192,10 @@ export function homePage(posts = []) {
         <div class="gx__cerceve">
           ${img('ai-kombi-tamiri', 'Açık kombinin iç aksamında onarım yapan teknisyen', { loading: 'eager', sizes: '(min-width: 1000px) 46vw, 1px', cls: 'gx__foto-img' })}
           <span class="gx__tarama" aria-hidden="true"></span>
+          <span class="gx__temsili">Temsilî görsel</span>
           <span class="hs hs--1" aria-hidden="true"><i></i><b>Yerinde onarım</b></span>
           <span class="hs hs--2" aria-hidden="true"><i></i><b>Tam donanımlı ekipman</b></span>
-          <a class="gx__durum" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-durum"><span class="gx__durum-ust"><span class="live-dot" aria-hidden="true"></span>Çevrim içi</span><strong>Şu an talep alıyoruz</strong><small>Saat <span data-gx-saat>--:--</span> · 7 gün 24 saat açık</small></a>
+          <a class="gx__durum" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-durum"><span class="gx__durum-ust"><span class="live-dot" aria-hidden="true"></span>Çevrim içi</span><strong>Şu an talep alıyoruz</strong><small>Saat <span data-gx-saat>--:--</span> · talepler 7/24 alınır</small></a>
           <div class="gx__sohbet" aria-hidden="true">
             <p class="gx__sohbet-bas">${icon('whatsapp', 'ico')}WhatsApp’tan böyle yazabilirsiniz <span>örnek</span></p>
             <p class="gx__balon gx__balon--siz">Merhaba, kombim su akıtıyor, basınç düşüyor. Keçiören’deyim.</p>
