@@ -1,0 +1,1167 @@
+/* Kombi 7/24 Ankara — site betiği (bağımlılık yok)
+   - Menü ve alt menü
+   - Servis kayıt formu: doğrulama ve WhatsApp mesajı olarak gönderim (veri sunucuya gönderilmez)
+   - Bilgi merkezi, blog ve hata kodu araması
+   - İsteğe bağlı GA4 (yalnızca ölçüm kimliği tanımlıysa ve kullanıcı onay verirse)
+*/
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var WA = root.getAttribute('data-wa') || '905357212190';
+  var GA_ID = root.getAttribute('data-ga') || '';
+  var IS_PREVIEW = root.getAttribute('data-env') === 'preview';
+  var PHONE_DISPLAY = '0535 721 21 90';
+
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  function store(kind) { try { return window[kind]; } catch (e) { return null; } }
+
+  // ------------------------------------------------------------ eski servis çalışanını kaldır
+  try {
+    if (!IS_PREVIEW && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) { regs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    }
+  } catch (e) { /* önizleme ortamı engelleyebilir */ }
+
+  // ------------------------------------------------------------ analitik
+  var analytics = {
+    ready: false,
+    queue: [],
+    track: function (name, params) {
+      if (!GA_ID) return;
+      params = params || {};
+      if (this.ready && typeof window.gtag === 'function') window.gtag('event', name, params);
+      else this.queue.push([name, params]);
+    },
+    load: function () {
+      if (!GA_ID || this.ready || IS_PREVIEW) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID, { anonymize_ip: true });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+      document.head.appendChild(s);
+      this.ready = true;
+      var q = this.queue; this.queue = [];
+      q.forEach(function (e) { window.gtag('event', e[0], e[1]); });
+    },
+  };
+
+  function setupConsent() {
+    if (!GA_ID) return;
+    var bar = $('[data-consent]');
+    var ls = store('localStorage');
+    var saved = null;
+    try { saved = ls && ls.getItem('k724-consent'); } catch (e) {}
+    if (saved === 'yes') { analytics.load(); return; }
+    if (saved === 'no' || !bar) return;
+    bar.hidden = false;
+    function choose(v) {
+      try { ls && ls.setItem('k724-consent', v); } catch (e) {}
+      bar.hidden = true;
+      if (v === 'yes') analytics.load();
+    }
+    $('[data-consent-yes]', bar).addEventListener('click', function () { choose('yes'); });
+    $('[data-consent-no]', bar).addEventListener('click', function () { choose('no'); });
+  }
+
+  // Tıklama ölçümü: telefon, WhatsApp, form çağrıları (kişisel veri gönderilmez)
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('[data-track]');
+    if (!a) return;
+    analytics.track(a.getAttribute('data-track'), { link_location: a.getAttribute('data-loc') || '', page_type: root.getAttribute('data-page-type') || '' });
+  });
+
+  if (root.getAttribute('data-page-type') === 'service') {
+    analytics.track('service_page_view', { service: root.getAttribute('data-page-key') || '' });
+  }
+
+  // ------------------------------------------------------------ menü
+  var nav = $('[data-nav]');
+  var menuBtn = $('[data-menu-btn]');
+  function setMenu(open) {
+    if (!nav || !menuBtn) return;
+    if (open) { nav.setAttribute('data-open', ''); root.setAttribute('data-menu-open', ''); }
+    else { nav.removeAttribute('data-open'); root.removeAttribute('data-menu-open'); }
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+  }
+  if (nav) {
+    nav.addEventListener('click', function (ev) {
+      var link = ev.target.closest && ev.target.closest('a');
+      if (link) setMenu(false);
+    });
+  }
+
+  $$('[data-sub-toggle]').forEach(function (btn) {
+    var item = btn.parentElement;
+    function setSub(open) {
+      if (open) item.setAttribute('data-open', ''); else item.removeAttribute('data-open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', function (ev) { ev.stopPropagation(); setSub(btn.getAttribute('aria-expanded') !== 'true'); });
+    item.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { setSub(false); btn.focus(); } });
+    document.addEventListener('click', function (ev) { if (!item.contains(ev.target)) setSub(false); });
+    item.addEventListener('focusout', function (ev) {
+      if (window.matchMedia('(min-width: 1100px)').matches && ev.relatedTarget && !item.contains(ev.relatedTarget)) setSub(false);
+    });
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
+  });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1100) setMenu(false); });
+
+  // ------------------------------------------------------------ servis kayıt formu (yalnızca WhatsApp)
+  // Orijinal sitedeki gibi: form doğrulanır, "Yeni Servis Talebi" mesajı hazırlanır ve wa.me ile açılır.
+  // Veriler hiçbir sunucuya gönderilmez. Fotoğraflar wa.me ile taşınamadığından sohbete eklenmesi istenir.
+  var MAX_PHOTOS = 3;
+  var MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+
+  function normalizePhone(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length === 12 && d.indexOf('90') === 0) d = d.slice(2);
+    if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+    return d;
+  }
+  function validPhone(raw) { var d = normalizePhone(raw); return d.length === 10 && /^[2-5]/.test(d); }
+  function formatPhone(raw) {
+    var d = normalizePhone(raw);
+    if (d.length !== 10) return raw;
+    return '0' + d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6, 8) + ' ' + d.slice(8);
+  }
+  function clean(s) { return String(s || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/[ \t]+/g, ' ').trim(); }
+  function trDate(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso;
+  }
+
+  var RULES = {
+    ad: [function (v) { return v.length >= 3 && /\S\s+\S/.test(v); }, 'Adınızı ve soyadınızı yazın.'],
+    telefon: [validPhone, 'Geçerli bir telefon numarası yazın (ör. 0535 721 21 90).'],
+    ilce: [function (v) { return !!v; }, 'İlçenizi seçin.'],
+    mahalle: [function (v) { return v.length >= 2; }, 'Mahallenizi yazın.'],
+    adres: [function (v) { return v.length >= 5; }, 'Cadde/sokak, bina ve daire numarasını yazın.'],
+    marka: [function (v) { return !!v; }, 'Kombi markasını seçin; bilmiyorsanız “Diğer” seçeneğini işaretleyin.'],
+    ariza: [function (v) { return !!v; }, 'Arıza veya talep türünü seçin.'],
+    foto: [null, ''],
+    kvkk: [null, 'Devam etmek için KVKK aydınlatma metnini onaylayın.'],
+  };
+
+  function photoError(input) {
+    var files = input && input.files ? Array.prototype.slice.call(input.files) : [];
+    if (files.length > MAX_PHOTOS) return 'En fazla ' + MAX_PHOTOS + ' fotoğraf seçebilirsiniz.';
+    for (var i = 0; i < files.length; i++) {
+      if (!/^image\//.test(files[i].type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(files[i].name)) return '“' + files[i].name + '” bir fotoğraf dosyası değil.';
+      if (files[i].size > MAX_PHOTO_BYTES) return '“' + files[i].name + '” 5 MB’tan büyük. Daha küçük bir fotoğraf seçin.';
+    }
+    return '';
+  }
+
+  // Tek alanı doğrular; hata varsa {el,msg} döner
+  function validateField(form, name) {
+    var el = form.elements[name];
+    if (!el) return null;
+    var msg = '';
+    if (name === 'kvkk') msg = el.checked ? '' : RULES.kvkk[1];
+    else if (name === 'foto') msg = photoError(el);
+    else msg = RULES[name][0](clean(el.value)) ? '' : RULES[name][1];
+    var errEl = document.getElementById(form.id + '-' + name + '-err');
+    if (!msg) {
+      el.removeAttribute('aria-invalid');
+      if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+      return null;
+    }
+    el.setAttribute('aria-invalid', 'true');
+    if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
+    return { el: el, msg: msg };
+  }
+  function validate(form) { return Object.keys(RULES).map(function (n) { return validateField(form, n); }).filter(Boolean); }
+
+  function showSummary(form, errors) {
+    var box = $('[data-error-summary]', form);
+    if (!box) return;
+    if (!errors.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = '';
+    var p = document.createElement('p');
+    p.innerHTML = '<strong>Formda düzeltilmesi gereken ' + errors.length + ' alan var:</strong>';
+    var ul = document.createElement('ul');
+    errors.forEach(function (e) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + e.el.id;
+      a.textContent = e.msg;
+      a.addEventListener('click', function (ev) { ev.preventDefault(); e.el.focus(); });
+      li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(p); box.appendChild(ul);
+    box.hidden = false;
+    box.focus();
+  }
+
+  function collect(form) {
+    var d = {};
+    ['ad', 'telefon', 'ilce', 'mahalle', 'adres', 'marka', 'model', 'kod', 'ariza', 'tarih', 'saat', 'aciklama'].forEach(function (n) {
+      d[n] = form.elements[n] ? clean(form.elements[n].value) : '';
+    });
+    d.telefon = formatPhone(d.telefon);
+    var f = form.elements.foto;
+    d.fotoSayisi = f && f.files ? f.files.length : 0;
+    var pref = form.querySelector('input[name="iletisim"]:checked');
+    d.iletisim = pref ? pref.value : '';
+    d.kaynak = form.getAttribute('data-kaynak') || '';
+    return d;
+  }
+
+  // Mesaj biçimi orijinal sitedekiyle aynıdır; yeni alanlar araya eklenmiştir.
+  function waMessage(d) {
+    var zaman = [trDate(d.tarih), d.saat].filter(Boolean).join(', ');
+    return [
+      'Yeni Servis Talebi',
+      'Ad Soyad: ' + d.ad,
+      'Telefon: ' + d.telefon,
+      'İlçe: ' + d.ilce,
+      'Mahalle: ' + d.mahalle,
+      'Adres: ' + d.adres,
+      'Marka: ' + d.marka,
+      'Model: ' + (d.model || '-'),
+      'Hata kodu: ' + (d.kod || '-'),
+      'Talep: ' + d.ariza,
+      'Tercih edilen zaman: ' + (zaman || 'Fark etmez'),
+      'Fotoğraf: ' + (d.fotoSayisi ? d.fotoSayisi + ' adet (sohbete eklenecek)' : '-'),
+      'Not: ' + (d.aciklama || '-'),
+      'İletişim tercihi: ' + (d.iletisim || 'Fark etmez'),
+    ].concat(d.kaynak ? ['Geldiği sayfa: ' + d.kaynak] : []).join('\n');
+  }
+  function waUrl(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+
+  $$('[data-service-form]').forEach(function (form) {
+    var photoInput = form.elements.foto;
+    var photoList = $('[data-photo-list]', form);
+    var done = $('[data-done]', form);
+
+    // Bugünden önceki tarihler seçilemez
+    var dateEl = $('[data-min-today]', form);
+    if (dateEl) {
+      var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+      dateEl.min = t.toISOString().slice(0, 10);
+    }
+
+    // URL ile ön doldurma: ?hizmet= (talep türü), ?konu= (not), ?ilce=, ?telefon= (hızlı talep kartı)
+    try {
+      var qs = new URLSearchParams(location.search);
+      var setSel = function (name, val) {
+        var el = form.elements[name]; if (!el || !val) return;
+        for (var i = 0; i < el.options.length; i++) if (el.options[i].text === val || el.options[i].value === val) { el.selectedIndex = i; return; }
+      };
+      setSel('ariza', qs.get('hizmet'));
+      setSel('ilce', qs.get('ilce'));
+      setSel('marka', qs.get('marka'));
+      if (qs.get('mahalle') && form.elements.mahalle && !form.elements.mahalle.value) form.elements.mahalle.value = qs.get('mahalle').slice(0, 80);
+      if (qs.get('model') && form.elements.model && !form.elements.model.value) form.elements.model.value = qs.get('model').slice(0, 80);
+      if (qs.get('telefon') && form.elements.telefon) form.elements.telefon.value = qs.get('telefon').slice(0, 20);
+      var notlar = [];
+      if (qs.get('konu')) notlar.push('Konu: ' + qs.get('konu').slice(0, 240));
+      if (qs.get('kod') && form.elements.kod) form.elements.kod.value = qs.get('kod').slice(0, 12);
+      if (notlar.length && form.elements.aciklama && !form.elements.aciklama.value) form.elements.aciklama.value = notlar.join('\n');
+      if (qs.get('kod') && !qs.get('hizmet')) setSel('ariza', 'Kombi ekranında hata / arıza kodu var');
+      // Geldiği sayfa: aynı sitedeki önceki sayfa (model, hata kodu, fiyat teklifi vb.)
+      var ref = document.referrer && new URL(document.referrer);
+      if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) form.setAttribute('data-kaynak', ref.pathname);
+    } catch (e) { /* eski tarayıcılar */ }
+
+    // Marka → model → hata kodu zinciri (veri ilk ihtiyaçta yüklenir)
+    var SM = null, yukleniyor = null;
+    var mListe = $('[data-model-liste]', form), kListe = $('[data-kod-liste]', form), kAcik = $('[data-kod-aciklama]', form);
+    var kAcikIlk = kAcik ? kAcik.textContent : '';
+    function veri() {
+      if (SM || yukleniyor) return yukleniyor || Promise.resolve(SM);
+      yukleniyor = fetch((document.documentElement.getAttribute('data-kok') || '/') + 'servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; return j; }).catch(function () { SM = {}; return SM; });
+      return yukleniyor;
+    }
+    function secenekler(liste, ogeler) { liste.textContent = ''; ogeler.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; if (o[1]) op.label = o[1]; liste.appendChild(op); }); }
+    function markaVerisi() { return (SM && SM[form.elements.marka.value]) || { modeller: [], kodlar: [] }; }
+    function zincir() {
+      if (!mListe || !form.elements.kod) return;
+      var mv = markaVerisi(), marka = form.elements.marka.value;
+      secenekler(mListe, mv.modeller.map(function (ad) { return [ad]; }));
+      var kodlar = mv.kodlar;
+      secenekler(kListe, kodlar.map(function (k) { return [k[0], k[1].slice(0, 70)]; }));
+      var kq = trNorm(form.elements.kod.value).replace(/[\s.\-]/g, '');
+      var k = kq && kodlar.filter(function (x) { return trNorm(x[0]).replace(/[\s.\-]/g, '') === kq; })[0];
+      if (kAcik) kAcik.textContent = k ? (marka + ' kombilerde genel anlamı: ' + k[1] + '. ' + 'Kendiniz müdahale etmeyin; ekibimiz gelsin, baksın.') : (marka ? (kodlar.length ? marka + ' için ' + kodlar.length + ' genel kod listelendi.' : 'Bu marka için kod tablomuz yok; ekrandaki kodu yazmanız yeterli.') : kAcikIlk);
+    }
+    ['marka', 'model', 'kod'].forEach(function (n) {
+      var el = form.elements[n]; if (!el) return;
+      el.addEventListener('focus', veri);
+      el.addEventListener(n === 'marka' ? 'change' : 'input', function () { veri().then(zincir); });
+    });
+    if (form.elements.marka && form.elements.marka.value) veri().then(zincir);
+
+    // Mesaj önizlemesi
+    var onizleme = $('[data-wa-onizleme]', form);
+    if (onizleme) {
+      var onizle = function () { onizleme.textContent = waMessage(collect(form)); };
+      form.addEventListener('input', onizle); form.addEventListener('change', onizle); onizle();
+    }
+
+    // Alan bazında doğrulama: alan bırakıldığında ve hatalı alan düzeltilirken
+    Object.keys(RULES).forEach(function (n) {
+      var el = form.elements[n]; if (!el) return;
+      el.addEventListener('blur', function () { if (n !== 'foto' && n !== 'kvkk' && clean(el.value)) validateField(form, n); });
+      el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'file' ? 'change' : 'input', function () {
+        if (el.getAttribute('aria-invalid') === 'true' || n === 'foto') validateField(form, n);
+      });
+    });
+    if (form.elements.telefon) form.elements.telefon.addEventListener('blur', function () {
+      if (validPhone(this.value)) this.value = formatPhone(this.value);
+    });
+
+    // Fotoğraf önizlemesi
+    if (photoInput && photoList) {
+      photoInput.addEventListener('change', function () {
+        photoList.innerHTML = '';
+        var files = Array.prototype.slice.call(photoInput.files || []);
+        files.slice(0, 6).forEach(function (f) {
+          var li = document.createElement('li');
+          if (/^image\//.test(f.type) && window.URL && URL.createObjectURL) {
+            var im = document.createElement('img');
+            im.alt = ''; im.src = URL.createObjectURL(f);
+            im.onload = function () { URL.revokeObjectURL(im.src); };
+            li.appendChild(im);
+          }
+          var span = document.createElement('span');
+          span.textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
+          li.appendChild(span);
+          photoList.appendChild(li);
+        });
+        photoList.hidden = !files.length;
+      });
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      // Spam tuzağı: gizli alan doluysa (bot) hiçbir şey gönderilmez
+      if (form.elements.web && form.elements.web.value) return;
+      var errors = validate(form);
+      showSummary(form, errors);
+      if (errors.length) return;
+      var d = collect(form);
+      var url = waUrl(waMessage(d));
+      analytics.track('generate_lead', { method: 'whatsapp', service: d.ariza, district: d.ilce });
+      var w = window.open(url, '_blank', 'noopener');
+      if (done) {
+        var again = $('[data-wa-again]', done); if (again) again.href = url;
+        var help = $('[data-photo-help]', done);
+        if (help) {
+          help.hidden = !d.fotoSayisi;
+          var shareBtn = $('[data-photo-share]', help);
+          var files = photoInput && photoInput.files ? Array.prototype.slice.call(photoInput.files, 0, MAX_PHOTOS) : [];
+          var canShare = false;
+          try { canShare = !!(files.length && navigator.canShare && navigator.canShare({ files: files })); } catch (e) { canShare = false; }
+          if (shareBtn) {
+            shareBtn.hidden = !canShare;
+            shareBtn.onclick = function () {
+              navigator.share({ files: files, title: 'Servis talebi fotoğrafları', text: 'Servis talebi fotoğrafları — ' + d.ad + ', ' + d.telefon }).catch(function () {});
+            };
+          }
+        }
+        done.hidden = false;
+        done.focus();
+      }
+      // Açılır pencere engellendiyse aynı sekmede aç
+      if (!w) window.location.href = url;
+    });
+  });
+
+  // İletişim formu (yalnızca WhatsApp): kısa genel mesaj
+  $$('[data-contact-form]').forEach(function (form) {
+    var rules = {
+      ad: function (v) { return v.length >= 3 && /\S\s+\S/.test(v) ? '' : 'Adınızı ve soyadınızı yazın.'; },
+      telefon: function (v) { return validPhone(v) ? '' : 'Geçerli bir telefon numarası yazın (ör. 0535 721 21 90).'; },
+      mesaj: function (v) { return v.length >= 10 ? '' : 'Mesajınızı yazın (en az 10 karakter).'; },
+      kvkk: function () { return form.elements.kvkk.checked ? '' : 'Devam etmek için KVKK aydınlatma metnini onaylayın.'; },
+    };
+    function check(name) {
+      var el = form.elements[name];
+      var msg = rules[name](clean(el.value));
+      var err = document.getElementById(form.id + '-' + name + '-err');
+      if (msg) { el.setAttribute('aria-invalid', 'true'); if (err) { err.textContent = msg; err.hidden = false; } return { el: el, msg: msg }; }
+      el.removeAttribute('aria-invalid'); if (err) { err.textContent = ''; err.hidden = true; }
+      return null;
+    }
+    Object.keys(rules).forEach(function (n) {
+      var el = form.elements[n];
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () { if (el.getAttribute('aria-invalid') === 'true') check(n); });
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var errors = Object.keys(rules).map(check).filter(Boolean);
+      showSummary(form, errors);
+      if (errors.length) return;
+      var text = ['Yeni Mesaj', 'Ad Soyad: ' + clean(form.elements.ad.value), 'Telefon: ' + formatPhone(clean(form.elements.telefon.value)),
+        'Konu: ' + clean(form.elements.konu.value), 'Mesaj: ' + clean(form.elements.mesaj.value)].join('\n');
+      var url = waUrl(text);
+      analytics.track('generate_lead', { method: 'whatsapp', form: 'iletisim' });
+      var w = window.open(url, '_blank', 'noopener');
+      var done = $('[data-done]', form); if (done) { done.hidden = false; done.focus(); }
+      if (!w) window.location.href = url;
+    });
+  });
+
+  // Hızlı talep kartı (ana sayfa): hizmet ve ilçe seçimi WhatsApp mesajına eklenir (JS yoksa genel mesajla açılır)
+  $$('[data-quick-form]').forEach(function (qf) {
+    qf.addEventListener('submit', function (e) {
+      var hz = $('[data-quick="hizmet"]', qf), il = $('[data-quick="ilce"]', qf);
+      var text = 'Merhaba, Kombi 7/24 Ankara internet sitesi üzerinden ulaşıyorum.\nHizmet: ' + (hz ? hz.value : '') + (il && il.value ? '\nİlçe: ' + il.value : '') + '\nServis talebi oluşturmak istiyorum.';
+      e.preventDefault();
+      analytics.track('generate_lead', { method: 'whatsapp', form: 'hizli-talep' });
+      var url = waUrl(text); var w = window.open(url, '_blank', 'noopener'); if (!w) window.location.href = url;
+    });
+  });
+
+  // Ana sayfadaki form bölümü görünür olduğunda bir kez "form_open" (görüntüleme) olayı
+  if ('IntersectionObserver' in window) {
+    var formSec = $('#servis-kaydi');
+    if (formSec) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { analytics.track('form_view', { page_type: root.getAttribute('data-page-type') || '' }); io.disconnect(); } });
+      }, { threshold: 0.25 });
+      io.observe(formSec);
+    }
+  }
+
+  // ---------------------------------------------------------------- Arama (bilgi merkezi, blog, hata kodları)
+  var trNorm = function (t) {
+    return String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/i̇/g, 'i')
+      .replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9.]+/g, ' ').trim();
+  };
+  var isPreview = root.getAttribute('data-env') === 'preview';
+  var indexPromise = null;
+  function loadIndex(link) {
+    if (!indexPromise) {
+      var url = link ? link.href : '/arama-dizini.json';
+      indexPromise = fetch(url).then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); }).then(function (list) {
+        var base = url.replace(/arama-dizini\.json.*$/, '');
+        return list.map(function (it) {
+          var u = it.u;
+          if (isPreview) {
+            var parts = u.split('#');
+            var path = parts[0].charAt(0) === '/' ? parts[0].slice(1) : parts[0];
+            if (path === '') path = 'ana-sayfa/';
+            u = base + path + (path.slice(-1) === '/' || path === '' ? 'index.html' : '') + (parts[1] ? '#' + parts[1] : '');
+          }
+          return { t: it.t, d: it.d, u: u, c: it.c, n: trNorm(it.t), m: trNorm(it.d + ' ' + (it.k || '') + ' ' + it.c) };
+        });
+      });
+    }
+    return indexPromise;
+  }
+  function searchList(list, q, limit) {
+    var nq = trNorm(q); if (nq.length < 2) return [];
+    var words = nq.split(' ').filter(Boolean);
+    var compact = nq.replace(/\s/g, '');
+    var codeLike = /^[a-z]{0,2}\.?\d{1,3}$|^\d[a-z]$|^[a-z]{1,2}\d?$/.test(compact);
+    var scored = [];
+    list.forEach(function (it) {
+      var s = 0;
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (it.n.indexOf(w) === 0) s += 6; else if (it.n.indexOf(' ' + w) > -1) s += 5; else if (it.n.indexOf(w) > -1) s += 3;
+        else if (it.m.indexOf(w) > -1) s += 1; else { s = 0; break; }
+      }
+      if (s && it.n === nq) s += 10;
+      if (s && codeLike && it.c.indexOf('Hata kodu') === 0) s += 4;
+      if (s) scored.push([s, it]);
+    });
+    scored.sort(function (a, b) { return b[0] - a[0] || a[1].t.length - b[1].t.length; });
+    return scored.slice(0, limit || 8).map(function (x) { return x[1]; });
+  }
+  var escH = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var itemHtml = function (it) { return '<a href="' + escH(it.u) + '"><em>' + escH(it.c) + '</em><strong>' + escH(it.t) + '</strong><span>' + escH(it.d) + '</span></a>'; };
+
+  $$('[data-search]').forEach(function (form) {
+    var scope = form.getAttribute('data-search');
+    var input = $('[data-search-input]', form);
+    var box = $('[data-search-results]', form);
+    var link = $('[data-search-index]', form);
+    if (!input) return;
+
+    // Hata kodu tablosu: sayfadaki satırları süz
+    if (scope === 'tablo') {
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      input.addEventListener('input', function () {
+        var q = trNorm(input.value).replace(/\s/g, ''); var shown = 0;
+        $$('[data-codes] tbody tr').forEach(function (tr) {
+          var t = trNorm(tr.textContent).replace(/\s/g, ''); var code = trNorm($('th', tr).textContent).replace(/\s/g, '');
+          var ok = !q || code.indexOf(q) === 0 || code.replace(/\./g, '') === q.replace(/\./g, '') || (q.length > 2 && t.indexOf(q) > -1);
+          tr.hidden = !ok; if (ok) shown++;
+        });
+        var empty = $('[data-codes-empty]'); if (empty) empty.hidden = shown > 0;
+      });
+      return;
+    }
+    // Sözlük: terimleri süz
+    if (scope === 'sozluk') {
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      input.addEventListener('input', function () {
+        var q = trNorm(input.value);
+        $$('[data-term]').forEach(function (el) { el.hidden = !!q && trNorm(el.textContent).indexOf(q) === -1; });
+      });
+      return;
+    }
+    // Arama sayfası: sonuçları sayfada listele
+    if (scope === 'sayfa') {
+      var listEl = $('[data-search-list]'); var status = $('[data-search-status]');
+      var run = function () {
+        var q = input.value.trim();
+        if (q.length < 2) { listEl.innerHTML = ''; status.textContent = 'Aramak istediğiniz kelimeyi yukarıya yazın.'; return; }
+        loadIndex(link).then(function (list) {
+          var res = searchList(list, q, 40);
+          status.textContent = res.length ? '“' + q + '” için ' + res.length + ' sonuç' : '“' + q + '” için sonuç bulunamadı. Daha kısa veya farklı bir kelime deneyin.';
+          listEl.innerHTML = res.map(function (it) { return '<li>' + itemHtml(it) + '</li>'; }).join('');
+        }).catch(function () { status.textContent = 'Arama dizini yüklenemedi. Sayfayı yenileyip tekrar deneyin.'; });
+      };
+      var qs = new URLSearchParams(location.search).get('q'); if (qs) input.value = qs;
+      form.addEventListener('submit', function (e) { e.preventDefault(); run(); if (history.replaceState) history.replaceState(null, '', '?q=' + encodeURIComponent(input.value.trim())); });
+      input.addEventListener('input', run); run();
+      return;
+    }
+    // Açılır öneri kutusu
+    var active = -1, current = [];
+    var close = function () { box.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); };
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-expanded', 'false');
+    box.setAttribute('role', 'listbox'); box.id = box.id || (input.id + '-sonuc'); input.setAttribute('aria-controls', box.id);
+    var render = function () {
+      var q = input.value.trim();
+      if (q.length < 2) { close(); return; }
+      loadIndex(link).then(function (list) {
+        current = searchList(scope === 'blog' ? list.filter(function (it) { return it.c === 'Blog'; }) : scope === 'kod' ? list.filter(function (it) { return it.c.indexOf('Hata kod') === 0 || it.c === 'Marka'; }) : list, q, 8);
+        box.innerHTML = current.length ? current.map(itemHtml).join('') : '<p class="search__empty">Sonuç bulunamadı. Enter ile tüm sonuçları görebilirsiniz.</p>';
+        $$('a', box).forEach(function (a, i) { a.setAttribute('role', 'option'); a.id = box.id + '-' + i; });
+        box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true');
+      }).catch(function () { box.innerHTML = '<p class="search__empty">Arama şu anda kullanılamıyor.</p>'; box.hidden = false; });
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('focus', function () { loadIndex(link).catch(function () {}); if (input.value.trim().length > 1) render(); });
+    input.addEventListener('keydown', function (e) {
+      var opts = $$('a', box);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (box.hidden || !opts.length) return; e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
+        opts.forEach(function (a, i) { a.setAttribute('aria-selected', i === active ? 'true' : 'false'); });
+        input.setAttribute('aria-activedescendant', opts[active].id);
+      } else if (e.key === 'Escape') { close(); }
+      else if (e.key === 'Enter' && active > -1 && opts[active]) { e.preventDefault(); location.href = opts[active].href; }
+    });
+    document.addEventListener('click', function (e) { if (!form.contains(e.target)) close(); });
+    form.addEventListener('submit', function (e) {
+      if (current.length === 1) { e.preventDefault(); location.href = $('a', box).href; return; }
+      analytics.track('search', { search_term: input.value.trim().slice(0, 60) });
+    });
+  });
+
+
+  // ---------------------------------------------------------------- Hareket: kaydırınca beliren bölümler ve başlık gölgesi
+  (function motion() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var header = $('[data-header]');
+    if (header) {
+      var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      // İlk değer ilk boyamadan sonra okunur: scrollY okuması açılışta sayfa yerleşimini zorlar
+      requestAnimationFrame(onScroll);
+    }
+    if (reduce || !('IntersectionObserver' in window)) return;
+    // Görünme animasyonu tarayıcı boşa çıkınca kurulur (açılıştaki uzun görevi böler)
+    var later = window.requestIdleCallback ? function (fn) { window.requestIdleCallback(fn, { timeout: 700 }); } : function (fn) { setTimeout(fn, 150); };
+    later(setupReveal);
+    function setupReveal() {
+      var SEL = '.section__head, .feature, .task, .trust__item, .catcard, .kcard, .post-card, .why__list > li, .why__photo, .step, .codechip, .brandchip, .faq details, .footer__cta, .kb-cat__group, .credits__grid > li, .district-card, .split-list, .feat-post, .route, .price__factors > li, .mosaic__grid > li, .logocard, .codefind__inner, .process__step';
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      var groups = new Map();
+      // Konumlar JS'te tek tek okunmaz (sayfa büyüdükçe uzun görev oluşturur); ilk gözlemci
+      // turu hangi öğelerin ekranda olduğunu tarayıcının kendi hesabıyla bildirir.
+      // İlk ekranda görünen ve yukarıda kalan öğelere dokunulmaz.
+      var first = new IntersectionObserver(function (entries) {
+        first.disconnect();
+        entries.forEach(function (e) {
+          if (e.isIntersecting || e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.height : 800) * 0.92) return;
+          var el = e.target, parent = el.parentElement, i = groups.get(parent) || 0;
+          groups.set(parent, i + 1);
+          el.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms');
+          el.setAttribute('data-reveal', '');
+          io.observe(el);
+        });
+      });
+      $$(SEL).forEach(function (el) { first.observe(el); });
+    }
+  })();
+
+  // Türkçe harf duyarsız karşılaştırma (mahalle ve SSS aramaları)
+  var trFold = function (v) { return v.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); };
+
+  // İlçe sayfası: mahalle arama
+  $$('[data-mahalle]').forEach(function (box) {
+    var input = box.querySelector('[data-mahalle-input]'), empty = box.querySelector('[data-mahalle-empty]');
+    if (!input) return;
+    var norm = trFold;
+    input.addEventListener('input', function () {
+      var q = norm(input.value.trim()), shown = 0;
+      box.querySelectorAll('.mahalle__list li').forEach(function (li) { var ok = !q || norm(li.textContent).indexOf(q) !== -1; li.hidden = !ok; if (ok) shown++; });
+      box.querySelectorAll('.mahalle__grp').forEach(function (g) { g.hidden = !g.querySelector('li:not([hidden])'); });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
+
+  // Ana sayfa: "Mahallenizi arayın". Sonuç seçilince sayfadaki servis formu ilçe ve mahalleyle dolar;
+  // form yoksa servis kaydı sayfası ?ilce=&mahalle= ile açılır.
+  (function mahalleFinder() {
+    var box = $('[data-mfind]');
+    if (!box) return;
+    var input = $('[data-mfind-input]', box), list = $('[data-mfind-list]', box), status = $('[data-mfind-status]', box);
+    var formLink = $('[data-mfind-form]', box), dataEl = $('[data-mfind-data]', box);
+    var data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    var ilceHref = {};
+    $$('[data-mfind-ilce]', box).forEach(function (a) { ilceHref[a.getAttribute('data-mfind-ilce')] = a.getAttribute('href'); });
+    var all = [];
+    data.forEach(function (d) { d[2].forEach(function (m) { all.push({ m: m, ilce: d[0], slug: d[1], n: trFold(m) }); }); });
+    var form = document.getElementById('servis-formu');
+    var formBase = formLink.getAttribute('href');
+
+    function fill(hit) {
+      if (!form || !form.elements.ilce || !form.elements.mahalle) return false;
+      form.elements.ilce.value = hit.ilce;
+      form.elements.mahalle.value = hit.m;
+      ['ilce', 'mahalle'].forEach(function (n) {
+        ['input', 'change'].forEach(function (t) { form.elements[n].dispatchEvent(new Event(t, { bubbles: true })); });
+      });
+      form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      var next = form.elements.adres || form.elements.ad;
+      if (next) setTimeout(function () { next.focus({ preventScroll: true }); }, 450);
+      status.textContent = hit.m + ' (' + hit.ilce + ') servis kaydı formuna yazıldı.';
+      return true;
+    }
+
+    function render() {
+      var q = trFold(input.value.trim());
+      list.textContent = '';
+      if (q.length < 2) { status.textContent = ''; return; }
+      var hits = all.filter(function (h) { return h.n.indexOf(q) !== -1; });
+      hits.sort(function (a, b) { return (b.n.indexOf(q) === 0) - (a.n.indexOf(q) === 0) || a.m.localeCompare(b.m, 'tr'); });
+      status.textContent = hits.length ? hits.length + ' mahalle bulundu' + (hits.length > 6 ? ', ilk 6 tanesi gösteriliyor.' : '.') : 'Bu adla bir mahalle bulamadık. Mahallenizi servis kaydı formuna kendiniz yazabilirsiniz.';
+      hits.slice(0, 6).forEach(function (h) {
+        var li = document.createElement('li');
+        var go = document.createElement('a');
+        go.className = 'mfind__go';
+        go.href = formBase + '?ilce=' + encodeURIComponent(h.ilce) + '&mahalle=' + encodeURIComponent(h.m);
+        var name = document.createElement('strong'); name.textContent = h.m;
+        var where = document.createElement('span'); where.textContent = h.ilce;
+        var act = document.createElement('em'); act.textContent = 'Forma yaz';
+        go.appendChild(name); go.appendChild(where); go.appendChild(act);
+        go.addEventListener('click', function (e) { if (fill(h)) e.preventDefault(); });
+        li.appendChild(go);
+        if (ilceHref[h.slug]) {
+          var more = document.createElement('a');
+          more.className = 'mfind__ilce';
+          more.href = ilceHref[h.slug];
+          more.textContent = h.ilce + ' sayfası';
+          li.appendChild(more);
+        }
+        list.appendChild(li);
+      });
+    }
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var first = $('.mfind__go', list);
+      if (first) { e.preventDefault(); first.click(); }
+    });
+  })();
+
+  // SSS merkezi: sorularda arama (soru ve cevap metninde); eşleşmeyen sorular ve boş gruplar gizlenir
+  (function faqSearch() {
+    var input = $('[data-faq-input]'), hub = $('[data-faqhub]');
+    if (!input || !hub) return;
+    var empty = $('[data-faq-empty]', hub);
+    var items = $$('.faq__item', hub).map(function (d) { return { el: d, text: trFold(d.textContent) }; });
+    var initial = items.map(function (it) { return it.el.open; });
+    var timer;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var q = trFold(input.value.trim()), first = null, shown = 0;
+        items.forEach(function (it, k) {
+          var ok = !q || q.split(/\s+/).every(function (w) { return it.text.indexOf(w) !== -1; });
+          it.el.hidden = !ok;
+          if (ok) { shown++; if (!first) first = it.el; }
+          it.el.open = q ? false : initial[k];
+        });
+        if (q && first) first.open = true;
+        $$('.faqhub__group', hub).forEach(function (g) { g.hidden = !g.querySelector('.faq__item:not([hidden])'); });
+        if (empty) empty.hidden = shown > 0;
+      }, 120);
+    });
+  })();
+
+  // Alt bilgi: telefonda bağlantı grupları kapalı başlar (geniş ekranda her zaman açık)
+  if (window.matchMedia && window.matchMedia('(max-width: 699px)').matches) {
+    $$('.footer__acc').forEach(function (d) { d.removeAttribute('open'); });
+  }
+
+  // Ana sayfa “Rakamlarla” bandı: görünür olunca sıfırdan son değere sayar (HTML'de son değer yazılıdır)
+  (function facts() {
+    var list = $('[data-facts]');
+    if (!list || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var nums = $$('[data-count]', list);
+    var fmt = function (n) { return String(n); };
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      var t0 = null, dur = 1200;
+      var step = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+        nums.forEach(function (el) { el.textContent = fmt(Math.round(+el.getAttribute('data-count') * ease)); });
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    io.observe(list);
+  })();
+
+  // Hizmet süreci: kaydırdıkça adımlar arasındaki çizgi turuncuya dolar, adımlar sırayla yanar.
+  // JS yoksa veya hareket azaltılmışsa çizgi dolu ve tüm adımlar görünür kalır.
+  (function processLine() {
+    var wrap = $('[data-process]');
+    if (!wrap) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var fill = $('.process__fill', wrap), steps = $$('.process__step', wrap), best = 0, ticking = false;
+    wrap.classList.add('is-js');
+    var paint = function (p) {
+      if (fill) fill.style.setProperty('--p', p.toFixed(3));
+      var lit = p <= 0.02 ? 0 : Math.min(steps.length, Math.floor(p * (steps.length - 1) + 1.0001));
+      steps.forEach(function (st, i) { st.classList.toggle('is-lit', i < lit); });
+    };
+    var update = function () {
+      ticking = false;
+      var r = wrap.getBoundingClientRect(), vh = window.innerHeight || 800;
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
+      if (p <= best) return;
+      best = p; paint(p);
+      if (p >= 1) window.removeEventListener('scroll', onScroll);
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    // Bölüm ekrana yaklaşınca dinlemeye başlanır; açılışta konum okunmaz
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      near.disconnect();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      requestAnimationFrame(update);
+    }, { rootMargin: '0px 0px 25% 0px' });
+    paint(0);
+    near.observe(wrap);
+  })();
+
+  // Uzun yazılarda okuma ilerleme çubuğu (blog ve bilgi merkezi)
+  (function readbar() {
+    var art = $('[data-progress]');
+    if (!art) return;
+    var bar = document.createElement('div');
+    bar.className = 'readbar'; bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = art.getBoundingClientRect(), total = r.height - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    requestAnimationFrame(update);
+  })();
+
+  // Model kataloğu (/kombiler/): model adına göre süz
+  (function () {
+    var f = $('[data-model-ara]'); if (!f) return;
+    var input = $('input', f); var bos = $('[data-model-bos]');
+    f.addEventListener('submit', function (e) { e.preventDefault(); });
+    input.addEventListener('input', function () {
+      var q = trNorm(input.value); var n = 0;
+      $$('[data-model]').forEach(function (li) { var ok = !q || trNorm(li.getAttribute('data-model')).indexOf(q) > -1; li.hidden = !ok; if (ok) n++; });
+      $$('.modelgrup').forEach(function (g) { g.hidden = !$$('[data-model]', g).some(function (li) { return !li.hidden; }); });
+      if (bos) bos.hidden = n > 0;
+    });
+  })();
+
+  // ---------------------------------------------------------------- Hata kodu bulucu: marka → kod → genel anlam ve servis seçenekleri
+  (function () {
+    var kutu = $('[data-kodbul]');
+    if (!kutu || !window.fetch) return;
+    var form = $('[data-kodbul-form]', kutu), sonuc = $('[data-kodbul-sonuc]', kutu);
+    var f = form.elements, SM = {}, yuklendi = null;
+    var KOK = root.getAttribute('data-kok') || '/';
+    var yolu = function (p) { return KOK === '/' ? p : KOK + p.replace(/^\//, '').replace(/\/$/, '/index.html').replace(/\/index\.html(\?|#|$)/, '/index.html$1'); };
+    var sade = function (t) { return trNorm(t).replace(/[\s.\-]/g, ''); };
+    function veri() {
+      yuklendi = yuklendi || fetch(KOK + 'servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; }).catch(function () { SM = {}; });
+      return yuklendi;
+    }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+    function marka() { return SM[f.marka.value] || null; }
+    function kodlariDoldur() {
+      var m = marka(), dl = $('#kodbul-kodlar');
+      dl.textContent = '';
+      f.kod.disabled = !(m && m.kodlar.length);
+      f.kod.value = '';
+      if (m) m.kodlar.forEach(function (k) { var o = document.createElement('option'); o.value = k[0]; o.label = k[1].slice(0, 70); dl.appendChild(o); });
+      goster();
+    }
+    function dugme(href, cls, metin, ikon) {
+      var a = el('a', 'btn ' + cls); a.href = href;
+      if (ikon) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ico'); s.setAttribute('aria-hidden', 'true'); var u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + ikon); s.appendChild(u); a.appendChild(s); }
+      a.appendChild(el('span', '', metin)); return a;
+    }
+    function goster() {
+      var m = marka(), q = sade(f.kod.value);
+      sonuc.textContent = '';
+      if (!m || !q) { sonuc.hidden = true; return; }
+      var k = m.kodlar.filter(function (x) { return sade(x[0]) === q; })[0];
+      var mAd = f.marka.value, kod = k ? k[0] : f.kod.value.trim().toUpperCase().slice(0, 12);
+      sonuc.hidden = false;
+      sonuc.appendChild(el('p', 'kodbul__etiket', k ? 'Genel kod tablosunda var' : 'Kod tabloda yok'));
+      sonuc.appendChild(el('h3', '', mAd + ' kombide ' + kod + ' hata kodu'));
+      if (k) {
+        sonuc.appendChild(el('p', 'kodbul__anlam', 'Genel anlamı: “' + k[1] + '”.'));
+        sonuc.appendChild(el('p', 'kodbul__ne', 'Kombiye kendiniz müdahale etmeyin. Servis kaydı açın ya da bize WhatsApp’tan ulaşın; ekibimiz gelsin, kombinize baksın.'));
+        sonuc.appendChild(el('p', 'kodbul__not', 'Bilgi: Kombi çalışmıyorken ve içindeki su soğukken basınç göstergesi 1,5 bar civarında olmalıdır.'));
+        if (/gaz|alev|ateşleme|yanma|duman|baca/i.test(k[1])) sonuc.appendChild(el('p', 'kodbul__uyari', 'Gaz kokusu alıyorsanız kombiyi çalıştırmayın, elektrik düğmelerine dokunmayın; ortamdan çıkıp güvenli bir yerden 187 Doğal Gaz Acil hattını arayın.'));
+      } else {
+        sonuc.appendChild(el('p', '', 'Yazdığınız kod ' + mAd + ' genel kod tablomuzda bulunmuyor. Kombiye kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.'));
+      }
+      var not = mAd + ' kombimde ' + kod + ' hata kodu var.';
+      var bar = el('div', 'kodbul__dugmeler');
+      bar.appendChild(dugme(yolu('/servis-kaydi/') + '?marka=' + encodeURIComponent(mAd) + '&kod=' + encodeURIComponent(kod) + '#servis-formu', 'btn--ember', 'Servis kaydı oluştur', 'form'));
+      bar.appendChild(dugme('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, Kombi 7/24 Ankara. ' + not + (k ? ' (Genel anlamı: ' + k[1] + ')' : '') + ' Bilgi almak istiyorum.'), 'btn--wa', 'WhatsApp’tan yaz', 'whatsapp'));
+      var ara = dugme('https://wa.me/' + WA, 'btn--navy btn--ara', 'WhatsApp’tan ara', 'whatsapp');
+      ara.target = '_blank'; ara.rel = 'noopener'; ara.title = 'WhatsApp’ta sohbet açılır; sesli arama için sohbetteki telefon simgesine dokunun.';
+      bar.appendChild(ara);
+      sonuc.appendChild(bar);
+      if (k && k[2] || m.yol) {
+        var tum = el('a', 'link-strong', k && k[2] ? mAd + ' ' + k[0] + ' kodunun ayrıntıları' : mAd + ' hata kodlarının tamamı'); tum.href = yolu(k && k[2] ? k[2] : m.yol);
+        var p = el('p', 'kodbul__tum'); p.appendChild(tum); sonuc.appendChild(p);
+      }
+      if (window.gtag) try { window.gtag('event', 'kod_bulucu', { marka: mAd, kod: kod, bulundu: !!k }); } catch (e) { /* yok */ }
+    }
+    kutu.hidden = false;
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    f.marka.addEventListener('focus', veri);
+    f.marka.addEventListener('change', function () { veri().then(kodlariDoldur); });
+    f.kod.addEventListener('input', goster);
+    f.kod.addEventListener('change', goster);
+  })();
+
+  // Arıza bulucu: belirti grubu seçilince yalnızca o grubun seçenekleri görünür.
+  (function () {
+    var kutu = document.querySelector('[data-tani]');
+    if (!kutu) return;
+    var gruplar = kutu.querySelectorAll('[data-tani-grup]');
+    var paneller = kutu.querySelectorAll('[data-tani-panel]');
+    kutu.classList.add('tani--js');
+    for (var i = 0; i < paneller.length; i++) paneller[i].hidden = true;
+    function sec(a, odak) {
+      var id = a.getAttribute('href').slice(1);
+      for (var j = 0; j < gruplar.length; j++) gruplar[j].setAttribute('aria-expanded', gruplar[j] === a ? 'true' : 'false');
+      for (var k = 0; k < paneller.length; k++) paneller[k].hidden = paneller[k].id !== id;
+      var p = document.getElementById(id);
+      if (odak && p) { p.focus({ preventScroll: true }); p.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); }
+      if (window.gtag) try { window.gtag('event', 'ariza_bulucu', { grup: a.getAttribute('data-tani-grup') }); } catch (e) { /* yok */ }
+    }
+    for (var g = 0; g < gruplar.length; g++) {
+      gruplar[g].setAttribute('aria-expanded', 'false');
+      gruplar[g].setAttribute('aria-controls', gruplar[g].getAttribute('href').slice(1));
+      gruplar[g].addEventListener('click', function (e) { e.preventDefault(); sec(this, true); });
+    }
+    // #tani-<grup> bağlantısıyla gelinirse o grup açık başlar.
+    var ilk = location.hash && kutu.querySelector('[data-tani-grup][href="' + location.hash.replace(/"/g, '') + '"]');
+    if (ilk) sec(ilk, true);
+  })();
+
+  // Bakım hatırlatıcısı: tarih yalnızca burada hesaplanır; hiçbir yere gönderilmez.
+  (function () {
+    var kutu = document.querySelector('[data-hatirlat]');
+    if (!kutu) return;
+    var f = kutu.querySelector('[data-hatirlat-form]');
+    var sonuc = kutu.querySelector('[data-hatirlat-sonuc]');
+    var google = kutu.querySelector('[data-hatirlat-google]');
+    var randevu = kutu.querySelector('[data-hatirlat-randevu]');
+    var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    var bugun = new Date();
+    for (var y = bugun.getFullYear(); y >= bugun.getFullYear() - 4; y--) {
+      var o = document.createElement('option'); o.value = y; o.textContent = y; f.yil.appendChild(o);
+    }
+    f.ay.value = String(bugun.getMonth());
+    var tel = kutu.getAttribute('data-tel') || '';
+    var url = kutu.getAttribute('data-url') || '';
+    var iki = function (n) { return (n < 10 ? '0' : '') + n; };
+    var gun = function (d) { return d.getFullYear() + iki(d.getMonth() + 1) + iki(d.getDate()); };
+    function hesapla() {
+      var son = new Date(+f.yil.value, +f.ay.value, 1);
+      var sonraki = new Date(son.getFullYear() + 1, son.getMonth(), 1);
+      var buAy = new Date(bugun.getFullYear(), bugun.getMonth(), 1);
+      // Bir yıldan uzun süre geçtiyse hatırlatma gelecek ayın başına kurulur.
+      var gecti = sonraki < buAy;
+      var hedef = gecti ? new Date(bugun.getFullYear(), bugun.getMonth() + 1, 1) : sonraki;
+      return { son: son, sonraki: sonraki, hedef: hedef, gecti: gecti, gelecek: son > buAy };
+    }
+    function metin(h) {
+      return 'Son bakım: ' + AY[h.son.getMonth()] + ' ' + h.son.getFullYear() + '. Yıllık kombi bakımı zamanı.\nRandevu için Kombi 7/24 Ankara: ' + tel + '\n' + url;
+    }
+    function guncelle() {
+      var h = hesapla();
+      var ad = AY[h.hedef.getMonth()] + ' ' + h.hedef.getFullYear();
+      sonuc.textContent = '';
+      var b = document.createElement('strong');
+      if (h.gelecek) {
+        b.textContent = 'Seçtiğiniz ay henüz gelmedi.';
+        sonuc.appendChild(b);
+        sonuc.appendChild(document.createTextNode(' Son bakımın yapıldığı ayı seçin.'));
+      } else if (h.gecti) {
+        b.textContent = 'Son bakımın üzerinden bir yıldan fazla geçmiş.';
+        sonuc.appendChild(b);
+        sonuc.appendChild(document.createTextNode(' Bakım zamanı gelmiş görünüyor. Hatırlatmayı ' + ad + ' başına kurarız; isterseniz hemen randevu isteyebilirsiniz.'));
+      } else {
+        b.textContent = 'Sonraki bakım: ' + ad;
+        sonuc.appendChild(b);
+        sonuc.appendChild(document.createTextNode(' (son bakımdan bir yıl sonra).'));
+      }
+      randevu.hidden = !h.gecti;
+      var tekrar = f.tekrar.checked;
+      var bitis = new Date(h.hedef.getFullYear(), h.hedef.getMonth(), 2);
+      google.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Kombi bakımı zamanı') +
+        '&dates=' + gun(h.hedef) + '/' + gun(bitis) + '&details=' + encodeURIComponent(metin(h)) + (tekrar ? '&recur=' + encodeURIComponent('RRULE:FREQ=YEARLY') : '');
+      kutu.querySelector('[data-hatirlat-ics]').disabled = h.gelecek;
+      google.setAttribute('aria-disabled', h.gelecek ? 'true' : 'false');
+      return h;
+    }
+    function ics() {
+      var h = guncelle();
+      if (h.gelecek) return;
+      var kac = function (s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
+      var simdi = new Date();
+      var damga = simdi.getUTCFullYear() + iki(simdi.getUTCMonth() + 1) + iki(simdi.getUTCDate()) + 'T' + iki(simdi.getUTCHours()) + iki(simdi.getUTCMinutes()) + '00Z';
+      var satir = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kombi 7/24 Ankara//Bakim hatirlatma//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:bakim-' + gun(h.hedef) + '-' + simdi.getTime() + '@kombi724ankara.com',
+        'DTSTAMP:' + damga,
+        'DTSTART;VALUE=DATE:' + gun(h.hedef),
+        'DTEND;VALUE=DATE:' + gun(new Date(h.hedef.getFullYear(), h.hedef.getMonth(), h.hedef.getDate() + 1)),
+        f.tekrar.checked ? 'RRULE:FREQ=YEARLY' : '',
+        'SUMMARY:' + kac('Kombi bakımı zamanı'),
+        'DESCRIPTION:' + kac(metin(h)),
+        'URL:' + url,
+        'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + kac('Kombi bakımı zamanı'), 'TRIGGER;RELATED=START:PT10H', 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].filter(Boolean).map(function (l) {
+        // RFC 5545: 75 baytı aşan satırlar katlanır (UTF-8 karakterler bölünmeden).
+        var out = '', n = 0;
+        for (var i = 0; i < l.length; i++) {
+          var c = l[i], b = encodeURIComponent(c).replace(/%../g, 'x').length;
+          if (n + b > 73) { out += '\r\n '; n = 1; }
+          out += c; n += b;
+        }
+        return out;
+      }).join('\r\n') + '\r\n';
+      var blob = new Blob([satir], { type: 'text/calendar;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'kombi-bakim-hatirlatma.ics';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      if (window.gtag) try { window.gtag('event', 'bakim_hatirlatma', { yontem: 'ics' }); } catch (e) { /* yok */ }
+    }
+    f.addEventListener('change', guncelle);
+    f.addEventListener('submit', function (e) { e.preventDefault(); });
+    kutu.querySelector('[data-hatirlat-ics]').addEventListener('click', ics);
+    google.addEventListener('click', function (e) {
+      if (google.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+      if (window.gtag) try { window.gtag('event', 'bakim_hatirlatma', { yontem: 'google' }); } catch (er) { /* yok */ }
+    });
+    guncelle();
+    kutu.hidden = false;
+  })();
+
+  // İmleç efektleri: kartlarda ışık, rota/özellik kartlarında hafif eğim, ana sayfa hero'sunda sıcak parıltı.
+  // Yalnızca fareli cihazlarda ve hareket azaltma tercihi yoksa çalışır.
+  (function () {
+    var mm = window.matchMedia;
+    if (!mm || !mm('(hover: hover) and (pointer: fine)').matches || mm('(prefers-reduced-motion: reduce)').matches) return;
+    var KART = '.route, .feature, .kcard, .eylem, .seri, .post-card, .brandcard';
+    var EGIK = '.route, .feature';
+    $$(KART).forEach(function (el) { el.classList.add('isik'); });
+    var aktif = null, kare = 0, son = null;
+    function uygula() {
+      kare = 0;
+      if (!aktif || !son) return;
+      var r = aktif.getBoundingClientRect();
+      var x = (son.clientX - r.left) / r.width, y = (son.clientY - r.top) / r.height;
+      aktif.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      aktif.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      if (aktif.matches(EGIK)) {
+        aktif.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+        aktif.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+      }
+    }
+    function birak(el) {
+      el.classList.remove('is-egik');
+      el.style.removeProperty('--rx'); el.style.removeProperty('--ry');
+    }
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target.closest && e.target.closest('.isik');
+      if (el !== aktif) {
+        if (aktif) birak(aktif);
+        aktif = el;
+        if (aktif && aktif.matches(EGIK)) aktif.classList.add('is-egik');
+      }
+      son = e;
+      if (aktif && !kare) kare = requestAnimationFrame(uygula);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { if (aktif) birak(aktif); aktif = null; });
+
+    var hero = $('[data-hero-isi]');
+    if (hero) {
+      var hk = 0, hs = null;
+      hero.addEventListener('pointermove', function (e) {
+        hs = e;
+        if (hk) return;
+        hk = requestAnimationFrame(function () {
+          hk = 0;
+          var r = hero.getBoundingClientRect();
+          hero.style.setProperty('--gx', ((hs.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+          hero.style.setProperty('--gy', ((hs.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+          hero.style.setProperty('--rx', ((0.5 - (hs.clientY - r.top) / r.height) * 5).toFixed(2) + 'deg');
+          hero.style.setProperty('--ry', (((hs.clientX - r.left) / r.width - 0.5) * 7).toFixed(2) + 'deg');
+        });
+      }, { passive: true });
+      hero.addEventListener('pointerleave', function () { hero.style.removeProperty('--rx'); hero.style.removeProperty('--ry'); });
+    }
+  })();
+
+  (function () {
+    // Ana ekran durum kartı: İstanbul saatiyle canlı saat
+    var saat = $('[data-gx-saat]');
+    if (saat) {
+      var yaz = function () {
+        try { saat.textContent = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date()); }
+        catch (e) { var d = new Date(); saat.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+      };
+      yaz(); setInterval(yaz, 20000);
+    }
+  })();
+
+  // Saha videoları: görünür olunca sessiz ve döngüde oynar, görünmez olunca durur. Hareket azaltma tercihinde
+  // kendiliğinden oynamaz (denetimler görünür, kullanıcı başlatır).
+  (() => {
+    const vids = document.querySelectorAll('video[data-oto]');
+    if (!vids.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.35 });
+    vids.forEach((v) => io.observe(v));
+  })();
+
+  // Model arıza kodu tablosu: arıza türüne göre süz; hata kodları çubuğunda etkin markayı görünür kıl
+  $$('[data-tur-filtre]').forEach(function (grp) {
+    grp.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-tur]'); if (!b) return;
+      var t = b.getAttribute('data-tur');
+      $$('button', grp).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $$('[data-codes] tbody tr[data-tur]').forEach(function (tr) { tr.classList.toggle('tur-gizli', !!t && tr.getAttribute('data-tur') !== t); });
+    });
+  });
+  (function () {
+    var akt = $('.kodcubuk__l .is-aktif'); var l = $('.kodcubuk__l');
+    if (akt && l) l.scrollLeft = Math.max(0, akt.offsetLeft - l.clientWidth / 2 + akt.offsetWidth / 2);
+  })();
+
+  // Ana sayfa kod bulucu: kombi ekranında doğrulanmış örnek kodlar sırayla gösterilir (ekran.mjs ile aynı segment tablosu)
+  (function () {
+    var lcd = document.querySelector('[data-ekran]');
+    if (!lcd) return;
+    var SEG = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg',
+      A: 'abcefg', B: 'cdefg', C: 'adef', D: 'bcdeg', E: 'adefg', F: 'aefg', H: 'bcefg', L: 'def', P: 'abefg', U: 'bcdef', Y: 'bcdfg', '-': 'g' };
+    var kodSvg = lcd.querySelector('.lcd__kod');
+    var hucreler = kodSvg ? kodSvg.querySelectorAll('g[data-h]') : [];
+    var ogeler = [].slice.call(lcd.querySelectorAll('.lcd__liste a'));
+    var marka = lcd.querySelector('.lcd__marka'), anlam = lcd.querySelector('.lcd__anlam'), git = lcd.querySelector('.lcd__git');
+    if (ogeler.length < 2 || !hucreler.length || !marka || !anlam || !git) return;
+    var mm = window.matchMedia;
+    var azHareket = mm && mm('(prefers-reduced-motion: reduce)').matches;
+    var sira = 0, gorunur = false, ustunde = false, zaman = null;
+    function ciz(kod) {
+      var hs = [];
+      String(kod).toUpperCase().split('').forEach(function (ch) {
+        if (ch === '.') { if (hs.length) hs[hs.length - 1].dp = true; return; }
+        hs.push({ ch: ch, dp: false });
+      });
+      var bos = hucreler.length - hs.length;
+      [].forEach.call(hucreler, function (g, i) {
+        var h = hs[i - bos] || { ch: '', dp: false };
+        var yanan = SEG[h.ch] || '';
+        [].forEach.call(g.querySelectorAll('.seg'), function (p) {
+          var s = p.getAttribute('data-s');
+          p.classList.toggle('on', s === 'dp' ? h.dp : yanan.indexOf(s) > -1);
+        });
+      });
+      kodSvg.setAttribute('aria-label', kod);
+    }
+    function goster(i) {
+      var a = ogeler[i];
+      lcd.classList.remove('is-yanip');
+      lcd.classList.add('is-degis');
+      setTimeout(function () {
+        ciz(a.getAttribute('data-kod'));
+        marka.textContent = '';
+        marka.appendChild(document.createTextNode(a.getAttribute('data-marka') + ' kombilerde '));
+        var st = document.createElement('strong'); st.textContent = a.getAttribute('data-kod'); marka.appendChild(st);
+        anlam.textContent = a.getAttribute('data-anlam');
+        git.setAttribute('href', a.getAttribute('href'));
+        lcd.classList.remove('is-degis');
+        void lcd.offsetWidth;
+        lcd.classList.add('is-yanip');
+      }, azHareket ? 0 : 260);
+    }
+    function ileri() { sira = (sira + 1) % ogeler.length; goster(sira); }
+    function ayarla() {
+      var calis = gorunur && !ustunde && !document.hidden && !azHareket;
+      if (calis && !zaman) zaman = setInterval(ileri, 4200);
+      if (!calis && zaman) { clearInterval(zaman); zaman = null; }
+    }
+    lcd.addEventListener('mouseenter', function () { ustunde = true; ayarla(); });
+    lcd.addEventListener('mouseleave', function () { ustunde = false; ayarla(); });
+    lcd.addEventListener('focusin', function () { ustunde = true; ayarla(); });
+    lcd.addEventListener('focusout', function () { ustunde = false; ayarla(); });
+    var govde = lcd.querySelector('.lcd__govde');
+    if (govde) govde.addEventListener('click', ileri);
+    document.addEventListener('visibilitychange', ayarla);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { gorunur = es[0].isIntersecting; ayarla(); }, { threshold: 0.35 }).observe(lcd);
+    } else { gorunur = true; ayarla(); }
+  })();
+
+  setupConsent();
+})();

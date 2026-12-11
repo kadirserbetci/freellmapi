@@ -3059,3 +3059,54 @@ body:has(.final-cta) .footer__cta { display: none; }
   .mcard .ico { display: none; }
   .mcard__ad { font-size: .92rem; line-height: 1.25; }
 }
+
+/* Hata kodları çubuğu ve açıklamalı model tabloları */
+.nav__item--kod > a { gap: 6px; }
+.nav__item--kod > a .ico { color: var(--ember); }
+.kodcubuk { position: sticky; top: var(--header-h); z-index: 20; background: var(--navy); color: #fff; box-shadow: 0 6px 16px -10px rgba(11, 37, 69, .55); }
+.kodcubuk__ic { display: flex; align-items: center; gap: 14px; min-height: 48px; }
+.kodcubuk__ana { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 0; border-right: 1px solid rgba(255, 255, 255, .18); color: #fff; font-weight: 750; font-size: var(--fs-small); text-decoration: none; }
+.kodcubuk__ana .ico { color: #ff8a5c; }
+.kodcubuk__l { list-style: none; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; padding: 8px 0; mask-image: linear-gradient(90deg, #000 92%, transparent); }
+.kodcubuk__l::-webkit-scrollbar { display: none; }
+.kodcubuk__l a { display: block; white-space: nowrap; padding: 6px 11px; border-radius: 999px; color: rgba(255, 255, 255, .82); font-size: .84rem; font-weight: 600; text-decoration: none; }
+.kodcubuk__l a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.kodcubuk__l a.is-aktif, .kodcubuk__ana.is-aktif { color: #fff; }
+.kodcubuk__l a.is-aktif { background: var(--ember); }
+@media (max-width: 599px) { .kodcubuk__ana span { display: none; } .kodcubuk__ana { padding-right: 10px; } }
+.mt-filtre { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.mt-filtre__b { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: var(--fs-small); font-weight: 650; cursor: pointer; }
+.mt-filtre__b span { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mt-filtre__b:hover { border-color: var(--navy); }
+.mt-filtre__b[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.mt-filtre__b[aria-pressed="true"] span { color: rgba(255, 255, 255, .75); }
+.codes tbody tr.tur-gizli { display: none; }
+.codes--rehber thead th:first-child, .codes--rehber tbody th { width: 1%; white-space: nowrap; }
+.codes--rehber thead th:last-child { width: 34%; }
+.code-pill--uzun { white-space: normal; max-width: 150px; text-align: left; font-size: .8rem; line-height: 1.3; }
+.mt-tur { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 6px; font-size: .7rem; font-weight: 750; letter-spacing: .02em; background: var(--mist); color: var(--navy); }
+.mt-tur--atesleme { background: #fde7dc; color: #a32b00; }
+.mt-tur--basinc { background: #e1eefb; color: #1f5a92; }
+.mt-tur--isinma { background: #fde2e2; color: #9d1f1f; }
+.mt-tur--baca { background: #ece8f6; color: #4b3d84; }
+.mt-tur--sensor { background: #e3f3ea; color: #1f6b43; }
+.mt-tur--elektronik { background: #fff1d6; color: #7a4d00; }
+.mt-tur--bilgi { background: #e9eef3; color: #3d4f63; }
+.mt-anlam { display: block; font-weight: 600; color: var(--text); }
+.mt-parcalar { display: flex; flex-wrap: wrap; gap: 5px; }
+.mt-parca { display: inline-block; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); font-size: .76rem; font-weight: 600; color: var(--navy); background: #fff; text-decoration: none; }
+a.mt-parca:hover { border-color: var(--navy); background: var(--mist); }
+@media (max-width: 799px) {
+  .codes--rehber tr:not(.mt-grup) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; padding: 14px 16px; }
+  .codes--rehber tr > th { grid-row: 1 / span 2; }
+  .codes--rehber td { grid-column: 2; padding: 0; }
+  .codes--rehber td::before { display: none; }
+  .codes--rehber thead th:last-child { width: auto; }
+}
+@media (max-width: 599px) {
+  .mt-filtre { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 2px 20px 4px; }
+  .mt-filtre::-webkit-scrollbar { display: none; }
+  .mt-filtre__b { flex: none; padding: 6px 11px; }
+}
+@media (min-width: 1100px) and (max-width: 1439px) { .nav__item > a, .nav__toggle { padding: 0 8px; } }
+@media (min-width: 1100px) and (max-width: 1279px) { .nav__item > a, .nav__toggle { padding: 0 6px; font-size: .86rem; } .nav__item--kod .ico, .nav__item--ucret .ico { display: none; } }

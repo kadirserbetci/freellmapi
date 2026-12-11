@@ -5,6 +5,11 @@ import { readFileSync } from 'node:fs';
 import { CODES_ROOT } from '../../content/bilgi-merkezi.mjs';
 
 const veri = JSON.parse(readFileSync(new URL('./model-tablolari.json', import.meta.url), 'utf8'));
+// İkinci kaynak: kod + kısa anlam + olası nedenler (scripts/rehber-kodlari.py → rehber-kodlari.json)
+const rehber = JSON.parse(readFileSync(new URL('./rehber-kodlari.json', import.meta.url), 'utf8'));
+export const REHBER_TURLER = rehber.turler;
+// İlk derlemede "Baretta" diye geçen marka Beretta'dır
+for (const m of veri.modeller) if (m.markaSlug === 'baretta') { m.markaSlug = 'beretta'; m.marka = 'Beretta'; }
 export const MODEL_KAYNAK_NOTU = 'Bu tablo, servis ekiplerinin kullandığı bir yedek parça ve arıza kodu derlemesinden hazırlanmıştır; üretici kılavuzuyla birebir doğrulanmamıştır. Kod anlamı cihazın üretim yılına ve kartına göre değişebilir.';
 
 export const modelPath = (m) => `${CODES_ROOT}${m.markaSlug}/model/${m.slug}/`;
@@ -44,6 +49,23 @@ for (const m of veri.modeller) {
     grup.uyeler.push(x);
     _modeller.push(x);
   }
+}
+// İki kaynağı birleştir: aynı markada adı eşleşen modelde açıklamalı tablo aynı sayfaya eklenir; eşleşmeyen model yeni sayfa alır.
+const normAd = (t, marka) => t.toLocaleLowerCase('tr').replace(marka.toLocaleLowerCase('tr'), '').replace(/\b(baxi|brötje|brotje|logomax)\b/g, '').replace(/[^a-z0-9çğıöşü]/g, '');
+const ilkler = new Map(_modeller.map((m) => [`${m.markaSlug}/${normAd(m.model, m.marka)}`, m]));
+for (const r of rehber.modeller) {
+  const k = `${r.markaSlug}/${normAd(r.model, r.marka)}`;
+  const var_ = ilkler.get(k);
+  if (var_ && !var_.rehber) { var_.rehber = r.satirlar; continue; }
+  let slug = trSlug(r.model) || 'genel';
+  if (slug === 'kod') slug = 'kod-model';
+  let s2 = slug, i = 2;
+  while (kullanilan.has(`${r.markaSlug}/${s2}`)) s2 = `${slug}-${i++}`;
+  kullanilan.add(`${r.markaSlug}/${s2}`);
+  const x = { markaSlug: r.markaSlug, marka: r.marka, model: r.model, slug: s2, tip: '', tur: 'aciklama', basliklar: [], satirlar: [], rehber: r.satirlar };
+  x.grup = { kaynak: r.model, uyeler: [x] };
+  x.path = modelPath(x);
+  _modeller.push(x);
 }
 export const modeller = _modeller;
 for (const m of modeller) if (m.slug === 'kod') throw new Error(`Model adresi önizleme paketiyle çakışıyor: ${m.path}`);

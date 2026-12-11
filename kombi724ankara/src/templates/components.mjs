@@ -128,7 +128,7 @@ const KB_MENU = [
 export const header = (current = '') => {
   const isCur = (p) => (current === p || (p !== '/' && current.startsWith(p)) ? ' aria-current="page"' : '');
   const svcCur = current.startsWith('/hizmetler/') && !['kombi-bakimi', 'kombi-tamirati', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi'].some((s) => current === `/hizmetler/${s}/`);
-  const kbCur = current.startsWith('/kombi-teknik-bilgi-merkezi/') || current.startsWith('/kombi-hata-kodlari/');
+  const kbCur = current.startsWith('/kombi-teknik-bilgi-merkezi/');
   const direct = [
     ['/hizmetler/kombi-bakimi/', 'Kombi Bakımı'],
     ['/hizmetler/kombi-tamirati/', 'Kombi Tamiri'],
@@ -181,6 +181,7 @@ export const header = (current = '') => {
           </div>
         </li>
         ${direct.map(([href, text]) => html`<li class="nav__item"><a href="${href}"${isCur(href)}>${text}</a></li>`)}
+        <li class="nav__item nav__item--kod"><a href="/kombi-hata-kodlari/"${isCur('/kombi-hata-kodlari/')} data-track="kod_menu_click" data-loc="menu">${icon('alert', 'ico ico--sm')}Hata Kodları</a></li>
         <li class="nav__item nav__item--ucret"><a href="/fiyat-teklifi/"${isCur('/fiyat-teklifi/')} data-track="ucret_click" data-loc="menu">${icon('tag', 'ico ico--sm')}Fiyat Teklifi</a></li>
         <li class="nav__item nav__item--sub">
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bilgi" data-sub-toggle${kbCur ? ' data-current' : ''}>Bilgi Merkezi${icon('chev-d', 'ico ico--sm')}</button>

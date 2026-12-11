@@ -1084,6 +1084,20 @@
     vids.forEach((v) => io.observe(v));
   })();
 
+  // Model arıza kodu tablosu: arıza türüne göre süz; hata kodları çubuğunda etkin markayı görünür kıl
+  $$('[data-tur-filtre]').forEach(function (grp) {
+    grp.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-tur]'); if (!b) return;
+      var t = b.getAttribute('data-tur');
+      $$('button', grp).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $$('[data-codes] tbody tr[data-tur]').forEach(function (tr) { tr.classList.toggle('tur-gizli', !!t && tr.getAttribute('data-tur') !== t); });
+    });
+  });
+  (function () {
+    var akt = $('.kodcubuk__l .is-aktif'); var l = $('.kodcubuk__l');
+    if (akt && l) l.scrollLeft = Math.max(0, akt.offsetLeft - l.clientWidth / 2 + akt.offsetWidth / 2);
+  })();
+
   // Ana sayfa kod bulucu: kombi ekranında doğrulanmış örnek kodlar sırayla gösterilir (ekran.mjs ile aynı segment tablosu)
   (function () {
     var lcd = document.querySelector('[data-ekran]');
