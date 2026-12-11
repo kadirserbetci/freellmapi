@@ -236,7 +236,7 @@ export function homePage(posts = []) {
   <div class="wrap">
     <h2 id="yonlendirme-baslik" class="routes__title">Ne yapmak istiyorsunuz?</h2>
     <ul class="routes__grid">${ROUTES.map(([href, ic, t, d, art]) => html`<li><a class="route route--art${art.startsWith('saha-') ? ' route--saha' : ''}" href="${href}">
-      <span class="route__art" aria-hidden="true">${img(art, '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 46vw, 92vw', cls: 'route__img' })}</span>
+      <span class="route__art" aria-hidden="true">${img(art, '', { sizes: '(min-width: 1100px) 380px, (min-width: 560px) 46vw, 110px', cls: 'route__img' })}</span>
       <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
       <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
     </a></li>`)}</ul>
@@ -402,7 +402,7 @@ ${latest.length ? section({
   cls: 'section--alt',
   title: 'Kombi rehberi: son yazılar',
   intro: 'Mevsimsel bakım, enerji tasarrufu ve karar destek rehberleri.',
-  body: html`<ul class="posts posts--3">${latest.map((p) => postCard(p))}</ul><p class="center-link"><a class="link-strong" href="/blog/">Tüm yazılar${icon('chev-r', 'ico ico--sm')}</a></p>`,
+  body: html`<ul class="posts posts--3 posts--kaydir">${latest.map((p) => postCard(p))}</ul><p class="center-link"><a class="link-strong" href="/blog/">Tüm yazılar${icon('chev-r', 'ico ico--sm')}</a></p>`,
 }) : ''}
 
 ${section({
