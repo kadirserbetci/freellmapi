@@ -19,3 +19,8 @@ Statik site üreticisi: `node src/build.mjs` → `dist/`. Kontrol: `node tests/c
 - "WhatsApp'tan Ara" düğmesi sohbeti açar. Sesli arama, sohbetteki telefon simgesinden yapılır.
 - 187 ve 112 gibi acil numaralar düz metin olarak yazılır, bağlantı olmaz. Bu, işletme sahibinin kararıdır.
 - `tests/check.mjs` ve `tests/e2e.mjs` bu kuralı denetler.
+
+## Yayın kuralı
+
+- Vercel'e (ve diğer barındırma hizmetlerine) yükleme, işletme sahibi açıkça "Vercel'den yükle" diyene kadar yapılmaz; anahtar harcanmaz.
+- Ara önizlemeler yalnızca Claude önizlemesine (artifact) gönderilir. Canlı siteye (kombi724ankara.com) onaysız dokunulmaz.

@@ -14,8 +14,8 @@ import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
 import { kombiEkrani } from './ekran.mjs';
-import { brandLogoMarquee, brandLogoRow, factsBand } from './markalar.mjs';
-import { BRANDS } from '../content/markalar.mjs';
+import { brandLogo, brandLogoMarquee, brandLogoRow, factsBand } from './markalar.mjs';
+import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
@@ -133,7 +133,7 @@ export function homePage(posts = []) {
         ${HERO_HIZMET.map(([href, t]) => html`<li><a href="${href}">${t}</a></li>`)}
         <li class="gx__acil"><a href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombim acil arıza verdi, servis talep ediyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-acil">${icon('alert', 'ico')}Acil Arıza Desteği</a></li>
       </ul>
-      <p class="gx__vaat">Tüm marka ve model kombilerde, <b>kapınıza gelen profesyonel teknik servis.</b> Ücret işlemden önce bildirilir, onayınız olmadan onarıma başlanmaz.</p>
+      <p class="gx__vaat"><b>Kapınıza gelen profesyonel teknik servis.</b> Ücret işlemden önce bildirilir, onayınız olmadan onarıma başlanmaz.</p>
       <div class="gx__eylem">
         <a class="gx__wa" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero" title="${waAraIpucu}" aria-label="WhatsApp’tan arayın veya yazın: ${site.phone.display}">
           <span class="gx__wa-ico">${icon('whatsapp', 'ico')}</span>
@@ -143,6 +143,13 @@ export function homePage(posts = []) {
           <span class="gx__kayit-ico">${icon('form', 'ico')}</span>
           <span class="gx__kayit-yazi"><strong>Servis Kaydı Aç</strong><small>1 dakikada oluşturun</small></span>
         </a>
+      </div>
+      <div class="gx__marka">
+        <p class="gx__marka-bas" id="gx-marka">${icon('check', 'ico')}<span><strong>Tüm marka ve modellere hizmet veriyoruz</strong> <small>Listede olmayan markalar dahil</small></span></p>
+        <ul class="gx__marka-liste" aria-labelledby="gx-marka">
+          ${BRANDS.map((b) => html`<li><a href="${brandPath(b.slug)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}
+        </ul>
+        <p class="gx__marka-not">Bağımsız kombi servisiyiz; logoları gösterilen markaların yetkili servisi değildir.</p>
       </div>
     </div>
     <div class="gx__sag">
@@ -163,7 +170,7 @@ export function homePage(posts = []) {
       </figure>
     </div>
     <ul class="gx__guven" aria-label="Neden Kombi 7/24 Ankara">
-      <li>${icon('gear', 'ico')}<span><b>Tüm marka ve model</b><small>Tüm kombilere servis</small></span></li>
+      <li>${icon('gear', 'ico')}<span><b>Yerinde servis</b><small>Kapınıza geliyoruz</small></span></li>
       <li>${icon('pin', 'ico')}<span><b>Merkez ilçelerde</b><small>Ankara’nın dört bir yanında</small></span></li>
       <li>${icon('clock', 'ico')}<span><b>7/24 servis talebi</b><small>Gece gündüz yazabilirsiniz</small></span></li>
       <li>${icon('shield', 'ico')}<span><b>Şeffaf ücret</b><small>İşlemden önce bildirilir</small></span></li>
