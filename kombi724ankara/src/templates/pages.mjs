@@ -144,13 +144,6 @@ export function homePage(posts = []) {
           <span class="gx__kayit-yazi"><strong>Servis Kaydı Aç</strong><small>1 dakikada oluşturun</small></span>
         </a>
       </div>
-      <div class="gx__marka">
-        <p class="gx__marka-bas" id="gx-marka">${icon('check', 'ico')}<span><strong>Tüm marka ve modellere hizmet veriyoruz</strong> <small>Listede olmayan markalar dahil</small></span></p>
-        <ul class="gx__marka-liste" aria-labelledby="gx-marka">
-          ${BRANDS.map((b) => html`<li><a href="${brandPath(b.slug)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}
-        </ul>
-        <p class="gx__marka-not">Bağımsız kombi servisiyiz; logoları gösterilen markaların yetkili servisi değildir.</p>
-      </div>
     </div>
     <div class="gx__sag">
       <figure class="gx__foto">
@@ -175,9 +168,15 @@ export function homePage(posts = []) {
       <li>${icon('clock', 'ico')}<span><b>7/24 servis talebi</b><small>Gece gündüz yazabilirsiniz</small></span></li>
       <li>${icon('shield', 'ico')}<span><b>Şeffaf ücret</b><small>İşlemden önce bildirilir</small></span></li>
     </ul>
-    <p class="credit gx__not">Temsilî görsel, yapay zekâ ile üretilmiştir · <a href="/gorsel-kaynaklari/#yapay-zeka">Görsel kaynakları</a></p>
   </div>
   <nav class="gx__ilceler" aria-label="Hizmet verilen ilçeler"><div class="wrap"><span class="gx__ilceler-bas">${icon('pin', 'ico ico--sm')}Hizmet bölgeleri</span><ul>${districts.map((d) => html`<li><a href="/bolgeler/${d.path}/">${d.name}</a></li>`)}</ul></div></nav>
+  <div class="gx__markalar"><div class="wrap">
+    <p class="gx__marka-bas" id="gx-marka">${icon('check', 'ico')}<span><strong>Tüm marka ve modellere hizmet veriyoruz</strong> <small>Listede olmayan markalar dahil</small></span></p>
+    <ul class="gx__marka-liste" aria-labelledby="gx-marka">
+      ${BRANDS.map((b) => html`<li><a href="${brandPath(b.slug)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}
+    </ul>
+    <p class="gx__marka-not">Bağımsız kombi servisiyiz; logoları gösterilen markaların yetkili servisi değildir.</p>
+  </div></div>
   <div class="wrap">
     <form class="quick" action="https://wa.me/${site.whatsapp.number}" method="get" target="_blank" rel="noopener" data-quick-form aria-labelledby="hizli-baslik">
       <p class="quick__title" id="hizli-baslik">${icon('whatsapp')}Hızlı servis talebi</p>
