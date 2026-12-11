@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 // Kombi Teknik Bilgi Merkezi, hata kodu kütüphanesi ve marka rehberi şablonları.
 import { arizaBulucu } from './sihirbaz.mjs';
 import { site } from '../config.mjs';
@@ -706,12 +705,9 @@ const parcaLink = (p) => { const a = p[0] && articleByKey[`kombi-parcalari/${p[0
 // Birleşik kod tablosu: kod | anlam + tür + açıklama + kontrol edilen parçalar
 const kodTablo = (m) => html`<div class="codes-wrap"><table class="codes codes--model codes--rehber" data-codes><caption class="sr-only">${esc(mAd(m))} arıza kodları, anlamları ve açıklamaları</caption><thead><tr><th scope="col">Kod</th><th scope="col">Anlamı, açıklaması ve çözümü</th></tr></thead><tbody>${m.kodlar.map((r) => html`<tr data-tur="${r.tur}"><th scope="row" data-label="Kod"><span class="code-pill${r.kod.length > 9 ? ' code-pill--uzun' : ''}">${esc(r.kod)}</span></th><td class="kt-hucre"><p class="kt-anlam"><span class="mt-tur mt-tur--${r.tur}">${esc(REHBER_TURLER[r.tur] || 'Diğer')}</span><strong>${esc(r.anlam)}</strong></p><div class="kt-blok"><p class="kt-blok__t">Ne anlama gelir?</p><p class="kt-aciklama">${esc(r.ne)}</p></div><div class="kt-blok kt-blok--cozum"><p class="kt-blok__t">${icon('check', 'ico ico--sm')}Nasıl düzeltilir?${r.cozumGenel ? html`<span class="kt-genel">genel öneri</span>` : ''}</p><p class="kt-aciklama">${esc(r.cozum)}</p></div>${r.parca.length ? html`<p class="kt-parca"><span class="kt-parca__t">Kontrol edilen parçalar</span><span class="mt-parcalar">${r.parca.map(parcaLink)}</span></p>` : ''}</td></tr>`)}</tbody></table></div>`;
 // Marka logosu; logosu olmayan markada yazı işareti
-const KOD_LOGO = JSON.parse(readFileSync(new URL('../content/kod-logolari.json', import.meta.url), 'utf8'));
 export const markaLogo = (slug, name, { eager = false } = {}) => {
   const b = BRANDS.find((x) => x.slug === slug);
   if (b?.logo) return brandLogo(b, { eager });
-  const k = KOD_LOGO[slug];
-  if (k) return html`<img class="brandlogo brandlogo--foto" src="/images/markalar/${k.file}" width="${k.w}" height="${k.h}" alt="${esc(name)} logosu" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
   return html`<span class="wordmark wordmark--${slug}" role="img" aria-label="${esc(name)}">${markaH(slug, name)}</span>`;
 };
 const modelGorsel = (m, g, i, { eager = false } = {}) => html`<img src="${g.src}" width="${g.w}" height="${g.h}" alt="${esc(mAd(m))} kombi ${i ? `görseli ${i + 1}` : 'kontrol paneli'}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
