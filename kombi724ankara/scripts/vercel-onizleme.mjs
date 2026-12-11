@@ -123,9 +123,14 @@ if (KURU) {
 }
 
 // 4) Hesap ve dağıtım
+// Kişisel anahtar /v2/user'dan, yalnızca bir hesaba (takıma) bağlı anahtar ise projenin kendisinden hesabı bulur.
 const me = await api('GET', '/v2/user');
-if (me.status !== 200) { console.error('Vercel hesabına erişilemedi:', me.status, me.body); process.exit(1); }
-const teamId = me.body.user?.defaultTeamId;
+let teamId = me.status === 200 ? me.body.user?.defaultTeamId : undefined;
+if (me.status !== 200) {
+  const p = await api('GET', `/v9/projects/${encodeURIComponent(NAME)}`);
+  if (p.status !== 200) { console.error('Vercel hesabına erişilemedi:', me.status, me.body, '/ proje:', p.status, p.body); process.exit(1); }
+  teamId = p.body.accountId?.startsWith('team_') ? p.body.accountId : undefined;
+}
 const q = teamId ? `teamId=${encodeURIComponent(teamId)}` : '';
 const deployBody = {
   name: NAME,
