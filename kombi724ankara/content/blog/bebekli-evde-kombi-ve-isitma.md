@@ -45,7 +45,7 @@ Kışın ısınan evde hava kuru hissedilir. Bağıl nemin yaklaşık **yüzde 4
 
 ## Hava kalitesi ve CO dedektörü
 
-- Evde mutlaka **karbonmonoksit dedektörü** bulunsun.
+- Evde mutlaka **karbon monoksit dedektörü** bulunsun.
 - Günde birkaç kez kısa ve tam açarak havalandırın; bu sırada bebeği soğuk hava akımından uzak tutun.
 - Kombinin yıllık bakımını ısıtma sezonundan önce yaptırın. [Kombi bakımı](/hizmetler/kombi-bakimi/) yanmanın güvenli olduğunu doğrular.
 

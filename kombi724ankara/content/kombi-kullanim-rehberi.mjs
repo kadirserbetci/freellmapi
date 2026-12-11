@@ -461,7 +461,7 @@ Kombinin açık olması, sürekli yandığı anlamına gelmez. Açık bir kombi 
 Kışın ısıtmanın sürekli açık kalması, ancak bir **oda termostatıyla** birlikte mantıklıdır. Termostat yoksa kombi evin ısınıp ısınmadığını bilmeden çalışır; bu durumda sıcaklık ayarını düşük tutmak veya termostat taktırmak önerilir.`,
     faq: [
       ['Bekleme konumunda kombi elektrik harcar mı?', 'Ekran ve kart için çok az elektrik harcar; bu tüketim genellikle ihmal edilebilir düzeydedir.'],
-      ['Kombiyi sürekli açık bırakmak güvenli mi?', 'Bakımlı bir kombi güvenlik sistemleri sayesinde açık bırakılmak üzere tasarlanmıştır. Düzenli bakım ve karbonmonoksit dedektörü önerilir.'],
+      ['Kombiyi sürekli açık bırakmak güvenli mi?', 'Bakımlı bir kombi güvenlik sistemleri sayesinde açık bırakılmak üzere tasarlanmıştır. Düzenli bakım ve karbon monoksit dedektörü önerilir.'],
     ],
   },
   {

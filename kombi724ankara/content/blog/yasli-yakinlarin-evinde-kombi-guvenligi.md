@@ -13,9 +13,9 @@ sources: Dünya Sağlık Örgütü konut ve sağlık rehberi (2018) ve doğal ga
 
 Yalnız yaşayan anne, baba veya büyükler için kombi hem konforun hem güvenliğin merkezindedir. Soğuğa karşı daha hassas olabilen, koku ve sesi daha geç fark edebilen ya da eğilip kalkmakta zorlanan biri için birkaç basit önlem büyük fark yaratır.
 
-## 1. Karbonmonoksit dedektörü
+## 1. Karbon monoksit dedektörü
 
-Karbonmonoksit renksiz ve kokusuzdur. Belirtileri olan baş ağrısı, yorgunluk ve baş dönmesi; yaşlılarda kolayca başka nedenlere bağlanabilir. Kombinin bulunduğu evde **sesli CO dedektörü** bulunması bu yüzden özellikle önemlidir. Dedektörün yerini ve bakımını [kombi ve karbonmonoksit](/blog/kombi-ve-karbonmonoksit-guvenligi/) yazımızda anlattık.
+Karbon monoksit renksiz ve kokusuzdur. Belirtileri olan baş ağrısı, yorgunluk ve baş dönmesi; yaşlılarda kolayca başka nedenlere bağlanabilir. Kombinin bulunduğu evde **sesli CO dedektörü** bulunması bu yüzden özellikle önemlidir. Dedektörün yerini ve bakımını [kombi ve karbon monoksit](/blog/kombi-ve-karbonmonoksit-guvenligi/) yazımızda anlattık.
 
 ## 2. Yeterli ısınma
 
@@ -57,4 +57,4 @@ Yaşlı yakınlarınızın kombisinin bakımını ısıtma sezonundan önce plan
 Çoğu zaman tasarruf kaygısı veya ayarların karmaşık gelmesi nedeniyle olur. Basit bir oda termostatı ve makul bir sabit sıcaklık ayarı, kombinin açılıp kapatılmasına gerek bırakmaz. Tasarrufun doğru yollarını birlikte konuşmak da yardımcı olur.
 
 ### CO dedektörü yerine pencereyi aralık bırakmak yeterli mi?
-Hayır. Havalandırma önemlidir ama karbonmonoksit sızıntısını haber vermez. Dedektör, insanın fark edemediği bir tehlikeyi sesli olarak bildirir.
+Hayır. Havalandırma önemlidir ama karbon monoksit sızıntısını haber vermez. Dedektör, insanın fark edemediği bir tehlikeyi sesli olarak bildirir.

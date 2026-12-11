@@ -269,14 +269,14 @@ Hermetik olması, kombinin hiç zararlı gaz çıkarmayacağı anlamına gelmez;
     safety: true,
   }),
 
-  T('Karbonmonoksit (CO)', 'karbonmonoksit', {
+  T('Karbon monoksit (CO)', 'karbonmonoksit', {
     en: 'carbon monoxide',
-    desc: 'Karbonmonoksit (CO) nedir, kombiden nasıl kaynaklanabilir? Zehirlenme belirtileri, CO dedektörü, risk oluşturan durumlar ve acil durumda yapılacaklar.',
+    desc: 'Karbon monoksit (CO) nedir, kombiden nasıl kaynaklanabilir? Zehirlenme belirtileri, CO dedektörü, risk oluşturan durumlar ve acil durumda yapılacaklar.',
     parts: ['baca-sistemi', 'bruler', 'fan-motoru'],
     related: ['kombi-bakimi/baca-gazi-analizi-nedir', 'kombi-nasil-calisir/kombinin-baca-ve-atik-gaz-sistemi', 'kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'teknik-sozluk/co-dedektoru'],
     body: `## Neden tehlikelidir?
 
-Karbonmonoksit **renksiz, kokusuz ve tatsız** bir gazdır. Solunduğunda kandaki hemoglobine oksijenden çok daha kolay bağlanır ve vücudun oksijen almasını engeller. Kokusu olmadığı için fark edilmeden birikebilir. Doğal gaza katılan koku maddesi yalnızca **gaz kaçağını** fark ettirir; yanma sonucu oluşan CO'yu fark ettirmez.
+Karbon monoksit **renksiz, kokusuz ve tatsız** bir gazdır. Solunduğunda kandaki hemoglobine oksijenden çok daha kolay bağlanır ve vücudun oksijen almasını engeller. Kokusu olmadığı için fark edilmeden birikebilir. Doğal gaza katılan koku maddesi yalnızca **gaz kaçağını** fark ettirir; yanma sonucu oluşan CO'yu fark ettirmez.
 
 ## Kombiden nasıl kaynaklanabilir?
 
@@ -627,7 +627,7 @@ Konvansiyonel kombilerin eşanjörü ve bacası yoğuşma suyuna dayanacak şeki
   T('Bacalı kombi', 'bacali-kombi', {
     en: 'open-flued boiler',
     def: 'Yanma havasını kurulu olduğu odadan alan ve atık gazı doğal çekişle bina bacasına veren açık yanma odalı (atmosferik) kombi.',
-    desc: 'Bacalı (atmosferik) kombi nedir? Hermetik kombiden farkı, havalandırma ve baca çekişi şartları, bacalı cihazlarda karbonmonoksit riski.',
+    desc: 'Bacalı (atmosferik) kombi nedir? Hermetik kombiden farkı, havalandırma ve baca çekişi şartları, bacalı cihazlarda karbon monoksit riski.',
     link: '/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/kombinin-baca-ve-atik-gaz-sistemi/',
     parts: ['baca-sistemi', 'bruler'],
     related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'teknik-sozluk/hermetik-kombi', 'teknik-sozluk/karbonmonoksit', 'teknik-sozluk/co-dedektoru'],
@@ -639,7 +639,7 @@ Bacalı kombide yanma odası açıktır. Brülör, yanma için gereken havayı *
 
 Bacalı bir cihazın güvenli çalışması, iki şeye bağlıdır:
 
-1. **Odaya yeterli taze hava girmesi.** Kapı ve pencereler sıkı kapalıysa, havalandırma menfezleri tıkanmışsa yanma için hava yetmez, eksik yanma ve karbonmonoksit oluşabilir.
+1. **Odaya yeterli taze hava girmesi.** Kapı ve pencereler sıkı kapalıysa, havalandırma menfezleri tıkanmışsa yanma için hava yetmez, eksik yanma ve karbon monoksit oluşabilir.
 2. **Bacanın iyi çekmesi.** Tıkalı, yetersiz kesitli veya başka cihazlarla paylaşılan baca, gazların geri dönmesine yol açabilir.
 
 Bacalı cihazlarda baca gazı geri tepmesini algılayan bir **baca sensörü (baca termostatı)** bulunur; gaz geri gelirse cihazı kapatır. Bu parçanın devre dışı bırakılması hayati risk oluşturur.
@@ -663,14 +663,14 @@ Bacalı cihazlarda baca gazı geri tepmesini algılayan bir **baca sensörü (ba
 
   T('CO dedektörü', 'co-dedektoru', {
     en: 'carbon monoxide alarm',
-    def: 'Ortamdaki karbonmonoksit gazını ölçen ve tehlikeli seviyede sesli alarm veren cihaz. Gaz kaçak dedektöründen farklıdır.',
-    desc: 'CO dedektörü nedir, nereye takılır? Karbonmonoksit alarmı ile doğal gaz alarmının farkı, yerleşim, test ve kullanım ömrü hakkında bilmeniz gerekenler.',
+    def: 'Ortamdaki karbon monoksit gazını ölçen ve tehlikeli seviyede sesli alarm veren cihaz. Gaz kaçak dedektöründen farklıdır.',
+    desc: 'CO dedektörü nedir, nereye takılır? Karbon monoksit alarmı ile doğal gaz alarmının farkı, yerleşim, test ve kullanım ömrü hakkında bilmeniz gerekenler.',
     related: ['kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'kombi-bakimi/baca-gazi-analizi-nedir', 'teknik-sozluk/karbonmonoksit', 'teknik-sozluk/bacali-kombi'],
     body: `## İki farklı alarm
 
 | | CO dedektörü | Doğal gaz (metan) dedektörü |
 |---|---|---|
-| Neyi algılar? | Yanmadan çıkan karbonmonoksiti | Kaçan doğal gazı |
+| Neyi algılar? | Yanmadan çıkan karbon monoksiti | Kaçan doğal gazı |
 | Neden önemli? | CO kokusuzdur, fark edilmez | Kokulu olsa da uyurken fark edilmeyebilir |
 | Tipik yer | Cihazın bulunduğu oda ve yatak odaları | Doğal gaz havadan hafif olduğu için tavana yakın |
 
@@ -1371,7 +1371,7 @@ Musluk açılınca su akışı bir membranı veya akış sensörünü harekete g
 
 ## Bacalı ve hermetik şofben
 
-Eski şofbenlerin çoğu bacalıdır; yanma havasını bulunduğu ortamdan alır. Bu tip cihazların banyoda veya havalandırması yetersiz yerlerde kullanılması **karbonmonoksit zehirlenmesi** riskini artırır. Hermetik şofbenler, kombiler gibi havayı dışarıdan alır ve gazı fanla dışarı atar.
+Eski şofbenlerin çoğu bacalıdır; yanma havasını bulunduğu ortamdan alır. Bu tip cihazların banyoda veya havalandırması yetersiz yerlerde kullanılması **karbon monoksit zehirlenmesi** riskini artırır. Hermetik şofbenler, kombiler gibi havayı dışarıdan alır ve gazı fanla dışarı atar.
 
 ## Güvenlik
 
@@ -1618,7 +1618,7 @@ Bir metreküp doğal gazı tam yakmak için teorik olarak belli bir miktar hava 
 
 - **λ = 1:** Teorik hava miktarı.
 - **λ > 1:** Fazla hava. Kombilerde tipik değerler 1,2–1,5 civarındadır; kesin aralık cihazın kılavuzunda verilir.
-- **λ < 1:** Hava eksik. Eksik yanma ve karbonmonoksit riski.
+- **λ < 1:** Hava eksik. Eksik yanma ve karbon monoksit riski.
 
 ## Baca gazı analiziyle ilişkisi
 
@@ -1840,7 +1840,7 @@ Hat vanaları kapatılıp elek kapağı açılır, elek temizlenir ve yerine tak
   T('Kurum', 'kurum', {
     en: 'soot',
     def: 'Eksik yanma sonucunda oluşan siyah karbon birikintisi; kombide görülmesi yanma ayarında veya hava yolunda sorun olduğunu gösterir.',
-    desc: 'Kombide kurum neden olur? Eksik yanma, karbonmonoksit riski, eşanjör ve brülördeki siyah birikinti, sarı alev ve servis gerektiren belirtiler.',
+    desc: 'Kombide kurum neden olur? Eksik yanma, karbon monoksit riski, eşanjör ve brülördeki siyah birikinti, sarı alev ve servis gerektiren belirtiler.',
     parts: ['bruler', 'ana-esanjor', 'fan-motoru', 'baca-sistemi'],
     faults: ['kombi-fazla-gaz-yakiyor', 'kombi-asiri-isiniyor', 'kombi-alevi-kesiyor'],
     related: ['kombi-bakimi/baca-gazi-analizi-nedir', 'teknik-sozluk/karbonmonoksit', 'teknik-sozluk/hava-fazlalik-katsayisi'],
@@ -1865,7 +1865,7 @@ Bu belirtiler genellikle bakım sırasında kombi açıldığında fark edilir. 
 
 ## Neden ciddiye alınmalı?
 
-1. **Karbonmonoksit:** Eksik yanmanın diğer ürünü CO'dur; renksiz ve kokusuzdur.
+1. **Karbon monoksit:** Eksik yanmanın diğer ürünü CO'dur; renksiz ve kokusuzdur.
 2. **Verim kaybı:** Kurum ısıyı iyi iletmez; eşanjörde biriktiğinde gaz tüketimi artar.
 3. **Tıkanma ve aşırı ısınma:** Biriken kurum gaz geçişini daraltır, yanmayı daha da kötüleştirir.
 

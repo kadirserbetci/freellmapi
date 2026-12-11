@@ -13,6 +13,7 @@ import { icon, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
+import { kombiEkrani } from './ekran.mjs';
 import { brandLogoMarquee, brandLogoRow, factsBand } from './markalar.mjs';
 import { BRANDS } from '../content/markalar.mjs';
 import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
@@ -60,11 +61,11 @@ export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'li
 // Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
 const ROUTES = [
   ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-kombi-tamiri'],
-  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-kombi-bakimi'],
+  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'saha-revizyon'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ai-petek-temizleme-makinesi'],
   ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ai-kombi-ariza-tespiti'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Güvenli kontroller ve servis gerektiren durumlar.', 'ai-kombi-manometre'],
-  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ai-ankara-kombi-servisi'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-kombi-manometre'],
+  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ai-kombi-uc-yollu-vana'],
 ];
 
 // Ana sayfa hizmet kartları: "neler yapılır" (hizmet sayfalarındaki adımların özeti)
@@ -156,12 +157,12 @@ export function homePage(posts = []) {
 <section class="routes" aria-labelledby="yonlendirme-baslik">
   <div class="wrap">
     <h2 id="yonlendirme-baslik" class="routes__title">Ne yapmak istiyorsunuz?</h2>
-    <ul class="routes__grid">${ROUTES.map(([href, ic, t, d, art]) => html`<li><a class="route route--art" href="${href}">
+    <ul class="routes__grid">${ROUTES.map(([href, ic, t, d, art]) => html`<li><a class="route route--art${art.startsWith('saha-') ? ' route--saha' : ''}" href="${href}">
       <span class="route__art" aria-hidden="true">${img(art, '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 46vw, 92vw', cls: 'route__img' })}</span>
       <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
       <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
     </a></li>`)}</ul>
-    <p class="credit routes__not">Kart görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
+    <p class="credit routes__not">Bakım kartındaki fotoğraf sahadan; diğer kart görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
   </div>
 </section>
 
@@ -286,9 +287,10 @@ ${section({
     <div class="codefind__head">
       <p class="eyebrow eyebrow--light">Kombi hata kodları</p>
       <h2 id="kod-baslik">Ekrandaki kodu yazın</h2>
-      <p>12 marka için üretici belgelerinden doğrulanmış kod anlamları, olası nedenler ve güvenle yapabileceğiniz kontroller.</p>
+      <p>12 marka için üretici belgelerinden doğrulanmış kod anlamları ve olası nedenler. Hangi kodu görürseniz görün servis kaydı açın; ekibimiz gelsin, kombinize baksın.</p>
     </div>
     ${kbSearchBox({ id: 'ana-kod-ara', scope: 'kod', placeholder: 'Kodu yazın (ör. F28, E01)' })}
+    ${kombiEkrani()}
     <ul class="codefind__brands">${codeBrandLinks.map(([href, name]) => html`<li><a href="${href}">${name}</a></li>`)}<li><a class="codefind__all" href="/kombi-hata-kodlari/">Tüm hata kodları${icon('chev-r', 'ico ico--sm')}</a></li></ul>
   </div>
 </section>

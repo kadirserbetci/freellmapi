@@ -266,7 +266,7 @@ Kombi verimi, yakılan gazın enerjisinin ne kadarının suya aktarıldığıdı
 Baca gazı analizi, gidiş-dönüş sıcaklık ölçümleri ve çalışma döngüsünün gözlemlenmesiyle. Bu ölçümler bakımın parçasıdır.`,
     faq: [
       ['Eski kombinin verimi düşer mi?', 'Bakımsız kalan her kombide verim zamanla düşer. Düzenli bakım bu düşüşü büyük ölçüde sınırlar.'],
-      ['Verim düşüklüğü güvenlik sorunu mudur?', 'Her zaman değildir; ancak eksik yanma kaynaklı verim düşüklüğü karbonmonoksit riskiyle birlikte görülebilir ve ölçümle kontrol edilmelidir.'],
+      ['Verim düşüklüğü güvenlik sorunu mudur?', 'Her zaman değildir; ancak eksik yanma kaynaklı verim düşüklüğü karbon monoksit riskiyle birlikte görülebilir ve ölçümle kontrol edilmelidir.'],
     ],
   },
 ];

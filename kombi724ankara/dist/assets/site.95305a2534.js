@@ -1059,5 +1059,70 @@
     }
   })();
 
+  // Ana sayfa kod bulucu: kombi ekranında doğrulanmış örnek kodlar sırayla gösterilir (ekran.mjs ile aynı segment tablosu)
+  (function () {
+    var lcd = document.querySelector('[data-ekran]');
+    if (!lcd) return;
+    var SEG = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg',
+      A: 'abcefg', B: 'cdefg', C: 'adef', D: 'bcdeg', E: 'adefg', F: 'aefg', H: 'bcefg', L: 'def', P: 'abefg', U: 'bcdef', Y: 'bcdfg', '-': 'g' };
+    var kodSvg = lcd.querySelector('.lcd__kod');
+    var hucreler = kodSvg ? kodSvg.querySelectorAll('g[data-h]') : [];
+    var ogeler = [].slice.call(lcd.querySelectorAll('.lcd__liste a'));
+    var marka = lcd.querySelector('.lcd__marka'), anlam = lcd.querySelector('.lcd__anlam'), git = lcd.querySelector('.lcd__git');
+    if (ogeler.length < 2 || !hucreler.length || !marka || !anlam || !git) return;
+    var mm = window.matchMedia;
+    var azHareket = mm && mm('(prefers-reduced-motion: reduce)').matches;
+    var sira = 0, gorunur = false, ustunde = false, zaman = null;
+    function ciz(kod) {
+      var hs = [];
+      String(kod).toUpperCase().split('').forEach(function (ch) {
+        if (ch === '.') { if (hs.length) hs[hs.length - 1].dp = true; return; }
+        hs.push({ ch: ch, dp: false });
+      });
+      var bos = hucreler.length - hs.length;
+      [].forEach.call(hucreler, function (g, i) {
+        var h = hs[i - bos] || { ch: '', dp: false };
+        var yanan = SEG[h.ch] || '';
+        [].forEach.call(g.querySelectorAll('.seg'), function (p) {
+          var s = p.getAttribute('data-s');
+          p.classList.toggle('on', s === 'dp' ? h.dp : yanan.indexOf(s) > -1);
+        });
+      });
+      kodSvg.setAttribute('aria-label', kod);
+    }
+    function goster(i) {
+      var a = ogeler[i];
+      lcd.classList.remove('is-yanip');
+      lcd.classList.add('is-degis');
+      setTimeout(function () {
+        ciz(a.getAttribute('data-kod'));
+        marka.textContent = '';
+        marka.appendChild(document.createTextNode(a.getAttribute('data-marka') + ' kombilerde '));
+        var st = document.createElement('strong'); st.textContent = a.getAttribute('data-kod'); marka.appendChild(st);
+        anlam.textContent = a.getAttribute('data-anlam');
+        git.setAttribute('href', a.getAttribute('href'));
+        lcd.classList.remove('is-degis');
+        void lcd.offsetWidth;
+        lcd.classList.add('is-yanip');
+      }, azHareket ? 0 : 260);
+    }
+    function ileri() { sira = (sira + 1) % ogeler.length; goster(sira); }
+    function ayarla() {
+      var calis = gorunur && !ustunde && !document.hidden && !azHareket;
+      if (calis && !zaman) zaman = setInterval(ileri, 4200);
+      if (!calis && zaman) { clearInterval(zaman); zaman = null; }
+    }
+    lcd.addEventListener('mouseenter', function () { ustunde = true; ayarla(); });
+    lcd.addEventListener('mouseleave', function () { ustunde = false; ayarla(); });
+    lcd.addEventListener('focusin', function () { ustunde = true; ayarla(); });
+    lcd.addEventListener('focusout', function () { ustunde = false; ayarla(); });
+    var govde = lcd.querySelector('.lcd__govde');
+    if (govde) govde.addEventListener('click', ileri);
+    document.addEventListener('visibilitychange', ayarla);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { gorunur = es[0].isIntersecting; ayarla(); }, { threshold: 0.35 }).observe(lcd);
+    } else { gorunur = true; ayarla(); }
+  })();
+
   setupConsent();
 })();

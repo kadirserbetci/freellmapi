@@ -723,7 +723,7 @@ export const parts = [
       'Brülör contasının yıpranması',
     ],
     results: [
-      'Yanma verimi düşer, karbonmonoksit oluşma riski artar',
+      'Yanma verimi düşer, karbon monoksit oluşma riski artar',
       'Eşanjör kurumlanır',
       'Alev algılama sorunları ve kilitlenmeler artar',
     ],
@@ -838,7 +838,7 @@ export const parts = [
     ],
     results: [
       'Kombi güvenlik gereği çalışmaz',
-      'Bağlantı kaçağında atık gaz ve karbonmonoksit içeri sızabilir',
+      'Bağlantı kaçağında atık gaz ve karbon monoksit içeri sızabilir',
       'Yanma kalitesi bozulur',
     ],
     checks: [
@@ -847,7 +847,7 @@ export const parts = [
       'Eğim ve yoğuşma suyu dönüşü',
       'Baca gazı analizi',
     ],
-    user: 'Baca ucunun önünü açık tutun; kışın kar ve buz birikmesini kontrol edin. Karbonmonoksit dedektörü kullanmanız önerilir. Baca bağlantılarına müdahale etmeyin.',
+    user: 'Baca ucunun önünü açık tutun; kışın kar ve buz birikmesini kontrol edin. Karbon monoksit dedektörü kullanmanız önerilir. Baca bağlantılarına müdahale etmeyin.',
     faults: ['kombi-surekli-kapaniyor', 'kombi-alevi-kesiyor', 'kombi-atesleme-yapmiyor'],
     service: 'kombi-bakimi',
     faq: [

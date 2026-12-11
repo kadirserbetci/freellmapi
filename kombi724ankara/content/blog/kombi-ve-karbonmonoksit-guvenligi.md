@@ -1,7 +1,7 @@
 ---
-title: Kombi ve Karbonmonoksit: Riskler, Belirtiler ve Dedektör
-seoTitle: Kombi ve Karbonmonoksit Güvenliği | Kombi 7/24 Ankara
-description: Karbonmonoksit nedir, kombide hangi durumlarda oluşur, zehirlenme belirtileri nelerdir? CO dedektörü seçimi ve yerleşimi, şüphe durumunda yapılacaklar.
+title: Kombi ve Karbon monoksit: Riskler, Belirtiler ve Dedektör
+seoTitle: Kombi ve Karbon monoksit Güvenliği | Kombi 7/24 Ankara
+description: Karbon monoksit nedir, kombide hangi durumlarda oluşur, zehirlenme belirtileri nelerdir? CO dedektörü seçimi ve yerleşimi, şüphe durumunda yapılacaklar.
 date: 2026-09-19
 updated: 2026-12-01
 category: teknik-bilgiler
@@ -10,10 +10,10 @@ coverAlt: Dış duvardaki kombi baca ucunun kontrolü
 services: kombi-bakimi
 kb: kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi, kombi-parcalari/baca-sistemi, kombi-bakimi/baca-gazi-analizi-nedir
 related: kombi-servisi-secerken-dikkat-edilecekler, kombi-bakiminda-teknisyene-sorulacak-sorular
-sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — güvenlik uyarıları ve baca sistemi | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; EN 50291 — Konutlarda karbonmonoksit tespiti için elektrikli cihazlar standardı
+sources: Vaillant ecoTEC intro montaj ve bakım kılavuzu — güvenlik uyarıları ve baca sistemi | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; EN 50291 — Konutlarda karbon monoksit tespiti için elektrikli cihazlar standardı
 ---
 
-Karbonmonoksit (CO), yanmanın tam olarak gerçekleşmediği durumlarda oluşan **renksiz, kokusuz ve zehirli** bir gazdır. Kokusu olmadığı için insan duyularıyla fark edilemez. Doğru kurulmuş ve bakımlı bir kombi güvenli çalışır; risk, genellikle bakımsızlık, hatalı montaj veya baca sorunlarıyla ortaya çıkar.
+Karbon monoksit (CO), yanmanın tam olarak gerçekleşmediği durumlarda oluşan **renksiz, kokusuz ve zehirli** bir gazdır. Kokusu olmadığı için insan duyularıyla fark edilemez. Doğru kurulmuş ve bakımlı bir kombi güvenli çalışır; risk, genellikle bakımsızlık, hatalı montaj veya baca sorunlarıyla ortaya çıkar.
 
 > [!tehlike] Baş ağrısı, baş dönmesi, mide bulantısı veya olağandışı uyku hali evdeki birden fazla kişide aynı anda görülüyor ve dışarı çıkınca hafifliyorsa: kombiyi kapatın, pencereleri açın, ortamı terk edin ve 112’yi arayın.
 
@@ -33,7 +33,7 @@ Hermetik ve yoğuşmalı kombiler yanma havasını dışarıdan aldığı ve at�
 - Kombinin bulunduğu ortamda olağandışı yoğuşma
 - Baca bağlantılarında ayrılma veya hasar
 
-## Karbonmonoksit dedektörü
+## Karbon monoksit dedektörü
 
 Gazlı cihaz bulunan her evde CO dedektörü kullanılması önerilir.
 
@@ -52,7 +52,7 @@ Gazlı cihaz bulunan her evde CO dedektörü kullanılması önerilir.
 
 ## Sık sorulan sorular
 
-### Yoğuşmalı kombilerde de karbonmonoksit riski var mı?
+### Yoğuşmalı kombilerde de karbon monoksit riski var mı?
 Kapalı yanma odası riski azaltır; ancak bakımsızlık veya baca bağlantı sorunlarında risk tamamen ortadan kalkmaz. Dedektör ve düzenli bakım önerilir.
 
 ### Dedektör alarm verirse ne yapmalıyım?

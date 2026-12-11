@@ -1,7 +1,7 @@
 ---
 title: Evde Isı Kaybı Nasıl Tespit Edilir? Basit Yöntemler
 seoTitle: Evde Isı Kaybı Nasıl Bulunur? Basit Yöntemler | Kombi 7/24 Ankara
-description: Evin nereden ısı kaybettiğini bulmak için basit yöntemler: el ve kâğıt şerit testi, soğuk duvar ve küf izleri, pencerede yoğuşma, panjur kutusu, termal kamera ve öncelik sırası.
+description: Evin nereden ısı kaybettiğini bulmanın basit yolları: kâğıt şerit testi, soğuk duvar ve küf izleri, pencerede yoğuşma, panjur kutusu ve termal kamera.
 date: 2026-12-03
 updated: 2026-12-03
 category: enerji-verimliligi

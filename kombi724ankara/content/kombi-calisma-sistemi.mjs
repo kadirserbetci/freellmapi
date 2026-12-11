@@ -121,7 +121,7 @@ Doğal gazın büyük bölümü metandır. Metan, havadaki oksijenle birleşerek
 
 ## Tam yanma için üç koşul
 
-1. **Doğru gaz-hava oranı:** Yeterince hava yoksa yanma eksik kalır ve zehirli karbonmonoksit (CO) oluşur; fazla hava ise ısıyı bacadan boşa taşır.
+1. **Doğru gaz-hava oranı:** Yeterince hava yoksa yanma eksik kalır ve zehirli karbon monoksit (CO) oluşur; fazla hava ise ısıyı bacadan boşa taşır.
 2. **İyi karışım:** Gaz ve hava brülör yüzeyinde homojen karışmalıdır.
 3. **Atık gazın engelsiz atılması:** Yanma ürünleri dışarı atılamazsa yanma bozulur.
 
@@ -136,7 +136,7 @@ Kombi her zaman tam güçte yanmaz. Kart; gaz valfi ve (yoğuşmalılarda) fan d
 > [!tehlike] Yanma ayarı (gaz basıncı, CO₂/O₂ değerleri) yalnızca baca gazı analiz cihazıyla ve yetkin personel tarafından yapılır. Sarı ve isli alev, is kokusu, baş ağrısı veya baş dönmesi fark ederseniz kombiyi kapatın, ortamı havalandırın ve servis çağırın.`,
     faq: [
       ['Kombi alevi neden mavidir?', 'Tam yanmada doğal gaz alevi mavidir. Sarı-turuncu alev genellikle eksik yanmayı veya kirlenmeyi gösterir.'],
-      ['Karbonmonoksit dedektörü gerekli mi?', 'Gazlı cihaz bulunan evlerde karbonmonoksit dedektörü kullanılması önerilir; renksiz ve kokusuz olan bu gazı yalnızca dedektör algılar.'],
+      ['Karbon monoksit dedektörü gerekli mi?', 'Gazlı cihaz bulunan evlerde karbon monoksit dedektörü kullanılması önerilir; renksiz ve kokusuz olan bu gazı yalnızca dedektör algılar.'],
     ],
   },
   {
@@ -519,7 +519,7 @@ Kombinin güvenliği tek bir parçaya değil, birbirini tamamlayan katmanlara da
 
 Bazı korumalar koşul düzelince kendiliğinden kalkar (ör. düşük basınç doldurulunca). Ateşleme hatası, sahte alev veya aşırı ısınma gibi ciddi durumlarda ise kombi **kilitlenir** ve kullanıcı reset’i ister. Bu ayrım, kodun ciddiyetini anlamaya yardımcı olur.
 
-> [!tehlike] Hiçbir güvenlik elemanı köprülenmemeli, devre dışı bırakılmamalı veya ayarı değiştirilmemelidir. Bu tür müdahaleler yangın, patlama ve karbonmonoksit zehirlenmesi riskini doğrudan artırır.`,
+> [!tehlike] Hiçbir güvenlik elemanı köprülenmemeli, devre dışı bırakılmamalı veya ayarı değiştirilmemelidir. Bu tür müdahaleler yangın, patlama ve karbon monoksit zehirlenmesi riskini doğrudan artırır.`,
     faq: [
       ['Kombi neden bazen kendiliğinden düzelir?', 'Bazı korumalar koşul düzelince otomatik kalkar; örneğin basınç tamamlanınca kombi yeniden çalışır.'],
       ['Elektrik kesilince kombi güvenli midir?', 'Evet. Gaz valfi elektriksiz kaldığında yay kuvvetiyle kapanır.'],
@@ -555,7 +555,7 @@ Duvar tipi kombilerde baca çoğunlukla dış duvardan **yatay** çıkar. Dış 
 
 Baca ucu pencere, balkon ve havalandırma açıklıklarına yönetmelik ve üretici talimatlarının izin verdiği mesafede olmalı; önü kapanmamalıdır. Kar, buz ve kuş yuvası gibi engeller kombinin kilitlenmesine yol açar.
 
-> [!tehlike] Baca bağlantısındaki bir kaçak, atık gazın ve karbonmonoksitin yaşam alanına sızmasına neden olabilir. Baca montajı ve kontrolü yalnızca yetkin personel tarafından yapılmalıdır.`,
+> [!tehlike] Baca bağlantısındaki bir kaçak, atık gazın ve karbon monoksitin yaşam alanına sızmasına neden olabilir. Baca montajı ve kontrolü yalnızca yetkin personel tarafından yapılmalıdır.`,
     faq: [
       ['Bacadan çıkan beyaz duman normal mi?', 'Yoğuşmalı kombilerde soğuk havalarda baca ucundan beyaz buhar çıkması normaldir; bu, yoğuşan su buharıdır.'],
       ['Baca ucu rüzgârdan etkilenir mi?', 'Evet. Kuvvetli rüzgâra açık uçlar akışı bozabilir ve kombinin baca/fan hatası vermesine yol açabilir.'],

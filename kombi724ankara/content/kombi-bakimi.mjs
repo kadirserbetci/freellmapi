@@ -49,7 +49,7 @@ Bakım kayıt altına alınmalı; değişen parçalar ve ölçüm değerleri not
     body: `## Dört temel neden
 
 ### 1. Güvenlik
-Bakımda yanma kalitesi ölçülür, baca ve contaların sızdırmazlığı kontrol edilir, güvenlik düzeneklerinin doğru tepki verdiği doğrulanır. Karbonmonoksit riski taşıyan sorunlar çoğu zaman belirti vermeden gelişir; bu nedenle düzenli kontrol önemlidir.
+Bakımda yanma kalitesi ölçülür, baca ve contaların sızdırmazlığı kontrol edilir, güvenlik düzeneklerinin doğru tepki verdiği doğrulanır. Karbon monoksit riski taşıyan sorunlar çoğu zaman belirti vermeden gelişir; bu nedenle düzenli kontrol önemlidir.
 
 ### 2. Verim
 Kirli bir eşanjör ve bozuk bir gaz-hava oranı, aynı ısı için daha fazla gaz harcanması demektir. Bakım, cihazın üretici değerlerine yakın çalışmasını sağlar.
@@ -132,7 +132,7 @@ Bazı sorunlar kullanıcı tarafından fark edilmez: bozulan yanma ayarı, baca 
 Uzun süre bakım görmemiş ve birden fazla sorun biriktirmiş cihazlarda standart bakım yeterli olmayabilir; kapsamlı iç temizlik ve parça yenilemeyi içeren [revizyon](/kombi-teknik-bilgi-merkezi/kombi-bakimi/kombi-ic-temizligi-ve-revizyon-farki/) gündeme gelir.`,
     faq: [
       ['Kaç yıl bakım yapılmazsa sorun çıkar?', 'Kesin bir süre yoktur; kullanım yoğunluğuna, su kalitesine ve cihaz tipine bağlıdır. Belirtiler genellikle sessizce birikir.'],
-      ['Bakımsız kombi tehlikeli midir?', 'Bakımsızlık, yanma ve sızdırmazlık sorunlarının fark edilmemesine yol açabilir. Karbonmonoksit dedektörü ve düzenli bakım önerilir.'],
+      ['Bakımsız kombi tehlikeli midir?', 'Bakımsızlık, yanma ve sızdırmazlık sorunlarının fark edilmemesine yol açabilir. Karbon monoksit dedektörü ve düzenli bakım önerilir.'],
     ],
   },
   {
@@ -149,7 +149,7 @@ Baca gazı analizi, kombinin baca bağlantısındaki ölçüm noktasından alın
 
 | Değer | Neyi anlatır? |
 | --- | --- |
-| CO (karbonmonoksit) | Yanmanın ne kadar tam olduğunu; yüksekse eksik yanma vardır |
+| CO (karbon monoksit) | Yanmanın ne kadar tam olduğunu; yüksekse eksik yanma vardır |
 | CO₂ (karbondioksit) veya O₂ (oksijen) | Gaz-hava oranını; fazla veya az hava olup olmadığını |
 | Atık gaz sıcaklığı | Isının ne kadarının bacadan kaçtığını |
 | Hesaplanan verim (cihaza göre) | Yaklaşık yanma verimini |

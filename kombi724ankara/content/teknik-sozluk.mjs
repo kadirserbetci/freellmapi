@@ -37,7 +37,7 @@ const terms = [
   { term: 'Isıtma eğrisi', def: 'Dış sıcaklık ile kazan suyu sıcaklığı arasındaki ayarlanabilir ilişki.', link: `${K}enerji-verimliligi/dis-hava-sensoru-ve-isitma-egrisi/` },
   { term: 'İyonizasyon elektrodu', def: 'Alevin elektriği hafifçe iletmesinden yararlanarak alevin varlığını algılayan elektrot.', link: P('iyonizasyon-elektrodu') },
   { term: 'Kalorifer devresi', def: 'Kombi ile petekler arasında dolaşan kapalı su devresi.', link: `${K}kombi-nasil-calisir/kombinin-kalorifer-modunda-calismasi/` },
-  { term: 'Karbonmonoksit (CO)', def: 'Eksik yanmada oluşan renksiz, kokusuz ve zehirli gaz. Gazlı cihaz bulunan evlerde CO dedektörü önerilir.', link: `${K}kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi/` },
+  { term: 'Karbon monoksit (CO)', def: 'Eksik yanmada oluşan renksiz, kokusuz ve zehirli gaz. Gazlı cihaz bulunan evlerde CO dedektörü önerilir.', link: `${K}kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi/` },
   { term: 'Kavitasyon', def: 'Pompanın emiş tarafında basınç düşük olduğunda buhar kabarcıklarının oluşup sönmesi; ses ve aşınma yapar.', link: `${K}petek-ve-kalorifer-tesisati/tesisattaki-su-basinci-neden-onemlidir/` },
   { term: 'Kilitlenme (lockout)', def: 'Ciddi bir güvenlik durumunda kombinin kendiliğinden yeniden başlamayıp reset beklemesi.', link: `${K}kombi-arizalari/kombi-reset-istiyor/` },
   { term: 'Koaksiyel baca', def: 'İç borusundan atık gazın atıldığı, dış halkasından taze havanın alındığı iç içe baca.', link: P('baca-sistemi') },

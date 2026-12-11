@@ -54,7 +54,7 @@ Sesleri tarif etmek zordur. Telefonu kombiye yaklaştırıp **20–30 saniyelik*
 ## 8. Gönderirken
 
 - Fotoğrafların yanına kısa bir açıklama ekleyin: belirti, ne zaman başladığı, denedikleriniz.
-- Fotoğraflarda kişisel bilgilerinizin (belge, ekran, aile fotoğrafı) görünmemesine dikkat edin.
+- Fotoğraflardakişisel bilgilerinizin (belge, ekran, aile fotoğrafı) görünmemesine dikkat edin.
 
 Bu bilgilerle [kombi arıza tespiti](/hizmetler/kombi-ariza-tespiti/) daha hızlı ilerler; ancak kesin teşhis her zaman yerinde ölçümle yapılır.
 

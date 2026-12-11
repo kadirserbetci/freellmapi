@@ -2572,3 +2572,54 @@ body:has(.final-cta) .footer__cta { display: none; }
 /* Hızlı talep formu: WhatsApp düğmesi masaüstünde sıkışmasın */
 @media (min-width: 760px) { .quick .eylem--gonder { min-width: 290px; } }
 @media (min-width: 760px) and (max-width: 1099px) { .quick { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .quick__title, .quick .eylem--gonder { grid-column: 1 / -1; } }
+
+/* ---- Kod bulucu: kombi ön paneli (7 segmentli ekran) ---- */
+@media (min-width: 1000px) {
+  .codefind__inner { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 56px; align-items: start; }
+  .codefind__head, .codefind .search { grid-column: 1; }
+  .codefind .lcd { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .codefind__brands { grid-column: 1; }
+}
+.lcd { margin: 0; display: grid; gap: 18px; max-width: 380px; }
+.lcd__govde { position: relative; padding: 22px 22px 16px; border-radius: 26px; background: linear-gradient(165deg, #ffffff 0%, #eef1f5 55%, #dde3ea 100%); box-shadow: 0 34px 70px -30px rgba(0, 0, 0, .75), 0 2px 0 rgba(255, 255, 255, .6) inset, 0 -4px 0 rgba(11, 37, 69, .08) inset; }
+.lcd__govde::before { content: ""; position: absolute; inset: 8px 8px auto; height: 40%; border-radius: 20px 20px 50% 50% / 20px 20px 18px 18px; background: linear-gradient(180deg, rgba(255, 255, 255, .7), transparent); pointer-events: none; }
+.lcd__cam { position: relative; display: grid; gap: 8px; padding: 14px 16px 12px; border-radius: 12px; background: radial-gradient(130% 120% at 20% 0%, #1c2629 0%, #0a1012 62%); box-shadow: 0 0 0 3px #c9d1da, 0 0 0 4px #aeb8c4, inset 0 3px 12px rgba(0, 0, 0, .8); overflow: hidden; }
+.lcd__cam::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, 0) 38%); pointer-events: none; }
+.lcd__ust { display: flex; gap: 12px; }
+.lcd__ikon { color: rgba(255, 122, 69, .14); display: inline-flex; }
+.lcd__ikon .ico { width: 20px; height: 20px; }
+.lcd__ikon--hata { color: #ff7a45; filter: drop-shadow(0 0 5px rgba(255, 122, 69, .7)); }
+.lcd__ikon--alev { margin-left: auto; }
+.lcd__kod { width: 100%; height: auto; display: block; }
+.lcd .seg { fill: rgba(255, 122, 69, .07); transition: fill .18s ease, filter .18s ease; }
+.lcd .seg.on { fill: #ff7a45; filter: drop-shadow(0 0 4px rgba(255, 122, 69, .75)); }
+.lcd__alt { display: flex; align-items: flex-end; justify-content: space-between; }
+.lcd__basinc { display: inline-flex; align-items: flex-end; gap: 4px; color: #ff7a45; }
+.lcd__bar { width: 44px; height: auto; }
+.lcd__basinc small, .lcd__durum { font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: #ff7a45; opacity: .85; }
+.lcd__durum { padding: 2px 8px; border: 1px solid rgba(255, 122, 69, .55); border-radius: 4px; }
+.lcd__dugmeler { display: flex; align-items: center; gap: 14px; padding: 14px 6px 0; }
+.lcd__led { width: 9px; height: 9px; border-radius: 50%; background: #2bd46b; box-shadow: 0 0 8px #2bd46b; }
+.lcd__reset { width: 30px; height: 12px; border-radius: 6px; background: linear-gradient(180deg, #f6f8fa, #cfd6de); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.lcd__topuz { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #d9dfe6 55%, #b8c2cd); box-shadow: 0 3px 6px rgba(0, 0, 0, .22), inset 0 -2px 3px rgba(0, 0, 0, .12); position: relative; }
+.lcd__topuz::after { content: ""; position: absolute; left: 50%; top: 5px; width: 3px; height: 11px; margin-left: -1.5px; border-radius: 2px; background: #8a96a6; }
+.lcd__topuz:first-of-type { margin-left: auto; }
+.lcd__topuz + .lcd__topuz::after { transform: rotate(48deg); transform-origin: 50% 15px; }
+.lcd__yazi { display: grid; gap: 6px; color: #fff; min-height: 7.2em; }
+.lcd__marka { color: var(--muted-on-navy); font-size: .95rem; }
+.lcd__marka strong { color: #fff; font-size: 1.05rem; }
+.lcd__anlam { font-size: 1.08rem; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lcd__git { color: var(--ember-on-navy); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; justify-self: start; }
+.lcd__git:hover { text-decoration: underline; }
+.lcd__yazi > * { transition: opacity .25s ease, transform .25s ease; }
+.lcd.is-degis .lcd__yazi > * { opacity: 0; transform: translateY(4px); }
+.lcd.is-degis .seg.on { fill: rgba(255, 122, 69, .07); filter: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lcd.is-yanip .lcd__kod .seg.on { animation: lcd-yanip 1s steps(1, end) 2; }
+}
+@keyframes lcd-yanip { 50% { fill: rgba(255, 122, 69, .1); filter: none; } }
+@media (max-width: 999px) { .codefind .lcd { margin-top: 8px; } }
+@media (max-width: 420px) { .lcd__govde { padding: 16px 16px 12px; } .lcd__topuz { width: 32px; height: 32px; } }
+.route--saha .route__img { object-position: 50% 12%; }
+.phero__text > .eylemler { margin-top: 26px; }
+.phero__text > .search { margin-top: 24px; }

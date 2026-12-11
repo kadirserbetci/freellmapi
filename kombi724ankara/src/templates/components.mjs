@@ -605,7 +605,7 @@ export const footer = () => {
 // ---------------------------------------------------------------------------
 // Mobilde sabit iletişim çubuğu + masaüstünde WhatsApp düğmesi
 export const actionBar = (waMsg) => html`<nav class="action-bar" aria-label="Hızlı iletişim">
-  <a class="action-bar__btn action-bar__btn--wa" href="${waHref(waMsg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="sabit-cubuk" aria-label="WhatsApp’tan telefon edin veya yazın">${icon('whatsapp')}<span class="action-bar__iki"><small>WhatsApp’tan ara · yaz</small><strong>${site.phone.display}</strong></span></a>
+  <a class="action-bar__btn action-bar__btn--wa" href="${waHref(waMsg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="sabit-cubuk" aria-label="WhatsApp’tan telefon edin veya yazın">${icon('whatsapp')}<span class="action-bar__iki"><small>WhatsApp</small><strong>${site.phone.display}</strong></span></a>
   <a class="action-bar__btn action-bar__btn--form" href="/servis-kaydi/" data-track="form_cta_click" data-loc="sabit-cubuk">${icon('form')}<span>Servis Kaydı Aç</span></a>
 </nav>
 <a class="wa-float" href="${waHref(waMsg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="yuzen-buton" aria-label="WhatsApp ile yazın">${icon('whatsapp')}</a>`;

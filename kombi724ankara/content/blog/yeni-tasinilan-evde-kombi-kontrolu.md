@@ -45,9 +45,9 @@ Kombi soğukken basınç yaklaşık 1–1,5 bar olmalıdır. İlk hafta basınc�
 
 Oda termostatı varsa tipini (kablolu, kablosuz, akıllı) öğrenin ve pilini değiştirin. Önceki sakinin ayarladığı zaman programı sizin yaşam düzeninize uymayabilir.
 
-## 7. Karbonmonoksit dedektörü
+## 7. Karbon monoksit dedektörü
 
-Evde CO dedektörü yoksa edinin; varsa test düğmesiyle deneyin ve son kullanma tarihine bakın. Ayrıntılar için [kombi ve karbonmonoksit](/blog/kombi-ve-karbonmonoksit-guvenligi/) yazımızı okuyabilirsiniz.
+Evde CO dedektörü yoksa edinin; varsa test düğmesiyle deneyin ve son kullanma tarihine bakın. Ayrıntılar için [kombi ve karbon monoksit](/blog/kombi-ve-karbonmonoksit-guvenligi/) yazımızı okuyabilirsiniz.
 
 ## 8. İlk çalıştırma
 

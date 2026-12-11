@@ -33,7 +33,7 @@ Kış aylarında servis talepleri yoğunlaşır. Talebinizi oluştururken şunla
 - **Isıyı tek odada toplayın:** Ailece bir odada toplanın, kapıyı kapatın, diğer odaların kapılarını kapalı tutun.
 - **Pencereleri kapatın, perdeleri çekin:** Gece perdeleri pencereden ısı kaybını azaltır.
 - **Elektrikli ısıtıcı kullanıyorsanız** üreticinin güvenlik talimatlarına uyun; uzatma kablolarına aşırı yük bindirmeyin, ısıtıcıyı perde ve mobilyalardan uzak tutun, gözetimsiz bırakmayın.
-- **Kapalı ortamda kesinlikle mangal, ocak veya fırınla ısınmaya çalışmayın.** Bu yöntemler karbonmonoksit zehirlenmesine yol açabilir.
+- **Kapalı ortamda kesinlikle mangal, ocak veya fırınla ısınmaya çalışmayın.** Bu yöntemler karbon monoksit zehirlenmesine yol açabilir.
 
 ## Tesisatı donmaya karşı koruyun
 

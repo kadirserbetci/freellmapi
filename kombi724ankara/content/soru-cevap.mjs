@@ -81,7 +81,7 @@ Acil bir durumda vanayı aramakla vakit kaybetmemek için **bugün** sayacınız
   }),
 
   Q('guvenlik', 'kombi-patlar-mi', 'Kombi patlar mı?', {
-    lead: 'Doğru kurulmuş ve bakımlı bir kombinin kendiliğinden patlaması beklenen bir durum değildir. Asıl riskler gaz kaçağı ve karbonmonoksittir.',
+    lead: 'Doğru kurulmuş ve bakımlı bir kombinin kendiliğinden patlaması beklenen bir durum değildir. Asıl riskler gaz kaçağı ve karbon monoksittir.',
     desc: 'Kombi patlar mı, ne kadar güvenlidir? Aşırı basınç ve aşırı ısınmaya karşı korumalar, gerçek riskler ve kombiyi güvenli kullanmak için yapılması gerekenler.',
     parts: ['emniyet-ventili', 'limit-termostat', 'alev-algilama-sistemi', 'gaz-valfi'],
     related: ['kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'teknik-sozluk/karbonmonoksit', 'kombi-soru-cevap/kombiden-gaz-kokusu-gelirse-ne-yapilir'],
@@ -100,7 +100,7 @@ Bu korumalardan biri devreye girdiğinde kombi genellikle durur ve ekranda bir u
 ## Gerçek riskler nelerdir?
 
 - **Gaz kaçağı:** Bağlantı veya tesisattaki kaçak, kıvılcımla birleşirse yangın ve patlamaya yol açabilir. Bu risk kombinin kendisinden çok gaz hattıyla ilgilidir.
-- **Karbonmonoksit:** Bozuk baca, tıkalı hava yolu veya hatalı ayar eksik yanmaya yol açabilir.
+- **Karbon monoksit:** Bozuk baca, tıkalı hava yolu veya hatalı ayar eksik yanmaya yol açabilir.
 - **Devre dışı bırakılmış korumalar:** Köprülenmiş bir sensör, tıkanmış emniyet ventili veya bastırılmış bir arıza, korumaların işini yapmasını engeller.
 
 ## Güvenli kullanım için
@@ -230,7 +230,7 @@ Gözle yapabileceğiniz kontroller:
 
 ## Şüphe varsa çalıştırmayın
 
-Bacada bir ayrılma, kombinin içine atık gazın veya karbonmonoksitin sızmasına yol açabilir; gaz bağlantısındaki hasar ise kaçağa. Gözle görülen bir hasar yoksa bile, büyük bir sarsıntıdan sonra kombinin ve bacanın **yetkin bir teknisyen tarafından kontrol edilmesi** önerilir.
+Bacada bir ayrılma, kombinin içine atık gazın veya karbon monoksitin sızmasına yol açabilir; gaz bağlantısındaki hasar ise kaçağa. Gözle görülen bir hasar yoksa bile, büyük bir sarsıntıdan sonra kombinin ve bacanın **yetkin bir teknisyen tarafından kontrol edilmesi** önerilir.
 
 ## Kontrolden sonra
 
@@ -256,7 +256,7 @@ Kablo yalıtımı, bir soket, kart üzerindeki bir eleman veya pompa motoru aş�
 
 **Keskin, boğucu yanma kokusu**
 
-Eksik yanma veya bacanın kombiden ayrılması olabilir. Bu durumda karbonmonoksit riski de vardır.
+Eksik yanma veya bacanın kombiden ayrılması olabilir. Bu durumda karbon monoksit riski de vardır.
 
 ## Ne yapmalı?
 
@@ -1069,7 +1069,7 @@ Kombilerin çoğu alevi, alevin içinden geçen çok küçük bir elektrik akım
 
 - İnvertörlü, gerilimi ve frekansı kararlı jeneratörler tercih edilmelidir.
 - Jeneratör topraklanmalıdır.
-- **Jeneratör asla kapalı alanda, balkonda veya pencere önünde çalıştırılmamalıdır.** Egzozundaki karbonmonoksit ölümcül olabilir.
+- **Jeneratör asla kapalı alanda, balkonda veya pencere önünde çalıştırılmamalıdır.** Egzozundaki karbon monoksit ölümcül olabilir.
 
 ## Bağlantı
 
@@ -1303,7 +1303,7 @@ Doğrudan güneş, yağmur ve toz kombinin kasasını ve elektronik kısmını y
     related: ['teknik-sozluk/bacali-kombi', 'teknik-sozluk/hermetik-kombi', 'teknik-sozluk/karbonmonoksit', 'kombi-soru-cevap/kombi-kapali-balkonda-olabilir-mi'],
     body: `## Neden kısıtlama var?
 
-Bacalı kombiler yanma için ortamdaki havayı kullanır. Bacada bir sorun olduğunda atık gaz doğrudan bulunduğu odaya yayılabilir. İnsanların uzun süre kaldığı, kapıları kapalı tutulan ve uyunan odalarda bu durum **karbonmonoksit zehirlenmesi** riski demektir. Bu yüzden bacalı cihazlar banyo, yatak odası ve tuvalete konulmaz.
+Bacalı kombiler yanma için ortamdaki havayı kullanır. Bacada bir sorun olduğunda atık gaz doğrudan bulunduğu odaya yayılabilir. İnsanların uzun süre kaldığı, kapıları kapalı tutulan ve uyunan odalarda bu durum **karbon monoksit zehirlenmesi** riski demektir. Bu yüzden bacalı cihazlar banyo, yatak odası ve tuvalete konulmaz.
 
 ## Hermetik kombilerde
 
@@ -1319,7 +1319,7 @@ Ayrıntılı koşullar için dağıtım şirketinin teknik kurallarına uygun ç
 - **Nem:** Banyodaki yoğun buhar kombinin elektronik kısmını zamanla etkileyebilir; ortam iyi havalandırılmalıdır.
 - **Ses:** Yatak odasındaki kombinin pompa ve ateşleme sesleri uykuyu bölebilir.
 - **Erişim:** Kombi, bakım ve acil durumda kolayca ulaşılabilecek bir yerde olmalıdır.
-- **CO dedektörü:** Kombinin bulunduğu yer ne olursa olsun evde karbonmonoksit dedektörü kullanılması önerilir.`,
+- **CO dedektörü:** Kombinin bulunduğu yer ne olursa olsun evde karbon monoksit dedektörü kullanılması önerilir.`,
     safety: true,
   }),
 ];
