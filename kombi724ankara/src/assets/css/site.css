@@ -237,11 +237,12 @@ html[data-menu-open] { overflow: hidden; }
   .header__mobile { display: none; }
   .header__contact { display: flex; align-items: center; gap: 12px; margin-left: auto; }
   .hline { display: inline-flex; align-items: center; gap: 10px; padding: 0 10px 0 0; text-decoration: none; color: var(--navy); }
-  .hline__ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ember-soft); color: var(--ember-strong); }
+  .hline__ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #e2f4e9; color: var(--wa); transition: background-color .16s ease; }
   .hline__text { display: flex; flex-direction: column; line-height: 1.15; }
   .hline small { font-size: .72rem; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
   .hline strong { font-size: 1.12rem; font-weight: 800; font-stretch: 108%; font-variant-numeric: tabular-nums; }
-  .hline:hover strong { color: var(--ember-strong); }
+  .hline:hover strong { color: var(--wa); }
+  .hline:hover .hline__ico { background: #cdebd9; }
   .header__wa, .header__cta { min-height: 46px; white-space: nowrap; }
   .nav { position: static; visibility: visible; opacity: 1; transform: none; padding: 0; overflow: visible; background: none; transition: none; border-top: 1px solid var(--mist); }
   .nav__inner { display: flex; align-items: center; }
@@ -434,7 +435,7 @@ html[data-menu-open] { overflow: hidden; }
 .choice__row { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice__opt { position: relative; display: inline-flex; }
 .choice__opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.choice__opt span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #b9c4d2; border-radius: 999px; font-size: var(--fs-small); font-weight: 600; color: var(--text); background: #fff; }
+.choice__opt > span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #b9c4d2; border-radius: 999px; font-size: var(--fs-small); font-weight: 600; color: var(--text); background: #fff; }
 .choice__opt input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
 .choice__opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .field--consent { margin-top: 4px; }
@@ -674,7 +675,10 @@ html[data-menu-open] { overflow: hidden; }
 .footer__contact { list-style: none; display: grid; gap: 10px; margin-top: 20px; }
 .footer__contact li { display: flex; gap: 10px; align-items: flex-start; }
 .footer__contact .ico { width: 18px; height: 18px; margin-top: 3px; color: var(--ember-on-navy); flex: none; }
-.footer__contact li:nth-child(2) .ico { stroke: none; color: #4fd38a; }
+.footer__contact .wa-ikon { margin-top: 2px; }
+.footer__contact .wa-ikon > .ico { margin-top: 0; color: #4fd38a; }
+.footer__contact .wa-ikon__rozet .ico { margin-top: 0; }
+.footer__contact small { margin-left: 4px; color: rgba(255, 255, 255, .7); font-size: .8rem; }
 .footer__contact a { color: #fff; text-decoration: none; }
 .footer__contact a:hover { text-decoration: underline; }
 .footer__title { color: #fff; font-weight: 700; font-stretch: 108%; margin-bottom: 12px; font-size: 1rem; }
@@ -1685,7 +1689,7 @@ body:has(.final-cta) .footer__cta { display: none; }
   .route, .route__chev, .feature, .feature__media img, .mosaic__grid img, .price__factors li, .process__num, .hero__link, .link-strong { transition: none; }
   .route:hover, .feature:hover, .price__factors li:hover { transform: none; }
 }
-.choice__opt span .ico { margin-right: 7px; }
+.choice__opt > span > .ico, .choice__opt > span > .wa-ikon { margin-right: 8px; }
 .choice__opt input:checked + span .ico { color: #fff; }
 
 /* Sabit alt çubuk: "Ara" kısa olduğundan daha dar sütun; dar telefonlarda yazı küçülür, kenarlara yapışmaz */
@@ -1809,7 +1813,7 @@ body:has(.final-cta) .footer__cta { display: none; }
 .codefix__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 11px; border-radius: 999px; font-size: .78rem; font-weight: 750; text-decoration: none; color: #fff; white-space: nowrap; }
 .codes td .codefix__btn { color: #fff; font-weight: 750; }
 .codefix__btn .ico { width: 15px; height: 15px; }
-.codefix__btn--call { background: var(--ember-strong); }
+.codefix__btn--call { background: #075e54; }
 .codefix__btn--wa { background: var(--wa); }
 .codefix__btn--wa .ico { stroke: none; }
 .codefix__btn--form { background: var(--navy); }
@@ -2376,12 +2380,12 @@ body:has(.final-cta) .footer__cta { display: none; }
 @container eylem (max-width: 190px) { .eylem__metin strong { font-size: .86rem; letter-spacing: .01em; } .eylem__metin small { font-size: .78rem; } }
 .eylem .eylem__ok { width: 18px; height: 18px; flex: none; stroke: currentColor; opacity: .75; transition: transform .16s ease, opacity .16s ease; }
 .eylem:hover .eylem__ok { transform: translateX(3px); opacity: 1; }
-/* Telefon: turuncu */
-.eylem--tel { background: var(--ember); color: #fff; }
-.eylem--tel:hover { background: var(--ember-strong); }
-.eylem--tel .eylem__ikon { color: var(--ember); }
-.eylem--tel .eylem__ikon > .ico { stroke-width: 2.1; }
-.eylem--tel .eylem__ikon::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .65); animation: eylem-halka 2.4s ease-out infinite; }
+/* WhatsApp'tan ara: koyu yeşil, WhatsApp logosu + ahize rozeti */
+.eylem--ara { background: #075e54; color: #fff; }
+.eylem--ara:hover { background: #054a42; }
+.eylem--ara .eylem__ikon { color: var(--wa); }
+.eylem--ara .eylem__ikon > .ico { stroke: none; }
+.eylem--ara .eylem__ikon::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .65); animation: eylem-halka 2.4s ease-out infinite; }
 @keyframes eylem-halka { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.24); opacity: 0; } }
 /* WhatsApp mesaj ve gönder: yeşil, WhatsApp simgesi + mesaj rozeti */
 .eylem--yaz, .eylem--gonder { background: var(--wa); color: #fff; }
@@ -2398,16 +2402,17 @@ body:has(.final-cta) .footer__cta { display: none; }
 .final-cta .eylem--form small, .hero .eylem--form small, .codeflow__btns .eylem--form small { color: var(--muted); opacity: 1; }
 .eylem--gonder { flex: 1 1 100%; min-height: 78px; margin-top: 4px; }
 .eylem--gonder.sform__submit { min-width: 0; }
-/* WhatsApp düğmesi: telefon + WhatsApp + mesaj simgeleri, büyük numara */
-.eylem__uclu { display: inline-flex; align-items: center; gap: 3px; flex: none; height: 46px; padding: 0 11px; border-radius: 999px; background: #fff; color: var(--wa); }
-.eylem .eylem__uclu .ico { width: 19px; height: 19px; stroke: currentColor; stroke-width: 2.1; }
-.eylem .eylem__uclu .ico:nth-child(2) { width: 27px; height: 27px; stroke: none; }
+/* WhatsApp düğmesi: WhatsApp logosu + ara (ahize) ve yaz (mesaj) rozetleri, büyük numara */
+.eylem__uclu { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 46px; padding: 0 9px 0 10px; border-radius: 999px; background: #fff; color: var(--wa); }
+.eylem .eylem__uclu > .ico { width: 27px; height: 27px; margin-right: 2px; stroke: none; }
+.eylem__mini { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #25d366; color: #063d22; }
+.eylem .eylem__mini .ico { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.5; }
 .eylem__metin .eylem__numara { font-size: 1.32rem; letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .eylem--yaz { min-height: 76px; }
 @container eylem (max-width: 190px) { .eylem__metin .eylem__numara { font-size: 1.12rem; } }
 @media (prefers-reduced-motion: reduce) {
   .eylem, .eylem__ok { transition: none; }
-  .eylem--tel .eylem__ikon::after { animation: none; opacity: 0; }
+  .eylem--ara .eylem__ikon::after { animation: none; opacity: 0; }
 }
 
 /* Alt çubuk: WhatsApp'tan ara · yaz (büyük numara) + Servis Kaydı Aç */
@@ -2627,3 +2632,33 @@ body:has(.final-cta) .footer__cta { display: none; }
 .post-card__not { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(11, 37, 69, .72); color: #fff; font-size: .72rem; font-weight: 600; line-height: 1.3; pointer-events: none; }
 .kcard__media { position: relative; }
 .feature__media { position: relative; }
+
+/* ---------------------------------------------------------------------------
+   WhatsApp ara / yaz simgesi: WhatsApp logosu + küçük rozet (ahize veya mesaj balonu).
+   Telefon simgesi tek başına kullanılmaz; tüm iletişim WhatsApp üzerinden. */
+.wa-ikon { position: relative; display: inline-grid; place-items: center; flex: none; line-height: 0; }
+.wa-ikon > .ico { stroke: none; }
+.wa-ikon__rozet { position: absolute; right: -5px; bottom: -4px; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: #25d366; color: #063d22; box-shadow: 0 0 0 1.5px #fff; }
+.wa-ikon .wa-ikon__rozet .ico { width: 8px; height: 8px; margin: 0; fill: none; stroke: currentColor; stroke-width: 3; }
+.btn .wa-ikon > .ico { width: 20px; height: 20px; }
+.btn--light .wa-ikon > .ico, .btn--wa-outline .wa-ikon > .ico { color: var(--wa); }
+.btn--navy .wa-ikon__rozet { box-shadow: 0 0 0 1.5px var(--navy); }
+.btn--wa .wa-ikon__rozet { box-shadow: 0 0 0 1.5px var(--wa); }
+.hline .wa-ikon > .ico { width: 24px; height: 24px; }
+.hline .wa-ikon__rozet { width: 16px; height: 16px; right: -6px; bottom: -5px; box-shadow: 0 0 0 2px #e2f4e9; }
+.hline .wa-ikon__rozet .ico { width: 9px; height: 9px; }
+.codefix__btn .wa-ikon > .ico { width: 15px; height: 15px; }
+.codefix__btn .wa-ikon__rozet { width: 11px; height: 11px; right: -4px; bottom: -3px; box-shadow: none; }
+.codefix__btn .wa-ikon__rozet .ico { width: 7px; height: 7px; }
+.footer__contact .wa-ikon > .ico { width: 18px; height: 18px; }
+.footer__contact .wa-ikon__rozet { box-shadow: 0 0 0 1.5px var(--navy); }
+.wa-ikon--xl > .ico { width: 40px; height: 40px; color: var(--wa); }
+.wa-ikon--xl .wa-ikon__rozet { width: 22px; height: 22px; right: -6px; bottom: -4px; box-shadow: 0 0 0 2.5px #fff; }
+.wa-ikon--xl .wa-ikon__rozet .ico { width: 12px; height: 12px; stroke-width: 2.6; }
+.contact-card--ara .wa-ikon--xl > .ico { color: #075e54; }
+.contact-card .wa-ikon--xl { align-self: flex-start; }
+/* Form: iletişim tercihi */
+.choice__opt .wa-ikon > .ico { width: 18px; height: 18px; color: var(--wa); }
+.choice__opt input:checked + span .wa-ikon > .ico { color: #fff; }
+.choice__opt input:checked + span .wa-ikon__rozet { box-shadow: 0 0 0 1.5px var(--navy); }
+.choice__opt input:checked + span .wa-ikon__rozet .ico { color: #063d22; }

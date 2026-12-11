@@ -539,7 +539,7 @@ export const brandBySlug = Object.fromEntries(brands.map((b) => [b.slug, b]));
 
 // Kodlarda kullanıcıya tek şey söylenir: kendisi müdahale etmesin, servis kaydı açsın, ekibimiz gelsin baksın.
 // Su basıncıyla ilgili kodlar dahil. Basınç bilgisi (1,5 bar) kod tablolarının başında/sonunda genel not olarak verilir.
-export const EKIP_GELSIN = 'Kombiye kendiniz müdahale etmeyin. Servis kaydı açın ya da bizi arayın; ekibimiz gelsin, kombinize baksın.';
+export const EKIP_GELSIN = 'Kombiye kendiniz müdahale etmeyin. Servis kaydı açın ya da bize WhatsApp’tan ulaşın; ekibimiz gelsin, kombinize baksın.';
 export const BASINC_NOTU = 'Kombi çalışmıyorken ve içindeki su soğukken basınç göstergesi 1,5 bar civarında olmalıdır.';
 const SU_KODU = /su (çok )?az|su yok|su eksik|yetersiz su(?! sirk)|kuru yanma|basıncı (çok )?düşük|düşük (su |sistem )?basınc|su basıncı hatalı/i;
 export const suKoduMu = (c) => SU_KODU.test(c.meaning) && !/otomatik doldurma/i.test(c.meaning);

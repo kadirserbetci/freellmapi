@@ -22,7 +22,7 @@ export const districts = [
     faq: [
       {
         q: 'Keçiören’deki adresinize gelerek bilgi alabilir miyim?',
-        a: 'Adresimiz Osmangazi Mahallesi Aşıkpaşa Caddesi 143C, Keçiören’dir. Ekip sahada olabileceği için gelmeden önce 0535 721 21 90 numarasını aramanızı öneririz.',
+        a: 'Adresimiz Osmangazi Mahallesi Aşıkpaşa Caddesi 143C, Keçiören’dir. Ekip sahada olabileceği için gelmeden önce 0535 721 21 90 numarasından WhatsApp’tan arayıp yazmanızı öneririz.',
       },
       {
         q: 'Keçiören içinde aynı gün servis planlanabilir mi?',
@@ -130,7 +130,7 @@ export const districts = [
     faq: [
       {
         q: 'Kombimin hortumu donmuş olabilir mi?',
-        a: 'Dışarıya açılan yoğuşma hortumu çok soğuk havalarda donabilir ve kombi arızaya geçebilir. Hortuma müdahale etmeden önce servis kaydı oluşturmanızı ya da bizi aramanızı öneririz.',
+        a: 'Dışarıya açılan yoğuşma hortumu çok soğuk havalarda donabilir ve kombi arızaya geçebilir. Hortuma müdahale etmeden önce servis kaydı oluşturmanızı ya da bize WhatsApp’tan ulaşmanızı öneririz.',
       },
       {
         q: 'Eski kombim için revizyon mu önerirsiniz?',
@@ -242,7 +242,7 @@ export const districts = [
       },
       {
         q: 'Gölbaşı’na servis için önceden randevu almam gerekir mi?',
-        a: 'Planlamayı kolaylaştırmak için servis kaydı oluşturmanızı ya da telefonla aramanızı öneririz. Kesin zaman telefonda netleştirilir.',
+        a: 'Planlamayı kolaylaştırmak için servis kaydı oluşturmanızı ya da WhatsApp’tan arayıp yazmanızı öneririz. Kesin zaman görüşmede netleştirilir.',
       },
     ],
   },

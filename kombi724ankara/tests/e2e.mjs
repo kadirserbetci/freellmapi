@@ -98,7 +98,8 @@ try {
     await page.goto(BASE + '/');
     await page.hover('button[aria-controls="mega-bilgi"]');
     assert.equal(await page.isVisible('#mega-bilgi a[href="/kombi-hata-kodlari/"]'), true);
-    assert.equal(await page.isVisible('.header__contact a[href="tel:+905357212190"]'), true);
+    assert.equal(await page.isVisible('.header__contact a.hline[href="https://wa.me/905357212190"]'), true);
+    assert.equal(await page.locator('a[href^="tel:+90"]').count(), 0);
     assert.equal(await page.isVisible('.header__contact a[href^="https://wa.me/905357212190"]'), true);
     ok('masaüstü başlık: bilgi merkezi mega menüsü açılır; telefon, WhatsApp ve servis kaydı başlıkta görünür');
     await ctx.close();
@@ -155,7 +156,7 @@ try {
     const expected = [
       'Yeni Servis Talebi', 'Ad Soyad: Ayşe Yılmaz', 'Telefon: 0532 111 22 33', 'İlçe: Keçiören', 'Mahalle: Osmangazi', 'Adres: Örnek Sokak No: 5 Daire: 3',
       'Marka: Vaillant', 'Model: ecoTEC intro 24', 'Hata kodu: -', 'Talep: Kombi basıncı düşüyor', 'Tercih edilen zaman: 15.01.2030, 08:00–12:00',
-      'Fotoğraf: 2 adet (sohbete eklenecek)', 'Not: Ekranda F.22 görünüyor.', 'İletişim tercihi: Telefonla aranmak istiyorum',
+      'Fotoğraf: 2 adet (sohbete eklenecek)', 'Not: Ekranda F.22 görünüyor.', 'İletişim tercihi: WhatsApp’tan sesli aranmak istiyorum',
     ].join('\n');
     assert.equal(msg, expected);
     assert.equal(await page.isVisible('[data-done]'), true);

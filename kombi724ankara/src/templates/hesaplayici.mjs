@@ -78,7 +78,7 @@ const TALEP_ARIZA = ['Kombi hiç çalışmıyor / yanmıyor', 'Kombi ateşleme y
 const KIMLIK = { servis: 'Servis ücreti', bakim: 'Kombi yıllık bakımı', petek: 'Petek temizliği', 'bakim-petek': 'Kombi bakımı + petek temizliği', revizyon: 'Kombi revizyonu',
   anakart: 'Anakart tamiri', parca: 'Parça değişimi', tamir: 'Kombi tamiri / onarım', tespit: 'Kombi arıza tespiti', 'anakart-tamiri': 'Anakart tamiri', 'kis-hazirlik': 'Kombi bakımı + petek temizliği' };
 const ILCELER = ['Çankaya', 'Keçiören', 'Altındağ', 'Etimesgut', 'Gölbaşı', 'Mamak', 'Pursaklar', 'Sincan', 'Yenimahalle'];
-const veri = () => ({ wa: site.whatsapp.number, tel: site.phone.e164, markalar: Object.fromEntries(BRANDS.map((b) => [b.slug, b.name])), kimlik: KIMLIK });
+const veri = () => ({ wa: site.whatsapp.number, markalar: Object.fromEntries(BRANDS.map((b) => [b.slug, b.name])), kimlik: KIMLIK });
 
 function sihirbaz() {
   const sec = (ad, ust, liste) => html`<optgroup label="${ust}">${liste.map((x) => html`<option>${x}</option>`)}</optgroup>`;

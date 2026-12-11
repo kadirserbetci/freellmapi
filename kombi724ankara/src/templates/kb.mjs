@@ -6,7 +6,7 @@ import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { markdown } from '../lib/markdown.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { waHref, telHref, ikili, formKart, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest, ogFor, sahneImg, sahneFig, sahneByHedef } from './components.mjs';
+import { waHref, waAraHref, waAraIpucu, waIkon, ikili, formKart, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest, ogFor, sahneImg, sahneFig, sahneByHedef } from './components.mjs';
 import { pageHero, HOME } from './pages.mjs';
 import { kb, KB_ROOT, CODES_ROOT, articleByKey, codeRefsForPart, codeAnchor, allCodes, codePath, normCode } from '../../content/bilgi-merkezi.mjs';
 import { brands as codeBrands, BASINC_NOTU } from '../../content/hata-kodlari.mjs';
@@ -291,7 +291,7 @@ ${section({
   intro: 'Kodlar yalnızca üreticinin yayımladığı belgelerden alınır; her tabloda kaynak belge ve kapsadığı modeller belirtilir.',
   body: brandChips(),
 })}
-${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde tespit edelim. Servis talebinizi oluşturun ya da hemen arayın.' })}`;
+${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde tespit edelim. Servis talebinizi oluşturun ya da WhatsApp’tan hemen arayın.' })}`;
   return page({
     path: KB_ROOT,
     title: 'Kombi Teknik Bilgi Merkezi | Parçalar, Arızalar, Hata Kodları',
@@ -401,7 +401,7 @@ ${section({ cls: 'section--alt', title: 'Hata kodu görünce ne yapmalı?', head
   <ol class="process process--compact">
     <li class="process__step"><span class="process__num">1</span><h3>Kodu not edin</h3><p>Harf ve rakamları noktalarıyla yazın (F.28 ile F28 farklı markalarda farklı olabilir).</p></li>
     <li class="process__step"><span class="process__num">2</span><h3>Basınca bakın</h3><p>Kombi çalışmıyorken ve su soğukken gösterge 1,5 bar civarında olmalı. Gördüğünüz değeri not edin.</p></li>
-    <li class="process__step"><span class="process__num">3</span><h3>Servis kaydı açın</h3><p>Formda markayı, modeli ve kodu yazın ya da bizi arayın.</p></li>
+    <li class="process__step"><span class="process__num">3</span><h3>Servis kaydı açın</h3><p>Formda markayı, modeli ve kodu yazın ya da bize WhatsApp’tan ulaşın.</p></li>
     <li class="process__step"><span class="process__num">4</span><h3>Ekibimiz gelsin, baksın</h3><p>Teknisyenimiz arızayı yerinde tespit eder; ücret işlemden önce bildirilir.</p></li>
   </ol></div>` })}
 ${finalCta({ title: 'Kombiniz hata kodu mu veriyor?', text: 'Kodu ve kombi modelinizi iletin, arızayı yerinde tespit edelim.', waMsg: waMsgFor('Kombim ekranda hata kodu veriyor.') })}`;
@@ -503,7 +503,7 @@ const unverifiedBrand = (b) => html`<div class="prose prose--wide">
     <tr><th scope="row">Sensör</th><td>Sıcaklık ya da basınç sensöründen anlamsız değer geliyor.</td><td><a href="${KB_ROOT}kombi-parcalari/ntc-sensoru/">NTC sensörü</a></td></tr>
     <tr><th scope="row">Elektronik</th><td>Kart, bellek veya iletişim hatası.</td><td><a href="${KB_ROOT}kombi-parcalari/elektronik-ana-kart/">Elektronik ana kart</a></td></tr>
   </tbody></table></div>
-  <aside class="note note--guvenli"><p class="note__title">Ne yapmalısınız?</p><ul class="checklist"><li>${BASINC_NOTU}</li><li>Ekranda hangi kod olursa olsun kombiye kendiniz müdahale etmeyin.</li><li>Servis kaydı açın ya da bizi arayın; ekibimiz gelsin, kombinize baksın.</li></ul></aside>
+  <aside class="note note--guvenli"><p class="note__title">Ne yapmalısınız?</p><ul class="checklist"><li>${BASINC_NOTU}</li><li>Ekranda hangi kod olursa olsun kombiye kendiniz müdahale etmeyin.</li><li>Servis kaydı açın ya da bize WhatsApp’tan ulaşın; ekibimiz gelsin, kombinize baksın.</li></ul></aside>
 </div>`;
 
 // ---------------------------------------------------------------------------
@@ -588,12 +588,12 @@ export function diagramFiles(boilerDiagram) {
 export { diagramParts };
 
 // ---------------------------------------------------------------------------
-// "Ekiplerimiz gelsin baksın": her kodun altında Ara → WhatsApp → Servis kaydı yönlendirmesi
+// "Ekiplerimiz gelsin baksın": her kodun altında WhatsApp ara → WhatsApp yaz → Servis kaydı yönlendirmesi
 const codeWaMsg = (b, c) => waMsgFor(`${b.name} kombim ${c.code} hata kodu veriyor (${c.meaning}).`);
 const codeFormHref = (b, c, model) => `/servis-kaydi/?hizmet=${encodeURIComponent('Kombi Arıza Tespiti')}&marka=${encodeURIComponent(b.name)}${model ? `&model=${encodeURIComponent(model.slice(0, 60))}` : ''}&konu=${encodeURIComponent(`${b.name} ${c.code} hata kodu`)}#servis-formu`;
 const codeFixStrip = (b, c, cp, model) => html`<div class="codefix"><p class="codefix__t">Kod tekrar ediyorsa <strong>ekiplerimiz gelsin baksın</strong></p><div class="codefix__btns">
-<a class="codefix__btn codefix__btn--call" href="${telHref}" data-track="phone_click" data-loc="kod-satir">${icon('phone', 'ico ico--sm')}<span>Ara</span></a>
-<a class="codefix__btn codefix__btn--wa" href="${waHref(codeWaMsg(b, c))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="kod-satir">${icon('whatsapp', 'ico ico--sm')}<span>WhatsApp</span></a>
+<a class="codefix__btn codefix__btn--call" href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="kod-satir" title="${waAraIpucu}">${waIkon('ara')}<span>WhatsApp’tan ara</span></a>
+<a class="codefix__btn codefix__btn--wa" href="${waHref(codeWaMsg(b, c))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="kod-satir">${waIkon('yaz')}<span>WhatsApp’tan yaz</span></a>
 <a class="codefix__btn codefix__btn--form" href="${codeFormHref(b, c, model)}" data-track="form_cta_click" data-loc="kod-satir">${icon('form', 'ico ico--sm')}<span>Servis kaydı</span></a>
 </div><a class="codefix__more" href="${cp}">${esc(c.code)} ayrıntıları${icon('chev-r', 'ico ico--sm')}</a></div>`;
 

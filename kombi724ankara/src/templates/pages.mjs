@@ -34,7 +34,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   </article></li>`;
 };
 import {
-  telHref, waHref, waServiceMsg, ikili, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
+  waAraHref, waIkon, waHref, waServiceMsg, ikili, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
   chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
   sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI,
 } from './components.mjs';
@@ -196,7 +196,7 @@ ${section({
         <li>${icon('gauge', 'ico ico--lg')}<div><h3>Önce teşhis, sonra işlem</h3><p>Kombi çalıştırılarak kontrol edilir; arızanın nedeni bulunmadan parça değişimine gidilmez.</p></div></li>
         <li>${icon('shield', 'ico ico--lg')}<div><h3>Ücret önceden, onay sizden</h3><p>Yapılacak işlem ve ücret işlemden önce paylaşılır. Onayınız olmadan parça değiştirilmez.</p></div></li>
         <li>${icon('check', 'ico ico--lg')}<div><h3>Test ederek teslim</h3><p>İşlem sonrası kombi ısıtma ve sıcak su modlarında çalıştırılır, basınç ve bağlantılar kontrol edilir.</p></div></li>
-        <li>${icon('clock', 'ico ico--lg')}<div><h3>7/24 servis talebi</h3><p>Telefonla arayın, WhatsApp’tan yazın ya da online servis kaydı oluşturun.</p></div></li>
+        <li>${icon('clock', 'ico ico--lg')}<div><h3>7/24 servis talebi</h3><p>WhatsApp’tan arayın veya yazın ya da online servis kaydı oluşturun.</p></div></li>
       </ul>
       <div class="why__cta">
         <p><strong>Kombinizde ne olduğunu anlatın.</strong> Olası nedenleri telefonda konuşalım; yapılacak işlemi ve ücreti cihazı gördükten sonra, işlemden önce söyleyelim.</p>
@@ -248,8 +248,8 @@ ${section({
     <ol class="talep__ways">
       <li class="talep__way">
         <span class="talep__num" aria-hidden="true">1</span>
-        <h3>Telefonla arayın</h3>
-        <p>Arızayı anlatın, hangi kontrolleri yapabileceğinizi birlikte bakalım.</p>
+        <h3>WhatsApp’tan arayın</h3>
+        <p>Sohbet açılınca telefon simgesine dokunun; arızayı anlatın, hangi kontrolleri yapabileceğinizi birlikte bakalım.</p>
         ${callBtn({ cls: 'btn btn--ember btn--block', loc: 'talep247' })}
       </li>
       <li class="talep__way">
@@ -267,7 +267,7 @@ ${section({
     </ol>
     <div class="form-layout talep__form">
       <div class="form-layout__aside">
-        <h3 class="form-layout__title">Telefon açmadan servis kaydı</h3>
+        <h3 class="form-layout__title">Arama yapmadan servis kaydı</h3>
         <p>Formu doldurup “WhatsApp ile Gönder” düğmesine dokunun. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; mesajı göndermeniz yeterli.</p>
         <ul class="aside-points">
           <li>${icon('check')}Yaklaşık 1 dakikada doldurulur</li>
@@ -716,25 +716,25 @@ export function contactPage() {
   })}
 <div class="wrap">
   <ul class="contact-cards">
-    <li class="contact-card contact-card--phone">
-      ${icon('phone', 'ico ico--xl')}
-      <h2>Telefon</h2>
-      <p class="contact-card__value"><a href="${telHref}" data-track="phone_click" data-loc="iletisim">${site.phone.display}</a></p>
-      <p>Servis talepleri ve acil arızalar için ${site.hours.label}.</p>
-      ${callBtn({ cls: 'btn btn--navy btn--block', label: 'Telefon Et', showNumber: false, loc: 'iletisim' })}
+    <li class="contact-card contact-card--ara">
+      ${waIkon('ara', 'wa-ikon--xl')}
+      <h2>WhatsApp’tan arayın</h2>
+      <p class="contact-card__value"><a href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="iletisim">${site.phone.display}</a></p>
+      <p>Sohbet açılır; sağ üstteki telefon simgesine dokunarak sesli arayın. Servis talepleri ve acil arızalar için ${site.hours.label}.</p>
+      ${callBtn({ cls: 'btn btn--navy btn--block', showNumber: false, loc: 'iletisim', kart: false })}
     </li>
     <li class="contact-card contact-card--wa">
-      ${icon('whatsapp', 'ico ico--xl')}
-      <h2>WhatsApp</h2>
+      ${waIkon('yaz', 'wa-ikon--xl')}
+      <h2>WhatsApp’tan yazın</h2>
       <p class="contact-card__value">${site.phone.display}</p>
       <p>Hata kodunun ya da kombinin fotoğrafını gönderebilirsiniz.</p>
-      ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WhatsApp’tan Yazın', loc: 'iletisim' })}
+      ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WhatsApp’tan Yaz', loc: 'iletisim', kart: false })}
     </li>
     <li class="contact-card contact-card--form">
       ${icon('form', 'ico ico--xl')}
       <h2>Online servis kaydı</h2>
       <p class="contact-card__value">Yaklaşık 1 dakika</p>
-      <p>Telefon açmadan talebinizi iletin, size dönüş yapalım.</p>
+      <p>Formu doldurun; talebiniz hazır bir WhatsApp mesajı olarak açılır, size dönüş yapalım.</p>
       ${formBtn({ cls: 'btn btn--ember btn--block', label: 'Servis Kaydı Oluştur', loc: 'iletisim' })}
     </li>
   </ul>
@@ -742,7 +742,7 @@ export function contactPage() {
     <div class="location__text">
       <h2 class="location__title">${icon('pin')}Adres</h2>
       <address>${site.address.street}<br>${site.address.postalCode} ${site.address.district} / ${site.address.city}</address>
-      <p class="muted">Ekip sahada olabileceği için gelmeden önce aramanızı öneririz.</p>
+      <p class="muted">Ekip sahada olabileceği için gelmeden önce WhatsApp’tan arayıp yazmanızı öneririz.</p>
       ${site.email ? html`<p>${icon('mail')} <a href="mailto:${site.email}">${site.email}</a></p>` : ''}
     </div>
     <div class="location__actions">
@@ -816,7 +816,7 @@ export function formPage() {
   const body = html`<section class="phero phero--light phero--compact">
   <div class="wrap">${breadcrumbs(crumbs)}
     <h1>Online Servis Kaydı</h1>
-    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${telHref}" data-track="phone_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını arayabilirsiniz.</p>
+    <p class="phero__lead">Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="servis-kaydi-ust">WhatsApp’tan ${site.phone.display}</a> numarasını sesli arayabilirsiniz.</p>
   </div>
 </section>
 <section class="section section--form section--tight" id="servis-kaydi" aria-label="Servis kayıt formu">
@@ -832,7 +832,7 @@ export function formPage() {
       </ol>
       <p class="small-note">Bilgileriniz sitemizde saklanmaz; yalnızca WhatsApp mesajınızla bize ulaşır.</p>
       <div class="aside-call">
-        <p>Telefonla iletmek isterseniz</p>
+        <p>Konuşarak iletmek isterseniz</p>
         ${callBtn({ cls: 'btn btn--navy btn--block', loc: 'servis-kaydi-yan' })}
       </div>
     </div>
@@ -916,7 +916,7 @@ export function faqPage() {
       ${ctaTrio({ loc: 'sss-bos' })}
     </div>
     <aside class="faqhub__ask">
-      <div><p class="faqhub__ask-title">Sorunuz burada yok mu?</p><p>Telefonla arayın, WhatsApp’tan yazın ya da servis kaydı oluşturun. Talepler 7 gün 24 saat alınır.</p></div>
+      <div><p class="faqhub__ask-title">Sorunuz burada yok mu?</p><p>WhatsApp’tan arayın veya yazın ya da servis kaydı oluşturun. Talepler 7 gün 24 saat alınır.</p></div>
       ${ctaTrio({ loc: 'sss-alt' })}
     </aside>
   </div>

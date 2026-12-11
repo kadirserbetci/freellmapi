@@ -848,7 +848,7 @@
       sonuc.appendChild(el('h3', '', mAd + ' kombide ' + kod + ' hata kodu'));
       if (k) {
         sonuc.appendChild(el('p', 'kodbul__anlam', 'Genel anlamı: “' + k[1] + '”.'));
-        sonuc.appendChild(el('p', 'kodbul__ne', 'Kombiye kendiniz müdahale etmeyin. Servis kaydı açın ya da bizi arayın; ekibimiz gelsin, kombinize baksın.'));
+        sonuc.appendChild(el('p', 'kodbul__ne', 'Kombiye kendiniz müdahale etmeyin. Servis kaydı açın ya da bize WhatsApp’tan ulaşın; ekibimiz gelsin, kombinize baksın.'));
         sonuc.appendChild(el('p', 'kodbul__not', 'Bilgi: Kombi çalışmıyorken ve içindeki su soğukken basınç göstergesi 1,5 bar civarında olmalıdır.'));
         if (/gaz|alev|ateşleme|yanma|duman|baca/i.test(k[1])) sonuc.appendChild(el('p', 'kodbul__uyari', 'Gaz kokusu alıyorsanız kombiyi çalıştırmayın, elektrik düğmelerine dokunmayın; ortamdan çıkıp güvenli bir yerden 187 Doğal Gaz Acil hattını arayın.'));
       } else {
@@ -857,9 +857,10 @@
       var not = mAd + ' kombimde ' + kod + ' hata kodu var.';
       var bar = el('div', 'kodbul__dugmeler');
       bar.appendChild(dugme(yolu('/servis-kaydi/') + '?marka=' + encodeURIComponent(mAd) + '&kod=' + encodeURIComponent(kod) + '#servis-formu', 'btn--ember', 'Servis kaydı oluştur', 'form'));
-      bar.appendChild(dugme('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, Kombi 7/24 Ankara. ' + not + (k ? ' (Genel anlamı: ' + k[1] + ')' : '') + ' Bilgi almak istiyorum.'), 'btn--wa', 'WhatsApp’tan bilgi al', 'whatsapp'));
-      var tel = $('a[href^="tel:"]');
-      if (tel) bar.appendChild(dugme(tel.getAttribute('href'), 'btn--navy', 'Telefon et', 'phone'));
+      bar.appendChild(dugme('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, Kombi 7/24 Ankara. ' + not + (k ? ' (Genel anlamı: ' + k[1] + ')' : '') + ' Bilgi almak istiyorum.'), 'btn--wa', 'WhatsApp’tan yaz', 'whatsapp'));
+      var ara = dugme('https://wa.me/' + WA, 'btn--navy btn--ara', 'WhatsApp’tan ara', 'whatsapp');
+      ara.target = '_blank'; ara.rel = 'noopener'; ara.title = 'WhatsApp’ta sohbet açılır; sesli arama için sohbetteki telefon simgesine dokunun.';
+      bar.appendChild(ara);
       sonuc.appendChild(bar);
       if (k && k[2] || m.yol) {
         var tum = el('a', 'link-strong', k && k[2] ? mAd + ' ' + k[0] + ' kodunun ayrıntıları' : mAd + ' hata kodlarının tamamı'); tum.href = yolu(k && k[2] ? k[2] : m.yol);

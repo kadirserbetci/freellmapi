@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, 'dist');
 const SITE = 'https://kombi724ankara.com';
-const PHONE = 'tel:+905357212190';
+const WA_ARA = 'https://wa.me/905357212190'; // iletişim yalnızca WhatsApp: tel: bağlantısı yalnızca 187/112 acil hatları
 const WA = '905357212190';
 const { site: CFG } = await import('../src/config.mjs');
 const NOTICE = CFG.independentNotice;
@@ -102,7 +102,8 @@ for (const [path, h] of pages) {
   }
 
   // İletişim bağlantıları
-  for (const m of h.matchAll(/href="(tel:[^"]+)"/g)) if (![PHONE, 'tel:187', 'tel:112'].includes(m[1])) fail(path, `beklenmeyen telefon: ${m[1]}`);
+  for (const m of h.matchAll(/href="(tel:[^"]+)"/g)) if (!['tel:187', 'tel:112'].includes(m[1])) fail(path, `telefon bağlantısı kalmış (WhatsApp olmalı): ${m[1]}`);
+  if (/<header class="site-header"/.test(h) && !h.includes(`class="hline" href="${WA_ARA}"`)) fail(path, 'üstteki servis hattı WhatsApp’a gitmiyor');
   for (const m of h.matchAll(/https:\/\/wa\.me\/(\d+)/g)) if (m[1] !== WA) fail(path, `beklenmeyen WhatsApp numarası: ${m[1]}`);
   for (const m of h.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) if (!/rel="[^"]*noopener/.test(m[0])) fail(path, 'target=_blank bağlantıda noopener yok');
 
