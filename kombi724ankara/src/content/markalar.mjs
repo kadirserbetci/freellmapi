@@ -22,6 +22,6 @@ export const brandBySlug = (slug) => BRANDS.find((b) => b.slug === slug);
 export const BRAND_SLUGS = BRANDS.map((b) => b.slug);
 export const BRAND_NAMES = BRANDS.map((b) => b.name);
 /** Sitede yer almayan, kaldırılmış marka adresleri (301 ile yönlendirilir). */
-export const REMOVED_BRAND_SLUGS = ['beko', 'immergas', 'daikin', 'warmhaus'];
+export const REMOVED_BRAND_SLUGS = ['beko', 'daikin', 'warmhaus'];
 /** Metin içinde kullanılacak liste: "Vaillant, DemirDöküm, … ve Alarko" */
 export const brandSentence = () => BRAND_NAMES.slice(0, -1).join(', ') + ' ve ' + BRAND_NAMES[BRAND_NAMES.length - 1];

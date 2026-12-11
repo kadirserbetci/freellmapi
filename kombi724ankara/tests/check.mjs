@@ -114,7 +114,7 @@ for (const [path, h] of pages) {
   if (/özel teknik servis|özel kombi servis|özel servis/.test(lower) || /ÖZEL TEKNİK SERVİS/.test(h)) fail(path, '“özel teknik servis” ifadesi kullanılmış');
   for (const w of ['beyaz eşya', 'çamaşır makinesi', 'bulaşık makinesi', 'buzdolabı', 'klima servisi']) if (lower.includes(w)) fail(path, `kapsam dışı ifade: ${w}`);
   // v3: sitede yer almayan markalar ve kaldırılan ifadeler
-  for (const w of ['beko', 'immergas', 'daikin', 'warmhaus', 'gece, hafta sonu', 'bayram dahil', 'kalorifer tesisatı hizmeti']) if (lower.includes(w)) fail(path, `kaldırılan marka/ifade: ${w}`);
+  for (const w of ['beko', 'daikin', 'warmhaus', 'gece, hafta sonu', 'bayram dahil', 'kalorifer tesisatı hizmeti']) if (lower.includes(w)) fail(path, `kaldırılan marka/ifade: ${w}`);
   for (const m of text.matchAll(/[^.!?]*yetkili servis[^.!?]*[.!?]?/gi)) {
     const s = m[0].toLocaleLowerCase('tr');
     const ok = ['değil', 'başvur', 'üreticinin', 'yetkilendirilmiş', 'logo', 'iddia', 'listesinden', 'şart koş', 'yetki göster', 'öncelikle', 'ifadesi', 'fark', 'garanti', 'gelmez'].some((k) => s.includes(k));

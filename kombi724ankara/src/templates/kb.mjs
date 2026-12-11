@@ -13,6 +13,7 @@ import { brands as codeBrands, BASINC_NOTU } from '../../content/hata-kodlari.mj
 import { diagramParts } from './diagram.mjs';
 import { brandLogo, brandSideCard, brandNameHtml, independentBox, independentNote } from './markalar.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
+import { modeller, modelMarkalari, modelMarkasi, MODEL_KAYNAK_NOTU } from '../content/model-tablolari.mjs';
 import { districts } from '../content/districts.mjs';
 import { mahalleler } from '../content/mahalleler.mjs';
 
@@ -392,7 +393,10 @@ ${independentBox()}
     <aside class="note note--dikkat"><p class="note__title">Önemli</p><p>Tablolar kodların genel anlamını verir; aynı kod bazı cihaz serilerinde farklı bir durumu gösterebilir. Ekranda hangi kod olursa olsun, su basıncıyla ilgili kodlar dahil, kombiye kendiniz müdahale etmeyin. Servis kaydı açın; ekibimiz gelsin, kombinize baksın.</p></aside>
   </div>
   <h2 class="kb-cat__group">Doğrulanmış kod tablosu bulunan markalar</h2>
-  <ul class="brandcards">${verified.map((b) => html`<li><a class="brandcard brandcard--logo" href="${CODES_ROOT}${b.slug}/">${(() => { const L = BRANDS.find((x) => x.slug === b.slug); return L ? html`<span class="brandcard__logo">${brandLogo(L)}</span>` : ''; })()}<strong>${esc(b.name)}</strong><span>${countCodes(b)} genel kod</span>${icon('chev-r', 'ico')}</a></li>`)}</ul>
+  <ul class="brandcards">${verified.map((b) => html`<li><a class="brandcard brandcard--logo" href="${CODES_ROOT}${b.slug}/">${(() => { const L = BRANDS.find((x) => x.slug === b.slug); return L ? html`<span class="brandcard__logo">${brandLogo(L)}</span>` : ''; })()}<strong>${esc(b.name)}</strong><span>${countCodes(b)} genel kod${modelMarkasi[b.slug] ? ` · ${modelMarkasi[b.slug].modeller.length} model tablosu` : ''}</span>${icon('chev-r', 'ico')}</a></li>`)}</ul>
+  <h2 class="kb-cat__group" id="model-markalari">Modellere göre arıza kodu tabloları</h2>
+  <p class="muted">Kombinizin markasını, ardından modelini seçin. Bu tablolar servis ekiplerinin kullandığı bir derlemeden hazırlanmıştır; üretici kılavuzuyla birebir doğrulanmamıştır.</p>
+  ${tumModelMarkalari()}
   ${codeBrands.some((b) => !b.verified) ? html`<h2 class="kb-cat__group">Kaynak doğrulaması devam eden markalar</h2>
   <p class="muted">Bu markalar için üreticinin yayımladığı Türkçe bir kod tablosuna ulaşılamadığından kod listesi yayımlamıyoruz. Sayfalarda kodun nasıl yorumlanacağını ve ne yapmanız gerektiğini anlattık.</p>
   <ul class="brandchips">${codeBrands.filter((b) => !b.verified).map((b) => html`<li><a class="brandchip brandchip--pending" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>Kılavuz rehberi</span></a></li>`)}</ul>` : ''}
@@ -458,6 +462,7 @@ export function codesBrandPage(b) {
   })}
 ${independentBox()}
 <div class="wrap section">
+  ${modelBolumu(b.slug)}
   ${b.verified ? html`
   ${kodOrnekleri(b)}
   <h2 class="kb-cat__group" id="tablo">${esc(b.name)} genel hata kodu tablosu</h2>
@@ -664,3 +669,126 @@ ${finalCta({ waMsg, formHref, title: `${esc(b.name)} kombiniz ${esc(c.code)} mı
     schema: [{ '@type': 'TechArticle', '@id': abs(path) + '#article', headline: `${label} hata kodu`, about: `${b.name} kombi`, inLanguage: 'tr-TR', dateModified: kb.updated, author: { '@id': businessId }, publisher: { '@id': businessId }, citation: b.sources.map((s) => s.url) }],
   });
 }
+
+// ---------------------------------------------------------------------------
+// Model bazlı arıza kodu tabloları (servis derlemesi; doğrulanmış tablolara karışmaz)
+const LED_YANAR = new Set(['●', '0', '+', 'SABİT', 'AÇIK']);
+const LED_YANIP = new Set(['☼', 'YAN SÖN', 'HIZLI YAN SÖN']);
+const LED_DEGER = new Set([...LED_YANAR, ...LED_YANIP, 'O', '-', 'KAPALI', '—', '']);
+const mSatir = (m) => m.satirlar.filter((r) => r[0] !== '§').length;
+const mAd = (m) => (m.model === m.marka ? m.marka : `${m.marka} ${m.model}`);
+const mAdH = (m) => (m.model === m.marka ? esc(m.marka) : html`${esc(m.marka)} <span lang="en">${esc(m.model)}</span>`);
+const mDurum = (v) => (v === '—' ? ['yok', 'Okunamadı'] : LED_YANIP.has(v) ? ['yanip', v === 'HIZLI YAN SÖN' ? 'Hızlı yanıp sönüyor' : 'Yanıp sönüyor'] : LED_YANAR.has(v) ? ['yanik', 'Yanıyor'] : ['sonuk', 'Sönük']);
+const ledHucre = (v, h) => { const [k, t] = mDurum(v); return html`<td class="mt-led" data-label="${esc(h)}"><span class="led led--${k}" title="${t}" aria-hidden="true"></span><span class="sr-only">${esc(h)}: ${t}</span><span class="mt-led__h" aria-hidden="true">${esc(h)}</span></td>`; };
+const modelFormHref = (m, kod) => `/servis-kaydi/?hizmet=${encodeURIComponent('Kombi Arıza Tespiti')}&marka=${encodeURIComponent(m.marka)}&model=${encodeURIComponent(m.model.slice(0, 60))}&konu=${encodeURIComponent(kod ? `${mAd(m)} ${kod} hata kodu` : `${mAd(m)} arıza kodu`)}#servis-formu`;
+
+const modelTablo = (m) => {
+  const H = m.basliklar;
+  const led = H.map((h, i) => m.tur === 'gosterge' && m.satirlar.every((r) => r[0] === '§' || LED_DEGER.has(String(r[i] ?? '').trim())));
+  const ilkMetin = led.findIndex((x) => !x);
+  return html`<div class="codes-wrap"><table class="codes codes--model${m.tur === 'gosterge' ? ' codes--led' : H.length === 2 ? ' codes--iki' : ''}" data-codes><caption class="sr-only">${esc(mAd(m))} arıza kodları</caption><thead><tr>${H.map((h) => html`<th scope="col">${esc(h)}</th>`)}</tr></thead><tbody>${m.satirlar.map((r) => {
+    if (r[0] === '§') return html`<tr class="mt-grup"><th colspan="${H.length}" scope="colgroup">${esc(r[1])}</th></tr>`;
+    return html`<tr>${H.map((h, i) => {
+      const v = String(r[i] ?? '').trim();
+      if (led[i]) return ledHucre(v, h);
+      if (m.tur === 'kod' && i === 0) return html`<th scope="row" data-label="${esc(h)}"><span class="code-pill">${esc(v || '—')}</span></th>`;
+      if (m.tur === 'gosterge' && i === ilkMetin) return html`<th scope="row" class="mt-ad" data-label="${esc(h)}">${esc(v || '—')}</th>`;
+      return html`<td data-label="${esc(h)}">${esc(v || '—')}</td>`;
+    })}</tr>`;
+  })}</tbody></table></div>`;
+};
+
+const ledLejant = () => html`<ul class="mt-lejant" aria-label="Işık işaretleri"><li><span class="led led--yanik" aria-hidden="true"></span>Yanıyor</li><li><span class="led led--yanip" aria-hidden="true"></span>Yanıp sönüyor</li><li><span class="led led--sonuk" aria-hidden="true"></span>Sönük</li><li><span class="led led--yok" aria-hidden="true"></span>Kaynakta okunamadı</li></ul>`;
+
+const modelKartlari = (b, { haric } = {}) => html`<ul class="mcards">${b.modeller.filter((m) => m !== haric).map((m) => html`<li><a class="mcard" href="${m.path}"><span class="mcard__ad">${esc(m.model === m.marka ? `${m.marka} (genel)` : m.model)}</span><span class="mcard__n">${mSatir(m)} ${m.tur === 'gosterge' ? 'ışık durumu' : 'kod'}</span>${icon('chev-r', 'ico ico--sm')}</a></li>`)}</ul>`;
+
+// Marka sayfasına eklenen "model bazında" bölümü
+export const modelBolumu = (slug, { baslik = true } = {}) => {
+  const b = modelMarkasi[slug];
+  if (!b) return '';
+  return html`<section class="mt-bolum" aria-labelledby="model-tablolari">
+  ${baslik ? html`<h2 class="kb-cat__group" id="model-tablolari">${esc(b.name)} modellerine göre arıza kodları</h2>` : html`<h2 class="sr-only" id="model-tablolari">${esc(b.name)} modelleri</h2>`}
+  <p class="mt-bolum__not">Modelinizi seçin; o modelin kod ya da ışık tablosu açılır. ${b.modeller.length} model tablosu servis derlemesinden hazırlanmıştır ve üretici kılavuzuyla birebir doğrulanmamıştır.</p>
+  ${modelKartlari(b)}
+</section>`;
+};
+
+const markaKartiMedya = (slug, name, alt) => (BRANDS.some((x) => x.slug === slug) ? brandSideCard(slug) : html`<div class="codecard codecard--marka" aria-hidden="true"><span class="codecard__brand">${esc(name)}</span><span class="codecard__code codecard__code--metin">${esc(alt)}</span><span class="codecard__scope">Arıza kodu tabloları</span></div>`);
+
+// Sitede genel kod tablosu olmayan markalar için marka sayfası (yalnızca model listesi)
+export function modelMarkaPage(b) {
+  const path = `${CODES_ROOT}${b.slug}/`;
+  const crumbs = [HOME, CODES, { name: `${b.name} hata kodları`, path }];
+  const waMsg = waMsgFor(`${b.name} kombim hata kodu veriyor.`);
+  const body = html`${pageHero({
+    crumbs,
+    h1: `${esc(b.name)} kombi arıza kodları`,
+    lead: `${esc(b.name)} kombiler için ${b.modeller.length > 1 ? `${b.modeller.length} modelin` : 'markanın'} arıza kodu tablosu. Modelinizi seçin; ekrandaki kodun ya da ışıkların anlamını görün. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.`,
+    media: markaKartiMedya(b.slug, b.name, b.modeller.length > 1 ? `${b.modeller.length} model` : `${mSatir(b.modeller[0])} kayıt`),
+  })}
+${independentBox()}
+<div class="wrap section">
+  <div class="prose prose--wide"><aside class="note note--dikkat"><p class="note__title">Kaynak hakkında</p><p>${MODEL_KAYNAK_NOTU}</p></aside></div>
+  ${modelBolumu(b.slug, { baslik: false })}
+  <div class="prose prose--wide">${safetyNote()}</div>
+</div>
+${section({ cls: 'section--alt', title: 'Diğer markalar', headId: 'diger-markalar', body: tumModelMarkalari() })}
+${finalCta({ waMsg, formHref: formHrefFor('Kombi Arıza Tespiti', `${b.name} hata kodu`), title: `${b.name} kombiniz hata mı veriyor?`, text: 'Kodu ve modeli iletin; arızayı yerinde tespit edip işlemden önce bilgi verelim.' })}`;
+  return page({
+    path,
+    title: `${b.name} Kombi Arıza Kodları: Modellere Göre | Kombi 7/24 Ankara`,
+    description: `${b.name} kombi arıza kodları model model: ${b.modeller.map((m) => m.model).slice(0, 4).join(', ')}. Kodun anlamı ve ne yapmanız gerektiği.`,
+    body,
+    crumbs,
+    waMsg,
+    pageType: 'codes',
+    pageKey: b.slug,
+  });
+}
+
+// Hata kodları merkezinde: tüm markalar ve model sayıları
+export const tumModelMarkalari = () => html`<ul class="brandchips">${modelMarkalari.map((b) => html`<li><a class="brandchip" href="${CODES_ROOT}${b.slug}/"><strong>${esc(b.name)}</strong><span>${b.modeller.length} model tablosu</span></a></li>`)}</ul>`;
+
+export function modelPage(m) {
+  const b = modelMarkasi[m.markaSlug];
+  const brandCodes = `${CODES_ROOT}${m.markaSlug}/`;
+  const ad = mAd(m);
+  const crumbs = [HOME, CODES, { name: `${m.marka} hata kodları`, path: brandCodes }, { name: m.model === m.marka ? 'Arıza kodu tablosu' : m.model, path: m.path }];
+  const waMsg = waMsgFor(`${ad} kombim arıza kodu veriyor.`);
+  const formHref = modelFormHref(m);
+  const n = mSatir(m);
+  const genel = codeBrands.find((x) => x.slug === m.markaSlug && x.verified);
+  const body = html`${pageHero({
+    crumbs,
+    h1: html`${mAdH(m)} arıza kodları`,
+    lead: m.tur === 'gosterge'
+      ? `${esc(ad)} kombilerde arıza, ekrandaki ışıkların yanma biçimiyle gösterilir. Tabloda ${n} ışık durumunun anlamını bulun. Kombinize kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.`
+      : `${esc(ad)} kombilerde ekranda görülen ${n} arıza kodunun anlamı. Kodu tabloda bulun; kombinize kendiniz müdahale etmeyin. Servis kaydı açın, ekibimiz gelsin, kombinize baksın.`,
+    extra: searchBox({ id: 'kod-filtre', scope: 'tablo', placeholder: m.tur === 'gosterge' ? 'Arıza yazın: sensör, fan…' : 'Kodu yazın' }),
+    media: markaKartiMedya(m.markaSlug, m.marka, m.model === m.marka ? `${n} kayıt` : m.model),
+  })}
+${independentBox()}
+<div class="wrap section">
+  <div class="prose prose--wide"><aside class="note note--dikkat"><p class="note__title">Kaynak hakkında</p><p>${MODEL_KAYNAK_NOTU} Kesin anlam için cihazınızın kılavuzunu esas alın.</p></aside></div>
+  <h2 class="kb-cat__group" id="tablo">${mAdH(m)} ${m.tur === 'gosterge' ? 'ışık ve arıza tablosu' : 'arıza kodu tablosu'}</h2>
+  ${m.tur === 'gosterge' ? ledLejant() : ''}
+  ${modelTablo(m)}
+  <p class="muted" data-codes-empty hidden>Aradığınız kod bu tabloda yok. Kodun yazılışını kontrol edin ya da servis kaydı açın.</p>
+  <div class="mt-cta"><p class="mt-cta__t">Kombiniz bu kodlardan birini mi gösteriyor? <strong>Ekiplerimiz gelsin baksın.</strong></p><div class="eylemler">${ikili({ msg: waMsg, loc: 'model-tablo' })}${formKart({ href: formHref, loc: 'model-tablo' })}</div></div>
+  ${genel ? html`<p><a class="link-strong" href="${brandCodes}#tablo">${esc(m.marka)} genel hata kodu tablosu (üretici kaynaklı)${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
+  <div class="prose prose--wide">${safetyNote()}</div>
+</div>
+${b.modeller.length > 1 ? section({ cls: 'section--alt', title: `Diğer ${m.marka} modelleri`, headId: 'diger-modeller', body: modelKartlari(b, { haric: m }) }) : ''}
+${finalCta({ waMsg, formHref, title: html`${mAdH(m)} kombiniz arıza mı veriyor?`, text: 'Kodu ve modeli iletin; arızayı yerinde tespit edip ücreti işlemden önce bildirelim.' })}`;
+  return page({
+    path: m.path,
+    title: [`${ad} Arıza Kodları ve Anlamları | Kombi 7/24 Ankara`, `${ad} Arıza Kodları | Kombi 7/24 Ankara`, `${ad} Arıza Kodları | Kombi 7/24`].find((t) => t.length <= 75) || `${ad.slice(0, 44).replace(/[\s,]+\S*$/, '')} Arıza Kodları | Kombi 7/24`,
+    description: `${ad} kombi ${m.tur === 'gosterge' ? 'ışık ve arıza' : 'arıza kodu'} tablosu: ${n} durumun anlamı. Kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.`.slice(0, 170),
+    body,
+    crumbs,
+    waMsg,
+    pageType: 'codes',
+    pageKey: m.markaSlug,
+  });
+}
+export { modeller, modelMarkalari };
