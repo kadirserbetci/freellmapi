@@ -102,7 +102,8 @@ for (const [path, h] of pages) {
   }
 
   // İletişim bağlantıları
-  for (const m of h.matchAll(/href="(tel:[^"]+)"/g)) if (!['tel:187', 'tel:112'].includes(m[1])) fail(path, `telefon bağlantısı kalmış (WhatsApp olmalı): ${m[1]}`);
+  // Telefon bağlantısı: 187/112 acil hatları ve yalnızca ana ekrandaki "Hemen Ara" düğmesi (işletme hattı)
+  for (const m of h.matchAll(/<a [^>]*href="(tel:[^"]+)"[^>]*>/g)) if (!['tel:187', 'tel:112'].includes(m[1]) && !(path === '/' && m[1] === 'tel:+905357212190' && m[0].includes('class="gx__ara"'))) fail(path, `telefon bağlantısı kalmış (WhatsApp olmalı): ${m[1]}`);
   if (/<header class="site-header"/.test(h) && !h.includes(`class="hline" href="${WA_ARA}"`)) fail(path, 'üstteki servis hattı WhatsApp’a gitmiyor');
   for (const m of h.matchAll(/https:\/\/wa\.me\/(\d+)/g)) if (m[1] !== WA) fail(path, `beklenmeyen WhatsApp numarası: ${m[1]}`);
   for (const m of h.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) if (!/rel="[^"]*noopener/.test(m[0])) fail(path, 'target=_blank bağlantıda noopener yok');

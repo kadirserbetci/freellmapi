@@ -1063,6 +1063,18 @@
     }
   })();
 
+  (function () {
+    // Ana ekran durum kartı: İstanbul saatiyle canlı saat
+    var saat = $('[data-gx-saat]');
+    if (saat) {
+      var yaz = function () {
+        try { saat.textContent = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date()); }
+        catch (e) { var d = new Date(); saat.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+      };
+      yaz(); setInterval(yaz, 20000);
+    }
+  })();
+
   // Ana sayfa kod bulucu: kombi ekranında doğrulanmış örnek kodlar sırayla gösterilir (ekran.mjs ile aynı segment tablosu)
   (function () {
     var lcd = document.querySelector('[data-ekran]');
