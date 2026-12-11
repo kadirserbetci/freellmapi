@@ -523,9 +523,10 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       <div class="field field--full">
         <label class="check">
           <input id="${id}-kvkk" name="kvkk" type="checkbox" required aria-describedby="${id}-kvkk-err">
-          <span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; servis talebim için bilgilerimin WhatsApp üzerinden Kombi 7/24 Ankara’ya iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span>
+          <span>Servis talebimin WhatsApp üzerinden Kombi 7/24 Ankara’ya iletilmesine açık rıza veriyorum. <span class="req" aria-hidden="true">*</span></span>
         </label>
         ${err('kvkk')}
+        <p class="check__not">Kişisel verileriniz <a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında, yalnızca bu servis talebi için işlenir. WhatsApp kullanmak istemezseniz Keçiören’deki adresimize uğrayabilirsiniz.</p>
       </div>
     </div>
     <div class="sform__actions">
@@ -608,8 +609,9 @@ export const footer = () => {
       <li><a href="/gizlilik-politikasi/">Gizlilik Politikası</a></li>
       <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
       <li><a href="/kullanim-sartlari/">Kullanım Şartları</a></li>
+      <li><a href="/yasal-bilgiler/">Künye, telif ve marka bildirimi</a></li>
     </ul>
-    <p>© ${y} Kombi 7/24 Ankara. Tüm hakları saklıdır.</p>
+    <p>© ${y} Kombi 7/24 Ankara. Sitedeki metin, fotoğraf ve tasarımlar 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur; izinsiz kopyalanamaz. Kombi marka adları ve logoları sahiplerine aittir.</p>
     <p class="footer__note">${site.independentNotice}</p>
   </div>
 </footer>`;
@@ -630,13 +632,13 @@ export const consentBanner = () => html`<div class="consent-bar" role="region" a
 
 export { orderedDistricts, byGroup };
 
-// Konum haritası: Google Haritalar doğrudan yüklenir. Altında OpenStreetMap'ten üretilmiş statik harita
+// Konum haritası: Google Haritalar yalnızca ziyaretçi düğmeye bastığında yüklenir (izinsiz üçüncü taraf çerezi açılmaz). Altında OpenStreetMap'ten üretilmiş statik harita
 // bulunur; Google haritası yüklenene kadar (veya engellenirse) konum yine görünür.
 export const mapEmbed = ({ large = false } = {}) => html`<figure class="mapbox${large ? ' mapbox--large' : ''}">
   <div class="mapbox__map">
     <img class="mapbox__img" src="/images/harita/konum-haritasi.webp" srcset="/images/harita/konum-haritasi-800.webp 800w, /images/harita/konum-haritasi.webp 1200w" sizes="(min-width: 1200px) 1140px, 100vw" width="1200" height="600" loading="lazy" decoding="async" alt="Kombi 7/24 Ankara’nın Keçiören Osmangazi Mahallesi Aşıkpaşa Caddesi’ndeki konumunu gösteren harita">
     <span class="mapbox__marker" aria-hidden="true"><span class="mapbox__pulse"></span>${icon('pin', 'ico ico--xl')}<b>KOMBİ 7/24 ANKARA</b></span>
-    <iframe class="mapbox__frame" src="${site.mapsCidUrl}&amp;output=embed&amp;hl=tr" title="Kombi 7/24 Ankara konumu – Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div class="mapbox__izin" data-harita="${site.mapsCidUrl}&amp;output=embed&amp;hl=tr"><button class="btn btn--navy btn--sm" type="button" data-harita-ac>${icon('pin', 'ico ico--sm')}<span>Google Haritalar’ı yükle</span></button><small>Yüklediğinizde Google çerez kullanabilir. <a href="/cerez-politikasi/#ucuncu-taraf">Ayrıntılar</a></small></div>
   </div>
   <figcaption class="mapbox__cap">${icon('pin', 'ico ico--sm')}<span>${site.address.street}, ${site.address.postalCode} ${site.address.district} / ${site.address.city}</span><small>Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar · Google Haritalar</small></figcaption>
 </figure>`;
@@ -710,6 +712,6 @@ export const googleMapsSection = ({ cls = '', id = 'google-haritalar' } = {}) =>
       </div>
     </div>
     ${mapEmbed({ large: true })}
-    <p class="gmaps__note">${icon('info', 'ico ico--sm')}Puan ve yorumlar Google Haritalar’dan canlı gösterilir; sitede yorum metni kopyalanmaz.</p>
+    <p class="gmaps__note">${icon('info', 'ico ico--sm')}Puan ve yorumlar, haritayı yüklediğinizde Google Haritalar’dan canlı gösterilir; sitede yorum metni kopyalanmaz.</p>
   </div>
 </section>`;

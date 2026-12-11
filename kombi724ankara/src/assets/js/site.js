@@ -151,7 +151,7 @@
     marka: [function (v) { return !!v; }, 'Kombi markasını seçin; bilmiyorsanız “Diğer” seçeneğini işaretleyin.'],
     ariza: [function (v) { return !!v; }, 'Arıza veya talep türünü seçin.'],
     foto: [null, ''],
-    kvkk: [null, 'Devam etmek için KVKK aydınlatma metnini onaylayın.'],
+    kvkk: [null, 'Devam etmek için KVKK: WhatsApp ile iletim onayını işaretleyin.'],
   };
 
   function photoError(input) {
@@ -386,7 +386,7 @@
       ad: function (v) { return v.length >= 3 && /\S\s+\S/.test(v) ? '' : 'Adınızı ve soyadınızı yazın.'; },
       telefon: function (v) { return validPhone(v) ? '' : 'Geçerli bir telefon numarası yazın (ör. 0535 721 21 90).'; },
       mesaj: function (v) { return v.length >= 10 ? '' : 'Mesajınızı yazın (en az 10 karakter).'; },
-      kvkk: function () { return form.elements.kvkk.checked ? '' : 'Devam etmek için KVKK aydınlatma metnini onaylayın.'; },
+      kvkk: function () { return form.elements.kvkk.checked ? '' : 'Devam etmek için KVKK: WhatsApp ile iletim onayını işaretleyin.'; },
     };
     function check(name) {
       var el = form.elements[name];
@@ -1165,3 +1165,14 @@
 
   setupConsent();
 })();
+
+// Google Haritalar: yalnızca ziyaretçi isteyince yüklenir
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-harita-ac]');
+  if (!b) return;
+  var k = b.closest('[data-harita]');
+  var f = document.createElement('iframe');
+  f.className = 'mapbox__frame'; f.src = k.getAttribute('data-harita'); f.title = 'Kombi 7/24 Ankara konumu – Google Haritalar';
+  f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+  k.replaceWith(f);
+});

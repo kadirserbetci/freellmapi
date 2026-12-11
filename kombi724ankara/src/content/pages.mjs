@@ -28,125 +28,172 @@ export const legalPages = {
   'kvkk-aydinlatma-metni': {
     title: 'KVKK Aydınlatma Metni | Kombi 7/24 Ankara',
     h1: 'Kişisel Verilerin Korunması Aydınlatma Metni',
-    description: 'Kombi 7/24 Ankara servis kaydı, telefon ve WhatsApp iletişimi kapsamında işlenen kişisel veriler hakkında 6698 sayılı KVKK uyarınca aydınlatma metni.',
+    description: 'Kombi 7/24 Ankara’ya WhatsApp, servis kayıt formu ve servis ziyareti sırasında verdiğiniz bilgilerin nasıl işlendiği: 6698 sayılı KVKK md. 10 aydınlatma metni.',
     html: () => `
 ${draftNotice}
-<p>Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) md. 10 ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, internet sitemiz, servis kayıt formu, telefon ve WhatsApp üzerinden bizimle paylaştığınız kişisel verilerin işlenmesine ilişkin olarak sizi bilgilendirmek amacıyla hazırlanmıştır.</p>
+<p>Kombi 7/24 Ankara olarak Keçiören’deki dükkânımızdan Ankara’nın 9 ilçesinde kombi arıza, bakım ve petek temizliği hizmeti veriyoruz. İşimiz evinize gelmek olduğu için adınızı, telefonunuzu ve adresinizi bilmemiz gerekiyor. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) md. 10 ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, bu bilgilerle ne yaptığımızı sade bir dille anlatır.</p>
 
 <h2>1. Veri sorumlusu</h2>
 ${contactBlock()}
 
-<h2>2. İşlenen kişisel veriler</h2>
-<ul>
-  <li><strong>Kimlik ve iletişim:</strong> ad soyad, telefon numarası</li>
-  <li><strong>Hizmet adresi bilgisi:</strong> ilçe, mahalle ve açık adres</li>
-  <li><strong>Talep bilgisi:</strong> talep/arıza türü, kombi markası ve modeli, tercih ettiğiniz tarih ve saat aralığı, eklemek istediğiniz açıklama</li>
-  <li><strong>Görsel:</strong> kendi tercihinizle WhatsApp sohbetine eklediğiniz kombi veya arıza fotoğrafları</li>
-  <li><strong>İşlem güvenliği:</strong> internet sitesini ziyaretinize ait, barındırma hizmeti sağlayıcısının tuttuğu teknik kayıtlar (IP adresi, tarayıcı bilgisi, erişim zamanı)</li>
-</ul>
-<p><strong>Servis kayıt formu hakkında önemli not:</strong> Formdaki bilgiler sitemizde veya herhangi bir sunucuda <strong>saklanmaz</strong>. Form, girdiğiniz bilgileri cihazınızda bir WhatsApp mesajına dönüştürür; bilgiler ancak siz WhatsApp’ta mesajı göndermeyi onayladığınızda tarafımıza iletilir. Seçtiğiniz fotoğraflar siteye yüklenmez; WhatsApp sohbetine sizin tarafınızdan eklenir.</p>
-<p>Formda sağlık bilgisi, kimlik numarası veya özel nitelikli kişisel veri talep edilmez. Açıklama alanına bu tür bilgiler yazmamanızı rica ederiz.</p>
+<h2>2. Hangi bilgileriniz, nerede işlenir?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Nerede</th><th scope="col">Hangi bilgiler</th></tr></thead>
+<tbody>
+<tr><th scope="row">Servis kayıt ve iletişim formu</th><td>Ad soyad, telefon, ilçe, mahalle, açık adres, kombi markası ve modeli, ekrandaki hata kodu, talep türü, tercih ettiğiniz gün ve saat, açıklamanız. Form bu bilgileri <strong>hiçbir sunucuya göndermez ve saklamaz</strong>; cihazınızda bir WhatsApp mesajına çevirir. Bilgiler ancak siz WhatsApp’ta “Gönder”e bastığınızda bize ulaşır.</td></tr>
+<tr><th scope="row">WhatsApp yazışması ve araması</th><td>Telefon numaranız, WhatsApp profil adınız, mesajlarınız, gönderdiğiniz kombi ve arıza fotoğrafları ya da videoları, arama kaydı (görüşme içeriği kaydedilmez).</td></tr>
+<tr><th scope="row">Servis ziyareti</th><td>Hizmet adresi, kombinin marka, model ve seri numarası, tespit edilen arıza ve yapılan işlem, gerektiğinde işlem öncesi ve sonrası çekilen cihaz fotoğrafları (yalnızca kombi ve tesisat; evinizin ya da kişilerin görüntüsü değil).</td></tr>
+<tr><th scope="row">Fatura ve ödeme</th><td>Fatura için ad soyad veya unvan, adres, istenirse vergi kimlik numarası. Kartla ödemede kart bilgileri bize değil, bankanın POS cihazına iletilir.</td></tr>
+<tr><th scope="row">İnternet sitesi</th><td>Siteyi barındıran hizmet sağlayıcının tuttuğu teknik erişim kayıtları (IP adresi, tarayıcı, erişim zamanı). Sitede reklam ya da izleme çerezi yoktur.</td></tr>
+</tbody></table></div>
+<p>Sizden T.C. kimlik numarası, sağlık bilgisi veya başka bir özel nitelikli kişisel veri istemiyoruz. Açıklama alanına ya da WhatsApp’a bu tür bilgileri yazmamanızı rica ederiz.</p>
 
-<h2>3. İşleme amaçları</h2>
+<h2>3. Bilgilerinizi ne için kullanıyoruz?</h2>
 <ul>
-  <li>Servis talebinizin alınması, sizinle iletişime geçilmesi ve servis ziyaretinin planlanması</li>
-  <li>Kombi arıza, bakım ve teknik servis hizmetinin yürütülmesi, ücret ve işlem bilgisinin paylaşılması</li>
-  <li>Talep ve şikâyetlerinizin takibi</li>
-  <li>İnternet sitesinin ve formun güvenliğinin sağlanması, otomatik (spam) gönderimlerin engellenmesi</li>
-  <li>Mevzuattan doğan yükümlülüklerin (fatura ve muhasebe kayıtları gibi) yerine getirilmesi</li>
+  <li>Servis talebinizi almak, sizi geri aramak ya da yazmak, ekibimizin evinize geliş gününü ve saatini planlamak</li>
+  <li>Kombinizdeki arızayı tespit etmek, işlemi yapmak ve ücreti işlemden önce size bildirmek</li>
+  <li>Yapılan işlemin kaydını tutmak; aynı arıza tekrar ederse geçmiş işlemi görebilmek</li>
+  <li>Fatura düzenlemek ve vergi mevzuatındaki saklama yükümlülüklerini yerine getirmek</li>
+  <li>Şikâyet ve taleplerinizi yanıtlamak, olası bir uyuşmazlıkta hakkımızı kullanabilmek</li>
+  <li>İnternet sitesinin güvenli çalışmasını sağlamak</li>
 </ul>
+<p>Bilgilerinizi reklam, kampanya duyurusu veya toplu mesaj göndermek için kullanmayız; satmayız ve kiralamayız.</p>
 
 <h2>4. Hukuki sebepler ve toplama yöntemi</h2>
-<p>Kişisel verileriniz; internet sitemizdeki servis kayıt formu aracılığıyla hazırlanıp WhatsApp üzerinden gönderdiğiniz mesajlar, telefon görüşmeleri ve doğrudan WhatsApp yazışmaları yoluyla, kısmen otomatik yollarla elektronik ortamda toplanır. Verileriniz KVKK md. 5/2 kapsamında;</p>
+<p>Bilgileriniz form, WhatsApp, telefon ve servis ziyareti yoluyla, kısmen otomatik (form, WhatsApp) ve kısmen otomatik olmayan yollarla (servis fişi, fatura) toplanır ve KVKK md. 5/2 kapsamında şu sebeplere dayanır:</p>
 <ul>
-  <li>(c) bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (servis talebinin alınması ve hizmetin verilmesi),</li>
-  <li>(ç) veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması,</li>
-  <li>(f) temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatlerimiz için zorunlu olması (site ve form güvenliği)</li>
+  <li><strong>(c) Sözleşmenin kurulması ve ifası:</strong> servis talebinin alınması, ziyaretin planlanması ve işlemin yapılması</li>
+  <li><strong>(ç) Hukuki yükümlülük:</strong> fatura ve muhasebe kayıtları (Vergi Usul Kanunu, Türk Ticaret Kanunu)</li>
+  <li><strong>(e) Bir hakkın tesisi, kullanılması veya korunması:</strong> yapılan işlemin ve fotoğrafların uyuşmazlık halinde delil olarak saklanması</li>
+  <li><strong>(f) Meşru menfaat:</strong> site güvenliği ve işlem geçmişinin tutulması</li>
 </ul>
-<p>hukuki sebeplerine dayanılarak işlenir.</p>
+<p>Servis talebinizin WhatsApp üzerinden yurt dışına aktarılması için ayrıca <strong>açık rızanızı</strong> alırız (bkz. 5. madde).</p>
 
-<h2>5. Aktarım</h2>
-<p>Kişisel verileriniz yalnızca yukarıdaki amaçlarla sınırlı olarak;</p>
+<h2>5. Bilgileriniz kime aktarılır?</h2>
 <ul>
-  <li>internet sitesinin barındırıldığı hizmet sağlayıcıya (site ziyaretine ait teknik kayıtlar bakımından) KVKK md. 9’da öngörülen güvencelerle,</li>
-  <li>talep etmeniz halinde mevzuat gereği yetkili kamu kurum ve kuruluşlarına</li>
+  <li><strong>WhatsApp (Meta Platforms):</strong> İletişim kanalımız WhatsApp olduğu için mesajlarınız ve fotoğraflarınız bu hizmetin sunucuları üzerinden iletilir. Sunucular yurt dışında bulunduğundan bu aktarım KVKK md. 9 kapsamında açık rızanıza dayanır; formdaki onay kutusu bu rızadır. Rıza vermek zorunda değilsiniz: WhatsApp kullanmak istemezseniz dükkânımıza uğrayarak servis kaydı açabilirsiniz. Rızanızı dilediğiniz an geri alabilirsiniz; geri alma, önceki aktarımları etkilemez.</li>
+  <li><strong>Barındırma hizmeti sağlayıcısı:</strong> sitenin teknik erişim kayıtları bakımından, KVKK md. 9’daki güvencelerle (sunucuları yurt dışında olabilir)</li>
+  <li><strong>Mali müşavir ve ilgili kamu kurumları:</strong> fatura ve vergi kayıtları bakımından, mevzuatın gerektirdiği ölçüde</li>
+  <li><strong>Yetkili kamu kurum ve kuruluşları ile yargı mercileri:</strong> yalnızca kanunen istenmesi halinde</li>
 </ul>
-<p>aktarılabilir. Servis talebiniz WhatsApp üzerinden iletildiği için mesajınız ve eklediğiniz fotoğraflar, WhatsApp hizmet sağlayıcısının (WhatsApp/Meta) altyapısı üzerinden iletilir ve bu sağlayıcının kendi gizlilik koşullarına tabidir. Servis kaydını WhatsApp yerine telefonla da iletebilirsiniz. Kişisel verileriniz pazarlama amacıyla üçüncü kişilerle paylaşılmaz.</p>
+<p>Bilgileriniz kombi üreticilerine, parça satıcılarına veya başka servislere verilmez.</p>
 
-<h2>6. Saklama süresi</h2>
-<p>WhatsApp üzerinden iletilen servis talepleri ve yazışmalar, talebin sonuçlanmasından itibaren ${fill('', 'saklama süresi, ör. 2 yıl')} süreyle; fatura ve muhasebe kayıtları ilgili mevzuatta öngörülen süre boyunca saklanır. Süre sonunda veriler silinir, yok edilir veya anonim hale getirilir.</p>
+<h2>6. Ne kadar saklıyoruz?</h2>
+<ul>
+  <li>WhatsApp yazışmaları ve servis kayıtları: işlemin bitiminden itibaren ${fill(site.legal.retention, 'saklama süresi, ör. 2 yıl')}</li>
+  <li>Fatura ve muhasebe kayıtları: Vergi Usul Kanunu ve Türk Ticaret Kanunu’ndaki süre boyunca (genel olarak 10 yıl)</li>
+  <li>Sitenin teknik erişim kayıtları: barındırma sağlayıcısının ve 5651 sayılı Kanun’un öngördüğü süre boyunca</li>
+</ul>
+<p>Süre dolunca bilgileriniz silinir, yok edilir veya anonim hale getirilir.</p>
 
 <h2>7. KVKK md. 11 kapsamındaki haklarınız</h2>
-<p>Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK md. 7 çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+<p>Bilgilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, hangi amaçla işlendiğini ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında kimlere aktarıldığını bilme, eksik veya yanlışsa düzeltilmesini, KVKK md. 7 çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı kişilere bildirilmesini isteme, yalnızca otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğradıysanız zararın giderilmesini isteme haklarınız vardır.</p>
 
-<h2>8. Başvuru</h2>
-<p>Haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ’e uygun olarak yukarıdaki adrese yazılı olarak veya ${fill(site.email, 'başvuru e-posta adresi')} adresine iletebilirsiniz. Başvurunuz en geç otuz gün içinde ücretsiz olarak sonuçlandırılır.</p>
+<h2>8. Nasıl başvurursunuz?</h2>
+<p>Taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ’e uygun olarak, kimliğinizi gösteren bilgilerle birlikte yazılı olarak dükkân adresimize, ${fill(site.email, 'başvuru e-posta adresi')} adresine${site.legal.kepAddress ? ` veya ${site.legal.kepAddress} KEP adresine` : ''} iletebilirsiniz. Başvurunuzu en geç 30 gün içinde ücretsiz yanıtlarız. Yanıtımızı yeterli bulmazsanız Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz.</p>
 <p class="muted">Son güncelleme: ${site.legal.lastUpdated}</p>`,
   },
 
   'gizlilik-politikasi': {
     title: 'Gizlilik Politikası | Kombi 7/24 Ankara',
     h1: 'Gizlilik Politikası',
-    description: 'Kombi 7/24 Ankara internet sitesinde hangi bilgilerin toplandığı, nasıl korunduğu ve nasıl kullanıldığı hakkında gizlilik politikası.',
+    description: 'Kombi 7/24 Ankara sitesinde neyin toplanmadığı, servis kayıt formunun nasıl çalıştığı ve evinize gelen ekibimizin bilgilerinize nasıl davrandığı.',
     html: () => `
 ${draftNotice}
-<p>Bu politika, ${site.domain} internet sitesini ziyaret ettiğinizde ve servis talebi oluşturduğunuzda bilgilerinizin nasıl ele alındığını açıklar. Kişisel verilerin işlenmesine ilişkin ayrıntılı bilgi için <a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a>’ni inceleyebilirsiniz.</p>
-<h2>Topladığımız bilgiler</h2>
-<p>Siteyi yalnızca ziyaret ettiğinizde sizden kişisel bilgi istenmez. Servis kayıt formu; ad soyad, telefon, ilçe, mahalle, adres, kombi bilgisi, talep türü ve isteğe bağlı tarih, saat ve açıklama alanlarından oluşur. <strong>Form bu bilgileri sitemizde saklamaz ve hiçbir sunucuya göndermez;</strong> girdiğiniz bilgiler cihazınızda bir WhatsApp mesajına dönüştürülür ve yalnızca siz WhatsApp’ta mesajı gönderdiğinizde bize ulaşır.</p>
-<h2>Bilgileri nasıl koruyoruz?</h2>
+<p>Bu sayfa, ${site.domain} sitesini kullanırken ve ekibimiz evinize geldiğinde gizliliğinizi nasıl koruduğumuzu kısaca anlatır. Hukuki ayrıntılar <a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a>’nde yer alır.</p>
+<h2>Sitede neyi toplamıyoruz?</h2>
 <ul>
-  <li>Site yalnızca şifreli bağlantı (HTTPS) üzerinden yayınlanır.</li>
-  <li>Form verileri sitede veya bir veritabanında tutulmaz; seçtiğiniz fotoğraflar siteye yüklenmez.</li>
-  <li>WhatsApp üzerinden gelen talepler yalnızca servis talebini değerlendiren kişiler tarafından görüntülenir.</li>
-  <li>Sitede reklam veya üçüncü taraf izleme kodu bulunmaz.</li>
+  <li>Üyelik, giriş veya hesap yok.</li>
+  <li>Reklam, yeniden pazarlama ya da izleme çerezi yok; sosyal medya takip kodu yok.</li>
+  <li>Servis kayıt formu bilgilerinizi bir sunucuya göndermez ve veritabanında tutmaz. Formu doldurduğunuzda cihazınızda bir WhatsApp mesajı hazırlanır; göndermeyi siz onaylarsınız.</li>
+  <li>Seçtiğiniz fotoğraflar siteye yüklenmez, doğrudan WhatsApp sohbetine sizin tarafınızdan eklenir.</li>
+</ul>
+<h2>Üçüncü taraf içerikler</h2>
+<p>Google Haritalar yalnızca “Google Haritalar’ı yükle” düğmesine bastığınızda açılır. Düğmeye basmadan önce gördüğünüz konum haritası OpenStreetMap verisiyle sitenin kendi sunucusundan gelir ve çerez kullanmaz. WhatsApp bağlantıları sizi WhatsApp uygulamasına yönlendirir; orada WhatsApp’ın kendi gizlilik koşulları geçerlidir.</p>
+<h2>Evinize geldiğimizde</h2>
+<ul>
+  <li>Teknisyenimiz yalnızca kombinin ve tesisatın fotoğrafını çeker; evinizin içini, aile bireylerini veya eşyalarınızı fotoğraflamaz.</li>
+  <li>Adres ve telefon bilginiz yalnızca servise giden ekiple paylaşılır.</li>
+  <li>Size reklam mesajı göndermeyiz; ileride bakım hatırlatması göndermek istersek önce ayrıca izninizi sorarız.</li>
 </ul>
 <h2>Analitik</h2>
-<p>Sitenin nasıl kullanıldığını anlamak için ileride Google Analytics kullanılabilir. Bu durumda analitik çerezleri yalnızca onay vermeniz halinde çalışır ve form içeriği gibi kişisel bilgiler analitik araçlarına gönderilmez. Ayrıntılar için <a href="/cerez-politikasi/">Çerez Politikası</a>’na bakabilirsiniz.</p>
-<h2>Dış bağlantılar</h2>
-<p>Sitede Google Haritalar ve WhatsApp gibi dış hizmetlere bağlantılar bulunur. Bu bağlantılara tıkladığınızda ilgili hizmetin kendi gizlilik koşulları geçerli olur.</p>
+<p>Sitede şu an ziyaretçi ölçümü yapılmıyor. İleride Google Analytics eklenirse yalnızca sayfanın altındaki bilgilendirmede “Kabul et”i seçerseniz çalışır. Ayrıntılar <a href="/cerez-politikasi/">Çerez Politikası</a>’ndadır.</p>
 <h2>İletişim</h2>
-<p>Gizlilikle ilgili sorularınız için ${site.phone.display} numarasından veya ${fill(site.email, 'e-posta adresi')} adresinden bize ulaşabilirsiniz.</p>
+<p>Gizlilikle ilgili sorularınızı WhatsApp’tan ${site.phone.display} numarasına${site.email ? ` veya ${site.email} adresine` : ''} iletebilirsiniz.</p>
 <p class="muted">Son güncelleme: ${site.legal.lastUpdated}</p>`,
   },
 
   'cerez-politikasi': {
     title: 'Çerez Politikası | Kombi 7/24 Ankara',
     h1: 'Çerez Politikası',
-    description: 'Kombi 7/24 Ankara internet sitesinde kullanılan çerezler ve tarayıcı depolaması hakkında bilgilendirme.',
+    description: 'Kombi 7/24 Ankara sitesi reklam ve izleme çerezi kullanmaz. Sitede kullanılan depolama, Google Haritalar ve olası analitik hakkında bilgilendirme.',
     html: () => `
-<p>Çerezler, ziyaret ettiğiniz internet sitesinin tarayıcınıza kaydettiği küçük metin dosyalarıdır.</p>
-<h2>Bu sitede kullanılan çerezler</h2>
-<p>Sitemiz varsayılan olarak <strong>reklam, pazarlama veya izleme çerezi kullanmaz</strong>. Sitenin çalışması için gerekli olan sınırlı tarayıcı depolaması dışında cihazınıza bilgi kaydedilmez:</p>
+<p>Çerezler, bir internet sitesinin tarayıcınıza kaydettiği küçük dosyalardır. Bu politika, KVKK ve Kişisel Verileri Koruma Kurumu’nun Çerez Uygulamaları Hakkında Rehberi esas alınarak hazırlanmıştır.</p>
+<h2>Kısaca</h2>
+<p><strong>Siteyi açtığınızda cihazınıza hiçbir çerez yazılmaz.</strong> Reklam, pazarlama, yeniden hedefleme veya sosyal medya çerezi kullanmıyoruz. Fontlar, görseller ve kodlar sitenin kendi sunucusundan gelir.</p>
+<h2>Sitenin kendi depolaması</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Ad</th><th scope="col">Tür</th><th scope="col">Amaç</th><th scope="col">Süre</th></tr></thead>
 <tbody>
-<tr><th scope="row">k724-consent</th><td>Zorunlu (yerel depolama)</td><td>Analitik çerez tercihinizin hatırlanması (yalnızca analitik etkinse)</td><td>12 ay</td></tr>
-<tr><th scope="row">k724-last</th><td>Zorunlu (oturum depolaması)</td><td>Aynı servis talebinin yanlışlıkla iki kez gönderilmesinin önlenmesi</td><td>Tarayıcı oturumu</td></tr>
+<tr><th scope="row">k724-consent</th><td>Zorunlu, yerel depolama</td><td>Analitik tercihinizi (kabul/ret) hatırlamak. Yalnızca site analitik kullanıyorsa ve siz bir seçim yaptıysanız oluşur.</td><td>Siz silene kadar</td></tr>
 </tbody></table></div>
+<h2 id="ucuncu-taraf">Üçüncü taraf içerik: Google Haritalar</h2>
+<p>Konum haritası önce sitenin kendi sunucusundan gelen, çerezsiz bir görsel olarak gösterilir. “Google Haritalar’ı yükle” düğmesine bastığınızda harita Google’dan yüklenir; bu durumda Google, kendi çerezlerini (ör. <code>NID</code>) kullanabilir ve IP adresiniz Google’a iletilir. Bu çerezler Google’ın sorumluluğundadır; ayrıntılar için Google’ın gizlilik politikasına bakabilirsiniz. Düğmeye basmazsanız Google’a bağlanılmaz.</p>
 <h2>Analitik çerezler</h2>
-<p>Site ileride Google Analytics 4 ile ölçümlenirse, analitik çerezler (<code>_ga</code>, <code>_ga_*</code>) yalnızca sayfanın altında çıkan bilgilendirmede “Kabul et” seçeneğini işaretlemeniz halinde çalışır. Onay vermezseniz analitik kod yüklenmez. Tercihinizi tarayıcınızın site verilerini temizleyerek değiştirebilirsiniz.</p>
-<h2>Çerezleri yönetme</h2>
-<p>Tarayıcınızın ayarlarından çerezleri silebilir veya engelleyebilirsiniz. Zorunlu depolamayı engellemek sitenin temel işlevlerini etkilemez.</p>
+<p>Şu an kullanılmıyor. İleride Google Analytics 4 eklenirse analitik çerezler (<code>_ga</code>, <code>_ga_*</code>) yalnızca sayfanın altındaki bilgilendirmede “Kabul et”i seçerseniz yüklenir. “Reddet” derseniz ya da hiçbir şey seçmezseniz yüklenmez; reddetmek sitenin hiçbir işlevini kısıtlamaz.</p>
+<h2>Tercihinizi değiştirme</h2>
+<p>Tarayıcınızın ayarlarından bu siteye ait verileri silerek tercihinizi sıfırlayabilir, çerezleri tamamen engelleyebilirsiniz. Site çerezsiz de eksiksiz çalışır.</p>
 <p class="muted">Son güncelleme: ${site.legal.lastUpdated}</p>`,
   },
 
   'kullanim-sartlari': {
     title: 'Kullanım Şartları | Kombi 7/24 Ankara',
     h1: 'Kullanım Şartları',
-    description: 'Kombi 7/24 Ankara internet sitesinin kullanımına ilişkin şartlar ve bilgilendirme içeriklerinin niteliği.',
+    description: 'Kombi 7/24 Ankara sitesindeki hata kodu, rehber ve blog içeriklerinin niteliği, servis kaydının işleyişi ve içeriklerin kullanımı.',
     html: () => `
 ${draftNotice}
-<p>${site.domain} internet sitesini kullanarak aşağıdaki şartları kabul etmiş sayılırsınız.</p>
-<h2>Bilgilendirme içerikleri</h2>
-<p>Sitedeki rehber ve blog yazıları genel bilgilendirme amaçlıdır. Kombinizle ilgili kesin teşhis yalnızca yerinde yapılan teknik kontrolle konulabilir. Gaz, elektrik ve cihazın iç aksamına yönelik işlemler yetkin teknik personel tarafından yapılmalıdır. Gaz kokusu gibi acil durumlarda 187 Doğal Gaz Acil hattını arayın.</p>
+<p>${site.domain} sitesini kullanırken aşağıdaki şartlar geçerlidir.</p>
+<h2>Hata kodları ve rehberler bilgi içindir</h2>
+<p>Hata kodu tabloları, arıza rehberleri ve blog yazıları kombinizde neler olup bittiğini anlamanız için hazırlanmıştır; tamir talimatı değildir. Aynı kod farklı model ve seride farklı bir durumu gösterebilir. Kombinin içini açmayın, gaz ve elektrik bağlantılarına dokunmayın: bu işler eğitimli teknik personel işidir ve yanlış müdahale gaz kaçağı, yangın veya karbonmonoksit zehirlenmesine yol açabilir. Kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.</p>
+<p><strong>Gaz kokusu alırsanız</strong> kombiyi ve elektrik düğmelerini kullanmayın, ortamı havalandırın, binayı terk edin ve 187 Doğal Gaz Acil hattını arayın. Yaralanma veya zehirlenme şüphesinde 112’yi arayın.</p>
 <h2>Bağımsız servis bildirimi</h2>
-<p>Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir ve kombi üreticilerinin yetkili servisi değildir. Sitede geçen kombi marka adları yalnızca hizmet verilen cihazları belirtmek amacıyla kullanılmıştır; bu markaların yetkili servisi olduğumuz anlamına gelmez. Marka adları ilgili sahiplerine aittir.</p>
-<h2>Servis talepleri</h2>
-<p>Site üzerinden oluşturulan servis kaydı bir randevu talebidir; servis zamanı ve ücret bilgisi sizinle iletişime geçildikten sonra netleşir. Yanlış veya başkasına ait iletişim bilgisiyle talep oluşturulmamalıdır.</p>
-<h2>Fikri mülkiyet</h2>
-<p>Sitedeki metinler, fotoğraflar ve görseller Kombi 7/24 Ankara’ya aittir; izin alınmadan kopyalanamaz.</p>
+<p>${site.independentNotice} Garanti süresi devam eden cihazlarda üreticinin garanti şartlarını kontrol etmenizi öneririz; garanti kapsamındaki bir işlemi biz yaparsak bunun garantiyi etkileyip etkilemeyeceğini işlemden önce size söyleriz.</p>
+<h2>Servis kaydı ve ücret</h2>
+<p>Siteden açtığınız servis kaydı bir randevu talebidir; ziyaret zamanı sizinle konuşulduktan sonra kesinleşir. Sitede fiyat yayımlamıyoruz. Arıza yerinde tespit edilir ve ücret, işleme başlamadan önce size bildirilir; onay vermezseniz işlem yapılmaz. 6502 sayılı Tüketicinin Korunması Hakkında Kanun’dan doğan haklarınız saklıdır; uyuşmazlıklarda tüketici hakem heyetlerine ve tüketici mahkemelerine başvurabilirsiniz.</p>
+<p>Başkasına ait telefon ya da adresle kayıt açılmamalıdır. 7/24 ifadesi talep alımını anlatır; ziyaret saati ekip durumuna göre planlanır.</p>
+<h2>İçeriklerin kullanımı</h2>
+<p>Sitenin metinleri, çizimleri, fotoğrafları, hata kodu açıklamaları ve tasarımı 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur. Kişisel kullanım için okuyabilir, yazdırabilir ve bir sayfanın bağlantısını paylaşabilirsiniz. İçeriği kopyalayıp başka bir sitede, sosyal medya hesabında veya basılı materyalde yayımlamak için yazılı iznimizi almanız gerekir. Ayrıntılar: <a href="/yasal-bilgiler/">Künye, telif ve marka bildirimi</a>.</p>
 <h2>Değişiklikler</h2>
-<p>Bu şartlar gerektiğinde güncellenebilir. Güncel metin her zaman bu sayfada yayınlanır.</p>
+<p>Bu şartları gerektiğinde güncelleyebiliriz; güncel metin her zaman bu sayfadadır.</p>
+<p class="muted">Son güncelleme: ${site.legal.lastUpdated}</p>`,
+  },
+
+  'yasal-bilgiler': {
+    title: 'Künye, Telif ve Marka Bildirimi | Kombi 7/24 Ankara',
+    h1: 'Künye, telif ve marka bildirimi',
+    description: 'Kombi 7/24 Ankara işletme bilgileri (6563 sayılı Kanun md. 3), sitedeki içeriklerin telif durumu, marka adları ve logoların kullanımı, içerik kaldırma başvurusu.',
+    html: () => `
+${draftNotice}
+<h2>İşletme bilgileri</h2>
+<p>6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun md. 3 uyarınca:</p>
+<ul class="plain-list">
+  <li><strong>Unvan:</strong> ${fill(site.legal.controllerTitle, 'Ticari unvan / işletme sahibinin adı soyadı')}</li>
+  <li><strong>Tanınan ad:</strong> Kombi 7/24 Ankara</li>
+  <li><strong>Adres:</strong> ${addressLine}</li>
+  <li><strong>Telefon (WhatsApp):</strong> ${site.phone.display}</li>
+  <li><strong>E-posta:</strong> ${fill(site.email, 'E-posta adresi')}</li>
+  <li><strong>Vergi dairesi ve numarası:</strong> ${fill(site.legal.taxOffice && site.legal.taxNumber ? `${site.legal.taxOffice} / ${site.legal.taxNumber}` : '', 'Vergi dairesi / vergi numarası')}</li>
+  <li><strong>MERSİS veya esnaf sicil numarası:</strong> ${fill(site.legal.registryNo, 'MERSİS / esnaf sicil no')}</li>
+  <li><strong>Bağlı olduğu meslek odası:</strong> ${fill(site.legal.chamber, 'Oda adı, ör. Ankara ... Esnaf ve Sanatkârlar Odası')}</li>
+  <li><strong>KEP adresi:</strong> ${fill(site.legal.kepAddress, 'KEP adresi (varsa)')}</li>
+</ul>
+<h2>Telif hakkı</h2>
+<p>Sitedeki metinler, sahne çizimleri, blog kapakları, hata kodu açıklamaları, model fotoğrafları ve sayfa tasarımı Kombi 7/24 Ankara’ya aittir ya da sahiplerinin izniyle ve lisans koşullarına uygun kullanılır. Lisanslı görsellerin kaynakları ve lisansları <a href="/gorsel-kaynaklari/">Görsel kaynakları</a> sayfasında listelenir. Konum ve bölge haritaları © OpenStreetMap katkıda bulunanlar verisiyle (ODbL) üretilmiştir.</p>
+<p>Bir sayfanın bağlantısını paylaşmak serbesttir. İçeriğin tamamını veya bir bölümünü kopyalayıp yayımlamak, 5846 sayılı Fikir ve Sanat Eserleri Kanunu uyarınca yazılı iznimize bağlıdır.</p>
+<h2>Marka adları ve logolar</h2>
+<p>Sitede geçen kombi marka adları ve logoları (DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel, Alarko ve diğerleri) sahiplerinin tescilli markalarıdır. Bu adları ve logoları yalnızca hangi cihazlara servis verdiğimizi ve hangi hata kodunun hangi markaya ait olduğunu göstermek için kullanıyoruz. ${site.independentNotice}</p>
+<h2>İçerik kaldırma ve düzeltme başvurusu</h2>
+<p>Sitedeki bir içeriğin size ait bir hakkı ihlal ettiğini veya hatalı olduğunu düşünüyorsanız; ilgili sayfanın adresini, hakkınızı gösteren bilgiyi ve iletişim bilginizi ${site.email ? `${site.email} adresine ya da ` : ''}WhatsApp’tan ${site.phone.display} numarasına iletin. Başvurunuzu inceleyip haklı bulduğumuz içeriği en kısa sürede, en geç 5651 sayılı Kanun’da öngörülen süreler içinde kaldırır veya düzeltiriz.</p>
 <p class="muted">Son güncelleme: ${site.legal.lastUpdated}</p>`,
   },
 };

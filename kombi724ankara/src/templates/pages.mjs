@@ -794,7 +794,7 @@ export function contactPage() {
   const body = html`${pageHero({
     crumbs,
     h1: 'İletişim',
-    lead: 'Servis talepleri 7 gün 24 saat alınır. En hızlı yol telefondur; dilerseniz WhatsApp’tan yazabilir ya da online servis kaydı oluşturabilirsiniz.',
+    lead: 'Servis talepleri 7 gün 24 saat alınır. En hızlı yol WhatsApp’tır: arayabilir ya da yazabilirsiniz; dilerseniz online servis kaydı da oluşturabilirsiniz.',
     media: html`<figure class="phero__fig phero__fig--sahne">${sahneImg('sayfa-iletisim', { loading: 'eager', priority: true })}</figure>`,
   })}
 <div class="wrap">
@@ -851,7 +851,7 @@ export function contactPage() {
             <select id="iletisim-formu-konu" name="konu"><option>Genel bilgi</option><option>Ücret bilgisi</option><option>Randevu değişikliği</option><option>Öneri / şikâyet</option><option>Diğer</option></select></div>
           <div class="field field--full"><label for="iletisim-formu-mesaj">Mesajınız <span class="req" aria-hidden="true">*</span></label>
             <textarea id="iletisim-formu-mesaj" name="mesaj" rows="4" required maxlength="1000" placeholder="Mesajınızı yazın" aria-describedby="iletisim-formu-mesaj-err"></textarea><p class="field__err" id="iletisim-formu-mesaj-err" hidden></p></div>
-          <div class="field field--full"><label class="check"><input id="iletisim-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="iletisim-formu-kvkk-err"><span><a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; mesajımın WhatsApp üzerinden iletilmesini onaylıyorum. <span class="req" aria-hidden="true">*</span></span></label><p class="field__err" id="iletisim-formu-kvkk-err" hidden></p></div>
+          <div class="field field--full"><label class="check"><input id="iletisim-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="iletisim-formu-kvkk-err"><span>Mesajımın WhatsApp üzerinden Kombi 7/24 Ankara’ya iletilmesine açık rıza veriyorum. <span class="req" aria-hidden="true">*</span></span></label><p class="field__err" id="iletisim-formu-kvkk-err" hidden></p><p class="check__not">Kişisel verileriniz <a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında, yalnızca bu mesaj için işlenir.</p></div>
         </div>
         <div class="sform__actions">
           ${gonderKart({ loc: 'iletisim-formu', sinif: 'sform__submit' })}

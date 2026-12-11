@@ -82,7 +82,10 @@ export const site = {
     taxOffice: '',
     taxNumber: '',
     kepAddress: '',
-    lastUpdated: '30 Kasım 2026',
+    registryNo: '', // MERSİS veya esnaf sicil numarası
+    chamber: '', // bağlı olunan meslek odası
+    retention: '', // WhatsApp/servis kayıtlarının saklama süresi, ör. '2 yıl'
+    lastUpdated: '11 Aralık 2026',
   },
 };
 
