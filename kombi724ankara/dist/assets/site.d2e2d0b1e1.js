@@ -1055,8 +1055,11 @@
           var r = hero.getBoundingClientRect();
           hero.style.setProperty('--gx', ((hs.clientX - r.left) / r.width * 100).toFixed(1) + '%');
           hero.style.setProperty('--gy', ((hs.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+          hero.style.setProperty('--rx', ((0.5 - (hs.clientY - r.top) / r.height) * 5).toFixed(2) + 'deg');
+          hero.style.setProperty('--ry', (((hs.clientX - r.left) / r.width - 0.5) * 7).toFixed(2) + 'deg');
         });
       }, { passive: true });
+      hero.addEventListener('pointerleave', function () { hero.style.removeProperty('--rx'); hero.style.removeProperty('--ry'); });
     }
   })();
 

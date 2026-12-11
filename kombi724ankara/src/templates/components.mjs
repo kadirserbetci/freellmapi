@@ -43,6 +43,10 @@ export const telKart = araKart;
 export const yazKart = ({ msg, loc = 'genel' } = {}) =>
   html`<a class="eylem eylem--yaz" href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}" aria-label="WhatsApp’tan arayın veya yazın: ${site.phone.display}"><span class="eylem__uclu" aria-hidden="true">${icon('whatsapp')}<span class="eylem__mini">${icon('phone')}</span><span class="eylem__mini">${icon('mesaj')}</span></span><span class="eylem__metin"><strong class="eylem__numara">${site.phone.display}</strong><small>WhatsApp’tan arayın veya yazın</small></span>${icon('chev-r', 'ico eylem__ok')}</a>`;
 
+// Ana ekran için kısa "WhatsApp'tan Yaz" kartı (ara kartının yanında): hazır mesajla sohbet açılır.
+export const yazKartKisa = ({ msg, loc = 'genel' } = {}) =>
+  html`<a class="eylem eylem--yaz" href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="${loc}" aria-label="WhatsApp’tan yazın: ${site.phone.display}">${eylemIc('whatsapp', 'WhatsApp’tan Yaz', 'Hazır mesajla hemen yazın', 'mesaj')}</a>`;
+
 // Eski adla çağrılan yerler için: artık tek yeşil WhatsApp düğmesi.
 export const ikili = ({ msg, loc = 'genel' } = {}) => yazKart({ msg, loc });
 

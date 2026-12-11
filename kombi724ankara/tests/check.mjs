@@ -192,7 +192,7 @@ const stats = {
   const want = ['kombi-anakart-tamiri', 'kombi-ariza-tespiti', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-tamirati', 'petek-temizligi'];
   if (JSON.stringify(svc) !== JSON.stringify(want)) fail('/hizmetler/', `hizmet sayfaları 6 ana hizmetle aynı değil: ${svc.join(', ')}`);
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
-  if (!/<a class="live-btn" href="#servis-talebi"[^>]*><span class="live-dot"[\s\S]*?7\/24 KOMBİ SERVİS TALEBİ<\/strong>/.test(home)) fail('/', 'kapaktaki çevrim içi 7/24 KOMBİ SERVİS TALEBİ düğmesi yok');
+  if (!/<a class="live-btn[^"]*" href="#servis-talebi"[^>]*><span class="live-dot"[\s\S]*?7\/24 KOMBİ SERVİS TALEBİ<\/strong>/.test(home)) fail('/', 'kapaktaki çevrim içi 7/24 KOMBİ SERVİS TALEBİ düğmesi yok');
   if (!/id="servis-talebi"/.test(home) || !/>7\/24 KOMBİ SERVİS TALEBİ<\/h2>/.test(home)) fail('/', '7/24 KOMBİ SERVİS TALEBİ bölümü yok');
 }
 
