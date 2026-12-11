@@ -235,16 +235,16 @@ export const ONCEKI_SERILER = {
 // E.C.A. Arceus yeni varyantları, Alarko Aldens/ATAG, Airfel Heatpro) listeye alınmadı.
 export const KATALOG_SERILERI = {
   vaillant: ['turboMAX'],
-  demirdokum: ['Isofast', 'Isomix', 'Nanomix', 'Nitromix Ioni', 'Sargon', 'Sargon Premix', 'Solaris', 'Tayros', 'Themafast', 'Ventomix Condense', 'Volto'],
+  demirdokum: ['Isofast', 'Isomix', 'Nanomix', 'Nitromix Ioni', 'Sargon', 'Sargon Premix', 'Solaris', 'Tayros', 'Themafast', 'Ventomix Condense', 'Volto', 'Millennium Plus'],
   baymak: ['Eco Classic', 'Eco Nova', 'Eco 4', 'Luna 3 Avant', 'Luna 5 Avant', 'Nuvola 3 Comfort', 'Nuvola', 'Attivo', 'Energy', 'Falke Condense', 'Falke FX', 'Falke Master', 'İdee', 'Star', 'Star Bridge', 'Digitech', 'Quasar'],
   bosch: ['Cerastar', 'Class 2000 W', 'Class 6000 W', 'Classic', 'Classic Plus', 'Classic Silver', 'Comfort', 'Comfort Condense', 'Comfort Exclusive', 'Condens 2300i W', 'Condens 2500 W', 'Euromaxx', 'Eurosmile', 'Eurostar'],
   buderus: ['Logamax plus GB012', 'Logamax plus GB022i', 'Logamax plus GB042', 'Logamax plus GB122i', 'Logamax plus GB172', 'Logamax plus GB182i', 'Logamax U012', 'Logamax U022'],
   eca: ['Confeo Premix Premium', 'Citius Plus', 'Confeo Dijital', 'Fortius Plus', 'Proteus Plus', 'Proteus Plus Blue', 'Calora Digital', 'Europlus', 'Gelios', 'Gelios Plus', 'Plustech', 'Kronos'],
   viessmann: ['Vitodens 111-W', 'Vitodens 222-W', 'Vitopend 050-W', 'Vitopend 111-W'],
-  ariston: ['Cares Premium', 'Clas', 'Clas HE', 'Egis', 'Egis Premium', 'Genus Premium', 'Microcombi', 'Microgenus', 'Microgenus Plus', 'UNO'],
+  ariston: ['Cares Premium', 'Clas', 'Clas HE', 'Egis', 'Egis Premium', 'Genus Premium', 'Microcombi', 'Microgenus', 'Microgenus Plus', 'UNO', 'HS Premium', 'Thermo Clas One', 'TX MFFI', 'BS II'],
   protherm: ['Leon'],
   ferroli: ['Domitech', 'Ferella'],
-  airfel: ['Digifel Condense', 'Digifel Semi Condense', 'Ecofel', 'Family', 'Maestro Comfort', 'Maestro Optimum', 'Maestro Smart', 'Maestro Power', 'Minimax'],
+  airfel: ['Digifel Condense', 'Digifel Semi Condense', 'Ecofel', 'Family', 'Maestro Comfort', 'Maestro Optimum', 'Maestro Smart', 'Maestro Power', 'Minimax', 'Digifel KB2'],
   alarko: ['Harmony', 'Seradens', 'Seradens Super', 'Seradens Super Plus', 'Seradens Premix', 'Super Comfort', 'Super Fit', 'Trendy'],
 };
 
