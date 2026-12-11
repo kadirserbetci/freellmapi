@@ -1465,15 +1465,6 @@ body:has(.final-cta) .footer__cta { display: none; }
 .brandtag:active { transform: scale(.98); }
 .logorow__note { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
 
-/* Ana sayfa: hizmet verilen markalar bandı */
-.brandstrip { padding: 34px 0 30px; background: #fff; border-block: 1px solid var(--line); }
-.brandstrip__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-.brandstrip__head .link-strong { white-space: nowrap; flex: none; }
-.brandstrip__title { margin: 0; font-size: clamp(1rem, 1.6vw, 1.2rem); letter-spacing: .1em; color: var(--muted); }
-.brandtags--strip { justify-content: center; }
-.brandtags--strip .brandtag { font-size: 1.05rem; padding-inline: 22px; }
-.brandstrip__note { margin: 16px auto 0; max-width: 70ch; color: var(--muted); font-size: .86rem; text-align: center; }
-
 /* Bağımsız servis bildirimi (marka ve hata kodu sayfaları) */
 .indep-wrap { margin-top: 28px; }
 .indep { display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 0 12px 12px 0; background: var(--porcelain); color: var(--navy); font-size: .95rem; line-height: 1.55; }
@@ -1496,22 +1487,46 @@ body:has(.final-cta) .footer__cta { display: none; }
 .brandcard--logo strong, .brandcard--logo > span:not(.brandcard__logo) { grid-column: 2; }
 .brandcard--logo .ico { grid-column: 3; }
 
-/* Ana sayfa: kesintisiz kayan renkli marka bandı */
-.brandstrip { padding: 36px 0 30px; background: #fff; border-block: 1px solid var(--line); }
-.marquee { position: relative; overflow: hidden; padding-block: 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-.marquee__track { display: flex; width: max-content; animation: marquee 46s linear infinite; will-change: transform; }
-.marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
-.marquee__row { display: flex; align-items: center; gap: 18px; margin: 0; padding: 0 18px 0 0; list-style: none; }
-.marquee__item { display: grid; place-items: center; width: 200px; height: 92px; padding: 16px 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 0 rgba(11, 37, 69, .04); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, border-color .35s ease; }
-.marquee__item .brandlogo { max-height: 44px; max-width: 100%; min-height: 22px; }
-.marquee__item:hover, .marquee__item:focus-visible { transform: scale(1.06); border-color: var(--navy); box-shadow: 0 16px 32px rgba(11, 37, 69, .14); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (max-width: 640px) { .marquee__item { width: 156px; height: 74px; padding: 12px 18px; } .marquee__track { animation-duration: 34s; } }
+/* Ana sayfa: hizmet verilen markalar. Kaydırma yok; tüm logolar tek bakışta ekrana sığar. */
+.markabant { padding: clamp(36px, 5vw, 56px) 0; background: linear-gradient(180deg, #fff 0%, var(--porcelain, #f5f7fa) 100%); border-block: 1px solid var(--line); }
+.markabant__bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; margin-bottom: 22px; }
+.markabant__yazi { max-width: 62ch; }
+.markabant__baslik { margin: 0 0 8px; font-size: clamp(1.45rem, 2.6vw, 2rem); color: var(--navy); }
+.markabant__metin { margin: 0; color: var(--text); font-size: 1.02rem; line-height: 1.55; }
+.markabant__metin strong { color: var(--navy); }
+.markabant__tum { white-space: nowrap; flex: none; }
+.markabant__izgara { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.markabant__logo { display: grid; place-items: center; height: 68px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease, border-color .25s ease; }
+.markabant__logo .brandlogo { max-width: 86%; max-height: 30px; min-height: 16px; }
+.markabant__logo:hover, .markabant__logo:focus-visible { transform: translateY(-3px); border-color: var(--navy); box-shadow: 0 14px 26px -12px rgba(11, 37, 69, .35); }
+.markabant__diger-li { grid-column: 1 / -1; }
+.markabant__diger { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 68px; padding: 12px 16px; border-radius: 14px; background: var(--navy); color: #fff; text-decoration: none; transition: background-color .2s ease; }
+.markabant__diger:hover { background: var(--navy-3, #13335c); }
+.markabant__diger:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.markabant__arti { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ember); color: #fff; font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.markabant__diger-metin { display: grid; gap: 2px; flex: 1; min-width: 0; line-height: 1.3; }
+.markabant__diger-metin strong { font-size: 1rem; }
+.markabant__diger-metin span { font-size: .86rem; opacity: .88; }
+.markabant .markabant__ok { width: 18px; height: 18px; flex: none; stroke: currentColor; opacity: .8; }
+.markabant__not { margin: 18px 0 0; color: var(--muted); font-size: .84rem; }
+@media (min-width: 640px) {
+  .markabant__izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .markabant__logo { height: 78px; }
+  .markabant__logo .brandlogo { max-height: 36px; }
+}
+@media (min-width: 1000px) {
+  .markabant__izgara { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .markabant__logo { height: 88px; }
+  .markabant__logo .brandlogo { max-width: 80%; max-height: 40px; }
+  .markabant__diger-li { grid-column: span 2; }
+  .markabant__diger { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 12px 16px; }
+  .markabant__arti { width: 30px; height: 30px; font-size: 1.2rem; }
+  .markabant__diger-metin span { font-size: .8rem; }
+  .markabant .markabant__ok { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .marquee__track { animation: none; }
-  .marquee__row[aria-hidden="true"] { display: none; }
-  .marquee__item, .logocard .brandlogo { transition: none; }
+  .markabant__logo, .logocard .brandlogo { transition: none; }
+  .markabant__logo:hover, .markabant__logo:focus-visible { transform: none; }
 }
 
 /* ================================================================ Ana sayfa v4: kapak, yönlendirme, hizmet kartları, süreç, ücret, kod arama */

@@ -55,19 +55,28 @@ export const brandLogoWall = ({ exclude } = {}) => html`<ul class="logowall">${B
 /** Marka çipleri: düz metin bağlantılar (hizmet ve ilçe sayfaları) */
 const brandChips = (cls = 'brandtags') => html`<ul class="${cls}">${BRANDS.map((b) => html`<li><a class="brandtag" href="${brandPath(b.slug)}"><span>${brandNameHtml(b)}</span></a></li>`)}</ul>`;
 
-/** Ana sayfa: kurumsal renkli logolarla kesintisiz kayan marka bandı.
- *  İkinci dizi yalnızca döngüyü kesintisiz yapmak içindir; ekran okuyuculardan ve klavyeden gizlenir. */
-export const brandLogoMarquee = () => {
-  const row = (dup) => html`<ul class="marquee__row"${dup ? ' aria-hidden="true"' : ''}>${BRANDS.map((b) => html`<li><a class="marquee__item" href="${brandPath(b.slug)}"${dup ? ' tabindex="-1"' : ''}>${brandLogo(b)}<span class="sr-only">${esc(b.name)} kombi bakım ve tamiri</span></a></li>`)}</ul>`;
-  return html`<section class="brandstrip" aria-labelledby="markalar-serit">
-  <div class="wrap brandstrip__head">
-    <h2 id="markalar-serit" class="brandstrip__title">Hizmet verdiğimiz kombi markaları</h2>
-    <a class="link-strong" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a>
+/** Ana sayfa: hizmet verilen markalar. Kaydırma ya da sürükleme yok; 12 logo ve "diğer markalar" kartı
+ *  tek bakışta ekrana sığan bir ızgarada durur (masaüstü 7, tablet 4, telefon 3 sütun). */
+export const brandLogoMarquee = () => html`<section class="markabant" aria-labelledby="markalar-serit">
+  <div class="wrap">
+    <div class="markabant__bas">
+      <div class="markabant__yazi">
+        <h2 id="markalar-serit" class="markabant__baslik">Her marka, her model kombi</h2>
+        <p class="markabant__metin">En sık baktığımız markalar aşağıda. Kombiniz bu listede olmasa da, yıllar önce üretilmiş bir model de olsa fark etmez: Ankara’da <strong>tüm marka ve model kombilere</strong> bakım, arıza tespiti ve onarım hizmeti veriyoruz.</p>
+      </div>
+      <a class="link-strong markabant__tum" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a>
+    </div>
+    <ul class="markabant__izgara">
+      ${BRANDS.map((b) => html`<li><a class="markabant__logo" href="${brandPath(b.slug)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}<span class="sr-only">${esc(b.name)} kombi bakım ve tamiri</span></a></li>`)}
+      <li class="markabant__diger-li"><a class="markabant__diger" href="/servis-kaydi/#servis-formu" data-track="form_cta_click" data-loc="markalar-diger">
+        <span class="markabant__arti" aria-hidden="true">+</span>
+        <span class="markabant__diger-metin"><strong>Markanız listede yok mu?</strong><span>Ona da bakıyoruz. Servis kaydında markayı yazmanız yeterli.</span></span>
+        ${icon('chev-r', 'ico markabant__ok')}
+      </a></li>
+    </ul>
+    <p class="markabant__not">${DISCLAIMER}</p>
   </div>
-  <div class="marquee" data-marquee><div class="marquee__track">${row(false)}${row(true)}</div></div>
-  <p class="wrap brandstrip__note">Listede olmayan markalar dahil tüm marka ve model kombilere hizmet veriyoruz. ${DISCLAIMER}</p>
 </section>`;
-};
 
 /** Kompakt marka satırı (hizmet ve ilçe sayfaları): her çip marka servis sayfasına gider */
 export const brandLogoRow = () => html`${brandChips()}
