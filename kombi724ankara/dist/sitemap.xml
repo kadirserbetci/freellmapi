@@ -4921,7 +4921,25 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/ac-bc-logic-dialog/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/ac/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/bc/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/logic/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/dialog/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -4945,25 +4963,67 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/digifel-digifel-duo-digifix/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/digifel/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/mira-green-niagara-green/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/digifel-duo/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/digifel-premix-auer-maximax/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/digifix/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/alarko/model/serena-seradens/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/integrity/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/auer-maxima/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/mira-green/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/niagara-green/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/digifel-premix/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/airfel/model/auer-maximax/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/alarko/model/serena/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/alarko/model/seradens/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -4975,13 +5035,25 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/alarko/model/trendy-d-harmony-d/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/alarko/model/trendy-d/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/arcelik/model/20-ek-riello-premix/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/alarko/model/harmony-d/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/arcelik/model/20-ek/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/arcelik/model/riello-premix/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -4993,7 +5065,31 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ariston/model/class-class-premium-genus-genus/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ariston/model/class/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ariston/model/class-premium/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ariston/model/genus/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ariston/model/genus-premium/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ariston/model/evo-serisi/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5029,7 +5125,19 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/eco-3-eco-4-energy-digit/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/eco-3/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/eco-4/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/energy-digit/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5047,7 +5155,19 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/luna-3-luna-4-luna-avant/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/luna-3/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/luna-4/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/luna-avant/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5065,7 +5185,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/duotech-lambert/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/duotech/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/lambert/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5083,19 +5209,61 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/novadens-novadens-ekstra-nuvola-3/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/novadens/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/classic-classic-plus-classic/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/novadens-ekstra/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/classic-condense-confort-condense/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/nuvola-3/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/confort-ht/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/baymak/model/falke-master/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/classic/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/classic-plus/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/classic-silver/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/classic-condense/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/confort-condense/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5131,13 +5299,31 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/euromaxx-cerasmart-cerapur/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/euromaxx/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/exclusive-comfort/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/cerasmart/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/cerapur/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/exclusive/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/bosch/model/comfort/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5185,7 +5371,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/gb112-gb122/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/gb112/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/gb122/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5215,7 +5407,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/u052-u054/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/u052/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/u054/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5233,7 +5431,25 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/u112-u114-u122-u124/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/u112/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/u114/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/u122/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/buderus/model/u124/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5245,7 +5461,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/demirdokum/model/aden-solaris/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/demirdokum/model/aden/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/demirdokum/model/solaris/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5293,7 +5515,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/demirdokum/model/nitron-plus-nitron-condense/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/demirdokum/model/nitron-plus/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/demirdokum/model/nitron-condense/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5329,7 +5557,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/confeo-plus-confeo-premix/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/confeo-plus/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/confeo-premix/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5371,7 +5605,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/proteus-blue/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/proteus/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/eca/model/blue/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5413,7 +5653,19 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/domiproject-d-domicondens-divatop/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/domiproject-d/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/domicondens/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/divatop/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5425,13 +5677,43 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/econcept-50-51-101-a-energy-top/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/econcept-50/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/econcept-15-25-35-a-c/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/econcept-51/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/econcept-101-a/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/energy-top/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/econcept-15-a-c/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/econcept-25-a-c/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/ferroli/model/econcept-35-a-c/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -5509,7 +5791,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kombi724ankara.com/kombi-hata-kodlari/vaillant/model/vck-vuv-pro/</loc>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/vaillant/model/vck/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/kombi-hata-kodlari/vaillant/model/vuv-pro/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
