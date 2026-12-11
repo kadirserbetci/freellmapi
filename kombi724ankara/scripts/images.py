@@ -24,6 +24,15 @@ OWN = {
     'saha-ariza': ('saha-ariza.jpg', (0, 120, 1000, 1000), [], (480, 720, 1000)),
     'saha-revizyon': ('saha-revizyon.jpg', (180, 90, 900, 880), [], (480, 720)),
     'saha-petek': ('saha-petek.jpg', None, [], (480, 800, 1200, 1600)),
+    'saha-teknisyen': ('saha-teknisyen.jpg', None, [], (480, 800, 1200, 1400)),
+    # İşletme sahibinin 11.12.2026'da gönderdiği saha fotoğrafları (scripts/saha-iyilestir.py ile iyileştirildi)
+    'saha-fan': ('saha-fan.jpg', (0, 0, 1125, 1850), [], (480, 800, 1125)),
+    'saha-anakart': ('saha-anakart.jpg', (0, 120, 1125, 1560), [], (480, 800, 1125)),
+    'saha-panel': ('saha-panel.jpg', None, [], (480, 800, 1200)),
+    'saha-esanjor': ('saha-esanjor.jpg', (0, 0, 1125, 1680), [], (480, 800, 1125)),
+    'saha-acik': ('saha-acik.jpg', (0, 0, 1125, 1900), [], (480, 800, 1125)),
+    'saha-test': ('saha-test.jpg', (0, 0, 1125, 1880), [], (480, 800, 1125)),
+    'saha-baca': ('saha-baca.jpg', (330, 200, 1125, 1450), [], (480, 795)),
 }
 CC = {
     # Kahraman ve hizmet görselleri (Heatable, CC BY 2.0) — kapşondaki küçük rozet ve kombi logoları rötuşlandı

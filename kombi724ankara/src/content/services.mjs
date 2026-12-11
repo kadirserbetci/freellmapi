@@ -22,8 +22,8 @@ const baseServices = [
     formValue: 'Kombi Tamiri / Onarım',
     wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde bir arıza bulunuyor. Servis talebi oluşturmak istiyorum.',
     icon: 'wrench',
-    image: 'saha-ariza',
-    imageAlt: 'Ön kapağı açılmış kombide yanma odası ve eşanjör kontrolü',
+    image: 'saha-fan',
+    imageAlt: 'Arızalı fan motorunu kombiden söken teknisyen',
     title: 'Ankara Kombi Arıza Servisi ve Tamiri | Kombi 7/24 Ankara',
     description:
       'Kombiniz yanmıyor, sönüyor ya da hata kodu veriyorsa Ankara genelinde arıza tespiti ve onarım. Telefon, WhatsApp veya online servis kaydı ile ulaşın.',
@@ -254,8 +254,8 @@ const baseServices = [
     wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde arıza tespiti / genel kontrol yaptırmak istiyorum.',
     icon: 'check',
     illus: 'clipboard',
-    image: 'kombi-yakin-teknisyen',
-    imageAlt: 'Kombiyi yakından inceleyen teknisyen',
+    image: 'saha-kontrol',
+    imageAlt: 'Ön kapağı açık kombide ölçüm cihazıyla kontrol',
     title: 'Kombi Arıza Tespiti ve Genel Kontrol | Ankara Kombi Servisi',
     description:
       'Hata kodu tekrar ediyor, yeni taşındığınız evdeki kombinin durumunu bilmiyor ya da kış öncesi kontrol istiyorsanız: Ankara’da kombi arıza tespiti ve genel teknik kontrol.',

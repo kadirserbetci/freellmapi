@@ -1075,6 +1075,15 @@
     }
   })();
 
+  // Saha videoları: görünür olunca sessiz ve döngüde oynar, görünmez olunca durur. Hareket azaltma tercihinde
+  // kendiliğinden oynamaz (denetimler görünür, kullanıcı başlatır).
+  (() => {
+    const vids = document.querySelectorAll('video[data-oto]');
+    if (!vids.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.35 });
+    vids.forEach((v) => io.observe(v));
+  })();
+
   // Ana sayfa kod bulucu: kombi ekranında doğrulanmış örnek kodlar sırayla gösterilir (ekran.mjs ile aynı segment tablosu)
   (function () {
     var lcd = document.querySelector('[data-ekran]');

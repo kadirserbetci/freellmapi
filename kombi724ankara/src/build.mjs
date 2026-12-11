@@ -130,7 +130,7 @@ copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
 // Marka logoları (üreticilerin resmî sitelerinden, kurumsal renkleriyle; yalnızca cihaz markasını belirtmek için),
 // statik konum ve bölge haritaları (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
 // Paylaşım kartları (scripts/og-kartlari.mjs) yalnızca canlı derlemede: önizlemede gerekmez, dosya sınırı var.
-for (const dir of PREVIEW ? ['markalar', 'harita'] : ['markalar', 'harita', 'og']) {
+for (const dir of PREVIEW ? ['markalar', 'harita', 'video'] : ['markalar', 'harita', 'video', 'og']) {
   for (const f of readdirSync(join(SRC, 'assets', dir))) {
     if (f.endsWith('.json') || (PREVIEW && /-\d+\.webp$/.test(f))) continue; // önizlemede yalnızca büyük sürüm
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
@@ -238,7 +238,7 @@ const pageFile = (path) => (PREVIEW && path === '/' ? PREVIEW_HOME : outFile(pat
 // Önizlemede kök-göreli bağlantıları dosya-göreli hale getirir (…/index.html).
 function relativize(html, fromPath) {
   const fromDir = posix.dirname('/' + pageFile(fromPath));
-  return html.replace(/(href|src|action)="(\/[^"]*)"/g, (m, attr, url) => {
+  return html.replace(/(href|src|action|poster)="(\/[^"]*)"/g, (m, attr, url) => {
     if (url.startsWith('//')) return m;
     let [p, hashPart] = url.split('#');
     let query = '';

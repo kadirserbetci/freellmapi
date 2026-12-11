@@ -547,7 +547,10 @@ html[data-menu-open] { overflow: hidden; }
 .phero__areas .ico { color: var(--ember); margin-top: 3px; }
 .phero__meta { margin-top: 16px; color: var(--muted); font-size: var(--fs-small); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .phero__meta a { color: var(--navy); font-weight: 600; }
-.phero__fig { margin: 0; }
+.phero__fig { margin: 0; position: relative; }
+/* Gerçek servis fotoğrafı rozeti */
+.foto-rozet { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px 6px 8px; border-radius: 999px; background: rgba(9, 27, 51, .78); color: #fff; font-size: .74rem; font-weight: 750; letter-spacing: .01em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); }
+.foto-rozet .ico { width: 16px; height: 16px; color: #7ee2a8; }
 .phero__fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-l); background: var(--mist); }
 .illus-tile { display: grid; place-items: center; padding: clamp(16px, 3vw, 32px); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); }
 .illus-tile--hero .illus { width: min(100%, 380px); height: auto; }
@@ -656,7 +659,9 @@ html[data-menu-open] { overflow: hidden; }
 
 /* Galeri */
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (min-width: 900px) { .gallery { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+@media (min-width: 900px) { .gallery { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+.gallery__not { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.gallery__not .ico { flex: none; color: var(--ok, #1d6b41); }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); background: var(--mist); }
 .gallery figcaption { margin-top: 8px; font-size: var(--fs-xs); color: var(--muted); }
@@ -2915,3 +2920,29 @@ body:has(.final-cta) .footer__cta { display: none; }
 @keyframes gx-balon2 { 0%, 38% { opacity: 0; transform: translateY(8px) scale(.96); } 44%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes gx-nokta { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-3px); opacity: 1; } }
 @keyframes gx-cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Sahadan gerçek kareler: hizmet sayfalarında işe ait gerçek fotoğraflar ve petek videosu */
+.saha { margin-top: 32px; padding: 22px; border-radius: var(--radius-l); background: linear-gradient(160deg, #0b2545, #12345e); color: #fff; }
+.saha h2 { margin-top: 0; color: #fff; }
+.saha .saha__not { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0 16px; font-size: var(--fs-xs); color: #b7c6da; }
+.saha .saha__not .ico { flex: none; margin-top: 2px; color: #7ee2a8; }
+.saha .saha__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.saha .saha-kare { position: relative; margin: 0; overflow: hidden; border-radius: 14px; }
+.saha .saha-kare img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.saha .saha-kare:hover img { transform: scale(1.04); }
+.saha .saha-kare figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 24px 10px 9px; font-size: .74rem; font-weight: 750; line-height: 1.25; color: #fff; background: linear-gradient(transparent, rgba(6, 21, 41, .88)); }
+.saha .saha__video-wrap { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 20px; align-items: center; }
+.saha .saha-video { margin: 0; }
+.saha .saha-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 14px; background: #061529; object-fit: cover; }
+.saha .saha-video figcaption { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .74rem; color: #b7c6da; }
+.saha .saha-video figcaption .ico { flex: none; color: #7ee2a8; }
+.saha .saha__video-yazi p { margin: 0; color: #dbe6f5; }
+.saha .saha__video-yazi strong { color: #fff; }
+@media (max-width: 599px) {
+  .saha { padding: 16px; }
+  .saha .saha__grid { gap: 6px; }
+  .saha .saha-kare figcaption { padding: 18px 6px 6px; font-size: .64rem; }
+  .saha .saha__video-wrap { grid-template-columns: 1fr; }
+  .saha .saha-video { width: min(280px, 100%); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .saha .saha-kare img { transition: none; } }
