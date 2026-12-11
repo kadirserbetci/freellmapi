@@ -60,7 +60,7 @@ export const pageHero = ({ crumbs, h1, lead, media, ctas, extra = '', tone = 'li
 
 // Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
 const ROUTES = [
-  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-ekip-yanma'],
+  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-kombi-tamiri'],
   ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-ekip-bakim'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ai-ekip-tesisat'],
   ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ai-ekip-olcum'],
@@ -106,19 +106,6 @@ const mahalleFinder = () => {
 </div>`;
 };
 
-// Ana ekran manometresi: 0–4 bar kadranı, ibre açılışta 1,5 bar'a döner (CSS). Genel bilgi; kod/arıza iddiası değildir.
-const basincKarti = () => {
-  const r = 46, nokta = (t, rr = r) => [60 + rr * Math.sin((t * Math.PI) / 180), 60 - rr * Math.cos((t * Math.PI) / 180)].map((n) => n.toFixed(2)).join(' ');
-  const aci = (v) => -120 + v * 60;
-  const yay = (a, b, cls) => `<path class="${cls}" d="M ${nokta(aci(a))} A ${r} ${r} 0 ${aci(b) - aci(a) > 180 ? 1 : 0} 1 ${nokta(aci(b))}"/>`;
-  const cizgiler = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4].map((v) => `<line class="${Number.isInteger(v) ? 'mano__cetvel mano__cetvel--ana' : 'mano__cetvel'}" x1="${nokta(aci(v), 39).split(' ')[0]}" y1="${nokta(aci(v), 39).split(' ')[1]}" x2="${nokta(aci(v), Number.isInteger(v) ? 33 : 36).split(' ')[0]}" y2="${nokta(aci(v), Number.isInteger(v) ? 33 : 36).split(' ')[1]}"/>`).join('');
-  const sayilar = [0, 1, 2, 3, 4].map((v) => { const [x, y] = nokta(aci(v), 25).split(' '); return `<text class="mano__sayi" x="${x}" y="${y}">${v}</text>`; }).join('');
-  return html`<div class="giris__basinc">
-  <svg class="mano" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="mano__yuz" cx="60" cy="60" r="56"/>${yay(0, 1, 'mano__bolge mano__bolge--dusuk')}${yay(1, 2.5, 'mano__bolge mano__bolge--iyi')}${yay(2.5, 4, 'mano__bolge mano__bolge--yuksek')}${cizgiler}${sayilar}<text class="mano__birim" x="60" y="88">bar</text><g class="mano__ibre"><line x1="60" y1="66" x2="60" y2="20"/><circle cx="60" cy="60" r="5"/></g></svg>
-  <p class="giris__basinc-yazi"><strong>1,5 bar</strong><span>Soğuk kombide ideal basınç</span></p>
-</div>`;
-};
-
 // ---------------------------------------------------------------------------
 // ANA SAYFA
 export function homePage(posts = []) {
@@ -127,10 +114,9 @@ export function homePage(posts = []) {
   const body = html`
 <section class="giris" aria-labelledby="hero-baslik" data-hero-isi>
   <div class="giris__zemin" aria-hidden="true">
-    <div class="giris__arka">${img('ai-kapak-teknisyen', '', { loading: 'eager', sizes: '100vw', cls: 'giris__arka-img' })}</div>
+    <div class="giris__arka"><div class="giris__arka-ic">${img('ai-ekip-yanma', '', { loading: 'eager', sizes: '(min-width: 1000px) 86vw, 1000px', cls: 'giris__arka-img' })}<span class="giris__alev"></span></div></div>
     <span class="giris__isik giris__isik--sicak"></span>
     <span class="giris__isik giris__isik--soguk"></span>
-    <span class="giris__petek"></span>
   </div>
   <div class="kor" aria-hidden="true">${Array.from({ length: 16 }, () => html`<i></i>`)}</div>
   <div class="wrap giris__izgara">
@@ -154,19 +140,7 @@ export function homePage(posts = []) {
         <li>${icon('pin', 'ico ico--sm')}Keçiören merkezli, 9 ilçe</li>
       </ul>
     </div>
-    <div class="giris__sahne">
-      <figure class="giris__foto">
-        <div class="giris__slayt">
-          ${img('ai-kapak-teknisyen', 'Kombinin kontrol panelinde ayar yapan teknisyen', { loading: 'eager', sizes: '(min-width: 1000px) 560px, 1px', cls: 'giris__kare giris__kare--1' })}
-          ${img('ai-ekip-yanma', 'Brülör alevini kontrol eden teknisyen', { sizes: '(min-width: 1000px) 560px, 1px', cls: 'giris__kare giris__kare--2' })}
-          ${img('ai-ekip-bakim', 'Kombi bakımı yapan teknisyen', { sizes: '(min-width: 1000px) 560px, 1px', cls: 'giris__kare giris__kare--3' })}
-        </div>
-        <span class="giris__parilti" aria-hidden="true"></span>
-      </figure>
-      ${basincKarti()}
-      <p class="giris__etiket" aria-hidden="true">${icon('gear', 'ico ico--sm')}Tüm marka ve model kombiler</p>
-    </div>
-    <p class="credit giris__not">Görseller yapay zekâ ile üretilmiş temsilî görsellerdir · <a href="/gorsel-kaynaklari/#yapay-zeka">Görsel kaynakları</a></p>
+    <p class="credit giris__not">Temsilî görsel, yapay zekâ ile üretilmiştir · <a href="/gorsel-kaynaklari/#yapay-zeka">Görsel kaynakları</a></p>
   </div>
   <div class="wrap">
     <form class="quick" action="https://wa.me/${site.whatsapp.number}" method="get" target="_blank" rel="noopener" data-quick-form aria-labelledby="hizli-baslik">

@@ -40,11 +40,7 @@
   "title": "Brülörde alev yanarken yanma kontrolü yapan, analiz cihazı tutan teknisyen",
   "where": "Kombi Tamiri",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
-  "widths": [
-   480,
-   800,
-   1200
-  ],
+  "widths": [480, 800, 1200, 1344],
   "targets": [
    "hizmet:kombi-tamirati"
   ]
