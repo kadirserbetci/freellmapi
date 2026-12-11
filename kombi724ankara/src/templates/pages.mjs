@@ -65,14 +65,6 @@ const HERO_HIZMET = [
   ['/hizmetler/kombi-revizyonu/', 'Revizyon'],
   ['/hizmetler/kombi-ariza-tespiti/', 'Arıza Tespiti'],
 ];
-const HERO_SORUN = [
-  ['power', 'Kombi çalışmıyor', 'Merhaba, kombim çalışmıyor / yanmıyor. Servis talep ediyorum.'],
-  ['tap', 'Sıcak su yok', 'Merhaba, kombim sıcak su vermiyor. Servis talep ediyorum.'],
-  ['radiator', 'Petekler ısınmıyor', 'Merhaba, kombim petekleri ısıtmıyor. Servis talep ediyorum.'],
-  ['drop', 'Su akıtıyor / basınç düşüyor', 'Merhaba, kombim su akıtıyor / basınç düşüyor. Servis talep ediyorum.'],
-  ['code', 'Ekranda hata kodu var', 'Merhaba, kombimin ekranında hata kodu var. Kod: '],
-  ['calendar', 'Bakım randevusu', 'Merhaba, kombi bakımı için randevu almak istiyorum.'],
-];
 
 // Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
 const ROUTES = [
@@ -143,20 +135,14 @@ export function homePage(posts = []) {
       </ul>
       <p class="gx__vaat">Tüm marka ve model kombilerde, <b>kapınıza gelen profesyonel teknik servis.</b> Ücret işlemden önce bildirilir, onayınız olmadan onarıma başlanmaz.</p>
       <div class="gx__eylem">
-        <a class="gx__wa" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero" aria-label="WhatsApp’tan yazın: ${site.phone.display}">
+        <a class="gx__wa" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero" title="${waAraIpucu}" aria-label="WhatsApp’tan arayın veya yazın: ${site.phone.display}">
           <span class="gx__wa-ico">${icon('whatsapp', 'ico')}</span>
-          <span class="gx__wa-yazi"><small>WhatsApp’tan hemen yazın</small><strong>${site.phone.display}</strong></span>
-          <span class="gx__wa-ok">${icon('chev-r', 'ico')}</span>
+          <span class="gx__wa-yazi"><small>WhatsApp’tan Ara · Yaz</small><strong>${site.phone.display}</strong></span>
         </a>
-        <div class="gx__ikili">
-          <a class="gx__ara" href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="hero" title="${waAraIpucu}" aria-label="WhatsApp’tan arayın: ${site.phone.display}">${icon('whatsapp', 'ico')}<span><strong>WhatsApp’tan Ara</strong><small>${site.phone.display}</small></span></a>
-          <a class="gx__kayit" href="#kayit" data-track="form_cta_click" data-loc="hero">${icon('form', 'ico')}<span><strong>Servis Kaydı</strong><small>1 dakikada oluşturun</small></span></a>
-        </div>
-      </div>
-      <p class="gx__ipucu">${icon('info', 'ico')}<span>WhatsApp’tan Ara sohbeti açar; aramak için sohbetteki telefon simgesine dokunun.</span></p>
-      <div class="gx__sorun">
-        <p class="gx__sorun-bas">${icon('whatsapp', 'ico')}Sorununuzu seçin, mesajınız WhatsApp’ta hazır olsun</p>
-        <ul>${HERO_SORUN.map(([ic, t, msg]) => html`<li><a href="${waHref(msg)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-sorun">${icon(ic, 'ico')}<span>${t}</span></a></li>`)}</ul>
+        <a class="gx__kayit" href="#kayit" data-track="form_cta_click" data-loc="hero">
+          <span class="gx__kayit-ico">${icon('form', 'ico')}</span>
+          <span class="gx__kayit-yazi"><strong>Servis Kaydı Aç</strong><small>1 dakikada oluşturun</small></span>
+        </a>
       </div>
     </div>
     <div class="gx__sag">
