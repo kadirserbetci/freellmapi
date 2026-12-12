@@ -23,7 +23,7 @@ const indeks = () => {
 
 const SIZES = '(min-width: 1100px) 720px, (min-width: 700px) 80vw, 92vw';
 const figur = (f) =>
-  `<figure class="foto">${img(f.name, f.alt, { sizes: SIZES })}<figcaption>${esc(f.alt)}<span class="foto__not">Temsilî görsel · yapay zekâ ile üretildi</span></figcaption></figure>`;
+  `<figure class="foto">${img(f.name, f.alt, { sizes: SIZES })}<figcaption>${esc(f.alt)}<span class="foto__not">Temsilî görsel</span></figcaption></figure>`;
 
 /** Sayfa HTML'ine o sayfaya atanmış fotoğrafları ekler. Bölüm başlığından sonraki ilk paragrafın altına;
  *  başlığın hemen ardından liste, not kutusu veya tablo geliyorsa başlığın altına. */

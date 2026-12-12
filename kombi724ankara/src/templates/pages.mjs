@@ -269,7 +269,7 @@ export function homePage(posts = []) {
       <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
       <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
     </a></li>`)}</ul>
-    <p class="credit routes__not">“Sahadan” işaretli kartlarda ekibimizin gerçek servis fotoğrafları, diğerlerinde yapay zekâ ile üretilmiş temsilî görseller kullanılmıştır.</p>
+    <p class="credit routes__not">“Sahadan” işaretli kartlarda ekibimizin gerçek servis fotoğrafları kullanılmıştır; diğerleri temsilî görseldir.</p>
   </div>
 </section>
 
@@ -320,7 +320,7 @@ ${section({
         <li class="mosaic__c">${img('saha-anakart', SAHA['saha-anakart'][0], { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
         <li class="mosaic__d">${img('saha-teknisyen', 'Kombinin elektronik bölümünde çalışan Kombi 7/24 Ankara teknisyeni', { sizes: '(min-width: 1000px) 520px, 92vw' })}</li>
       </ul>
-      <p class="mosaic__note">Kombi 7/24 Ankara’nın gerçek servis fotoğrafları; yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır. Sitedeki diğer anlatım görselleri yapay zekâ ile üretilmiştir ve ayrıca belirtilir.</p>
+      <p class="mosaic__note">Kombi 7/24 Ankara’nın gerçek servis fotoğrafları; yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır.</p>
     </figure>
   </div>`,
 })}
@@ -581,7 +581,7 @@ export function servicePage(s) {
   const ustAlt = s.ustGorsel ? s.ustAlt : s.imageAlt;
   const credit = creditByImage[ust];
   const media = ust
-    ? html`<figure class="phero__fig${ust.startsWith('saha-') ? ` phero__fig--gercek phero__fig--${ust}` : ''}">${img(ust, ustAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${ust.startsWith('saha-') ? gercekRozet() : ''}${credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${ust}">${esc(credit.license)}</a></figcaption>` : ust.startsWith('ai-') ? html`<figcaption class="credit">Temsilî görsel, yapay zekâ ile üretildi · <a href="/gorsel-kaynaklari/#${ust}">Görsel kaynakları</a></figcaption>` : ''}</figure>`
+    ? html`<figure class="phero__fig${ust.startsWith('saha-') ? ` phero__fig--gercek phero__fig--${ust}` : ''}">${img(ust, ustAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${ust.startsWith('saha-') ? gercekRozet() : ''}${credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${ust}">${esc(credit.license)}</a></figcaption>` : ust.startsWith('ai-') ? html`<figcaption class="credit">Temsilî görsel · <a href="/gorsel-kaynaklari/#${ust}">Görsel kaynakları</a></figcaption>` : ''}</figure>`
     : html`<div class="illus-tile illus-tile--hero">${illustrations[s.illus]()}</div>`;
   const toc = s.sections.map((sec, i) => ({ id: `b${i + 1}`, text: sec.h2 }));
   const related = s.related.map((r) => serviceBySlug[r]);
