@@ -201,7 +201,7 @@ export function homePage(posts = []) {
           <a class="gx__durum" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-durum"><span class="gx__durum-ust"><span class="live-dot" aria-hidden="true"></span>Çevrim içi</span><strong>Şu an talep alıyoruz</strong><small>Saat <span data-gx-saat>--:--</span> · talepler 7/24 alınır</small></a>
           <div class="gx__sohbet" aria-hidden="true">
             <p class="gx__sohbet-bas">${icon('whatsapp', 'ico')}WhatsApp’tan böyle yazabilirsiniz <span>örnek</span></p>
-            <p class="gx__balon gx__balon--siz">Merhaba, kombim su akıtıyor, basınç düşüyor. Keçiören’deyim.</p>
+            <p class="gx__balon gx__balon--siz">Merhaba, kombim su akıtıyor, basınç düşüyor. Çankaya’dayım.</p>
             <p class="gx__balon gx__balon--yaziyor"><i></i><i></i><i></i></p>
             <p class="gx__balon gx__balon--biz">Mesajınız alındı. Ön bilgi ve randevu için size dönüyoruz.</p>
           </div>
