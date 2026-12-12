@@ -1023,9 +1023,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/ai-kombi-bakimi.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/bakimsiz-sorunlar.svg</image:loc>
     </image:image>
   </url>
@@ -1049,9 +1046,6 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/ai-kombi-revizyonu.jpg</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/bakim-revizyon-farki.svg</image:loc>
     </image:image>
@@ -1106,9 +1100,6 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/ai-kombi-manometre.jpg</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/kullanim-basinc-kontrol.svg</image:loc>
     </image:image>
@@ -1224,9 +1215,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/ai-kombi-manometre.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/kullanim-basinc-okunur.svg</image:loc>
     </image:image>
   </url>
@@ -1281,9 +1269,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/ai-petek-temizleme-makinesi.jpg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/petek-temizligi-nedir.svg</image:loc>
     </image:image>
   </url>
@@ -1310,9 +1295,6 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/ai-petek-temizleme-makinesi.jpg</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/petek-alttan-soguk.svg</image:loc>
     </image:image>

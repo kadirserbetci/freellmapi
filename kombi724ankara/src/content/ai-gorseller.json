@@ -201,8 +201,6 @@
   "where": "Manometre ve basınç rehberleri",
   "targets": [
    "kb:kombi-parcalari/manometre",
-   "kb:kombi-kullanimi/kombide-basinc-nasil-okunur",
-   "kb:kombi-kullanimi/kombi-basinci-nasil-kontrol-edilir",
    "blog:kis-ortasi-kombi-kontrol-listesi"
   ]
  },
