@@ -242,6 +242,21 @@
   function waUrl(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
   $$('[data-service-form]').forEach(function (form) {
+    // Mahalle önerileri: seçilen ilçenin mahalleleri yazarken listelenir (veri formun içinde JSON).
+    (function () {
+      var alan = form.querySelector('[data-mahalle-alan]'), veriEl = form.querySelector('[data-mahalle-veri]');
+      var dl = alan && alan.list, ilce = form.elements.ilce;
+      if (!alan || !veriEl || !dl || !ilce) return;
+      var veri; try { veri = JSON.parse(veriEl.textContent); } catch (e) { return; }
+      var doldur = function () {
+        var liste = veri[ilce.value] || [];
+        dl.textContent = '';
+        liste.forEach(function (m) { var o = document.createElement('option'); o.value = m; dl.appendChild(o); });
+        alan.placeholder = liste.length ? 'Mahallenizi yazın (ör. ' + liste[0] + ')' : 'Önce ilçenizi seçin, sonra yazın';
+      };
+      ilce.addEventListener('change', doldur);
+      form._mahalleDoldur = doldur;
+    })();
     var photoInput = form.elements.foto;
     var photoList = $('[data-photo-list]', form);
     var done = $('[data-done]', form);
@@ -262,6 +277,7 @@
       };
       setSel('ariza', qs.get('hizmet'));
       setSel('ilce', qs.get('ilce'));
+      if (form._mahalleDoldur) form._mahalleDoldur();
       setSel('marka', qs.get('marka'));
       if (qs.get('mahalle') && form.elements.mahalle && !form.elements.mahalle.value) form.elements.mahalle.value = qs.get('mahalle').slice(0, 80);
       if (qs.get('model') && form.elements.model && !form.elements.model.value) form.elements.model.value = qs.get('model').slice(0, 80);
@@ -607,6 +623,31 @@
       if (empty) empty.hidden = shown > 0;
     });
   });
+
+  // İlçe ilçe mahalle dizini: sayfada servis formu varsa mahalleye dokununca form doldurulur ve forma kaydırılır;
+  // yoksa bağlantı servis kaydı sayfasını ?ilce=&mahalle= ile açar.
+  (function mahalleDizini() {
+    var form = document.getElementById('servis-formu');
+    if (!form || !form.elements.ilce || !form.elements.mahalle) return;
+    $$('.mdizin').forEach(function (box) {
+      box.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('.mdizin__ul a');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (er) { return; }
+        var ilce = u.searchParams.get('ilce'), m = u.searchParams.get('mahalle');
+        if (!ilce || !m) return;
+        e.preventDefault();
+        form.elements.ilce.value = ilce;
+        form.elements.mahalle.value = m;
+        ['ilce', 'mahalle'].forEach(function (n) {
+          ['input', 'change'].forEach(function (t) { form.elements[n].dispatchEvent(new Event(t, { bubbles: true })); });
+        });
+        form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        var next = form.elements.adres || form.elements.ad;
+        if (next) setTimeout(function () { next.focus({ preventScroll: true }); }, 450);
+      });
+    });
+  })();
 
   // Ana sayfa: "Mahallenizi arayın". Sonuç seçilince sayfadaki servis formu ilçe ve mahalleyle dolar;
   // form yoksa servis kaydı sayfası ?ilce=&mahalle= ile açılır.

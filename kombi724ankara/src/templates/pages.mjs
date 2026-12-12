@@ -154,6 +154,31 @@ const mahalleFinder = () => {
 </div>`;
 };
 
+// İlçe ilçe tüm mahalleler: her ilçe açılır bir kutu; her mahalle, servis kaydı formunu
+// ilçe ve mahalle dolu olarak açar (?ilce=&mahalle=). Ana sayfa, bölgeler ve hizmetler sayfalarında kullanılır.
+const mahalleDizini = ({ headingLevel = 3 } = {}) => {
+  const list = orderedDistricts.filter((d) => mahalleler[d.slug]);
+  return html`<div class="mdizin">
+  <div class="mdizin__head">
+    <h${headingLevel} class="mdizin__title">${icon('pin', 'ico')}İlçe ilçe tüm mahalleler</h${headingLevel}>
+    <p class="mdizin__lead">İlçenizi açın, mahallenize dokunun: servis kaydı formu ilçe ve mahalle bilgisi yazılı olarak açılır.</p>
+  </div>
+  <div class="mdizin__list">
+  ${list.map((d) => {
+    const g = mahalleler[d.slug].gruplar.filter((x) => x.liste.length);
+    return html`<details class="mdizin__ilce">
+      <summary><span class="mdizin__ad">${d.name}</span><span class="mdizin__sayi">${mahalleSayisi(d.slug)} mahalle</span>${icon('chev-d', 'ico mdizin__chev')}</summary>
+      <div class="mdizin__body">
+        ${g.map((x) => html`${g.length > 1 ? html`<p class="mdizin__grp">${esc(x.ad)}</p>` : ''}<ul class="mahalle__list mdizin__ul">${x.liste.map((m) => html`<li><a href="/servis-kaydi/?ilce=${encodeURIComponent(d.name)}&amp;mahalle=${encodeURIComponent(m)}">${esc(m)}</a></li>`)}</ul>`)}
+        <a class="mdizin__more" href="/bolgeler/${d.path}/">${d.name} kombi servisi sayfası${icon('chev-r', 'ico ico--sm')}</a>
+      </div>
+    </details>`;
+  })}
+  </div>
+  <p class="mahalle__src">Mahalle listesi Türkçe Vikipedi’deki ilçe maddelerinden derlenmiştir; resmî ve güncel liste için e-Devlet adres bilgileri esas alınır.</p>
+</div>`;
+};
+
 // ---------------------------------------------------------------------------
 // ANA SAYFA
 // Hero arka planı CSS ile bulanık gösterilir: telefonda 240 px'lik küçük sürüm yeter (1,5 KB),
@@ -371,7 +396,7 @@ ${section({
   cls: 'section--alt',
   title: 'Ankara hizmet bölgeleri',
   intro: 'Merkezimiz Keçiören Osmangazi’de. Aşağıdaki 9 ilçenin tüm mahallelerinde kombi bakım, onarım, revizyon ve petek temizliği hizmeti veriyoruz.',
-  body: html`<div class="areas"><div class="areas__side">${serviceAreaMap({ compact: true })}${mahalleFinder()}</div>${districtGrid()}</div>`,
+  body: html`<div class="areas"><div class="areas__side">${serviceAreaMap({ compact: true })}${mahalleFinder()}</div>${districtGrid()}</div>${mahalleDizini()}`,
 })}
 
 <section class="section kbshow" aria-labelledby="bilgi-baslik">
@@ -487,7 +512,7 @@ export function servicesHub() {
   ${section({ title: 'Hangi hizmete ihtiyacınız var?', headId: 'karsilastirma', intro: 'Dört hizmet birbirine karıştırılabiliyor. Ne zaman gerektiğine ve ne yapıldığına bakarak seçin; emin değilseniz kombinizi tarif edin, birlikte karar verelim.', body: hizmetKarsilastirma() })}
   ${section({ cls: 'section--alt', title: 'Hizmet sürecimiz', headId: 'surec', intro: 'Servis talebinden teslime kadar süreç dört adımda ilerler.', body: processSteps() })}
   ${section({ title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}
-  ${section({ cls: 'section--alt', title: 'Hizmet bölgelerimiz', headId: 'bolgeler', intro: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine hizmet veriyoruz.', body: districtGrid({ headingLevel: 3 }) })}
+  ${section({ cls: 'section--alt', title: 'Hizmet bölgelerimiz', headId: 'bolgeler', intro: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine hizmet veriyoruz.', body: html`${districtGrid({ headingLevel: 3 })}${mahalleDizini()}` })}
   ${finalCta()}`;
   return page({
     path: '/hizmetler/',
@@ -647,6 +672,7 @@ export function districtsHub() {
   })}
   ${section({ title: 'Hizmet bölgesi haritası', headId: 'harita', intro: 'İlçenizin üzerine dokunun; o ilçenin semtleri, mahalleleri ve servis bilgileri açılır.', body: serviceAreaMap() })}
   ${section({ cls: 'section--alt', title: 'İlçenizi seçin', headId: 'ilce-sec', body: districtGrid({ headingLevel: 3 }) })}
+  ${section({ title: 'Mahallenizi seçin', headId: 'mahalleler', intro: 'Ankara’daki 9 ilçemizin bütün mahalleleri aşağıda. Mahallenize dokunduğunuzda servis kaydı formu ilçe ve mahalle bilgisi dolu olarak açılır.', body: mahalleDizini({ headingLevel: 3 }) })}
   ${section({
     title: 'Listede olmayan bir bölgedeyseniz',
     headId: 'diger-bolge',

@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs';
 import { isCC } from '../content/gorsel-politika.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
-import { mahalleSayisi } from '../content/mahalleler.mjs';
+import { mahalleler, mahalleSayisi } from '../content/mahalleler.mjs';
 import areaMeta from '../assets/harita/bolge-haritasi.json' with { type: 'json' };
 import { site, brands, districtOrder } from '../config.mjs';
 import { services, formServiceOptions, formDistricts, formBrands } from '../content/services.mjs';
@@ -443,7 +443,9 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       </div>
       <div class="field">
         <label for="${id}-mahalle">Mahalle <span class="req" aria-hidden="true">*</span></label>
-        <input id="${id}-mahalle" name="mahalle" type="text" required maxlength="80" autocomplete="address-level4" placeholder="Mahalle adı" aria-describedby="${id}-mahalle-err">
+        <input id="${id}-mahalle" name="mahalle" type="text" required maxlength="80" autocomplete="address-level4" placeholder="Önce ilçenizi seçin, sonra yazın" list="${id}-mahalle-liste" aria-describedby="${id}-mahalle-err" data-mahalle-alan>
+        <datalist id="${id}-mahalle-liste"></datalist>
+        <script type="application/json" data-mahalle-veri>${JSON.stringify(Object.fromEntries(districts.filter((d) => mahalleler[d.slug]).map((d) => [d.name, mahalleler[d.slug].gruplar.flatMap((g) => g.liste)]))).replace(/</g, '\\u003c')}</script>
         ${err('mahalle')}
       </div>
       <div class="field field--full">
