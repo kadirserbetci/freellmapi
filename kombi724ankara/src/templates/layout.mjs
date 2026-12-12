@@ -186,9 +186,8 @@ ${body}
 ${footer()}
 ${actionBar(waMsg)}
 ${site.analytics.ga4MeasurementId ? consentBanner() : ''}
-<script src="${assets.js}" defer></script>
-${extraScripts.filter((n) => assets.extra?.[n]).map((n) => html`<script src="${assets.extra[n]}" defer></script>
-`)}</body>
+<script src="${assets.yukle}" data-js="${[assets.js, ...extraScripts.filter((n) => assets.extra?.[n]).map((n) => assets.extra[n])].join(' ')}" defer></script>
+</body>
 </html>
 `;
 }

@@ -573,14 +573,20 @@
       // İlk ekranda görünen ve yukarıda kalan öğelere dokunulmaz.
       var first = new IntersectionObserver(function (entries) {
         first.disconnect();
-        entries.forEach(function (e) {
-          if (e.isIntersecting || e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.height : 800) * 0.92) return;
-          var el = e.target, parent = el.parentElement, i = groups.get(parent) || 0;
-          groups.set(parent, i + 1);
-          el.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms');
-          el.setAttribute('data-reveal', '');
-          io.observe(el);
+        var bekleyen = entries.filter(function (e) {
+          return !(e.isIntersecting || e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.height : 800) * 0.92);
         });
+        // Öğeler 20'şerli parçalarla işaretlenir: tek seferde yüzlerce öğenin stili yeniden hesaplanmaz
+        (function parca() {
+          bekleyen.splice(0, 20).forEach(function (e) {
+            var el = e.target, parent = el.parentElement, i = groups.get(parent) || 0;
+            groups.set(parent, i + 1);
+            el.style.setProperty('--reveal-delay', Math.min(i, 5) * 70 + 'ms');
+            el.setAttribute('data-reveal', '');
+            io.observe(el);
+          });
+          if (bekleyen.length) later(parca);
+        })();
       });
       $$(SEL).forEach(function (el) { first.observe(el); });
     }
@@ -984,9 +990,10 @@
     // Ana ekran durum kartı: İstanbul saatiyle canlı saat
     var saat = $('[data-gx-saat]');
     if (saat) {
+      // Türkiye yıl boyu UTC+3 (yaz saati uygulaması yok). Intl kullanılmaz: saat dilimi verisinin yüklenmesi açılışı yavaşlatıyordu.
       var yaz = function () {
-        try { saat.textContent = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date()); }
-        catch (e) { var d = new Date(); saat.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+        var d = new Date(Date.now() + 3 * 3600e3);
+        saat.textContent = ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2);
       };
       yaz(); setInterval(yaz, 20000);
     }

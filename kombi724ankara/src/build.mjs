@@ -99,7 +99,11 @@ if (PREVIEW) {
   write(`assets/${jsName}`, js);
   const ucretName = `ucret.${hash(ucretJs)}.js`;
   write(`assets/${ucretName}`, ucretJs);
-  setAssets({ extra: { ucret: `/assets/${ucretName}` }, css: `/assets/${cssName}`, js: `/assets/${jsName}`, fontLatin: `/assets/${fontNames.latin}`, fontExt: `/assets/${fontNames.ext}` });
+  // Yükleyici: site betiğini sayfa ilk kez çizildikten sonra başlatır (ilk çizimi ve etkileşimi hızlandırır).
+  const yukleJs = readFileSync(join(SRC, 'assets/js/yukle.js'), 'utf8');
+  const yukleName = `yukle.${hash(yukleJs)}.js`;
+  write(`assets/${yukleName}`, yukleJs);
+  setAssets({ yukle: `/assets/${yukleName}`, extra: { ucret: `/assets/${ucretName}` }, css: `/assets/${cssName}`, js: `/assets/${jsName}`, fontLatin: `/assets/${fontNames.latin}`, fontExt: `/assets/${fontNames.ext}` });
 }
 
 // Görseller
@@ -115,7 +119,7 @@ setImageManifest(IMG_MANIFEST);
   for (const f of readdirSync(imgDir)) {
     if (f.endsWith('.json') || f === 'modeller') continue; // model fotoğrafları kullanılmıyor
     if (CC_IMAGES.has(f.replace(/(-\d+)?\.(webp|avif|jpg)$/, ''))) continue; // stok fotoğraflar kullanılmıyor
-    if (PREVIEW && !previewKeep.has(f)) continue;
+    if (PREVIEW && !previewKeep.has(f) && f !== 'gx-arka-240.webp') continue;
     copy(join(imgDir, f), `images/${f}`);
   }
 }
@@ -257,7 +261,8 @@ const markUnits = (s) => s.replace(/<(h[1-3])([^>]*)>([\s\S]*?)<\/\1>/g, (m, t, 
 // Önizleme: CSS/JS gömülür, yalnızca WebP kullanılır, bağlantılar dosya-göreli olur.
 const previewize = (html, path) => relativize((html
   .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
-  .replace(/<script src="[^"]+" defer><\/script>/, () => jsTag)
+  .replace(/<script src="[^"]+" data-js="[^"]*" defer><\/script>/, () => jsTag)
+  .replace(/(<img class="gx__foto-img" src=")data:image\/gif[^"]*/, '$1/images/ai-kombi-tamiri-1200.webp')
   .replace(/<link rel="preload"[^>]+>\n?/g, '')
   .replace(/<link rel="manifest"[^>]+>\n?/, '')
   .replace('<html lang="tr"', () => `<html lang="tr" data-env="preview" data-kok="${(posix.relative(posix.dirname('/' + pageFile(path)), '/') || '.') + '/'}"`)

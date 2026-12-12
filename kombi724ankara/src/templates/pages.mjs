@@ -156,12 +156,17 @@ const mahalleFinder = () => {
 
 // ---------------------------------------------------------------------------
 // ANA SAYFA
+// Hero arka planı CSS ile bulanık gösterilir: telefonda 240 px'lik küçük sürüm yeter (1,5 KB),
+// geniş ekranda tam görsel. Böylece telefonda sayfa ilk çizimde hazır olur.
+const GX_ARKA_AVIF = 'data:image/avif;base64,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';
+const GX_ARKA = html`<picture><source media="(min-width: 900px)" type="image/avif" srcset="/images/ai-kombi-tamiri-800.avif 800w, /images/ai-kombi-tamiri-1200.avif 1200w" sizes="100vw"><source media="(min-width: 900px)" srcset="/images/ai-kombi-tamiri-800.webp 800w, /images/ai-kombi-tamiri-1200.webp 1200w" sizes="100vw"><source type="image/avif" srcset="${GX_ARKA_AVIF}"><img class="gx__arka-img" src="/images/gx-arka-240.webp" width="1376" height="768" alt="" decoding="async" fetchpriority="high"></picture>`;
+
 export function homePage(posts = []) {
   const ana = byGroup('ana');
   const latest = posts.slice(0, 3);
   const body = html`
 <section class="gx" aria-labelledby="hero-baslik" data-hero-isi>
-  <div class="gx__arka" aria-hidden="true">${img('ai-kombi-tamiri', '', { loading: 'eager', sizes: '100vw', cls: 'gx__arka-img' })}</div>
+  <div class="gx__arka" aria-hidden="true">${GX_ARKA}</div>
   <div class="gx__zemin" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="kor" aria-hidden="true">${Array.from({ length: 12 }, () => html`<i></i>`)}</div>
   <div class="wrap gx__ic">
@@ -188,7 +193,7 @@ export function homePage(posts = []) {
     <div class="gx__sag">
       <figure class="gx__foto">
         <div class="gx__cerceve">
-          ${img('ai-kombi-tamiri', 'Açık kombinin iç aksamında onarım yapan teknisyen', { loading: 'eager', sizes: '(min-width: 1000px) 46vw, 1px', cls: 'gx__foto-img' })}
+          <picture><source media="(min-width: 1000px)" type="image/avif" srcset="/images/ai-kombi-tamiri-800.avif 800w, /images/ai-kombi-tamiri-1200.avif 1200w" sizes="46vw"><source media="(min-width: 1000px)" srcset="/images/ai-kombi-tamiri-800.webp 800w, /images/ai-kombi-tamiri-1200.webp 1200w" sizes="46vw"><img class="gx__foto-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1376" height="768" alt="Açık kombinin iç aksamında onarım yapan teknisyen" decoding="async" fetchpriority="high"></picture>
           <span class="gx__tarama" aria-hidden="true"></span>
           <span class="gx__temsili">Temsilî görsel</span>
           <span class="hs hs--1" aria-hidden="true"><i></i><b>Yerinde onarım</b></span>
