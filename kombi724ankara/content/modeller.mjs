@@ -246,6 +246,33 @@ export const KATALOG_SERILERI = {
   alarko: ['Harmony', 'Seradens', 'Seradens Super', 'Seradens Super Plus', 'Seradens Premix', 'Super Comfort', 'Super Fit', 'Trendy'],
 };
 
+// Servis derlemesi PDF'indeki (yedek parça satıcısı yayını) model adları; yalnızca sitedeki 12 marka.
+// İşletme sahibinin kararıyla yalnızca model adı alınır: PDF'teki arıza kodu tabloları sitede gösterilmez.
+// Güç seçeneği ve gösterge tipi notları yazılmaz; şofbenler listeye alınmaz.
+export const PDF_SERILERI = {
+  airfel: ['Alixia', 'Compy MX', 'Ecofel', 'Digifel', 'Digifel Duo', 'Digifix', 'Integrity', 'Auer Maxima',
+    'Mira Green', 'Niagara Green', 'Digifel Premix', 'Auer Maximax', 'Logic', 'Dialog'],
+  alarko: ['Serena', 'Seradens', 'Trendy', 'Trendy D', 'Harmony D'],
+  ariston: ['Clas', 'Clas Premium', 'Genus', 'Genus Premium', 'Egis', 'Microgenus Plus'],
+  baymak: ['Baxi Eco 240', 'Eco 3', 'Eco 4', 'Energy Digit', 'Baxi Eco 5', 'Baxi Luna 240', 'Luna 3', 'Luna 4',
+    'Luna Avant', 'Baxi Luna 5', 'Baxi Main', 'Duotech', 'Lambert', 'Duotech Gruppo', 'Duotech Luna 3',
+    'Novadens', 'Novadens Ekstra', 'Nuvola 3', 'Confort HT', 'Falke Master'],
+  bosch: ['Classic', 'Classic Plus', 'Classic Silver', 'Classic Condense', 'Comfort Condense', 'Class 6000 W',
+    'Condens 2000 W', 'Condens 2500 W', 'Condens 5000 W', 'Eurosmart', 'Euromaxx', 'Cerasmart', 'Cerapur',
+    'Exclusive', 'Comfort', 'Eurosmile'],
+  buderus: ['Logamax plus GB012', 'Logamax plus GB022', 'Logamax plus GB032', 'Logamax plus GB042',
+    'Logamax plus GB062', 'Logamax plus GB072', 'Logamax plus GB112', 'Logamax plus GB122', 'Logamax plus GB162',
+    'Logamax plus GB172', 'Logamax U012 Delta', 'Logamax U042', 'Logamax U052', 'Logamax U054', 'Logamax U062',
+    'Logamax U072', 'Logamax U112', 'Logamax U114', 'Logamax U122', 'Logamax U124'],
+  demirdokum: ['Aden', 'Solaris', 'Atron', 'Isofast', 'Kalisto', 'Millennium Plus', 'Nepto', 'Neva', 'Nitron',
+    'Nitron Plus', 'Nitron Condense', 'Sargon Premix'],
+  eca: ['Calora', 'Calora Premix', 'Confeo', 'Confeo Plus', 'Confeo Premix', 'Emas Power', 'Eurostar', 'Fortius',
+    'Kronos', 'Novastar', 'Proteus', 'Proteus Blue', 'Proteus Premix', 'Scot', 'Whitestar', 'White Plus'],
+  ferroli: ['Domicompact', 'Domiproject', 'Domiproject D', 'Domicondens', 'Divatop', 'Econcept', 'Energy Top', 'New Elite'],
+  protherm: ['Leopard', 'Lynx', 'Panther'],
+  vaillant: ['VCK', 'VUV Pro', 'VUV Plus Turbotec'],
+};
+
 // Listede güç seçeneği yazılmaz: adın içindeki güç/tip eki çıkarılır (ör. "Luna Avant 24 FX" → "Luna Avant").
 const LISTE_ADI = { 'Luna Avant 24 FX': 'Luna Avant', 'BlueHelix Prima 24 C': 'Bluehelix Prima', 'Duotec 42 DHW': 'Duotec DHW' };
 
@@ -258,6 +285,6 @@ export const markaModelListesi = (marka) => {
     if (!gorulen.has(k)) { gorulen.add(k); out.push({ ad, eski }); }
   };
   for (const m of modeller.filter((x) => x.marka === marka)) ekle(LISTE_ADI[m.ad] || m.ad, m.durum === 'eski');
-  for (const ad of [...(ONCEKI_SERILER[marka] || []), ...(KATALOG_SERILERI[marka] || [])]) ekle(ad, true);
+  for (const ad of [...(ONCEKI_SERILER[marka] || []), ...(KATALOG_SERILERI[marka] || []), ...(PDF_SERILERI[marka] || [])]) ekle(ad, true);
   return out;
 };
