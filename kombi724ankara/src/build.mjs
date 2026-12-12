@@ -119,7 +119,7 @@ setImageManifest(IMG_MANIFEST);
   for (const f of readdirSync(imgDir)) {
     if (f.endsWith('.json') || f === 'modeller') continue; // model fotoğrafları kullanılmıyor
     if (CC_IMAGES.has(f.replace(/(-\d+)?\.(webp|avif|jpg)$/, ''))) continue; // stok fotoğraflar kullanılmıyor
-    if (PREVIEW && !previewKeep.has(f) && f !== 'gx-arka-240.webp') continue;
+    if (PREVIEW && !previewKeep.has(f)) continue;
     copy(join(imgDir, f), `images/${f}`);
   }
 }
@@ -263,6 +263,7 @@ const previewize = (html, path) => relativize((html
   .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
   .replace(/<script src="[^"]*" data-js="[^"]*" defer><\/script>/, () => jsTag)
   .replace(/(<img class="gx__foto-img" src=")data:image\/gif[^"]*/, '$1/images/ai-kombi-tamiri-1200.webp')
+  .replace('<img class="gx__arka-img" src="/images/gx-arka-240.webp"', '<img class="gx__arka-img" src="/images/ai-kombi-tamiri-1200.webp"')
   .replace(/<link rel="preload"[^>]+>\n?/g, '')
   .replace(/<link rel="manifest"[^>]+>\n?/, '')
   .replace('<html lang="tr"', () => `<html lang="tr" data-env="preview" data-kok="${(posix.relative(posix.dirname('/' + pageFile(path)), '/') || '.') + '/'}"`)
