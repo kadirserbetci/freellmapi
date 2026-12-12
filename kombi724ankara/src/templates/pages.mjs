@@ -416,8 +416,8 @@ ${finalCta({ formHref: '#kayit' })}`;
 
   return page({
     path: '/',
-    title: 'Ankara Kombi Servisi | Bakım, Onarım, Revizyon | Kombi 7/24 Ankara',
-    description: 'Ankara kombi servisi: kombi bakım, onarım, revizyon, anakart tamiri ve petek temizliği. 9 ilçede profesyonel teknik servis; 7/24 servis kaydı, telefon ve WhatsApp.',
+    title: 'Ankara Kombi Servisi | Bakım ve Onarım | Kombi 7/24 Ankara',
+    description: 'Ankara kombi servisi: kombi bakım, onarım, revizyon, anakart tamiri ve petek temizliği. 9 ilçede profesyonel teknik servis; 7/24 servis kaydı ve WhatsApp.',
     body,
     schema: [faqSchema(homeFaq)],
     bodyClass: 'is-home',

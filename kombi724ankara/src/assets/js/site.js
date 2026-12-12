@@ -973,6 +973,14 @@
   })();
 
   (function () {
+    // Hero ekrandan çıkınca sonsuz animasyonlar durur (pil ve işlemci tasarrufu)
+    var hero = $('[data-hero-isi]');
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { hero.classList.toggle('gx--uyku', !es[0].isIntersecting); }).observe(hero);
+    }
+  })();
+
+  (function () {
     // Ana ekran durum kartı: İstanbul saatiyle canlı saat
     var saat = $('[data-gx-saat]');
     if (saat) {

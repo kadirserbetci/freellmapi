@@ -87,10 +87,25 @@ export const faqSchema = (items) => ({
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
 
+// Arama sonuçlarında kesilmemesi için: başlık 65, açıklama 160 karakteri aşarsa kısaltılır.
+// Başlıkta önce marka eki düşer; açıklama cümle sonunda, olmazsa kelime sınırında biter.
+const MARKA_EKI = ' | Kombi 7/24 Ankara';
+export function seoTitle(t = '') {
+  return t.length > 65 && t.endsWith(MARKA_EKI) ? t.slice(0, -MARKA_EKI.length) : t;
+}
+export function seoDescription(d = '') {
+  if (d.length <= 160) return d;
+  const bas = d.slice(0, 160);
+  const cumle = Math.max(bas.lastIndexOf('. '), bas.lastIndexOf('? '), bas.lastIndexOf('! '));
+  if (cumle >= 100) return bas.slice(0, cumle + 1);
+  const kelime = d.slice(0, 158).replace(/[\s,;:–-]+\S*$/, '');
+  return kelime.replace(/[\s,;:–-]+$/, '') + '…';
+}
+
 export function page({
   path,
-  title,
-  description,
+  title: hamBaslik,
+  description: hamAciklama,
   body,
   crumbs,
   schema = [],
@@ -104,6 +119,8 @@ export function page({
   pageKey = '',
   extraScripts = [],
 }) {
+  const title = seoTitle(hamBaslik);
+  const description = seoDescription(hamAciklama);
   const canonical = abs(path);
   const graph = [
     ...(path === '/' ? [businessSchema(), websiteSchema()] : []),

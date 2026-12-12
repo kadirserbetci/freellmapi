@@ -2013,7 +2013,7 @@ body:has(.final-cta) .footer__cta { display: none; }
 /* "Neden Kombi 7/24 Ankara?": ilkelerin altında kısa çağrı */
 .why__cta { margin-top: 34px; padding: 22px 24px; border-radius: var(--radius-l); background: var(--porcelain); border-left: 4px solid var(--ember); }
 .why__cta p { margin: 0 0 14px; max-width: 56ch; color: var(--text); }
-.why__cta strong { color: var(--navy); }
+.why__cta strong:not(.eylem__numara) { color: var(--navy); }
 .talep .form-layout__art { margin-top: 22px; }
 
 /* Son çağrı bandı: masaüstünde metin sütununa yer aç, düğmeleri iki satıra diz */
@@ -2801,7 +2801,7 @@ body:has(.final-cta) .footer__cta { display: none; }
 .gx__ilceler ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .gx__ilceler li { display: inline-flex; align-items: center; gap: 12px; }
 .gx__ilceler li + li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #ff6a2b; box-shadow: 0 0 10px #ff6a2b; }
-.gx__ilceler a { color: rgba(255, 255, 255, .8); font-size: .84rem; font-weight: 800; font-stretch: 112%; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.gx__ilceler a { display: inline-flex; align-items: center; min-height: 32px; padding-inline: 2px; color: rgba(255, 255, 255, .8); font-size: .84rem; font-weight: 800; font-stretch: 112%; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
 .gx__ilceler a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .gx > .wrap:last-of-type { position: relative; z-index: 2; padding-block: 24px clamp(28px, 4vw, 44px); }
 .gx .quick { margin: 0 !important; }
@@ -2886,8 +2886,9 @@ body:has(.final-cta) .footer__cta { display: none; }
   .gx__foto { animation: gx-yuk .9s cubic-bezier(.2, .7, .2, 1) .15s both; }
   .gx__hizmet a::before { animation: gx-isik 8s ease-in-out infinite; }
   .gx__hizmet li:nth-child(2) a::before { animation-delay: 2s; } .gx__hizmet li:nth-child(3) a::before { animation-delay: 4s; } .gx__hizmet li:nth-child(4) a::before { animation-delay: 6s; }
-  .gx__acil a { animation: gx-acil 1.8s ease-in-out infinite; }
-  .gx__acil .ico { animation: gx-titre 1.8s ease-in-out infinite; }
+  .gx__acil a { animation: gx-acil 1.8s ease-in-out 1s 6; }
+  .gx__acil .ico { animation: gx-titre 1.8s ease-in-out 1s 4; }
+  .gx__acil a:hover .ico { animation: gx-titre 1.8s ease-in-out infinite; }
   .gx__wa::after { animation: gx-parla 3.6s ease-in-out 1.5s infinite; }
   .gx__wa-ico::after { animation: gx-nabiz 2s ease-out infinite; }
   .gx__tarama { animation: gx-tarama 5s ease-in-out infinite; }
@@ -2903,6 +2904,11 @@ body:has(.final-cta) .footer__cta { display: none; }
   .gx__guven li::after { animation: gx-cizgi 1.6s cubic-bezier(.2, .7, .2, 1) .5s both; }
 }
 @media (prefers-reduced-motion: reduce) { .gx__cerceve { transform: none; transition: none; } }
+/* Kahraman alanı görünmezken sonsuz döngüler durur; bulanık katmanlar kendi katmanında boyanır */
+.gx__arka-img, .gx__zemin i:nth-child(-n+2), .gx__foto-img { will-change: transform; }
+.gx--uyku *, .gx--uyku *::before, .gx--uyku *::after { animation-play-state: paused !important; }
+/* Ana sayfada ekran dışındaki bölümler ilk açılışta çizilmez (kaydırınca hazırlanır) */
+.gx ~ section:not(.routes, .kodcta, .trust, .talep, #bolgeler) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 @keyframes gx-yuz { to { transform: translate(-60px, 40px) scale(1.12); } }
 @keyframes gx-arka { from { transform: scale(1.08); } to { transform: scale(1.16) translate(-1.5%, -1%); } }
 @keyframes gx-satir { from { transform: translateY(105%); } to { transform: none; } }
@@ -3225,3 +3231,17 @@ a.mt-parca:hover { border-color: var(--navy); background: var(--mist); }
 .ilkeband__l p { color: rgba(255,255,255,.75); font-size: .93rem; margin: 0; }
 .ilkeband__cta { margin-top: 28px; position: relative; z-index: 1; max-width: 720px; }
 @media (prefers-reduced-motion: reduce) { .ilkeband__l li { transition: none; } .ilkeband__l li:hover { transform: none; } }
+
+/* İnce cilalar: okunur paragraf kırılımı, kod bölümü ve model kartı geri bildirimleri */
+p, li { text-wrap: pretty; }
+.kodcta__field input, .kodcta__field select { transition: border-color .18s ease, box-shadow .18s ease; }
+.kodcta__field input:hover, .kodcta__field select:hover { border-color: #9aa9bd; }
+.kodcta__field input:focus, .kodcta__field select:focus { border-color: var(--ember); box-shadow: 0 0 0 4px rgba(224, 52, 0, .14); }
+.kodcta__brands a { transition: background-color .18s ease, border-color .18s ease, transform .18s cubic-bezier(.2, .7, .2, 1); }
+.kodcta__brands a:active, .seri:active { transform: scale(.97); }
+@media (prefers-reduced-motion: no-preference) {
+  .kodcta__inner[data-reveal] .kodcta__steps li { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .kodcta__inner.is-in .kodcta__steps li { opacity: 1; transform: none; }
+  .kodcta__inner.is-in .kodcta__steps li:nth-child(2) { transition-delay: .1s; }
+  .kodcta__inner.is-in .kodcta__steps li:nth-child(3) { transition-delay: .2s; }
+}
