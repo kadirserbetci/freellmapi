@@ -3338,3 +3338,32 @@ p, li { text-wrap: pretty; }
 .modelgrup__sofben { margin: 0 0 22px; }
 .modelgrup__sofben h3 { font-size: 1.05rem; margin: 0 0 10px; }
 .serilist__baslik { font-size: 1.05rem; margin: 22px 0 10px; }
+
+/* Yönlendirme kartları: gerçek / temsilî görsel etiketi */
+.route__etiket { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 3px 9px; border-radius: 999px; background: rgba(11, 37, 69, .72); color: #fff; font-size: .7rem; font-weight: 600; line-height: 1.4; }
+.route__etiket--gercek { background: #fff; color: var(--navy); box-shadow: 0 4px 12px -4px rgba(11, 37, 69, .4); }
+@media (max-width: 559px) { .route__etiket { display: none; } }
+
+/* Hata kodu bölümü: sağ sütunda ekip fotoğrafı (ana sayfa) */
+.kodcta__foto { margin: 0; display: grid; gap: 12px; }
+.kodcta__foto picture { display: block; position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 10; background: rgba(255, 255, 255, .06); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.kodcta__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 66% 35%; }
+.kodcta__foto figcaption { color: var(--muted-on-navy); font-size: var(--fs-small); line-height: 1.5; max-width: 52ch; }
+.kodcta__foto figcaption strong { display: block; color: #fff; font-size: 1rem; margin-bottom: 2px; }
+.kodcta__foto-not { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); font-size: .7rem; font-weight: 600; color: #fff; }
+@media (min-width: 1000px) {
+  .kodcta__inner--foto { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); column-gap: clamp(32px, 4vw, 64px); align-items: start; }
+  .kodcta__inner--foto > :not(.kodcta__foto) { grid-column: 1; }
+  .kodcta__inner--foto .kodcta__foto { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .kodcta__inner--foto .kodcta__foto picture { aspect-ratio: 4 / 5; }
+  .kodcta__inner--foto .kodcta__steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+
+/* 404: metin solda, çizim sağda; düğmeler okunur genişlikte */
+.notfound__ic > :not(.notfound__art) { max-width: 680px; }
+.notfound .phero__lead { margin-bottom: 22px; }
+@media (min-width: 960px) {
+  .notfound__ic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); column-gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .notfound__ic > :not(.notfound__art) { grid-column: 1; }
+  .notfound__art { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+}

@@ -268,10 +268,10 @@ export const section = ({ id, cls = '', title, intro, body, headingLevel = 2, he
 
 export const trustStrip = () => {
   const items = [
-    ['pin', 'Ankara’nın 9 ilçesi', ''],
-    ['clock', '7/24 servis talebi', ''],
-    ['shield', 'Önce bilgi, sonra işlem', 'Ücret Paylaşılır, Onayınız Alınır'],
-    ['gear', 'Tüm marka kombiler', 'Profesyonel Servis Hizmeti'],
+    ['pin', 'Ankara’nın 9 ilçesi', 'Keçiören merkezli, 500 mahalle'],
+    ['clock', '7/24 servis talebi', 'Gece gündüz yazabilirsiniz'],
+    ['shield', 'Önce bilgi, sonra işlem', 'Ücret paylaşılır, onayınız alınır'],
+    ['gear', 'Tüm marka kombiler', 'Bakım, onarım ve revizyon'],
   ];
   return html`<section class="trust" aria-label="Çalışma ilkelerimiz">
   <div class="wrap"><ul class="trust__list">

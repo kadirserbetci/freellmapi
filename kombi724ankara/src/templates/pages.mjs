@@ -109,12 +109,12 @@ const HERO_HIZMET = [
 
 // Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
 const ROUTES = [
-  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-ekip-yanma'],
-  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-ekip-bakim'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ai-ekip-tesisat'],
-  ['/markalar/', 'tag', 'Markamı ve modelimi seçeyim', 'Markanıza dokunun, modelinizi seçin; servis kaydı hazır açılsın.', 'ai-ekip-olcum'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-ekip-basinc'],
-  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ai-ekip-revizyon'],
+  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'saha-ariza'],
+  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'saha-bakim'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve makineli petek temizliği.', 'saha-petek'],
+  ['/markalar/', 'tag', 'Modelimi seçeyim', 'Markanıza dokunun, modelinizi seçin; servis kaydı hazır açılsın.', 'ai-ekip-olcum'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor, basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-ekip-basinc'],
+  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi istiyorum', 'Hizmeti ve markanızı seçin, teklifi WhatsApp’tan alın.', 'saha-teknisyen'],
 ];
 
 // Ana sayfa hizmet kartları: "neler yapılır" (hizmet sayfalarındaki adımların özeti)
@@ -265,11 +265,11 @@ export function homePage(posts = []) {
   <div class="wrap">
     <h2 id="yonlendirme-baslik" class="routes__title">Ne yapmak istiyorsunuz?</h2>
     <ul class="routes__grid">${ROUTES.map(([href, ic, t, d, art]) => html`<li><a class="route route--art${art.startsWith('saha-') ? ' route--saha' : ''}" href="${href}">
-      <span class="route__art" aria-hidden="true">${img(art, '', { sizes: '(min-width: 1100px) 380px, (min-width: 560px) 46vw, 110px', cls: 'route__img' })}</span>
+      <span class="route__art" aria-hidden="true">${img(art, '', { sizes: '(min-width: 1100px) 380px, (min-width: 560px) 46vw, 110px', cls: 'route__img' })}<span class="route__etiket${art.startsWith('saha-') ? ' route__etiket--gercek' : ''}">${art.startsWith('saha-') ? 'Sahadan' : 'Temsilî görsel'}</span></span>
       <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
       <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
     </a></li>`)}</ul>
-    <p class="credit routes__not">Kart görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
+    <p class="credit routes__not">“Sahadan” işaretli kartlarda ekibimizin gerçek servis fotoğrafları, diğerlerinde yapay zekâ ile üretilmiş temsilî görseller kullanılmıştır.</p>
   </div>
 </section>
 
@@ -1062,7 +1062,7 @@ export function legalPage(slug) {
 }
 
 export function notFoundPage() {
-  const body = html`<section class="phero phero--light phero--compact notfound"><div class="wrap">
+  const body = html`<section class="phero phero--light phero--compact notfound"><div class="wrap notfound__ic">
     <figure class="notfound__art">${sahneImg('sayfa-404', { loading: 'eager', priority: true })}</figure>
     <h1>Aradığınız sayfa bulunamadı</h1>
     <p class="phero__lead">Sayfa taşınmış ya da adres hatalı yazılmış olabilir. Aşağıdaki bağlantılardan devam edebilir ya da kombinizle ilgili doğrudan bize ulaşabilirsiniz.</p>
@@ -1075,7 +1075,7 @@ export function notFoundPage() {
       { href: '/iletisim/', text: 'İletişim' },
     ])}
   </div></section>
-  ${section({ title: 'Aradığınızı bulun', headId: 'ara', intro: 'Arıza belirtisi, hata kodu ya da parça adıyla bilgi merkezinde arayın.', body: kbSearchBox({ id: 'notfound-ara' }) })}
+  ${section({ title: 'Aradığınızı bulun', headId: 'ara', intro: 'Arıza belirtisi ya da parça adıyla bilgi merkezinde arayın.', body: kbSearchBox({ id: 'notfound-ara' }) })}
   ${section({ cls: 'section--alt', title: 'Kombi servisi hizmetleri', headId: 'hizmetler', body: html`<ul class="service-rows">${byGroup('ana').map((s) => html`<li><a class="service-row" href="/hizmetler/${s.slug}/"><span class="service-row__icon">${icon(s.icon, 'ico ico--lg')}</span><span><strong>${s.name}</strong><span>${s.short}</span></span>${icon('chev-r', 'ico')}</a></li>`)}</ul>` })}
   ${section({ title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}`;
   return page({ path: '/404.html', title: 'Sayfa Bulunamadı | Kombi 7/24 Ankara', description: 'Aradığınız sayfa bulunamadı. Kombi servisi hizmetlerine, hizmet bölgelerine ve iletişim bilgilerine buradan ulaşabilirsiniz.', body, noindex: true, pageType: '404' });

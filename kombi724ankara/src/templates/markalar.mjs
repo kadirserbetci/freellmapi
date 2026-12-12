@@ -8,7 +8,7 @@ import { site } from '../config.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { ctaTrio, section, faqList, finalCta, sideCard, chipLinks } from './components.mjs';
+import { ctaTrio, section, faqList, finalCta, sideCard, chipLinks, img } from './components.mjs';
 import { pageHero, HOME } from './pages.mjs';
 import { brandGuides } from '../../content/marka-rehberleri.mjs';
 import { kb, KB_ROOT } from '../../content/bilgi-merkezi.mjs';
@@ -243,7 +243,7 @@ export const factsBand = () => {
 export const hataKoduBolumu = ({ marka } = {}) => {
   const b = marka && BRANDS.find((x) => x.slug === marka);
   return html`<section class="section kodcta" id="hata-kodu" aria-labelledby="hata-kodu-baslik">
-  <div class="wrap kodcta__inner">
+  <div class="wrap kodcta__inner${b ? '' : ' kodcta__inner--foto'}">
     <div class="kodcta__head">
       <h2 id="hata-kodu-baslik">${b ? html`${esc(b.name)} kombiniz hata kodu mu veriyor?` : 'Kombiniz hata kodu mu veriyor?'}</h2>
       <p>Ekranda gördüğünüz kodu servis kaydına yazın, kaydınızı oluşturun. Ekibimiz gelsin, kombinize yerinde baksın. Kodun anlamını araştırmanıza gerek yok; arızayı cihazı görerek tespit ederiz.</p>
@@ -262,8 +262,7 @@ export const hataKoduBolumu = ({ marka } = {}) => {
       <li>${icon('check', 'ico ico--sm')}<span><strong>Servis kaydını oluşturun</strong> Marka, model ve adresinizle.</span></li>
       <li>${icon('check', 'ico ico--sm')}<span><strong>Ekibimiz gelsin, baksın</strong> Arızayı yerinde tespit eder, ücreti işe başlamadan söyler.</span></li>
     </ol>
-    ${b ? '' : html`<div class="kodcta__brands"><p>Markanızı seçin, modelinizi bulun:</p>
-      <ul>${BRANDS.map((x) => html`<li><a href="${markaModelHref(x)}">${brandNameHtml(x)}</a></li>`)}</ul></div>`}
+    ${b ? '' : html`<figure class="kodcta__foto">${img('ai-kombi-ariza-tespiti', 'Kombinin ekranını ve bağlantılarını ölçüm cihazıyla kontrol eden teknisyen', { sizes: '(min-width: 1000px) 900px, 92vw', cls: 'kodcta__img' })}<figcaption><span class="kodcta__foto-not">Temsilî görsel</span><strong>Kodun anlamını değil, kombinizi biz inceleriz.</strong> Ekrandaki kod yalnızca hazırlıklı gelmemize yardımcı olur.</figcaption></figure>`}
   </div>
 </section>`;
 };
