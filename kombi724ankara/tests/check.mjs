@@ -204,10 +204,10 @@ const stats = {
   for (const dir of ['kombi-hata-kodlari', 'sofben-hata-kodlari']) if (existsSync(join(DIST, dir))) fail(`/${dir}/`, 'kaldırılan bölüm hâlâ derleniyor');
   for (const from of ['/kombi-hata-kodlari/*', '/sofben-hata-kodlari/*', '/hata-kodlari/*']) if (!redirects.some(([f]) => f === from)) fail('_redirects', `${from} için 301 yok`);
   const { BRANDS, brandPath } = await import('../src/content/markalar.mjs');
-  const { markaModelListesi } = await import('../content/modeller.mjs');
+  const { markaModelListesi, markaSofbenleri } = await import('../content/modeller.mjs');
   for (const b of BRANDS) {
     if (!redirects.some(([f, to]) => f === `/kombi-hata-kodlari/${b.slug}/*` && to === brandPath(b.slug))) fail('_redirects', `${b.name}: eski hata kodu adresi marka sayfasına gitmiyor`);
-    const n = markaModelListesi(b.slug).length;
+    const n = markaModelListesi(b.slug).length + markaSofbenleri(b.slug).length;
     if (!n) continue;
     const h = pages.get(brandPath(b.slug));
     const sec = (h.match(/<section class="section "\s*id="modeller"[\s\S]*?<\/section>/) || [''])[0];

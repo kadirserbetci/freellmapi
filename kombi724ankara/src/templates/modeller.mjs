@@ -1,7 +1,7 @@
 // Kombi modelleri: /kombiler/ — markaların geçmişten bugüne model adları.
 // Model başına ayrı sayfa, fotoğraf veya teknik bilgi yazılmaz.
 // Her model servis kaydı formuna marka ve model önceden doldurulmuş olarak yönlendirir.
-import { MODELLER_YOLU, markaModelListesi, digerMarkaModelleri } from '../../content/modeller.mjs';
+import { MODELLER_YOLU, markaModelListesi, markaSofbenleri } from '../../content/modeller.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
@@ -18,7 +18,7 @@ export const modelServisHref = (markaAdi, modelAdi) =>
 
 /** Marka sayfalarında ve /kombiler/ sayfasında kullanılan model listesi.
  * Yalnızca model adı yazılır (güç seçeneği yok). Her model servis kaydını marka ve modeliyle hazır açar. */
-export const modelListesiHtml = (b) => {
+export const modelListesiHtml = (b, { sofbensiz = false } = {}) => {
   const liste = markaModelListesi(b.slug);
   if (!liste.length) return '';
   return html`<div class="serilist">
@@ -26,44 +26,48 @@ export const modelListesiHtml = (b) => {
     <strong class="seri__ad">${esc(m.ad)}</strong>
     <span class="seri__git">${icon('form', 'ico ico--sm')}Servis kaydı aç</span>
   </a></li>`)}</ul>
+  ${!sofbensiz && markaSofbenleri(b.slug).length ? html`<h3 class="serilist__baslik" id="${b.slug}-sofben">${esc(b.name)} şofben modelleri</h3>
+  ${sofbenListesiHtml(b)}` : ''}
   <div class="serilist__alt"><p>Modelinizi listede bulamadınız mı? Kombinin etiketindeki model adını servis kaydına yazmanız yeterli.</p><a class="btn btn--ember btn--wrap" href="/servis-kaydi/?marka=${encodeURIComponent(b.name)}#servis-formu" data-track="form_cta_click" data-loc="model-listesi-alt">${icon('form', 'ico ico--sm')}<span>${esc(b.name)} için servis kaydı aç</span></a></div>
 </div>`;
 };
+
+/** Şofben listesi: kombi listesinden ayrı; servis kaydını marka ve şofben modeliyle hazır açar */
+export const sofbenListesiHtml = (b) => html`<ul class="serigrid serigrid--sofben">${markaSofbenleri(b.slug).map((ad) => html`<li data-model="${esc(ad.toLocaleLowerCase('tr'))}"><a class="seri" href="${modelServisHref(b.name, ad)}" data-track="form_cta_click" data-loc="sofben-listesi">
+    <strong class="seri__ad">${esc(ad)}</strong>
+    <span class="seri__git">${icon('form', 'ico ico--sm')}Servis kaydı aç</span>
+  </a></li>`)}</ul>`;
 
 export function modelHubPage() {
   const path = MODELLER_YOLU;
   const crumbs = [HOME, HUB];
   const waMsg = 'Merhaba, Kombi 7/24 Ankara internet sitesi üzerinden ulaşıyorum. Kombim için teknik servis desteği almak istiyorum.';
-  const diger = digerMarkaModelleri();
-  const digerSayi = diger.reduce((n, [, l]) => n + l.length, 0);
-  const toplam = BRANDS.reduce((n, b) => n + markaModelListesi(b.slug).length, 0) + digerSayi;
-  const markaSayi = BRANDS.length + diger.length;
+  const toplam = BRANDS.reduce((n, b) => n + markaModelListesi(b.slug).length, 0);
+  const sofbenMarkalari = BRANDS.filter((b) => markaSofbenleri(b.slug).length);
+  const sofbenSayi = sofbenMarkalari.reduce((n, b) => n + markaSofbenleri(b.slug).length, 0);
   const body = html`${pageHero({
     crumbs,
     h1: 'Kombi modelleri',
-    lead: `${markaSayi} markanın geçmişten bugüne ${toplam} kombi modeli. Modelinize dokunun; servis kaydı marka ve modeliyle hazır açılır. Listede olmayan modelleri servis kaydında yazabilirsiniz.`,
+    lead: `${BRANDS.length} markanın geçmişten bugüne ${toplam} kombi modeli ve ${sofbenSayi} şofben modeli. Modelinize dokunun; servis kaydı marka ve modeliyle hazır açılır. Listede olmayan modelleri servis kaydında yazabilirsiniz.`,
     extra: html`<form class="search" role="search" data-model-ara><label class="sr-only" for="model-ara">Model ara</label><input id="model-ara" type="search" placeholder="Model adı yazın (örn. vintomiX, Duotec)" autocomplete="off"></form>`,
   })}
 ${independentBox()}
 <div class="wrap section">
-  <nav class="modelnav" aria-label="Markalar">${BRANDS.map((b) => html`<a href="#${b.slug}">${brandNameHtml(b)}</a>`)}<a href="#diger-markalar">Diğer markalar</a></nav>
+  <nav class="modelnav" aria-label="Markalar">${BRANDS.map((b) => html`<a href="#${b.slug}">${brandNameHtml(b)}</a>`)}<a href="#sofbenler">Şofbenler</a></nav>
   ${BRANDS.map((b) => {
     if (!markaModelListesi(b.slug).length) return '';
     return html`<section class="modelgrup" id="${b.slug}" aria-labelledby="mg-${b.slug}">
       <h2 id="mg-${b.slug}"><span class="modelgrup__logo">${brandLogo(b)}</span>${brandNameHtml(b)} kombi modelleri</h2>
-      ${modelListesiHtml(b)}
+      ${modelListesiHtml(b, { sofbensiz: true })}
       <p class="modelgrup__alt"><a class="link-strong" href="${brandPath(b.slug)}">${esc(b.name)} kombi servisi${icon('chev-r', 'ico ico--sm')}</a></p>
     </section>`;
   })}
-  <section class="modelgrup" id="diger-markalar" aria-labelledby="mg-diger">
-    <h2 id="mg-diger">Diğer markaların kombi modelleri</h2>
-    <p class="modelgrup__not">${diger.length} markanın ${digerSayi} modeli. Modele dokunun; servis kaydı marka “Diğer” ve model adıyla hazır açılır.</p>
-    ${diger.map(([marka, liste]) => html`<div class="modelgrup__alt-marka" data-model-alt>
-      <h3>${esc(marka)}</h3>
-      <ul class="serigrid">${liste.map((ad) => html`<li data-model="${esc(ad.toLocaleLowerCase('tr'))}"><a class="seri" href="${modelServisHref('Diğer', ad)}" data-track="form_cta_click" data-loc="model-listesi-diger">
-        <strong class="seri__ad">${esc(ad)}</strong>
-        <span class="seri__git">${icon('form', 'ico ico--sm')}Servis kaydı aç</span>
-      </a></li>`)}</ul>
+  <section class="modelgrup" id="sofbenler" aria-labelledby="mg-sofben">
+    <h2 id="mg-sofben">Şofben modelleri</h2>
+    <p class="modelgrup__not">${sofbenMarkalari.length} markanın ${sofbenSayi} şofben modeli. Şofbeninize dokunun; servis kaydı marka ve modeliyle hazır açılsın.</p>
+    ${sofbenMarkalari.map((b) => html`<div class="modelgrup__sofben" data-model-alt>
+      <h3>${brandNameHtml(b)} şofben</h3>
+      ${sofbenListesiHtml(b)}
     </div>`)}
   </section>
   <p class="muted" data-model-bos hidden>Aradığınız model listede yok. Listede olmayan modellere de hizmet veriyoruz; modeli servis kaydında yazmanız yeterli.</p>
@@ -72,7 +76,7 @@ ${finalCta({ waMsg, formHref: '/servis-kaydi/', title: 'Modeliniz listede yok mu
   return page({
     path,
     title: 'Kombi Modelleri: Markalara Göre Tüm Modeller | Kombi 7/24 Ankara',
-    description: `${markaSayi} markanın ${toplam} kombi modeli. Modelinizi seçin, servis kaydı marka ve modeliyle hazır açılsın. Ankara’da tüm modellere profesyonel teknik servis.`,
+    description: `${BRANDS.length} markanın ${toplam} kombi modeli. Modelinizi seçin, servis kaydı marka ve modeliyle hazır açılsın. Ankara’da tüm modellere profesyonel teknik servis.`,
     body,
     crumbs,
     waMsg,
@@ -121,8 +125,9 @@ export function gorselEnvanteriPage() {
 /** /servis-modelleri.json: marka adı → { modeller } (servis kaydı formunda model önerileri) */
 export function servisModelVerisi() {
   const SM = {};
-  for (const b of BRANDS) SM[b.name] = { modeller: markaModelListesi(b.slug).map((m) => m.ad) };
-  const diger = digerMarkaModelleri();
-  SM['Diğer'] = { modeller: diger.flatMap(([, l]) => l), gruplar: diger };
+  for (const b of BRANDS) {
+    const kombi = markaModelListesi(b.slug).map((m) => m.ad), sofben = markaSofbenleri(b.slug);
+    SM[b.name] = sofben.length ? { modeller: [...kombi, ...sofben], gruplar: [['Kombi', kombi], ['Şofben', sofben]] } : { modeller: kombi };
+  }
   return SM;
 }

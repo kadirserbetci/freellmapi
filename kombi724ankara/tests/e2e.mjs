@@ -212,15 +212,16 @@ try {
     assert.equal(await page.$eval(`${f} [name=model_diger]`, (e) => e.value), 'Bilinmeyen X');
     ok('form: marka seçilince kayıtlı modeller listelenir; listede olmayan model elle yazılır');
 
-    // Diğer markalar: /kombiler/ → model → servis kaydı (marka "Diğer", model listeden seçili)
+    // Şofbenler: /kombiler/ ayrı bölüm → servis kaydı (marka ve şofben modeli seçili, "Şofben" grubunda)
     await page.goto(BASE + '/kombiler/');
-    await page.click('#diger-markalar a.seri:has-text("Arçelik DGK 20 HK LCD")');
+    assert.equal(await page.$$eval('#sofbenler a.seri', (a) => a.length), 7);
+    await page.click('#sofbenler a.seri:has-text("E.C.A. HGW 11 Şofben")');
     await page.waitForURL(/\/servis-kaydi\//);
-    assert.equal(await page.$eval(`${f} [name=marka]`, (e) => e.value), 'Diğer');
-    await page.waitForFunction((s) => document.querySelector(s).value === 'Arçelik DGK 20 HK LCD', `${f} [name=model]`);
-    assert.ok(await page.$$eval(`${f} [name=model] optgroup`, (g) => g.length) > 20, 'diğer markalar marka marka gruplanmadı');
-    assert.match(await page.textContent(`${f} [data-wa-onizleme]`), /Model: Arçelik DGK 20 HK LCD/);
-    ok('kombiler: diğer marka modeli servis kaydını marka “Diğer” ve model adıyla hazır açar');
+    assert.equal(await page.$eval(`${f} [name=marka]`, (e) => e.value), 'E.C.A.');
+    await page.waitForFunction((s) => document.querySelector(s).value === 'E.C.A. HGW 11 Şofben', `${f} [name=model]`);
+    assert.deepEqual(await page.$$eval(`${f} [name=model] optgroup`, (g) => g.map((x) => x.label)), ['Kombi', 'Şofben']);
+    assert.match(await page.textContent(`${f} [data-wa-onizleme]`), /Model: E\.C\.A\. HGW 11 Şofben/);
+    ok('şofbenler: ayrı bölümdeki şofben servis kaydını marka ve şofben modeliyle hazır açar');
 
     await page.goto(BASE + '/markalar/');
     await page.click('.logowall a.logocard[href="/markalar/vaillant-kombi-servisi/#modeller"]');

@@ -3333,7 +3333,8 @@ p, li { text-wrap: pretty; }
 @media (min-width: 1100px) { .nav__list > .nav__item:has(> a[href="/hizmetler/kombi-anakart-tamiri/"], > a[href="/hizmetler/kombi-revizyonu/"]) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mbolge__ilce[open] .mbolge__body { animation: none; } .mbolge__chev { transition: none; } }
 
-/* /kombiler/: diğer markalar */
+/* Şofben modelleri: kombi listesinden ayrı bölüm */
 .modelgrup__not { color: var(--muted, #5b6472); margin: -6px 0 18px; }
-.modelgrup__alt-marka { margin: 0 0 22px; }
-.modelgrup__alt-marka h3 { font-size: 1.05rem; margin: 0 0 10px; }
+.modelgrup__sofben { margin: 0 0 22px; }
+.modelgrup__sofben h3 { font-size: 1.05rem; margin: 0 0 10px; }
+.serilist__baslik { font-size: 1.05rem; margin: 22px 0 10px; }
