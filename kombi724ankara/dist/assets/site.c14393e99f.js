@@ -271,6 +271,15 @@
     // URL ile ön doldurma: ?hizmet= (talep türü), ?konu= (not), ?ilce=, ?telefon= (hızlı talep kartı)
     try {
       var qs = new URLSearchParams(location.search);
+      // Yedek: bazı gömülü önizlemeler sayfa geçişinde adres sorgusunu düşürür; mahalle bağlantısına
+      // dokunulurken saklanan ilçe/mahalle burada kullanılır (tek seferlik).
+      if (!qs.get('mahalle')) {
+        try {
+          var sk = JSON.parse(sessionStorage.getItem('servis-secim') || 'null');
+          if (sk && sk.m && Date.now() - sk.t < 600000) { qs.set('ilce', sk.i); qs.set('mahalle', sk.m); }
+        } catch (e) {}
+      }
+      try { sessionStorage.removeItem('servis-secim'); } catch (e) {}
       var setSel = function (name, val) {
         var el = form.elements[name]; if (!el || !val) return;
         for (var i = 0; i < el.options.length; i++) if (el.options[i].text === val || el.options[i].value === val) { el.selectedIndex = i; return; }
@@ -623,6 +632,16 @@
       if (empty) empty.hidden = shown > 0;
     });
   });
+
+  // Mahalle bağlantılarına dokunulduğunda seçim saklanır (servis kaydı sayfası sorgu düşerse buradan doldurur).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="mahalle="]');
+    if (!a || (a.closest('.mdizin, .mfind') && document.getElementById('servis-formu'))) return;
+    try {
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (u.searchParams.get('mahalle')) sessionStorage.setItem('servis-secim', JSON.stringify({ i: u.searchParams.get('ilce') || '', m: u.searchParams.get('mahalle'), t: Date.now() }));
+    } catch (er) {}
+  }, true);
 
   // İlçe ilçe mahalle dizini: sayfada servis formu varsa mahalleye dokununca form doldurulur ve forma kaydırılır;
   // yoksa bağlantı servis kaydı sayfasını ?ilce=&mahalle= ile açar.

@@ -276,6 +276,26 @@ try {
     await page.fill('[data-mfind-input]', 'qqzz');
     assert.match(await page.textContent('[data-mfind-status]'), /bulamadık/);
     ok('mahalle arama kutusu ilçe ve mahalleyi servis formuna yazar');
+
+    // İlçe ilçe mahalle dizini: ana sayfada formu yerinde doldurur, bölgeler sayfasında servis kaydına gider
+    await page.click('#bolgeler .mdizin__ilce:nth-child(2) summary');
+    await page.click('#bolgeler .mdizin__ilce[open] .mdizin__ul a >> text=Aktepe');
+    await page.waitForFunction(() => document.getElementById('servis-formu').elements.mahalle.value === 'Aktepe');
+    assert.equal(await page.$eval('#servis-formu', (f) => f.elements.ilce.value), 'Keçiören');
+    await page.goto(BASE + '/bolgeler/');
+    assert.equal(await page.locator('.mdizin__ul a').count(), 500);
+    await page.click('.mdizin__ilce:has-text("Sincan") summary');
+    await page.click('.mdizin__ilce[open] .mdizin__ul a >> text=Tatlar');
+    await page.waitForURL(/\/servis-kaydi\//);
+    await page.waitForFunction(() => document.getElementById('servis-formu').elements.mahalle.value === 'Tatlar');
+    assert.equal(await page.$eval('#servis-formu', (f) => f.elements.ilce.value), 'Sincan');
+    // Sorgu düşse bile (gömülü önizleme) saklanan seçimle dolar
+    await page.goto(BASE + '/bolgeler/');
+    await page.click('.mdizin__ilce:has-text("Mamak") summary');
+    await page.evaluate(() => document.querySelector('.mdizin__ilce[open] .mdizin__ul a').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })) );
+    await page.goto(BASE + '/servis-kaydi/');
+    await page.waitForFunction(() => document.getElementById('servis-formu').elements.ilce.value === 'Mamak');
+    ok('mahalle dizini: 500 mahalle; dokununca servis kaydı formu ilçe ve mahalleyle dolar');
     await ctx.close();
   }
 

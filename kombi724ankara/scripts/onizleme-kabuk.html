@@ -12,4 +12,4 @@ a { color: var(--accent); font-weight: 600; }
 p { margin: 0; color: var(--muted); text-align: center; }
 </style>
 <p>Site açılıyor… <a href="ana-sayfa/index.html">Açılmazsa dokunun</a></p>
-<script>location.replace('ana-sayfa/index.html');</script>
+<script>location.replace(location.hash === '#mahalleler' ? 'bolgeler/index.html#mahalleler' : 'ana-sayfa/index.html');</script>
