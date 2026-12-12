@@ -386,7 +386,7 @@ export const formBrands = [...BRAND_NAMES, 'Diğer'];
 for (const s of services) { const g = aiFor('hizmet:' + s.slug); if (g) { s.image = g.name; s.imageAlt = g.title; } }
 // İşletme sahibinin isteği: hizmet sayfalarının üst görseli gerçek servis fotoğrafıdır (hizmet kartları yapay zekâ görselinde kalır)
 const GERCEK_UST = {
-  'kombi-tamirati': ['saha-teknisyen', 'Kombinin elektronik bölümünde onarım yapan Kombi 7/24 Ankara teknisyeni'],
+  'kombi-tamirati': ['saha-ariza', 'Onarım için ön kapağı açılmış kombinin yanma odası ve eşanjörü'],
   'petek-temizligi': ['saha-petek', 'Makineli petek temizliği yapan Kombi 7/24 Ankara teknisyeni'],
   'kombi-ariza-tespiti': ['saha-kontrol', 'Ön kapağı açık kombide ölçüm cihazıyla arıza tespiti'],
   'kombi-revizyonu': ['saha-revizyon', 'Revizyon için açılmış kombinin fan ve yanma grubu'],

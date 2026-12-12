@@ -318,7 +318,7 @@ ${section({
         <li class="mosaic__a">${img('saha-kontrol', 'Ön kapağı açılmış kombide elektronik ve hidrolik bölüm kontrolü', { sizes: '(min-width: 1000px) 300px, 46vw' })}</li>
         <li class="mosaic__b">${img('saha-fan', SAHA['saha-fan'][0], { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
         <li class="mosaic__c">${img('saha-anakart', SAHA['saha-anakart'][0], { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
-        <li class="mosaic__d">${img('saha-teknisyen', 'Kombinin elektronik bölümünde çalışan Kombi 7/24 Ankara teknisyeni', { sizes: '(min-width: 1000px) 520px, 92vw' })}</li>
+        <li class="mosaic__d">${img('saha-petek', 'Evde makineli petek temizliği yapan Kombi 7/24 Ankara teknisyeni', { sizes: '(min-width: 1000px) 520px, 92vw' })}</li>
       </ul>
       <p class="mosaic__note">Kombi 7/24 Ankara’nın gerçek servis fotoğrafları; yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır.</p>
     </figure>
@@ -814,7 +814,7 @@ ${section({ cls: 'section--alt', title: 'Sahadan kareler', headId: 'saha', body:
   <figure>${img('saha-bakim', 'Bakım için açılmış kombinin fan ve brülör bölümü', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Periyodik bakım</figcaption></figure>
   <figure>${img('saha-ariza', 'Yanma odası ve eşanjör', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Yanma odası ve eşanjör</figcaption></figure>
   <figure>${img('saha-revizyon', 'Fan ve yanma grubu', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Fan ve yanma grubu</figcaption></figure>
-  ${['saha-teknisyen', 'saha-fan', 'saha-anakart', 'saha-panel', 'saha-petek'].map((n) => html`<figure>${img(n, SAHA[n][0], { sizes: '(min-width: 900px) 380px, 45vw' })}<figcaption>${SAHA[n][1]}</figcaption></figure>`)}
+  ${['saha-fan', 'saha-anakart', 'saha-panel', 'saha-petek'].map((n) => html`<figure>${img(n, SAHA[n][0], { sizes: '(min-width: 900px) 380px, 45vw' })}<figcaption>${SAHA[n][1]}</figcaption></figure>`)}
 </div>
 <p class="gallery__not">${icon('camera', 'ico ico--sm')}Gerçek servis fotoğraflarımız. Yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır; içerikleri değiştirilmemiştir.</p>` })}
 ${factsBand()}
@@ -973,7 +973,7 @@ export function formPage() {
 export function creditsPage() {
   const crumbs = [HOME, { name: 'Görsel kaynakları', path: '/gorsel-kaynaklari/' }];
   const own = [
-    ['saha-kontrol', 'Kombi kontrolü'], ['saha-bakim', 'Kombi bakımı'], ['saha-ariza', 'Arıza tespiti'], ['saha-revizyon', 'Revizyon çalışması'], ['saha-petek', 'Makineli petek temizliği'], ['saha-teknisyen', 'Elektronik bölümde onarım'], ['saha-fan', 'Fan motoru değişimi'], ['saha-anakart', 'Ana kart onarımı'], ['saha-panel', 'Kontrol paneli ve ekran'], ['saha-esanjor', 'Eşanjör ve brülör kontrolü'], ['saha-acik', 'İç aksam kontrolü'], ['saha-test', 'Çalıştırarak test'], ['saha-baca', 'Baca çıkışı kontrolü'],
+    ['saha-kontrol', 'Kombi kontrolü'], ['saha-bakim', 'Kombi bakımı'], ['saha-ariza', 'Arıza tespiti'], ['saha-revizyon', 'Revizyon çalışması'], ['saha-petek', 'Makineli petek temizliği'], ['saha-fan', 'Fan motoru değişimi'], ['saha-anakart', 'Ana kart onarımı'], ['saha-panel', 'Kontrol paneli ve ekran'], ['saha-esanjor', 'Eşanjör ve brülör kontrolü'], ['saha-acik', 'İç aksam kontrolü'], ['saha-test', 'Çalıştırarak test'], ['saha-baca', 'Baca çıkışı kontrolü'],
   ];
   const body = html`${pageHero({
     crumbs,
