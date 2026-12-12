@@ -1,7 +1,7 @@
 /* Kombi 7/24 Ankara — site betiği (bağımlılık yok)
    - Menü ve alt menü
    - Servis kayıt formu: doğrulama ve WhatsApp mesajı olarak gönderim (veri sunucuya gönderilmez)
-   - Bilgi merkezi, blog ve hata kodu araması
+   - Bilgi merkezi ve blog araması
    - İsteğe bağlı GA4 (yalnızca ölçüm kimliği tanımlıysa ve kullanıcı onay verirse)
 */
 (function () {
@@ -271,33 +271,26 @@
       if (qs.get('kod') && form.elements.kod) form.elements.kod.value = qs.get('kod').slice(0, 12);
       if (notlar.length && form.elements.aciklama && !form.elements.aciklama.value) form.elements.aciklama.value = notlar.join('\n');
       if (qs.get('kod') && !qs.get('hizmet')) setSel('ariza', 'Kombi ekranında hata / arıza kodu var');
-      // Geldiği sayfa: aynı sitedeki önceki sayfa (model, hata kodu, fiyat teklifi vb.)
+      // Geldiği sayfa: aynı sitedeki önceki sayfa (marka, model, fiyat teklifi vb.)
       var ref = document.referrer && new URL(document.referrer);
       if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) form.setAttribute('data-kaynak', ref.pathname);
     } catch (e) { /* eski tarayıcılar */ }
 
-    // Marka → model → hata kodu zinciri (veri ilk ihtiyaçta yüklenir)
+    // Marka → model önerileri (veri ilk ihtiyaçta yüklenir)
     var SM = null, yukleniyor = null;
-    var mListe = $('[data-model-liste]', form), kListe = $('[data-kod-liste]', form), kAcik = $('[data-kod-aciklama]', form);
-    var kAcikIlk = kAcik ? kAcik.textContent : '';
+    var mListe = $('[data-model-liste]', form);
     function veri() {
       if (SM || yukleniyor) return yukleniyor || Promise.resolve(SM);
       yukleniyor = fetch((document.documentElement.getAttribute('data-kok') || '/') + 'servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; return j; }).catch(function () { SM = {}; return SM; });
       return yukleniyor;
     }
     function secenekler(liste, ogeler) { liste.textContent = ''; ogeler.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; if (o[1]) op.label = o[1]; liste.appendChild(op); }); }
-    function markaVerisi() { return (SM && SM[form.elements.marka.value]) || { modeller: [], kodlar: [] }; }
+    function markaVerisi() { return (SM && SM[form.elements.marka.value]) || { modeller: [] }; }
     function zincir() {
-      if (!mListe || !form.elements.kod) return;
-      var mv = markaVerisi(), marka = form.elements.marka.value;
-      secenekler(mListe, mv.modeller.map(function (ad) { return [ad]; }));
-      var kodlar = mv.kodlar;
-      secenekler(kListe, kodlar.map(function (k) { return [k[0], k[1].slice(0, 70)]; }));
-      var kq = trNorm(form.elements.kod.value).replace(/[\s.\-]/g, '');
-      var k = kq && kodlar.filter(function (x) { return trNorm(x[0]).replace(/[\s.\-]/g, '') === kq; })[0];
-      if (kAcik) kAcik.textContent = k ? (marka + ' kombilerde genel anlamı: ' + k[1] + '. ' + 'Kendiniz müdahale etmeyin; ekibimiz gelsin, baksın.') : (marka ? (kodlar.length ? marka + ' için ' + kodlar.length + ' genel kod listelendi.' : 'Bu marka için kod tablomuz yok; ekrandaki kodu yazmanız yeterli.') : kAcikIlk);
+      if (!mListe) return;
+      secenekler(mListe, markaVerisi().modeller.map(function (ad) { return [ad]; }));
     }
-    ['marka', 'model', 'kod'].forEach(function (n) {
+    ['marka', 'model'].forEach(function (n) {
       var el = form.elements[n]; if (!el) return;
       el.addEventListener('focus', veri);
       el.addEventListener(n === 'marka' ? 'change' : 'input', function () { veri().then(zincir); });
@@ -437,7 +430,7 @@
     }
   }
 
-  // ---------------------------------------------------------------- Arama (bilgi merkezi, blog, hata kodları)
+  // ---------------------------------------------------------------- Arama (bilgi merkezi, blog)
   var trNorm = function (t) {
     return String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/i̇/g, 'i')
       .replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9.]+/g, ' ').trim();
@@ -466,8 +459,6 @@
   function searchList(list, q, limit) {
     var nq = trNorm(q); if (nq.length < 2) return [];
     var words = nq.split(' ').filter(Boolean);
-    var compact = nq.replace(/\s/g, '');
-    var codeLike = /^[a-z]{0,2}\.?\d{1,3}$|^\d[a-z]$|^[a-z]{1,2}\d?$/.test(compact);
     var scored = [];
     list.forEach(function (it) {
       var s = 0;
@@ -477,7 +468,6 @@
         else if (it.m.indexOf(w) > -1) s += 1; else { s = 0; break; }
       }
       if (s && it.n === nq) s += 10;
-      if (s && codeLike && it.c.indexOf('Hata kodu') === 0) s += 4;
       if (s) scored.push([s, it]);
     });
     scored.sort(function (a, b) { return b[0] - a[0] || a[1].t.length - b[1].t.length; });
@@ -493,20 +483,6 @@
     var link = $('[data-search-index]', form);
     if (!input) return;
 
-    // Hata kodu tablosu: sayfadaki satırları süz
-    if (scope === 'tablo') {
-      form.addEventListener('submit', function (e) { e.preventDefault(); });
-      input.addEventListener('input', function () {
-        var q = trNorm(input.value).replace(/\s/g, ''); var shown = 0;
-        $$('[data-codes] tbody tr').forEach(function (tr) {
-          var t = trNorm(tr.textContent).replace(/\s/g, ''); var code = trNorm($('th', tr).textContent).replace(/\s/g, '');
-          var ok = !q || code.indexOf(q) === 0 || code.replace(/\./g, '') === q.replace(/\./g, '') || (q.length > 2 && t.indexOf(q) > -1);
-          tr.hidden = !ok; if (ok) shown++;
-        });
-        var empty = $('[data-codes-empty]'); if (empty) empty.hidden = shown > 0;
-      });
-      return;
-    }
     // Sözlük: terimleri süz
     if (scope === 'sozluk') {
       form.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -542,7 +518,7 @@
       var q = input.value.trim();
       if (q.length < 2) { close(); return; }
       loadIndex(link).then(function (list) {
-        current = searchList(scope === 'blog' ? list.filter(function (it) { return it.c === 'Blog'; }) : scope === 'kod' ? list.filter(function (it) { return it.c.indexOf('Hata kod') === 0 || it.c === 'Marka'; }) : list, q, 8);
+        current = searchList(scope === 'blog' ? list.filter(function (it) { return it.c === 'Blog'; }) : list, q, 8);
         box.innerHTML = current.length ? current.map(itemHtml).join('') : '<p class="search__empty">Sonuç bulunamadı. Enter ile tüm sonuçları görebilirsiniz.</p>';
         $$('a', box).forEach(function (a, i) { a.setAttribute('role', 'option'); a.id = box.id + '-' + i; });
         box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true');
@@ -809,73 +785,6 @@
     });
   })();
 
-  // ---------------------------------------------------------------- Hata kodu bulucu: marka → kod → genel anlam ve servis seçenekleri
-  (function () {
-    var kutu = $('[data-kodbul]');
-    if (!kutu || !window.fetch) return;
-    var form = $('[data-kodbul-form]', kutu), sonuc = $('[data-kodbul-sonuc]', kutu);
-    var f = form.elements, SM = {}, yuklendi = null;
-    var KOK = root.getAttribute('data-kok') || '/';
-    var yolu = function (p) { return KOK === '/' ? p : KOK + p.replace(/^\//, '').replace(/\/$/, '/index.html').replace(/\/index\.html(\?|#|$)/, '/index.html$1'); };
-    var sade = function (t) { return trNorm(t).replace(/[\s.\-]/g, ''); };
-    function veri() {
-      yuklendi = yuklendi || fetch(KOK + 'servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; }).catch(function () { SM = {}; });
-      return yuklendi;
-    }
-    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-    function marka() { return SM[f.marka.value] || null; }
-    function kodlariDoldur() {
-      var m = marka(), dl = $('#kodbul-kodlar');
-      dl.textContent = '';
-      f.kod.disabled = !(m && m.kodlar.length);
-      f.kod.value = '';
-      if (m) m.kodlar.forEach(function (k) { var o = document.createElement('option'); o.value = k[0]; o.label = k[1].slice(0, 70); dl.appendChild(o); });
-      goster();
-    }
-    function dugme(href, cls, metin, ikon) {
-      var a = el('a', 'btn ' + cls); a.href = href;
-      if (ikon) { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ico'); s.setAttribute('aria-hidden', 'true'); var u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + ikon); s.appendChild(u); a.appendChild(s); }
-      a.appendChild(el('span', '', metin)); return a;
-    }
-    function goster() {
-      var m = marka(), q = sade(f.kod.value);
-      sonuc.textContent = '';
-      if (!m || !q) { sonuc.hidden = true; return; }
-      var k = m.kodlar.filter(function (x) { return sade(x[0]) === q; })[0];
-      var mAd = f.marka.value, kod = k ? k[0] : f.kod.value.trim().toUpperCase().slice(0, 12);
-      sonuc.hidden = false;
-      sonuc.appendChild(el('p', 'kodbul__etiket', k ? 'Genel kod tablosunda var' : 'Kod tabloda yok'));
-      sonuc.appendChild(el('h3', '', mAd + ' kombide ' + kod + ' hata kodu'));
-      if (k) {
-        sonuc.appendChild(el('p', 'kodbul__anlam', 'Genel anlamı: “' + k[1] + '”.'));
-        sonuc.appendChild(el('p', 'kodbul__ne', 'Kombiye kendiniz müdahale etmeyin. Servis kaydı açın ya da bize WhatsApp’tan ulaşın; ekibimiz gelsin, kombinize baksın.'));
-        sonuc.appendChild(el('p', 'kodbul__not', 'Bilgi: Kombi çalışmıyorken ve içindeki su soğukken basınç göstergesi 1,5 bar civarında olmalıdır.'));
-        if (/gaz|alev|ateşleme|yanma|duman|baca/i.test(k[1])) sonuc.appendChild(el('p', 'kodbul__uyari', 'Gaz kokusu alıyorsanız kombiyi çalıştırmayın, elektrik düğmelerine dokunmayın; ortamdan çıkıp güvenli bir yerden 187 Doğal Gaz Acil hattını arayın.'));
-      } else {
-        sonuc.appendChild(el('p', '', 'Yazdığınız kod ' + mAd + ' genel kod tablomuzda bulunmuyor. Kombiye kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.'));
-      }
-      var not = mAd + ' kombimde ' + kod + ' hata kodu var.';
-      var bar = el('div', 'kodbul__dugmeler');
-      bar.appendChild(dugme(yolu('/servis-kaydi/') + '?marka=' + encodeURIComponent(mAd) + '&kod=' + encodeURIComponent(kod) + '#servis-formu', 'btn--ember', 'Servis kaydı oluştur', 'form'));
-      bar.appendChild(dugme('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, Kombi 7/24 Ankara. ' + not + (k ? ' (Genel anlamı: ' + k[1] + ')' : '') + ' Bilgi almak istiyorum.'), 'btn--wa', 'WhatsApp’tan yaz', 'whatsapp'));
-      var ara = dugme('https://wa.me/' + WA, 'btn--navy btn--ara', 'WhatsApp’tan ara', 'whatsapp');
-      ara.target = '_blank'; ara.rel = 'noopener'; ara.title = 'WhatsApp’ta sohbet açılır; sesli arama için sohbetteki telefon simgesine dokunun.';
-      bar.appendChild(ara);
-      sonuc.appendChild(bar);
-      if (k && k[2] || m.yol) {
-        var tum = el('a', 'link-strong', k && k[2] ? mAd + ' ' + k[0] + ' kodunun ayrıntıları' : mAd + ' hata kodlarının tamamı'); tum.href = yolu(k && k[2] ? k[2] : m.yol);
-        var p = el('p', 'kodbul__tum'); p.appendChild(tum); sonuc.appendChild(p);
-      }
-      if (window.gtag) try { window.gtag('event', 'kod_bulucu', { marka: mAd, kod: kod, bulundu: !!k }); } catch (e) { /* yok */ }
-    }
-    kutu.hidden = false;
-    form.addEventListener('submit', function (e) { e.preventDefault(); });
-    f.marka.addEventListener('focus', veri);
-    f.marka.addEventListener('change', function () { veri().then(kodlariDoldur); });
-    f.kod.addEventListener('input', goster);
-    f.kod.addEventListener('change', goster);
-  })();
-
   // Arıza bulucu: belirti grubu seçilince yalnızca o grubun seçenekleri görünür.
   (function () {
     var kutu = document.querySelector('[data-tani]');
@@ -1082,85 +991,6 @@
     if (!vids.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.35 });
     vids.forEach((v) => io.observe(v));
-  })();
-
-  // Model arıza kodu tablosu: arıza türüne göre süz; hata kodları çubuğunda etkin markayı görünür kıl
-  $$('[data-tur-filtre]').forEach(function (grp) {
-    grp.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-tur]'); if (!b) return;
-      var t = b.getAttribute('data-tur');
-      $$('button', grp).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      $$('[data-codes] tbody tr[data-tur]').forEach(function (tr) { tr.classList.toggle('tur-gizli', !!t && tr.getAttribute('data-tur') !== t); });
-    });
-  });
-  (function () {
-    var akt = $('.kodcubuk__l .is-aktif'); var l = $('.kodcubuk__l');
-    if (akt && l) l.scrollLeft = Math.max(0, akt.offsetLeft - l.clientWidth / 2 + akt.offsetWidth / 2);
-  })();
-
-  // Ana sayfa kod bulucu: kombi ekranında doğrulanmış örnek kodlar sırayla gösterilir (ekran.mjs ile aynı segment tablosu)
-  (function () {
-    var lcd = document.querySelector('[data-ekran]');
-    if (!lcd) return;
-    var SEG = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg',
-      A: 'abcefg', B: 'cdefg', C: 'adef', D: 'bcdeg', E: 'adefg', F: 'aefg', H: 'bcefg', L: 'def', P: 'abefg', U: 'bcdef', Y: 'bcdfg', '-': 'g' };
-    var kodSvg = lcd.querySelector('.lcd__kod');
-    var hucreler = kodSvg ? kodSvg.querySelectorAll('g[data-h]') : [];
-    var ogeler = [].slice.call(lcd.querySelectorAll('.lcd__liste a'));
-    var marka = lcd.querySelector('.lcd__marka'), anlam = lcd.querySelector('.lcd__anlam'), git = lcd.querySelector('.lcd__git');
-    if (ogeler.length < 2 || !hucreler.length || !marka || !anlam || !git) return;
-    var mm = window.matchMedia;
-    var azHareket = mm && mm('(prefers-reduced-motion: reduce)').matches;
-    var sira = 0, gorunur = false, ustunde = false, zaman = null;
-    function ciz(kod) {
-      var hs = [];
-      String(kod).toUpperCase().split('').forEach(function (ch) {
-        if (ch === '.') { if (hs.length) hs[hs.length - 1].dp = true; return; }
-        hs.push({ ch: ch, dp: false });
-      });
-      var bos = hucreler.length - hs.length;
-      [].forEach.call(hucreler, function (g, i) {
-        var h = hs[i - bos] || { ch: '', dp: false };
-        var yanan = SEG[h.ch] || '';
-        [].forEach.call(g.querySelectorAll('.seg'), function (p) {
-          var s = p.getAttribute('data-s');
-          p.classList.toggle('on', s === 'dp' ? h.dp : yanan.indexOf(s) > -1);
-        });
-      });
-      kodSvg.setAttribute('aria-label', kod);
-    }
-    function goster(i) {
-      var a = ogeler[i];
-      lcd.classList.remove('is-yanip');
-      lcd.classList.add('is-degis');
-      setTimeout(function () {
-        ciz(a.getAttribute('data-kod'));
-        marka.textContent = '';
-        marka.appendChild(document.createTextNode(a.getAttribute('data-marka') + ' kombilerde '));
-        var st = document.createElement('strong'); st.textContent = a.getAttribute('data-kod'); marka.appendChild(st);
-        anlam.textContent = a.getAttribute('data-anlam');
-        git.setAttribute('href', a.getAttribute('href'));
-        lcd.classList.remove('is-degis');
-        void lcd.offsetWidth;
-        lcd.classList.add('is-yanip');
-      }, azHareket ? 0 : 260);
-    }
-    function ileri() { sira = (sira + 1) % ogeler.length; goster(sira); }
-    function ayarla() {
-      var calis = gorunur && !ustunde && !document.hidden && !azHareket;
-      if (calis && !zaman) zaman = setInterval(ileri, 4200);
-      if (!calis && zaman) { clearInterval(zaman); zaman = null; }
-    }
-    lcd.addEventListener('mouseenter', function () { ustunde = true; ayarla(); });
-    lcd.addEventListener('mouseleave', function () { ustunde = false; ayarla(); });
-    lcd.addEventListener('focusin', function () { ustunde = true; ayarla(); });
-    lcd.addEventListener('focusout', function () { ustunde = false; ayarla(); });
-    var govde = lcd.querySelector('.lcd__govde');
-    if (govde) govde.addEventListener('click', ileri);
-    document.addEventListener('visibilitychange', ayarla);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { gorunur = es[0].isIntersecting; ayarla(); }, { threshold: 0.35 }).observe(lcd);
-    } else { gorunur = true; ayarla(); }
   })();
 
   setupConsent();

@@ -13,7 +13,6 @@ import { icon, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
-import { kombiEkrani } from './ekran.mjs';
 import { brandLogo, brandLogoMarquee, brandLogoRow, factsBand } from './markalar.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
@@ -113,7 +112,7 @@ const ROUTES = [
   ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-ekip-yanma'],
   ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-ekip-bakim'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve petek temizliği.', 'ai-ekip-tesisat'],
-  ['#hata-kodu-ara', 'code', 'Ekranda hata kodu var', 'Kodu yazın, anlamını ve yapılacakları görün.', 'ai-ekip-olcum'],
+  ['/markalar/', 'tag', 'Markamı ve modelimi seçeyim', 'Markanıza dokunun, modelinizi seçin; servis kaydı hazır açılsın.', 'ai-ekip-olcum'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor / basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-ekip-basinc'],
   ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi almak istiyorum', 'Hizmeti ve markanızı seçin, WhatsApp’tan teklif alın.', 'ai-ekip-revizyon'],
 ];
@@ -136,7 +135,6 @@ const PRICE_FACTORS = [
   ['Parça ihtiyacı', 'Değişmesi gereken parça varsa gerekçesi ve ücreti önceden söylenir; onayınız alınır.'],
 ];
 const PRICE_MSG = 'Merhaba, Kombi 7/24 Ankara. Kombim için fiyat teklifi almak istiyorum.\nİhtiyacım olan hizmet: \nKombi markam / modelim: \nİlçem: ';
-const codeBrandLinks = BRANDS.map((b) => [`/kombi-hata-kodlari/${b.slug}/`, b.name]);
 
 // Ana sayfa: "Mahallenizi arayın" kutusu (brif: mahalle bulununca servis formu o ilçe ve mahalleyle dolar).
 // Veri sayfaya JSON olarak gömülür; bağlantı tabanları gizli <a> öğelerinden okunur (önizlemede göreli yollara çevrilir).
@@ -361,19 +359,6 @@ ${section({
   </div>
 </section>
 
-<section class="section codefind" id="hata-kodu-ara" aria-labelledby="kod-baslik">
-  <div class="wrap codefind__inner">
-    <div class="codefind__head">
-      <p class="eyebrow eyebrow--light">Kombi hata kodları</p>
-      <h2 id="kod-baslik">Ekrandaki kodu yazın</h2>
-      <p>12 marka için üretici belgelerinden doğrulanmış kod anlamları ve olası nedenler. Hangi kodu görürseniz görün servis kaydı açın; ekibimiz gelsin, kombinize baksın.</p>
-    </div>
-    ${kbSearchBox({ id: 'ana-kod-ara', scope: 'kod', placeholder: 'Kodu yazın (ör. F28, E01)' })}
-    ${kombiEkrani()}
-    <ul class="codefind__brands">${codeBrandLinks.map(([href, name]) => html`<li><a href="${href}">${name}</a></li>`)}<li><a href="/sofben-hata-kodlari/">Şofben kodları</a></li><li><a class="codefind__all" href="/kombi-hata-kodlari/">Tüm hata kodları${icon('chev-r', 'ico ico--sm')}</a></li></ul>
-  </div>
-</section>
-
 ${section({
   id: 'bolgeler',
   cls: 'section--alt',
@@ -387,7 +372,7 @@ ${section({
     <div class="kbshow__text">
       <p class="eyebrow">Kombi Teknik Bilgi Merkezi</p>
       <h2 id="bilgi-baslik">Kombinizi tanıyın, sorunu doğru anlatın</h2>
-      <p class="section__intro">Kombinin nasıl çalıştığını, 30 parçanın görevini, 30 arızanın olası nedenlerini ve markalara göre hata kodlarını sade Türkçe ile anlattık. Her sayfada güvenle yapabileceğiniz kontroller ve kaynaklar yer alır.</p>
+      <p class="section__intro">Kombinin nasıl çalıştığını, 30 parçanın görevini, ve 30 arızanın olası nedenlerini sade Türkçe ile anlattık. Her sayfada güvenle yapabileceğiniz kontroller ve kaynaklar yer alır.</p>
       ${kbSearchBox({ id: 'ana-ara' })}
       <ul class="kbshow__cats">${kb.categories.map((c) => html`<li><a href="${c.path}">${icon(c.icon)}<span>${esc(c.name)}</span><em>${c.count}</em></a></li>`)}</ul>
     </div>

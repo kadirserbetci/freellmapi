@@ -7,7 +7,7 @@ updated: 2026-12-03
 category: kombi-arizalari
 services: kombi-ariza-tespiti, kombi-tamirati
 kb: kombi-bakimi/servis-gelmeden-once-yapilacaklar
-related: kombi-fotografi-ve-videosu-nasil-cekilir, kombi-servisi-cagirmadan-once-kontrol-listesi, kombi-hata-kodu-dogru-nasil-okunur
+related: kombi-fotografi-ve-videosu-nasil-cekilir, kombi-servisi-cagirmadan-once-kontrol-listesi
 sources: Üretici kullanım kılavuzlarındaki arıza bildirimi önerileri ve saha deneyimi
 ---
 
@@ -25,7 +25,7 @@ Kombinin yaşını yaklaşık olarak bilmek de yararlıdır. Garanti süresinin 
 - Kod yanıp sönüyor mu, sabit mi?
 - Ekranda kod yoksa hangi simgeler yanıyor: alev, musluk, petek, anahtar, uyarı üçgeni?
 
-Kodun anlamına önceden bakmak isterseniz [hata kodu kütüphanemizi](/kombi-hata-kodlari/) kullanabilirsiniz. Ancak kodun tek başına arızanın kesin yerini göstermediğini unutmayın.
+Kodun tek başına arızanın kesin yerini göstermediğini unutmayın; kesin neden cihaz yerinde incelenerek bulunur.
 
 ## 3. Belirti ne, ne zaman başladı?
 

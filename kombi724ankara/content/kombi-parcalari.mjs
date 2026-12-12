@@ -1,6 +1,6 @@
 // Kombi parçaları — her parça ayrı sayfa (/kombi-teknik-bilgi-merkezi/kombi-parcalari/<slug>/).
 // Alanlar: görev, kombideki yer, çalışma prensibi, bağlantılı parçalar, belirtiler, nedenler, sonuçlar,
-// servis kontrol noktaları, kullanıcı notu, ilgili arızalar, SSS. Hata kodları hata-kodlari.mjs'ten otomatik eşlenir.
+// servis kontrol noktaları, kullanıcı notu, ilgili arızalar, SSS.
 // Değerler genel bilgidir; cihaza özel değerlerde kullanma/montaj kılavuzu esastır.
 
 export const parts = [
@@ -92,7 +92,7 @@ export const parts = [
   {
     slug: 'sirkulasyon-pompasi',
     name: 'Sirkülasyon pompası',
-    desc: 'Kombi sirkülasyon pompası ne işe yarar? Kalorifer suyunu peteklere dolaştıran pompanın çalışma prensibi, pompa sesi, sıkışma, arıza belirtileri ve ilgili hata kodları.',
+    desc: 'Kombi sirkülasyon pompası ne işe yarar? Kalorifer suyunu peteklere dolaştıran pompanın çalışma prensibi, pompa sesi, sıkışma ve arıza belirtileri.',
     image: 'sirkulasyon-pompasi',
     imageAlt: 'Kalorifer sistemlerinde kullanılan ıslak rotorlu bir sirkülasyon pompası',
     imageCaption: 'Islak rotorlu sirkülasyon pompası (temsilî)',
@@ -256,7 +256,7 @@ export const parts = [
   {
     slug: 'fan-motoru',
     name: 'Fan motoru',
-    desc: 'Kombi fan motoru ne işe yarar? Yanma havasını sağlayan ve atık gazı bacadan atan fanın çalışma prensibi, fan sesi, fan arızası hata kodları ve belirtileri.',
+    desc: 'Kombi fan motoru ne işe yarar? Yanma havasını sağlayan ve atık gazı bacadan atan fanın çalışma prensibi, fan sesi ve fan arızası belirtileri.',
     task: 'Hermetik (kapalı yanma odalı) ve yoğuşmalı kombilerde fan, yanma için gereken havayı dışarıdan çeker ve yanma sonucu oluşan atık gazı bacadan dışarı atar. Fan çalışmadan kombi güvenlik gereği ateşleme yapmaz.',
     location: 'Yanma odasının üst kısmında, baca bağlantısının hemen altında bulunur. Konvansiyonel hermetik kombilerde atık gazı emen konumda, yoğuşmalı kombilerde ise gaz-hava karışımını brülöre basan konumda yer alır.',
     principle: 'Fan, elektrik motoruyla döndürülen bir pervaneden oluşur. Konvansiyonel hermetik kombilerde fan genellikle sabit devirlidir ve çalıştığını bir hava prosestatı doğrular. Yoğuşmalı kombilerde fan değişken devirlidir; devri bir Hall sensörü ile karta bildirilir ve kart, istenen ısı gücüne göre fan devrini (dolayısıyla gaz miktarını) ayarlar.',
@@ -332,7 +332,7 @@ export const parts = [
   {
     slug: 'ntc-sensoru',
     name: 'NTC sensörü',
-    desc: 'Kombi NTC sensörü ne işe yarar? Sıcaklığı dirençle ölçen NTC sensörünün çalışma prensibi, gidiş ve sıcak su NTC’si, arıza belirtileri ve ilgili hata kodları.',
+    desc: 'Kombi NTC sensörü ne işe yarar? Sıcaklığı dirençle ölçen NTC sensörünün çalışma prensibi, gidiş ve sıcak su NTC’si ve arıza belirtileri.',
     task: 'NTC sensörü, kombinin su sıcaklığını ölçtüğü elektronik termometredir. Kart, NTC’den aldığı bilgiye göre brülörü yakar, gücünü ayarlar veya söndürür. Kombilerde genellikle kalorifer gidiş suyu ve sıcak kullanım suyu için ayrı NTC’ler bulunur; bazı modellerde dönüş suyu NTC’si de vardır.',
     location: 'Gidiş NTC’si ana eşanjörün çıkış borusuna, sıcak su NTC’si plakalı eşanjör çıkışındaki sıcak su hattına takılır. Boruya kelepçe ile tutturulan veya boru içine daldırılan tipleri vardır.',
     principle: 'NTC (Negative Temperature Coefficient), sıcaklık arttıkça direnci azalan bir yarı iletkendir. Örneğin yaygın bir 10 kΩ NTC’nin direnci 25 °C’de yaklaşık 10 kΩ iken sıcaklık arttıkça belirgin biçimde düşer. Kart bu direnci ölçerek sıcaklığı hesaplar.\n\nSensörün kopması (çok yüksek direnç) veya kısa devre olması (çok düşük direnç) kart tarafından anlamsız bir değer olarak algılanır ve kombi güvenlik amacıyla arıza koduna geçer. Sensörün boruya temasının zayıflaması ise kodsuz ama hatalı ölçüme yol açar.',
@@ -584,7 +584,7 @@ export const parts = [
   {
     slug: 'iyonizasyon-elektrodu',
     name: 'İyonizasyon elektrodu',
-    desc: 'Kombi iyonizasyon elektrodu ne işe yarar? Alevin varlığını iyonizasyon akımıyla algılayan elektrot, alev algılamama, ateşleyip sönme ve ilgili hata kodları.',
+    desc: 'Kombi iyonizasyon elektrodu ne işe yarar? Alevin varlığını iyonizasyon akımıyla algılayan elektrot, alev algılamama ve ateşleyip sönme.',
     task: 'İyonizasyon elektrodu, brülörde alevin gerçekten yanıp yanmadığını algılar. Alev algılanmazsa kart birkaç saniye içinde gaz valfini kapatır; bu, yanmamış gazın birikmesini önleyen temel güvenlik önlemidir.',
     location: 'Yanma odasında, alevin içine uzanacak biçimde brülörün üzerinde konumlanır. Ateşleme elektrodunun karşı tarafında veya yanında bulunur.',
     principle: 'Alev, iyonlaşmış gaz içerdiği için az da olsa elektriği iletir. Kart, elektrot ile brülör (toprak) arasına alternatif gerilim uygular; alev varsa mikroamper düzeyinde bir doğru akım (iyonizasyon akımı) oluşur. Kart bu akımı ölçerek alevin varlığını doğrular.\n\nAkımın oluşabilmesi için elektrodun alevin içinde doğru konumda olması, yüzeyinin temiz olması ve kombinin topraklamasının sağlıklı olması gerekir.',
@@ -780,7 +780,7 @@ export const parts = [
   {
     slug: 'su-basinc-sensoru',
     name: 'Su basınç sensörü',
-    desc: 'Kombi su basınç sensörü ne işe yarar? Tesisat basıncını elektronik olarak ölçen sensör veya presostat, düşük basınç hatası ve ilgili hata kodları.',
+    desc: 'Kombi su basınç sensörü ne işe yarar? Tesisat basıncını elektronik olarak ölçen sensör veya presostat ve düşük basınç hatası.',
     task: 'Su basınç sensörü (veya su presostatı), tesisattaki basıncı karta bildirir. Basınç güvenli sınırın altına düştüğünde kart brülörü ve pompayı durdurarak kombiyi susuz çalışmaya karşı korur.',
     location: 'Kombinin alt kısmındaki hidrolik grupta, genellikle pompanın çıkışına yakın bir noktada bulunur. Kablolu küçük bir gövdedir.',
     principle: 'İki temel tip vardır. **Su presostatı**, basınç belirli bir değerin altına düştüğünde kontağını açan basit bir anahtardır. **Basınç sensörü (transdüser)** ise basıncı sürekli ölçerek analog bir sinyal üretir; kart bu sinyalle basıncı ekranda gösterir ve düşük/yüksek basınç uyarısı verir.\n\nKart, ölçülen basınç eşik değerin (modele göre genellikle 0,5–0,8 bar civarı) altındaysa çalışmaya izin vermez.',

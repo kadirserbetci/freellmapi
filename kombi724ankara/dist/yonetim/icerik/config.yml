@@ -35,7 +35,6 @@ collections:
           - { label: 'Kombi Bakımı', value: kombi-bakimi }
           - { label: 'Kombi Kullanımı', value: kombi-kullanimi }
           - { label: 'Kombi Parçaları', value: kombi-parcalari }
-          - { label: 'Kombi Hata Kodları', value: kombi-hata-kodlari }
           - { label: 'Kombi Markaları', value: kombi-markalari }
           - { label: 'Petek Temizliği', value: petek-temizligi }
           - { label: 'Kalorifer Tesisatı', value: kalorifer-tesisati }

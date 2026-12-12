@@ -1,7 +1,6 @@
 // Kombi arıza rehberi — her arıza ayrı sayfa (/kombi-teknik-bilgi-merkezi/kombi-arizalari/<slug>/).
 // Alanlar: what (açıklama), symptoms, causes [[başlık, açıklama]], parts (parça slug), brands (marka/model farkları),
 // safe (güvenli kullanıcı kontrolleri), needsService (servis gerektiren durumlar), service (hizmet slug), blog, related, faq.
-// Marka notlarında yalnızca hata-kodlari.mjs'te kaynağıyla doğrulanmış kodlara atıf yapılır.
 
 const SAFE_BASE = [
   'Kombinin elektriğinin geldiğini ve ekranın açık olduğunu kontrol edin.',
@@ -348,11 +347,10 @@ export const faults = [
       ['Elektronik grubu', 'Kart, bellek, iletişim (termostat/kumanda hattı) hataları.'],
     ],
     parts: ['elektronik-ana-kart', 'su-basinc-sensoru', 'ntc-sensoru', 'atesleme-elektrodu', 'fan-motoru'],
-    brands: 'Kod sistemleri markadan markaya, hatta aynı markanın modelleri arasında değişir. Bu nedenle kodları yalnızca üretici belgesine dayalı tablolardan yorumlayın: [marka bazında doğrulanmış hata kodu tablolarımız](/kombi-hata-kodlari/) her kodun kaynağını ve kapsadığı modelleri belirtir.',
-    safe: ['Kodu ekranda göründüğü gibi (nokta, harf, rakam) not edin.', ...SAFE_BASE.slice(1), 'Bir kez reset deneyin.', 'Kombinizin marka ve modeline göre kodu tablomuzda arayın.'],
+    brands: 'Kod sistemleri markadan markaya, hatta aynı markanın modelleri arasında değişir. Bu nedenle kodun anlamı için kombinizin kullanma kılavuzuna bakın; emin olamıyorsanız kodu servis kaydına yazmanız yeterli.',
+    safe: ['Kodu ekranda göründüğü gibi (nokta, harf, rakam) not edin.', ...SAFE_BASE.slice(1), 'Bir kez reset deneyin.', 'Kodu servis kaydına marka ve modelinizle birlikte yazın.'],
     needsService: ['Kod reset sonrası tekrar ediyorsa', 'Kod bir güvenlik kilitlenmesiyse (ateşleme, aşırı ısınma, sahte alev)', 'Kodun anlamını kılavuzda bulamıyorsanız'],
     related: ['kombi-arizalari/kombi-ekranda-hata-gosteriyor', 'kombi-arizalari/kombi-reset-istiyor', 'kombi-kullanimi/kombi-ekranindaki-semboller'],
-    blog: ['kombi-hata-kodu-dogru-nasil-okunur', 'internetteki-hata-kodu-listeleri-neden-yaniltir'],
     faq: [
       ['Aynı kod farklı markalarda aynı anlama mı gelir?', 'Hayır. Örneğin “F.28” Vaillant ve DemirDöküm belgelerinde ateşleme hatasıdır; başka bir markada aynı yazım farklı anlam taşıyabilir.'],
       ['Hata kodu kaybolduysa sorun çözülmüş müdür?', 'Bazı kodlar koşul düzelince kendiliğinden kaybolur (ör. düşük basınç). Kod tekrar ediyorsa nedenin araştırılması gerekir.'],

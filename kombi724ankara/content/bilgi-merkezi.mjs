@@ -11,7 +11,6 @@ import { energy } from './enerji-verimliligi.mjs';
 import { brandGuides } from './marka-rehberleri.mjs';
 import { glossary } from './teknik-sozluk.mjs';
 import { qa, qaGroups } from './soru-cevap.mjs';
-import { brands as codeBrands } from './hata-kodlari.mjs';
 import { diagramParts, diagramGroups } from '../src/templates/diagram.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -24,7 +23,6 @@ const creditHtml = (name) => {
 };
 
 export const KB_ROOT = '/kombi-teknik-bilgi-merkezi/';
-export const CODES_ROOT = '/kombi-hata-kodlari/';
 export const CONTENT_UPDATED = '2026-12-01';
 
 const cats = [
@@ -34,17 +32,15 @@ const cats = [
     description: 'Kombi nasıl çalışır? Yanma sistemi, ısı eşanjörü, pompa, üç yollu vana, sensörler, güvenlik sistemleri ve yoğuşmalı kombinin çalışma prensibi.',
     diagram: 'kat-calisma', diagramSpec: { mode: 'isitma' } },
   { slug: 'kombi-parcalari', name: 'Kombi parçaları', h1: 'Kombi parçaları ve görevleri', icon: 'wrench', items: parts,
-    short: '30 parçanın görevi, kombideki yeri, arıza belirtileri ve ilgili hata kodları.',
+    short: '30 parçanın görevi, kombideki yeri ve arıza belirtileri.',
     lead: 'Kombinin içindeki her parçanın ne işe yaradığını, nerede durduğunu, arızalandığında nasıl belirti verdiğini ve serviste nelerin kontrol edildiğini parça parça anlattık.',
-    description: 'Kombi parçaları ne işe yarar? Eşanjör, pompa, genleşme tankı, üç yollu vana, gaz valfi, fan, sensörler ve anakart: görevleri, arıza belirtileri, hata kodları.',
+    description: 'Kombi parçaları ne işe yarar? Eşanjör, pompa, genleşme tankı, üç yollu vana, gaz valfi, fan, sensörler ve anakart: görevleri ve arıza belirtileri.',
     diagram: 'genel-numarali' },
   { slug: 'kombi-arizalari', name: 'Kombi arızaları', h1: 'Kombi arıza rehberi', icon: 'alert', items: faults,
     short: 'Belirtiden nedene: sıcak su yok, petek ısınmıyor, basınç düşüyor ve 27 arıza daha.',
     lead: 'Kombinizde gördüğünüz belirtiden yola çıkarak olası nedenleri, ilişkili parçaları, güvenle yapabileceğiniz kontrolleri ve servis gerektiren durumları bulun.',
     description: 'Kombi arızaları ve nedenleri: sıcak su vermiyor, petekleri ısıtmıyor, basınç düşürüyor, ateşleme yapmıyor, reset istiyor. Belirtiler, nedenler ve güvenli kontroller.',
     image: 'kombi-teknisyen-kontrol' },
-  { slug: 'kombi-hata-kodlari', name: 'Kombi hata kodları', icon: 'code', external: CODES_ROOT,
-    short: 'Markalara göre, üretici belgesinden doğrulanmış hata kodları ve anlamları.' },
   { slug: 'kombi-bakimi', name: 'Kombi bakımı', h1: 'Kombi bakımı rehberi', icon: 'check', items: maintenance,
     short: 'Bakımda neler yapılır, ne sıklıkla gerekir, sezon öncesi kontrol listesi.',
     lead: 'Periyodik bakımın kapsamını, sıklığını ve bakımı yapılmamış bir kombide zamanla ortaya çıkan sorunları anlatıyoruz.',
@@ -66,9 +62,9 @@ const cats = [
     description: 'Kombi doğal gaz tüketimi nasıl azaltılır? Kazan suyu sıcaklığı, oda termostatı, termostatik vana, yoğuşmalı kombi verimi ve ısı kayıpları.',
     image: 'isinma-maliyeti' },
   { slug: 'kombi-markalari', name: 'Kombi markaları', h1: 'Kombi marka rehberleri', icon: 'tag', items: brandGuides,
-    short: '15 markanın kombi grupları, kullanım ve bakım notları, hata kodu kaynakları.',
-    lead: 'Ankara’da sık karşılaştığımız kombi markaları hakkında genel bilgiler, ürün grupları, bakım notları ve hata kodu kaynakları. Bu sayfalar marka temsilciliği veya yetkili servislik iddiası taşımaz.',
-    description: 'Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann ve diğer kombi markaları: ürün grupları, bakım notları ve hata kodu kaynakları.' },
+    short: '15 markanın kombi grupları, kullanım ve bakım notları.',
+    lead: 'Ankara’da sık karşılaştığımız kombi markaları hakkında genel bilgiler, ürün grupları ve bakım notları. Bu sayfalar marka temsilciliği veya yetkili servislik iddiası taşımaz.',
+    description: 'Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann ve diğer kombi markaları: ürün grupları ve bakım notları.' },
   { slug: 'kombi-soru-cevap', name: 'Soru-cevap', h1: 'Kombi soru-cevap', icon: 'info', items: qa, qaGroups,
     short: 'Tek soruya tek sayfa: güvenlik, sıcak su, petekler, ayarlar, kurulum ve servis.',
     lead: 'Kullanıcıların bize en sık sorduğu, kısa ama net cevap isteyen soruları tek tek yanıtladık. Her sayfa önce kısa cevabı verir, ardından nedenini ve neye dikkat etmeniz gerektiğini anlatır.',
@@ -80,28 +76,12 @@ const cats = [
 ];
 
 const short = (t) => t.replace(/^Kombi neden /, '').replace(/\?$/, '');
-// Her hata kodunun kendi sayfası: /kombi-hata-kodlari/<marka>/<model-ailesi->kod/
-const asciiTr = (s) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c');
-export const normCode = (code) => asciiTr(code).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const groupShort = (t) => (t ? asciiTr(t).split(/[^a-z0-9]+/).filter((w) => w && !/^\d/.test(w)).slice(0, 2).join('-') : '');
-export const codeSlug = (code, group) => (group ? groupShort(group) + '-' : '') + normCode(code);
-export const codePath = (brandSlug, code, group) => `${CODES_ROOT}${brandSlug}/${codeSlug(code, group)}/`;
-// Tüm doğrulanmış kodlar, sayfa yollarıyla birlikte (marka başına tek genel tablo)
-export const allCodes = codeBrands.filter((x) => x.verified).flatMap((b) => {
-  const g = { title: '', codes: b.codes };
-  return b.codes.map((c, i) => ({ b, g, c, i, path: codePath(b.slug, c.code, ''), scope: '' }));
-});
-// Eski model gruplu kod adresleri → yeni genel kod adresi (301)
-export const eskiKodYonlendirmeleri = [...new Map(codeBrands.flatMap((b) => (b.eskiGruplar || []).flatMap((g) => g.codes.map((c) => [codePath(b.slug, c.code, g.title), codePath(b.slug, c.code, '')])))).entries()].filter(([a, b]) => a !== b);
-
-export const codeAnchor = (code, group) => (group ? group.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').slice(0, 14) + '-' : '') + code.toLocaleLowerCase('tr').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
 const all = [];
 const t2p = new Map(); // terim → kendi sayfası
 const byCat = {};
 const articleByKey = {};
 for (const c of cats) {
-  c.path = c.external || `${KB_ROOT}${c.slug}/`;
+  c.path = `${KB_ROOT}${c.slug}/`;
   byCat[c.slug] = c;
   if (c.glossary) {
     c.terms = glossary;
@@ -127,7 +107,6 @@ for (const c of cats) {
     }
     continue;
   }
-  if (c.external) { c.count = codeBrands.length; c.items = []; continue; }
   for (const a of c.items) {
     a.cat = c.slug;
     a.catName = c.name;
@@ -162,16 +141,6 @@ for (const c of cats) {
   }
   c.count = c.items.length;
   if (c.qaGroups) c.groups = c.qaGroups.map((g) => ({ title: g.title, icon: g.icon, items: c.items.filter((a) => a.group === g.id) })).filter((g) => g.items.length);
-}
-
-// Hata kodu tablolarından parça → kod eşleşmesi
-export function codeRefsForPart(slug) {
-  const out = [];
-  for (const b of codeBrands.filter((x) => x.verified)) {
-    const groups = b.groups || [{ title: '', codes: b.codes }];
-    for (const g of groups) for (const c of g.codes) if (c.part === slug) out.push({ brand: b.slug, brandName: b.name, group: g.title, code: c.code, meaning: c.meaning, anchor: codeAnchor(c.code, b.groups ? g.title : ''), path: codePath(b.slug, c.code, b.groups ? g.title : '') });
-  }
-  return out;
 }
 
 const pick = (keys) => keys.map((k) => articleByKey[k]).filter(Boolean);

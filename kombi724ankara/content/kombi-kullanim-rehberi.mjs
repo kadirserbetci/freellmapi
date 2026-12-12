@@ -617,7 +617,7 @@ ${MODEL_NOTE}
 
 ## Kod ile birlikte görünüyorsa
 
-Simgenin yanında harf ve rakamlardan oluşan bir kod varsa, [markalara göre hata kodları](/kombi-hata-kodlari/) sayfalarımızda kodun üretici belgelerindeki anlamını arayabilirsiniz.`,
+Simgenin yanında harf ve rakamlardan oluşan bir kod varsa kodu olduğu gibi not edin ve servis kaydına yazın. Kodun anlamı için kombinizin kullanma kılavuzuna da bakabilirsiniz.`,
     faq: [
       ['Kar tanesi simgesi neden yanıyor?', 'Birçok modelde donma korumasının devrede olduğunu gösterir; kombinin bulunduğu ortam veya su çok soğumuştur.'],
       ['Anahtar simgesi yanarken kombi çalışıyorsa?', 'Bakım hatırlatması olabilir. Kılavuzunuzdan kontrol edin ve bakım planlayın.'],

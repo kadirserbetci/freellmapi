@@ -9,7 +9,7 @@ cover: kombi-modern-duvar
 coverAlt: Duvara monte modern bir kombi
 services: kombi-ariza-tespiti
 kb: kombi-kullanimi/kombi-ekranindaki-semboller, kombi-markalari/vaillant, kombi-markalari/demirdokum
-related: kombi-hata-kodu-dogru-nasil-okunur, kombi-garantisi-nasil-isler
+related: kombi-garantisi-nasil-isler
 sources: Vaillant ecoTEC intro montaj kılavuzu — tip etiketi | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; Buderus Logamax plus GB062 montaj kılavuzu — tip etiketi | https://www.buderus.com/ocsmedia/optimized/full/o346720v52_6720864811.pdf
 ---
 

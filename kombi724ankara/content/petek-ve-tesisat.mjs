@@ -595,7 +595,7 @@ Kombi pompası, kombide ısınan suyu peteklere gönderen ve peteklerden soğuya
 3. **Yazın kombinin elektriğini kesmeyin**; kombi pompayı ara sıra döndürerek sıkışmayı önler.
 4. **Çamurlu tesisatı temizletin**; çamur pompayı aşındırır.
 
-Pompanın teknik ayrıntıları, arıza belirtileri ve ilgili hata kodları için [sirkülasyon pompası](/kombi-teknik-bilgi-merkezi/kombi-parcalari/sirkulasyon-pompasi/) sayfasına bakabilirsiniz.`,
+Pompanın teknik ayrıntıları, arıza belirtileri için [sirkülasyon pompası](/kombi-teknik-bilgi-merkezi/kombi-parcalari/sirkulasyon-pompasi/) sayfasına bakabilirsiniz.`,
     faq: [
       ['Pompa sesi tehlikeli mi?', 'Genellikle hava veya aşınma kaynaklıdır ve doğrudan tehlike oluşturmaz; ancak ısınma sorunlarına dönüşebileceği için kontrol edilmelidir.'],
       ['Pompa ne kadar dayanır?', 'Tesisatın temizliğine ve çalışma koşullarına bağlıdır. Temiz ve havasız tesisatta uzun yıllar çalışabilir.'],

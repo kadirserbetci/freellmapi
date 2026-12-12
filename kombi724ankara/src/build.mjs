@@ -23,13 +23,12 @@ import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
 import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
-import { modelHubPage, gorselEnvanteriPage, ENVANTER_YOLU, kodBulucu, servisModelVerisi } from './templates/modeller.mjs';
+import { modelHubPage, gorselEnvanteriPage, ENVANTER_YOLU, servisModelVerisi } from './templates/modeller.mjs';
 import { MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
 import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
-import { kb, KB_ROOT, CODES_ROOT, setBlogIndex, allCodes, codeAnchor, eskiKodYonlendirmeleri } from '../content/bilgi-merkezi.mjs';
-import { brands as codeBrands } from '../content/hata-kodlari.mjs';
+import { kb, KB_ROOT, setBlogIndex } from '../content/bilgi-merkezi.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const SRC = join(ROOT, 'src');
@@ -127,11 +126,10 @@ for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple
 if (existsSync(join(brandDir, 'favicon.ico'))) copy(join(brandDir, 'favicon.ico'), 'favicon.ico');
 if (existsSync(join(brandDir, 'og-kapak.jpg'))) copy(join(brandDir, 'og-kapak.jpg'), 'images/og-kapak.jpg');
 copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
-// kodfoto: hata kodu rehberindeki model fotoğrafları (işletme arşivi; yalnızca hata kodu sayfalarında).
 // Marka logoları (üreticilerin resmî sitelerinden, kurumsal renkleriyle; yalnızca cihaz markasını belirtmek için),
 // statik konum ve bölge haritaları (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
 // Paylaşım kartları (scripts/og-kartlari.mjs) yalnızca canlı derlemede: önizlemede gerekmez, dosya sınırı var.
-for (const dir of PREVIEW ? ['markalar', 'harita', 'video', 'kodfoto'] : ['markalar', 'harita', 'video', 'kodfoto', 'og']) {
+for (const dir of PREVIEW ? ['markalar', 'harita', 'video'] : ['markalar', 'harita', 'video', 'og']) {
   for (const f of readdirSync(join(SRC, 'assets', dir))) {
     if (f.endsWith('.json') || (PREVIEW && /-\d+\.webp$/.test(f))) continue; // önizlemede yalnızca büyük sürüm
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
@@ -139,9 +137,9 @@ for (const dir of PREVIEW ? ['markalar', 'harita', 'video', 'kodfoto'] : ['marka
 }
 // Kesit şemaları (özgün SVG)
 for (const [name, svg] of Object.entries(KBT.diagramFiles(boilerDiagram))) write(`images/sema/${name}.svg`, svg);
-// Özgün sahne çizimleri (content/sahneler.mjs). Önizlemede sayfalara gömülür; yalnızca kod akışı çizimleri dosya olarak yazılır.
+// Özgün sahne çizimleri (content/sahneler.mjs). Önizlemede sayfalara gömülür.
 setSahneGomulu(PREVIEW);
-for (const s of sahneler) if (!PREVIEW || s.hedef.startsWith('kod:')) write(`images/sahne/${s.key}.svg`, s.svg);
+if (!PREVIEW) for (const s of sahneler) write(`images/sahne/${s.key}.svg`, s.svg);
 
 // ---------------------------------------------------------------- blog
 const blogDir = join(ROOT, 'content/blog');
@@ -199,33 +197,9 @@ for (const c of kb.categories) {
     add(a.path, render(a), { priority: c.slug === 'kombi-arizalari' ? 0.8 : 0.7, lastmod: a.updated });
   }
 }
-add(CODES_ROOT, KBT.codesHub(), { priority: 0.9, changefreq: 'weekly' });
-for (const b of codeBrands) add(`${CODES_ROOT}${b.slug}/`, KBT.codesBrandPage(b), { priority: b.verified ? 0.8 : 0.5 });
-for (const b of KBT.modelMarkalari) if (!codeBrands.some((x) => x.slug === b.slug)) add(`${CODES_ROOT}${b.slug}/`, KBT.modelMarkaPage(b), { priority: 0.6 });
-// Önizleme sürümü en fazla 511 dosya tutabilir: önizlemede bir markanın tüm kod sayfaları tek dosyada toplanır
-// (/kombi-hata-kodlari/<marka>/kod/index.html?k=<kod>). Canlı derlemede her kod sayfası ayrı yazılır.
-const CODE_BUNDLE = (slug) => `${CODES_ROOT}${slug}/kod/`;
-const codeSlugOf = (path) => path.split('/').filter(Boolean).pop();
-const MODEL_BUNDLE = (slug) => `${CODES_ROOT}${slug}/model/`;
-const codeAliasMap = new Map(PREVIEW ? [...allCodes.map((x) => [x.path, `${CODE_BUNDLE(x.b.slug)}index.html?k=${codeSlugOf(x.path)}`]), ...KBT.modeller.map((m) => [m.path, `${MODEL_BUNDLE(m.markaSlug)}index.html?k=${m.slug}`])] : []);
-const codeAlias = (s) => (codeAliasMap.size ? s.replace(/"(\/kombi-hata-kodlari\/[a-z0-9-]+\/(?:model\/)?[a-z0-9-]+\/)"/g, (m, u) => (codeAliasMap.has(u) ? `"${codeAliasMap.get(u)}"` : m)) : s);
-const codePages = [];
-for (const x of allCodes) {
-  if (codeSlugOf(x.path) === 'kod') throw new Error(`Kod adresi önizleme paketiyle çakışıyor: ${x.path}`);
-  if (PREVIEW) codePages.push({ bundle: CODE_BUNDLE(x.b.slug), key: codeSlugOf(x.path), g: `Hata kodları · ${x.b.name}`, html: KBT.codePage(x) });
-  else add(x.path, KBT.codePage(x), { priority: 0.6 });
-}
-for (const m of KBT.modeller) {
-  if (PREVIEW) codePages.push({ bundle: MODEL_BUNDLE(m.markaSlug), key: m.slug, g: `Model kod tabloları · ${m.marka}`, html: KBT.modelPage(m) });
-  else add(m.path, KBT.modelPage(m), { priority: 0.5 });
-}
-// Şofben hata kodları: ayrı bölüm (önizlemede de ayrı dosya; az sayıda sayfa)
-add(KBT.SOFBEN_ROOT, KBT.sofbenHub(), { priority: 0.7, changefreq: 'monthly' });
-for (const b of KBT.sofbenMarkalari) if (b.modeller.length > 1) add(`${KBT.SOFBEN_ROOT}${b.slug}/`, KBT.sofbenMarkaPage(b), { priority: 0.5 });
-for (const m of KBT.sofbenModeller) add(m.path, KBT.modelPage(m), { priority: 0.5 });
-// Servis kaydı formu ve kod bulucu: marka → modeller ve markanın genel hata kodları
+// Servis kaydı formu: marka → modeller
 write('servis-modelleri.json', JSON.stringify(servisModelVerisi()));
-write('arama-dizini.json', codeAlias(JSON.stringify(KBT.searchIndex(posts, services))));
+write('arama-dizini.json', JSON.stringify(KBT.searchIndex(posts, services)));
 const blogPages = Math.ceil(posts.length / BT.PER_PAGE);
 for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/`, BT.blogIndex(posts, n), { priority: n === 1 ? 0.7 : 0.4, changefreq: 'weekly' });
 for (const c of BT.blogCategories) add(`/blog/kategori/${c.slug}/`, BT.blogCategoryPage(c, posts), { priority: 0.5, changefreq: 'weekly' });
@@ -281,7 +255,7 @@ const markUnits = (s) => s.replace(/<(h[1-3])([^>]*)>([\s\S]*?)<\/\1>/g, (m, t, 
   `<${t}${a}>${inner.replace(/(^|>)([^<]+)/g, (mm, gt, text) => gt + text.replace(BIRIM, '$1<span class="birim">$2</span>'))}</${t}>`);
 
 // Önizleme: CSS/JS gömülür, yalnızca WebP kullanılır, bağlantılar dosya-göreli olur.
-const previewize = (html, path) => relativize(codeAlias(html
+const previewize = (html, path) => relativize((html
   .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
   .replace(/<script src="[^"]+" defer><\/script>/, () => jsTag)
   .replace(/<link rel="preload"[^>]+>\n?/g, '')
@@ -294,57 +268,8 @@ const previewize = (html, path) => relativize(codeAlias(html
   .replace(/<iframe class="mapbox__frame"[^>]*><\/iframe>/g, '')), path);
 
 for (const p of pages) {
-  const html = markUnits(markForeign(p.html)).replace('<!--KOD-BULUCU-->', () => kodBulucu());
+  const html = markUnits(markForeign(p.html));
   write(pageFile(p.path), PREVIEW ? previewize(html, p.path) : html);
-}
-
-// Önizleme: marka başına hata kodu paketi. Sayfa iskeleti (üst bilgi, alt bilgi, CSS/JS) bir kez yazılır; her kodun
-// <main> içeriği gömülü JSON'da tutulur ve adresteki ?k=<kod> değerine göre yerine yazılır. Tekrarlanan gömülü
-// çizimler (data URI) bir kez saklanır.
-const codeBundles = [];
-if (PREVIEW) {
-  const MAIN_OPEN = '<main id="icerik" tabindex="-1">';
-  const byBrand = new Map();
-  for (const c of codePages) {
-    if (!byBrand.has(c.bundle)) byBrand.set(c.bundle, []);
-    byBrand.get(c.bundle).push(c);
-  }
-  for (const [bundlePath, list] of byBrand) {
-    const pool = [];
-    const poolIdx = new Map();
-    const entries = {};
-    let shell = '';
-    for (const { key, g, html: raw } of list) {
-      const html = previewize(markForeign(raw), bundlePath);
-      const a = html.indexOf(MAIN_OPEN) + MAIN_OPEN.length;
-      const b = html.lastIndexOf('</main>');
-      const main = html.slice(a, b).replace(/src="(data:image\/svg\+xml,[^"]*)"/g, (m, uri) => {
-        if (!poolIdx.has(uri)) { poolIdx.set(uri, pool.length); pool.push(uri); }
-        return `src="__S${poolIdx.get(uri)}__"`;
-      });
-      const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-      const ab = html.match(/<nav class="action-bar"[\s\S]*?<\/nav>/)[0];
-      entries[key] = {
-        t: unesc(html.match(/<title>([^<]*)<\/title>/)[1]),
-        d: unesc(html.match(/<meta name="description" content="([^"]*)">/)[1]),
-        w: unesc(ab.match(/href="(https:\/\/wa\.me\/[^"]+)"/)[1]),
-        m: main,
-      };
-      if (!shell) shell = html.slice(0, a) + '__KOD_MAIN__' + html.slice(b);
-      codeBundles.push({ p: `${bundlePath}?k=${key}`, t: (raw.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1], g });
-    }
-    const data = JSON.stringify({ s: pool, k: entries, b: '../index.html' }).replace(/</g, '\\u003c');
-    const writer = `<script type="application/json" id="kod-veri">${data}</script>
-<script>(function(){var D=JSON.parse(document.getElementById('kod-veri').textContent);var q=/[?&]k=([a-z0-9-]+)/.exec(location.search);var e=q&&D.k[q[1]];
-if(!e){document.title='Hata kodu bulunamadı | Kombi 7/24 Ankara';document.write('<section class="phero phero--light phero--compact"><div class="wrap"><h1>Hata kodu bulunamadı</h1><p class="phero__lead">Aradığınız kod sayfası bulunamadı. <a href="'+D.b+'">Hata kodu tablosuna dönün</a>.</p></div></section>');return;}
-document.title=e.t;var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute('content',e.d);window.__kodWa=e.w;
-document.write(e.m.replace(/__S(\\d+)__/g,function(_,i){return D.s[+i];}));})();</script>`;
-    const tail = `<script>(function(){var w=window.__kodWa;if(!w)return;var a=document.querySelectorAll('.action-bar a[data-track="whatsapp_click"],a.wa-float');for(var i=0;i<a.length;i++)a[i].href=w;})();</script>`;
-    write(pageFile(bundlePath), shell
-      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, '')
-      .replace('__KOD_MAIN__', () => writer)
-      .replace('</body>', () => tail + '</body>'));
-  }
 }
 
 // Önizleme yayınının ana sayfası (scripts/onizleme-kabuk.html): araç çubuğu olmadan doğrudan sitenin ana sayfasını açar.
@@ -360,7 +285,6 @@ if (PREVIEW) {
     if (path === '/' || /^\/(hakkimizda|iletisim|servis-kaydi|sss)\//.test(path)) return 'Ana sayfa ve kurumsal';
     if (path.startsWith('/hizmetler/')) return 'Hizmetler';
     if (path.startsWith('/bolgeler/')) return 'Hizmet bölgeleri';
-    if (path.startsWith('/kombi-hata-kodlari/')) return 'Hata kodları';
     if (path.startsWith('/blog/')) return 'Blog';
     const kb = path.match(/^\/kombi-teknik-bilgi-merkezi\/([^/]+)\//);
     if (kb && KB_GROUP[kb[1]]) return 'Bilgi merkezi · ' + clean(KB_GROUP[kb[1]]);
@@ -373,8 +297,7 @@ if (PREVIEW) {
       const h1 = clean((p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]);
       const t = p.path === '/' ? 'Ana sayfa' : h1 || clean((p.html.match(/<title>([^<]*)<\/title>/) || [])[1]).split(' | ')[0];
       return { p: p.path, t, g: groupOf(p.path) };
-    })
-    .concat(codeBundles.map((c) => ({ p: c.p, t: clean(c.t), g: c.g })));
+    });
   const groups = [];
   for (const it of list) {
     let g = groups.find((x) => x.g === it.g);
@@ -401,7 +324,7 @@ if (!PREVIEW) {
     .map((p) => {
       const mod = (p.html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})/) || [])[1] || p.lastmod;
       const og = (p.html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
-      // Sayfada kullanılan özgün çizimler de (kod sayfalarındaki ortak süs çizimleri hariç) eklenir.
+      // Sayfada kullanılan özgün çizimler de eklenir.
       const imgs = [...(og && !og.endsWith('/images/og-kapak.jpg') ? [og] : []), ...new Set([...p.html.matchAll(/<img class="sahne" src="(\/images\/sahne\/[a-z0-9-]+\.svg)"/g)].map((m) => site.url + m[1]))];
       const img = imgs.map((u) => `\n    <image:image>\n      <image:loc>${xmlEsc(u)}</image:loc>\n    </image:image>`).join('');
       return `  <url>\n    <loc>${site.url}${p.path}</loc>\n    <lastmod>${mod}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>${img}\n  </url>`;
@@ -435,16 +358,23 @@ if (!PREVIEW) {
     '/hizmetler/kombi-su-kacagi/* /kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-akitiyor/  301',
     '# Sitede yer almayan markalar',
     '/kombi-teknik-bilgi-merkezi/kombi-markalari/immergas/* /kombi-teknik-bilgi-merkezi/kombi-markalari/  301',
-    ...['beko', 'daikin', 'warmhaus'].flatMap((m) => [`/kombi-hata-kodlari/${m}/* /kombi-hata-kodlari/  301`, `/kombi-teknik-bilgi-merkezi/kombi-markalari/${m}/* /kombi-teknik-bilgi-merkezi/kombi-markalari/  301`]),
+    ...['beko', 'daikin', 'warmhaus'].map((m) => `/kombi-teknik-bilgi-merkezi/kombi-markalari/${m}/* /kombi-teknik-bilgi-merkezi/kombi-markalari/  301`),
     '/bolgeler/batikent-kombi-servisi/* /bolgeler/yenimahalle-kombi-servisi/  301',
     ...districtOrder.map((s) => `/${districtBySlug[s].path}/* /bolgeler/${districtBySlug[s].path}/  301`),
     '/iletisim.html /iletisim/  301',
-    '# Bilgi merkezi ve hata kodları: eski blog yazısı ve kısa adresler',
-    '/blog/kombi-hata-kodlari/* /kombi-hata-kodlari/  301',
+    '# Hata kodları bölümü kaldırıldı (işletme sahibinin kararı): eski adresler marka sayfalarının model listesine gider',
+    ...BRANDS.map((b) => `/kombi-hata-kodlari/${b.slug}/* /markalar/${b.slug}-kombi-servisi/  301`),
+    '/kombi-hata-kodlari/* /markalar/  301',
+    '/sofben-hata-kodlari/* /markalar/  301',
+    '/hata-kodlari/* /markalar/  301',
+    '/blog/kombi-hata-kodlari/* /markalar/  301',
+    '/blog/kategori/kombi-hata-kodlari/* /blog/  301',
+    '/blog/internetteki-hata-kodu-listeleri-neden-yaniltir/* /blog/  301',
+    '/blog/kombi-hata-kodu-dogru-nasil-okunur/* /blog/  301',
+    '# Bilgi merkezi: eski blog yazıları ve kısa adresler',
     '/blog/kombi-su-basinci-kac-olmali/* /kombi-teknik-bilgi-merkezi/kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali/  301',
     '/blog/kombi-neden-ses-yapar/* /kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-ses-yapiyor/  301',
     '/blog/petek-ustu-sicak-alti-soguk/* /kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir/  301',
-    '/hata-kodlari/* /kombi-hata-kodlari/:splat  301',
     '/bilgi-merkezi/* /kombi-teknik-bilgi-merkezi/:splat  301',
     '/teknik-bilgi/* /kombi-teknik-bilgi-merkezi/:splat  301',
     '/servis-kaydi.html /servis-kaydi/  301',
@@ -452,8 +382,6 @@ if (!PREVIEW) {
     '/kayit /#kayit  301',
     '# Model sayfaları kaldırıldı: modeller /kombiler/ listesinde, servis kaydına yönlendirir',
     ...BRANDS.map((b) => `/kombiler/${b.slug}/* /kombiler/#${b.slug}  301`),
-    '# Modele göre ayrılmış eski hata kodu sayfaları → markanın genel kod sayfası',
-    ...eskiKodYonlendirmeleri.map(([eski, yeni]) => `${eski} ${yeni}  301`),
     '# Eski görseller',
     '/images/gercek-2.jpg /images/saha-kontrol.jpg  301',
     '/images/gercek-3.jpg /images/saha-kontrol.jpg  301',

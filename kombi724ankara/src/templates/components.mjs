@@ -91,7 +91,6 @@ export const topbar = () => html`<div class="topbar">
     <p class="topbar__meta">${icon('pin')}Keçiören merkezli, Ankara’nın 9 ilçesinde profesyonel kombi servisi</p>
     <p class="topbar__links">
       <a href="/fiyat-teklifi/">${icon('tag')}Fiyat teklifi</a>
-      <a href="/kombi-hata-kodlari/">${icon('code')}Hata kodları</a>
       <a href="/markalar/">${icon('tag')}Markalar</a>
       <a href="/bolgeler/">${icon('map')}Hizmet bölgeleri</a>
       <a href="/sss/">${icon('info')}SSS</a>
@@ -116,8 +115,6 @@ const KB_MENU = [
   ['/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/', 'Kombi nasıl çalışır?', 'gear'],
   ['/kombi-teknik-bilgi-merkezi/kombi-parcalari/', 'Kombi parçaları', 'wrench'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/', 'Kombi arızaları', 'alert'],
-  ['/kombi-hata-kodlari/', 'Kombi hata kodları', 'code'],
-  ['/sofben-hata-kodlari/', 'Şofben hata kodları', 'code'],
   ['/kombi-teknik-bilgi-merkezi/kombi-bakimi/', 'Kombi bakımı', 'check'],
   ['/kombi-teknik-bilgi-merkezi/kombi-kullanimi/', 'Kombi kullanımı', 'gauge'],
   ['/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/', 'Petek ve tesisat', 'radiator'],
@@ -182,7 +179,7 @@ export const header = (current = '') => {
           </div>
         </li>
         ${direct.map(([href, text]) => html`<li class="nav__item"><a href="${href}"${isCur(href)}>${text}</a></li>`)}
-        <li class="nav__item nav__item--kod"><a href="/kombi-hata-kodlari/"${isCur('/kombi-hata-kodlari/')} data-track="kod_menu_click" data-loc="menu">${icon('alert', 'ico ico--sm')}Hata Kodları</a></li>
+        <li class="nav__item nav__item--kod"><a href="/markalar/"${isCur('/markalar/')} data-track="marka_menu_click" data-loc="menu">${icon('tag', 'ico ico--sm')}Markalar</a></li>
         <li class="nav__item nav__item--ucret"><a href="/fiyat-teklifi/"${isCur('/fiyat-teklifi/')} data-track="ucret_click" data-loc="menu">${icon('tag', 'ico ico--sm')}Fiyat Teklifi</a></li>
         <li class="nav__item nav__item--sub">
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bilgi" data-sub-toggle${kbCur ? ' data-current' : ''}>Bilgi Merkezi${icon('chev-d', 'ico ico--sm')}</button>
@@ -194,7 +191,7 @@ export const header = (current = '') => {
               </div>
               <div class="mega__col mega__feature">
                 <p class="mega__title">Bilgi merkezi</p>
-                <p>Parçalar, arızalar, hata kodları ve kullanım rehberleri: kaynaklı ve sade Türkçe.</p>
+                <p>Parçalar, arızalar ve kullanım rehberleri: kaynaklı ve sade Türkçe.</p>
                 <a class="btn btn--navy btn--sm" href="/kombi-teknik-bilgi-merkezi/">Bilgi merkezine git${icon('chev-r', 'ico ico--sm')}</a>
               </div>
             </div>
@@ -264,9 +261,8 @@ export const img = (name, alt, opts = {}) => {
 };
 
 // Özgün sahne çizimleri (content/sahneler.mjs). Canlı sitede /images/sahne/<key>.svg dosyası kullanılır.
-// Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede çizimler sayfaya gömülür (data URI);
-// 332 hata kodu sayfasında ortak kullanılan dört kod akışı çizimi dosya olarak kalır.
-const SAHNE_DOSYA = new Set(['kod-ariza', 'kod-sebep', 'kod-siz', 'kod-biz']);
+// Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede çizimler sayfaya gömülür (data URI).
+const SAHNE_DOSYA = new Set();
 let sahneGomulu = false;
 export const setSahneGomulu = (v) => (sahneGomulu = v);
 export { sahneler, sahneByKey, sahneByHedef, GRUPLAR as SAHNE_GRUPLARI } from '../../content/sahneler.mjs';
@@ -471,9 +467,8 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       </div>
       <div class="field">
         <label for="${id}-kod">Ekrandaki Hata Kodu <small>(opsiyonel)</small></label>
-        <input id="${id}-kod" name="kod" type="text" maxlength="12" placeholder="Ör. F.28" list="${id}-kodlar" autocomplete="off" aria-describedby="${id}-kod-hint">
-        <datalist id="${id}-kodlar" data-kod-liste></datalist>
-        <p class="field__hint" id="${id}-kod-hint" data-kod-aciklama>Modelinizi seçerseniz o modelin kodları listelenir.</p>
+        <input id="${id}-kod" name="kod" type="text" maxlength="12" placeholder="Ör. F.28" autocomplete="off" aria-describedby="${id}-kod-hint">
+        <p class="field__hint" id="${id}-kod-hint">Kombinin ekranında bir kod görüyorsanız yazın.</p>
       </div>
       <div class="field field--full">
         <label for="${id}-ariza">Arıza / Talep Türü <span class="req" aria-hidden="true">*</span></label>

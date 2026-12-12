@@ -25,8 +25,6 @@ Kombinin yan yüzünde, altında veya ön kapağın iç kısmında bir bilgi eti
 - Kod yanıp sönüyorsa kodun göründüğü anı yakalamak için birkaç kare çekin veya kısa bir video alın.
 - Ekranda birden fazla simge varsa hepsinin görüneceği şekilde çekin.
 
-Kodun ne anlama geldiğine önceden bakmak isterseniz [hata kodları kütüphanemizi](/kombi-hata-kodlari/) kullanabilirsiniz.
-
 ## 3. Basınç
 
 Manometreli kombilerde ibreyi ve rakamları okunacak şekilde, dijital kombilerde ise basıncın gösterildiği ekranı çekin. Kombi soğuk ve sıcakken iki ayrı fotoğraf, basınç değişimini gösterir.

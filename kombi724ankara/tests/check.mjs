@@ -129,9 +129,9 @@ for (const [path, h] of pages) {
     if (!foot.includes(NOTICE)) fail(path, 'alt bilgide bağımsız servis bildirimi (birebir) yok');
     for (const s of SOCIAL) if (!foot.includes(`href="${s.url}"`)) fail(path, `alt bilgide sosyal bağlantı yok: ${s.name}`);
   }
-  if (/^\/(markalar\/[a-z]+-kombi-servisi|kombi-hata-kodlari(\/[a-z]+)?|kombi-teknik-bilgi-merkezi\/kombi-markalari\/[a-z]+)\/$/.test(path)) {
+  if (/^\/(markalar\/[a-z]+-kombi-servisi|kombi-teknik-bilgi-merkezi\/kombi-markalari\/[a-z]+)\/$/.test(path)) {
     const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
-    if (!/<aside class="indep"/.test(main) || !main.includes(NOTICE)) fail(path, 'marka/hata kodu sayfasında üstte bağımsız servis bildirimi yok');
+    if (!/<aside class="indep"/.test(main) || !main.includes(NOTICE)) fail(path, 'marka sayfasında üstte bağımsız servis bildirimi yok');
   }
   for (const w of ['yetkili bayi', 'resmi servis', 'resmî servis', 'orijinal servis', 'marka servisi']) if (lower.includes(w)) fail(path, `yasak ifade: ${w}`);
   if (noindex && !['/404.html', '/kombi-teknik-bilgi-merkezi/arama/'].includes(path)) warn.push(`${path}: noindex`);
@@ -170,7 +170,6 @@ const count = (re) => [...pages.keys()].filter((p) => re.test(p)).length;
 const stats = {
   sayfa: pages.size,
   'bilgi merkezi makalesi': count(/^\/kombi-teknik-bilgi-merkezi\/[^/]+\/[^/]+\/$/),
-  'hata kodu marka sayfası': count(/^\/kombi-hata-kodlari\/[^/]+\/$/),
   'blog yazısı': count(/^\/blog\/(?!kategori|sayfa)[^/]+\/$/),
   'hizmet sayfası': count(/^\/hizmetler\/[^/]+\/$/),
   'ilçe sayfası': count(/^\/bolgeler\/[^/]+\/$/),
@@ -187,7 +186,7 @@ const stats = {
   const opts = [...sel.matchAll(/<option(?: value="([^"]*)")?[^>]*>([^<]*)<\/option>/g)].map((m) => (m[1] ?? m[2]).replace(/&amp;/g, '&')).filter(Boolean);
   if (JSON.stringify(opts) !== JSON.stringify([...BRAND_NAMES, 'Diğer'])) fail('/servis-kaydi/', `marka seçenekleri merkezi listeyle aynı değil: ${opts.join(', ')}`);
   for (const m of REMOVED_BRAND_SLUGS) {
-    if (!redirects.some(([from]) => from.startsWith(`/kombi-hata-kodlari/${m}/`))) fail('_redirects', `${m} hata kodu sayfası için 301 yok`);
+    if (!redirects.some(([from]) => from.startsWith(`/kombi-teknik-bilgi-merkezi/kombi-markalari/${m}/`))) fail('_redirects', `${m} marka rehberi için 301 yok`);
   }
   const svc = readdirSync(join(DIST, 'hizmetler'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
   const want = ['kombi-anakart-tamiri', 'kombi-ariza-tespiti', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-tamirati', 'petek-temizligi'];
@@ -197,26 +196,28 @@ const stats = {
   if (!/id="servis-talebi"/.test(home) || !/>7\/24 KOMBİ SERVİS TALEBİ<\/h2>/.test(home)) fail('/', '7/24 KOMBİ SERVİS TALEBİ bölümü yok');
 }
 
-// Her doğrulanmış hata kodunun kendi sayfası var; sayfa arıza → sebep → "ekiplerimiz gelsin baksın" akışını
-// ve Ara / WhatsApp / Servis kaydı yönlendirmesini içerir. Tablo satırları da aynı yönlendirmeyi taşır.
+// Hata kodları bölümü kaldırıldı (işletme sahibinin kararı): hiçbir sayfa o bölüme bağlantı vermez,
+// eski adresler 301 ile marka sayfalarına gider. Marka → model → servis kaydı akışı çalışır.
 {
-  const { allCodes } = await import('../content/bilgi-merkezi.mjs');
-  if (allCodes.length < 300) fail('/kombi-hata-kodlari/', `hata kodu sayfası sayısı beklenenden az: ${allCodes.length}`);
-  for (const x of allCodes) {
-    const f = join(DIST, x.path.slice(1), 'index.html');
-    if (!existsSync(f)) { fail(x.path, 'hata kodu sayfası üretilmemiş'); continue; }
-    const h = readFileSync(f, 'utf8');
-    if (!/Ekiplerimiz gelsin baksın/.test(h)) fail(x.path, '"Ekiplerimiz gelsin baksın" bölümü yok');
-    if (!/class="codeflow__btns">[\s\S]*?href="https:\/\/wa\.me\/[^"]*\?text=[\s\S]*?href="\/servis-kaydi\/\?hizmet=/.test(h)) fail(x.path, 'Ara → WhatsApp → Servis kaydı sırası yok');
-    if (!h.includes('adı geçen markaların yetkili servisi değildir')) fail(x.path, 'bağımsız servis bildirimi yok');
+  const GONE = /(?:href|action)="(\/(?:kombi-hata-kodlari|sofben-hata-kodlari|hata-kodlari)\/[^"]*)"/;
+  for (const [path, h] of pages) { const m = h.match(GONE); if (m) fail(path, `kaldırılan hata kodları bölümüne bağlantı: ${m[1]}`); }
+  for (const dir of ['kombi-hata-kodlari', 'sofben-hata-kodlari']) if (existsSync(join(DIST, dir))) fail(`/${dir}/`, 'kaldırılan bölüm hâlâ derleniyor');
+  for (const from of ['/kombi-hata-kodlari/*', '/sofben-hata-kodlari/*', '/hata-kodlari/*']) if (!redirects.some(([f]) => f === from)) fail('_redirects', `${from} için 301 yok`);
+  const { BRANDS, brandPath } = await import('../src/content/markalar.mjs');
+  const { markaModelListesi } = await import('../content/modeller.mjs');
+  for (const b of BRANDS) {
+    if (!redirects.some(([f, to]) => f === `/kombi-hata-kodlari/${b.slug}/*` && to === brandPath(b.slug))) fail('_redirects', `${b.name}: eski hata kodu adresi marka sayfasına gitmiyor`);
+    const n = markaModelListesi(b.slug).length;
+    if (!n) continue;
+    const h = pages.get(brandPath(b.slug));
+    const sec = (h.match(/<section class="section "\s*id="modeller"[\s\S]*?<\/section>/) || [''])[0];
+    if (!sec) { fail(brandPath(b.slug), 'model listesi bölümü (#modeller) yok'); continue; }
+    const links = (sec.match(/href="\/servis-kaydi\/\?marka=[^"]*&(?:amp;)?model=[^"]*#servis-formu"/g) || []).length;
+    if (links !== n) fail(brandPath(b.slug), `${n} modelden ${links} tanesi servis kaydına bağlanıyor`);
+    if (h.indexOf('id="modeller"') > h.indexOf('class="wrap content-grid"')) fail(brandPath(b.slug), 'model listesi sayfanın üstünde değil');
   }
-  const brandSlugs = [...new Set(allCodes.map((x) => x.b.slug))];
-  for (const slug of brandSlugs) {
-    const h = readFileSync(join(DIST, 'kombi-hata-kodlari', slug, 'index.html'), 'utf8');
-    const rows = (h.match(/<tr id="kod-/g) || []).length;
-    const strips = (h.match(/class="codefix"/g) || []).length;
-    if (rows !== strips) fail(`/kombi-hata-kodlari/${slug}/`, `${rows} kod satırından ${strips} tanesinde servis yönlendirmesi var`);
-  }
+  const hub = pages.get('/markalar/');
+  for (const b of BRANDS) if (markaModelListesi(b.slug).length && !hub.includes(`href="${brandPath(b.slug)}#modeller"`)) fail('/markalar/', `${b.name} kartı model listesine gitmiyor`);
 }
 // v3: yalnızca Gemini görselleri ve işletme fotoğrafları (stok fotoğraf yok)
 {
@@ -261,10 +262,9 @@ const stats = {
   const cat = home.match(/"hasOfferCatalog":\{[\s\S]*?"itemListElement":\[([\s\S]*?)\]\}/);
   if (!cat || (cat[1].match(/"@type":"Offer"/g) || []).length !== 6) fail('/', 'hizmet kataloğu şeması 6 hizmet içermiyor');
 }
-// Özgün sahne çizimleri: sayı, dosya, erişilebilirlik, yerleşim ve doğrulanmış kodlar
+// Özgün sahne çizimleri: sayı, dosya, erişilebilirlik ve yerleşim
 {
-  const { sahneler, MARKA_KODLARI } = await import('../content/sahneler.mjs');
-  const { allCodes } = await import('../content/bilgi-merkezi.mjs');
+  const { sahneler } = await import('../content/sahneler.mjs');
   if (sahneler.length < 100) fail('sahneler', `en az 100 sahne bekleniyordu, ${sahneler.length} var`);
   const keys = new Set();
   for (const s of sahneler) {
@@ -285,11 +285,9 @@ const stats = {
   for (const [path, h] of pages) {
     if (/^\/(kombi-teknik-bilgi-merkezi\/(kombi-bakimi|kombi-kullanimi|petek-ve-kalorifer-tesisati|enerji-verimliligi|kombi-markalari|kombi-arizalari)\/[^/]+\/|bolgeler\/[^/]+\/|hizmetler\/[^/]+\/)$/.test(path) && !h.includes('/images/sahne/')) fail(path, 'sayfada özgün çizim yok');
   }
-  // Marka çizimlerindeki kodlar o markanın doğrulanmış kodlarından olmalı
-  for (const [slug, kod] of Object.entries(MARKA_KODLARI)) if (!allCodes.some((x) => x.b.slug === slug && x.c.code === kod)) fail('sahneler', `marka-${slug}: “${kod}” doğrulanmış kod listesinde yok`);
   stats['özgün çizim'] = sahneler.length;
 }
-// Önizleme (varsa): dosya sınırı, tüm kod sayfaları marka paketlerinde, göreli bağlantılar dosyaya çözülüyor
+// Önizleme (varsa): dosya sınırı, göreli bağlantılar dosyaya çözülüyor
 {
   const PV = join(ROOT, 'preview');
   if (existsSync(join(PV, 'ana-sayfa/index.html'))) {
@@ -298,27 +296,15 @@ const stats = {
     walkPv(PV);
     // Claude önizlemesi bir sürümde en çok 511 dosya taşır; fazlası parça parça yüklenir (tam yayın: Vercel/Netlify)
     if (pvFiles.length > 511) warn.push(`preview: önizleme 511 dosyadan büyük (${pvFiles.length}); Claude önizlemesine parça parça yüklenir`);
-    const { allCodes } = await import('../content/bilgi-merkezi.mjs');
-    const bundles = new Map();
-    for (const x of allCodes) {
-      const f = join(PV, 'kombi-hata-kodlari', x.b.slug, 'kod/index.html');
-      if (!bundles.has(f)) bundles.set(f, existsSync(f) ? JSON.parse(readFileSync(f, 'utf8').match(/<script type="application\/json" id="kod-veri">([\s\S]*?)<\/script>/)[1]) : null);
-      const data = bundles.get(f);
-      const slug = x.path.split('/').filter(Boolean).pop();
-      if (!data) fail('preview', `kod paketi yok: ${x.b.slug}`);
-      else if (!data.k[slug]) fail('preview', `kod paketinde yok: ${x.path}`);
-    }
     let broken = 0;
     for (const f of pvFiles.filter((p) => p.endsWith('.html') && !p.endsWith('_artifact-main.html'))) {
       const h = readFileSync(f, 'utf8').replace(/<script(?! type="application\/json")[\s\S]*?<\/script>/g, '');
-      const parts = [h, ...[...bundles.entries()].filter(([bf]) => bf === f).flatMap(([, d]) => Object.values(d.k).map((e) => e.m))];
-      for (const part of parts) for (const [, u] of part.matchAll(/(?:href|src)="([^"#:?]+)(?:[?#][^"]*)?"/g)) {
-        if (u.startsWith('//') || u.startsWith('data') || u === '' || /^__S\d+__$/.test(u)) continue;
+      for (const [, u] of h.matchAll(/(?:href|src)="([^"#:?]+)(?:[?#][^"]*)?"/g)) {
+        if (u.startsWith('//') || u.startsWith('data') || u === '') continue;
         if (!existsSync(join(dirname(f), u))) { if (broken++ < 10) fail(posix.relative(PV, f), `önizlemede kırık göreli bağlantı: ${u}`); }
       }
     }
     stats['önizleme dosyası'] = pvFiles.length;
-    stats['önizleme kod paketi'] = bundles.size;
   }
 }
 console.log('Sayılar:', JSON.stringify(stats, null, 1));

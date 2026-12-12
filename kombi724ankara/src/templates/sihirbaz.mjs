@@ -12,11 +12,11 @@ const GRUPLAR = [
     ['Oda termostatı açıyor ama kombi tepki vermiyor', 'kombi-oda-termostatina-tepki-vermiyor'],
     ['Uzun süre kapalı kaldıktan sonra çalışmıyor', 'kombi-uzun-sure-kapali-kaldiktan-sonra-calismiyor'],
   ] },
-  { id: 'kod', ikon: 'code', ad: 'Ekranda hata kodu var', soru: 'Kodu biliyorsanız modelinize göre anlamına bakın.', secenek: [
+  { id: 'kod', ikon: 'code', ad: 'Ekranda hata kodu var', soru: 'Ekranda ne oluyor?', secenek: [
     ['Ekranda bir kod ya da uyarı yanıp sönüyor', 'kombi-hata-kodu-veriyor'],
     ['Kod gösterip kendini kapatıyor', 'kombi-ekranda-hata-gosteriyor'],
     ['Reset istiyor, resetleyince yine kapanıyor', 'kombi-reset-istiyor'],
-  ], ekBag: ['/kombi-hata-kodlari/', 'Marka ve modele göre hata kodu bulucu'] },
+  ], ekBag: ['/markalar/', 'Markanızı ve modelinizi seçin, servis kaydı açın'] },
   { id: 'sicak-su', ikon: 'drop', ad: 'Sıcak su sorunu', soru: 'Musluktan gelen su nasıl?', secenek: [
     ['Hiç sıcak su gelmiyor', 'kombi-sicak-su-vermiyor'],
     ['Su bir ısınıp bir soğuyor', 'kombi-sicak-su-dalgali'],

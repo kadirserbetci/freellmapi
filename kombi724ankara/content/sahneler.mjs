@@ -1,7 +1,6 @@
 // Özgün sahne çizimleri: tanımlar.
 // Çizimler src/templates/sahne.mjs bileşenleriyle elle tasarlanmıştır; fotoğraf, stok görsel veya yapay zekâ çıktısı değildir.
-// Gerçek bir marka/modelin çizimi değildir, logo içermez. Ekranda görünen hata kodları yalnızca
-// content/hata-kodlari.mjs içinde doğrulanmış kodlardan alınır (tests/check.mjs denetler).
+// Gerçek bir marka/modelin çizimi değildir, logo içermez.
 //
 // Alanlar: key (dosya adı), grup, hedef (sayfa yolu veya kimlik), alt (açıklama), ton (arka plan), ciz (bileşen listesi)
 import * as z from '../src/templates/sahne.mjs';
@@ -19,7 +18,6 @@ export const GRUPLAR = {
   C: 'Hizmet bölgeleri',
   D: 'Hizmet adımları',
   E: 'Ana sayfa',
-  F: 'Hata kodu sayfaları',
   G: 'Kurumsal sayfalar',
 };
 
@@ -388,18 +386,6 @@ const anaSayfa = [
     ciz: () => [z.oda({ pencere: 'kar', px: 480 }), z.kombi({ x: 60, y: 92, ekran: '60°', semboller: ['alev', 'musluk'] }), z.petek(236, 186, { n: 9, h: 118 }), z.rozet(430, 110, 'ok', 30)] },
 ];
 
-// ---------------------------------------------------------------------------- F · Hata kodu akışı (332 sayfada ortak)
-const kodAkisi = [
-  { key: 'kod-ariza', hedef: 'kod:ariza', ton: 'sicak', alt: 'Arıza: kombi ekranında hata kodu görünür',
-    ciz: () => [z.oda({}), z.kombi({ x: 110, y: 92, semboller: ['uyari'], durum: 'hata', isaret: true }), z.ci(170, 232, 70, 'none', ` stroke="${P.ember}" stroke-width="3" opacity=".3"`), z.rozet(330, 130, 'uyari', 30), z.ekran(380, 160, { w: 200, h: 104, metin: '!', renk: '#ff7a45' })] },
-  { key: 'kod-sebep', hedef: 'kod:sebep', ton: 'notr', alt: 'Sebebi: büyüteçle incelenen kombi iç parçaları',
-    ciz: () => [zemin(336, 220), z.kombi({ x: 150, y: 92, acik: true }), z.buyutec(330, 150, { r: 62 }), z.cark(470, 250, 36), z.ik('search', 450, 70, 40, P.navy3, 2.4)] },
-  { key: 'kod-siz', hedef: 'kod:siz', ton: 'yesil', alt: 'Siz ne yapabilirsiniz: basıncı kontrol etmek ve kılavuzdaki güvenli adımları uygulamak',
-    ciz: () => [z.oda({}), z.manometre(150, 176, 82, 1.5), z.kisi(330, 350, { poz: 'isaret', ters: true, ust: '#2f8f8a', sacTip: 'uzun' }), z.kilavuz(430, 150, { s: 0.9 })] },
-  { key: 'kod-biz', hedef: 'kod:biz', ton: 'gunes', alt: 'Ekiplerimiz gelsin baksın: servis aracı, alet çantası ve teknisyen',
-    ciz: () => [z.rr(0, 322, 640, 78, 0, '#cdd5df'), z.apartman(420, 120, { w: 130, h: 210 }), z.arac(30, 290, { s: 0.92 }), z.teknisyen(330, 350, { poz: 'el', alet: 'anahtar' }), z.canta(360, 278, { s: 0.6 })] },
-];
-
 // ---------------------------------------------------------------------------- G · Kurumsal sayfalar
 const kurumsal = [
   { key: 'sayfa-404', hedef: '/404.html', ton: 'notr', alt: 'Aranan sayfa bulunamadı: ekranında 404 yazan kombi ve büyüteçle bakan teknisyen',
@@ -410,8 +396,6 @@ const kurumsal = [
     ciz: () => [z.rr(0, 322, 640, 78, 0, '#cdd5df'), z.telefon(80, 96, { ekran: 'ara' }), z.balon(180, 80, { metin: 'Merhaba!', w: 130, h: 54 }), z.ik('pin', 400, 40, 110, P.ember, 2), z.arac(360, 300, { s: 0.9 })] },
   { key: 'sayfa-hizmetler', hedef: '/hizmetler/', ton: 'sicak', alt: 'Hizmetlerimiz: çalışan kombi, ısınan petek ve alet çantasıyla teknisyen',
     ciz: () => [z.oda({ pencere: 'kar', px: 500 }), z.kombi({ x: 60, y: 92, ekran: '60°', semboller: ['alev'] }), z.petek(236, 196, { n: 7, h: 110 }), z.teknisyen(452, 350, { poz: 'el', alet: 'anahtar' }), z.canta(500, 292, { s: 0.6 })] },
-  { key: 'sayfa-hata-kodlari', hedef: '/kombi-hata-kodlari/', ton: 'lacivert', alt: 'Hata kodu merkezi: kombi ekranındaki kod, üretici kılavuzu ve büyüteç',
-    ciz: () => [z.ekran(60, 96, { w: 300, h: 160, metin: 'F.28', renk: '#ff7a45', alt: 'EKRANDAKİ KOD' }), z.kilavuz(410, 110, { s: 1.05 }), z.buyutec(520, 270, { r: 44 })] },
   { key: 'sayfa-hakkimizda', hedef: '/hakkimizda/', ton: 'gunes', alt: 'Ekibimiz: Keçiören’deki merkezimizden yola çıkan teknisyenler, servis aracı ve alet çantası',
     ciz: () => [z.estergon(548, 300, { s: 0.6 }), z.rr(0, 322, 640, 78, 0, '#cdd5df'), z.arac(24, 290, { s: 0.92 }), z.teknisyen(300, 350, { poz: 'tablet' }), z.teknisyen(392, 350, { poz: 'el', alet: 'anahtar', ten: P.skin2 }), z.canta(440, 290, { s: 0.6 })] },
 ];
@@ -419,7 +403,7 @@ const kurumsal = [
 const tanimlar = [
   ...bakim.map((x) => ({ ...x, grup: 'A' })), ...kullanim.map((x) => ({ ...x, grup: 'A' })), ...petek.map((x) => ({ ...x, grup: 'A' })), ...enerji.map((x) => ({ ...x, grup: 'A' })), ...marka.map((x) => ({ ...x, grup: 'A' })),
   ...ariza.map((x) => ({ ...x, grup: 'B' })), ...ilce.map((x) => ({ ...x, grup: 'C' })), ...hizmet.map((x) => ({ ...x, grup: 'D' })),
-  ...anaSayfa.map((x) => ({ ...x, grup: 'E' })), ...kodAkisi.map((x) => ({ ...x, grup: 'F' })), ...kurumsal.map((x) => ({ ...x, grup: 'G' })),
+  ...anaSayfa.map((x) => ({ ...x, grup: 'E' })), ...kurumsal.map((x) => ({ ...x, grup: 'G' })),
 ];
 
 /** Tüm sahneler: { key, grup, hedef, alt, ton, svg } */

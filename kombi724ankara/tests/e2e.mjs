@@ -1,6 +1,6 @@
 // Tarayıcı testleri (Playwright/Chromium): node tests/e2e.mjs
 // Yerel test sunucusunu başlatır; sayfaları telefon, iPad ve masaüstü görünümlerinde açar;
-// menüleri, aramayı, hata kodu filtresini ve servis formunun WhatsApp mesajını uçtan uca doğrular.
+// menüleri, aramayı, marka → model → servis kaydı akışını ve servis formunun WhatsApp mesajını uçtan uca doğrular.
 import { spawn, execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -30,7 +30,7 @@ const sample = [
   '/bolgeler/', '/bolgeler/kecioren-kombi-servisi/', '/kombi-teknik-bilgi-merkezi/', '/kombi-teknik-bilgi-merkezi/kombi-parcalari/',
   '/kombi-teknik-bilgi-merkezi/kombi-parcalari/genlesme-tanki/', '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/',
   '/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/kombinin-temel-calisma-prensibi/', '/kombi-teknik-bilgi-merkezi/teknik-sozluk/',
-  '/kombi-teknik-bilgi-merkezi/kombi-markalari/vaillant/', '/kombi-hata-kodlari/', '/kombi-hata-kodlari/baymak/', '/kombi-hata-kodlari/eca/',
+  '/kombi-teknik-bilgi-merkezi/kombi-markalari/vaillant/', '/markalar/', '/markalar/baymak-kombi-servisi/', '/kombiler/',
   '/blog/', '/blog/kategori/enerji-verimliligi/', '/blog/ankara-kis-sartlarinda-verimli-isinma/', '/blog/kombi-mi-isi-pompasi-mi/', '/gorsel-kaynaklari/', '/kvkk-aydinlatma-metni/',
 ];
 const profiles = [
@@ -97,7 +97,9 @@ try {
     const page = await ctx.newPage();
     await page.goto(BASE + '/');
     await page.hover('button[aria-controls="mega-bilgi"]');
-    assert.equal(await page.isVisible('#mega-bilgi a[href="/kombi-hata-kodlari/"]'), true);
+    assert.equal(await page.isVisible('#mega-bilgi a[href="/kombi-teknik-bilgi-merkezi/kombi-arizalari/"]'), true);
+    assert.equal(await page.locator('a[href*="hata-kodlari"]').count(), 0);
+    assert.equal(await page.isVisible('.nav__item--kod > a[href="/markalar/"]'), true);
     assert.equal(await page.isVisible('.header__contact a.hline[href="https://wa.me/905357212190"]'), true);
     assert.equal(await page.locator('a[href^="tel:"]').count(), 0);
     assert.equal(await page.isVisible('.header__contact a[href^="https://wa.me/905357212190"]'), true);
@@ -175,16 +177,16 @@ try {
     assert.equal(await page.$eval(`${f} [name=model]`, (e) => e.value), 'Duotec');
     ok('modeller: model listesindeki model servis kaydını marka ve modelle hazır açar');
 
-    await page.goto(BASE + '/kombi-hata-kodlari/');
-    await page.selectOption('[data-kodbul-form] [name=marka]', 'Vaillant');
-    await page.waitForFunction(() => !document.querySelector('[data-kodbul-form] [name=kod]').disabled);
-    await page.fill('[data-kodbul-form] [name=kod]', 'F.28');
-    assert.match(await page.textContent('[data-kodbul-sonuc]'), /Genel anlamı: “Ateşleme başarısız/);
-    assert.match(await page.textContent('[data-kodbul-sonuc]'), /ekibimiz gelsin/);
-    await page.fill('[data-kodbul-form] [name=kod]', 'F.22');
-    assert.match(await page.textContent('[data-kodbul-sonuc]'), /ekibimiz gelsin/);
-    assert.match(await page.textContent('[data-kodbul-sonuc]'), /1,5 bar/);
-    ok('kod bulucu: marka ve kodla genel anlamı gösterir');
+    await page.goto(BASE + '/markalar/');
+    await page.click('.logowall a.logocard[href="/markalar/vaillant-kombi-servisi/#modeller"]');
+    await page.waitForURL(/\/markalar\/vaillant-kombi-servisi\/#modeller$/);
+    assert.equal(await page.isVisible('#modeller .seri >> nth=0'), true);
+    const ilkModel = (await page.textContent('#modeller .seri__ad >> nth=0')).trim();
+    await page.click('#modeller .seri >> nth=0');
+    await page.waitForURL(/\/servis-kaydi\//);
+    assert.equal(await page.$eval(`${f} [name=marka]`, (e) => e.value), 'Vaillant');
+    assert.equal(await page.$eval(`${f} [name=model]`, (e) => e.value), ilkModel);
+    ok(`markalar: markaya dokununca modeller açılır, model (${ilkModel}) servis kaydını hazır açar`);
 
     await page.goto(BASE + '/');
     await page.evaluate(() => { window.__opened = []; });
@@ -213,7 +215,7 @@ try {
     await ctx.close();
   }
 
-  // 4) Arama, hata kodu filtresi, sözlük
+  // 4) Arama, sözlük
   {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
@@ -221,21 +223,12 @@ try {
     await page.fill('#kb-ara-hero', 'genleşme');
     await page.waitForSelector('#kb-ara-hero-sonuc a');
     assert.match(await page.textContent('#kb-ara-hero-sonuc'), /Genleşme tankı/);
-    await page.fill('#kb-ara-hero', 'F.28');
-    await page.waitForFunction(() => /Vaillant F\.28/.test(document.querySelector('#kb-ara-hero-sonuc').textContent));
-    ok('bilgi merkezi araması: “genleşme” ve “F.28” sonuç verir');
+    ok('bilgi merkezi araması: “genleşme” sonuç verir');
 
     await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/arama/?q=bas%C4%B1n%C3%A7');
     await page.waitForSelector('[data-search-list] li');
     assert.ok((await page.locator('[data-search-list] li').count()) > 5);
     ok('arama sayfası: ?q= ile sonuç listesi oluşur');
-
-    await page.goto(BASE + '/kombi-hata-kodlari/vaillant/');
-    const totalRows = await page.locator('[data-codes] tbody tr').count();
-    await page.fill('#kod-filtre', 'F.28');
-    const visible = await page.locator('[data-codes] tbody tr:visible').count();
-    assert.ok(totalRows > 20 && visible === 1, `filtre: ${visible}/${totalRows}`);
-    ok(`hata kodu filtresi: ${totalRows} koddan “F.28” tek satıra iner`);
 
     await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/teknik-sozluk/');
     await page.fill('#sozluk-ara', 'by-pass');
@@ -264,13 +257,15 @@ try {
 
   // 5) Yönlendirmeler ve 404
   {
-    const r1 = await fetch(BASE + '/blog/kombi-hata-kodlari/', { redirect: 'manual' });
-    assert.equal(r1.status, 301); assert.equal(r1.headers.get('location'), '/kombi-hata-kodlari/');
+    const r1 = await fetch(BASE + '/kombi-hata-kodlari/vaillant/f-28/', { redirect: 'manual' });
+    assert.equal(r1.status, 301); assert.equal(r1.headers.get('location'), '/markalar/vaillant-kombi-servisi/');
+    const r1b = await fetch(BASE + '/sofben-hata-kodlari/', { redirect: 'manual' });
+    assert.equal(r1b.status, 301); assert.equal(r1b.headers.get('location'), '/markalar/');
     const r2 = await fetch(BASE + '/kecioren-kombi-servisi/', { redirect: 'manual' });
     assert.equal(r2.status, 301); assert.equal(r2.headers.get('location'), '/bolgeler/kecioren-kombi-servisi/');
     const r3 = await fetch(BASE + '/olmayan-sayfa/');
     assert.equal(r3.status, 404);
-    ok('yönlendirmeler (eski blog → hata kodu merkezi, kök ilçe adresi → /bolgeler/) ve 404 sayfası');
+    ok('yönlendirmeler (eski hata kodu adresleri → marka sayfaları, kök ilçe adresi → /bolgeler/) ve 404 sayfası');
   }
 
   console.log(`\n${passed.length} tarayıcı testi geçti.`);

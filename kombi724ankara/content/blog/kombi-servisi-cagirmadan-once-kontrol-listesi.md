@@ -9,7 +9,7 @@ cover: kombi-alt-kontrol
 coverAlt: Kombinin alt kısmındaki bağlantıları kontrol eden teknisyen
 services: kombi-tamirati, kombi-ariza-tespiti
 kb: kombi-arizalari/kombi-devreye-girmiyor, kombi-arizalari/kombi-reset-istiyor, kombi-kullanimi/kombi-basinci-nasil-ayarlanir
-related: kis-ortasinda-kombi-bozulursa, kombi-hata-kodu-dogru-nasil-okunur
+related: kis-ortasinda-kombi-bozulursa
 sources: Vaillant ecoTEC intro kullanma ve montaj kılavuzu — arıza giderme bölümü | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf; DemirDöküm Nitromix Ioni kullanma kılavuzu — kullanıcı arıza giderme tablosu | https://demirdokum.com.tr/downloads/kullanma-klavuzu-2951233.pdf
 ---
 
@@ -39,7 +39,7 @@ Kablosuz termostatlarda pil bittiğinde kombi ısıtma talebi alamaz. Termostat�
 
 ## 6. Ekranda kod var mı?
 
-Ekranda bir kod görüyorsanız harf, nokta ve rakamlarıyla birlikte not edin. Kodun anlamını yalnızca kombinizin markasına ve modeline ait kaynaktan yorumlayın; ayrıntılar için [hata kodunu doğru okuma](/blog/kombi-hata-kodu-dogru-nasil-okunur/) yazımıza bakabilirsiniz.
+Ekranda bir kod görüyorsanız harf, nokta ve rakamlarıyla birlikte not edin. Kodu servis kaydına yazmanız yeterli; kodun anlamını yalnızca kombinizin markasına ve modeline ait kaynaktan yorumlayın.
 
 ## 7. Bir kez reset deneyin
 

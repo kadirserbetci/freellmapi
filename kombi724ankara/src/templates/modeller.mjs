@@ -1,10 +1,7 @@
 // Kombi modelleri: /kombiler/ — markaların geçmişten bugüne model adları.
-// Model başına ayrı sayfa, fotoğraf, teknik bilgi veya modele özel hata kodu yazılmaz.
+// Model başına ayrı sayfa, fotoğraf veya teknik bilgi yazılmaz.
 // Her model servis kaydı formuna marka ve model önceden doldurulmuş olarak yönlendirir.
-// Hata kodları marka başına tek, genel tabloda verilir (/kombi-hata-kodlari/<marka>/).
 import { MODELLER_YOLU, markaModelListesi } from '../../content/modeller.mjs';
-import { brandBySlug as kodMarka } from '../../content/hata-kodlari.mjs';
-import { CODES_ROOT, codePath } from '../../content/bilgi-merkezi.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
@@ -49,16 +46,15 @@ ${independentBox()}
   <nav class="modelnav" aria-label="Markalar">${BRANDS.map((b) => html`<a href="#${b.slug}">${brandNameHtml(b)}</a>`)}</nav>
   ${BRANDS.map((b) => {
     if (!markaModelListesi(b.slug).length) return '';
-    const kod = kodMarka[b.slug];
     return html`<section class="modelgrup" id="${b.slug}" aria-labelledby="mg-${b.slug}">
       <h2 id="mg-${b.slug}"><span class="modelgrup__logo">${brandLogo(b)}</span>${brandNameHtml(b)} kombi modelleri</h2>
       ${modelListesiHtml(b)}
-      <p class="modelgrup__alt"><a class="link-strong" href="${brandPath(b.slug)}">${esc(b.name)} kombi servisi${icon('chev-r', 'ico ico--sm')}</a>${kod?.verified ? html`<a class="link-strong" href="${CODES_ROOT}${b.slug}/">${esc(b.name)} hata kodları${icon('chev-r', 'ico ico--sm')}</a>` : ''}</p>
+      <p class="modelgrup__alt"><a class="link-strong" href="${brandPath(b.slug)}">${esc(b.name)} kombi servisi${icon('chev-r', 'ico ico--sm')}</a></p>
     </section>`;
   })}
   <p class="muted" data-model-bos hidden>Aradığınız model listede yok. Listede olmayan modellere de hizmet veriyoruz; modeli servis kaydında yazmanız yeterli.</p>
 </div>
-${finalCta({ waMsg, formHref: '/servis-kaydi/', title: 'Modeliniz listede yok mu?', text: 'Listede olmayan marka ve modellere de hizmet veriyoruz. Modeli ve varsa ekrandaki kodu iletin.' })}`;
+${finalCta({ waMsg, formHref: '/servis-kaydi/', title: 'Modeliniz listede yok mu?', text: 'Listede olmayan marka ve modellere de hizmet veriyoruz. Servis kaydında marka ve modeli yazmanız yeterli.' })}`;
   return page({
     path,
     title: 'Kombi Modelleri: Markalara Göre Tüm Modeller | Kombi 7/24 Ankara',
@@ -107,38 +103,10 @@ export function gorselEnvanteriPage() {
   return page({ path: ENVANTER_YOLU, title: 'Görsel envanteri | Kombi 7/24 Ankara', description: 'Hizmet fotoğraflarının durumu (yönetim sayfası).', body, crumbs, noindex: true, pageType: 'yonetim' });
 }
 
-// ---------------------------------------------------------------- Hata kodu bulucu (marka → kod)
-// Kodun markadaki genel anlamını gösterir; veri /servis-modelleri.json (site.js ilk kullanımda yükler).
-// JavaScript yoksa bölüm gizli kalır; markaya göre kod tabloları sayfada zaten listelidir.
-export function kodBulucu({ baslik = 'Ekrandaki kodun anlamını bulun' } = {}) {
-  const markalar = BRANDS.filter((b) => kodMarka[b.slug]?.verified && kodMarka[b.slug].codes.length);
-  return html`<section class="kodbul" aria-labelledby="kodbul-baslik" data-kodbul hidden>
-  <div class="wrap">
-    <div class="kodbul__kutu">
-      <div class="kodbul__giris">
-        <h2 id="kodbul-baslik">${esc(baslik)}</h2>
-        <p>Markayı seçin, ekrandaki kodu yazın. Kodun o markadaki genel anlamını gösteririz; kesin neden cihaz yerinde incelenerek belirlenir.</p>
-      </div>
-      <form class="kodbul__form" data-kodbul-form>
-        <label class="kodbul__alan"><span>1. Marka</span><select name="marka"><option value="">Marka seçin</option>${markalar.map((b) => html`<option value="${esc(b.name)}">${esc(b.name)}</option>`)}</select></label>
-        <label class="kodbul__alan"><span>2. Ekrandaki kod</span><input name="kod" list="kodbul-kodlar" maxlength="12" autocomplete="off" placeholder="Örn. F.28" disabled><datalist id="kodbul-kodlar"></datalist></label>
-      </form>
-      <div class="kodbul__sonuc" data-kodbul-sonuc aria-live="polite" hidden></div>
-    </div>
-  </div>
-</section>`;
-}
-
-/** /servis-modelleri.json: marka adı → { modeller, kodlar: [[kod, genel anlam, sayfa]], yol } */
+// ---------------------------------------------------------------- Servis kaydı formu: marka → modeller
+/** /servis-modelleri.json: marka adı → { modeller } (servis kaydı formunda model önerileri) */
 export function servisModelVerisi() {
   const SM = {};
-  for (const b of BRANDS) {
-    const k = kodMarka[b.slug];
-    SM[b.name] = {
-      modeller: markaModelListesi(b.slug).map((m) => m.ad),
-      kodlar: k?.verified ? k.codes.map((c) => [c.code, c.meaning, codePath(b.slug, c.code, '')]) : [],
-      yol: k?.verified ? `${CODES_ROOT}${b.slug}/` : '',
-    };
-  }
+  for (const b of BRANDS) SM[b.name] = { modeller: markaModelListesi(b.slug).map((m) => m.ad) };
   return SM;
 }

@@ -6,7 +6,6 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontMatter } from '../src/lib/markdown.mjs';
 import { articleByKey } from '../content/bilgi-merkezi.mjs';
-import { brands } from '../content/hata-kodlari.mjs';
 import { blogCategoryBySlug } from '../content/blog-kategorileri.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -47,10 +46,6 @@ const starter = [
   ['Peteklerin üstü neden soğuk kalır?', PT('petek-neden-ustten-soguk-kalir')], ['Peteklerin altı neden soğuk kalır?', PT('petek-neden-alttan-soguk-kalir')], ['Kalorifer tesisatı nasıl temizlenir?', '/blog/petek-temizligi-oncesi-ve-sonrasi/'],
   ['Peteklerden hava nasıl alınır?', PT('peteklerde-hava-nasil-olusur')], ['Kalorifer filtresi ne işe yarar?', PT('kalorifer-filtresi-ne-ise-yarar')], ['Tesisat pompası neden önemlidir?', PT('kombi-pompasinin-gorevi-nedir')],
   ['Petek temizliği ne zaman yapılmalıdır?', '/blog/petek-temizligi-ne-zaman-yapilmali/'],
-  ...['bosch', 'buderus', 'vaillant', 'viessmann', 'demirdokum', 'baymak', 'eca', 'ariston', 'alarko', 'warmhaus', 'airfel', 'daikin', 'ferroli', 'protherm', 'immergas'].map((b) => {
-    const br = brands.find((x) => x.slug === b);
-    return [`${br.name} kombi hata kodları`, `/kombi-hata-kodlari/${b}/`, br.verified ? 'Yayında (doğrulanmış kod tablosu)' : 'Yayında (kaynak doğrulaması bekleniyor; kod listesi yok)'];
-  }),
   ['Kombi yakıt tüketimi nasıl azaltılır?', E('kombi-dogal-gaz-tuketimi-nasil-azaltilir')], ['Kombi bakımı neden önemlidir?', 'kombi-bakimi/bakimin-onemi'], ['Petek sıcaklığı kaç derece olmalıdır?', U('petek-sicakligi-nasil-ayarlanir')],
   ['Kombi sıcak su ayarı nasıl yapılır?', U('kombi-sicak-su-ayari-nasil-yapilir')], ['Oda termostatı yakıt tüketimini nasıl etkiler?', E('oda-termostati-tuketimi-nasil-etkiler')], ['Yoğuşmalı kombi verimliliği nasıl çalışır?', E('yogusmali-kombi-verimi-nasil-artirilir')],
   ['Kalorifer tesisatında ısı kaybı neden oluşur?', E('isi-kayiplari-nereden-olur')], ['Kombinin düşük verimle çalışmasının nedenleri', E('kombinin-dusuk-verimle-calismasinin-nedenleri')], ['Kombi kış hazırlığı nasıl yapılır?', '/blog/kis-oncesi-kombi-bakimi/'],

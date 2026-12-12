@@ -153,8 +153,8 @@ ${draftNotice}
     html: () => `
 ${draftNotice}
 <p>${site.domain} sitesini kullanırken aşağıdaki şartlar geçerlidir.</p>
-<h2>Hata kodları ve rehberler bilgi içindir</h2>
-<p>Hata kodu tabloları, arıza rehberleri ve blog yazıları kombinizde neler olup bittiğini anlamanız için hazırlanmıştır; tamir talimatı değildir. Aynı kod farklı model ve seride farklı bir durumu gösterebilir. Kombinin içini açmayın, gaz ve elektrik bağlantılarına dokunmayın: bu işler eğitimli teknik personel işidir ve yanlış müdahale gaz kaçağı, yangın veya karbonmonoksit zehirlenmesine yol açabilir. Kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.</p>
+<h2>Rehberler bilgi içindir</h2>
+<p>Arıza rehberleri ve blog yazıları kombinizde neler olup bittiğini anlamanız için hazırlanmıştır; tamir talimatı değildir. Kombinin içini açmayın, gaz ve elektrik bağlantılarına dokunmayın: bu işler eğitimli teknik personel işidir ve yanlış müdahale gaz kaçağı, yangın veya karbonmonoksit zehirlenmesine yol açabilir. Kendiniz müdahale etmeyin; servis kaydı açın, ekibimiz gelsin, kombinize baksın.</p>
 <p><strong>Gaz kokusu alırsanız</strong> kombiyi ve elektrik düğmelerini kullanmayın, ortamı havalandırın, binayı terk edin ve 187 Doğal Gaz Acil hattını arayın. Yaralanma veya zehirlenme şüphesinde 112’yi arayın.</p>
 <h2>Bağımsız servis bildirimi</h2>
 <p>${site.independentNotice} Garanti süresi devam eden cihazlarda üreticinin garanti şartlarını kontrol etmenizi öneririz; garanti kapsamındaki bir işlemi biz yaparsak bunun garantiyi etkileyip etkilemeyeceğini işlemden önce size söyleriz.</p>
