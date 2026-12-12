@@ -298,17 +298,23 @@ ${section({
 })}
 
 <section class="olcum" aria-labelledby="olcum-baslik">
-  <div class="wrap olcum__grid">
-    <figure class="olcum__fig">${img('ai-ekip-teknisyen-tam', 'Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen', { sizes: '(min-width: 1000px) 480px, 92vw', cls: 'olcum__img' })}<figcaption class="credit olcum__credit">Temsilî görsel</figcaption></figure>
-    <div class="olcum__metin">
-      <h2 id="olcum-baslik">Arızayı tahminle değil, ölçerek buluyoruz</h2>
-      <p>Teknisyenimiz kombinin kontrol kartını, sensörlerini, fanını ve bağlantılarını ölçü aletiyle tek tek kontrol eder. Bulduğu sorunu size gösterir; yapılacak işlemi ve ücreti işlemden önce söyler.</p>
-      <ul class="olcum__liste">
-        <li>${icon('gauge', 'ico')}<span>Kart, sensör ve fan ölçümle kontrol edilir</span></li>
-        <li>${icon('shield', 'ico')}<span>Ücret işlemden önce söylenir, karar sizindir</span></li>
-        <li>${icon('check', 'ico')}<span>Kombi çalıştırılıp test edilerek teslim edilir</span></li>
-      </ul>
-      ${ikili({ loc: 'olcum' })}
+  <div class="wrap">
+    <div class="olcum__kart">
+      <figure class="olcum__fig">
+        ${img('ai-ekip-teknisyen-genis', 'Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen; yanında takım çantası ve alet panosu', { sizes: '(min-width: 1100px) 480px, (min-width: 900px) 42vw, 92vw', cls: 'olcum__img' })}
+        <span class="olcum__rozet">${icon('gauge', 'ico ico--sm')}Ölçü aletiyle teşhis</span>
+        <figcaption class="olcum__credit">Temsilî görsel</figcaption>
+      </figure>
+      <div class="olcum__metin">
+        <h2 id="olcum-baslik">Arızayı tahminle değil, ölçerek buluyoruz</h2>
+        <p class="olcum__giris">Parça değiştirmeden önce nedeni buluruz. Teknisyenimiz kombiyi ölçer, sorunu size gösterir ve onayınızı aldıktan sonra işe başlar.</p>
+        <ol class="olcum__adimlar">
+          <li><span class="olcum__no" aria-hidden="true">1</span><strong>Ölçer</strong><span>Kart, sensör ve fan ölçü aletiyle kontrol edilir.</span></li>
+          <li><span class="olcum__no" aria-hidden="true">2</span><strong>Söyler</strong><span>Sorun ve ücret işlemden önce bildirilir; karar sizindir.</span></li>
+          <li><span class="olcum__no" aria-hidden="true">3</span><strong>Test eder</strong><span>Kombi çalıştırılıp denenerek teslim edilir.</span></li>
+        </ol>
+        ${ikili({ loc: 'olcum' })}
+      </div>
     </div>
   </div>
 </section>

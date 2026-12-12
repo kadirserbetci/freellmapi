@@ -3388,14 +3388,23 @@ p, li { text-wrap: pretty; }
 .buyut__kapat { position: absolute; top: -.5rem; right: -.5rem; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #0b2545; display: grid; place-items: center; cursor: pointer; z-index: 1; }
 .buyut__kapat:focus-visible { outline: 3px solid var(--accent, #e03400); outline-offset: 2px; }
 
-/* Ana sayfa: ölçümle teşhis bandı (tek başına teknisyen görseli) */
-.olcum { padding: clamp(48px, 7vw, 88px) 0; background: #fff; }
-.olcum__grid { display: grid; gap: clamp(24px, 4vw, 56px); align-items: center; }
-.olcum__fig { position: relative; margin: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 48px -28px rgba(11, 37, 69, .45); }
-.olcum__img { display: block; width: 100%; height: auto; }
-.olcum__credit { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 4px 10px; border-radius: 8px; background: rgba(11, 37, 69, .78); color: #fff; font-size: .8rem; }
-.olcum__metin h2 { margin: 0 0 .9rem; }
-.olcum__liste { list-style: none; padding: 0; margin: 1.25rem 0 1.5rem; display: grid; gap: .7rem; }
-.olcum__liste li { display: flex; gap: .65rem; align-items: flex-start; font-weight: 600; }
-.olcum__liste .ico { flex: none; width: 22px; height: 22px; color: var(--accent, #e03400); margin-top: 2px; }
-@media (min-width: 900px) { .olcum__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+/* Ana sayfa: ölçümle teşhis bandı — açık zeminde lacivert kart, görselin tamamı (4:3) */
+.olcum { padding: clamp(40px, 6vw, 80px) 0; background: var(--porcelain); }
+.olcum__kart { position: relative; display: grid; gap: clamp(22px, 3.5vw, 44px); align-items: center; max-width: 1080px; margin: 0 auto; padding: clamp(14px, 2.4vw, 28px); border-radius: 28px; background: var(--navy); color: var(--on-navy); overflow: hidden; isolation: isolate; }
+.olcum__kart::before { content: ""; position: absolute; inset: auto -12% -55% auto; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(224, 52, 0, .32), transparent); z-index: -1; pointer-events: none; }
+.olcum__fig { position: relative; margin: 0; border-radius: 18px; overflow: hidden; background: var(--navy-2); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+.olcum__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.olcum__rozet { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: 999px; background: #fff; color: var(--navy); font-weight: 700; font-size: .85rem; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45); }
+.olcum__rozet .ico { color: var(--ember); }
+.olcum__credit { position: absolute; right: 10px; bottom: 10px; margin: 0; padding: 3px 9px; border-radius: 7px; background: rgba(11, 37, 69, .78); color: #fff; font-size: .75rem; }
+.olcum__metin { padding: clamp(4px, 1vw, 12px) clamp(6px, 1.4vw, 16px) clamp(10px, 1.4vw, 16px); }
+.olcum__metin h2 { margin: 0 0 .7rem; color: var(--on-navy); font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.05rem); line-height: 1.12; }
+.olcum__giris { margin: 0 0 1.3rem; color: var(--muted-on-navy); max-width: 46ch; }
+.olcum__adimlar { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: 10px; counter-reset: none; }
+.olcum__adimlar li { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: start; align-content: start; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+.olcum__no { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ember); color: #fff; font-weight: 800; }
+.olcum__adimlar strong { color: #fff; line-height: 1.25; }
+.olcum__adimlar li > span:last-child { color: var(--muted-on-navy); font-size: .95rem; line-height: 1.45; }
+@media (min-width: 640px) { .olcum__adimlar { grid-template-columns: repeat(3, minmax(0, 1fr)); } .olcum__adimlar li { grid-template-columns: 1fr; row-gap: 6px; } .olcum__no { grid-row: auto; } }
+@media (min-width: 900px) { .olcum__kart { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } .olcum__adimlar { grid-template-columns: 1fr; } .olcum__adimlar li { grid-template-columns: 34px 1fr; row-gap: 0; } .olcum__no { grid-row: span 2; } }
+@media (min-width: 1150px) { .olcum__adimlar { grid-template-columns: repeat(3, minmax(0, 1fr)); } .olcum__adimlar li { grid-template-columns: 1fr; row-gap: 6px; } .olcum__no { grid-row: auto; } }
