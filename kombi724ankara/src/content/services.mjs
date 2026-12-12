@@ -22,7 +22,7 @@ const baseServices = [
     formValue: 'Kombi Tamiri / Onarım',
     wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde bir arıza bulunuyor. Servis talebi oluşturmak istiyorum.',
     icon: 'wrench',
-    image: 'saha-fan',
+    image: 'ai-ekip-yanma',
     imageAlt: 'Arızalı fan motorunu kombiden söken teknisyen',
     title: 'Ankara Kombi Arıza Servisi ve Tamiri | Kombi 7/24 Ankara',
     description:
@@ -111,7 +111,7 @@ const baseServices = [
     formValue: 'Kombi Yıllık Bakımı',
     wa: 'Merhaba, Kombi 7/24 Ankara. Kombi bakımı hakkında bilgi almak ve servis talebi oluşturmak istiyorum.',
     icon: 'brush',
-    image: 'saha-bakim',
+    image: 'ai-ekip-bakim',
     imageAlt: 'Bakım sırasında ön kapağı açılmış kombi',
     title: 'Ankara Kombi Bakımı | Yıllık Periyodik Bakım | Kombi 7/24 Ankara',
     description:
@@ -183,7 +183,7 @@ const baseServices = [
     formValue: 'Petek Temizliği',
     wa: 'Merhaba, Kombi 7/24 Ankara. Petek temizliği hakkında bilgi almak ve servis talebi oluşturmak istiyorum.',
     icon: 'radiator',
-    image: 'saha-petek',
+    image: 'ai-petek-temizleme-makinesi',
     imageAlt: 'Petek temizleme makinesi radyatöre bağlıyken çalışan teknisyen, yanda tesisattan alınan kirli su',
     title: 'Ankara Petek Temizliği | Makineli Kalorifer Petek Temizliği',
     description:
@@ -254,7 +254,7 @@ const baseServices = [
     wa: 'Merhaba, Kombi 7/24 Ankara. Kombimde arıza tespiti / genel kontrol yaptırmak istiyorum.',
     icon: 'check',
     illus: 'clipboard',
-    image: 'saha-kontrol',
+    image: 'ai-ekip-olcum',
     imageAlt: 'Ön kapağı açık kombide ölçüm cihazıyla kontrol',
     title: 'Kombi Arıza Tespiti ve Genel Kontrol | Ankara Kombi Servisi',
     description:
@@ -319,7 +319,7 @@ const baseServices = [
     formValue: 'Kombi Revizyonu',
     wa: 'Merhaba, Kombi 7/24 Ankara. Kombi revizyonu hakkında bilgi almak ve servis talebi oluşturmak istiyorum.',
     icon: 'cycle',
-    image: 'saha-revizyon',
+    image: 'ai-ekip-revizyon',
     imageAlt: 'Kapağı açık kombide fan ve yanma grubu',
     title: 'Ankara Kombi Revizyonu | Eski Kombiler İçin Kapsamlı Yenileme',
     description:
@@ -384,15 +384,8 @@ export const formDistricts = ['Çankaya', 'Keçiören', 'Altındağ', 'Etimesgut
 export const formBrands = [...BRAND_NAMES, 'Diğer'];
 // Yapay zekâ görselleri (src/content/ai-gorseller.json) hizmet görsellerinin yerine geçer
 for (const s of services) { const g = aiFor('hizmet:' + s.slug); if (g) { s.image = g.name; s.imageAlt = g.title; } }
-// İşletme sahibinin isteği: hizmet sayfalarının üst görseli gerçek servis fotoğrafıdır (hizmet kartları yapay zekâ görselinde kalır)
-const GERCEK_UST = {
-  'kombi-tamirati': ['saha-ariza', 'Onarım için ön kapağı açılmış kombinin yanma odası ve eşanjörü'],
-  'petek-temizligi': ['saha-petek', 'Makineli petek temizliği yapan Kombi 7/24 Ankara teknisyeni'],
-  'kombi-ariza-tespiti': ['saha-kontrol', 'Ön kapağı açık kombide ölçüm cihazıyla arıza tespiti'],
-  'kombi-revizyonu': ['saha-revizyon', 'Revizyon için açılmış kombinin fan ve yanma grubu'],
-  'kombi-anakart-tamiri': ['saha-anakart', 'Atölyede onarım için incelenen kombi elektronik ana kartı'],
-};
-for (const s of services) { const u = GERCEK_UST[s.slug]; if (u) { s.ustGorsel = u[0]; s.ustAlt = u[1]; } }
+// İşletme sahibinin isteği (Aralık 2026): gerçek saha fotoğrafları yalnızca “Sahadan gerçek kareler” bölümlerinde;
+// hizmet sayfalarının üst görseli ve kartlar yapay zekâ görselidir.
 // İşletme sahibinin isteği (Aralık 2026): kombi bakımı sayfasının üst görseli daha iyi bir yapay zekâ görseli olsun
 { const b = services.find((s) => s.slug === 'kombi-bakimi'); b.ustGorsel = 'ai-kombi-bakimi'; b.ustAlt = 'Ön kapağı açılmış kombide fırçayla yanma odası ve brülör temizliği yapan teknisyen'; }
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));

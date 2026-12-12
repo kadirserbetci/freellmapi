@@ -10,7 +10,7 @@ export const newServices = [
     menuName: 'Anakart Tamiri',
     formValue: 'Kombi Anakart Tamiri',
     icon: 'board',
-    image: 'saha-anakart',
+    image: 'ai-ekip-anakart',
     imageAlt: 'Atölyede incelenen kombi elektronik ana kartı',
     title: 'Ankara Kombi Anakart Tamiri | Elektronik Kart Arıza Tespiti',
     description: 'Ankara’da kombi anakart tamiri: elektronik kart arıza tespiti, bileşen düzeyinde onarım, bağlantı ve sensör kontrolleri. Ücret işlemden önce bildirilir.',

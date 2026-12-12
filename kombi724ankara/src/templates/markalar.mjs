@@ -73,7 +73,6 @@ export const brandLogoMarquee = () => html`<section class="markabant" aria-label
         ${icon('chev-r', 'ico markabant__ok')}
       </a></li>
     </ul>
-    <p class="markabant__not">${DISCLAIMER}</p>
   </div>
 </section>`;
 

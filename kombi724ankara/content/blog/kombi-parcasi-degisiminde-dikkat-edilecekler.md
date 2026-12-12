@@ -5,7 +5,7 @@ description: Kombide parça değişimi öncesi doğru tespit, uyumlu parça, üc
 date: 2026-10-28
 updated: 2026-12-01
 category: kombi-parcalari
-cover: saha-kontrol
+cover: ai-ekip-revizyon
 coverAlt: Ön kapağı açılmış kombide parça kontrolü
 services: kombi-tamirati
 kb: kombi-parcalari/elektronik-ana-kart, kombi-parcalari/sirkulasyon-pompasi, kombi-parcalari/uc-yollu-vana

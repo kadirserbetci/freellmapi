@@ -5,7 +5,7 @@ description: Arızalı kombiyi tamir ettirmek mi yoksa yenisini almak mı mantı
 date: 2026-11-21
 updated: 2026-12-01
 category: kombi-karsilastirmalari
-cover: saha-revizyon
+cover: ai-kombi-revizyonu
 coverAlt: Revizyon için ön kapağı açılmış kombi
 services: kombi-revizyonu, kombi-tamirati, kombi-anakart-tamiri
 kb: kombi-bakimi/kombi-ic-temizligi-ve-revizyon-farki, kombi-nasil-calisir/konvansiyonel-ve-yogusmali-kombi-farklari, enerji-verimliligi/kombi-kapasitesi-nasil-secilir

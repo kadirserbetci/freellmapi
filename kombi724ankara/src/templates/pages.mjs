@@ -246,7 +246,6 @@ export function homePage(posts = []) {
     <ul class="gx__marka-liste" aria-labelledby="gx-marka">
       ${BRANDS.map((b) => html`<li><a href="${brandPath(b.slug)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}
     </ul>
-    <p class="gx__marka-not">Bağımsız kombi servisiyiz; logoları gösterilen markaların yetkili servisi değildir.</p>
   </div></div>
   <div class="wrap">
     <form class="quick" action="https://wa.me/${site.whatsapp.number}" method="get" target="_blank" rel="noopener" data-quick-form aria-labelledby="hizli-baslik">
@@ -787,7 +786,7 @@ export function aboutPage() {
     crumbs,
     h1: about.h1,
     lead: about.lead,
-    media: html`<figure class="phero__fig">${img('saha-petek', 'Makineli petek temizliği yapan Kombi 7/24 Ankara teknisyeni', { loading: 'eager', sizes: '(min-width: 1000px) 520px, 92vw' })}${gercekRozet()}</figure>`,
+    media: html`<figure class="phero__fig">${img('ai-ankara-kombi-servisi', 'Evde kombinin başında çalışan teknisyen', { loading: 'eager', sizes: '(min-width: 1000px) 520px, 92vw' })}<figcaption class="credit">Temsilî görsel</figcaption></figure>`,
     ctas: ctaTrio({ loc: 'hakkimizda-hero' }),
   })}
 <div class="wrap content-grid content-grid--wide">
@@ -809,7 +808,7 @@ export function aboutPage() {
   </article>
   <div class="content-grid__side">${sideCard({ loc: 'hakkimizda-yan' })}</div>
 </div>
-${section({ cls: 'section--alt', title: 'Sahadan kareler', headId: 'saha', body: html`<div class="gallery">
+${section({ cls: 'section--alt', title: 'Sahadan gerçek kareler', headId: 'saha', body: html`<div class="gallery">
   <figure>${img('saha-kontrol', 'Ön kapağı açık kombinin iç aksamında kontrol', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>İç aksam kontrolü</figcaption></figure>
   <figure>${img('saha-bakim', 'Bakım için açılmış kombinin fan ve brülör bölümü', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Periyodik bakım</figcaption></figure>
   <figure>${img('saha-ariza', 'Yanma odası ve eşanjör', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Yanma odası ve eşanjör</figcaption></figure>

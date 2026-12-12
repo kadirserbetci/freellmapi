@@ -570,7 +570,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/saha-ariza.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/ai-kombi-tamiri.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -1023,7 +1023,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/saha-revizyon.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/ai-kombi-bakimi.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/bakimsiz-sorunlar.svg</image:loc>
@@ -1050,7 +1050,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/saha-revizyon.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/ai-kombi-revizyonu.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/bakim-revizyon-farki.svg</image:loc>
@@ -1281,7 +1281,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/saha-petek.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/ai-petek-temizleme-makinesi.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/petek-temizligi-nedir.svg</image:loc>
@@ -1311,7 +1311,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/saha-petek.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/ai-petek-temizleme-makinesi.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/petek-alttan-soguk.svg</image:loc>
@@ -2568,7 +2568,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/saha-revizyon.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/ai-kombi-revizyonu.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2631,7 +2631,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/saha-kontrol.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/ai-ekip-revizyon.jpg</image:loc>
     </image:image>
   </url>
   <url>

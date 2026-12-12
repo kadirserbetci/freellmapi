@@ -107,7 +107,7 @@ Yoğuşmalı kombilerin yüksek verimi, gaz-hava oranının dar bir aralıkta tu
     slug: 'bakimsiz-kombide-gorulen-sorunlar',
     title: 'Bakımsız kombide görülen sorunlar',
     desc: 'Bakım yapılmayan kombide zamanla hangi sorunlar ortaya çıkar? Kurumlanma, kireç, ateşleme sorunları, sifon tıkanması, genleşme tankı ve güvenlik riskleri.',
-    image: 'saha-revizyon', imageAlt: 'Ön kapağı açılmış, bakım gerektiren bir kombi',
+    image: 'ai-kombi-bakimi', imageAlt: 'Ön kapağı açılmış kombide bakım yapan teknisyen',
     service: 'kombi-bakimi',
     parts: ['ana-esanjor', 'bruler', 'atesleme-elektrodu', 'kondens-sifonu', 'genlesme-tanki'],
     related: ['kombi-bakimi/bakimin-onemi', 'kombi-bakimi/kombi-ic-temizligi-ve-revizyon-farki', 'kombi-arizalari/kombi-fazla-gaz-yakiyor'],
@@ -208,7 +208,7 @@ Servis gelmeden önce kombinin kapağını açmayın, gaz veya elektrik bağlant
     slug: 'kombi-ic-temizligi-ve-revizyon-farki',
     title: 'Kombi bakımı ile revizyonu arasındaki fark',
     desc: 'Kombi bakımı ile kombi revizyonu arasındaki fark nedir? Kapsam, süre, hangi durumda hangisinin gerektiği ve revizyonun yeni kombi almaya göre değerlendirilmesi.',
-    image: 'saha-revizyon', imageAlt: 'Revizyon için ön kapağı açılmış kombi',
+    image: 'ai-kombi-revizyonu', imageAlt: 'Revizyon için açılmış kombi',
     service: 'kombi-revizyonu',
     related: ['kombi-bakimi/bakimsiz-kombide-gorulen-sorunlar', 'kombi-bakimi/kombi-bakimi-nasil-yapilir'],
     body: `## Kısaca
