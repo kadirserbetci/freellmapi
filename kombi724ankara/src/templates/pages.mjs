@@ -34,7 +34,7 @@ export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
 };
 import {
   waAraHref, waAraIpucu, waIkon, waHref, waServiceMsg, ikili, araKart, yazKartKisa, eylemSeti, formKart, gonderKart, mapEmbed, callBtn, waBtn, formBtn, ctaTrio, breadcrumbs, section, trustStrip, featureCard, symptomList,
-  chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, byGroup, orderedDistricts,
+  chipLinks, processSteps, districtGrid, serviceAreaMap, ogFor, faqList, selfCheck, reviewsPanel, googleMapsSection, socialLinks, finalCta, sideCard, serviceForm, img, imageManifest, byGroup, orderedDistricts,
   sahneImg, sahneFig, sahneler, sahneByKey, SAHNE_GRUPLARI,
 } from './components.mjs';
 
@@ -77,6 +77,10 @@ const SAHA = {
   'saha-test': ['Onarım sonrası çalıştırılarak test edilen kombi', 'Çalıştırarak test'],
   'saha-baca': ['Pencereden dışarı çıkan kombi bacası', 'Baca çıkışı kontrolü'],
 };
+/** Tüm gerçek saha fotoğrafları, kırpılmadan: /sahadan-kareler/ */
+export const SAHA_YOLU = '/sahadan-kareler/';
+const SAHA_SIRA = ['saha-petek', 'saha-kontrol', 'saha-fan', 'saha-anakart', 'saha-panel', 'saha-bakim', 'saha-ariza', 'saha-revizyon', 'saha-esanjor', 'saha-acik', 'saha-test', 'saha-baca'];
+const tumKareler = (sayi = SAHA_SIRA.length) => html`<a class="saha-tumu" href="${SAHA_YOLU}">${icon('camera', 'ico ico--sm')}<span>Tüm saha fotoğraflarını görün (${sayi})</span>${icon('chev-r', 'ico ico--sm')}</a>`;
 const sahaFig = (n, sizes = '(min-width: 900px) 300px, 46vw') => html`<figure class="saha-kare">${img(n, SAHA[n][0], { sizes })}<figcaption>${SAHA[n][1]}</figcaption></figure>`;
 /** Hizmet sayfalarında "Sahadan" şeridi: o işe ait gerçek kareler (petek temizliğinde video) */
 const SAHA_HIZMET = {
@@ -96,7 +100,8 @@ const sahaSeridi = (slug) => {
   return html`<section class="saha" aria-labelledby="saha-baslik">
     <h2 id="saha-baslik">Sahadan gerçek kareler</h2>
     <p class="saha__not">${icon('camera', 'ico ico--sm')}Ekibimizin servis sırasında çektiği fotoğraflar. Yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır; içerikleri değiştirilmemiştir.</p>
-    ${slug === 'petek-temizligi' ? html`<div class="saha__video-wrap">${petekVideo()}<div class="saha__video-yazi"><p><strong>Peteklerin içinden ne çıkıyor?</strong> Makine, tesisata temizlik suyunu basınçla dolaştırır; çamur, pas ve tortu bu su ile dışarı alınır. Videoda bir petek temizliğinde boşaltılan kirli suyu görüyorsunuz.</p></div></div>` : html`<div class="saha__grid">${kareler.map((n) => sahaFig(n))}</div>`}
+    ${slug === 'petek-temizligi' ? html`<div class="saha__video-wrap">${petekVideo()}<div class="saha__video-yazi"><p><strong>Peteklerin içinden ne çıkıyor?</strong> Petekler basınçlı hava ve suyla tek tek, ilaç kullanılmadan yıkanır; çamur, pas ve tortu bu su ile dışarı alınır. Videoda bir petek temizliğinde boşaltılan kirli suyu görüyorsunuz.</p></div></div>` : html`<div class="saha__grid">${kareler.map((n) => sahaFig(n))}</div>`}
+    ${tumKareler()}
   </section>`;
 };
 
@@ -123,7 +128,7 @@ const HOME_DOES = {
   'kombi-bakimi': ['Yanma odası ve brülör temizliği', 'Fan, baca bağlantısı ve elektrot kontrolü', 'Genleşme tankı ön basıncının ölçülmesi'],
   'kombi-revizyonu': ['Yenilenmesi gereken parçaların belirlenmesi', 'Parça listesi ve ücret işlemden önce paylaşılır', 'Revizyon sonrası iki modda test ve teslim'],
   'kombi-anakart-tamiri': ['Besleme, röle ve sürücü devrelerinin ölçülmesi', 'Nem, oksitlenme ve lehim çatlaklarının incelenmesi', 'Onarılabilir arızalarda bileşen düzeyinde onarım'],
-  'petek-temizligi': ['Makine tesisata bağlanır, solüsyon dolaştırılır', 'Petekler basınçlı suyla yıkanır, sistem durulanır', 'Hava alınır, basınç ayarlanır, her petek kontrol edilir'],
+  'petek-temizligi': ['Makine tesisata bağlanır, petekler tek tek ele alınır', 'Petekler basınçlı hava ve suyla, ilaçsız yıkanır', 'Tesisat temiz suyla doldurulur, havası alınır, kombi test edilir'],
   'kombi-ariza-tespiti': ['Gaz, su, elektrik ve baca bağlantılarının kontrolü', 'Ateşleme, alev denetimi ve emniyet elemanları', 'Pompa ve üç yollu vananın iki modda çalışması'],
 };
 
@@ -292,6 +297,22 @@ ${section({
   body: processSteps(),
 })}
 
+<section class="olcum" aria-labelledby="olcum-baslik">
+  <div class="wrap olcum__grid">
+    <figure class="olcum__fig">${img('ai-ekip-teknisyen-tam', 'Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen', { sizes: '(min-width: 1000px) 480px, 92vw', cls: 'olcum__img' })}<figcaption class="credit olcum__credit">Temsilî görsel</figcaption></figure>
+    <div class="olcum__metin">
+      <h2 id="olcum-baslik">Arızayı tahminle değil, ölçerek buluyoruz</h2>
+      <p>Teknisyenimiz kombinin kontrol kartını, sensörlerini, fanını ve bağlantılarını ölçü aletiyle tek tek kontrol eder. Bulduğu sorunu size gösterir; yapılacak işlemi ve ücreti işlemden önce söyler.</p>
+      <ul class="olcum__liste">
+        <li>${icon('gauge', 'ico')}<span>Kart, sensör ve fan ölçümle kontrol edilir</span></li>
+        <li>${icon('shield', 'ico')}<span>Ücret işlemden önce söylenir, karar sizindir</span></li>
+        <li>${icon('check', 'ico')}<span>Kombi çalıştırılıp test edilerek teslim edilir</span></li>
+      </ul>
+      ${ikili({ loc: 'olcum' })}
+    </div>
+  </div>
+</section>
+
 ${factsBand()}
 
 ${section({
@@ -320,6 +341,7 @@ ${section({
         <li class="mosaic__d">${img('saha-petek', 'Evde makineli petek temizliği yapan Kombi 7/24 Ankara teknisyeni', { sizes: '(min-width: 1000px) 520px, 92vw' })}</li>
       </ul>
       <p class="mosaic__note">Kombi 7/24 Ankara’nın gerçek servis fotoğrafları; yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır.</p>
+      ${tumKareler()}
     </figure>
   </div>`,
 })}
@@ -815,13 +837,43 @@ ${section({ cls: 'section--alt', title: 'Sahadan gerçek kareler', headId: 'saha
   <figure>${img('saha-revizyon', 'Fan ve yanma grubu', { sizes: '(min-width: 900px) 280px, 45vw' })}<figcaption>Fan ve yanma grubu</figcaption></figure>
   ${['saha-fan', 'saha-anakart', 'saha-panel', 'saha-petek'].map((n) => html`<figure>${img(n, SAHA[n][0], { sizes: '(min-width: 900px) 380px, 45vw' })}<figcaption>${SAHA[n][1]}</figcaption></figure>`)}
 </div>
-<p class="gallery__not">${icon('camera', 'ico ico--sm')}Gerçek servis fotoğraflarımız. Yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır; içerikleri değiştirilmemiştir.</p>` })}
+<p class="gallery__not">${icon('camera', 'ico ico--sm')}Gerçek servis fotoğraflarımız. Yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır; içerikleri değiştirilmemiştir.</p>
+${tumKareler()}` })}
 ${factsBand()}
 ${section({ title: 'Hizmet bölgemiz', headId: 'bolge', intro: 'Keçiören Osmangazi’deki merkezimizden Ankara’nın 9 ilçesine hizmet veriyoruz. İlçenize dokunarak o bölgenin sayfasını açabilirsiniz.', body: serviceAreaMap() })}
 ${section({ cls: 'section--alt', title: 'Hizmet verdiğimiz markalar', headId: 'markalar', body: brandLogoRow() })}
 ${googleMapsSection({ id: 'konumumuz' })}
 ${finalCta()}`;
   return page({ path: '/hakkimizda/', title: about.title, description: about.description, body, crumbs, pageType: 'about' });
+}
+
+export function sahaGaleriPage() {
+  const crumbs = [HOME, { name: 'Sahadan gerçek kareler', path: SAHA_YOLU }];
+  const body = html`${pageHero({
+    crumbs,
+    h1: 'Sahadan gerçek kareler',
+    lead: 'Ekibimizin Ankara’daki servis işlerinde çektiği fotoğraflar. Kareler kırpılmadan, çekildiği oranda gösterilir; yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır. Büyütmek için fotoğrafa dokunun.',
+    ctas: ctaTrio({ loc: 'saha-galeri-hero' }),
+  })}
+<section class="section" aria-labelledby="saha-galeri-baslik">
+  <div class="wrap">
+    <h2 id="saha-galeri-baslik" class="sr-only">Fotoğraflar</h2>
+    <ul class="sgaleri">${SAHA_SIRA.map((n, i) => {
+      const t = imageManifest[n + '-tam'];
+      return html`<li class="sgaleri__oge"><figure>
+      <a class="sgaleri__link" href="/images/${n}-tam-${t.widths[t.widths.length - 1]}.webp" data-buyut data-w="${t.w}" data-h="${t.h}">${img(n + '-tam', SAHA[n][0], { sizes: '(min-width: 1100px) 340px, (min-width: 640px) 46vw, 92vw', loading: i < 2 ? 'eager' : 'lazy', cls: 'sgaleri__img' })}<span class="sr-only"> (büyüt)</span></a>
+      <figcaption>${SAHA[n][1]}</figcaption>
+    </figure></li>`;
+    })}</ul>
+    ${petekVideo()}
+  </div>
+</section>
+<dialog class="buyut" aria-label="Büyütülmüş fotoğraf" data-buyut-pencere>
+  <form method="dialog"><button class="buyut__kapat" type="submit" aria-label="Kapat">${icon('close', 'ico')}</button></form>
+  <figure data-buyut-fig><figcaption data-buyut-yazi></figcaption></figure>
+</dialog>
+${finalCta()}`;
+  return page({ path: SAHA_YOLU, title: 'Sahadan Gerçek Kareler | Kombi 7/24 Ankara', description: 'Kombi 7/24 Ankara ekibinin servis işlerinde çektiği gerçek fotoğraflar: kombi bakımı, arıza tespiti, fan ve anakart onarımı, makineli petek temizliği.', body, crumbs });
 }
 
 export function contactPage() {

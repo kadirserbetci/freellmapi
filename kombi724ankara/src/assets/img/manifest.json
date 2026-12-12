@@ -116,6 +116,102 @@
    795
   ]
  },
+ "saha-kontrol-tam": {
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-bakim-tam": {
+  "w": 1000,
+  "h": 1777,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-ariza-tam": {
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-revizyon-tam": {
+  "w": 1000,
+  "h": 1333,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-petek-tam": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "saha-fan-tam": {
+  "w": 1125,
+  "h": 2000,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-anakart-tam": {
+  "w": 1125,
+  "h": 2000,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-panel-tam": {
+  "w": 2000,
+  "h": 1125,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "saha-esanjor-tam": {
+  "w": 1125,
+  "h": 2000,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-acik-tam": {
+  "w": 1125,
+  "h": 2000,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-test-tam": {
+  "w": 1125,
+  "h": 2000,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "saha-baca-tam": {
+  "w": 1125,
+  "h": 2000,
+  "widths": [
+   480,
+   960
+  ]
+ },
  "kombi-teknisyen-ayar": {
   "w": 1024,
   "h": 612,

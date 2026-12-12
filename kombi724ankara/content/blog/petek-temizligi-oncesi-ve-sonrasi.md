@@ -3,7 +3,7 @@ title: Petek Temizliği Öncesi ve Sonrası: Hazırlık ve İlk Hafta
 seoTitle: Petek Temizliği Öncesi ve Sonrası Yapılacaklar | Kombi 7/24 Ankara
 description: Petek temizliğinden önce evde yapılacak hazırlıklar, temizlik günü süreç, temizlik sonrası ilk hafta basınç ve hava kontrolü, beklenen sonuçlar ve dikkat edilecek belirtiler.
 date: 2026-10-24
-updated: 2026-12-01
+updated: 2026-12-12
 category: petek-temizligi
 cover: petek-bosaltma
 coverAlt: Tesisattan boşaltılan koyu renkli su
@@ -13,7 +13,7 @@ related: petek-temizligi-ne-zaman-yapilmali, petek-temizligi-yontemleri-karsilas
 sources: Üretici kılavuzlarında tesisat doldurma ve hava alma talimatları — Vaillant ecoTEC intro | https://www.vaillant.com.tr/downloads/ecotec-intro-0020289236-08-2753413.pdf
 ---
 
-Petek temizliği; tesisatta biriken çamur ve tortunun bir temizleme makinesi ve uygun kimyasallarla uzaklaştırılmasıdır. İşlemin verimli geçmesi ve sonrasında sorun yaşanmaması için evde yapılacak küçük hazırlıklar ve ilk haftadaki birkaç kontrol önemlidir.
+Petek temizliği; tesisatta biriken çamur ve tortunun, petekler basınçlı hava ve suyla tek tek yıkanarak uzaklaştırılmasıdır. İlaç (kimyasal) kullanılmaz. İşlemin verimli geçmesi ve sonrasında sorun yaşanmaması için evde yapılacak küçük hazırlıklar ve ilk haftadaki birkaç kontrol önemlidir.
 
 ## Temizlikten önce
 
@@ -25,7 +25,7 @@ Petek temizliği; tesisatta biriken çamur ve tortunun bir temizleme makinesi ve
 
 ## Temizlik günü
 
-Süreç genel olarak şöyle ilerler: ön kontrol, makinenin bağlanması, temizleyicinin dolaştırılması, peteklerin tek tek yıkanması, kirli suyun tahliyesi, durulama, gerekirse koruyucu eklenmesi, doldurma ve hava alma. Ayrıntılar için [petek temizliği nedir](/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-temizligi-nedir/) sayfasına bakabilirsiniz.
+Süreç genel olarak şöyle ilerler: ön kontrol, makinenin bağlanması, peteklerin basınçlı hava ve suyla tek tek yıkanması, kirli suyun tahliyesi, tesisatın temiz suyla doldurulması ve en son peteklerin havasının alınması. Kombi bakımı da aynı ziyarette yapılırsa iki işlemin etkisi tam görülür; biri yapılmazsa diğerinin etkisi eksik kalır. Ayrıntılar için [petek temizliği nedir](/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-temizligi-nedir/) sayfasına bakabilirsiniz.
 
 Temizlik sırasında kombi kısa süreli devre dışı kalır; sıcak su da kullanılamayabilir.
 

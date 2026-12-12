@@ -41,6 +41,7 @@ ${contactBlock()}
 <thead><tr><th scope="col">Nerede</th><th scope="col">Hangi bilgiler</th></tr></thead>
 <tbody>
 <tr><th scope="row">Servis kayıt ve iletişim formu</th><td>Ad soyad, telefon, ilçe, mahalle, açık adres, kombi markası ve modeli, ekrandaki hata kodu, talep türü, tercih ettiğiniz gün ve saat, açıklamanız. Form bu bilgileri <strong>hiçbir sunucuya göndermez ve saklamaz</strong>; cihazınızda bir WhatsApp mesajına çevirir. Bilgiler ancak siz WhatsApp’ta “Gönder”e bastığınızda bize ulaşır.</td></tr>
+<tr><th scope="row">Fiyat teklifi formu</th><td>Talep türü, kombi markası ve modeli, ilçe, mahalle ve notunuz. Form bu bilgileri <strong>hiçbir sunucuya göndermez ve saklamaz</strong>; yalnızca WhatsApp’ta açılan mesajı hazırlar. Mesaj siz gönderdiğinizde bize ulaşır.</td></tr>
 <tr><th scope="row">WhatsApp yazışması ve araması</th><td>Telefon numaranız, WhatsApp profil adınız, mesajlarınız, gönderdiğiniz kombi ve arıza fotoğrafları ya da videoları, arama kaydı (görüşme içeriği kaydedilmez).</td></tr>
 <tr><th scope="row">Servis ziyareti</th><td>Hizmet adresi, kombinin marka, model ve seri numarası, tespit edilen arıza ve yapılan işlem, gerektiğinde işlem öncesi ve sonrası çekilen cihaz fotoğrafları (yalnızca kombi ve tesisat; evinizin ya da kişilerin görüntüsü değil).</td></tr>
 <tr><th scope="row">Fatura ve ödeme</th><td>Fatura için ad soyad veya unvan, adres, istenirse vergi kimlik numarası. Kartla ödemede kart bilgileri bize değil, bankanın POS cihazına iletilir.</td></tr>
@@ -149,7 +150,7 @@ ${draftNotice}
   'kullanim-sartlari': {
     title: 'Kullanım Şartları | Kombi 7/24 Ankara',
     h1: 'Kullanım Şartları',
-    description: 'Kombi 7/24 Ankara sitesindeki hata kodu, rehber ve blog içeriklerinin niteliği, servis kaydının işleyişi ve içeriklerin kullanımı.',
+    description: 'Kombi 7/24 Ankara sitesindeki bilgi merkezi, rehber ve blog içeriklerinin niteliği, servis kaydının işleyişi ve içeriklerin kullanımı.',
     html: () => `
 ${draftNotice}
 <p>${site.domain} sitesini kullanırken aşağıdaki şartlar geçerlidir.</p>
@@ -162,7 +163,7 @@ ${draftNotice}
 <p>Siteden açtığınız servis kaydı bir randevu talebidir; ziyaret zamanı sizinle konuşulduktan sonra kesinleşir. Sitede fiyat yayımlamıyoruz. Arıza yerinde tespit edilir ve ücret, işleme başlamadan önce size bildirilir; onay vermezseniz işlem yapılmaz. 6502 sayılı Tüketicinin Korunması Hakkında Kanun’dan doğan haklarınız saklıdır; uyuşmazlıklarda tüketici hakem heyetlerine ve tüketici mahkemelerine başvurabilirsiniz.</p>
 <p>Başkasına ait telefon ya da adresle kayıt açılmamalıdır. 7/24 ifadesi talep alımını anlatır; ziyaret saati ekip durumuna göre planlanır.</p>
 <h2>İçeriklerin kullanımı</h2>
-<p>Sitenin metinleri, çizimleri, fotoğrafları, hata kodu açıklamaları ve tasarımı 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur. Kişisel kullanım için okuyabilir, yazdırabilir ve bir sayfanın bağlantısını paylaşabilirsiniz. İçeriği kopyalayıp başka bir sitede, sosyal medya hesabında veya basılı materyalde yayımlamak için yazılı iznimizi almanız gerekir. Ayrıntılar: <a href="/yasal-bilgiler/">Künye, telif ve marka bildirimi</a>.</p>
+<p>Sitenin metinleri, çizimleri, fotoğrafları ve tasarımı 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur. Kişisel kullanım için okuyabilir, yazdırabilir ve bir sayfanın bağlantısını paylaşabilirsiniz. İçeriği kopyalayıp başka bir sitede, sosyal medya hesabında veya basılı materyalde yayımlamak için yazılı iznimizi almanız gerekir. Ayrıntılar: <a href="/yasal-bilgiler/">Künye, telif ve marka bildirimi</a>.</p>
 <h2>Değişiklikler</h2>
 <p>Bu şartları gerektiğinde güncelleyebiliriz; güncel metin her zaman bu sayfadadır.</p>
 <p class="muted">Son güncelleme: ${site.legal.lastUpdated}</p>`,
@@ -188,10 +189,10 @@ ${draftNotice}
   <li><strong>KEP adresi:</strong> ${fill(site.legal.kepAddress, 'KEP adresi (varsa)')}</li>
 </ul>
 <h2>Telif hakkı</h2>
-<p>Sitedeki metinler, sahne çizimleri, blog kapakları, hata kodu açıklamaları, model fotoğrafları ve sayfa tasarımı Kombi 7/24 Ankara’ya aittir ya da sahiplerinin izniyle ve lisans koşullarına uygun kullanılır. Lisanslı görsellerin kaynakları ve lisansları <a href="/gorsel-kaynaklari/">Görsel kaynakları</a> sayfasında listelenir. Konum ve bölge haritaları © OpenStreetMap katkıda bulunanlar verisiyle (ODbL) üretilmiştir.</p>
+<p>Sitedeki metinler, sahne çizimleri, blog kapakları, model fotoğrafları ve sayfa tasarımı Kombi 7/24 Ankara’ya aittir ya da sahiplerinin izniyle ve lisans koşullarına uygun kullanılır. Lisanslı görsellerin kaynakları ve lisansları <a href="/gorsel-kaynaklari/">Görsel kaynakları</a> sayfasında listelenir. Konum ve bölge haritaları © OpenStreetMap katkıda bulunanlar verisiyle (ODbL) üretilmiştir.</p>
 <p>Bir sayfanın bağlantısını paylaşmak serbesttir. İçeriğin tamamını veya bir bölümünü kopyalayıp yayımlamak, 5846 sayılı Fikir ve Sanat Eserleri Kanunu uyarınca yazılı iznimize bağlıdır.</p>
 <h2>Marka adları ve logolar</h2>
-<p>Sitede geçen kombi marka adları ve logoları (DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel, Alarko ve diğerleri) sahiplerinin tescilli markalarıdır. Bu adları ve logoları yalnızca hangi cihazlara servis verdiğimizi ve hangi hata kodunun hangi markaya ait olduğunu göstermek için kullanıyoruz. ${site.independentNotice}</p>
+<p>Sitede geçen kombi marka adları ve logoları (DemirDöküm, Vaillant, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel, Alarko ve diğerleri) sahiplerinin tescilli markalarıdır. Bu adları ve logoları yalnızca hangi marka cihazlara servis verdiğimizi göstermek için kullanıyoruz. ${site.independentNotice}</p>
 <h2>İçerik kaldırma ve düzeltme başvurusu</h2>
 <p>Sitedeki bir içeriğin size ait bir hakkı ihlal ettiğini veya hatalı olduğunu düşünüyorsanız; ilgili sayfanın adresini, hakkınızı gösteren bilgiyi ve iletişim bilginizi ${site.email ? `${site.email} adresine ya da ` : ''}WhatsApp’tan ${site.phone.display} numarasına iletin. Başvurunuzu inceleyip haklı bulduğumuz içeriği en kısa sürede, en geç 5651 sayılı Kanun’da öngörülen süreler içinde kaldırır veya düzeltiriz.</p>
 <p class="muted">Son güncelleme: ${site.legal.lastUpdated}</p>`,

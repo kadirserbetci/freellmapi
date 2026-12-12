@@ -1190,3 +1190,26 @@ document.addEventListener('click', function (e) {
   f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
   k.replaceWith(f);
 });
+
+// Sahadan gerçek kareler: fotoğrafa dokununca kırpılmamış büyük hâli pencerede açılır (JS yoksa bağlantı resmi açar)
+(function () {
+  var dlg = document.querySelector('[data-buyut-pencere]');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var yazi = dlg.querySelector('[data-buyut-yazi]'), im = null;
+  var linkler = [].slice.call(document.querySelectorAll('[data-buyut]')), son = null;
+  linkler.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); son = a;
+      var k = a.querySelector('img'), cap = a.closest('figure').querySelector('figcaption');
+      if (im) im.remove();
+      im = document.createElement('img'); im.decoding = 'async';
+      im.width = +a.getAttribute('data-w'); im.height = +a.getAttribute('data-h');
+      im.src = a.getAttribute('href'); im.alt = k ? k.alt : '';
+      yazi.textContent = cap ? cap.textContent : '';
+      dlg.querySelector('[data-buyut-fig]').insertBefore(im, yazi);
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (son) son.focus(); });
+})();

@@ -20,7 +20,7 @@
   ],
   "petek": {
     "ad": "Makineli petek temizliği",
-    "aciklama": "Kalorifer tesisatının makineyle, uygun kimyasal ve temiz suyla yıkanması; temizlik öncesi ve sonrası su karşılaştırması.",
+    "aciklama": "Peteklerin makineyle, basınçlı hava ve suyla tek tek, ilaçsız yıkanması; tesisatın temiz suyla doldurulması, hava alma ve temizlik öncesi-sonrası su karşılaştırması.",
     "petekBasiMin": 250,
     "petekBasiMax": 500,
     "asgariPetek": 4,

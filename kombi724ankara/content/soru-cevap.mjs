@@ -474,7 +474,7 @@ Su her değiştirildiğinde bu süreç baştan başlar.
 
 ## Su ne zaman yenilenmeli?
 
-- Petek temizliği yapıldığında temizlik sonunda tesisat durulanıp temiz su ve gerekirse inhibitörle doldurulur.
+- Petek temizliğinde petekler basınçlı hava ve suyla tek tek yıkanır; temizlik sonunda tesisat temiz suyla doldurulur ve havası alınır.
 - Hava alırken veya bir kaçak onarılırken gelen su **siyah ve çamurluysa** ve peteklerin ısınmasında sorun varsa tesisatın temizlenmesi değerlendirilir.
 - Petek değişimi, tesisat tadilatı veya kombi değişiminde su boşaltılır ve yeniden doldurulur.
 
@@ -1095,7 +1095,7 @@ Kombi bakımı **cihazın** güvenli ve verimli çalışmasına yöneliktir. Gen
 
 ## Petek temizliği neyi kapsar?
 
-Petek temizliği **tesisatın** içine yöneliktir. Peteklerde ve borularda biriken çamur, pas ve tortu; makine ve uygun kimyasallarla dolaştırılarak dışarı atılır. Sonunda tesisat temiz suyla doldurulur.
+Petek temizliği **tesisatın** içine yöneliktir. Peteklerde ve borularda biriken çamur, pas ve tortu; petekler makineyle basınçlı hava ve suyla tek tek yıkanarak dışarı atılır. İlaç kullanılmaz. Sonunda tesisat temiz suyla doldurulur ve havası alınır.
 
 ## Hangisi ne zaman?
 

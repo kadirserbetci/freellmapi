@@ -12,6 +12,8 @@ import { icon } from './icons.mjs';
 import { page, faqSchema } from './layout.mjs';
 import { breadcrumbs, ctaTrio, callBtn, faqList, sahneImg, waHref, orderedDistricts } from './components.mjs';
 import { BRANDS } from '../content/markalar.mjs';
+import { districts } from '../content/districts.mjs';
+import { mahalleler } from '../content/mahalleler.mjs';
 import { kb } from '../../content/bilgi-merkezi.mjs';
 
 export const TEKLIF_YOLU = '/fiyat-teklifi/';
@@ -63,7 +65,9 @@ const TALEP_ARIZA = ['Kombi hiç çalışmıyor / yanmıyor', 'Kombi ateşleme y
 const KIMLIK = { servis: 'Servis ücreti', bakim: 'Kombi yıllık bakımı', petek: 'Petek temizliği', 'bakim-petek': 'Kombi bakımı + petek temizliği', revizyon: 'Kombi revizyonu',
   anakart: 'Anakart tamiri', parca: 'Parça değişimi', tamir: 'Kombi tamiri / onarım', tespit: 'Kombi arıza tespiti', 'anakart-tamiri': 'Anakart tamiri', 'kis-hazirlik': 'Kombi bakımı + petek temizliği' };
 const ILCELER = ['Çankaya', 'Keçiören', 'Altındağ', 'Etimesgut', 'Gölbaşı', 'Mamak', 'Pursaklar', 'Sincan', 'Yenimahalle'];
-const veri = () => ({ wa: site.whatsapp.number, markalar: Object.fromEntries(BRANDS.map((b) => [b.slug, b.name])), kimlik: KIMLIK });
+const veri = () => ({ wa: site.whatsapp.number, markalar: Object.fromEntries(BRANDS.map((b) => [b.slug, b.name])), kimlik: KIMLIK,
+  // İlçe → mahalle listesi (servis kaydı formundakiyle aynı veri)
+  mahalleler: Object.fromEntries(districts.filter((d) => mahalleler[d.slug]).map((d) => [d.name, mahalleler[d.slug].gruplar.flatMap((g) => g.liste)])) });
 
 function sihirbaz() {
   const sec = (ad, ust, liste) => html`<optgroup label="${ust}">${liste.map((x) => html`<option>${x}</option>`)}</optgroup>`;
@@ -83,14 +87,20 @@ function sihirbaz() {
       <span class="ucret__hata" data-hata="marka" hidden>Kombinizin markasını seçin.</span>
     </label>
     <label class="field"><span class="field__label">Model <small>(isteğe bağlı)</small></span>
-      <input type="text" name="model" maxlength="60" autocomplete="off" placeholder="Etikette yazan model adı">
+      <select name="model" data-teklif-model disabled><option value="">Önce markanızı seçin</option></select>
+    </label>
+    <label class="field" data-teklif-model-diger hidden><span class="field__label">Model adı <small>(isteğe bağlı)</small></span>
+      <input type="text" name="model_diger" maxlength="60" autocomplete="off" placeholder="Etikette yazan model adı">
     </label>
     <label class="field"><span class="field__label">İlçe *</span>
       <select name="ilce" required><option value="">Seçin</option>${ILCELER.map((i) => html`<option>${i}</option>`)}<option>Diğer</option></select>
       <span class="ucret__hata" data-hata="ilce" hidden>İlçenizi seçin.</span>
     </label>
     <label class="field"><span class="field__label">Mahalle <small>(isteğe bağlı)</small></span>
-      <input type="text" name="mahalle" maxlength="60" autocomplete="address-level4" placeholder="Ör. Etlik">
+      <select name="mahalle" data-teklif-mahalle disabled><option value="">Önce ilçenizi seçin</option></select>
+    </label>
+    <label class="field" data-teklif-mahalle-diger hidden><span class="field__label">Mahallenizin adı <small>(isteğe bağlı)</small></span>
+      <input type="text" name="mahalle_diger" maxlength="60" autocomplete="address-level4" placeholder="Mahallenizi yazın">
     </label>
     <label class="field field--full"><span class="field__label">Not <small>(isteğe bağlı)</small></span>
       <textarea name="not" rows="3" maxlength="500" placeholder="Ör. fiyat teklifi almak istiyorum; kombi 8 yaşında, ekranda F.28 yazıyor."></textarea>
@@ -99,6 +109,7 @@ function sihirbaz() {
   <label class="field teklif__mesaj"><span class="field__label">WhatsApp mesajınız <small>(göndermeden önce düzenleyebilirsiniz)</small></span><textarea rows="8" data-mesaj></textarea></label>
   <p class="teklif__not">${icon('shield', 'ico ico--sm')}<span><strong>WhatsApp’tan ilettiğimiz teklif kabataslak bir ücret tahminidir.</strong> Kesin ücret, kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir; onayınız olmadan işlem yapılmaz.</span></p>
   <p class="teklif__not teklif__not--servis">${icon('info', 'ico ico--sm')}<span>Servis ücreti; teknisyenimizin adresinize gelişi, kombinizin incelenmesi ve arıza tespiti için alınan ziyaret ücretidir. Tespitten sonra yapılacak işlemi ve ücretini size bildiririz; onarım kararı sizindir.</span></p>
+  <p class="teklif__not teklif__not--kvkk">${icon('info', 'ico ico--sm')}<span>Form bilgileri hiçbir sunucuya gönderilmez; yalnızca WhatsApp mesajınızı hazırlar. Kişisel verileriniz <a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında, yalnızca teklif talebiniz için işlenir.</span></p>
   <div class="ucret__eylemler">
     <a class="btn btn--wa btn--lg" href="${waHref('Merhaba, Kombi 7/24 Ankara. Fiyat teklifi almak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-form" data-wa-git>${icon('whatsapp')}<span>WhatsApp ile fiyat teklifi al</span></a>
     ${callBtn({ cls: 'btn btn--navy btn--lg', loc: 'teklif-form' })}

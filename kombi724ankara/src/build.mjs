@@ -209,6 +209,7 @@ for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/
 for (const c of BT.blogCategories) add(`/blog/kategori/${c.slug}/`, BT.blogCategoryPage(c, posts), { priority: 0.5, changefreq: 'weekly' });
 for (const p of posts) add(`/blog/${p.slug}/`, BT.blogPost(p, posts), { priority: 0.6, lastmod: p.updated });
 add('/hakkimizda/', P.aboutPage(), { priority: 0.5, changefreq: 'yearly' });
+add(P.SAHA_YOLU, P.sahaGaleriPage(), { priority: 0.4, changefreq: 'yearly' });
 add('/iletisim/', P.contactPage(), { priority: 0.7, changefreq: 'yearly' });
 add('/servis-kaydi/', P.formPage(), { priority: 0.8, changefreq: 'yearly' });
 add(UCRET_YOLU, ucretPage(), { priority: 0.9, changefreq: 'weekly' });

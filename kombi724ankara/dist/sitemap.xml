@@ -2433,7 +2433,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/ai-ekip-teknisyen.jpg</image:loc>
+      <image:loc>https://kombi724ankara.com/images/og/blog-kombi-arizasini-servise-nasil-anlatirsiniz.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -2600,7 +2600,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/petek-temizligi-yontemleri-karsilastirma/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -2618,7 +2618,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/petek-temizligi-oncesi-ve-sonrasi/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -2777,6 +2777,12 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hakkimizda.svg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://kombi724ankara.com/sahadan-kareler/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/iletisim/</loc>

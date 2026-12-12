@@ -33,6 +33,19 @@ OWN = {
     'saha-acik': ('saha-acik.jpg', (0, 0, 1125, 1900), [], (480, 800, 1125)),
     'saha-test': ('saha-test.jpg', (0, 0, 1125, 1880), [], (480, 800, 1125)),
     'saha-baca': ('saha-baca.jpg', (330, 200, 1125, 1450), [], (480, 795)),
+    # Kırpılmamış hâller: /sahadan-kareler/ galerisi (işletme sahibinin isteği, Aralık 2026: fotoğraflar kırpılmadan gösterilir)
+    'saha-kontrol-tam': ('saha-kontrol.jpg', None, [], (480, 960)),
+    'saha-bakim-tam': ('saha-bakim.jpg', None, [], (480, 960)),
+    'saha-ariza-tam': ('saha-ariza.jpg', None, [], (480, 960)),
+    'saha-revizyon-tam': ('saha-revizyon.jpg', None, [], (480, 960)),
+    'saha-petek-tam': ('saha-petek.jpg', None, [], (640, 1280)),
+    'saha-fan-tam': ('saha-fan.jpg', None, [], (480, 960)),
+    'saha-anakart-tam': ('saha-anakart.jpg', None, [], (480, 960)),
+    'saha-panel-tam': ('saha-panel.jpg', None, [], (640, 1280)),
+    'saha-esanjor-tam': ('saha-esanjor.jpg', None, [], (480, 960)),
+    'saha-acik-tam': ('saha-acik.jpg', None, [], (480, 960)),
+    'saha-test-tam': ('saha-test.jpg', None, [], (480, 960)),
+    'saha-baca-tam': ('saha-baca.jpg', None, [], (480, 960)),
 }
 CC = {
     # Kahraman ve hizmet görselleri (Heatable, CC BY 2.0) — kapşondaki küçük rozet ve kombi logoları rötuşlandı

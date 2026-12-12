@@ -37,7 +37,7 @@ Petekler genellikle pencere altına yerleştirilir; pencereden gelen soğuk hava
   {
     slug: 'petek-temizligi-nedir',
     title: 'Petek temizliği nedir?',
-    desc: 'Petek temizliği nedir, nasıl yapılır? Makineli petek temizliğinin aşamaları, kullanılan ekipman, kimyasal ve koruyucu, temizlik sonrası beklenen sonuçlar.',
+    desc: 'Petek temizliği nedir, nasıl yapılır? Peteklerin basınçlı hava ve suyla tek tek, ilaçsız yıkanması; aşamalar, kombi bakımıyla birlikte yapılmasının önemi ve temizlik sonrası beklenenler.',
     parts: ['tesisat-filtresi', 'sirkulasyon-pompasi'],
     service: 'petek-temizligi',
     related: ['petek-ve-kalorifer-tesisati/petek-temizligi-ne-zaman-gerekir', 'petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir', 'petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir'],
@@ -47,12 +47,23 @@ Petek temizliği, kalorifer tesisatında zamanla oluşan **çamur (demir oksit),
 
 ## Makineli temizlik nasıl yapılır?
 
-1. **Ön kontrol:** Peteklerin ısınma durumu, kombi basıncı ve tesisat suyunun rengi değerlendirilir.
-2. **Bağlantı:** Petek temizleme makinesi, kombinin gidiş-dönüş hattına veya uygun bir noktaya bağlanır; kombi devre dışı bırakılır.
-3. **Çözme:** Tesisata uygun temizleyici kimyasal eklenir ve makine suyu belirli bir süre yüksek debiyle dolaştırır.
-4. **Petek petek yıkama:** Petek vanaları sırayla açılıp kapatılarak akış her peteğe yönlendirilir; çamur sökülür.
-5. **Tahliye ve durulama:** Kirli su boşaltılır, temiz suyla durulanır.
-6. **Koruma:** Gerekirse korozyon önleyici (inhibitör) eklenir, sistem doldurulur, havası alınır ve basınç ayarlanır.
+1. **Ön kontrol:** Peteklerin ısınma durumu, kombi basıncı, petek vanaları ve tesisat suyunun rengi değerlendirilir.
+2. **Bağlantı:** Petek temizleme makinesi tesisata bağlanır; kombi, yıkama suyundan etkilenmeyecek şekilde devre dışı bırakılır.
+3. **Petek petek yıkama:** Petekler **tek tek** ele alınır. Makine peteğe **basınçlı hava ve suyu birlikte** verir; hava darbeleri peteğin içinde çökmüş çamuru ve tortuyu yerinden oynatır, su bu kiri dışarı taşır.
+4. **Tahliye:** Kirli su kapalı hortumla dışarı alınır. Her petekten temiz su gelene kadar yıkamaya devam edilir.
+5. **Doldurma:** Tesisat temiz suyla doldurulur.
+6. **Hava alma ve test:** Peteklerin havası en son alınır, basınç ayarlanır ve kombi çalıştırılarak her peteğin ısınması kontrol edilir.
+
+> [!bilgi] Kombi 7/24 Ankara olarak petek temizliğinde **ilaç (kimyasal) kullanmıyoruz**. Temizlik yalnızca basınçlı hava ve suyla yapılır; kombi, temiz suyla doldurulmuş tesisatla çalışmaya devam eder.
+
+## Neden kombi bakımıyla birlikte yapılmalı?
+
+Petek temizliği ile kombi bakımı birbirini tamamlar:
+
+- **Petek temizliği** tesisattaki çamuru ve tortuyu alır; sıcak su peteklerde rahat dolaşır.
+- **Kombi bakımı** brülörü, eşanjörü, fanı ve emniyet donanımlarını temizler ve kontrol eder; kombi suyu verimli ısıtır.
+
+Yalnızca petekler temizlenirse kirli eşanjör ve brülör yüzünden kombi verimli çalışamaz. Yalnızca kombinin bakımı yapılırsa tesisattaki çamur kısa sürede yeniden eşanjöre ve pompaya taşınır. **Birinin yapılmaması, diğerinin etkisinin tam görülmemesine neden olur.** Bu yüzden ikisinin aynı ziyarette yaptırılması önerilir.
 
 ## Temizlikten sonra
 
@@ -63,7 +74,9 @@ Petek temizliği, kalorifer tesisatında zamanla oluşan **çamur (demir oksit),
 > [!bilgi] Temizliğin etkisi tesisatın yaşına, boru malzemesine ve kirlilik derecesine göre değişir. Çok eski ve korozyona uğramış tesisatlarda temizlik sonrası küçük sızıntılar ortaya çıkabilir; bu durum temizlik öncesinde değerlendirilmelidir.`,
     faq: [
       ['Petek temizliği kaç saat sürer?', 'Petek sayısına ve kirliliğe göre değişir; ortalama bir daire için genellikle birkaç saat sürer.'],
-      ['Petek temizliği kombiye zarar verir mi?', 'Doğru yapıldığında vermez; aksine kombinin pompa ve eşanjörünü çamurdan korur. Uygun kimyasal ve doğru bağlantı önemlidir.'],
+      ['Petek temizliği kombiye zarar verir mi?', 'Doğru yapıldığında vermez; aksine kombinin pompa ve eşanjörünü çamurdan korur. Yıkama sırasında kombi devre dışı bırakılır; ilaç kullanılmadığı için kombiye kimyasal kalıntı da gitmez.'],
+      ['Petek temizliğinde ilaç kullanılır mı?', 'Hayır. Petekler basınçlı hava ve suyla tek tek yıkanır; ardından tesisat temiz suyla doldurulur ve havası alınır.'],
+      ['Petek temizliği ve kombi bakımı aynı gün yapılabilir mi?', 'Evet, ve önerilen de budur. İkisi birbirini tamamlar; biri yapılmazsa diğerinin etkisi tam görülmez.'],
     ],
   },
   {
@@ -398,7 +411,7 @@ Kalorifer suyundaki koyu renkli çamurun büyük kısmı **demir oksittir**. Çe
 ## Önleme
 
 - Kaçakları hızla giderin; basıncı sık doldurmak zorunda kalmayın.
-- Petek temizliğinden sonra uygun koruyucu (inhibitör) kullanılmasını değerlendirin.
+- Petek temizliğini kombi bakımıyla birlikte yaptırın; temiz tesisat ve bakımlı kombi birbirini korur.
 - Dönüş hattına manyetik filtre takın.`,
     faq: [
       ['Tesisat suyunun rengi ne olmalı?', 'Temiz bir tesisatta su berrak veya hafif bulanıktır. Koyu gri-siyah renk çamur, kahverengi-turuncu renk pas belirtisidir.'],
