@@ -109,12 +109,12 @@ const HERO_HIZMET = [
 
 // Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
 const ROUTES = [
-  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'saha-ariza'],
-  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'saha-bakim'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve makineli petek temizliği.', 'saha-petek'],
+  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-ekip-yanma'],
+  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-ekip-bakim'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve makineli petek temizliği.', 'ai-ekip-tesisat'],
   ['/markalar/', 'tag', 'Modelimi seçeyim', 'Markanıza dokunun, modelinizi seçin; servis kaydı hazır açılsın.', 'ai-ekip-olcum'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor, basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-ekip-basinc'],
-  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi istiyorum', 'Hizmeti ve markanızı seçin, teklifi WhatsApp’tan alın.', 'saha-teknisyen'],
+  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi istiyorum', 'Hizmeti ve markanızı seçin, teklifi WhatsApp’tan alın.', 'ai-ekip-revizyon'],
 ];
 
 // Ana sayfa hizmet kartları: "neler yapılır" (hizmet sayfalarındaki adımların özeti)
@@ -269,7 +269,7 @@ export function homePage(posts = []) {
       <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
       <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
     </a></li>`)}</ul>
-    <p class="credit routes__not">“Sahadan” işaretli kartlarda ekibimizin gerçek servis fotoğrafları kullanılmıştır; diğerleri temsilî görseldir.</p>
+    <p class="credit routes__not">Kart görselleri temsilî görsellerdir.</p>
   </div>
 </section>
 
