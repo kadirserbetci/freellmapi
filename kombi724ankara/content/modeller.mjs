@@ -273,6 +273,61 @@ export const PDF_SERILERI = {
   vaillant: ['VCK', 'VUV Pro', 'VUV Plus Turbotec'],
 };
 
+// Teknik servis rehberi PDF'indeki (Kombi ve Şofben Hata Kodları Rehberi, 303 model) model adları; sitedeki 12 marka.
+// Yalnızca model adı alınır: rehberdeki arıza kodu açıklamaları sitede gösterilmez. Şofbenler, kazanlar
+// (ecoVIT, Vitodens 050-T) ve elektrikli kombiler (eloBLOCK) alınmadı; listede zaten olan adlar tekrar yazılmadı.
+export const REHBER_SERILERI = {
+  vaillant: ['atmoTEC', 'turboTEC', 'ecoFIT start', 'VUW Plus', 'VUW Pro'],
+  baymak: ['Baxi Nuvola 240', 'Nuvola 3 Comfort HT', 'Blyss BX', 'Brötje Energy Digit 240', 'Brötje Novadens',
+    'Brötje Novadens Extra', 'Brötje Star Bridge', 'Brötje StarTec', 'Dolcevita', 'Dolcevita DPY', 'Dolcevita Felice',
+    'Falke HC/BC', 'Falke HCY/BCY', 'Falke HT', 'Lambert FN/BN', 'Lambert Attivo', 'Lectus', 'Luna HT',
+    'Star Bridge Extra', 'Star Extra'],
+  bosch: ['Comfort ZVC'],
+  ariston: ['Alteas One Net', 'Genus Premium Evo HP'],
+  ferroli: ['Bluehelix', 'Domicompact D', 'Econcept 50A', 'Econcept 51A'],
+  airfel: ['AC24 / BC24', 'Compy', 'Riello Family Condense'],
+  alarko: ['Serena 3 Yıldız', 'Atria Premix'],
+};
+
+// Aynı rehberdeki, sitede marka sayfası olmayan markaların kombi modelleri. Servis kaydında marka "Diğer" seçilince
+// listelenir; model adı marka adıyla birlikte yazılır (ör. "Arçelik DGK 20 HK LCD"). Siteden kaldırılan markalar
+// (Beko, Daikin, WarmHaus; tests/check.mjs) alınmadı.
+export const DIGER_MARKALAR = [
+  ['Alpha', ['CB 24 TF', 'ECO 28']],
+  ['Altus', ['AL 20 KH', 'AL 24 KH Plus']],
+  ['Arçelik', ['Atria Premix', 'DGK 20 EK', 'DGK 20 HK LCD', 'DGK 20 HP LCD', 'DGK 20 HR', 'DGK Y 20 HP LCD', 'DGK Y 20 LCD']],
+  ['As Royal', ['']],
+  ['Auer', ['Maximax']],
+  ['Baykan', ['Ay', 'Güneş Premix', 'Lena', 'Luxury Lena', 'Mars', 'Nayla', 'Nayla Plus', 'Sky', 'Sunsmart', 'Yıldız', 'Yıldız Plus']],
+  ['Beretta', ['Super Exclusive']],
+  ['Blyss', ['CX 24']],
+  ['Chaffoteaux', ['Alixia', 'Compy MX', 'Maury', 'Mira Green', 'Niagara Delta']],
+  ['Copa', ['Adonis', 'Akis', 'CX 24 Fi', 'Eomix']],
+  ['Dizayn', ['Ditroo Mix', 'Kombimix']],
+  ['Emko', ['BEE 24']],
+  ['Etna', ['']],
+  ['Fondital', ['Delfis', 'Delfis Yoğuşmalı', 'Formentera', 'Formentera Yoğuşmalı', 'Panarea']],
+  ['Hexel', ['Lina', 'Mina']],
+  ['Immergas', ['Eolo Maior', 'Eolo Mini', 'Eolo Mini Ledli', 'Eolo Star', 'Nike Star', 'Victrix']],
+  ['Kiturami', ['']],
+  ['Liebe', ['Ecomix']],
+  ['Maktek', ['Epsilon', 'Ruby LCD']],
+  ['Newatherm', ['Dione', 'Triton']],
+  ['Radiant', ['Xeta']],
+  ['Remeha', ['Avant Plus', 'Calenta', 'Tzerra Ace Solo']],
+  ['Sanica', ['Combo', 'Energy Gold', 'Fiji', 'Java', 'Kral Premix']],
+  ['Silver', ['SBK']],
+  ['Süsler', ['Dorlion']],
+  ['Termodinamik', ['Bluetech', 'Dek', 'Termoalu', 'Termomini']],
+  ['Termostar', ['Comfort']],
+  ['Termoteknik', ['Logic']],
+  ['Thermex', ['Rigel ErP Premix', 'Sirius ErP Premix']],
+  ['Unical', ['Eve', 'Idea', 'Xeta']],
+  ['Vessen', ['Condense', 'HRX 24', 'VX 24 Fi']],
+];
+/** Diğer markaların modelleri, marka adıyla: [[marka, ['Arçelik DGK 20 HK LCD', …]], …] */
+export const digerMarkaModelleri = () => DIGER_MARKALAR.map(([m, l]) => [m, l.map((x) => (x ? m + ' ' + x : m))]);
+
 // Listede güç seçeneği yazılmaz: adın içindeki güç/tip eki çıkarılır (ör. "Luna Avant 24 FX" → "Luna Avant").
 const LISTE_ADI = { 'Luna Avant 24 FX': 'Luna Avant', 'BlueHelix Prima 24 C': 'Bluehelix Prima', 'Duotec 42 DHW': 'Duotec DHW' };
 
@@ -285,6 +340,6 @@ export const markaModelListesi = (marka) => {
     if (!gorulen.has(k)) { gorulen.add(k); out.push({ ad, eski }); }
   };
   for (const m of modeller.filter((x) => x.marka === marka)) ekle(LISTE_ADI[m.ad] || m.ad, m.durum === 'eski');
-  for (const ad of [...(ONCEKI_SERILER[marka] || []), ...(KATALOG_SERILERI[marka] || []), ...(PDF_SERILERI[marka] || [])]) ekle(ad, true);
+  for (const ad of [...(ONCEKI_SERILER[marka] || []), ...(KATALOG_SERILERI[marka] || []), ...(PDF_SERILERI[marka] || []), ...(REHBER_SERILERI[marka] || [])]) ekle(ad, true);
   return out;
 };

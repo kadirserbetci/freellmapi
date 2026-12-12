@@ -395,7 +395,13 @@
       if (!marka) ekle('', 'Önce markanızı seçin');
       else if (!SM) ekle('', 'Modeller yükleniyor…');
       else ekle('', liste.length ? 'Model seçin (' + liste.length + ' kayıtlı model)' : 'Model seçin (opsiyonel)');
-      liste.forEach(function (m) { ekle(m, m); });
+      var gruplar = SM && SM[marka] && SM[marka].gruplar;
+      if (gruplar) gruplar.forEach(function (g) {
+        var og = document.createElement('optgroup'); og.label = g[0];
+        g[1].forEach(function (m) { var o = document.createElement('option'); o.value = m; o.textContent = m; og.appendChild(o); });
+        mSel.appendChild(og);
+      });
+      else liste.forEach(function (m) { ekle(m, m); });
       if (marka && SM) ekle(MODEL_DIGER, 'Modelim listede yok');
       mSel.disabled = !marka;
       mSel.value = (onceki === MODEL_DIGER || liste.indexOf(onceki) !== -1) ? onceki : '';
@@ -949,7 +955,7 @@
     input.addEventListener('input', function () {
       var q = trNorm(input.value); var n = 0;
       $$('[data-model]').forEach(function (li) { var ok = !q || trNorm(li.getAttribute('data-model')).indexOf(q) > -1; li.hidden = !ok; if (ok) n++; });
-      $$('.modelgrup').forEach(function (g) { g.hidden = !$$('[data-model]', g).some(function (li) { return !li.hidden; }); });
+      $$('[data-model-alt], .modelgrup').forEach(function (g) { g.hidden = !$$('[data-model]', g).some(function (li) { return !li.hidden; }); });
       if (bos) bos.hidden = n > 0;
     });
   })();

@@ -1,7 +1,7 @@
 // Kombi modelleri: /kombiler/ — markaların geçmişten bugüne model adları.
 // Model başına ayrı sayfa, fotoğraf veya teknik bilgi yazılmaz.
 // Her model servis kaydı formuna marka ve model önceden doldurulmuş olarak yönlendirir.
-import { MODELLER_YOLU, markaModelListesi } from '../../content/modeller.mjs';
+import { MODELLER_YOLU, markaModelListesi, digerMarkaModelleri } from '../../content/modeller.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
@@ -34,16 +34,19 @@ export function modelHubPage() {
   const path = MODELLER_YOLU;
   const crumbs = [HOME, HUB];
   const waMsg = 'Merhaba, Kombi 7/24 Ankara internet sitesi üzerinden ulaşıyorum. Kombim için teknik servis desteği almak istiyorum.';
-  const toplam = BRANDS.reduce((n, b) => n + markaModelListesi(b.slug).length, 0);
+  const diger = digerMarkaModelleri();
+  const digerSayi = diger.reduce((n, [, l]) => n + l.length, 0);
+  const toplam = BRANDS.reduce((n, b) => n + markaModelListesi(b.slug).length, 0) + digerSayi;
+  const markaSayi = BRANDS.length + diger.length;
   const body = html`${pageHero({
     crumbs,
     h1: 'Kombi modelleri',
-    lead: `${BRANDS.length} markanın geçmişten bugüne ${toplam} kombi modeli. Modelinize dokunun; servis kaydı marka ve modeliyle hazır açılır. Listede olmayan modelleri servis kaydında yazabilirsiniz.`,
+    lead: `${markaSayi} markanın geçmişten bugüne ${toplam} kombi modeli. Modelinize dokunun; servis kaydı marka ve modeliyle hazır açılır. Listede olmayan modelleri servis kaydında yazabilirsiniz.`,
     extra: html`<form class="search" role="search" data-model-ara><label class="sr-only" for="model-ara">Model ara</label><input id="model-ara" type="search" placeholder="Model adı yazın (örn. vintomiX, Duotec)" autocomplete="off"></form>`,
   })}
 ${independentBox()}
 <div class="wrap section">
-  <nav class="modelnav" aria-label="Markalar">${BRANDS.map((b) => html`<a href="#${b.slug}">${brandNameHtml(b)}</a>`)}</nav>
+  <nav class="modelnav" aria-label="Markalar">${BRANDS.map((b) => html`<a href="#${b.slug}">${brandNameHtml(b)}</a>`)}<a href="#diger-markalar">Diğer markalar</a></nav>
   ${BRANDS.map((b) => {
     if (!markaModelListesi(b.slug).length) return '';
     return html`<section class="modelgrup" id="${b.slug}" aria-labelledby="mg-${b.slug}">
@@ -52,13 +55,24 @@ ${independentBox()}
       <p class="modelgrup__alt"><a class="link-strong" href="${brandPath(b.slug)}">${esc(b.name)} kombi servisi${icon('chev-r', 'ico ico--sm')}</a></p>
     </section>`;
   })}
+  <section class="modelgrup" id="diger-markalar" aria-labelledby="mg-diger">
+    <h2 id="mg-diger">Diğer markaların kombi modelleri</h2>
+    <p class="modelgrup__not">${diger.length} markanın ${digerSayi} modeli. Modele dokunun; servis kaydı marka “Diğer” ve model adıyla hazır açılır.</p>
+    ${diger.map(([marka, liste]) => html`<div class="modelgrup__alt-marka" data-model-alt>
+      <h3>${esc(marka)}</h3>
+      <ul class="serigrid">${liste.map((ad) => html`<li data-model="${esc(ad.toLocaleLowerCase('tr'))}"><a class="seri" href="${modelServisHref('Diğer', ad)}" data-track="form_cta_click" data-loc="model-listesi-diger">
+        <strong class="seri__ad">${esc(ad)}</strong>
+        <span class="seri__git">${icon('form', 'ico ico--sm')}Servis kaydı aç</span>
+      </a></li>`)}</ul>
+    </div>`)}
+  </section>
   <p class="muted" data-model-bos hidden>Aradığınız model listede yok. Listede olmayan modellere de hizmet veriyoruz; modeli servis kaydında yazmanız yeterli.</p>
 </div>
 ${finalCta({ waMsg, formHref: '/servis-kaydi/', title: 'Modeliniz listede yok mu?', text: 'Listede olmayan marka ve modellere de hizmet veriyoruz. Servis kaydında marka ve modeli yazmanız yeterli.' })}`;
   return page({
     path,
     title: 'Kombi Modelleri: Markalara Göre Tüm Modeller | Kombi 7/24 Ankara',
-    description: `${BRANDS.length} markanın ${toplam} kombi modeli. Modelinizi seçin, servis kaydı marka ve modeliyle hazır açılsın. Ankara’da tüm modellere profesyonel teknik servis.`,
+    description: `${markaSayi} markanın ${toplam} kombi modeli. Modelinizi seçin, servis kaydı marka ve modeliyle hazır açılsın. Ankara’da tüm modellere profesyonel teknik servis.`,
     body,
     crumbs,
     waMsg,
@@ -108,5 +122,7 @@ export function gorselEnvanteriPage() {
 export function servisModelVerisi() {
   const SM = {};
   for (const b of BRANDS) SM[b.name] = { modeller: markaModelListesi(b.slug).map((m) => m.ad) };
+  const diger = digerMarkaModelleri();
+  SM['Diğer'] = { modeller: diger.flatMap(([, l]) => l), gruplar: diger };
   return SM;
 }

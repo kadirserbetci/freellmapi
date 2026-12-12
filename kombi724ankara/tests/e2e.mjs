@@ -212,6 +212,16 @@ try {
     assert.equal(await page.$eval(`${f} [name=model_diger]`, (e) => e.value), 'Bilinmeyen X');
     ok('form: marka seçilince kayıtlı modeller listelenir; listede olmayan model elle yazılır');
 
+    // Diğer markalar: /kombiler/ → model → servis kaydı (marka "Diğer", model listeden seçili)
+    await page.goto(BASE + '/kombiler/');
+    await page.click('#diger-markalar a.seri:has-text("Arçelik DGK 20 HK LCD")');
+    await page.waitForURL(/\/servis-kaydi\//);
+    assert.equal(await page.$eval(`${f} [name=marka]`, (e) => e.value), 'Diğer');
+    await page.waitForFunction((s) => document.querySelector(s).value === 'Arçelik DGK 20 HK LCD', `${f} [name=model]`);
+    assert.ok(await page.$$eval(`${f} [name=model] optgroup`, (g) => g.length) > 20, 'diğer markalar marka marka gruplanmadı');
+    assert.match(await page.textContent(`${f} [data-wa-onizleme]`), /Model: Arçelik DGK 20 HK LCD/);
+    ok('kombiler: diğer marka modeli servis kaydını marka “Diğer” ve model adıyla hazır açar');
+
     await page.goto(BASE + '/markalar/');
     await page.click('.logowall a.logocard[href="/markalar/vaillant-kombi-servisi/#modeller"]');
     await page.waitForURL(/\/markalar\/vaillant-kombi-servisi\/#modeller$/);
