@@ -786,7 +786,7 @@ export function aboutPage() {
     crumbs,
     h1: about.h1,
     lead: about.lead,
-    media: html`<figure class="phero__fig">${img('ai-ankara-kombi-servisi', 'Evde kombinin başında çalışan teknisyen', { loading: 'eager', sizes: '(min-width: 1000px) 520px, 92vw' })}<figcaption class="credit">Temsilî görsel</figcaption></figure>`,
+    media: html`<figure class="phero__fig">${img('ai-ekip-teknisyen-tam', 'Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan Kombi 7/24 Ankara teknisyeni', { loading: 'eager', sizes: '(min-width: 1000px) 520px, 92vw' })}<figcaption class="credit">Temsilî görsel</figcaption></figure>`,
     ctas: ctaTrio({ loc: 'hakkimizda-hero' }),
   })}
 <div class="wrap content-grid content-grid--wide">
