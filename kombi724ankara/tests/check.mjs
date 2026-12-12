@@ -218,6 +218,12 @@ const stats = {
   }
   const hub = pages.get('/markalar/');
   for (const b of BRANDS) if (markaModelListesi(b.slug).length && !hub.includes(`href="${brandPath(b.slug)}#modeller"`)) fail('/markalar/', `${b.name} kartı model listesine gitmiyor`);
+  // “Kombiniz hata kodu mu veriyor?” bölümü: kod servis kaydına yazılır; kodun anlamı sitede yazılmaz
+  for (const p of ['/', '/markalar/', ...BRANDS.map((b) => brandPath(b.slug))]) {
+    const sec = ((pages.get(p) || '').match(/<section class="section kodcta"[\s\S]*?<\/section>/) || [''])[0];
+    if (!sec) { fail(p, '“Kombiniz hata kodu mu veriyor?” bölümü yok'); continue; }
+    if (!sec.includes('action="/servis-kaydi/#servis-formu"') || !sec.includes('name="kod"')) fail(p, 'hata kodu bölümü servis kaydına kodla yönlendirmiyor');
+  }
 }
 // v3: yalnızca Gemini görselleri ve işletme fotoğrafları (stok fotoğraf yok)
 {

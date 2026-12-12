@@ -13,7 +13,7 @@ import { icon, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
-import { brandLogo, brandLogoMarquee, brandLogoRow, factsBand } from './markalar.mjs';
+import { brandLogo, brandLogoMarquee, brandLogoRow, factsBand, hataKoduBolumu } from './markalar.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
@@ -242,6 +242,8 @@ export function homePage(posts = []) {
     <p class="credit routes__not">Kart görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
   </div>
 </section>
+
+${hataKoduBolumu()}
 
 ${trustStrip()}
 ${brandLogoMarquee()}

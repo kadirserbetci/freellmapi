@@ -1673,17 +1673,27 @@ body:has(.final-cta) .footer__cta { display: none; }
 @media (min-width: 1100px) { .nav__item--home { display: none; } .nav__item--home + .nav__item > .nav__toggle { padding-left: 0; } .nav__item--home + .nav__item > .nav__toggle::after { left: 0; } }
 
 /* Hata kodu arama: ana sayfada öne çıkan koyu bant */
-.codefind { background: radial-gradient(circle at 85% 10%, rgba(224, 52, 0, .25), transparent 45%), var(--navy); color: #fff; }
-.codefind__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
-.codefind__head, .codefind .search { max-width: 820px; }
-.codefind h2 { color: #fff; font-size: var(--fs-h2); margin-top: 6px; }
-.codefind__head p:not(.eyebrow) { color: var(--muted-on-navy); margin-top: 10px; max-width: 62ch; }
-.codefind .search { box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .5); }
-.codefind .search input { font-size: 1.15rem; min-height: 58px; }
-.codefind__brands { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.codefind__brands a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); color: #fff; font-weight: 600; font-size: .92rem; text-decoration: none; transition: background-color .2s ease, border-color .2s ease; }
-.codefind__brands a:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
-.codefind__all { color: var(--ember-on-navy) !important; border-color: rgba(255, 138, 92, .5) !important; }
+.kodcta { background: radial-gradient(circle at 85% 10%, rgba(224, 52, 0, .25), transparent 45%), var(--navy); color: #fff; }
+.kodcta__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.kodcta__head { max-width: 820px; }
+.kodcta h2 { color: #fff; font-size: var(--fs-h2); }
+.kodcta__head p { color: var(--muted-on-navy); margin-top: 10px; max-width: 62ch; }
+.kodcta__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: end; max-width: 820px; background: #fff; color: var(--text); padding: 16px; border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .5); }
+@media (min-width: 720px) { .kodcta__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } }
+.kodcta__field { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.kodcta__field input, .kodcta__field select { min-height: 52px; font: inherit; font-size: 1.05rem; font-weight: 500; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); }
+.kodcta__field input:focus-visible, .kodcta__field select:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.kodcta__btn { white-space: nowrap; }
+.kodcta__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 980px; }
+@media (min-width: 720px) { .kodcta__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kodcta__steps li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted-on-navy); }
+.kodcta__steps .ico { color: var(--ember-on-navy); flex: none; margin-top: 3px; }
+.kodcta__steps strong { display: block; color: #fff; }
+.kodcta__brands p { color: var(--muted-on-navy); margin: 0 0 10px; }
+.kodcta__brands ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.kodcta__brands a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none; transition: background-color .2s ease, border-color .2s ease; }
+.kodcta__brands a:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
+.kodcta__brands a:focus-visible { outline: 3px solid var(--ember-on-navy); outline-offset: 2px; }
 
 /* Bölgeler: harita + ilçe kartları */
 .areas { display: grid; gap: 28px; align-items: start; }
@@ -2589,13 +2599,6 @@ body:has(.final-cta) .footer__cta { display: none; }
 @media (min-width: 760px) { .quick .eylem--gonder { min-width: 290px; } }
 @media (min-width: 760px) and (max-width: 1099px) { .quick { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .quick__title, .quick .eylem--gonder { grid-column: 1 / -1; } }
 
-/* ---- Kod bulucu: kombi ön paneli (7 segmentli ekran) ---- */
-@media (min-width: 1000px) {
-  .codefind__inner { grid-template-columns: minmax(0, 1fr) 380px; column-gap: 56px; align-items: start; }
-  .codefind__head, .codefind .search { grid-column: 1; }
-  .codefind .lcd { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
-  .codefind__brands { grid-column: 1; }
-}
 .lcd { margin: 0; display: grid; gap: 18px; max-width: 380px; }
 .lcd__govde { position: relative; padding: 22px 22px 16px; border-radius: 26px; background: linear-gradient(165deg, #ffffff 0%, #eef1f5 55%, #dde3ea 100%); box-shadow: 0 34px 70px -30px rgba(0, 0, 0, .75), 0 2px 0 rgba(255, 255, 255, .6) inset, 0 -4px 0 rgba(11, 37, 69, .08) inset; }
 .lcd__govde::before { content: ""; position: absolute; inset: 8px 8px auto; height: 40%; border-radius: 20px 20px 50% 50% / 20px 20px 18px 18px; background: linear-gradient(180deg, rgba(255, 255, 255, .7), transparent); pointer-events: none; }
@@ -2634,7 +2637,6 @@ body:has(.final-cta) .footer__cta { display: none; }
   .lcd.is-yanip .lcd__kod .seg.on { animation: lcd-yanip 1s steps(1, end) 2; }
 }
 @keyframes lcd-yanip { 50% { fill: rgba(255, 122, 69, .1); filter: none; } }
-@media (max-width: 999px) { .codefind .lcd { margin-top: 8px; } }
 @media (max-width: 420px) { .lcd__govde { padding: 16px 16px 12px; } .lcd__topuz { width: 32px; height: 32px; } }
 .route--saha .route__img { object-position: 50% 12%; }
 .phero__text > .eylemler { margin-top: 26px; }

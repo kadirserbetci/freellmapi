@@ -108,6 +108,7 @@ ${section({
   headId: 'markalar',
   body: html`${brandLogoWall()}${allBrandsNote()}`,
 })}
+${hataKoduBolumu()}
 ${finalCta({ title: 'Kombinizin markası listede yok mu?' })}`;
   return page({
     path: HUB.path,
@@ -153,6 +154,7 @@ ${n ? section({
   intro: `Geçmişten bugüne ${b.name} kombi modelleri. Modelinize dokunun; servis kaydı marka ve modeliyle hazır açılır.`,
   body: html`${modelListesiHtml(b)}<p><a class="link-strong" href="${MODELLER_YOLU}#${b.slug}">Tüm markaların kombi modelleri${icon('chev-r', 'ico ico--sm')}</a></p>`,
 }) : ''}
+${hataKoduBolumu({ marka: b.slug })}
 <div class="wrap content-grid">
   <article class="prose">
     <h2>${esc(b.name)} kombiler hakkında</h2>
@@ -230,6 +232,38 @@ export const factsBand = () => {
       <span class="facts__label">${label}</span>
       <span class="facts__note">${note}</span>
     </a></li>`)}</ul>
+  </div>
+</section>`;
+};
+
+/**
+ * “Kombiniz hata kodu mu veriyor?” bölümü (işletme sahibinin isteği): kodun anlamı yazılmaz; müşteri ekrandaki
+ * kodu servis kaydına yazar, ekip gelip yerinde bakar. Form ?kod= ve ?marka= ile servis kaydını ön doldurur.
+ */
+export const hataKoduBolumu = ({ marka } = {}) => {
+  const b = marka && BRANDS.find((x) => x.slug === marka);
+  return html`<section class="section kodcta" id="hata-kodu" aria-labelledby="hata-kodu-baslik">
+  <div class="wrap kodcta__inner">
+    <div class="kodcta__head">
+      <h2 id="hata-kodu-baslik">${b ? html`${esc(b.name)} kombiniz hata kodu mu veriyor?` : 'Kombiniz hata kodu mu veriyor?'}</h2>
+      <p>Ekranda gördüğünüz kodu servis kaydına yazın, kaydınızı oluşturun. Ekibimiz gelsin, kombinize yerinde baksın. Kodun anlamını araştırmanıza gerek yok; arızayı cihazı görerek tespit ederiz.</p>
+    </div>
+    <form class="kodcta__form" action="/servis-kaydi/#servis-formu" method="get" data-track="hata_kodu_servis" data-loc="${b ? 'marka' : 'genel'}">
+      <label class="kodcta__field"><span>Ekrandaki kod</span>
+        <input name="kod" type="text" maxlength="12" autocomplete="off" placeholder="Ekranda ne yazıyor?" enterkeyhint="go"></label>
+      ${b
+        ? html`<input type="hidden" name="marka" value="${esc(b.name)}">`
+        : html`<label class="kodcta__field"><span>Kombinizin markası</span>
+        <select name="marka"><option value="">Seçiniz</option>${BRANDS.map((x) => html`<option>${esc(x.name)}</option>`)}<option>Diğer</option></select></label>`}
+      <button class="btn btn--ember btn--lg kodcta__btn" type="submit">Servis kaydı aç${icon('chev-r', 'ico ico--sm')}</button>
+    </form>
+    <ol class="kodcta__steps">
+      <li>${icon('check', 'ico ico--sm')}<span><strong>Kodu yazın</strong> Ekranda göründüğü gibi.</span></li>
+      <li>${icon('check', 'ico ico--sm')}<span><strong>Servis kaydını oluşturun</strong> Marka, model ve adresinizle.</span></li>
+      <li>${icon('check', 'ico ico--sm')}<span><strong>Ekibimiz gelsin, baksın</strong> Arızayı yerinde tespit eder, ücreti işe başlamadan söyler.</span></li>
+    </ol>
+    ${b ? '' : html`<div class="kodcta__brands"><p>Markanızı seçin, modelinizi bulun:</p>
+      <ul>${BRANDS.map((x) => html`<li><a href="${markaModelHref(x)}">${brandNameHtml(x)}</a></li>`)}</ul></div>`}
   </div>
 </section>`;
 };

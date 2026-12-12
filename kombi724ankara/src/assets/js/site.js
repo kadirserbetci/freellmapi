@@ -559,7 +559,7 @@
     var later = window.requestIdleCallback ? function (fn) { window.requestIdleCallback(fn, { timeout: 700 }); } : function (fn) { setTimeout(fn, 150); };
     later(setupReveal);
     function setupReveal() {
-      var SEL = '.section__head, .feature, .task, .trust__item, .catcard, .kcard, .post-card, .why__list > li, .why__photo, .step, .codechip, .brandchip, .faq details, .footer__cta, .kb-cat__group, .credits__grid > li, .district-card, .split-list, .feat-post, .route, .price__factors > li, .mosaic__grid > li, .logocard, .codefind__inner, .process__step';
+      var SEL = '.section__head, .feature, .task, .trust__item, .catcard, .kcard, .post-card, .why__list > li, .why__photo, .step, .codechip, .brandchip, .faq details, .footer__cta, .kb-cat__group, .credits__grid > li, .district-card, .split-list, .feat-post, .route, .price__factors > li, .mosaic__grid > li, .logocard, .kodcta__inner, .process__step';
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;

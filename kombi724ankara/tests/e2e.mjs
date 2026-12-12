@@ -189,6 +189,16 @@ try {
     ok(`markalar: markaya dokununca modeller açılır, model (${ilkModel}) servis kaydını hazır açar`);
 
     await page.goto(BASE + '/');
+    await page.fill('.kodcta__form [name=kod]', 'F.28');
+    await page.selectOption('.kodcta__form [name=marka]', 'Vaillant');
+    await page.click('.kodcta__form button[type=submit]');
+    await page.waitForURL(/\/servis-kaydi\/\?kod=/);
+    assert.equal(await page.$eval(`${f} [name=kod]`, (e) => e.value), 'F.28');
+    assert.equal(await page.$eval(`${f} [name=marka]`, (e) => e.value), 'Vaillant');
+    assert.equal(await page.$eval(`${f} [name=ariza]`, (e) => e.options[e.selectedIndex].text), 'Kombi ekranında hata / arıza kodu var');
+    ok('hata kodu bölümü: yazılan kod ve marka servis kaydını hazır açar, talep türü “hata kodu” seçilir');
+
+    await page.goto(BASE + '/');
     await page.evaluate(() => { window.__opened = []; });
     await page.selectOption('[data-quick-form] [data-quick=hizmet]', 'Kombi Revizyonu');
     await page.selectOption('[data-quick-form] [data-quick=ilce]', 'Mamak');
