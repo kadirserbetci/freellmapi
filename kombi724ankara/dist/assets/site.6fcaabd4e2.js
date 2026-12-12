@@ -171,6 +171,14 @@
     return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso;
   }
 
+  // Mahalle açılır listesi: "__diger" = "Mahallem listede yok" (ad, yandaki metin alanına yazılır)
+  var MAHALLE_DIGER = '__diger';
+  function mahalleDegeri(form) {
+    var sel = form.elements.mahalle; if (!sel) return '';
+    if (sel.value === MAHALLE_DIGER) return clean(form.elements.mahalle_diger ? form.elements.mahalle_diger.value : '');
+    return clean(sel.value);
+  }
+
   var RULES = {
     ad: [function (v) { return v.length >= 3 && /\S\s+\S/.test(v); }, 'Adınızı ve soyadınızı yazın.'],
     telefon: [validPhone, 'Geçerli bir telefon numarası yazın (ör. 0535 721 21 90).'],
@@ -200,6 +208,14 @@
     var msg = '';
     if (name === 'kvkk') msg = el.checked ? '' : RULES.kvkk[1];
     else if (name === 'foto') msg = photoError(el);
+    else if (name === 'mahalle') {
+      var digerMi = el.value === MAHALLE_DIGER;
+      msg = mahalleDegeri(form).length >= 2 ? '' : (digerMi ? 'Mahallenizin adını yazın.' : (form.elements.ilce && form.elements.ilce.value ? 'Listeden mahallenizi seçin.' : 'Önce ilçenizi, sonra mahallenizi seçin.'));
+      if (digerMi && form.elements.mahalle_diger) {
+        if (msg) form.elements.mahalle_diger.setAttribute('aria-invalid', 'true'); else form.elements.mahalle_diger.removeAttribute('aria-invalid');
+        if (msg) { var e2 = document.getElementById(form.id + '-mahalle-err'); if (e2) { e2.textContent = msg; e2.hidden = false; } return { el: form.elements.mahalle_diger, msg: msg }; }
+      }
+    }
     else msg = RULES[name][0](clean(el.value)) ? '' : RULES[name][1];
     var errEl = document.getElementById(form.id + '-' + name + '-err');
     if (!msg) {
@@ -239,6 +255,7 @@
     ['ad', 'telefon', 'ilce', 'mahalle', 'adres', 'marka', 'model', 'kod', 'ariza', 'tarih', 'saat', 'aciklama'].forEach(function (n) {
       d[n] = form.elements[n] ? clean(form.elements[n].value) : '';
     });
+    d.mahalle = mahalleDegeri(form);
     d.telefon = formatPhone(d.telefon);
     var f = form.elements.foto;
     d.fotoSayisi = f && f.files ? f.files.length : 0;
@@ -271,20 +288,46 @@
   function waUrl(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
   $$('[data-service-form]').forEach(function (form) {
-    // Mahalle önerileri: seçilen ilçenin mahalleleri yazarken listelenir (veri formun içinde JSON).
+    // Mahalle açılır listesi: ilçe seçilince o ilçenin mahalleleri listelenir (veri formun içinde JSON).
     (function () {
-      var alan = form.querySelector('[data-mahalle-alan]'), veriEl = form.querySelector('[data-mahalle-veri]');
-      var dl = alan && alan.list, ilce = form.elements.ilce;
-      if (!alan || !veriEl || !dl || !ilce) return;
+      var sel = form.querySelector('[data-mahalle-sec]'), veriEl = form.querySelector('[data-mahalle-veri]');
+      var ilce = form.elements.ilce, digerAlan = form.querySelector('[data-mahalle-diger-alan]');
+      var diger = form.elements.mahalle_diger;
+      if (!sel || !veriEl || !ilce) return;
       var veri; try { veri = JSON.parse(veriEl.textContent); } catch (e) { return; }
+      var secenek = function (v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); };
+      var digerGoster = function () {
+        if (!digerAlan) return;
+        var acik = sel.value === MAHALLE_DIGER;
+        digerAlan.hidden = !acik;
+        if (diger) diger.required = acik;
+      };
       var doldur = function () {
-        var liste = veri[ilce.value] || [];
-        dl.textContent = '';
-        liste.forEach(function (m) { var o = document.createElement('option'); o.value = m; dl.appendChild(o); });
-        alan.placeholder = liste.length ? 'Mahallenizi yazın (ör. ' + liste[0] + ')' : 'Önce ilçenizi seçin, sonra yazın';
+        var onceki = sel.value, liste = veri[ilce.value] || [];
+        sel.textContent = '';
+        secenek('', liste.length ? 'Mahallenizi seçin (' + liste.length + ' mahalle)' : 'Önce ilçenizi seçin');
+        liste.forEach(function (m) { secenek(m, m); });
+        if (liste.length) secenek(MAHALLE_DIGER, 'Mahallem listede yok');
+        sel.value = (onceki === MAHALLE_DIGER || liste.indexOf(onceki) !== -1) ? onceki : '';
+        digerGoster();
+      };
+      // Dışarıdan seçim (bağlantı, mahalle arama, dizin): listede yoksa "listede yok" + metin
+      form._mahalleSec = function (il, m) {
+        if (il) { for (var i = 0; i < ilce.options.length; i++) if (ilce.options[i].text === il || ilce.options[i].value === il) { ilce.selectedIndex = i; break; } }
+        doldur();
+        if (!m) return;
+        m = String(m).slice(0, 80);
+        if ((veri[ilce.value] || []).indexOf(m) !== -1) sel.value = m;
+        else if (ilce.value) { sel.value = MAHALLE_DIGER; if (diger) diger.value = m; }
+        digerGoster();
       };
       ilce.addEventListener('change', doldur);
-      form._mahalleDoldur = doldur;
+      sel.addEventListener('change', function () {
+        digerGoster();
+        if (sel.value === MAHALLE_DIGER && diger) setTimeout(function () { diger.focus(); }, 0);
+      });
+      if (diger) diger.addEventListener('input', function () { if (sel.getAttribute('aria-invalid') === 'true' || diger.getAttribute('aria-invalid') === 'true') validateField(form, 'mahalle'); });
+      doldur();
     })();
     var photoInput = form.elements.foto;
     var photoList = $('[data-photo-list]', form);
@@ -315,9 +358,8 @@
       };
       setSel('ariza', qs.get('hizmet'));
       setSel('ilce', qs.get('ilce'));
-      if (form._mahalleDoldur) form._mahalleDoldur();
       setSel('marka', qs.get('marka'));
-      if (qs.get('mahalle') && form.elements.mahalle && !form.elements.mahalle.value) form.elements.mahalle.value = qs.get('mahalle').slice(0, 80);
+      if (form._mahalleSec) form._mahalleSec(null, qs.get('mahalle'));
       if (qs.get('model') && form.elements.model && !form.elements.model.value) form.elements.model.value = qs.get('model').slice(0, 80);
       if (qs.get('telefon') && form.elements.telefon) form.elements.telefon.value = qs.get('telefon').slice(0, 20);
       var notlar = [];
@@ -686,7 +728,7 @@
         if (!ilce || !m) return;
         e.preventDefault();
         form.elements.ilce.value = ilce;
-        form.elements.mahalle.value = m;
+        if (form._mahalleSec) form._mahalleSec(null, m); else form.elements.mahalle.value = m;
         ['ilce', 'mahalle'].forEach(function (n) {
           ['input', 'change'].forEach(function (t) { form.elements[n].dispatchEvent(new Event(t, { bubbles: true })); });
         });
@@ -716,7 +758,7 @@
     function fill(hit) {
       if (!form || !form.elements.ilce || !form.elements.mahalle) return false;
       form.elements.ilce.value = hit.ilce;
-      form.elements.mahalle.value = hit.m;
+      if (form._mahalleSec) form._mahalleSec(null, hit.m); else form.elements.mahalle.value = hit.m;
       ['ilce', 'mahalle'].forEach(function (n) {
         ['input', 'change'].forEach(function (t) { form.elements[n].dispatchEvent(new Event(t, { bubbles: true })); });
       });

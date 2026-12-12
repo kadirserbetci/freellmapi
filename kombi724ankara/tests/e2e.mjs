@@ -151,7 +151,7 @@ try {
 
     await page.fill(`${f} [name=telefon]`, '0532 111 22 33');
     await page.selectOption(`${f} [name=ilce]`, 'Keçiören');
-    await page.fill(`${f} [name=mahalle]`, 'Osmangazi');
+    await page.selectOption(`${f} [name=mahalle]`, 'Osmangazi');
     await page.fill(`${f} [name=adres]`, 'Örnek Sokak No: 5 Daire: 3');
     await page.selectOption(`${f} [name=marka]`, 'Vaillant');
     await page.fill(`${f} [name=model]`, 'ecoTEC intro 24');
@@ -307,6 +307,23 @@ try {
     await page.waitForFunction(() => document.getElementById('servis-formu').elements.mahalle.value === 'İncek');
     assert.equal(await page.$eval('#servis-formu', (f) => f.elements.ilce.value), 'Gölbaşı');
     ok('üst menü Hizmet Bölgeleri: ilçe → mahalle → servis kaydı formu dolu açılır');
+
+    // Servis kaydı: ilçe seçilmeden mahalle listesi boş; ilçe seçilince o ilçenin mahalleleri; "listede yok" seçeneği
+    await page.goto(BASE + '/servis-kaydi/');
+    const sec = '#servis-formu [name=mahalle]';
+    assert.equal(await page.locator(`${sec} option`).count(), 1);
+    await page.selectOption('#servis-formu [name=ilce]', 'Altındağ');
+    assert.equal(await page.locator(`${sec} option`).count(), 26 + 2);
+    await page.selectOption(sec, 'Aydınlıkevler');
+    await page.selectOption('#servis-formu [name=ilce]', 'Pursaklar');
+    assert.equal(await page.$eval(sec, (s) => s.value), '');
+    await page.selectOption(sec, '__diger');
+    await page.waitForSelector('#servis-formu [name=mahalle_diger]', { state: 'visible' });
+    await page.fill('#servis-formu [name=mahalle_diger]', 'Yeni Mahalle');
+    assert.match(await page.textContent('[data-wa-onizleme]'), /Mahalle: Yeni Mahalle/);
+    await page.goto(BASE + '/servis-kaydi/?ilce=Mamak&mahalle=Bilinmeyen');
+    await page.waitForFunction(() => document.getElementById('servis-formu').elements.mahalle_diger.value === 'Bilinmeyen');
+    ok('servis kaydı: ilçe seçilince mahalle açılır listesi dolar; “listede yok” ile elle yazılır');
     await ctx.close();
   }
 

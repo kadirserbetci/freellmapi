@@ -477,10 +477,15 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       </div>
       <div class="field">
         <label for="${id}-mahalle">Mahalle <span class="req" aria-hidden="true">*</span></label>
-        <input id="${id}-mahalle" name="mahalle" type="text" required maxlength="80" autocomplete="address-level4" placeholder="Önce ilçenizi seçin, sonra yazın" list="${id}-mahalle-liste" aria-describedby="${id}-mahalle-err" data-mahalle-alan>
-        <datalist id="${id}-mahalle-liste"></datalist>
+        <select id="${id}-mahalle" name="mahalle" required aria-describedby="${id}-mahalle-err" data-mahalle-sec>
+          <option value="">Önce ilçenizi seçin</option>
+        </select>
         <script type="application/json" data-mahalle-veri>${JSON.stringify(Object.fromEntries(districts.filter((d) => mahalleler[d.slug]).map((d) => [d.name, mahalleler[d.slug].gruplar.flatMap((g) => g.liste)]))).replace(/</g, '\\u003c')}</script>
         ${err('mahalle')}
+      </div>
+      <div class="field" hidden data-mahalle-diger-alan>
+        <label for="${id}-mahalle-diger">Mahallenizin adı <span class="req" aria-hidden="true">*</span></label>
+        <input id="${id}-mahalle-diger" name="mahalle_diger" type="text" maxlength="80" autocomplete="address-level4" placeholder="Mahallenizi yazın" aria-describedby="${id}-mahalle-err">
       </div>
       <div class="field field--full">
         <label for="${id}-adres">Adres <span class="req" aria-hidden="true">*</span></label>
