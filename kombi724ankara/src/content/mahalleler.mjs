@@ -1,5 +1,5 @@
-// İlçe mahalle listeleri — kaynak: Türkçe Vikipedi ilçe maddeleri ve mahalle şablonları (Aralık 2026'da alındı).
-// Mahalle sınırları ve adları zamanla değişebilir; resmî liste için e-Devlet / ADNKS esas alınır. Sanayi (OSB) mahalleleri dahil edilmedi.
+// İlçe mahalle listeleri — kaynak: Türkçe Vikipedi ilçe maddeleri ve mahalle şablonları (Aralık 2026'da alındı); PTT posta kodu listesiyle (turkey-neighbourhoods, MIT) karşılaştırılıp eksikler tamamlandı.
+// Mahalle sınırları ve adları zamanla değişebilir; resmî liste için e-Devlet / ADNKS esas alınır. Organize sanayi bölgesi (OSB) mahalleleri de listededir.
 
 export const mahalleler = {
   "kecioren": {
@@ -68,8 +68,8 @@ export const mahalleler = {
       {
         "ad": "Mahalleler",
         "liste": [
-          "50. Yıl",
           "100. Yıl",
+          "50. Yıl",
           "Ahlatlıbel",
           "Akarlar",
           "Akpınar",
@@ -107,6 +107,7 @@ export const mahalleler = {
           "Dilekler",
           "Dodurga",
           "Doğuş",
+          "Dumlupınar",
           "Ehlibeyt",
           "Emek",
           "Ertuğrulgazi",
@@ -162,8 +163,8 @@ export const mahalleler = {
           "Namık Kemal",
           "Nasuh Akar",
           "Oğuzlar",
-          "Or-An",
           "Orta İmrahor",
+          "Or-An",
           "Osman Temiz",
           "Ön Cebeci",
           "Öveçler",
@@ -202,10 +203,11 @@ export const mahalleler = {
       {
         "ad": "Mahalleler",
         "liste": [
+          "25 Mart",
           "Anadolu",
           "Aşağıyahyalar",
-          "Avcılar",
           "Ata",
+          "Avcılar",
           "Barış",
           "Barıştepe",
           "Batı Sitesi",
@@ -257,7 +259,6 @@ export const mahalleler = {
           "Yenibatı",
           "Yeniçağ",
           "Yeşilevler",
-          "Yirmibeş Mart",
           "Yukarıyahyalar",
           "Yunus Emre",
           "Yuvaköy"
@@ -333,7 +334,7 @@ export const mahalleler = {
         "liste": [
           "Bayındır",
           "Gökçeyurt",
-          "Kıbrıs",
+          "Kıbrısköy",
           "Kızılca",
           "Kusunlar",
           "Kutludüğün",
@@ -376,8 +377,8 @@ export const mahalleler = {
           "Orhun",
           "Piyade",
           "Süvari",
-          "Şehit Osman Avcı",
           "Şehitali",
+          "Şehit Osman Avcı",
           "Şeker",
           "Şeyh Şamil",
           "Topçu",
@@ -408,7 +409,7 @@ export const mahalleler = {
           "Gökçek",
           "İstasyon",
           "Malazgirt",
-          "Mareşal Çakmak",
+          "Maraşal Çakmak",
           "Mevlana",
           "Osmanlı",
           "Pınarbaşı",
@@ -426,8 +427,8 @@ export const mahalleler = {
         "ad": "Yenikent semti",
         "liste": [
           "29 Ekim",
-          "Akçaören",
           "Adalet",
+          "Akçaören",
           "Çoğlu",
           "Erkeksu",
           "Fevzi Çakmak",
@@ -457,10 +458,29 @@ export const mahalleler = {
           "Hisarlıkaya",
           "Hürriyet",
           "İstiklal",
-          "Maliköy",
+          "Malıköy",
           "Türkobası",
           "Ücret",
           "Yenihisar"
+        ]
+      },
+      {
+        "ad": "Diğer mahalleler",
+        "liste": [
+          "Osmaniye",
+          "Polatlar",
+          "Tatlar",
+          "Yenipeçenek"
+        ]
+      },
+      {
+        "ad": "Organize sanayi bölgeleri",
+        "liste": [
+          "Ahi Evran OSB",
+          "Alcı OSB",
+          "Malıköy Anadolu OSB",
+          "Malıköy Başkent OSB",
+          "Malıköy Dökümcüler OSB"
         ]
       }
     ],
@@ -548,8 +568,8 @@ export const mahalleler = {
       {
         "ad": "Gölbaşı merkez ve diğer mahalleler",
         "liste": [
-          "Akörençarsak",
-          "Altınçanak",
+          "Akörençarşak",
+          "Altunçanak",
           "Bahçelievler",
           "Ballıkpınar",
           "Bezirhane",
@@ -599,10 +619,10 @@ export const mahalleler = {
       {
         "ad": "Karagedik semti",
         "liste": [
-          "Karagedik Aydın",
-          "Karagedik Ercan",
           "Ahiboz",
           "Günalan",
+          "Karagedik Aydın",
+          "Karagedik Ercan",
           "Kırıklı"
         ]
       },
@@ -619,9 +639,9 @@ export const mahalleler = {
       {
         "ad": "Karaali semti",
         "liste": [
+          "Bağiçi",
           "Karaali Merkez",
-          "Karaali Yazlık",
-          "Bağiçi"
+          "Karaali Yazlık"
         ]
       }
     ],
