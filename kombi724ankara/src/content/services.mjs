@@ -387,11 +387,12 @@ for (const s of services) { const g = aiFor('hizmet:' + s.slug); if (g) { s.imag
 // İşletme sahibinin isteği: hizmet sayfalarının üst görseli gerçek servis fotoğrafıdır (hizmet kartları yapay zekâ görselinde kalır)
 const GERCEK_UST = {
   'kombi-tamirati': ['saha-teknisyen', 'Kombinin elektronik bölümünde onarım yapan Kombi 7/24 Ankara teknisyeni'],
-  'kombi-bakimi': ['saha-bakim', 'Bakım için açılmış kombinin fan ve brülör bölümü'],
   'petek-temizligi': ['saha-petek', 'Makineli petek temizliği yapan Kombi 7/24 Ankara teknisyeni'],
   'kombi-ariza-tespiti': ['saha-kontrol', 'Ön kapağı açık kombide ölçüm cihazıyla arıza tespiti'],
   'kombi-revizyonu': ['saha-revizyon', 'Revizyon için açılmış kombinin fan ve yanma grubu'],
   'kombi-anakart-tamiri': ['saha-anakart', 'Atölyede onarım için incelenen kombi elektronik ana kartı'],
 };
 for (const s of services) { const u = GERCEK_UST[s.slug]; if (u) { s.ustGorsel = u[0]; s.ustAlt = u[1]; } }
+// İşletme sahibinin isteği (Aralık 2026): kombi bakımı sayfasının üst görseli daha iyi bir yapay zekâ görseli olsun
+{ const b = services.find((s) => s.slug === 'kombi-bakimi'); b.ustGorsel = 'ai-kombi-bakimi'; b.ustAlt = 'Ön kapağı açılmış kombide fırçayla yanma odası ve brülör temizliği yapan teknisyen'; }
 export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
