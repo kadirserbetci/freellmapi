@@ -2909,7 +2909,7 @@ body:has(.final-cta) .footer__cta { display: none; }
 .gx__arka-img, .gx__zemin i:nth-child(-n+2), .gx__foto-img { will-change: transform; }
 .gx--uyku *, .gx--uyku *::before, .gx--uyku *::after { animation-play-state: paused !important; }
 /* Ana sayfada ekran dışındaki bölümler ilk açılışta çizilmez (kaydırınca hazırlanır) */
-.gx ~ section:not(.routes, .kodcta, .trust) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+.gx ~ section:not(.routes, .kodcta, .trust, .talep, #bolgeler) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 @keyframes gx-yuz { to { transform: translate(-60px, 40px) scale(1.12); } }
 @keyframes gx-arka { from { transform: scale(1.08); } to { transform: scale(1.16) translate(-1.5%, -1%); } }
 @keyframes gx-satir { from { transform: translateY(105%); } to { transform: none; } }
