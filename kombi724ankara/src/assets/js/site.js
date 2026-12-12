@@ -172,7 +172,7 @@
   }
 
   // Mahalle açılır listesi: "__diger" = "Mahallem listede yok" (ad, yandaki metin alanına yazılır)
-  var MAHALLE_DIGER = '__diger';
+  var MAHALLE_DIGER = '__diger', MODEL_DIGER = '__diger';
   function mahalleDegeri(form) {
     var sel = form.elements.mahalle; if (!sel) return '';
     if (sel.value === MAHALLE_DIGER) return clean(form.elements.mahalle_diger ? form.elements.mahalle_diger.value : '');
@@ -256,6 +256,7 @@
       d[n] = form.elements[n] ? clean(form.elements[n].value) : '';
     });
     d.mahalle = mahalleDegeri(form);
+    if (d.model === MODEL_DIGER) d.model = form.elements.model_diger ? clean(form.elements.model_diger.value) : '';
     d.telefon = formatPhone(d.telefon);
     var f = form.elements.foto;
     d.fotoSayisi = f && f.files ? f.files.length : 0;
@@ -360,7 +361,7 @@
       setSel('ilce', qs.get('ilce'));
       setSel('marka', qs.get('marka'));
       if (form._mahalleSec) form._mahalleSec(null, qs.get('mahalle'));
-      if (qs.get('model') && form.elements.model && !form.elements.model.value) form.elements.model.value = qs.get('model').slice(0, 80);
+      var bekleyenModel = qs.get('model');
       if (qs.get('telefon') && form.elements.telefon) form.elements.telefon.value = qs.get('telefon').slice(0, 20);
       var notlar = [];
       if (qs.get('konu')) notlar.push('Konu: ' + qs.get('konu').slice(0, 240));
@@ -372,26 +373,57 @@
       if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) form.setAttribute('data-kaynak', ref.pathname);
     } catch (e) { /* eski tarayıcılar */ }
 
-    // Marka → model önerileri (veri ilk ihtiyaçta yüklenir)
+    // Marka → kayıtlı model seçimi (veri ilk ihtiyaçta yüklenir); listede yoksa metin alanı
     var SM = null, yukleniyor = null;
-    var mListe = $('[data-model-liste]', form);
+    var mSel = $('[data-model-sec]', form), mAlan = $('[data-model-diger-alan]', form);
+    var mDiger = form.elements.model_diger;
     function veri() {
       if (SM || yukleniyor) return yukleniyor || Promise.resolve(SM);
       yukleniyor = fetch((document.documentElement.getAttribute('data-kok') || '/') + 'servis-modelleri.json').then(function (r) { return r.json(); }).then(function (j) { SM = j; return j; }).catch(function () { SM = {}; return SM; });
       return yukleniyor;
     }
-    function secenekler(liste, ogeler) { liste.textContent = ''; ogeler.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; if (o[1]) op.label = o[1]; liste.appendChild(op); }); }
-    function markaVerisi() { return (SM && SM[form.elements.marka.value]) || { modeller: [] }; }
-    function zincir() {
-      if (!mListe) return;
-      secenekler(mListe, markaVerisi().modeller.map(function (ad) { return [ad]; }));
+    function modelListesi() { return ((SM && SM[form.elements.marka.value]) || { modeller: [] }).modeller; }
+    function modelDigerGoster() {
+      if (!mAlan || !mSel) return;
+      mAlan.hidden = mSel.value !== MODEL_DIGER;
     }
-    ['marka', 'model'].forEach(function (n) {
-      var el = form.elements[n]; if (!el) return;
-      el.addEventListener('focus', veri);
-      el.addEventListener(n === 'marka' ? 'change' : 'input', function () { veri().then(zincir); });
-    });
-    if (form.elements.marka && form.elements.marka.value) veri().then(zincir);
+    function modelDoldur() {
+      if (!mSel) return;
+      var onceki = mSel.value, marka = form.elements.marka.value, liste = modelListesi();
+      mSel.textContent = '';
+      var ekle = function (v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; mSel.appendChild(o); };
+      if (!marka) ekle('', 'Önce markanızı seçin');
+      else if (!SM) ekle('', 'Modeller yükleniyor…');
+      else ekle('', liste.length ? 'Model seçin (' + liste.length + ' kayıtlı model)' : 'Model seçin (opsiyonel)');
+      liste.forEach(function (m) { ekle(m, m); });
+      if (marka && SM) ekle(MODEL_DIGER, 'Modelim listede yok');
+      mSel.disabled = !marka;
+      mSel.value = (onceki === MODEL_DIGER || liste.indexOf(onceki) !== -1) ? onceki : '';
+      modelDigerGoster();
+    }
+    // Dışarıdan seçim (model bağlantısı): listede yoksa "listede yok" + metin
+    form._modelSec = function (m) {
+      if (!mSel) return Promise.resolve();
+      return veri().then(function () {
+        modelDoldur();
+        if (!m || !form.elements.marka.value) return;
+        m = String(m).slice(0, 80);
+        if (modelListesi().indexOf(m) !== -1) mSel.value = m;
+        else { mSel.value = MODEL_DIGER; if (mDiger) mDiger.value = m; }
+        modelDigerGoster();
+        form.dispatchEvent(new Event('change'));
+      });
+    };
+    if (mSel && form.elements.marka) {
+      form.elements.marka.addEventListener('focus', veri);
+      form.elements.marka.addEventListener('change', function () { modelDoldur(); veri().then(modelDoldur); });
+      mSel.addEventListener('change', function () {
+        modelDigerGoster();
+        if (mSel.value === MODEL_DIGER && mDiger) setTimeout(function () { mDiger.focus(); }, 0);
+      });
+      if (bekleyenModel) form._modelSec(bekleyenModel);
+      else if (form.elements.marka.value) veri().then(modelDoldur);
+    }
 
     // Mesaj önizlemesi
     var onizleme = $('[data-wa-onizleme]', form);

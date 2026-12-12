@@ -154,7 +154,8 @@ try {
     await page.selectOption(`${f} [name=mahalle]`, 'Osmangazi');
     await page.fill(`${f} [name=adres]`, 'Örnek Sokak No: 5 Daire: 3');
     await page.selectOption(`${f} [name=marka]`, 'Vaillant');
-    await page.fill(`${f} [name=model]`, 'ecoTEC intro 24');
+    await page.waitForSelector(`${f} [name=model] option[value="ecoTEC intro"]`, { state: 'attached' });
+    await page.selectOption(`${f} [name=model]`, 'ecoTEC intro');
     await page.selectOption(`${f} [name=ariza]`, 'Kombi basıncı düşüyor');
     await page.fill(`${f} [name=tarih]`, '2030-01-15');
     await page.selectOption(`${f} [name=saat]`, '08:00–12:00');
@@ -171,7 +172,7 @@ try {
     const msg = url.searchParams.get('text');
     const expected = [
       'Yeni Servis Talebi', 'Ad Soyad: Ayşe Yılmaz', 'Telefon: 0532 111 22 33', 'İlçe: Keçiören', 'Mahalle: Osmangazi', 'Adres: Örnek Sokak No: 5 Daire: 3',
-      'Marka: Vaillant', 'Model: ecoTEC intro 24', 'Hata kodu: -', 'Talep: Kombi basıncı düşüyor', 'Tercih edilen zaman: 15.01.2030, 08:00–12:00',
+      'Marka: Vaillant', 'Model: ecoTEC intro', 'Hata kodu: -', 'Talep: Kombi basıncı düşüyor', 'Tercih edilen zaman: 15.01.2030, 08:00–12:00',
       'Fotoğraf: 2 adet (sohbete eklenecek)', 'Not: Ekranda F.22 görünüyor.', 'İletişim tercihi: WhatsApp’tan sesli aranmak istiyorum',
     ].join('\n');
     assert.equal(msg, expected);
@@ -188,8 +189,28 @@ try {
     await page.click('#baymak .seri >> nth=0');
     await page.waitForURL(/\/servis-kaydi\//);
     assert.equal(await page.$eval(`${f} [name=marka]`, (e) => e.value), 'Baymak');
-    assert.equal(await page.$eval(`${f} [name=model]`, (e) => e.value), 'Duotec');
+    await page.waitForFunction((s) => document.querySelector(s).value === 'Duotec', `${f} [name=model]`);
     ok('modeller: model listesindeki model servis kaydını marka ve modelle hazır açar');
+
+    // Model listesi: marka seçilmeden kapalı, marka seçilince kayıtlı modeller tıklanarak seçilir
+    await page.goto(BASE + '/servis-kaydi/');
+    assert.equal(await page.$eval(`${f} [name=model]`, (e) => e.disabled), true);
+    await page.selectOption(`${f} [name=marka]`, 'Baymak');
+    await page.waitForSelector(`${f} [name=model] option[value="__diger"]`, { state: 'attached' });
+    const bn = await page.$$eval(`${f} [name=model] option`, (o) => o.length);
+    assert.ok(bn > 10, 'Baymak modelleri listelenmedi: ' + bn);
+    await page.selectOption(`${f} [name=model]`, 'Duotec');
+    await page.selectOption(`${f} [name=marka]`, 'Vaillant');
+    await page.waitForSelector(`${f} [name=model] option[value="ecoTEC pure"]`, { state: 'attached' });
+    assert.equal(await page.$eval(`${f} [name=model]`, (e) => e.value), '');
+    await page.selectOption(`${f} [name=model]`, '__diger');
+    assert.equal(await page.isVisible(`${f} [name=model_diger]`), true);
+    await page.fill(`${f} [name=model_diger]`, 'Eski Model 2009');
+    assert.match(await page.textContent(`${f} [data-wa-onizleme]`), /Model: Eski Model 2009/);
+    await page.goto(BASE + '/servis-kaydi/?marka=Baymak&model=' + encodeURIComponent('Bilinmeyen X'));
+    await page.waitForFunction((s) => document.querySelector(s).value === '__diger', `${f} [name=model]`);
+    assert.equal(await page.$eval(`${f} [name=model_diger]`, (e) => e.value), 'Bilinmeyen X');
+    ok('form: marka seçilince kayıtlı modeller listelenir; listede olmayan model elle yazılır');
 
     await page.goto(BASE + '/markalar/');
     await page.click('.logowall a.logocard[href="/markalar/vaillant-kombi-servisi/#modeller"]');
@@ -199,7 +220,12 @@ try {
     await page.click('#modeller .seri >> nth=0');
     await page.waitForURL(/\/servis-kaydi\//);
     assert.equal(await page.$eval(`${f} [name=marka]`, (e) => e.value), 'Vaillant');
-    assert.equal(await page.$eval(`${f} [name=model]`, (e) => e.value), ilkModel);
+    await page.waitForFunction((s) => { const e = document.querySelector(s); return e.value && e.value !== '' ; }, `${f} [name=model]`);
+    {
+      const v = await page.$eval(`${f} [name=model]`, (e) => e.value);
+      const gercek = v === '__diger' ? await page.$eval(`${f} [name=model_diger]`, (e) => e.value) : v;
+      assert.equal(gercek, ilkModel);
+    }
     ok(`markalar: markaya dokununca modeller açılır, model (${ilkModel}) servis kaydını hazır açar`);
 
     await page.goto(BASE + '/');

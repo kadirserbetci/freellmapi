@@ -502,9 +502,14 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       </div>
       <div class="field">
         <label for="${id}-model">Kombi Modeli <small>(opsiyonel)</small></label>
-        <input id="${id}-model" name="model" type="text" maxlength="80" placeholder="Etiketteki model adı" list="${id}-modeller" autocomplete="off" aria-describedby="${id}-model-hint" data-model-girdi>
-        <datalist id="${id}-modeller" data-model-liste></datalist>
-        <p class="field__hint" id="${id}-model-hint">Markayı seçince modeller listelenir. Etikette yazan adı da yazabilirsiniz.</p>
+        <select id="${id}-model" name="model" aria-describedby="${id}-model-hint" data-model-sec disabled>
+          <option value="">Önce markanızı seçin</option>
+        </select>
+        <p class="field__hint" id="${id}-model-hint">Markayı seçince kayıtlı modeller listelenir. Listede yoksa “Modelim listede yok”u seçip yazabilirsiniz.</p>
+      </div>
+      <div class="field" hidden data-model-diger-alan>
+        <label for="${id}-model-diger">Kombi modelinin adı <small>(opsiyonel)</small></label>
+        <input id="${id}-model-diger" name="model_diger" type="text" maxlength="80" autocomplete="off" placeholder="Etiketteki model adı">
       </div>
       <div class="field">
         <label for="${id}-kod">Ekrandaki Hata Kodu <small>(opsiyonel)</small></label>

@@ -656,9 +656,14 @@
       </div>
       <div class="field">
         <label for="servis-formu-model">Kombi Modeli <small>(opsiyonel)</small></label>
-        <input id="servis-formu-model" name="model" type="text" maxlength="80" placeholder="Etiketteki model adı" list="servis-formu-modeller" autocomplete="off" aria-describedby="servis-formu-model-hint" data-model-girdi>
-        <datalist id="servis-formu-modeller" data-model-liste></datalist>
-        <p class="field__hint" id="servis-formu-model-hint">Markayı seçince modeller listelenir. Etikette yazan adı da yazabilirsiniz.</p>
+        <select id="servis-formu-model" name="model" aria-describedby="servis-formu-model-hint" data-model-sec disabled>
+          <option value="">Önce markanızı seçin</option>
+        </select>
+        <p class="field__hint" id="servis-formu-model-hint">Markayı seçince kayıtlı modeller listelenir. Listede yoksa “Modelim listede yok”u seçip yazabilirsiniz.</p>
+      </div>
+      <div class="field" hidden data-model-diger-alan>
+        <label for="servis-formu-model-diger">Kombi modelinin adı <small>(opsiyonel)</small></label>
+        <input id="servis-formu-model-diger" name="model_diger" type="text" maxlength="80" autocomplete="off" placeholder="Etiketteki model adı">
       </div>
       <div class="field">
         <label for="servis-formu-kod">Ekrandaki Hata Kodu <small>(opsiyonel)</small></label>
@@ -1198,6 +1203,6 @@
 </nav>
 <a class="wa-float" href="https://wa.me/905357212190?text=Merhaba%2C%20Kombi%207%2F24%20Ankara%20internet%20sitesi%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum.%20Kombimle%20ilgili%20teknik%20servis%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="yuzen-buton" aria-label="WhatsApp ile yazın"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
 
-<script src="/assets/yukle.f4587370de.js" data-js="/assets/site.6fcaabd4e2.js" defer></script>
+<script src="/assets/yukle.f4587370de.js" data-js="/assets/site.c06d2960e3.js" defer></script>
 </body>
 </html>
