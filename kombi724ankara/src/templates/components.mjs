@@ -123,9 +123,39 @@ const KB_MENU = [
   ['/kombi-teknik-bilgi-merkezi/teknik-sozluk/', 'Teknik sözlük', 'book'],
 ];
 
+// Menüdeki "Hizmet Bölgeleri": her ilçe açılır; mahalleler ilk açılışta JS ile listelenir (veri JSON olarak gömülü,
+// sayfa başına 500 bağlantı yerine ~7 KB). JS yoksa ilçe bağlantısı, mahalle listesi olan ilçe sayfasına gider.
+const menuBolgeler = () => {
+  const list = orderedDistricts.filter((d) => mahalleler[d.slug]);
+  const data = Object.fromEntries(list.map((d) => [d.slug, mahalleler[d.slug].gruplar.filter((g) => g.liste.length).map((g) => [g.ad, g.liste])]));
+  return html`<div class="mega mega--bolge" id="mega-bolge" data-sub>
+    <div class="mega__inner">
+      <div class="mbolge">
+        <p class="mega__title">İlçenizi açın, mahallenize dokunun</p>
+        <div class="mbolge__list">
+          ${list.map((d) => html`<details class="mbolge__ilce" data-mbolge-ilce="${d.slug}" data-ad="${d.name}">
+            <summary>${icon('pin')}<span class="mbolge__ad">${d.name}</span><span class="mbolge__sayi">${mahalleSayisi(d.slug)}</span>${icon('chev-d', 'ico ico--sm mbolge__chev')}</summary>
+            <div class="mbolge__body">
+              <div data-mbolge-liste></div>
+              <a class="mbolge__more" href="/bolgeler/${d.path}/">${d.name} kombi servisi sayfası${icon('chev-r', 'ico ico--sm')}</a>
+            </div>
+          </details>`)}
+        </div>
+        <a hidden href="/servis-kaydi/" data-mbolge-form>Servis kaydı</a>
+        <script type="application/json" data-mbolge-veri>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+      </div>
+      <div class="mega__col mega__feature">
+        <p class="mega__title">Servis kaydı</p>
+        <p>Mahallenize dokunduğunuzda servis kaydı formu ilçe ve mahalle bilgisi dolu olarak açılır.</p>
+        <a class="btn btn--navy btn--sm" href="/bolgeler/">Tüm hizmet bölgeleri${icon('chev-r', 'ico ico--sm')}</a>
+      </div>
+    </div>
+  </div>`;
+};
+
 export const header = (current = '') => {
   const isCur = (p) => (current === p || (p !== '/' && current.startsWith(p)) ? ' aria-current="page"' : '');
-  const svcCur = current.startsWith('/hizmetler/') && !['kombi-bakimi', 'kombi-tamirati', 'kombi-revizyonu', 'kombi-anakart-tamiri', 'petek-temizligi'].some((s) => current === `/hizmetler/${s}/`);
+  const svcCur = current.startsWith('/hizmetler/') && !['kombi-bakimi', 'kombi-tamirati', 'petek-temizligi'].some((s) => current === `/hizmetler/${s}/`);
   const kbCur = current.startsWith('/kombi-teknik-bilgi-merkezi/');
   const direct = [
     ['/hizmetler/kombi-bakimi/', 'Kombi Bakımı'],
@@ -177,6 +207,10 @@ export const header = (current = '') => {
               ])}
             </div>
           </div>
+        </li>
+        <li class="nav__item nav__item--sub nav__item--bolge">
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bolge" data-sub-toggle${current.startsWith('/bolgeler/') ? ' data-current' : ''}>Hizmet Bölgeleri${icon('chev-d', 'ico ico--sm')}</button>
+          ${menuBolgeler()}
         </li>
         ${direct.map(([href, text]) => html`<li class="nav__item"><a href="${href}"${isCur(href)}>${text}</a></li>`)}
         <li class="nav__item nav__item--kod"><a href="/markalar/"${isCur('/markalar/')} data-track="marka_menu_click" data-loc="menu">${icon('tag', 'ico ico--sm')}Markalar</a></li>

@@ -3299,3 +3299,36 @@ p, li { text-wrap: pretty; }
 .mdizin__more { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--ember-strong); font-weight: 700; font-size: .92rem; text-decoration: none; }
 .mdizin__more:hover, .mdizin__more:focus-visible { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .mdizin__ilce[open] .mdizin__body { animation: none; } .mdizin__chev { transition: none; } }
+
+/* Menü: Hizmet Bölgeleri (ilçe → mahalle → servis kaydı) */
+.mbolge__list { display: grid; gap: 6px; }
+.mbolge__ilce { border: 1px solid var(--mist); border-radius: 12px; background: #fff; }
+.mbolge__ilce[open] { border-color: var(--ember); box-shadow: 0 10px 26px -20px rgba(11, 37, 69, .45); }
+.mbolge__ilce summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; list-style: none; cursor: pointer; font-weight: 650; color: var(--navy); border-radius: 12px; }
+.mbolge__ilce summary::-webkit-details-marker { display: none; }
+.mbolge__ilce summary > .ico:first-child { color: var(--ember); flex: none; }
+.mbolge__ilce summary:hover { background: var(--porcelain); }
+.mbolge__ilce summary:focus-visible { outline: 3px solid rgba(224, 52, 0, .35); outline-offset: 1px; }
+.mbolge__sayi { padding: 1px 8px; border-radius: 999px; background: var(--porcelain); color: var(--muted); font-size: .75rem; font-weight: 650; }
+.mbolge__chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
+.mbolge__ilce[open] .mbolge__chev { transform: rotate(180deg); color: var(--ember); }
+.mbolge__body { padding: 2px 10px 12px; }
+.mbolge__ilce[open] .mbolge__body { animation: mdizin-ac .25s cubic-bezier(.2, .8, .2, 1); }
+.mbolge__grp { margin: 10px 4px 4px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+.mega .mbolge__ul { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px; }
+.mega .mbolge__ul a { min-height: 40px; padding: 6px 10px; border: 1px solid var(--mist); font-size: .92rem; justify-content: space-between; }
+.mega .mbolge__ul a::after { content: "→"; color: var(--muted); font-weight: 400; }
+.mega .mbolge__ul a:hover, .mega .mbolge__ul a:focus-visible { border-color: var(--ember); color: var(--ember-strong); background: #fff; }
+.mega a.mbolge__more { display: inline-flex; gap: 6px; min-height: 40px; margin-top: 6px; color: var(--ember-strong); font-weight: 700; font-size: .9rem; }
+@media (min-width: 1100px) {
+  .nav__inner { position: relative; }
+  .nav__item--bolge { position: static; }
+  .mega--bolge { left: 0; right: 0; width: auto; }
+  .mega--bolge .mega__inner { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); max-height: calc(100vh - 170px); overflow: auto; overscroll-behavior: contain; }
+  .mbolge__list { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  .mbolge__ilce[open] { grid-column: 1 / -1; order: -1; }
+  .mbolge__ilce[open] .mbolge__body { max-height: 46vh; overflow: auto; overscroll-behavior: contain; }
+}
+/* Masaüstünde satır sığsın: Revizyon ve Anakart, "Kombi Servisi" açılır menüsünde zaten var */
+@media (min-width: 1100px) { .nav__list > .nav__item:has(> a[href="/hizmetler/kombi-anakart-tamiri/"], > a[href="/hizmetler/kombi-revizyonu/"]) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mbolge__ilce[open] .mbolge__body { animation: none; } .mbolge__chev { transition: none; } }

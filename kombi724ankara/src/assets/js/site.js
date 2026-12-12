@@ -112,6 +112,35 @@
     });
   });
 
+  // Menü: Hizmet Bölgeleri — ilçe açılınca mahalleleri servis kaydı bağlantısı olarak listele (bir kez).
+  (function menuBolgeler() {
+    var veriEl = $('[data-mbolge-veri]'), formA = $('[data-mbolge-form]');
+    if (!veriEl || !formA) return;
+    var veri; try { veri = JSON.parse(veriEl.textContent); } catch (e) { return; }
+    var base = formA.getAttribute('href');
+    $$('[data-mbolge-ilce]').forEach(function (det) {
+      det.addEventListener('toggle', function () {
+        if (det.open) {
+          $$('[data-mbolge-ilce]').forEach(function (o) { if (o !== det) o.open = false; });
+        }
+        if (!det.open || det.getAttribute('data-dolu')) return;
+        det.setAttribute('data-dolu', '');
+        var box = det.querySelector('[data-mbolge-liste]'), ad = det.getAttribute('data-ad');
+        (veri[det.getAttribute('data-mbolge-ilce')] || []).forEach(function (g, i, all) {
+          if (all.length > 1) { var h = document.createElement('p'); h.className = 'mbolge__grp'; h.textContent = g[0]; box.appendChild(h); }
+          var ul = document.createElement('ul'); ul.className = 'mbolge__ul';
+          g[1].forEach(function (m) {
+            var li = document.createElement('li'), a = document.createElement('a');
+            a.href = base + '?ilce=' + encodeURIComponent(ad) + '&mahalle=' + encodeURIComponent(m);
+            a.textContent = m;
+            li.appendChild(a); ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        });
+      });
+    });
+  })();
+
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
   });

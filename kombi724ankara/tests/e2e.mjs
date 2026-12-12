@@ -296,6 +296,17 @@ try {
     await page.goto(BASE + '/servis-kaydi/');
     await page.waitForFunction(() => document.getElementById('servis-formu').elements.ilce.value === 'Mamak');
     ok('mahalle dizini: 500 mahalle; dokununca servis kaydı formu ilçe ve mahalleyle dolar');
+
+    // Üst menü: Hizmet Bölgeleri → ilçe → mahalle → servis kaydı (masaüstü)
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(BASE + '/blog/');
+    await page.click('.nav__item--bolge .nav__toggle');
+    await page.click('[data-mbolge-ilce="golbasi"] summary');
+    await page.click('[data-mbolge-ilce="golbasi"] .mbolge__ul a >> text=İncek');
+    await page.waitForURL(/\/servis-kaydi\//);
+    await page.waitForFunction(() => document.getElementById('servis-formu').elements.mahalle.value === 'İncek');
+    assert.equal(await page.$eval('#servis-formu', (f) => f.elements.ilce.value), 'Gölbaşı');
+    ok('üst menü Hizmet Bölgeleri: ilçe → mahalle → servis kaydı formu dolu açılır');
     await ctx.close();
   }
 
