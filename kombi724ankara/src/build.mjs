@@ -261,7 +261,7 @@ const markUnits = (s) => s.replace(/<(h[1-3])([^>]*)>([\s\S]*?)<\/\1>/g, (m, t, 
 // Önizleme: CSS/JS gömülür, yalnızca WebP kullanılır, bağlantılar dosya-göreli olur.
 const previewize = (html, path) => relativize((html
   .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
-  .replace(/<script src="[^"]+" data-js="[^"]*" defer><\/script>/, () => jsTag)
+  .replace(/<script src="[^"]*" data-js="[^"]*" defer><\/script>/, () => jsTag)
   .replace(/(<img class="gx__foto-img" src=")data:image\/gif[^"]*/, '$1/images/ai-kombi-tamiri-1200.webp')
   .replace(/<link rel="preload"[^>]+>\n?/g, '')
   .replace(/<link rel="manifest"[^>]+>\n?/, '')
