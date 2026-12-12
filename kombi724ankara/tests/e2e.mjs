@@ -93,6 +93,20 @@ try {
     await ctx.close();
   }
   {
+    // Sayfa kaydırılmışken (üst çubuk buzlu camdayken) menü ekranın tamamını kaplamalı
+    const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+    const page = await ctx.newPage();
+    await page.goto(BASE + '/');
+    await page.mouse.wheel(0, 1500);
+    await page.waitForFunction(() => document.querySelector('[data-header]').classList.contains('is-scrolled'));
+    await page.click('[data-menu-btn]');
+    await page.waitForSelector('[data-nav][data-open]');
+    const h = await page.evaluate(() => document.querySelector('[data-nav]').getBoundingClientRect().height);
+    assert.ok(h > 400, `kaydırılmış sayfada menü sıkışıyor: ${Math.round(h)}px`);
+    ok(`mobil menü: kaydırılmış sayfada da tam ekran açılır (${Math.round(h)}px)`);
+    await ctx.close();
+  }
+  {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(BASE + '/');
