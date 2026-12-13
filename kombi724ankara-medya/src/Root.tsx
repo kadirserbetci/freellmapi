@@ -8,6 +8,7 @@ import { WhatsAppKapakFoto } from "./WhatsAppKapakFoto";
 import { ONIZLEME, WhatsAppOnizleme } from "./WhatsAppOnizleme";
 import { WhatsAppProfil, WhatsAppProfilFoto } from "./WhatsAppProfil";
 import { KAPAK, PROFIL } from "./whatsapp-ortak";
+import { SiteTanitim, SITE_VIDEO } from "./site/SiteTanitim";
 import { TabelaAnimasyon, TABELA_VIDEO } from "./tabela/TabelaAnimasyon";
 
 export const RemotionRoot: React.FC = () => {
@@ -37,6 +38,8 @@ export const RemotionRoot: React.FC = () => {
         width={KARTVIZIT_VIDEO.w}
         height={KARTVIZIT_VIDEO.h}
       />
+      {/* Yeni internet sitesi tanıtımı: WhatsApp durumu (dikey, 30 sn) */}
+      <Composition id="SiteTanitimVideo" component={SiteTanitim} durationInFrames={SITE_VIDEO.sure} fps={SITE_VIDEO.fps} width={SITE_VIDEO.w} height={SITE_VIDEO.h} />
       {/* KOMBİ BEYAZ EŞYA ANKARA tabelası: animasyonlu sürüm (dijital kullanım) */}
       {(["lacivert", "beyaz"] as const).map((duzen) => (
         <Composition

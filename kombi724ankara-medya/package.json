@@ -35,7 +35,8 @@
     "kartvizit-video": "remotion render KartvizitVideo out/kartvizit-video.mp4 --codec=h264 --crf=18",
     "whatsapp": "remotion still WhatsAppKapak out/whatsapp-1-kapak-grafik.png && remotion still WhatsAppProfil out/whatsapp-1-profil-logo.png && remotion still WhatsAppOnizleme out/whatsapp-1-onizleme.png && remotion still WhatsAppKapakFoto out/whatsapp-2-kapak-teknisyen.png && remotion still WhatsAppOnizlemeFoto out/whatsapp-2-onizleme.png && remotion still WhatsAppProfilFoto out/whatsapp-ek-profil-teknisyen.png",
     "tabela": "python3 scripts/tabela.py && node scripts/tabela-cikti.cjs",
-    "tabela-kbe": "python3 scripts/tabela-kbe.py && node scripts/tabela-cikti.cjs out/tabela-kbe && remotion render TabelaAnimasyon-lacivert out/tabela-kbe/lacivert-tabela-animasyon.mp4 --codec=h264 --crf=18 && remotion render TabelaAnimasyon-beyaz out/tabela-kbe/beyaz-tabela-animasyon.mp4 --codec=h264 --crf=18"
+    "tabela-kbe": "python3 scripts/tabela-kbe.py && node scripts/tabela-cikti.cjs out/tabela-kbe && remotion render TabelaAnimasyon-lacivert out/tabela-kbe/lacivert-tabela-animasyon.mp4 --codec=h264 --crf=18 && remotion render TabelaAnimasyon-beyaz out/tabela-kbe/beyaz-tabela-animasyon.mp4 --codec=h264 --crf=18",
+    "site-video": "remotion render SiteTanitimVideo out/site-tanitim-whatsapp.mp4 --codec=h264 --crf=20"
   },
   "allowScripts": {
     "esbuild": false
