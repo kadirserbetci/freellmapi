@@ -356,8 +356,8 @@ const hizmet = [
     [['Genel kontrol', mini.buyutec], ['Parça listesi', mini.plan], ['Onayla yenileme', mini.cark], ['Test ve teslim', mini.test]]],
   ['kombi-anakart-tamiri', 'notr', 'Kombi anakart tamiri: gerilim ölçümü, kart incelemesi, bileşen onarımı ve bağlantı testi',
     [['Gerilim ölçümü', mini.gerilim], ['Kart incelemesi', mini.kart], ['Bileşen onarımı', mini.havya], ['Bağlantı testi', mini.test]]],
-  ['petek-temizligi', 'soguk', 'Makineli petek temizliği: makine bağlanır, tortu çözülür, petekler basınçlı suyla yıkanır, hava alınıp basınç ayarlanır',
-    [['Makine bağlanır', mini.makine], ['Tortu çözülür', mini.tortu], ['Basınçlı yıkama', mini.yikama], ['Hava ve basınç', mini.hava]]],
+  ['petek-temizligi', 'soguk', 'Makineli petek temizliği: makine banyodaki petekten bağlanır, petekler sökülmeden sırayla basınçlı hava ve suyla yıkanır, kirli su gidere akar, hava alınıp basınç ayarlanır',
+    [['Banyodan bağlanır', mini.makine], ['Hava ve su ile yıkama', mini.yikama], ['Kirli su çıkar', mini.tortu], ['Hava ve basınç', mini.hava]]],
   ['kombi-ariza-tespiti', 'notr', 'Kombi arıza tespitinde bakılan noktalar: bağlantılar, yanma gözlemi, basınç ve genleşme tankı, durum raporu',
     [['Bağlantılar', mini.baglanti], ['Yanma gözlemi', mini.brulor], ['Basınç ve tank', mini.tank], ['Durum raporu', mini.rapor]]],
 ].map(([slug, ton, alt, adimlar]) => ({ key: `hizmet-${slug}`, hedef: `/hizmetler/${slug}/`, ton, alt, ciz: () => adimlar.map(([t, ic], i) => adim(i, t, ic)) }));

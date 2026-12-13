@@ -37,7 +37,7 @@ Petekler genellikle pencere altına yerleştirilir; pencereden gelen soğuk hava
   {
     slug: 'petek-temizligi-nedir',
     title: 'Petek temizliği nedir?',
-    desc: 'Petek temizliği nedir, nasıl yapılır? Peteklerin basınçlı hava ve suyla tek tek, ilaçsız yıkanması; aşamalar, kombi bakımıyla birlikte yapılmasının önemi ve temizlik sonrası beklenenler.',
+    desc: 'Petek temizliği nedir, nasıl yapılır? Peteklerin sökülmeden, banyodan bağlanan makineyle basınçlı hava ve suyla ilaçsız yıkanması; aşamalar, kombi bakımıyla birlikte yapılmasının önemi ve temizlik sonrası beklenenler.',
     parts: ['tesisat-filtresi', 'sirkulasyon-pompasi'],
     service: 'petek-temizligi',
     related: ['petek-ve-kalorifer-tesisati/petek-temizligi-ne-zaman-gerekir', 'petek-ve-kalorifer-tesisati/tesisat-suyu-neden-kirlenir', 'petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir'],
@@ -48,13 +48,17 @@ Petek temizliği, kalorifer tesisatında zamanla oluşan **çamur (demir oksit),
 ## Makineli temizlik nasıl yapılır?
 
 1. **Ön kontrol:** Peteklerin ısınma durumu, kombi basıncı, petek vanaları ve tesisat suyunun rengi değerlendirilir.
-2. **Bağlantı:** Petek temizleme makinesi tesisata bağlanır; kombi, yıkama suyundan etkilenmeyecek şekilde devre dışı bırakılır.
-3. **Petek petek yıkama:** Petekler **tek tek** ele alınır. Makine peteğe **basınçlı hava ve suyu birlikte** verir; hava darbeleri peteğin içinde çökmüş çamuru ve tortuyu yerinden oynatır, su bu kiri dışarı taşır.
-4. **Tahliye:** Kirli su kapalı hortumla dışarı alınır. Her petekten temiz su gelene kadar yıkamaya devam edilir.
+2. **Bağlantı:** Petek temizleme makinesi **banyodaki peteğin vanasından** tesisata bağlanır; kombi, yıkama suyundan etkilenmeyecek şekilde devre dışı bırakılır. **Petekler sökülmez.**
+3. **Sırayla yıkama:** Diğer odalardaki peteklerin vanaları sırayla açılıp kapatılır; böylece akış her seferinde tek bir peteğe yönlendirilir. Makine **basınçlı hava ve suyu birlikte** verir; hava darbeleri peteğin içinde çökmüş çamuru ve tortuyu yerinden oynatır, su bu kiri dışarı taşır.
+4. **Tahliye:** Kirli su makineden hortumla banyodaki gidere aktarılır. Her petekten temiz su gelene kadar yıkamaya devam edilir.
 5. **Doldurma:** Tesisat temiz suyla doldurulur.
 6. **Hava alma ve test:** Peteklerin havası en son alınır, basınç ayarlanır ve kombi çalıştırılarak her peteğin ısınması kontrol edilir.
 
 > [!bilgi] Kombi 7/24 Ankara olarak petek temizliğinde **ilaç (kimyasal) kullanmıyoruz**. Temizlik yalnızca basınçlı hava ve suyla yapılır; kombi, temiz suyla doldurulmuş tesisatla çalışmaya devam eder.
+
+## Evde kir ve dağınıklık olur mu?
+
+Hayır. Petekler yerinden sökülmediği için odalarda kir ve su olmaz. Çalışma banyodan yapılır; diğer odalara yalnızca peteğin vanasını açıp kapatmak için girilir. Islanabilecek yerler yalnızca banyo ve kombinin bulunduğu küçük alandır. Bağlantıların altına kova konur, iş bitince bu alanlar temizlenir.
 
 ## Neden kombi bakımıyla birlikte yapılmalı?
 
@@ -75,7 +79,8 @@ Yalnızca petekler temizlenirse kirli eşanjör ve brülör yüzünden kombi ver
     faq: [
       ['Petek temizliği kaç saat sürer?', 'Petek sayısına ve kirliliğe göre değişir; ortalama bir daire için genellikle birkaç saat sürer.'],
       ['Petek temizliği kombiye zarar verir mi?', 'Doğru yapıldığında vermez; aksine kombinin pompa ve eşanjörünü çamurdan korur. Yıkama sırasında kombi devre dışı bırakılır; ilaç kullanılmadığı için kombiye kimyasal kalıntı da gitmez.'],
-      ['Petek temizliğinde ilaç kullanılır mı?', 'Hayır. Petekler basınçlı hava ve suyla tek tek yıkanır; ardından tesisat temiz suyla doldurulur ve havası alınır.'],
+      ['Petek temizliğinde petekler sökülür mü?', 'Hayır. Makine banyodaki peteğin vanasından tesisata bağlanır; diğer peteklerin vanaları sırayla açılıp kapatılarak her petek yerinde yıkanır.'],
+      ['Petek temizliğinde ilaç kullanılır mı?', 'Hayır. Petekler basınçlı hava ve suyla sırayla yıkanır; ardından tesisat temiz suyla doldurulur ve havası alınır.'],
       ['Petek temizliği ve kombi bakımı aynı gün yapılabilir mi?', 'Evet, ve önerilen de budur. İkisi birbirini tamamlar; biri yapılmazsa diğerinin etkisi tam görülmez.'],
     ],
   },

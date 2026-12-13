@@ -17,9 +17,9 @@ sources: Kombi Teknik Bilgi Merkezi — petek ve tesisat içerikleri
 ## Yöntemler
 
 ### 1. Basınçlı hava ve suyla makineli temizlik (bizim uyguladığımız yöntem)
-Petek temizleme makinesi tesisata bağlanır ve kombi devre dışı bırakılır. Petekler **tek tek** ele alınır: makine her peteğe **basınçlı hava ve suyu birlikte** verir. Hava darbeleri peteğin dibine çökmüş çamuru ve tortuyu yerinden oynatır, su bu kiri dışarı taşır. Her petekten temiz su gelene kadar yıkamaya devam edilir. Ardından tesisat temiz suyla doldurulur, peteklerin havası en son alınır ve kombi çalıştırılarak test edilir.
+Petek temizleme makinesi **banyodaki peteğin vanasından** tesisata bağlanır ve kombi devre dışı bırakılır. **Petekler sökülmez:** diğer odalardaki peteklerin vanaları sırayla açılıp kapatılır ve makine her peteğe kendi sırasında **basınçlı hava ve suyu birlikte** verir. Hava darbeleri peteğin dibine çökmüş çamuru ve tortuyu yerinden oynatır, su bu kiri dışarı taşır. Her petekten temiz su gelene kadar yıkamaya devam edilir. Ardından tesisat temiz suyla doldurulur, peteklerin havası en son alınır ve kombi çalıştırılarak test edilir.
 
-Bu yöntemde **ilaç (kimyasal) kullanılmaz.** Kombi, temiz suyla doldurulmuş tesisatla çalışmaya devam eder; tesisatta kimyasal kalıntı kalmaz.
+Bu yöntemde **ilaç (kimyasal) kullanılmaz.** Kombi, temiz suyla doldurulmuş tesisatla çalışmaya devam eder; tesisatta kimyasal kalıntı kalmaz. Çalışma banyodan yapıldığı için diğer odalarda kir ve su olmaz; bağlantıların altına kova konur, iş bitince banyo ve kombinin çevresi temizlenir.
 
 ### 2. İlaçlı (kimyasal) uygulama
 Tesisata bir temizleyici ilaç eklenir ve kombinin kendi pompasıyla belirli bir süre dolaştırıldıktan sonra tesisat boşaltılır. Petek petek yıkama olmadığı için ağır tortuda etkisi sınırlı kalabilir. Çözünen tortu kombinin pompası ve eşanjöründen geçer; tesisat iyi durulanmazsa ilaç kalıntısı contalara ve bazı metallere zarar verebilir. Kombi 7/24 Ankara bu yöntemi kullanmaz.
@@ -34,6 +34,7 @@ Petek tesisattan sökülür ve dışarıda yıkanır. Tek bir peteğin ağır t�
 | İlaç (kimyasal) | Kullanılmaz | Kullanılır | Genellikle kullanılmaz |
 | Etkinlik (ağır tortu) | Yüksek, petek petek | Sınırlı | Tek petekte yüksek |
 | Tüm tesisat | Evet | Evet | Petek bazında |
+| Petek sökme | Yok | Yok | Var |
 | Kombi üzerinden tortu geçişi | Kombi devre dışı bırakılır | Kombi pompası kullanılır | Yok |
 | Süre | Birkaç saat | Değişken | Petek başına uzun |
 | Uygun durum | Genel kirlilik, alttan soğuk petekler | — | Tek bir ağır tıkalı petek |

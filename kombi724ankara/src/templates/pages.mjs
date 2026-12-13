@@ -100,7 +100,7 @@ const sahaSeridi = (slug) => {
   return html`<section class="saha" aria-labelledby="saha-baslik">
     <h2 id="saha-baslik">Sahadan gerçek kareler</h2>
     <p class="saha__not">${icon('camera', 'ico ico--sm')}Ekibimizin servis sırasında çektiği fotoğraflar. Yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır; içerikleri değiştirilmemiştir.</p>
-    ${slug === 'petek-temizligi' ? html`<div class="saha__video-wrap">${petekVideo()}<div class="saha__video-yazi"><p><strong>Peteklerin içinden ne çıkıyor?</strong> Petekler basınçlı hava ve suyla tek tek, ilaç kullanılmadan yıkanır; çamur, pas ve tortu bu su ile dışarı alınır. Videoda bir petek temizliğinde boşaltılan kirli suyu görüyorsunuz.</p></div></div>` : html`<div class="saha__grid">${kareler.map((n) => sahaFig(n))}</div>`}
+    ${slug === 'petek-temizligi' ? html`<div class="saha__video-wrap">${petekVideo()}<div class="saha__video-yazi"><p><strong>Peteklerin içinden ne çıkıyor?</strong> Petekler sökülmeden, banyodan bağlanan makineyle basınçlı hava ve suyla sırayla, ilaç kullanılmadan yıkanır; çamur, pas ve tortu bu su ile dışarı alınır. Videoda bir petek temizliğinde boşaltılan kirli suyu görüyorsunuz.</p></div></div>` : html`<div class="saha__grid">${kareler.map((n) => sahaFig(n))}</div>`}
     ${tumKareler()}
   </section>`;
 };
@@ -128,7 +128,7 @@ const HOME_DOES = {
   'kombi-bakimi': ['Yanma odası ve brülör temizliği', 'Fan, baca bağlantısı ve elektrot kontrolü', 'Genleşme tankı ön basıncının ölçülmesi'],
   'kombi-revizyonu': ['Yenilenmesi gereken parçaların belirlenmesi', 'Parça listesi ve ücret işlemden önce paylaşılır', 'Revizyon sonrası iki modda test ve teslim'],
   'kombi-anakart-tamiri': ['Besleme, röle ve sürücü devrelerinin ölçülmesi', 'Nem, oksitlenme ve lehim çatlaklarının incelenmesi', 'Onarılabilir arızalarda bileşen düzeyinde onarım'],
-  'petek-temizligi': ['Makine tesisata bağlanır, petekler tek tek ele alınır', 'Petekler basınçlı hava ve suyla, ilaçsız yıkanır', 'Tesisat temiz suyla doldurulur, havası alınır, kombi test edilir'],
+  'petek-temizligi': ['Makine banyodaki petekten bağlanır, petekler sökülmez', 'Petekler basınçlı hava ve suyla, ilaçsız yıkanır', 'Tesisat temiz suyla doldurulur, havası alınır, kombi test edilir'],
   'kombi-ariza-tespiti': ['Gaz, su, elektrik ve baca bağlantılarının kontrolü', 'Ateşleme, alev denetimi ve emniyet elemanları', 'Pompa ve üç yollu vananın iki modda çalışması'],
 };
 

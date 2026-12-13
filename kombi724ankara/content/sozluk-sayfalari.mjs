@@ -145,7 +145,7 @@ Peteğin havası alınırken veya tesisattan su boşaltılırken **siyah renkli 
 
 ## Ne yapılır?
 
-1. **Temizlik:** Petekler basınçlı hava ve suyla tek tek yıkanarak biriken çamur dışarı atılır.
+1. **Temizlik:** Petekler sökülmeden, basınçlı hava ve suyla sırayla yıkanarak biriken çamur dışarı atılır.
 2. **Filtre:** Dönüş hattına takılan manyetik tesisat filtresi dolaşan çamuru yakalar; periyodik olarak temizlenir.
 3. **Kombi bakımı:** Petek temizliğiyle aynı ziyarette yapılan kombi bakımı, eşanjör ve pompanın da temiz çalışmasını sağlar.
 4. **Kaçakların giderilmesi:** Sürekli su eklenen tesisatta çamur sorunu geri döner.`,

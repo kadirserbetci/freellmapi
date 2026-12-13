@@ -187,9 +187,9 @@ const baseServices = [
     imageAlt: 'Petek temizleme makinesi radyatöre bağlıyken çalışan teknisyen, yanda tesisattan alınan kirli su',
     title: 'Ankara Petek Temizliği | Makineli Kalorifer Petek Temizliği',
     description:
-      'Petekleriniz geç ısınıyor ya da alt kısmı soğuk kalıyorsa Ankara’da makineli petek temizliği. Petekler basınçlı hava ve suyla tek tek, ilaçsız yıkanır; tesisat doldurulup test edilir.',
+      'Petekleriniz geç ısınıyor ya da alt kısmı soğuk kalıyorsa Ankara’da makineli petek temizliği. Petekler sökülmeden, banyodan bağlanan makineyle sırayla ve ilaçsız yıkanır; tesisat doldurulup test edilir.',
     h1: 'Ankara Makineli Petek Temizliği',
-    lead: 'Yıllar içinde tesisatta biriken tortu ve çamur, sıcak suyun peteklerde dolaşmasını zorlaştırır. Petekler basınçlı hava ve suyla tek tek yıkanır; ilaç (kimyasal) kullanılmaz. Tesisat temiz suyla doldurulur, havası alınır ve kombi test edilir.',
+    lead: 'Yıllar içinde tesisatta biriken tortu ve çamur, sıcak suyun peteklerde dolaşmasını zorlaştırır. Petekler sökülmez: makine banyodaki peteğin vanasından tesisata bağlanır ve petekler sırayla, basınçlı hava ve suyla yıkanır. İlaç (kimyasal) kullanılmaz; diğer odalarda kir ve su olmaz.',
     short: 'Tortu ve çamur nedeniyle geç ısınan petekler için makineli temizlik.',
     sections: [
       {
@@ -209,10 +209,10 @@ const baseServices = [
         html:
           '<ol class="steps-inline">' +
           [
-            'Kombi ve tesisat kontrol edilir, petek vanalarının durumu belirlenir; çalışma alanına koruyucu örtü serilir.',
-            'Petek temizleme makinesi tesisata bağlanır; kombi korunacak şekilde devre ayarlanır.',
-            'Petekler <strong>tek tek</strong>, basınçlı hava ve su birlikte verilerek yıkanır. Hava darbeleri peteğin içindeki çamur ve tortuyu yerinden oynatır, su dışarı taşır. <strong>İlaç (kimyasal) kullanılmaz.</strong>',
-            'Her petekten temiz su gelene kadar yıkamaya devam edilir; kirli su kapalı hortumla tahliye edilir.',
+            'Kombi ve tesisat kontrol edilir, petek vanalarının durumu belirlenir.',
+            'Petek temizleme makinesi <strong>banyodaki peteğin vanasından</strong> tesisata bağlanır; kombi korunacak şekilde devre ayarlanır. <strong>Petekler sökülmez.</strong>',
+            'Diğer odalardaki peteklerin vanaları sırayla açılıp kapatılır; böylece her petek kendi sırasında, basınçlı hava ve su birlikte verilerek yıkanır. Hava darbeleri peteğin içindeki çamur ve tortuyu yerinden oynatır, su dışarı taşır. <strong>İlaç (kimyasal) kullanılmaz.</strong>',
+            'Her petekten temiz su gelene kadar yıkamaya devam edilir; kirli su makineden hortumla banyodaki gidere aktarılır.',
             'Tesisat temiz suyla doldurulur.',
             'Peteklerin havası en son alınır, basınç ayarlanır ve kombi çalıştırılarak her petek kontrol edilir. Kombi, temiz suyla dolu tesisatla çalışmaya devam eder.',
           ]
@@ -220,6 +220,17 @@ const baseServices = [
             .join('') +
           '</ol>' +
           '<p>İşlem süresi petek sayısına, tesisatın yaşına ve kirlilik düzeyine göre değişir.</p>',
+      },
+      {
+        h2: 'Evinizde kir ve dağınıklık olur mu?',
+        html:
+          '<p>Hayır. Petekler yerinden sökülmediği için odalarınızda kir, su veya dağınıklık olmaz.</p>' +
+          ul([
+            '<strong>Çalışma banyoda yapılır.</strong> Makine banyodaki peteğe bağlanır; kirli su doğrudan banyodaki gidere gider.',
+            '<strong>Diğer odalara yalnızca vana için girilir.</strong> Teknisyen o odadaki peteğin vanasını açıp kapatır; odada başka bir işlem yapılmaz.',
+            '<strong>Islanabilecek yerler yalnızca banyo ve kombinin bulunduğu küçük alandır.</strong> Bağlantı noktalarının altına kova konur; olası damlalar oraya akar.',
+            '<strong>Gitmeden önce temizlenir.</strong> İş bitince banyo ve kombinin çevresi temizlenir, alan aldığımız gibi teslim edilir.',
+          ]),
       },
       {
         h2: 'Petek temizliği ve kombi bakımı birlikte yapılmalı',
@@ -241,11 +252,15 @@ const baseServices = [
     faq: [
       {
         q: 'Petek temizliği evde kir veya dağınıklık yaratır mı?',
-        a: 'Çalışma sırasında bağlantı noktalarının altına koruyucu örtü serilir ve kirli su hortumla kapalı kaba ya da gidere aktarılır. Petek vanalarında eskime varsa bağlantı sırasında damlama olabileceği önceden belirtilir.',
+        a: 'Hayır. Petekler sökülmez; makine banyodaki peteğin vanasından tesisata bağlanır, diğer odalara yalnızca vanaları açıp kapatmak için girilir. Islanabilecek yerler banyo ve kombinin bulunduğu küçük alandır; bağlantıların altına kova konur ve iş bitince bu alanlar temizlenip öyle ayrılırız.',
+      },
+      {
+        q: 'Petek temizliğinde petekler sökülüyor mu?',
+        a: 'Hayır. Makine banyodaki peteğin vanasından tesisata bağlanır. Diğer peteklerin vanaları sırayla açılıp kapatılarak her petek yerinde yıkanır.',
       },
       {
         q: 'Petek temizliğinde ilaç veya kimyasal kullanılıyor mu?',
-        a: 'Hayır. Petekler basınçlı hava ve suyla tek tek yıkanır; ilaç (kimyasal) kullanılmaz. Yıkamadan sonra tesisat temiz suyla doldurulur, havası alınır ve kombi temiz suyla çalışmaya devam eder.',
+        a: 'Hayır. Petekler basınçlı hava ve suyla sırayla yıkanır; ilaç (kimyasal) kullanılmaz. Yıkamadan sonra tesisat temiz suyla doldurulur, havası alınır ve kombi temiz suyla çalışmaya devam eder.',
       },
       {
         q: 'Petek temizliğini kombi bakımıyla birlikte mi yaptırmalıyım?',
