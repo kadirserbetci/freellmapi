@@ -65,14 +65,22 @@ export const brandLogoMarquee = () => html`<section class="markabant" aria-label
       </div>
       <a class="link-strong markabant__tum" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a>
     </div>
-    <ul class="markabant__izgara">
-      ${BRANDS.map((b) => html`<li><a class="markabant__logo" href="${markaModelHref(b)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}<span class="sr-only">${esc(b.name)} kombi bakım ve tamiri</span></a></li>`)}
+    <div class="markabant__sahne" data-halka-sahne>
+    <ul class="markabant__izgara" data-halka style="--n:${BRANDS.length}">
+      ${BRANDS.map((b, i) => html`<li style="--i:${i}"><a class="markabant__logo" href="${markaModelHref(b)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}<span class="sr-only">${esc(b.name)} kombi bakım ve tamiri</span></a></li>`)}
       <li class="markabant__diger-li"><a class="markabant__diger" href="/servis-kaydi/#servis-formu" data-track="form_cta_click" data-loc="markalar-diger">
         <span class="markabant__arti" aria-hidden="true">+</span>
         <span class="markabant__diger-metin"><strong>Markanız listede yok mu?</strong><span>Ona da bakıyoruz. Servis kaydında markayı yazmanız yeterli.</span></span>
         ${icon('chev-r', 'ico markabant__ok')}
       </a></li>
     </ul>
+    <span class="markabant__zemin" aria-hidden="true"></span>
+    </div>
+    <a class="markabant__diger markabant__diger--ayri" href="/servis-kaydi/#servis-formu" data-track="form_cta_click" data-loc="markalar-diger">
+        <span class="markabant__arti" aria-hidden="true">+</span>
+        <span class="markabant__diger-metin"><strong>Markanız listede yok mu?</strong><span>Ona da bakıyoruz. Servis kaydında markayı yazmanız yeterli.</span></span>
+        ${icon('chev-r', 'ico markabant__ok')}
+      </a>
   </div>
 </section>`;
 

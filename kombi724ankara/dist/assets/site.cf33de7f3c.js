@@ -880,9 +880,13 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var nums = $$('[data-count]', list);
     var fmt = function (n) { return String(n); };
+    // Kartlar 3D dönerek açılır
+    list.classList.add('is-3d');
+    $$('li', list).forEach(function (li, i) { li.style.setProperty('--i', i); });
     var io = new IntersectionObserver(function (entries) {
       if (!entries.some(function (e) { return e.isIntersecting; })) return;
       io.disconnect();
+      list.classList.add('is-acik');
       var t0 = null, dur = 1200;
       var step = function (t) {
         if (t0 === null) t0 = t;
@@ -1308,5 +1312,79 @@ document.addEventListener('click', function (e) {
       new IntersectionObserver(function (es) { el.classList.toggle('is-gorunur', es[0].isIntersecting); }, { threshold: 0.15 }).observe(el);
     } else el.classList.add('is-gorunur');
     sec(0, false);
+  });
+})();
+
+// Marka halkası: logolar dönen 3D bir halkada. Yana sürüklenir, üzerine gelince ya da odaklanınca durur.
+(function () {
+  var ul = document.querySelector('[data-halka]');
+  if (!ul || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var bolum = ul.closest('.markabant'), sahne = ul.closest('[data-halka-sahne]');
+  if (!bolum || !sahne) return;
+  bolum.classList.add('markabant--halka');
+  var n = ul.querySelectorAll('li[style]').length || 12, aci = 0, hiz = -9, hizSurukle = 0, dur = false, gorunur = false, son = 0, kare = 0;
+  var tut = null, tasindi = false;
+  function ciz(t) {
+    kare = 0;
+    var dt = son ? Math.min(0.05, (t - son) / 1000) : 0; son = t;
+    if (!tut) {
+      if (!dur) aci += hiz * dt;
+      aci += hizSurukle * dt; hizSurukle *= Math.pow(0.04, dt);
+    }
+    ul.style.setProperty('--aci', aci.toFixed(2) + 'deg');
+    if (gorunur) kare = requestAnimationFrame(ciz); else son = 0;
+  }
+  function basla() { if (!kare && gorunur) kare = requestAnimationFrame(ciz); }
+  new IntersectionObserver(function (es) { gorunur = es[0].isIntersecting; basla(); }).observe(sahne);
+  sahne.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') dur = true; });
+  sahne.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') dur = false; });
+  sahne.addEventListener('pointerdown', function (e) {
+    tut = { x: e.clientX, a: aci, t: performance.now(), sx: e.clientX }; tasindi = false; hizSurukle = 0;
+  }, { passive: true });
+  sahne.addEventListener('pointermove', function (e) {
+    if (!tut) return;
+    var dx = e.clientX - tut.x;
+    if (Math.abs(dx) > 6 && !tasindi) { tasindi = true; sahne.classList.add('is-surukleniyor'); if (e.pointerType === 'mouse' && sahne.setPointerCapture) sahne.setPointerCapture(e.pointerId); }
+    if (!tasindi) return;
+    var simdi = performance.now(), yeni = tut.a + dx * 0.32;
+    hizSurukle = (yeni - aci) / Math.max(0.008, (simdi - tut.t) / 1000);
+    tut.t = simdi; aci = yeni;
+  }, { passive: true });
+  function birak() { tut = null; sahne.classList.remove('is-surukleniyor'); hizSurukle = Math.max(-400, Math.min(400, hizSurukle)); basla(); }
+  sahne.addEventListener('pointerup', birak, { passive: true });
+  sahne.addEventListener('pointercancel', function () { tut = null; tasindi = false; sahne.classList.remove('is-surukleniyor'); }, { passive: true });
+  // Sürükleme sonunda bağlantı açılmasın
+  sahne.addEventListener('click', function (e) { if (tasindi) { e.preventDefault(); e.stopPropagation(); tasindi = false; } }, true);
+  // Klavyeyle bir logoya gelinince halka o logoyu öne getirir
+  ul.addEventListener('focusin', function (e) {
+    var li = e.target.closest('li[style]'); if (!li) return;
+    dur = true; aci = -(+getComputedStyle(li).getPropertyValue('--i') || 0) * 360 / n; ul.style.setProperty('--aci', aci + 'deg');
+  });
+  ul.addEventListener('focusout', function () { dur = false; });
+})();
+
+// Hizmet kartları şeridi (telefon): ortadaki kart düz, yandakiler 3D açıyla döner
+(function () {
+  var mm = window.matchMedia;
+  if (!mm || mm('(prefers-reduced-motion: reduce)').matches) return;
+  var dar = mm('(max-width: 899px)');
+  [].slice.call(document.querySelectorAll('.features--home')).forEach(function (serit) {
+    var kartlar = [].slice.call(serit.children), kare = 0;
+    function guncelle() {
+      kare = 0;
+      if (!dar.matches) return;
+      var r = serit.getBoundingClientRect(), orta = r.left + r.width / 2;
+      kartlar.forEach(function (k) {
+        var kr = k.getBoundingClientRect();
+        var d = Math.max(-1.6, Math.min(1.6, (kr.left + kr.width / 2 - orta) / kr.width));
+        k.style.setProperty('--d', d.toFixed(3));
+        k.style.setProperty('--ad', Math.abs(d).toFixed(3));
+      });
+    }
+    function iste() { if (!kare) kare = requestAnimationFrame(guncelle); }
+    serit.classList.add('features--akis');
+    serit.addEventListener('scroll', iste, { passive: true });
+    window.addEventListener('resize', iste, { passive: true });
+    guncelle();
   });
 })();
