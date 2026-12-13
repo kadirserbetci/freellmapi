@@ -1216,8 +1216,8 @@ document.addEventListener('click', function (e) {
   dlg.addEventListener('close', function () { if (son) son.focus(); });
 })();
 
-// 3D kombi: parça kartları yana kaydırılır (ya da kombi yana sürüklenir), kombi seçilen parçaya döner.
-// Sayfanın dikey kaydırmasına hiç dokunulmaz. Ekrana girince kapak açılır, parçalar ayrışır.
+// 3D kombi: kartlar yana kaydırılır (ya da kombi yana sürüklenir), kombi seçilen parçaya döner.
+// İlk ve son kartta kapak kapalıdır. Sayfanın dikey kaydırmasına hiç dokunulmaz.
 (function () {
   var els = [].slice.call(document.querySelectorAll('[data-k3d]'));
   if (!els.length) return;
@@ -1226,27 +1226,43 @@ document.addEventListener('click', function (e) {
   var fare = mm && mm('(hover: hover) and (pointer: fine)').matches;
   els.forEach(function (el) {
     var serit = el.querySelector('[data-k3d-serit]');
-    var kartlar = [].slice.call(el.querySelectorAll('[data-madde]'));
+    var kartlar = serit ? [].slice.call(serit.children) : [];
     var parcalar = [].slice.call(el.querySelectorAll('[data-parca]'));
+    var noktalar = [].slice.call(el.querySelectorAll('[data-k3d-git]'));
     var geri = el.querySelector('[data-k3d-geri]'), ileri = el.querySelector('[data-k3d-ileri]');
-    var sira = el.querySelector('[data-k3d-sira]'), cubuk = el.querySelector('[data-k3d-cubuk]');
+    var sayac = el.querySelector('[data-k3d-sayac]');
     var sahne = el.querySelector('[data-k3d-sahne]');
-    if (!serit || !kartlar.length) return;
-    var akt = -1, n = kartlar.length;
-    function adim() { return kartlar.length > 1 ? kartlar[1].offsetLeft - kartlar[0].offsetLeft : serit.clientWidth; }
+    if (!kartlar.length) return;
+    var akt = -1, n = kartlar.length, kapali = null, gecisZ = 0;
+    function adim() { return n > 1 ? kartlar[1].offsetLeft - kartlar[0].offsetLeft : serit.clientWidth; }
     function sec(i, kaydir) {
       i = Math.max(0, Math.min(n - 1, i));
       if (kaydir) serit.scrollTo({ left: i * adim(), behavior: azHareket ? 'auto' : 'smooth' });
       if (i === akt) return;
       akt = i;
-      var k = kartlar[i], no = +k.getAttribute('data-madde');
+      var k = kartlar[i], uc = k.getAttribute('data-uc');
+      var no = uc ? null : k.getAttribute('data-madde');
+      if (kapali !== !!uc) {
+        if (kapali !== null) {
+          el.classList.add('k3d--gecis');
+          clearTimeout(gecisZ);
+          gecisZ = setTimeout(function () { el.classList.remove('k3d--gecis'); }, 1500);
+        }
+        kapali = !!uc;
+        el.classList.toggle('k3d--kapakli', kapali);
+      }
       kartlar.forEach(function (x, j) { x.classList.toggle('is-aktif', j === i); });
-      parcalar.forEach(function (p) { p.classList.toggle('is-aktif', +p.getAttribute('data-parca') === no); });
-      el.classList.add('k3d--secili');
+      noktalar.forEach(function (x, j) { x.classList.toggle('is-aktif', j === i); x.setAttribute('aria-current', j === i ? 'step' : 'false'); });
+      parcalar.forEach(function (p) { p.classList.toggle('is-aktif', p.getAttribute('data-parca') === no); });
+      el.classList.toggle('k3d--secili', !uc);
       el.style.setProperty('--ry', k.getAttribute('data-ry') + 'deg');
       el.style.setProperty('--rx', k.getAttribute('data-rx') + 'deg');
-      if (sira) sira.textContent = i + 1;
-      if (cubuk) cubuk.style.width = ((i + 1) / n * 100).toFixed(2) + '%';
+      if (sayac) {
+        var h = k.querySelector('h3');
+        sayac.textContent = uc === 'giris' ? 'Kapak kapalı · kaydırınca açılır'
+          : uc === 'son' ? 'Kapak kapandı'
+          : 'Parça ' + i + ' / ' + (n - 2) + ' · ' + (h ? h.textContent : '');
+      }
       if (geri) geri.disabled = i === 0;
       if (ileri) ileri.disabled = i === n - 1;
     }
@@ -1259,8 +1275,9 @@ document.addEventListener('click', function (e) {
     serit.addEventListener('pointerdown', dokundu, { passive: true });
     if (geri) geri.addEventListener('click', function () { dokundu(); sec(akt - 1, true); });
     if (ileri) ileri.addEventListener('click', function () { dokundu(); sec(akt + 1, true); });
+    noktalar.forEach(function (b) { b.addEventListener('click', function () { dokundu(); sec(+b.getAttribute('data-k3d-git'), true); }); });
     if (sahne) {
-      // Kombinin üstünde yana sürükleme: sonraki/önceki parça. Dikey hareket sayfayı kaydırmaya devam eder (touch-action: pan-y).
+      // Kombinin üstünde yana sürükleme: sonraki/önceki kart. Dikey hareket sayfayı kaydırır (touch-action: pan-y).
       var bx = null, by = 0;
       sahne.addEventListener('pointerdown', function (e) { bx = e.clientX; by = e.clientY; }, { passive: true });
       sahne.addEventListener('pointerup', function (e) {
@@ -1268,11 +1285,13 @@ document.addEventListener('click', function (e) {
         var dx = e.clientX - bx, dy = e.clientY - by; bx = null;
         if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.3) { dokundu(); sec(akt + (dx < 0 ? 1 : -1), true); return; }
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
-          // Parçaya dokununca o parçanın kartı seçilir
+          dokundu();
+          // Kapalıyken dokununca kapak açılır; açıkken dokunulan parçanın kartı seçilir
+          if (kapali) { sec(akt === 0 ? 1 : n - 2, true); return; }
           var p = e.target.closest && e.target.closest('[data-parca]');
           if (!p) return;
           var no = p.getAttribute('data-parca');
-          kartlar.forEach(function (k, j) { if (k.getAttribute('data-madde') === no) { dokundu(); sec(j, true); } });
+          kartlar.forEach(function (k, j) { if (k.getAttribute('data-madde') === no) sec(j, true); });
         }
       }, { passive: true });
       sahne.addEventListener('pointercancel', function () { bx = null; }, { passive: true });
@@ -1285,24 +1304,9 @@ document.addEventListener('click', function (e) {
         sahne.addEventListener('pointerleave', function () { el.style.setProperty('--ryo', '0deg'); el.style.setProperty('--rxo', '0deg'); });
       }
     }
-    // Açılış: ekrana girince kapak açılır, parçalar sırayla ayrışır, ilk parça seçilir
-    if (!azHareket && 'IntersectionObserver' in window) {
-      el.classList.add('k3d--kapali');
-      var acildi = false;
-      new IntersectionObserver(function (es) {
-        var g = es[0].isIntersecting;
-        el.classList.toggle('is-gorunur', g);
-        if (g && !acildi) {
-          acildi = true;
-          requestAnimationFrame(function () {
-            el.classList.remove('k3d--kapali');
-            setTimeout(function () { el.classList.add('k3d--hazir'); sec(Math.round(serit.scrollLeft / Math.max(1, adim())), false); }, 1300);
-          });
-        }
-      }, { threshold: 0.3 }).observe(el);
-    } else {
-      el.classList.add('k3d--hazir', 'is-gorunur');
-      sec(0, false);
-    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { el.classList.toggle('is-gorunur', es[0].isIntersecting); }, { threshold: 0.15 }).observe(el);
+    } else el.classList.add('is-gorunur');
+    sec(0, false);
   });
 })();
