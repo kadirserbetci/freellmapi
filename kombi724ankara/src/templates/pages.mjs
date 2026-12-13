@@ -16,6 +16,7 @@ import { searchBox as kbSearchBox } from './kb.mjs';
 import { brandLogo, brandLogoMarquee, brandLogoRow, factsBand, hataKoduBolumu } from './markalar.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
+import { kombi3dAna, kombi3dHizmet } from './kombi3d.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -276,6 +277,8 @@ export function homePage(posts = []) {
     <p class="credit routes__not">Kart görselleri temsilî görsellerdir.</p>
   </div>
 </section>
+
+${kombi3dAna()}
 
 ${hataKoduBolumu()}
 
@@ -620,6 +623,7 @@ export function servicePage(s) {
     media,
     ctas: html`${ctaTrio({ loc: 'hizmet-hero', waMsg, formHref })}${UCRET_HIZMET[s.slug] ? html`<p class="hero__ucret"><a class="link-strong" href="${UCRET_YOLU}?hizmet=${UCRET_HIZMET[s.slug]}" data-track="ucret_click" data-loc="hizmet-hero">${icon('tag', 'ico ico--sm')}Bu hizmet için fiyat teklifi alın${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}`,
   })}
+${kombi3dHizmet(s.slug)}
 <div class="wrap content-grid">
   <article class="prose">
     <nav class="toc" aria-label="Bu sayfada"><p class="toc__title">Bu sayfada</p><ol>${toc.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}<li><a href="#sss">Sık sorulan sorular</a></li></ol></nav>
