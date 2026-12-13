@@ -119,51 +119,63 @@ function cizim(p) {
 
 const kapakSvg = `<svg viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="k3d-kapak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde4ec"/></linearGradient></defs><rect x="0" y="0" width="100" height="160" rx="7" fill="url(#k3d-kapak)"/><rect x="0" y="118" width="100" height="42" rx="0" fill="#eef2f6"/><rect x="24" y="124" width="52" height="20" rx="3" fill="#0b2545"/><text x="31" y="138" font-family="Archivo, Arial, sans-serif" font-size="9" font-weight="700" fill="#7fd6a3">1.5 bar</text><circle cx="16" cy="134" r="5" fill="#ffffff" stroke="#b8c4d2" stroke-width="1.4"/><circle cx="84" cy="134" r="5" fill="#ffffff" stroke="#b8c4d2" stroke-width="1.4"/><circle cx="84" cy="151" r="2.2" fill="#e03400"/><path d="M8 112 H92" stroke="#cbd5e0" stroke-width="1"/></svg>`;
 
-function nesne(vurgu) {
+// Parçaya geçince kombinin döndüğü açı (derece): parça izleyiciye dönük görünsün
+const ACI = {
+  esanjor: [-14, 14], yanma: [0, 6], fan: [12, 18], tank: [34, 8], pompa: [26, 2], plaka: [-22, 4], anakart: [-30, 0],
+};
+
+function nesne(ilgili) {
   return html`<div class="k3d__sahne" aria-hidden="true" data-k3d-sahne>
-  <div class="k3d__nesne">
-    <i class="k3d__yuz k3d__yuz--arka"></i><i class="k3d__yuz k3d__yuz--sol"></i><i class="k3d__yuz k3d__yuz--sag"></i><i class="k3d__yuz k3d__yuz--ust"></i><i class="k3d__yuz k3d__yuz--alt"></i>
-    <i class="k3d__boru"></i>
-    ${PARCALAR.map((p, i) => html`<div class="k3d__p k3d__p--${p.id}${vurgu && vurgu.includes(p.id) ? ' is-vurgu' : ''}" data-parca="${i}" style="--l:${p.l}%;--t:${(p.t / 160 * 100).toFixed(2)}%;--w:${p.w}%;--h:${(p.h / 160 * 100).toFixed(2)}%;--z:${p.z};--dz:${p.dz};--dx:${p.dx};--dy:${p.dy}">${cizim(p)}<b class="k3d__no">${i + 1}</b></div>`)}
-    <div class="k3d__kapak">${kapakSvg}</div>
+  <span class="k3d__isik"></span>
+  <div class="k3d__egim">
+    <div class="k3d__nesne">
+      <i class="k3d__yuz k3d__yuz--arka"></i><i class="k3d__yuz k3d__yuz--sol"></i><i class="k3d__yuz k3d__yuz--sag"></i><i class="k3d__yuz k3d__yuz--ust"></i><i class="k3d__yuz k3d__yuz--alt"></i>
+      <i class="k3d__boru"></i>
+      ${PARCALAR.map((p, i) => html`<div class="k3d__p k3d__p--${p.id}${ilgili && !ilgili.includes(p.id) ? ' is-disari' : ''}" data-parca="${i}" style="--i:${i};--l:${p.l}%;--t:${(p.t / 160 * 100).toFixed(2)}%;--w:${p.w}%;--h:${(p.h / 160 * 100).toFixed(2)}%;--z:${p.z};--dz:${p.dz};--dx:${p.dx};--dy:${p.dy}">${cizim(p)}<b class="k3d__no">${i + 1}</b><span class="k3d__etiket">${p.ad}</span></div>`)}
+      <div class="k3d__kapak">${kapakSvg}</div>
+    </div>
   </div>
   <span class="k3d__golge"></span>
+  <span class="k3d__ipucu">${icon('chev-l', 'ico ico--sm')}Kaydırın${icon('chev-r', 'ico ico--sm')}</span>
 </div>`;
 }
 
-const parcaMadde = (p, { link = true } = {}) => html`<li class="k3d__madde" data-madde="${p.no - 1}"><span class="k3d__madde-no">${p.no}</span><div><h3>${p.ad}</h3><p>${p.metin}</p>${link ? html`<a class="link-strong" href="/hizmetler/${p.hizmet[0]}/">${p.hizmet[1]}${icon('chev-r', 'ico ico--sm')}</a>` : ''}</div></li>`;
+const kart = (p, { link = true } = {}) => html`<li class="k3d__kart" data-madde="${p.no - 1}" data-ry="${ACI[p.id][0]}" data-rx="${ACI[p.id][1]}"><span class="k3d__kart-no">${p.no}</span><h3>${p.ad}</h3><p>${p.metin}</p>${link ? html`<a class="link-strong" href="/hizmetler/${p.hizmet[0]}/">${p.hizmet[1]}${icon('chev-r', 'ico ico--sm')}</a>` : ''}</li>`;
 
-// Ana sayfa: kaydırmaya bağlı, yapışkan sahne
-export function kombi3dAna() {
-  return html`<section class="k3d k3d--ana" id="kombinin-ici" aria-labelledby="k3d-baslik" data-k3d>
-  <div class="k3d__yapis">
-    <div class="wrap k3d__ic">
-      <div class="k3d__metin">
-        <h2 id="k3d-baslik">Kombinizin içinde neler var?</h2>
-        <p class="k3d__giris">Kapağı açılan bir kombinin ana parçaları. Her parçanın ne işe yaradığını ve hangi hizmette ele alındığını görün.</p>
-        <ol class="k3d__liste">${PARCALAR.map((p) => parcaMadde(PARCA[p.id]))}</ol>
-        <p class="k3d__not">Çizim temsilîdir; iç yerleşim marka ve modele göre değişir.</p>
-      </div>
-      ${nesne()}
-    </div>
-  </div>
-</section>`;
-}
-
-// Hizmet sayfası: yapışkan olmayan, ilgili parçaları vurgulayan küçük sahne
-export function kombi3dHizmet(slug) {
-  const v = HIZMET_3D[slug];
-  if (!v) return '';
-  const list = v.parcalar.map((id) => PARCA[id]);
-  return html`<section class="k3d k3d--hizmet" aria-labelledby="k3d-baslik" data-k3d data-k3d-tur="hizmet">
+// Ortak yapı: başlık, 3D sahne ve yana kaydırılan parça kartları. Sayfanın dikey kaydırmasına karışmaz.
+function bolum({ cls, id, baslik, giris, parcalar, ilgili, slug }) {
+  return html`<section class="k3d ${cls}"${id ? ` id="${id}"` : ''} aria-labelledby="k3d-baslik" data-k3d>
   <div class="wrap k3d__ic">
-    ${nesne(v.parcalar)}
     <div class="k3d__metin">
-      <h2 id="k3d-baslik">${v.baslik}</h2>
-      <p class="k3d__giris">${v.giris}</p>
-      <ol class="k3d__liste k3d__liste--sabit">${list.map((p) => parcaMadde(p, { link: p.hizmet[0] !== slug }))}</ol>
+      <h2 id="k3d-baslik">${baslik}</h2>
+      <p class="k3d__giris">${giris}</p>
+    </div>
+    ${nesne(ilgili)}
+    <div class="k3d__gezgin">
+      <ol class="k3d__serit" data-k3d-serit tabindex="0" aria-label="Kombi parçaları: sağa sola kaydırın">${parcalar.map((p) => kart(p, { link: p.hizmet[0] !== slug }))}</ol>
+      <div class="k3d__kontrol">
+        <button type="button" class="k3d__ok" data-k3d-geri aria-label="Önceki parça">${icon('chev-l', 'ico')}</button>
+        <span class="k3d__sayac"><b data-k3d-sira>1</b> / ${parcalar.length}</span>
+        <span class="k3d__ilerleme" aria-hidden="true"><i data-k3d-cubuk style="width:${(100 / parcalar.length).toFixed(2)}%"></i></span>
+        <button type="button" class="k3d__ok" data-k3d-ileri aria-label="Sonraki parça">${icon('chev-r', 'ico')}</button>
+      </div>
       <p class="k3d__not">Çizim temsilîdir; iç yerleşim marka ve modele göre değişir.</p>
     </div>
   </div>
 </section>`;
+}
+
+export function kombi3dAna() {
+  return bolum({
+    cls: 'k3d--ana', id: 'kombinin-ici',
+    baslik: 'Kombinizin içinde neler var?',
+    giris: 'Kapağı açılan bir kombinin yedi ana parçası. Kartları sağa sola kaydırın: kombi o parçaya döner, parçanın ne işe yaradığını ve hangi hizmette ele alındığını görürsünüz.',
+    parcalar: PARCALAR.map((p) => PARCA[p.id]),
+  });
+}
+
+export function kombi3dHizmet(slug) {
+  const v = HIZMET_3D[slug];
+  if (!v) return '';
+  return bolum({ cls: 'k3d--hizmet', baslik: v.baslik, giris: v.giris, parcalar: v.parcalar.map((id) => PARCA[id]), ilgili: v.parcalar, slug });
 }
