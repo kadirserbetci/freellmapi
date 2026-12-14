@@ -1315,54 +1315,6 @@ document.addEventListener('click', function (e) {
   });
 })();
 
-// Marka halkası: logolar dönen 3D bir halkada. Yana sürüklenir, üzerine gelince ya da odaklanınca durur.
-(function () {
-  var ul = document.querySelector('[data-halka]');
-  if (!ul || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var bolum = ul.closest('.markabant'), sahne = ul.closest('[data-halka-sahne]');
-  if (!bolum || !sahne) return;
-  bolum.classList.add('markabant--halka');
-  var n = ul.querySelectorAll('li[style]').length || 12, aci = 0, hiz = -9, hizSurukle = 0, dur = false, gorunur = false, son = 0, kare = 0;
-  var tut = null, tasindi = false;
-  function ciz(t) {
-    kare = 0;
-    var dt = son ? Math.min(0.05, (t - son) / 1000) : 0; son = t;
-    if (!tut) {
-      if (!dur) aci += hiz * dt;
-      aci += hizSurukle * dt; hizSurukle *= Math.pow(0.04, dt);
-    }
-    ul.style.setProperty('--aci', aci.toFixed(2) + 'deg');
-    if (gorunur) kare = requestAnimationFrame(ciz); else son = 0;
-  }
-  function basla() { if (!kare && gorunur) kare = requestAnimationFrame(ciz); }
-  new IntersectionObserver(function (es) { gorunur = es[0].isIntersecting; basla(); }).observe(sahne);
-  sahne.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') dur = true; });
-  sahne.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') dur = false; });
-  sahne.addEventListener('pointerdown', function (e) {
-    tut = { x: e.clientX, a: aci, t: performance.now(), sx: e.clientX }; tasindi = false; hizSurukle = 0;
-  }, { passive: true });
-  sahne.addEventListener('pointermove', function (e) {
-    if (!tut) return;
-    var dx = e.clientX - tut.x;
-    if (Math.abs(dx) > 6 && !tasindi) { tasindi = true; sahne.classList.add('is-surukleniyor'); if (e.pointerType === 'mouse' && sahne.setPointerCapture) sahne.setPointerCapture(e.pointerId); }
-    if (!tasindi) return;
-    var simdi = performance.now(), yeni = tut.a + dx * 0.32;
-    hizSurukle = (yeni - aci) / Math.max(0.008, (simdi - tut.t) / 1000);
-    tut.t = simdi; aci = yeni;
-  }, { passive: true });
-  function birak() { tut = null; sahne.classList.remove('is-surukleniyor'); hizSurukle = Math.max(-400, Math.min(400, hizSurukle)); basla(); }
-  sahne.addEventListener('pointerup', birak, { passive: true });
-  sahne.addEventListener('pointercancel', function () { tut = null; tasindi = false; sahne.classList.remove('is-surukleniyor'); }, { passive: true });
-  // Sürükleme sonunda bağlantı açılmasın
-  sahne.addEventListener('click', function (e) { if (tasindi) { e.preventDefault(); e.stopPropagation(); tasindi = false; } }, true);
-  // Klavyeyle bir logoya gelinince halka o logoyu öne getirir
-  ul.addEventListener('focusin', function (e) {
-    var li = e.target.closest('li[style]'); if (!li) return;
-    dur = true; aci = -(+getComputedStyle(li).getPropertyValue('--i') || 0) * 360 / n; ul.style.setProperty('--aci', aci + 'deg');
-  });
-  ul.addEventListener('focusout', function () { dur = false; });
-})();
-
 // Hizmet kartları şeridi (telefon): ortadaki kart düz, yandakiler 3D açıyla döner
 (function () {
   var mm = window.matchMedia;
@@ -1386,5 +1338,38 @@ document.addEventListener('click', function (e) {
     serit.addEventListener('scroll', iste, { passive: true });
     window.addEventListener('resize', iste, { passive: true });
     guncelle();
+  });
+})();
+
+// 3D hizmet bölgesi haritası: ekrana girince yatar, işaretler yükselir; fareyle hafifçe döner
+(function () {
+  var mm = window.matchMedia;
+  if (!mm || mm('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var fare = mm('(hover: hover) and (pointer: fine)').matches;
+  [].slice.call(document.querySelectorAll('.areamap')).forEach(function (fig) {
+    var harita = fig.querySelector('.areamap__map');
+    if (!harita) return;
+    fig.classList.add('areamap--3d');
+    [].slice.call(fig.querySelectorAll('.areamap__pin')).forEach(function (p, i) { p.style.setProperty('--i', i); });
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) fig.classList.add('is-gorunur');
+    }, { threshold: 0.25 }).observe(fig);
+    if (!fare) return;
+    var kare = 0, son = null;
+    harita.addEventListener('pointermove', function (e) {
+      son = e;
+      if (kare || !fig.classList.contains('is-gorunur')) return;
+      kare = requestAnimationFrame(function () {
+        kare = 0;
+        var r = harita.getBoundingClientRect(), x = (son.clientX - r.left) / r.width - 0.5, y = (son.clientY - r.top) / r.height - 0.5;
+        fig.classList.add('is-egiliyor');
+        harita.style.setProperty('--hx', (32 - y * 10).toFixed(2) + 'deg');
+        harita.style.setProperty('--hz', (-5 + x * 8).toFixed(2) + 'deg');
+      });
+    }, { passive: true });
+    harita.addEventListener('pointerleave', function () {
+      fig.classList.remove('is-egiliyor');
+      harita.style.removeProperty('--hx'); harita.style.removeProperty('--hz');
+    });
   });
 })();

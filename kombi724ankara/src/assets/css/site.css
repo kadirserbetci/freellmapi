@@ -3588,33 +3588,9 @@ p, li { text-wrap: pretty; }
 .k3d__ipucu { bottom: -4px; }
 
 /* ==========================================================================
-   3D bölümler: marka halkası, ayağa kalkan servis adımları, kart rafı (coverflow), dönerek açılan rakamlar.
+   3D bölümler: ayağa kalkan servis adımları, kart rafı (coverflow), dönerek açılan rakamlar.
    Hepsi JS ve hareket izni varsa devreye girer; yoksa bölümler olduğu gibi kalır.
    ========================================================================== */
-.markabant { overflow-x: clip; }
-.markabant__diger--ayri, .markabant__zemin { display: none; }
-.markabant--halka { --hw: 124px; --R: calc(var(--hw) * 2.15); }
-.markabant--halka .markabant__sahne { position: relative; height: calc(var(--hw) * .62 + var(--R) * .55 + 40px); margin: 8px 0 10px; perspective: 1200px; perspective-origin: 50% -10%; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
-.markabant--halka .markabant__sahne.is-surukleniyor { cursor: grabbing; }
-.markabant--halka .markabant__izgara { display: block; position: absolute; left: 50%; top: calc(var(--R) * .42); width: var(--hw); height: calc(var(--hw) * .62); margin: 0 0 0 calc(var(--hw) / -2); transform-style: preserve-3d;
-  transform: translateZ(calc(var(--R) * -1)) rotateX(-13deg) rotateY(var(--aci, 0deg)); }
-.markabant--halka .markabant__izgara > li { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--R)); }
-.markabant--halka .markabant__izgara > li:not(.markabant__diger-li)::before { content: ""; position: absolute; inset: 0; border-radius: 16px; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background: linear-gradient(160deg, var(--navy-3), var(--navy)) padding-box; border: 1px solid rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .03); }
-.markabant--halka .markabant__izgara > li:not(.markabant__diger-li)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; background: radial-gradient(circle, var(--ember) 0 40%, rgba(224, 52, 0, 0) 42%), radial-gradient(circle, rgba(255, 255, 255, .18) 0 60%, transparent 62%); }
-.markabant--halka .markabant__logo { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.markabant--halka .markabant__logo { height: 100%; border-radius: 16px; box-shadow: 0 18px 30px -18px rgba(11, 37, 69, .45), inset 0 1px 0 #fff; background: linear-gradient(180deg, #fff, #f3f6f9); -webkit-user-drag: none; }
-.markabant--halka .markabant__logo img, .markabant--halka .markabant__logo svg { pointer-events: none; -webkit-user-drag: none; }
-.markabant--halka .markabant__logo:hover, .markabant--halka .markabant__logo:focus-visible { transform: translateZ(18px); border-color: var(--ember); }
-.markabant--halka .markabant__diger-li { display: none; }
-.markabant--halka .markabant__zemin { display: block; position: absolute; left: 50%; bottom: 6px; width: min(calc(var(--R) * 2.3), 96vw); height: 46px; translate: -50% 0; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(11, 37, 69, .2), rgba(11, 37, 69, 0)); }
-.markabant--halka .markabant__diger--ayri { display: flex; max-width: 560px; margin: 4px auto 0; }
-@media (min-width: 900px) {
-  .markabant--halka { --hw: 160px; --R: calc(var(--hw) * 2.1); }
-  .markabant--halka .markabant__diger--ayri { flex-direction: row; align-items: center; }
-}
-
 /* Servis adımları: yerde yatan kartlar sırası gelince ayağa kalkar */
 .process-wrap.is-js .process { perspective: 1400px; }
 .process-wrap.is-js .process__step { transform-origin: 50% 100%; transform: rotateX(-42deg) translateY(16px) scale(.96); opacity: .4;
@@ -3634,3 +3610,21 @@ p, li { text-wrap: pretty; }
 .facts__list.is-3d > li { transform-origin: 50% 0; transform: rotateX(-86deg); opacity: 0;
   transition: transform 1s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 130ms), opacity .45s ease calc(var(--i, 0) * 130ms); }
 .facts__list.is-3d.is-acik > li { transform: none; opacity: 1; }
+
+/* 3D hizmet bölgesi haritası: ekrana girince harita yatar, kalın bir levhaya dönüşür, ilçe işaretleri yükselip dik durur.
+   JS ve hareket izni yoksa harita düz kalır. */
+.areamap--3d { perspective: 1500px; perspective-origin: 50% 0%; }
+.areamap--3d .areamap__map { --hx: 0deg; --hz: 0deg; --pz: 0; overflow: visible; transform-style: preserve-3d; transform-origin: 50% 60%;
+  transform: rotateX(var(--hx)) rotateZ(var(--hz)); transition: transform 1.3s cubic-bezier(.2, .8, .2, 1), box-shadow 1.3s ease; }
+.areamap--3d .areamap__img { border-radius: inherit; }
+.areamap--3d .areamap__map::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; transform-origin: 50% 0; transform: rotateX(-90deg);
+  border-radius: 0 0 10px 10px; background: linear-gradient(180deg, var(--navy-3), var(--navy)); }
+.areamap--3d.is-gorunur .areamap__map { --hx: 32deg; --hz: -5deg; --pz: 1; box-shadow: 0 60px 70px -40px rgba(11, 37, 69, .55); }
+.areamap--3d .areamap__pins { position: absolute; inset: 0; z-index: 2; transform-style: preserve-3d; pointer-events: none; }
+.areamap--3d .areamap__pin { pointer-events: auto; transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) translateZ(calc(var(--pz) * 22px)) rotateX(calc(var(--hx) * -1));
+  transition: transform 1s cubic-bezier(.3, 1.4, .5, 1) calc(.5s + var(--i, 0) * 90ms); }
+.areamap--3d .areamap__pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: calc(var(--pz) * 22px); margin-left: -1px; background: linear-gradient(180deg, var(--navy), rgba(11, 37, 69, 0)); transition: height 1s ease calc(.5s + var(--i, 0) * 90ms); pointer-events: none; }
+.areamap--3d .areamap__pin--active::after, .areamap--3d .areamap__pin--home::after { background: linear-gradient(180deg, var(--ember), rgba(224, 52, 0, 0)); }
+.areamap--3d.is-egiliyor .areamap__map { transition: transform .35s ease-out, box-shadow 1.3s ease; }
+.areamap--3d.is-egiliyor .areamap__pin { transition: transform .35s ease-out; }
