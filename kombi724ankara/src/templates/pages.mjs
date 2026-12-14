@@ -316,8 +316,8 @@ ${section({
         <figcaption class="olcum__credit">Temsilî görsel</figcaption>
       </figure>
       <div class="olcum__metin">
-        <h2 id="olcum-baslik">Arızayı tahminle değil, ölçerek buluyoruz</h2>
-        <p class="olcum__giris">Parça değiştirmeden önce nedeni buluruz. Teknisyenimiz kombiyi ölçer, sorunu size gösterir ve onayınızı aldıktan sonra işe başlar.</p>
+        <h2 id="olcum-baslik">Önce ölçüm, sonra karar: gereksiz parçaya para ödemeyin</h2>
+        <p class="olcum__giris">Aynı belirtinin birden çok sebebi olabilir. Sıcak su gelmeyen bir kombide suçlu bir sensör de olabilir, kart da, üç yollu vana da. Teknisyenimiz parçaları ölçü aletiyle tek tek kontrol eder ve bulduğu değeri size gösterir. Neyin neden değişeceğini ve ücretini öğrenmeden hiçbir parçaya dokunulmaz.</p>
         <ol class="olcum__adimlar">
           <li><span class="olcum__no" aria-hidden="true">1</span><strong>Ölçer</strong><span>Kart, sensör ve fan ölçü aletiyle kontrol edilir.</span></li>
           <li><span class="olcum__no" aria-hidden="true">2</span><strong>Söyler</strong><span>Sorun ve ücret işlemden önce bildirilir; karar sizindir.</span></li>

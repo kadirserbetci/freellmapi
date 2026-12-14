@@ -48,6 +48,8 @@ for (const [path, h] of pages) {
   const noindex = /<meta name="robots" content="noindex/.test(h);
   if (!/^<!doctype html>/i.test(h)) fail(path, 'doctype yok');
   if (!/<html lang="tr"/.test(h)) fail(path, 'lang="tr" yok');
+  // CSP (style-src 'self') satır içi style özniteliklerini engeller; canlıda bu stiller hiç uygulanmaz.
+  if (/<[a-z][^>]*\sstyle="/i.test(h)) fail(path, 'satır içi style="" var (CSP engeller; değeri CSS dosyasına taşıyın)');
 
   const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1];
   if (!title) fail(path, 'title yok');

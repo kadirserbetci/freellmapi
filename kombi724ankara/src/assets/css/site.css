@@ -3434,7 +3434,10 @@ p, li { text-wrap: pretty; }
 .k3d__isik { position: absolute; left: 50%; top: 46%; width: calc(var(--kw) * 2.4); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 122, 69, .22), rgba(61, 139, 253, .12) 55%, rgba(61, 139, 253, 0)); }
 .k3d__egim, .k3d__salinim, .k3d__nesne { transform-style: preserve-3d; }
-.k3d__egim { transform: rotateX(var(--rxo)) rotateY(var(--ryo)); transition: transform .35s ease-out; }
+.k3d__egim { transform: rotateX(var(--rxo)) rotateY(var(--ryo)); transition: transform .45s cubic-bezier(.2,.9,.25,1.15); }
+.k3d--surukle .k3d__egim { transition: none; }
+.k3d--surukle .k3d__sahne { cursor: grabbing; }
+.k3d__sahne { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .k3d__nesne { position: relative; width: var(--kw); height: calc(var(--kw) * 1.6);
   transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 - .18 * var(--ex)));
   transition: transform 1s cubic-bezier(.2, .75, .2, 1); }

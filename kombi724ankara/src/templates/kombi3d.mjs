@@ -101,7 +101,7 @@ function cizim(p) {
       const cy = H / 2;
       let k = '';
       for (let i = 0; i < 8; i++) k += `<path d="M50 ${cy} q14 -4 18 -16 q-12 -2 -18 16z" fill="${C.celikA}" transform="rotate(${i * 45} 50 ${cy})"/>`;
-      return svg(`<rect x="1" y="1" width="98" height="${H - 2}" rx="8" fill="${C.koyu}"/><g class="k3d__fan" style="transform-origin:50px ${cy}px">${k}</g><circle cx="50" cy="${cy}" r="6" fill="${C.celik}"/><rect x="80" y="${cy - 8}" width="14" height="16" rx="3" fill="${C.celik}"/>`);
+      return svg(`<rect x="1" y="1" width="98" height="${H - 2}" rx="8" fill="${C.koyu}"/><g class="k3d__fan">${k}</g><circle cx="50" cy="${cy}" r="6" fill="${C.celik}"/><rect x="80" y="${cy - 8}" width="14" height="16" rx="3" fill="${C.celik}"/>`);
     }
     case 'tank':
       return svg(`<ellipse cx="50" cy="${H / 2}" rx="48" ry="${H / 2 - 2}" fill="${C.kirmizi}"/><ellipse cx="50" cy="${H / 2}" rx="40" ry="${H / 2 - 10}" fill="none" stroke="#e25a4d" stroke-width="2"/><circle cx="50" cy="${H / 2}" r="5" fill="${C.celikA}"/>`);
@@ -154,7 +154,7 @@ function nesne(ilgili) {
       <div class="k3d__nesne">
         <i class="k3d__yuz k3d__yuz--arka"></i><i class="k3d__yuz k3d__yuz--sol"></i><i class="k3d__yuz k3d__yuz--sag"></i><i class="k3d__yuz k3d__yuz--ust"></i><i class="k3d__yuz k3d__yuz--alt"></i>
         <i class="k3d__boru"></i>
-        ${PARCALAR.map((p, i) => html`<div class="k3d__p k3d__p--${p.id}${ilgili && !ilgili.includes(p.id) ? ' is-disari' : ''}" data-parca="${i}" style="--i:${i};--l:${p.l}%;--t:${(p.t / 160 * 100).toFixed(2)}%;--w:${p.w}%;--h:${(p.h / 160 * 100).toFixed(2)}%;--z:${p.z};--dz:${p.dz};--dx:${p.dx};--dy:${p.dy}">${cizim(p)}<b class="k3d__no">${i + 1}</b><span class="k3d__etiket">${p.ad}</span></div>`)}
+        ${PARCALAR.map((p, i) => html`<div class="k3d__p k3d__p--${p.id}${ilgili && !ilgili.includes(p.id) ? ' is-disari' : ''}" data-parca="${i}">${cizim(p)}<b class="k3d__no">${i + 1}</b><span class="k3d__etiket">${p.ad}</span></div>`)}
         <div class="k3d__kapak">${kapakSvg}</div>
       </div>
     </div>
@@ -223,3 +223,7 @@ export function kombi3dHizmet(slug) {
     },
   });
 }
+
+// Parça konumları CSS olarak üretilir: sitenin CSP'si (style-src 'self') HTML içindeki style="" özniteliklerini engeller.
+export const kombi3dCss = () => PARCALAR.map((p, i) => `.k3d__p[data-parca="${i}"]{--i:${i};--l:${p.l}%;--t:${(p.t / 160 * 100).toFixed(2)}%;--w:${p.w}%;--h:${(p.h / 160 * 100).toFixed(2)}%;--z:${p.z};--dz:${p.dz};--dx:${p.dx};--dy:${p.dy}}`).join('')
+  + PARCALAR.filter((p) => p.id === 'fan').map((p) => `.k3d__fan{transform-origin:50px ${Math.round(100 * oran(p) * 10) / 20}px}`).join('');

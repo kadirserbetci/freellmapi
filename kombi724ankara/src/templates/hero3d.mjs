@@ -9,7 +9,7 @@ const KATMAN = 14;
 
 const katman = (k) => {
   const yuz = k === 0 || k === KATMAN - 1;
-  return `<svg class="amb3d__k${yuz ? ' amb3d__k--yuz' : ''}" style="--k:${k}" viewBox="0 0 64 64" focusable="false"><path d="${YAY}" fill="none" stroke-width="4.6" stroke-linecap="round"/><path d="${ALEV}" fill-rule="evenodd"/></svg>`;
+  return `<svg class="amb3d__k${yuz ? ' amb3d__k--yuz' : ''}" viewBox="0 0 64 64" focusable="false"><path d="${YAY}" fill="none" stroke-width="4.6" stroke-linecap="round"/><path d="${ALEV}" fill-rule="evenodd"/></svg>`;
 };
 
 export const amblem3d = () => `<span class="amb3d" aria-hidden="true"><span class="amb3d__hale"></span><span class="amb3d__halka"><i></i></span><span class="amb3d__halka amb3d__halka--2"><i></i></span><span class="amb3d__don">${Array.from({ length: KATMAN }, (_, k) => katman(k)).join('')}</span></span>`;
@@ -17,4 +17,8 @@ export const amblem3d = () => `<span class="amb3d" aria-hidden="true"><span clas
 const YORUNGE = [
   ['brush', 'Bakım'], ['wrench', 'Tamir'], ['radiator', 'Petek temizliği'], ['board', 'Anakart'], ['cycle', 'Revizyon'], ['check', 'Arıza tespiti'],
 ];
-export const yorunge3d = () => `<span class="gx__yorunge" aria-hidden="true"><span class="gx__yorunge-don">${YORUNGE.map(([ic, t], i) => `<span class="gx__uydu" style="--i:${i}"><span class="gx__uydu-ic">${icon(ic, 'ico')}<b>${t}</b></span></span>`).join('')}</span></span>`;
+export const yorunge3d = () => `<span class="gx__yorunge" aria-hidden="true"><span class="gx__yorunge-don">${YORUNGE.map(([ic, t], i) => `<span class="gx__uydu"><span class="gx__uydu-ic">${icon(ic, 'ico')}<b>${t}</b></span></span>`).join('')}</span></span>`;
+
+// Katman ve uydu sıraları CSS olarak üretilir (CSP: satır içi stil yok).
+export const hero3dCss = () => Array.from({ length: KATMAN }, (_, k) => `.amb3d__k:nth-child(${k + 1}){--k:${k}}`).join('')
+  + YORUNGE.map((_, i) => `.gx__uydu:nth-child(${i + 1}){--i:${i}}`).join('');

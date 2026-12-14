@@ -1274,20 +1274,42 @@ document.addEventListener('click', function (e) {
     var kare = 0;
     serit.addEventListener('scroll', function () {
       if (kare) return;
-      kare = requestAnimationFrame(function () { kare = 0; sec(Math.round(serit.scrollLeft / Math.max(1, adim())), false); });
+      kare = requestAnimationFrame(function () {
+        kare = 0;
+        var f = Math.max(0, Math.min(n - 1, serit.scrollLeft / Math.max(1, adim())));
+        sec(Math.round(f), false);
+        // Kart kayarken kombi de iki kartın açısı arasında canlı döner
+        var a = Math.floor(f), b = Math.min(n - 1, a + 1), t = f - a;
+        if (a !== b && t > 0.02 && t < 0.98) {
+          var ka = kartlar[a], kb = kartlar[b];
+          el.style.setProperty('--ry', (+ka.getAttribute('data-ry') * (1 - t) + +kb.getAttribute('data-ry') * t).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', (+ka.getAttribute('data-rx') * (1 - t) + +kb.getAttribute('data-rx') * t).toFixed(2) + 'deg');
+        } else {
+          var kk = kartlar[Math.round(f)];
+          el.style.setProperty('--ry', kk.getAttribute('data-ry') + 'deg');
+          el.style.setProperty('--rx', kk.getAttribute('data-rx') + 'deg');
+        }
+      });
     }, { passive: true });
     serit.addEventListener('pointerdown', dokundu, { passive: true });
     if (geri) geri.addEventListener('click', function () { dokundu(); sec(akt - 1, true); });
     if (ileri) ileri.addEventListener('click', function () { dokundu(); sec(akt + 1, true); });
     noktalar.forEach(function (b) { b.addEventListener('click', function () { dokundu(); sec(+b.getAttribute('data-k3d-git'), true); }); });
     if (sahne) {
-      // Kombinin üstünde yana sürükleme: sonraki/önceki kart. Dikey hareket sayfayı kaydırır (touch-action: pan-y).
-      var bx = null, by = 0;
-      sahne.addEventListener('pointerdown', function (e) { bx = e.clientX; by = e.clientY; }, { passive: true });
-      sahne.addEventListener('pointerup', function (e) {
+      // Kombinin üstünde yana sürükleme: kombi parmağı/fareyi canlı izler, bırakınca sonraki/önceki parçaya geçer.
+      // Yön ilk birkaç pikselde belirlenir; dikey hareket sayfayı kaydırır (touch-action: pan-y).
+      var bx = null, by = 0, yon = '', sonDx = 0, kimlik = null;
+      function birak(e, iptal) {
         if (bx === null) return;
-        var dx = e.clientX - bx, dy = e.clientY - by; bx = null;
-        if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.3) { dokundu(); sec(akt + (dx < 0 ? 1 : -1), true); return; }
+        var dx = (e && !iptal ? e.clientX : bx + sonDx) - bx, dy = e && !iptal ? e.clientY - by : 0;
+        var y = yon; bx = null; yon = ''; kimlik = null;
+        el.classList.remove('k3d--surukle');
+        el.style.setProperty('--ryo', '0deg');
+        if (y === 'x') {
+          if (Math.abs(dx) > 40) { dokundu(); sec(akt + (dx < 0 ? 1 : -1), true); }
+          return;
+        }
+        if (iptal || !e) return;
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
           dokundu();
           // Kapalıyken dokununca kapak açılır; açıkken dokunulan parçanın kartı seçilir
@@ -1297,10 +1319,38 @@ document.addEventListener('click', function (e) {
           var no = p.getAttribute('data-parca');
           kartlar.forEach(function (k, j) { if (k.getAttribute('data-madde') === no) sec(j, true); });
         }
-      }, { passive: true });
-      sahne.addEventListener('pointercancel', function () { bx = null; }, { passive: true });
+      }
+      sahne.addEventListener('pointerdown', function (e) {
+        if (e.button > 0) return;
+        bx = e.clientX; by = e.clientY; yon = ''; sonDx = 0; kimlik = e.pointerId;
+      });
+      sahne.addEventListener('pointermove', function (e) {
+        if (bx === null || e.pointerId !== kimlik) return;
+        var dx = e.clientX - bx, dy = e.clientY - by;
+        if (!yon) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          yon = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+          if (yon === 'y') { bx = null; return; } // dikey: sayfa kaysın
+          dokundu();
+          el.classList.add('k3d--surukle');
+          try { sahne.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        sonDx = dx;
+        // Kenarlarda (ilk/son kart) direnç: kombi biraz döner, geri yaylanır
+        var uc = (dx > 0 && akt === 0) || (dx < 0 && akt === n - 1);
+        var aci = Math.max(-55, Math.min(55, dx * (uc ? 0.12 : 0.32)));
+        if (!azHareket) el.style.setProperty('--ryo', aci.toFixed(2) + 'deg');
+        if (e.cancelable) e.preventDefault();
+      });
+      sahne.addEventListener('pointerup', function (e) { if (e.pointerId === kimlik) birak(e, false); });
+      sahne.addEventListener('pointercancel', function (e) { if (e.pointerId === kimlik) birak(e, true); });
+      // Dokunmada yakalama önce alt öğededir; ondan gelen (kabarcıklanan) olay sürüklemeyi bitirmesin
+      sahne.addEventListener('lostpointercapture', function (e) { if (e.target === sahne && e.pointerId === kimlik && yon === 'x') birak(null, true); });
+      // Fare sürüklerken resim/yazı seçimi başlamasın
+      sahne.addEventListener('dragstart', function (e) { e.preventDefault(); });
       if (fare && !azHareket) {
         sahne.addEventListener('pointermove', function (e) {
+          if (yon || bx !== null) return; // sürüklerken eğim yerine sürükleme açısı geçerli
           var r = sahne.getBoundingClientRect();
           el.style.setProperty('--ryo', (((e.clientX - r.left) / r.width - 0.5) * 22).toFixed(2) + 'deg');
           el.style.setProperty('--rxo', ((0.5 - (e.clientY - r.top) / r.height) * 12).toFixed(2) + 'deg');

@@ -26,6 +26,8 @@ import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
 import { modelHubPage, gorselEnvanteriPage, ENVANTER_YOLU, servisModelVerisi } from './templates/modeller.mjs';
 import { MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
+import { kombi3dCss } from './templates/kombi3d.mjs';
+import { hero3dCss } from './templates/hero3d.mjs';
 import { BRANDS } from './content/markalar.mjs';
 import { boilerDiagram } from './templates/diagram.mjs';
 import { kb, KB_ROOT, setBlogIndex } from '../content/bilgi-merkezi.mjs';
@@ -69,6 +71,7 @@ const minCss = (s) =>
     .replace(/;}/g, '}')
     .trim();
 let css = minCss(readFileSync(join(SRC, 'assets/css/site.css'), 'utf8'));
+css += kombi3dCss() + hero3dCss(); // 3D sahne konumları (CSP: satır içi stil yok)
 css += areaMapCss(); // hizmet bölgesi haritası pin konumları (CSP: satır içi stil yok)
 const ucretJs = readFileSync(join(SRC, 'assets/js/ucret.js'), 'utf8');
 // Önizlemede (tek dosya) hesaplayıcı betiği ana betiğe eklenir; canlıda yalnızca hesaplayıcı sayfasında yüklenir.
