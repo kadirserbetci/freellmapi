@@ -17,6 +17,7 @@ import { brandLogo, brandLogoMarquee, brandLogoRow, factsBand, hataKoduBolumu } 
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
 import { kombi3dAna, kombi3dHizmet } from './kombi3d.mjs';
+import { amblem3d, yorunge3d } from './hero3d.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -203,7 +204,10 @@ export function homePage(posts = []) {
   <div class="wrap gx__ic">
     <div class="gx__sol">
       <a class="live-btn gx__ust" href="#servis-talebi" data-track="form_cta_click" data-loc="hero-live"><span class="live-dot" aria-hidden="true"></span><span class="gx__cevrim">Çevrim içi</span><strong>7/24 KOMBİ SERVİS TALEBİ</strong>${icon('chev-r', 'ico ico--sm')}</a>
+      <div class="gx__baslik-kap">
       <h1 id="hero-baslik" class="gx__baslik" lang="tr"><span class="gx__satir"><span>Ankara</span></span> <span class="gx__satir"><span class="gx__ates">Kombi Servisi</span></span></h1>
+      ${amblem3d()}
+      </div>
       <p class="gx__slogan">Kombiniz mi arızalandı? <em>Tek dokunuşla bize ulaşın.</em></p>
       <ul class="gx__hizmet" aria-label="Hizmetlerimiz">
         ${HERO_HIZMET.map(([href, t]) => html`<li><a href="${href}">${t}</a></li>`)}
@@ -223,6 +227,7 @@ export function homePage(posts = []) {
     </div>
     <div class="gx__sag">
       <figure class="gx__foto">
+        <div class="gx__sahne3d">
         <div class="gx__cerceve">
           <picture><source media="(min-width: 1000px)" type="image/avif" srcset="/images/ai-kombi-tamiri-800.avif 800w, /images/ai-kombi-tamiri-1200.avif 1200w" sizes="46vw"><source media="(min-width: 1000px)" srcset="/images/ai-kombi-tamiri-800.webp 800w, /images/ai-kombi-tamiri-1200.webp 1200w" sizes="46vw"><img class="gx__foto-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1376" height="768" alt="Açık kombinin iç aksamında onarım yapan teknisyen" decoding="async" fetchpriority="high"></picture>
           <span class="gx__tarama" aria-hidden="true"></span>
@@ -236,6 +241,8 @@ export function homePage(posts = []) {
             <p class="gx__balon gx__balon--yaziyor"><i></i><i></i><i></i></p>
             <p class="gx__balon gx__balon--biz">Mesajınız alındı. Ön bilgi ve randevu için size dönüyoruz.</p>
           </div>
+        </div>
+        ${yorunge3d()}
         </div>
       </figure>
     </div>

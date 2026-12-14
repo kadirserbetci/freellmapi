@@ -1341,35 +1341,36 @@ document.addEventListener('click', function (e) {
   });
 })();
 
-// 3D hizmet bölgesi haritası: ekrana girince yatar, işaretler yükselir; fareyle hafifçe döner
+// Ana ekran amblemi: başlığın satır genişliğine göre boş alana yerleşir (yazının üstüne binmez)
 (function () {
-  var mm = window.matchMedia;
-  if (!mm || mm('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var fare = mm('(hover: hover) and (pointer: fine)').matches;
-  [].slice.call(document.querySelectorAll('.areamap')).forEach(function (fig) {
-    var harita = fig.querySelector('.areamap__map');
-    if (!harita) return;
-    fig.classList.add('areamap--3d');
-    [].slice.call(fig.querySelectorAll('.areamap__pin')).forEach(function (p, i) { p.style.setProperty('--i', i); });
-    new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) fig.classList.add('is-gorunur');
-    }, { threshold: 0.25 }).observe(fig);
-    if (!fare) return;
-    var kare = 0, son = null;
-    harita.addEventListener('pointermove', function (e) {
-      son = e;
-      if (kare || !fig.classList.contains('is-gorunur')) return;
-      kare = requestAnimationFrame(function () {
-        kare = 0;
-        var r = harita.getBoundingClientRect(), x = (son.clientX - r.left) / r.width - 0.5, y = (son.clientY - r.top) / r.height - 0.5;
-        fig.classList.add('is-egiliyor');
-        harita.style.setProperty('--hx', (32 - y * 10).toFixed(2) + 'deg');
-        harita.style.setProperty('--hz', (-5 + x * 8).toFixed(2) + 'deg');
-      });
-    }, { passive: true });
-    harita.addEventListener('pointerleave', function () {
-      fig.classList.remove('is-egiliyor');
-      harita.style.removeProperty('--hx'); harita.style.removeProperty('--hz');
-    });
-  });
+  var kap = document.querySelector('.gx__baslik-kap'), a = kap && kap.querySelector('.amb3d');
+  if (!a) return;
+  var satir = kap.querySelectorAll('.gx__satir > span');
+  if (satir.length < 2) return;
+  // Ölçüm transform'dan etkilenmeyen yerleşim değerleriyle yapılır (başlık açılış animasyonu sırasında da doğru)
+  function kutu(el) {
+    var x = 0, y = 0, e = el;
+    while (e && e !== kap) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    return { sol: x, ust: y, sag: x + el.offsetWidth, alt: y + el.offsetHeight, h: el.offsetHeight };
+  }
+  function yerlestir() {
+    var W = kap.clientWidth, r1 = kutu(satir[0]), r2 = kutu(satir[1]);
+    var lh = r1.h, bosluk = Math.max(16, lh * 0.5), sol, ust, S;
+    sol = Math.max(r1.sag, r2.sag) + bosluk;
+    S = Math.min(170, lh * 2.3, W - sol - 8);
+    if (S >= lh * 1.4) { ust = r1.ust + (r2.alt - r1.ust - S) / 2; }
+    else {
+      sol = r1.sag + bosluk;
+      S = Math.min(lh * 1.3, W - sol - 8);
+      ust = r1.ust + (lh - S) / 2;
+    }
+    if (S < 30) { a.classList.remove('is-hazir'); return; }
+    a.style.left = sol.toFixed(1) + 'px'; a.style.top = ust.toFixed(1) + 'px'; a.style.setProperty('--as', S.toFixed(1) + 'px');
+    a.classList.add('is-hazir');
+  }
+  var z = 0;
+  function iste() { clearTimeout(z); z = setTimeout(yerlestir, 120); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(yerlestir); else yerlestir();
+  window.addEventListener('load', yerlestir);
+  window.addEventListener('resize', iste, { passive: true });
 })();

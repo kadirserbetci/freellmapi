@@ -3611,20 +3611,64 @@ p, li { text-wrap: pretty; }
   transition: transform 1s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 130ms), opacity .45s ease calc(var(--i, 0) * 130ms); }
 .facts__list.is-3d.is-acik > li { transform: none; opacity: 1; }
 
-/* 3D hizmet bölgesi haritası: ekrana girince harita yatar, kalın bir levhaya dönüşür, ilçe işaretleri yükselip dik durur.
-   JS ve hareket izni yoksa harita düz kalır. */
-.areamap--3d { perspective: 1500px; perspective-origin: 50% 0%; }
-.areamap--3d .areamap__map { --hx: 0deg; --hz: 0deg; --pz: 0; overflow: visible; transform-style: preserve-3d; transform-origin: 50% 60%;
-  transform: rotateX(var(--hx)) rotateZ(var(--hz)); transition: transform 1.3s cubic-bezier(.2, .8, .2, 1), box-shadow 1.3s ease; }
-.areamap--3d .areamap__img { border-radius: inherit; }
-.areamap--3d .areamap__map::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; transform-origin: 50% 0; transform: rotateX(-90deg);
-  border-radius: 0 0 10px 10px; background: linear-gradient(180deg, var(--navy-3), var(--navy)); }
-.areamap--3d.is-gorunur .areamap__map { --hx: 32deg; --hz: -5deg; --pz: 1; box-shadow: 0 60px 70px -40px rgba(11, 37, 69, .55); }
-.areamap--3d .areamap__pins { position: absolute; inset: 0; z-index: 2; transform-style: preserve-3d; pointer-events: none; }
-.areamap--3d .areamap__pin { pointer-events: auto; transform-origin: 50% 100%;
-  transform: translate(-50%, -100%) translateZ(calc(var(--pz) * 22px)) rotateX(calc(var(--hx) * -1));
-  transition: transform 1s cubic-bezier(.3, 1.4, .5, 1) calc(.5s + var(--i, 0) * 90ms); }
-.areamap--3d .areamap__pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: calc(var(--pz) * 22px); margin-left: -1px; background: linear-gradient(180deg, var(--navy), rgba(11, 37, 69, 0)); transition: height 1s ease calc(.5s + var(--i, 0) * 90ms); pointer-events: none; }
-.areamap--3d .areamap__pin--active::after, .areamap--3d .areamap__pin--home::after { background: linear-gradient(180deg, var(--ember), rgba(224, 52, 0, 0)); }
-.areamap--3d.is-egiliyor .areamap__map { transition: transform .35s ease-out, box-shadow 1.3s ease; }
-.areamap--3d.is-egiliyor .areamap__pin { transition: transform .35s ease-out; }
+/* ==========================================================================
+   Ana ekran 3D (hero3d.mjs): kabartmalı alev amblemi ve fotoğraf çevresinde dönen hizmet kartları
+   ========================================================================== */
+.gx__baslik-kap { position: relative; }
+.amb3d { --as: 58px; position: absolute; left: 0; top: 0; width: var(--as); height: var(--as); perspective: 600px; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .6s ease; }
+.amb3d.is-hazir { visibility: visible; opacity: 1; }
+.amb3d__don { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--amb-rx, 8deg)) rotateY(-24deg); }
+.amb3d__k { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(calc((var(--k) - 6.5) * var(--as) / 64 * 1.15)); }
+.amb3d__k path:first-child { stroke: #8f2a06; }
+.amb3d__k path:last-child { fill: #b9c4d2; }
+.amb3d__k--yuz path:first-child { stroke: #ff5a1f; }
+.amb3d__k--yuz path:last-child { fill: #fff; }
+.amb3d__k--yuz:last-child { filter: drop-shadow(0 0 calc(var(--as) * .08) rgba(255, 106, 26, .75)); }
+.amb3d__hale { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 122, 69, .45), rgba(255, 122, 69, .12) 55%, rgba(255, 122, 69, 0)); }
+.amb3d__halka { position: absolute; inset: -18%; border-radius: 50%; border: 1px solid rgba(255, 179, 71, .45); transform: rotateX(72deg) rotateY(-10deg); transform-style: preserve-3d; }
+.amb3d__halka--2 { inset: -32%; border-color: rgba(120, 170, 255, .3); transform: rotateX(64deg) rotateY(18deg); }
+.amb3d__halka i { position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 10px 2px rgba(255, 140, 50, .9); }
+.amb3d__halka--2 i { background: #9cc3ff; box-shadow: 0 0 10px 2px rgba(120, 170, 255, .8); }
+@media (prefers-reduced-motion: no-preference) {
+  .amb3d__don { animation: amb3d-don 14s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .amb3d__halka { animation: amb3d-yorunge 5s linear infinite; }
+  .amb3d__halka--2 { animation-duration: 8s; animation-direction: reverse; }
+  .amb3d { animation: amb3d-suzul 6s ease-in-out infinite; }
+}
+@keyframes amb3d-don { 0% { transform: rotateX(var(--amb-rx, 8deg)) rotateY(-30deg); } 45%, 50% { transform: rotateX(var(--amb-rx, 8deg)) rotateY(30deg); } 100% { transform: rotateX(var(--amb-rx, 8deg)) rotateY(330deg); } }
+@keyframes amb3d-yorunge { to { rotate: z 360deg; } }
+@keyframes amb3d-suzul { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+/* Fotoğraf: kalınlığı olan 3D pano; çevresinde hizmet kartları döner (yalnızca geniş ekran) */
+.gx__yorunge { display: none; }
+@media (min-width: 1000px) {
+  .gx__foto { perspective: 1500px; }
+  .gx__sahne3d { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) - 8deg)); transition: transform .4s ease-out; }
+  .gx__sahne3d .gx__cerceve { transform: translateZ(0); transition: none; }
+  .gx__sahne3d::before { content: ""; position: absolute; inset: 0; border-radius: 26px; transform: translateZ(-14px); background: linear-gradient(160deg, #1f4472, #081a33); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); }
+  .gx__sahne3d::after { content: ""; position: absolute; top: 4%; bottom: 4%; right: 0; width: 14px; transform-origin: 100% 50%; transform: rotateY(90deg); background: linear-gradient(180deg, #2a4d7c, #0c2240); border-radius: 0 6px 6px 0; }
+  .gx__yorunge { --R: clamp(165px, 14vw, 205px); display: block; position: absolute; left: 50%; top: 56%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-13deg) rotateZ(-5deg); pointer-events: none; }
+  .gx__yorunge-don { position: absolute; transform-style: preserve-3d; }
+  .gx__uydu { position: absolute; left: -62px; top: -22px; width: 124px; height: 44px; transform-style: preserve-3d; transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--R)) rotateY(calc(var(--i) * -60deg)); }
+  .gx__uydu-ic { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; border-radius: 14px; font-size: .8rem; color: #fff; white-space: nowrap;
+    background: linear-gradient(150deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06)); border: 1px solid rgba(255, 255, 255, .28); box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .3);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .gx__uydu-ic .ico { color: #ffb347; }
+  .gx__uydu:nth-child(even) .gx__uydu-ic { background: linear-gradient(150deg, rgba(224, 52, 0, .55), rgba(224, 52, 0, .2)); border-color: rgba(255, 150, 100, .45); }
+  .gx__uydu:nth-child(even) .gx__uydu-ic .ico { color: #fff; }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .gx__yorunge-don { animation: gx-yorunge 28s linear infinite; }
+  .gx__uydu-ic { animation: gx-uydu 28s linear infinite; }
+  .gx__foto:hover .gx__yorunge-don, .gx__foto:hover .gx__uydu-ic { animation-play-state: paused; }
+}
+@keyframes gx-yorunge { to { transform: rotateY(360deg); } }
+@keyframes gx-uydu { to { transform: rotateY(-360deg); } }
+/* Ana ekran güven kutucukları: açılışta sırayla 3D dönerek gelir */
+@media (prefers-reduced-motion: no-preference) {
+  .gx__guven { perspective: 900px; }
+  .gx__guven li { transform-origin: 50% 0; animation: gx-guven-3d .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .gx__guven li:nth-child(1) { animation-delay: .35s; } .gx__guven li:nth-child(2) { animation-delay: .47s; }
+  .gx__guven li:nth-child(3) { animation-delay: .59s; } .gx__guven li:nth-child(4) { animation-delay: .71s; }
+}
+@keyframes gx-guven-3d { from { transform: rotateX(-80deg) translateY(-6px); opacity: 0; } }
