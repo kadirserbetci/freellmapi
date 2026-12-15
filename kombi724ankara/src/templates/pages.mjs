@@ -18,6 +18,7 @@ import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
 import { kombi3dAna, kombi3dHizmet } from './kombi3d.mjs';
 import { amblem3d, yorunge3d } from './hero3d.mjs';
+import { semtBaglantilari, semtlerIlce } from './semt.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
 
@@ -312,16 +313,16 @@ ${section({
     <div class="olcum__kart">
       <figure class="olcum__fig">
         ${img('ai-ekip-teknisyen-genis', 'Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen; yanında takım çantası ve alet panosu', { sizes: '(min-width: 1100px) 480px, (min-width: 900px) 42vw, 92vw', cls: 'olcum__img' })}
-        <span class="olcum__rozet">${icon('gauge', 'ico ico--sm')}Ölçü aletiyle teşhis</span>
+        <span class="olcum__rozet">${icon('gauge', 'ico ico--sm')}Uzman teknisyen</span>
         <figcaption class="olcum__credit">Temsilî görsel</figcaption>
       </figure>
       <div class="olcum__metin">
-        <h2 id="olcum-baslik">Önce ölçüm, sonra karar: gereksiz parçaya para ödemeyin</h2>
-        <p class="olcum__giris">Aynı belirtinin birden çok sebebi olabilir. Sıcak su gelmeyen bir kombide suçlu bir sensör de olabilir, kart da, üç yollu vana da. Teknisyenimiz parçaları ölçü aletiyle tek tek kontrol eder ve bulduğu değeri size gösterir. Neyin neden değişeceğini ve ücretini öğrenmeden hiçbir parçaya dokunulmaz.</p>
+        <h2 id="olcum-baslik">Kapınıza işini bilen usta, eksiksiz takımıyla gelir</h2>
+        <p class="olcum__giris">Teknisyenimiz her gün farklı marka ve modelde kombiyle çalışır; belirtiyi dinler, sorunun nereden geldiğini bilir. Takım çantası yanındadır, iş yarıda kalmaz. Ne yapılacağını ve ücretini başlamadan söyler; işi bitirince kombiyi sizin önünüzde çalıştırır, evinizi temiz bırakır.</p>
         <ol class="olcum__adimlar">
-          <li><span class="olcum__no" aria-hidden="true">1</span><strong>Ölçer</strong><span>Kart, sensör ve fan ölçü aletiyle kontrol edilir.</span></li>
+          <li><span class="olcum__no" aria-hidden="true">1</span><strong>Dinler ve inceler</strong><span>Kombi ve tesisat baştan sona kontrol edilir.</span></li>
           <li><span class="olcum__no" aria-hidden="true">2</span><strong>Söyler</strong><span>Sorun ve ücret işlemden önce bildirilir; karar sizindir.</span></li>
-          <li><span class="olcum__no" aria-hidden="true">3</span><strong>Test eder</strong><span>Kombi çalıştırılıp denenerek teslim edilir.</span></li>
+          <li><span class="olcum__no" aria-hidden="true">3</span><strong>Teslim eder</strong><span>Kombi sizin önünüzde çalıştırılıp denenir.</span></li>
         </ol>
         ${ikili({ loc: 'olcum' })}
       </div>
@@ -710,6 +711,7 @@ export function districtsHub() {
   })}
   ${section({ title: 'Hizmet bölgesi haritası', headId: 'harita', intro: 'İlçenizin üzerine dokunun; o ilçenin semtleri, mahalleleri ve servis bilgileri açılır.', body: serviceAreaMap() })}
   ${section({ cls: 'section--alt', title: 'İlçenizi seçin', headId: 'ilce-sec', body: districtGrid({ headingLevel: 3 }) })}
+  ${section({ title: 'Semtinizi seçin', headId: 'semtler', intro: 'Semtinize özel konut dokusu, sık istenen işler ve ipuçları için semt sayfanızı açın.', body: html`<div class="semt-dizin">${orderedDistricts.filter((d) => semtlerIlce(d.slug).length).map((d) => html`<div class="semt-dizin__grp"><h3><a href="/bolgeler/${d.path}/">${d.name}</a></h3>${semtBaglantilari(d.slug, { kisa: true })}</div>`)}</div>` })}
   ${section({ title: 'Mahallenizi seçin', headId: 'mahalleler', intro: 'Ankara’daki 9 ilçemizin bütün mahalleleri aşağıda. Mahallenize dokunduğunuzda servis kaydı formu ilçe ve mahalle bilgisi dolu olarak açılır.', body: mahalleDizini({ headingLevel: 3 }) })}
   ${section({
     title: 'Listede olmayan bir bölgedeyseniz',
@@ -771,6 +773,12 @@ ${section({
   headId: 'markalar',
   body: brandLogoRow(),
 })}
+${semtlerIlce(d.slug).length ? section({
+  title: `${d.name} semt sayfaları`,
+  headId: 'semtler',
+  intro: `${ilceIlgi[d.slug] || d.name} semtlerine özel bilgiler, sık istenen işler ve ipuçları için semtinizi seçin.`,
+  body: semtBaglantilari(d.slug),
+}) : ''}
 ${mahalleler[d.slug] ? section({
   title: `${d.name} mahalleleri`,
   headId: 'mahalleler',
