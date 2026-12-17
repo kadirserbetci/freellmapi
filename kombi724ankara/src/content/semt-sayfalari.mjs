@@ -4,7 +4,10 @@
 // tip: 'villa' (müstakil/villa ağırlıklı), 'site' (site ve rezidans), 'apartman' (köklü apartman dokusu),
 // 'karma' (eski ve yeni bina bir arada). prestij: true olan semtlere geniş konut bölümü eklenir.
 
-export const semtSayfalari = [
+import { semtSayfalari2 } from './semt-sayfalari-2.mjs';
+import { semtSayfalari3 } from './semt-sayfalari-3.mjs';
+
+const semtSayfalari1 = [
   // ------------------------------------------------------------------ Çankaya (batı koridoru ve güney)
   {
     slug: 'cayyolu', ad: 'Çayyolu', ilce: 'cankaya', tip: 'site', prestij: true,
@@ -24,6 +27,26 @@ export const semtSayfalari = [
     sss: [
       { q: 'Çayyolu’ndaki dubleks dairemde üst kat geç ısınıyor. Kombi mi yetersiz?', a: 'Çoğu durumda kombi değil tesisatın dengesi sorundur. Üst kattaki peteklerde hava kalması ya da alt kattaki vanaların fazla açık olması bu farkı yaratır. Teknisyenimiz önce hava alma ve vana ayarını yapar; kombinin kapasitesi gerçekten yetersizse bunu ayrıca söyler.' },
       { q: 'Site yönetimi ortak bir firma ile çalışıyor; daireme ayrıca servis çağırabilir miyim?', a: 'Evet. Bireysel kombi dairenize aittir ve bakım ile onarım için istediğiniz servisi çağırabilirsiniz. Ortak kazan veya merkezi sistem bulunan sitelerde ise ortak tesisata yönetimin bilgisi olmadan müdahale edilmez.' },
+      { q: 'Çayyolu’ndaki dairemde iki banyoda aynı anda duş alınca su soğuyor. Neden?', a: 'Kombinin sıcak su kapasitesi aynı anda iki duşa yetmiyor olabilir; ama önce plaka eşanjördeki kireç, akış sensörü ve su basıncı kontrol edilir. Bunlar sağlamsa kapasite meselesidir ve teknisyen seçenekleri anlatır.' },
+      { q: 'Çayyolu’nda kombi bakımının ücreti ne kadar?', a: 'Ücret kombinin tipine ve yapılacak işe göre değişir. Teknisyen cihazı gördükten sonra işe başlamadan ücreti söyler; onayınız olmadan işlem yapılmaz. Önceden fikir edinmek için fiyat teklifi sayfamızı da kullanabilirsiniz.' },
+    ],
+    mahalleNot: [
+      { m: 'Çayyolu', t: 'Semte adını veren mahalle. Bahçeli siteler, alçak katlı bloklar ve dubleks daireler çoğunlukta; kombiler genellikle mutfak balkonunda ya da teknik dolapta.' },
+      { m: 'Prof. Dr. Ahmet Taner Kışlalı', t: 'Çayyolu’nun yeni gelişen kesimi. Yüksek bloklar ve geniş site daireleri; yoğuşmalı kombiler ve ortak baca bağlantıları yaygın.' },
+      { m: 'Koru', t: 'Metro hattının son durağı çevresi. Site daireleri ile villa tipi konutlar bir arada; yüksek kapasiteli kombiler ve birden çok banyolu evler sık.' },
+      { m: 'Dodurga', t: 'Batıya doğru daha seyrek yerleşim. Müstakil evler ve yeni projeler; ziyaret rota planına göre randevuyla yapılır.' },
+    ],
+    ek: [
+      { h: 'Çayyolu’nda kışa hazırlık takvimi', liste: [
+        ['Eylül–ekim', 'Kombinin yıllık bakımı: eşanjör, brülör, yoğuşma gideri ve baca bağlantısı. Kış yoğunluğu başlamadan randevu almak en kolayıdır.'],
+        ['İlk soğuklar', 'Petekleri açın, hava alın, basıncı 1–1,5 bar aralığında tutun. Dubleks dairelerde üst kat peteklerine özellikle bakın.'],
+        ['Kış ortası', 'Soğuk sabahlarda kombi hata verip duruyorsa ilk şüpheli donmuş yoğuşma gideridir; kombiyi defalarca resetlemek yerine servis kaydı açın.'],
+        ['Bahar', 'Isıtma sezonu bitince peteklerin ısınma farklarını not edin; petek temizliğine ihtiyaç olup olmadığını yaz öncesinde planlamak kolaylaşır.'],
+      ] },
+      { h: 'Çayyolu’nda kombi değiştirmeyi düşünüyorsanız', p: [
+        'Geniş site dairelerinde ve dubleks evlerde asıl belirleyici, aynı anda kaç banyoda sıcak su kullanıldığı ve tesisatın ne kadar uzun olduğudur. Kombinin gücü bu ihtiyaca göre seçilmelidir; gereğinden büyük bir cihaz da sık açıp kapanarak verimsiz çalışır.',
+        'Yeni kombiyi eski tesisata bağlamadan önce peteklerin temizlenmesi, yeni cihazın ilk günden çamurla zorlanmasını önler. Kararı vermeden önce mevcut kombinizin revizyonla kurtarılıp kurtarılamayacağını da sorabilirsiniz; teknisyenimiz iki seçeneği nedenleriyle anlatır.',
+      ] },
     ],
     komsu: ['umitkoy', 'yasamkent', 'konutkent', 'alacaatli'],
   },
@@ -568,4 +591,5 @@ export const semtSayfalari = [
   },
 ];
 
+export const semtSayfalari = [...semtSayfalari1, ...semtSayfalari2, ...semtSayfalari3];
 export const semtBySlug = Object.fromEntries(semtSayfalari.map((s) => [s.slug, s]));

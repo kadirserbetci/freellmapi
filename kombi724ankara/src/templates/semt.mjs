@@ -19,7 +19,7 @@ const DE = {
   batikent: 'Batıkent’te', demetevler: 'Demetevler’de', etlik: 'Etlik’te', kalaba: 'Kalaba’da', baglum: 'Bağlum’da', eryaman: 'Eryaman’da',
   elvankent: 'Elvankent’te', abidinpasa: 'Abidinpaşa’da', torekent: 'Törekent’te', aydinlikevler: 'Aydınlıkevler’de',
 };
-export const semtDe = (s) => DE[s.slug] || `${s.ad}’de`;
+export const semtDe = (s) => s.de || DE[s.slug] || `${s.ad}’de`;
 export const semtYolu = (s) => `/bolgeler/${districtBySlug[s.ilce].path}/${s.slug}/`;
 export const semtlerIlce = (ilce) => semtSayfalari.filter((s) => s.ilce === ilce);
 
@@ -131,9 +131,11 @@ export function semtPage(s) {
     ${s.doku.map((p) => html`<p>${p}</p>`)}
     <h2>${de} en çok istenen işler</h2>
     <ul class="semt-isler">${s.isler.map((x, i) => html`<li><span class="semt-isler__ic">${icon(IS_IKON[i % IS_IKON.length], 'ico')}</span><span><strong>${x.b}</strong>${x.m}</span></li>`)}</ul>
+    ${(s.ek || []).map((e) => html`<h2>${e.h}</h2>${e.p ? e.p.map((x) => html`<p>${x}</p>`) : ''}${e.liste ? html`<ol class="semt-takvim">${e.liste.map(([b, m]) => html`<li><strong>${b}</strong><span>${m}</span></li>`)}</ol>` : ''}`)}
     <aside class="semt-ipucu" aria-label="${s.ad} için ipucu"><span class="semt-ipucu__ic">${icon('info', 'ico')}</span><p><strong>${s.ad} için ipucu.</strong> ${s.ipucu}</p></aside>
     <h2>Servis verdiğimiz mahalleler</h2>
     <p>${s.ad} çevresindeki aşağıdaki mahallelere servis veriyoruz. Mahallenize dokunduğunuzda servis kaydı formu ilçe ve mahalle bilgisi dolu olarak açılır.</p>
+    ${s.mahalleNot ? html`<dl class="semt-mahalle">${s.mahalleNot.map((x) => html`<div><dt>${icon('pin', 'ico ico--sm')}${x.m}</dt><dd>${x.t}</dd></div>`)}</dl>` : ''}
     <ul class="chips">${s.mahalleler.map((m) => html`<li><a class="chip" href="/servis-kaydi/?ilce=${encodeURIComponent(d.name)}&amp;mahalle=${encodeURIComponent(m)}">${icon('pin', 'ico ico--sm')}${esc(m)}</a></li>`)}</ul>
     <h2 id="sss">${s.ad} kombi servisi hakkında sorular</h2>
     ${faqList(s.sss, { idPrefix: 's' })}
@@ -143,7 +145,8 @@ export function semtPage(s) {
 ${s.prestij ? genisBolum(s) : ''}
 ${section({
   cls: s.prestij ? '' : 'section--alt',
-  title: `${de} verdiğimiz hizmetler`,
+  title: `${s.ad} kombi bakımı, tamiri ve petek temizliği`,
+  intro: `${de} verdiğimiz bütün hizmetler. Hizmete dokunarak ayrıntılarını görebilirsiniz.`,
   headId: 'hizmetler',
   body: html`<ul class="service-rows service-rows--compact">${services.map((x) => html`<li><a class="service-row" href="/hizmetler/${x.slug}/"><span class="service-row__icon">${icon(x.icon)}</span><span><strong>${x.name}</strong></span>${icon('chev-r', 'ico')}</a></li>`)}</ul>`,
 })}
@@ -161,7 +164,7 @@ ${finalCta({ waMsg, formHref, loc: 'semt-son', title: `${de} kombiniz için serv
 
   return page({
     path,
-    title: `${s.ad} Kombi Servisi | Kombi 7/24 Ankara`,
+    title: `${s.ad} Kombi Servisi, Bakım ve Tamir | Kombi 7/24 Ankara`,
     description: s.description,
     ogImage: `/images/og/ilce-${s.ilce}.jpg`,
     body,

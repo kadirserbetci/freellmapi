@@ -3741,3 +3741,13 @@ p, li { text-wrap: pretty; }
 .prose .semt-isler li { padding: 14px 16px; }
 .prose .semt-isler li::before, .prose .chips li::before { content: none; }
 .semt-isler__ic .ico, .semt-genis__ic .ico { width: 22px; height: 22px; }
+.semt-takvim { list-style: none; counter-reset: takvim; padding: 0; margin: 18px 0 8px; border-left: 3px solid var(--line); }
+.prose .semt-takvim li { position: relative; margin: 0 0 16px; padding: 0 0 0 22px; }
+.semt-takvim li::before { content: ''; position: absolute; left: -12px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ember); }
+.semt-takvim strong { display: block; color: var(--navy); }
+.semt-mahalle { display: grid; gap: 10px; margin: 18px 0; }
+@media (min-width: 700px) { .semt-mahalle { grid-template-columns: 1fr 1fr; } }
+.semt-mahalle > div { padding: 14px 16px; border-radius: var(--radius); background: var(--porcelain); border: 1px solid var(--line); }
+.semt-mahalle dt { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--navy); }
+.semt-mahalle dt .ico { color: var(--ember); }
+.semt-mahalle dd { margin: 6px 0 0; font-size: var(--fs-small); color: var(--muted); }
