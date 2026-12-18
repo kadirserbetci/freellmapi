@@ -1,0 +1,1422 @@
+@kapak AÖF Bilgisayar Programcılığı · BİL113U | Algoritmalar | Dönem Sonu Hazırlık · 1-8. Üniteler · Sınav: 16-17 Ocak 2027
+**Çıkmış sorular henüz eklenmedi.** Çıkmış sorular yalnızca eKampüs'te (giriş gerekli). Dosyaları yüklediğinde her ünitenin "Sorular" bölümüne "ÇIKMIŞ SORU" etiketiyle eklenecek.
+
+Bu kitapçıktaki bütün sorular **BENZER SORU**: Sınav tarzında ben yazdım, gerçek sınavda çıkmadı. Ünite başlıkları resmî ders kataloğundan alındı, ders kitabıyla henüz karşılaştırılmadı.
+
+@bolum sinav | Sınav bilgisi
+| Ne? | Değer |
+| Tarih | **16-17 Ocak 2027** (saat Sınava Giriş Belgesi'nde) |
+| Soru / süre | **20 soru, 30 dakika**, 5 şık |
+| Yanlış cezası | **4 yanlış 1 doğruyu götürür** |
+| Not | Ara sınav %30 + dönem sonu %70 |
+| Geçme | Başarı notu en az **35** |
+| Kapsam | 1-8. üniteler |
+
+@sari Kaç puan lazım?
+Gereken dönem sonu puanı = (35 − 0,30 × ara sınav puanın) ÷ 0,70. Ara sınavdan 40 aldıysan: (35 − 12) ÷ 0,70 ≈ 33. Her soru 5 puan, yani **net 7 soru yeter**.
+
+@bolum azvakit devam | Vaktin azsa önce bunları çalış
+1. 5 ölçüt: giriş, çıkış, belirlilik, sonluluk, etkinlik (Ünite 1)
+2. Akış şeması şekilleri (Ünite 3)
+3. do-while en az bir kez çalışır, break çıkar, continue atlar (Ünite 4)
+4. O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) (Ünite 5)
+5. İkili arama yalnızca sıralı dizide çalışır, O(log n) (Ünite 6)
+6. Yığın LIFO, kuyruk FIFO (Ünite 7)
+7. Simetrik şifrede tek anahtar, asimetrikte açık + gizli anahtar (Ünite 8)
+
+@bolum oncelik | Konuların önemi
+@kirmizi Dürüst not
+Çıkmış soru elimde olmadığı için bu tablo **sayıma değil tahmine** dayanıyor. 20 soru 8 üniteye bölünür, her üniteden ortalama 2-3 soru gelir. Çıkmış sorular gelince gerçek sayılarla güncellenecek.
+| Ünite | Tahmini soru | En önemli konu |
+| 1. Algoritma Kavramı ve Türleri | 2-3 | 5 ölçüt, algoritma türleri |
+| 2. Veri Yapıları ve Türleri | 2-3 | Basit / karmaşık, doğrusal / doğrusal olmayan |
+| 3. Algoritma Tasarımı | 2-3 | Akış şeması şekilleri |
+| 4. Karar Yapıları ve Döngüler | 2-3 | do-while, break / continue, kod çıktısı |
+| 5. Algoritma Analizi | 2-3 | Büyük O sıralaması |
+| 6. Sıralama ve Arama | 2-3 | İkili arama şartı, karmaşıklıklar |
+| 7. Liste ve Ağaç Yapıları | 2-3 | LIFO / FIFO, ağaç terimleri |
+| 8. ML, Genetik, Kriptografi | 2-3 | Simetrik / asimetrik, genetik adımlar |
+
+@unite u1 | Ünite 1: Algoritma Kavramı ve Türleri
+@mavi Bu ünite ne anlatıyor?
+Algoritmanın ne olduğunu ve iyi bir algoritmanın hangi kurallara uyduğunu anlatır. Algoritmanın verimini nasıl ölçtüğümüzü gösterir. Problem çözmede kullanılan algoritma türlerini tanıtır.
+
+@alt Konu anlatımı
+**Algoritma**, bir işi yapmak için sırayla izlenen, açık ve sonlu adımlardır. Kombiye arızaya gittiğinde kafandaki sıra bir algoritmadır: hata kodunu oku, basınca bak, gaz vanasını kontrol et, sonra parçaya geç, en sonunda müşteri kaydına yaz.
+
+**Program** ise bu adımların bir programlama diliyle (Python, C# gibi) bilgisayara yazılmış hâlidir. Algoritma fikirdir; Türkçe bile yazılabilir. Program, o fikrin bir dildeki kodudur.
+
+@h İyi bir algoritmanın 5 ölçütü
+| Ölçüt | Anlamı | Kombi örneği |
+| **Giriş** | Dışarıdan veri alabilir (sıfır ya da daha fazla) | Hata kodu, basınç |
+| **Çıkış** | En az bir sonuç üretir | "Elektrot değişecek" kararı |
+| **Belirlilik** | Her adım net, tek anlamlı | "Biraz su ekle" ✗ · "1,5 bar olana kadar ekle" ✔ |
+| **Sonluluk** | Sonlu adımda mutlaka biter | "Çalışana kadar resetle" ✗ · "En fazla 3 kez" ✔ |
+| **Etkinlik** | Her adım yapılabilir ve basit | "Arızayı sezgiyle bul" ✗ |
+
+@h Verim: Hangi algoritma daha iyi?
+İki algoritma da doğru sonuç verebilir, ama biri daha hızlı olabilir. Verim iki ölçütle ölçülür: **zaman** (kaç adımda biter) ve **bellek / alan** (hafızada ne kadar yer kaplar). Bilgisayarın markası ya da kodun satır sayısı verim ölçütü değildir.
+
+@h Algoritma türleri
+| Tür | Ne yapar? | Örnek |
+| **Kaba kuvvet** | Bütün olasılıkları tek tek dener | 3 haneli kilidi 000'dan 999'a denemek |
+| **Özyinelemeli** | Kendini daha küçük problemle çağırır | Faktöriyel: 4! = 4 × 3! |
+| **Böl ve fethet** | Böler, parçaları çözer, birleştirir | Kayıtları 4 teknisyene bölmek |
+| **Dinamik programlama** | Tekrar eden alt sonuçları tabloya yazar | Parça fiyatlarını bir kez hesaplayıp deftere yazmak |
+| **Açgözlü** | Her adımda o an en iyiyi seçer, geri dönmez | Para üstüne büyük banknotla başlamak |
+| **Geri izleme** | Dener, çıkmaza girerse geri döner | Değiştirdiğin parça işe yaramazsa eskisini takıp diğerine geçmek |
+
+@kod py
+def faktoriyel(n):
+    if n == 0:                       # durma koşulu
+        return 1
+    return n * faktoriyel(n - 1)     # kendini çağırır
+print(faktoriyel(4))
+@son
+@cikti
+24
+@son
+Fonksiyon kendini 4, 3, 2, 1, 0 için çağırır. n = 0 olunca 1 döner ve çarpımlar geriye doğru toplanır: 4 × 3 × 2 × 1 × 1 = 24.
+
+@alt Sınavda böyle sorarlar
+@sari İpucu
+- "Biraz", "uygun miktarda", "gerektiği kadar" kelimeleri görürsen cevap **belirlilik**.
+- "Sonsuza kadar", "bitmeyen döngü" → **sonluluk**.
+- "O an en iyi" → açgözlü. "Tabloya kaydet" → dinamik programlama. "Geri dön" → geri izleme.
+@kirmizi Tuzak
+- Açgözlü her zaman en iyi sonucu **bulmaz**. Banknotlar 4, 3 ve 1 TL olsun, 6 TL ödenecek olsun: açgözlü 4 + 1 + 1 (3 banknot) verir, en iyisi 3 + 3 (2 banknot).
+- Durma koşulu olmayan özyineleme hiç bitmez; bu sonluluk ihlalidir.
+- Algoritma bir programlama diline bağlı **değildir**.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. 5 ölçüt: Giriş, Çıkış, Belirlilik, Sonluluk, Etkinlik (kısaca "GİÇ-BeSE").
+2. Giriş sıfır olabilir, çıkış en az bir.
+3. Verim = zaman + bellek.
+4. Böl ve fethet: böl, çöz, birleştir.
+5. Dinamik programlama: alt sonuçları saklar.
+6. Açgözlü: geri dönmez, en iyiyi garanti etmez.
+7. Geri izleme: çıkmazda geri döner.
+
+@alt Sorular
+@soru B
+Bir algoritmanın sonlu sayıda adımdan sonra mutlaka bitmesini ifade eden ölçüt hangisidir?
+A) Belirlilik
+B) Sonluluk
+C) Etkinlik
+D) Giriş
+E) Çıkış
+A: Belirlilik adımların net olmasıdır.
+C: Etkinlik adımların yapılabilir olmasıdır.
+D: Giriş, veri almakla ilgilidir.
+E: Çıkış, sonuç üretmekle ilgilidir.
+*: Tanımın kendisi: algoritma mutlaka bitmelidir.
+@soru C
+"Kombinin basıncını uygun miktarda artır." adımı hangi ölçüte aykırıdır?
+A) Sonluluk
+B) Çıkış
+C) Belirlilik
+D) Giriş
+E) Verimlilik
+A: Adım tek seferliktir, sonsuz döngü yoktur.
+B: Sonuç üretmemekle ilgili bir sorun yok.
+D: Veri almakla ilgili bir sorun yok.
+E: Verimlilik hız ve bellekle ilgilidir.
+*: "Uygun miktar" kişiye göre değişir; adım net değildir.
+@soru A
+Bir algoritmanın verimini belirleyen iki temel ölçüt hangisidir?
+A) Çalışma zamanı ve bellek kullanımı
+B) Kod satırı sayısı ve değişken adları
+C) Programlama dili ve işletim sistemi
+D) Giriş sayısı ve çıkış sayısı
+E) Derleyici sürümü ve işlemci markası
+B: Kısa kod hızlı demek değildir.
+C: Bunlar programın ortamıdır, algoritmanın verimi değil.
+D: Giriş ve çıkış verimin değil, algoritmanın ölçütleridir.
+E: Donanım, algoritmanın kendi verimini ölçmez.
+@soru E
+Her adımda o an en iyi görünen seçeneği seçen ve kararını değiştirmeyen algoritma türü hangisidir?
+A) Dinamik programlama
+B) Geri izleme
+C) Özyinelemeli
+D) Kaba kuvvet
+E) Açgözlü
+A: Dinamik programlama alt sonuçları saklar.
+B: Geri izleme kararını geri alabilir.
+C: Özyineleme bir yazım biçimidir, seçim stratejisi değildir.
+D: Kaba kuvvet seçmez, hepsini dener.
+@soru D
+Algoritmalarla ilgili aşağıdaki ifadelerden hangisi **yanlıştır**?
+A) En az bir çıkış üretmelidir.
+B) Her adımı açık ve tek anlamlı olmalıdır.
+C) Sonlu sayıda adımda bitmelidir.
+D) Mutlaka bir programlama diliyle yazılmalıdır.
+E) Hiç giriş almaması mümkündür.
+A: Doğru ifade.
+B: Doğru ifade (belirlilik).
+C: Doğru ifade (sonluluk).
+E: Doğru ifade, giriş sıfır olabilir.
+*: Algoritma Türkçe, sözde kod ya da akış şemasıyla da yazılabilir.
+@alt Çözümler
+@cozumler
+
+@unite u2 | Ünite 2: Veri Yapıları ve Veri Türleri
+@mavi Bu ünite ne anlatıyor?
+Bilgisayarın veriyi nasıl sakladığını ve düzenlediğini anlatır. Verileri basit ve karmaşık diye ikiye ayırır. Hangi veri yapısının ne zaman kullanıldığını gösterir.
+
+@alt Konu anlatımı
+**Veri**, işlenmemiş bilgidir: müşterinin adı, telefonu, kombinin markası. **Veri yapısı**, bu verileri düzenli bir şekilde saklama yöntemidir. Atölyedeki parça rafı gibi düşün: Parçaları rastgele yığarsan aradığını bulamazsın, raflara dizersen hemen bulursun.
+
+@h Basit (ilkel) veri türleri
+Tek bir değer tutarlar.
+| Tür | Ne tutar? | Örnek |
+| Tam sayı (integer) | Küsuratsız sayı | Stok adedi: 12 |
+| Ondalıklı (float / real) | Küsuratlı sayı | Basınç: 1,5 bar |
+| Karakter (char) | Tek harf ya da işaret | Sınıf kodu: 'A' |
+| Mantıksal (boolean) | Yalnızca doğru / yanlış | Garantili mi? Evet |
+| Metin (string) | Karakter dizisi | "Ahmet Yılmaz" |
+
+@h Karmaşık (bileşik) veri yapıları
+Birden çok değeri bir arada tutarlar. Basit türlerden oluşurlar.
+- **Dizi**: Aynı türden verileri sıra numarasıyla (indeks) tutar. Örnek: 12 ayın arıza sayıları.
+- **Kayıt / yapı**: Farklı türden verileri bir arada tutar. Örnek: bir müşteri kaydında ad (metin), telefon (metin) ve borç (ondalıklı).
+- **Liste, yığın, kuyruk**: Elemanlar ard arda dizilir.
+- **Ağaç ve graf**: Elemanlar dallanır ya da birbirine ağ gibi bağlanır.
+
+@h İki önemli sınıflandırma
+| Sınıflandırma | Açıklama | Örnek |
+| **Doğrusal** | Elemanlar tek sıra hâlinde dizilir | Dizi, liste, yığın, kuyruk |
+| **Doğrusal olmayan** | Elemanlar dallanır ya da ağ oluşturur | Ağaç, graf |
+| **Statik** | Boyutu baştan belli, değişmez | Dizi |
+| **Dinamik** | Çalışırken büyüyüp küçülebilir | Bağlı liste |
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- Ağaç ve graf **doğrusal değildir**. Yığın ve kuyruk doğrusaldır.
+- Dizi aynı tür veri tutar; farklı türleri bir arada tutan **kayıt**tır.
+- Metin (string) aslında karakterlerden oluşan bir dizidir. Bazı kitaplar onu basit tür sayar; şıklara dikkat et.
+@sari İpucu
+"Evet/hayır, doğru/yanlış" gibi iki değer görürsen cevap **mantıksal (boolean)** türdür.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Veri yapısı: veriyi düzenli saklama yöntemi.
+2. Basit türler: tam sayı, ondalıklı, karakter, mantıksal.
+3. Dizi: aynı tür, indeksle erişim, statik.
+4. Kayıt: farklı türler bir arada.
+5. Doğrusal: dizi, liste, yığın, kuyruk.
+6. Doğrusal olmayan: ağaç, graf.
+
+@alt Sorular
+@soru D
+Aşağıdakilerden hangisi doğrusal olmayan bir veri yapısıdır?
+A) Dizi
+B) Yığın
+C) Kuyruk
+D) Ağaç
+E) Bağlı liste
+A: Dizi tek sıra hâlindedir.
+B: Yığın üst üste tek sıradır.
+C: Kuyruk tek sıradır.
+E: Bağlı liste düğümlerle tek sıra oluşturur.
+*: Ağaç kökten dallara ayrılır, tek sıra değildir.
+@soru B
+Bir müşterinin adını, telefonunu ve borç tutarını tek bir değişkende bir arada tutmak için en uygun yapı hangisidir?
+A) Mantıksal değişken
+B) Kayıt (yapı)
+C) Tam sayı
+D) Karakter
+E) Kuyruk
+A: Yalnızca doğru/yanlış tutar.
+C: Tek bir sayı tutar.
+D: Tek bir harf tutar.
+E: Sıra bekleyen öğeler için kullanılır, farklı alanları gruplamaz.
+*: Farklı türden alanları bir araya getiren yapı kayıttır.
+@soru A
+Kombinin garanti kapsamında olup olmadığını tutacak değişken için en uygun veri türü hangisidir?
+A) Mantıksal (boolean)
+B) Ondalıklı sayı
+C) Dizi
+D) Graf
+E) Karakter dizisi
+B: Küsuratlı sayı gerekmez.
+C: Tek bir değer için dizi gereksizdir.
+D: Graf ilişki ağları içindir.
+E: Metinle tutulabilir ama verimsizdir.
+*: İki olası değer vardır: evet ya da hayır.
+@soru E
+Boyutu program çalışırken büyüyüp küçülebilen veri yapılarına ne ad verilir?
+A) Statik
+B) İlkel
+C) Doğrusal
+D) Mantıksal
+E) Dinamik
+A: Statik yapının boyutu sabittir.
+B: İlkel, basit veri türü demektir.
+C: Doğrusal, dizilişle ilgilidir, boyutla değil.
+D: Mantıksal bir veri türüdür.
+@soru C
+Aynı türden verileri sıra numarasıyla saklayan, boyutu baştan belirlenen veri yapısı hangisidir?
+A) Graf
+B) Ağaç
+C) Dizi
+D) Kayıt
+E) Kuyruk
+A: Graf düğüm ve bağlantılardan oluşur.
+B: Ağaç hiyerarşiktir.
+D: Kayıt farklı türleri tutar.
+E: Kuyrukta sıra numarasıyla erişim temel özellik değildir.
+@alt Çözümler
+@cozumler
+
+@unite u3 | Ünite 3: Bilgisayar Programları ve Algoritma Tasarımı
+@mavi Bu ünite ne anlatıyor?
+Bir programın hangi aşamalardan geçerek yazıldığını anlatır. Bir algoritmanın üç farklı yolla nasıl ifade edildiğini gösterir: günlük dil, sözde kod ve akış şeması.
+
+@alt Konu anlatımı
+@h Program geliştirme süreci
+Yeni bir müşteri kayıt programı yazacağını düşün. Hemen koda atlamazsın:
+1. **Problemi tanımla**: Ne istiyoruz? "Müşterileri ve servis geçmişini kaydetmek."
+2. **Analiz et**: Hangi bilgiler girecek, ne çıkacak?
+3. **Tasarla (algoritma)**: Adımları yaz ya da çiz.
+4. **Kodla**: Bir programlama diline çevir.
+5. **Test et**: Hata var mı, dene.
+6. **Bakım yap**: İhtiyaç değiştikçe güncelle.
+Algoritma, 3. adımdaki **tasarım**dır. Kodlamadan önce gelir.
+
+@h Algoritmayı ifade etmenin üç yolu
+- **Günlük dil**: Düz Türkçe cümleler. "Basıncı oku. 1 bar'dan azsa su ekle." Kolaydır ama uzun ve bazen belirsizdir.
+- **Sözde kod (pseudo code)**: Koda benzer ama gerçek bir dil değildir. Kuralları gevşektir, bilgisayar çalıştıramaz.
+- **Akış şeması**: Adımları standart şekillerle çizer. Görseldir, hatalar kolay görülür.
+
+@kod yorumsuz
+BAŞLA
+  OKU basinc
+  EĞER basinc < 1 İSE
+      YAZ "Su ekle"
+  DEĞİLSE
+      YAZ "Normal"
+  EĞER SONU
+BİTİR
+@son
+
+@h Akış şeması şekilleri (çok sorulur)
+| Şekil | Anlamı |
+| Elips (oval) | Başla / Bitir |
+| Paralelkenar | Giriş / Çıkış (veri oku, sonuç yaz) |
+| Dikdörtgen | İşlem / hesaplama (toplam = a + b) |
+| Eşkenar dörtgen (baklava) | Karar / koşul (evet-hayır) |
+| Ok | Akışın yönü |
+| Küçük daire | Bağlantı noktası |
+
+@sema
+   ( BAŞLA )            ← elips
+       │
+  /  basıncı oku /      ← paralelkenar
+       │
+   < basınç < 1 ? >     ← eşkenar dörtgen
+    evet│     │hayır
+ [ su ekle ] [ normal ] ← dikdörtgen
+       └──┬──┘
+       ( BİTİR )
+@son
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- **Karar** eşkenar dörtgendir, **işlem** dikdörtgendir. En çok karıştırılan ikili.
+- Giriş ve çıkış aynı şekille gösterilir: paralelkenar.
+- Sözde kod bilgisayarda **doğrudan çalışmaz**.
+@sari İpucu
+Bir şıkta "programlama dilinin söz dizimine bağlı değildir" yazıyorsa, sözde kod için doğrudur.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Süreç: tanımla → analiz → tasarım → kodlama → test → bakım.
+2. Üç ifade biçimi: günlük dil, sözde kod, akış şeması.
+3. Elips = başla/bitir.
+4. Paralelkenar = giriş/çıkış.
+5. Dikdörtgen = işlem.
+6. Eşkenar dörtgen = karar.
+
+@alt Sorular
+@soru C
+Akış şemasında karar (koşul) adımı hangi şekille gösterilir?
+A) Elips
+B) Dikdörtgen
+C) Eşkenar dörtgen
+D) Paralelkenar
+E) Küçük daire
+A: Elips başla/bitir içindir.
+B: Dikdörtgen işlem içindir.
+D: Paralelkenar giriş/çıkış içindir.
+E: Küçük daire bağlantı noktasıdır.
+@soru A
+"Müşterinin adını klavyeden oku" adımı akış şemasında hangi şekille gösterilir?
+A) Paralelkenar
+B) Eşkenar dörtgen
+C) Elips
+D) Dikdörtgen
+E) Ok
+B: Karar şeklidir.
+C: Başla/bitir şeklidir.
+D: Hesaplama şeklidir.
+E: Ok yön gösterir, adım değildir.
+*: Veri okumak bir giriş işlemidir.
+@soru D
+Sözde kod ile ilgili hangisi doğrudur?
+A) Bilgisayar tarafından doğrudan çalıştırılır.
+B) Yalnızca şekillerden oluşur.
+C) Belirli bir programlama dilinin kurallarına tam uyar.
+D) Koda benzeyen ama gerçek bir programlama dili olmayan bir anlatımdır.
+E) Algoritma tasarımında kullanılmaz.
+A: Çalıştırılamaz.
+B: Şekiller akış şemasıdır.
+C: Bir dile bağlı değildir.
+E: Tasarımın ta kendisidir.
+@soru B
+Program geliştirme sürecinde algoritma hangi aşamada hazırlanır?
+A) Test
+B) Tasarım
+C) Bakım
+D) Kodlama
+E) Dağıtım
+A: Test kodlamadan sonra yapılır.
+C: Bakım en sondadır.
+D: Kodlama, algoritmanın bir dile çevrilmesidir.
+E: Dağıtım bu ünitedeki aşamalardan biri değildir.
+@soru E
+`toplam = fiyat + iscilik` işlemi akış şemasında hangi şekille gösterilir?
+A) Elips
+B) Paralelkenar
+C) Eşkenar dörtgen
+D) Ok
+E) Dikdörtgen
+A: Başla/bitir içindir.
+B: Giriş/çıkış içindir.
+C: Karar içindir.
+D: Yön göstermek içindir.
+*: Hesaplama bir işlemdir.
+@alt Çözümler
+@cozumler
+
+@unite u4 | Ünite 4: Karar Yapıları ve Döngüler
+@mavi Bu ünite ne anlatıyor?
+Programın bir koşula göre farklı yollara nasıl ayrıldığını (karar yapıları) anlatır. Bir işin nasıl tekrar tekrar yapıldığını (döngüler) gösterir.
+
+@alt Konu anlatımı
+@h Karar yapıları
+- **if (eğer)**: Koşul doğruysa bir şey yap, değilse hiçbir şey yapma. "Basınç düşükse su ekle."
+- **if-else (eğer-değilse)**: İki yoldan birini seç. "Garantiliyse ücretsiz, değilse ücret al."
+- **switch (anahtar)**: Bir değişkenin değerine göre birçok seçenekten birine git. Hata koduna göre: F1 ise "gaz yok", F2 ise "alev yok", F3 ise "fan arızası". Her seçeneğin sonunda **break** yazılır, yoksa alttaki seçenek de çalışır. Hiçbiri tutmazsa **default** çalışır.
+
+@h Döngüler
+Döngü, bir işi defalarca tekrar eder. 50 müşteriye tek tek SMS atmak yerine "50 kez tekrarla" dersin.
+| Döngü | Ne zaman? | Özellik |
+| **for** | Kaç kez döneceği belli | Sayaçla döner: 1'den 50'ye |
+| **while** | Koşul doğru olduğu sürece | Koşul **başta** kontrol edilir, hiç çalışmayabilir |
+| **do-while** | Önce yap, sonra kontrol et | Koşul **sonda** kontrol edilir, **en az bir kez** çalışır |
+
+@h Döngüyü kontrol etmek
+- **continue**: Bu turu atla, sıradaki tura geç.
+- **break**: Döngüden tamamen çık.
+
+@kod py
+stok = [5, 0, 3, 0, 8]          # 5 parçanın stok adedi
+for i in range(len(stok)):
+    if stok[i] == 0:
+        print(i, "numaralı parça bitti")
+        continue                # bu turu atla
+    if stok[i] > 6:
+        print(i, "numarada fazla stok, döngü bitti")
+        break                   # döngüden çık
+    print(i, "numara:", stok[i], "adet")
+@son
+@cikti
+0 numara: 5 adet
+1 numaralı parça bitti
+2 numara: 3 adet
+3 numaralı parça bitti
+4 numarada fazla stok, döngü bitti
+@son
+- **1. satır:** 5 elemanlı liste. İndeksler 0'dan başlar.
+- **2. satır:** i, 0'dan 4'e kadar döner.
+- **3-5. satır:** Stok 0 ise "bitti" yazar ve continue ile alttaki satırları atlar.
+- **6-8. satır:** Stok 6'dan büyükse yazar ve break ile döngüyü bitirir.
+- **9. satır:** Diğer durumlarda adedi yazar.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- "En az bir kez çalışan döngü" → **do-while**. while değil!
+- switch'te break unutulursa alttaki durumlar da çalışır.
+- break döngüyü bitirir, continue yalnızca o turu atlar.
+- Python'da `range(5)` 0, 1, 2, 3, 4 üretir; 5 dahil değildir.
+@sari İpucu
+Kod çıktısı sorularında değişkenleri bir tabloya yaz ve her turu tek tek izle. Kafadan yapma.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. if: tek yol. if-else: iki yol. switch: çok yol.
+2. switch'te her durumun sonunda break; hiçbiri uymazsa default.
+3. for: tekrar sayısı belli.
+4. while: koşul başta, hiç çalışmayabilir.
+5. do-while: koşul sonda, en az bir kez çalışır.
+6. break çıkar, continue atlar.
+
+@alt Sorular
+@soru D
+Koşulu döngünün sonunda kontrol edilen ve bu nedenle en az bir kez çalışan döngü hangisidir?
+A) for
+B) while
+C) if-else
+D) do-while
+E) switch
+A: for'da koşul her turun başında kontrol edilir.
+B: while'da koşul başta kontrol edilir, hiç çalışmayabilir.
+C: if-else döngü değildir.
+E: switch bir karar yapısıdır.
+@soru B
+Aşağıdaki kodun çıktısı nedir?
+```
+t = 0
+for i in range(1, 5):
+    if i == 3:
+        continue
+    t = t + i
+print(t)
+```
+A) 10
+B) 7
+C) 6
+D) 3
+E) 4
+A: 10, i = 3 atlanmasaydı çıkardı (1+2+3+4).
+C: 6, yani 1 + 2 + 3, i = 4 unutulup 3 atlanmadığında çıkar.
+D: 3, yani 1 + 2, continue yerine break sanılırsa çıkar.
+E: 4, yalnızca son değeri almaktır.
+*: i = 1, 2, 3, 4 döner; 3 atlanır. t = 1 + 2 + 4 = 7.
+@soru A
+Hata koduna göre (F1, F2, F3 ...) birçok farklı mesajdan birini göstermek için en uygun yapı hangisidir?
+A) switch
+B) do-while
+C) for
+D) continue
+E) break
+B: Döngüdür, seçim yapmaz.
+C: Döngüdür.
+D: Döngü turunu atlar.
+E: Döngüden ya da switch'ten çıkar, tek başına seçim yapmaz.
+@soru E
+Döngü içinde kullanıldığında döngünün o anki turunu atlayıp bir sonraki tura geçilmesini sağlayan komut hangisidir?
+A) break
+B) return
+C) default
+D) else
+E) continue
+A: break döngüyü tamamen bitirir.
+B: return fonksiyondan çıkar.
+C: default, switch'in "hiçbiri" durumudur.
+D: else, if'in ikinci yoludur.
+@soru C
+Koşul en başta yanlışsa hiç çalışmayan döngü hangisidir?
+A) do-while
+B) switch
+C) while
+D) if
+E) break
+A: do-while en az bir kez çalışır.
+B: switch döngü değildir.
+D: if döngü değildir.
+E: break bir komuttur.
+@alt Çözümler
+@cozumler
+
+@unite u5 | Ünite 5: Algoritma Analizi ve Asimptotik Gösterim
+@mavi Bu ünite ne anlatıyor?
+Bir algoritmanın ne kadar hızlı çalıştığını ve ne kadar bellek kullandığını nasıl hesapladığımızı anlatır. Veri büyüdükçe sürenin nasıl arttığını gösteren gösterimleri (Büyük O gibi) tanıtır.
+
+@alt Konu anlatımı
+**Algoritma analizi**, bir algoritmanın harcadığı kaynağı tahmin etmektir. Saniyeyle ölçmeyiz, çünkü hızlı bilgisayarda süre kısalır. Bunun yerine **kaç adım** attığını sayarız.
+
+- **Zaman karmaşıklığı**: Veri sayısı (n) büyüdükçe adım sayısı nasıl artar?
+- **Alan (bellek) karmaşıklığı**: Veri büyüdükçe ne kadar ek bellek gerekir?
+
+@h En iyi, en kötü, ortalama durum
+Stokta 100 parça var, birini tek tek arıyorsun:
+- **En iyi durum**: Aradığın ilk sıradadır, 1 adımda bulursun.
+- **En kötü durum**: Son sıradadır ya da hiç yoktur, 100 adım sürer.
+- **Ortalama durum**: Ortalamada yaklaşık 50 adım sürer.
+Sınavlarda en çok **en kötü durum** sorulur, çünkü bize bir garanti verir.
+
+@h Asimptotik gösterim
+Veri çok büyüdüğünde (n → çok büyük) küçük ayrıntılar önemini yitirir. 3n² + 5n + 10 ifadesinde n büyüdükçe en çok n² etkilidir, yani bu algoritma **O(n²)**'dir. Sabitler ve küçük terimler atılır.
+| Gösterim | Anlamı |
+| **Büyük O (O)** | Üst sınır, en kötü durum: "bundan daha yavaş olmaz" |
+| **Omega (Ω)** | Alt sınır, en iyi durum: "bundan daha hızlı olmaz" |
+| **Teta (Θ)** | Sıkı sınır: hem alt hem üst sınır aynıdır |
+
+@h Yaygın karmaşıklıklar (yavaşa doğru)
+| Gösterim | Adı | Örnek |
+| O(1) | Sabit | Dizinin ilk elemanını almak |
+| O(log n) | Logaritmik | İkili arama |
+| O(n) | Doğrusal | Listeyi baştan sona gezmek |
+| O(n log n) | Doğrusal-logaritmik | Birleştirme sıralaması |
+| O(n²) | Karesel | İç içe iki döngü, kabarcık sıralaması |
+| O(2ⁿ) | Üstel | Bütün alt kümeleri denemek |
+| O(n!) | Faktöriyel | Bütün sıralamaları denemek |
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- O(2n + 5) = **O(n)**. Sabitler atılır.
+- İç içe iki döngü, ikisi de n kez dönüyorsa: **O(n²)**. Art arda iki ayrı döngü ise: O(n) + O(n) = **O(n)**.
+- Büyük O **üst sınır**dır, Omega **alt sınır**dır. Ters karıştırma.
+@sari İpucu
+Sıralamayı ezberlemek için: "1, log, n, n log n, kare, üstel, faktöriyel". Her adımda daha yavaş.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Analiz süreyle değil adım sayısıyla yapılır.
+2. Zaman karmaşıklığı ve alan karmaşıklığı.
+3. En iyi, en kötü, ortalama durum. Sınavda en çok en kötü durum.
+4. O = üst sınır, Ω = alt sınır, Θ = sıkı sınır.
+5. O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!).
+6. En büyük terim kalır, sabitler atılır.
+
+@alt Sorular
+@soru C
+f(n) = 4n² + 3n + 7 olan bir algoritmanın Büyük O gösterimi nedir?
+A) O(1)
+B) O(n)
+C) O(n²)
+D) O(4n²)
+E) O(n³)
+A: Sabit değildir, n'e bağlıdır.
+B: En büyük terim n değil n²'dir.
+D: Sabit çarpan (4) atılır.
+E: n³ terimi yoktur.
+@soru A
+Aşağıdakilerden hangisi büyük n değerleri için en hızlı çalışan algoritmayı gösterir?
+A) O(log n)
+B) O(n)
+C) O(n log n)
+D) O(n²)
+E) O(2ⁿ)
+B: log n'den yavaştır.
+C: n'den de yavaştır.
+D: Karesel, çok daha yavaş.
+E: Üstel, en yavaşı.
+@soru D
+Bir algoritmanın en kötü durumdaki üst sınırını göstermek için kullanılan gösterim hangisidir?
+A) Omega (Ω)
+B) Teta (Θ)
+C) Sigma (Σ)
+D) Büyük O
+E) Pi (π)
+A: Omega alt sınırdır.
+B: Teta sıkı sınırdır.
+C: Sigma toplama işaretidir.
+E: Pi bir sayıdır.
+@soru B
+İç içe iki for döngüsünden oluşan ve her ikisi de n kez dönen bir kodun zaman karmaşıklığı nedir?
+A) O(n)
+B) O(n²)
+C) O(log n)
+D) O(2n)
+E) O(1)
+A: Tek döngü O(n) olurdu.
+C: Yarıya bölme yok.
+D: Art arda iki döngü 2n eder, o da O(n)'dir; ama burada iç içedir.
+E: Sabit değildir.
+*: n × n = n² adım.
+@soru E
+Algoritmanın çalışırken ihtiyaç duyduğu ek bellek miktarının veri büyüklüğüne göre değişimine ne ad verilir?
+A) Zaman karmaşıklığı
+B) En iyi durum
+C) Sonluluk
+D) Asimptotik alt sınır
+E) Alan karmaşıklığı
+A: Zaman karmaşıklığı adım sayısıdır.
+B: En iyi durum, en şanslı girdidir.
+C: Sonluluk bir algoritma ölçütüdür.
+D: Alt sınır Omega ile ilgilidir.
+@alt Çözümler
+@cozumler
+
+@unite u6 | Ünite 6: Sıralama ve Arama Algoritmaları
+@mavi Bu ünite ne anlatıyor?
+Verileri küçükten büyüğe ya da büyükten küçüğe dizen sıralama algoritmalarını anlatır. Bir verinin listede bulunup bulunmadığını arayan algoritmaları ve çalışma sürelerini karşılaştırır.
+
+@alt Konu anlatımı
+@h Sıralama algoritmaları
+Müşteri listesini borca göre sıralamak, parça fiyatlarını küçükten büyüğe dizmek: hepsi sıralamadır.
+| Algoritma | Nasıl çalışır? | En kötü durum |
+| **Kabarcık (bubble)** | Yan yana iki elemanı karşılaştırır, ters sıradaysa yer değiştirir. Büyükler kabarcık gibi sona çıkar. | O(n²) |
+| **Seçmeli (selection)** | En küçüğü bulur, başa koyar. Kalanda tekrarlar. | O(n²) |
+| **Eklemeli (insertion)** | Elindeki iskambil kâğıtları gibi her yeni elemanı doğru yerine sokar. | O(n²) (zaten sıralıysa O(n)) |
+| **Birleştirmeli (merge)** | Diziyi ikiye böler, her yarıyı sıralar, birleştirir (böl ve fethet). | O(n log n) |
+| **Hızlı (quick)** | Bir pivot seçer, küçükleri sola, büyükleri sağa atar (böl ve fethet). | Ortalama O(n log n), en kötü O(n²) |
+
+@h Arama algoritmaları
+- **Sıralı (doğrusal) arama**: Baştan başlar, tek tek bakar. Liste sıralı olmak zorunda değildir. **O(n)**.
+- **İkili arama**: Ortadaki elemana bakar. Aranan daha büyükse sağ yarıya, küçükse sol yarıya geçer. Her adımda listenin yarısını eler. **Liste mutlaka sıralı olmalıdır.** **O(log n)**. 1000 elemanda en fazla yaklaşık 10 adım sürer.
+
+@kod py
+def kabarcik(dizi):
+    n = len(dizi)
+    for tur in range(n - 1):
+        for j in range(n - 1 - tur):
+            if dizi[j] > dizi[j + 1]:    # ters sıradaysa
+                dizi[j], dizi[j + 1] = dizi[j + 1], dizi[j]
+        print("tur", tur + 1, ":", dizi)
+    return dizi
+
+def ikili_arama(dizi, aranan):
+    alt, ust = 0, len(dizi) - 1
+    while alt <= ust:
+        orta = (alt + ust) // 2
+        print("bakılan:", dizi[orta])
+        if dizi[orta] == aranan:
+            return orta
+        elif dizi[orta] < aranan:
+            alt = orta + 1      # sağ yarıya geç
+        else:
+            ust = orta - 1      # sol yarıya geç
+    return -1
+
+fiyat = kabarcik([40, 10, 30, 20])
+print("konum:", ikili_arama(fiyat, 30))
+@son
+@cikti
+tur 1 : [10, 30, 20, 40]
+tur 2 : [10, 20, 30, 40]
+tur 3 : [10, 20, 30, 40]
+bakılan: 20
+bakılan: 30
+konum: 2
+@son
+- **Kabarcık:** 1. turda en büyük sayı (40) sona gider. 2. turda 30 yerine oturur.
+- **İkili arama:** İlk ortadaki eleman (0+3)//2 = 1. indeks, yani 20'dir. 30 daha büyük, sağ yarıya geçer. Yeni orta (2+3)//2 = 2, yani 30. Bulundu, konumu 2.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- İkili arama **sırasız** listede çalışmaz. Bu, en çok sorulan tuzaktır.
+- Hızlı sıralamanın en kötü durumu O(n²)'dir, O(n log n) değil.
+- Birleştirmeli ve hızlı sıralama **böl ve fethet** türündendir.
+@sari İpucu
+"Komşu elemanları karşılaştırıp yer değiştirir" → kabarcık. "En küçüğü seçer" → seçmeli. "Doğru yerine ekler" → eklemeli. "Pivot" → hızlı.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Kabarcık, seçmeli, eklemeli: O(n²).
+2. Birleştirmeli: O(n log n), böl ve fethet.
+3. Hızlı: pivot; ortalama O(n log n), en kötü O(n²).
+4. Sıralı arama: O(n), sırasız listede de çalışır.
+5. İkili arama: O(log n), liste sıralı olmalı.
+6. İkili arama her adımda listenin yarısını eler.
+
+@alt Sorular
+@soru B
+İkili arama algoritmasının çalışabilmesi için verinin hangi özelliği taşıması gerekir?
+A) Tekrarsız olmalıdır
+B) Sıralı olmalıdır
+C) Sayısal olmalıdır
+D) Eleman sayısı çift olmalıdır
+E) Bağlı listede tutulmalıdır
+A: Tekrar eden elemanlar olsa da çalışır.
+C: Metinler de sıralanabilir ve aranabilir.
+D: Tek sayıda elemanla da çalışır.
+E: Dizide çok daha uygundur, çünkü ortaya doğrudan erişilir.
+@soru D
+Yan yana iki elemanı karşılaştırıp ters sıradaysa yerlerini değiştiren sıralama algoritması hangisidir?
+A) Seçmeli
+B) Birleştirmeli
+C) Hızlı
+D) Kabarcık
+E) Eklemeli
+A: Seçmeli, en küçüğü bulup başa koyar.
+B: Birleştirmeli, bölüp birleştirir.
+C: Hızlı sıralama pivotla çalışır.
+E: Eklemeli, elemanı doğru yerine sokar.
+@soru A
+Sıralı bir dizide [5, 12, 18, 25, 31, 40, 47] ikili arama ile 40 aranıyor. İlk karşılaştırma hangi elemanla yapılır?
+A) 25
+B) 18
+C) 40
+D) 5
+E) 31
+B: 18 ikinci yarıdaki eleman değil, ilk yarıdadır.
+C: 40 ikinci adımda bulunur.
+D: 5 ilk eleman; sıralı arama ilk ona bakardı.
+E: 31 ortadan bir sonraki elemandır.
+*: 7 eleman var, orta indeks (0 + 6) // 2 = 3, yani 25. 40 daha büyük, sağ yarıya geçilir.
+@soru C
+Ortalama durumda O(n log n) olmasına rağmen en kötü durumda O(n²)'ye düşen sıralama algoritması hangisidir?
+A) Birleştirmeli
+B) Kabarcık
+C) Hızlı
+D) Seçmeli
+E) İkili arama
+A: Birleştirmeli her durumda O(n log n)'dir.
+B: Kabarcık ortalamada da O(n²)'dir.
+D: Seçmeli her durumda O(n²)'dir.
+E: İkili arama bir sıralama değil, arama algoritmasıdır.
+@soru E
+Sıralı aramanın en kötü durumdaki zaman karmaşıklığı nedir?
+A) O(1)
+B) O(log n)
+C) O(n²)
+D) O(n log n)
+E) O(n)
+A: O(1) en iyi durumdur (ilk elemanda bulmak).
+B: O(log n) ikili aramadır.
+C: İç içe döngü yoktur.
+D: Sıralama algoritmalarına özgüdür.
+@alt Çözümler
+@cozumler
+
+@unite u7 | Ünite 7: Liste ve Ağaç Yapıları
+@mavi Bu ünite ne anlatıyor?
+Verilerin birbirine bağlanarak listelenmesini (liste, yığın, kuyruk) anlatır. Verilerin dallanarak düzenlendiği ağaç yapısını, terimlerini ve temel işlemlerini tanıtır.
+
+@alt Konu anlatımı
+@h Bağlı liste
+Dizide elemanlar bellekte yan yana durur. **Bağlı listede** her eleman (düğüm) iki şey tutar: **veri** ve bir sonraki düğümün adresi (**işaretçi**). Tren vagonları gibi: Her vagon bir sonrakine bağlı.
+| Liste türü | Özellik |
+| Tek yönlü | Her düğüm yalnızca sonrakini gösterir |
+| Çift yönlü | Her düğüm hem öncekini hem sonrakini gösterir |
+| Dairesel | Son düğüm yeniden ilk düğümü gösterir |
+Araya eleman eklemek ya da silmek kolaydır, çünkü yalnızca bağlar değişir. Ama 50. elemana gitmek için baştan saymak gerekir.
+
+@h Yığın (stack): LIFO
+**Son giren ilk çıkar** (Last In First Out). Üst üste konan faturalar gibi: En üstteki, yani en son konan fatura ilk alınır. Ekleme **push**, çıkarma **pop**, en üste bakma **peek** (top).
+
+@h Kuyruk (queue): FIFO
+**İlk giren ilk çıkar** (First In First Out). Servis sırası gibi: İlk arayan müşteriye ilk gidilir. Ekleme **enqueue** (sona), çıkarma **dequeue** (baştan).
+
+@kod py
+from collections import deque
+yigin = []                 # yığın (LIFO)
+yigin.append("fatura1")    # push
+yigin.append("fatura2")
+yigin.append("fatura3")
+print(yigin.pop())         # pop: en son eklenen çıkar
+
+kuyruk = deque()           # kuyruk (FIFO)
+kuyruk.append("Ali")       # enqueue
+kuyruk.append("Ayşe")
+kuyruk.append("Can")
+print(kuyruk.popleft())    # dequeue: ilk gelen çıkar
+@son
+@cikti
+fatura3
+Ali
+@son
+
+@h Ağaç yapıları
+Ağaç, ters çevrilmiş bir ağaca benzer: En üstte **kök**, aşağı doğru dallar.
+| Terim | Anlamı |
+| Kök | En üstteki düğüm; ebeveyni yoktur |
+| Düğüm | Ağaçtaki her eleman |
+| Ebeveyn / çocuk | Bir üstteki / bir alttaki düğüm |
+| Yaprak | Çocuğu olmayan düğüm |
+| Derinlik | Bir düğümün köke uzaklığı |
+| Yükseklik | Kökten en uzak yaprağa olan uzaklık |
+**İkili ağaçta** her düğümün en fazla **2** çocuğu vardır. **İkili arama ağacında** sol çocuk ebeveynden küçük, sağ çocuk büyüktür.
+
+@h Ağacı dolaşma
+- **Önce kök (preorder)**: kök → sol → sağ
+- **Ortada kök (inorder)**: sol → kök → sağ. İkili arama ağacında elemanları **sıralı** verir.
+- **Sonra kök (postorder)**: sol → sağ → kök
+
+@sema
+          50          ← kök
+        /    \
+      30      70
+     /  \       \
+   20    40      80   ← yapraklar: 20, 40, 80
+
+ inorder  : 20 30 40 50 70 80
+ preorder : 50 30 20 40 70 80
+ postorder: 20 40 30 80 70 50
+@son
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- Yığın **LIFO**, kuyruk **FIFO**. Harfleri karıştırma: Yığında son giren (Last) ilk çıkar.
+- Yaprak, **çocuğu olmayan** düğümdür; kök değildir.
+- İkili ağaçta "en fazla" 2 çocuk vardır, "tam" 2 değil.
+@sari İpucu
+Bir dizi push/pop işlemi verilirse kâğıda kutu çiz ve üst üste koy. Kuyruk sorularında soldan sağa sıra çiz.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Bağlı liste düğümü: veri + işaretçi.
+2. Tek yönlü, çift yönlü, dairesel liste.
+3. Yığın LIFO: push, pop.
+4. Kuyruk FIFO: enqueue, dequeue.
+5. Kök: ebeveyni yok. Yaprak: çocuğu yok.
+6. İkili ağaçta en fazla 2 çocuk.
+7. İkili arama ağacında inorder dolaşma sıralı sonuç verir.
+
+@alt Sorular
+@soru C
+Boş bir yığına sırasıyla 3, 7, 9 eklenmiş (push), ardından iki kez çıkarma (pop) yapılmıştır. Yığında kalan eleman hangisidir?
+A) 9
+B) 7
+C) 3
+D) 7 ve 9
+E) Yığın boştur
+A: 9 ilk pop ile çıkar.
+B: 7 ikinci pop ile çıkar.
+D: İki eleman çıkarıldığı için iki eleman kalamaz.
+E: 3 eleman eklenip 2 çıkarıldı, biri kalır.
+*: LIFO: önce 9, sonra 7 çıkar. Geriye 3 kalır.
+@soru A
+"İlk giren ilk çıkar" (FIFO) mantığıyla çalışan veri yapısı hangisidir?
+A) Kuyruk
+B) Yığın
+C) İkili ağaç
+D) Graf
+E) Dizi
+B: Yığın LIFO'dur.
+C: Ağaçlar hiyerarşiktir, giriş-çıkış sırası yoktur.
+D: Graf ilişki ağıdır.
+E: Dizide her elemana doğrudan erişilir.
+@soru E
+Ağaç yapısında hiç çocuğu olmayan düğüme ne ad verilir?
+A) Kök
+B) Ebeveyn
+C) Dal
+D) İşaretçi
+E) Yaprak
+A: Kök, ebeveyni olmayan en üstteki düğümdür.
+B: Ebeveynin en az bir çocuğu vardır.
+C: Dal, düğümleri bağlayan çizgidir.
+D: İşaretçi bağlı listedeki adres alanıdır.
+@soru B
+Son düğümü yeniden ilk düğümü gösteren bağlı liste türü hangisidir?
+A) Tek yönlü
+B) Dairesel
+C) Çift yönlü
+D) Statik
+E) Sıralı
+A: Tek yönlüde son düğüm hiçbir yeri göstermez (boş).
+C: Çift yönlüde iki yöne bağlantı vardır, ama kapanmaz.
+D: Bağlı listeler dinamiktir.
+E: Sıralı, bir liste türü değildir.
+@soru D
+Bir ikili arama ağacında hangi dolaşma yöntemi elemanları küçükten büyüğe sıralı verir?
+A) Önce kök (preorder)
+B) Sonra kök (postorder)
+C) Seviye seviye
+D) Ortada kök (inorder)
+E) Rastgele
+A: Önce kök, kökü en başta verir.
+B: Sonra kök, kökü en sonda verir.
+C: Seviye sırası değerlere göre değildir.
+E: Rastgele bir yöntem değildir.
+@alt Çözümler
+@cozumler
+
+@unite u8 | Ünite 8: Makine Öğrenmesi, Genetik ve Kriptografik Algoritmalar
+@mavi Bu ünite ne anlatıyor?
+Bilgisayarın verilerden öğrenmesini sağlayan makine öğrenmesi algoritmalarını anlatır. Doğadaki evrimi taklit eden genetik algoritmaları gösterir. Bilgiyi korumak için kullanılan şifreleme (kriptografik) algoritmalarını tanıtır.
+
+@alt Konu anlatımı
+@h Makine öğrenmesi
+Usta bir teknisyen, yüzlerce arızadan sonra sesi duyunca "bu fan" der. **Makine öğrenmesi**, bilgisayarın da örneklerden böyle öğrenmesidir.
+- **Denetimli öğrenme**: Doğru cevapları bilinen örneklerle öğrenir. Örnek: geçmişteki 1000 arıza kaydı ve sonucu.
+- **Denetimsiz öğrenme**: Cevap yoktur; benzer olanları kendisi gruplar (**kümeleme**). Örnek: müşterileri davranışlarına göre gruplamak.
+- **Pekiştirmeli öğrenme**: Deneme-yanılma ile ödül ve ceza alarak öğrenir.
+**Sınıflandırma**, bir örneğin hangi gruba girdiğini tahmin eder ("arızalanır / arızalanmaz"). **Regresyon** sayısal değer tahmin eder ("tamir 1500 TL tutar").
+
+@h Değerlendirme metrikleri
+Model "bu kombi arızalanacak" diye tahmin ediyor:
+| Kavram | Anlamı |
+| Doğru pozitif (DP) | "Arızalanır" dedi, arızalandı |
+| Yanlış pozitif (YP) | "Arızalanır" dedi, arızalanmadı |
+| Yanlış negatif (YN) | "Arızalanmaz" dedi, arızalandı |
+| Doğru negatif (DN) | "Arızalanmaz" dedi, arızalanmadı |
+Bu dört sayıyı gösteren tabloya **karışıklık matrisi** denir.
+- **Doğruluk (accuracy)** = (DP + DN) / hepsi: Toplamda ne kadar doğru tahmin etti?
+- **Kesinlik (precision)** = DP / (DP + YP): "Arızalanır" dediklerinin ne kadarı gerçekten arızalandı?
+- **Duyarlılık (recall)** = DP / (DP + YN): Gerçekten arızalananların ne kadarını yakaladı?
+- **F1 skoru**: Kesinlik ile duyarlılığın dengeli ortalamasıdır.
+
+@kod py
+DP, YP, YN, DN = 30, 10, 5, 55      # 100 kombi için sonuçlar
+dogruluk   = (DP + DN) / (DP + YP + YN + DN)
+kesinlik   = DP / (DP + YP)
+duyarlilik = DP / (DP + YN)
+print("doğruluk:", dogruluk)
+print("kesinlik:", kesinlik)
+print("duyarlılık:", round(duyarlilik, 2))
+@son
+@cikti
+doğruluk: 0.85
+kesinlik: 0.75
+duyarlılık: 0.86
+@son
+
+@h Genetik algoritmalar
+Doğada güçlü olan hayatta kalır ve özelliklerini yavrusuna aktarır. Genetik algoritma da en iyi çözümü böyle arar:
+1. **Başlangıç popülasyonu**: Rastgele birçok çözüm üret. (Örnek: teknisyenlerin günlük rota planları.)
+2. **Uygunluk (fitness)**: Her çözüme puan ver. (Rota ne kadar kısa?)
+3. **Seçim**: İyi puanlıları seç.
+4. **Çaprazlama**: İki iyi çözümü birleştirip yeni çözüm üret.
+5. **Mutasyon**: Küçük rastgele değişiklik yap; farklılık sağlar.
+6. Yeterince iyi çözüm bulunana kadar tekrar et.
+Kullanım alanları: rota planlama, ders programı hazırlama, tasarım optimizasyonu.
+
+@h Kriptografik algoritmalar
+**Şifreleme**, okunabilir metni (**açık metin**) anlaşılmaz hâle (**şifreli metin**) getirmektir.
+| Tür | Nasıl? | Örnek |
+| **Simetrik** | Şifreleme ve çözmede **aynı tek anahtar** | AES, DES |
+| **Asimetrik (açık anahtarlı)** | **Açık anahtarla** şifrelenir, **gizli anahtarla** çözülür | RSA |
+| **Özet (hash)** | Veriden sabit uzunlukta "parmak izi" üretir, **geri çevrilemez** | SHA-256, MD5 |
+Simetrik hızlıdır ama anahtarı karşı tarafa güvenle ulaştırmak zordur. Asimetrik bu sorunu çözer ama daha yavaştır. Şifreler sistemlerde genellikle hash olarak saklanır.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- Kümeleme **denetimsiz**, sınıflandırma **denetimli** öğrenmedir.
+- Hash bir şifreleme gibi görünür, ama **geri çözülemez**.
+- RSA asimetriktir; AES ve DES simetriktir.
+- Kesinlik ile duyarlılığı karıştırma: Kesinlikte paydada YP, duyarlılıkta YN vardır.
+@sari İpucu
+Genetik algoritma terimleri biyolojiden gelir: popülasyon, kromozom, uygunluk, seçim, çaprazlama, mutasyon. Bu kelimeleri görürsen konu genetik algoritmadır.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Denetimli: etiketli veri. Denetimsiz: etiketsiz veri, kümeleme. Pekiştirmeli: ödül/ceza.
+2. Sınıflandırma kategori tahmin eder, regresyon sayı tahmin eder.
+3. Doğruluk = (DP + DN) / toplam.
+4. Genetik adımlar: popülasyon → uygunluk → seçim → çaprazlama → mutasyon.
+5. Simetrik: tek anahtar (AES, DES).
+6. Asimetrik: açık + gizli anahtar (RSA).
+7. Hash: geri çevrilemez (SHA-256).
+
+@alt Sorular
+@soru D
+Şifreleme ve şifre çözme işlemlerinde aynı anahtarın kullanıldığı kriptografi türü hangisidir?
+A) Asimetrik
+B) Özet (hash)
+C) Açık anahtarlı
+D) Simetrik
+E) Genetik
+A: Asimetrikte iki farklı anahtar vardır.
+B: Hash geri çözülmez, anahtar kullanmaz.
+C: Açık anahtarlı, asimetriğin diğer adıdır.
+E: Genetik bir şifreleme türü değildir.
+@soru B
+Genetik algoritmalarda iki iyi çözümün parçalarını birleştirerek yeni çözüm üretme adımına ne ad verilir?
+A) Mutasyon
+B) Çaprazlama
+C) Seçim
+D) Uygunluk
+E) Kümeleme
+A: Mutasyon küçük rastgele değişikliktir.
+C: Seçim iyi çözümleri ayırmaktır.
+D: Uygunluk çözüme puan vermektir.
+E: Kümeleme bir makine öğrenmesi yöntemidir.
+@soru E
+Etiketi (doğru cevabı) olmayan verileri benzerliklerine göre gruplara ayıran yöntem hangisidir?
+A) Sınıflandırma
+B) Regresyon
+C) Pekiştirmeli öğrenme
+D) Çaprazlama
+E) Kümeleme
+A: Sınıflandırma etiketli veriyle (denetimli) çalışır.
+B: Regresyon sayısal değer tahmin eder.
+C: Pekiştirmeli öğrenme ödül/ceza ile öğrenir.
+D: Çaprazlama genetik algoritma adımıdır.
+@soru A
+Bir modelde DP = 40, YP = 10, YN = 20, DN = 30 bulunmuştur. Modelin doğruluk değeri nedir?
+A) 0,70
+B) 0,80
+C) 0,40
+D) 0,67
+E) 0,60
+B: 0,80, kesinliktir: 40 / (40 + 10).
+C: 0,40, yalnızca DP / toplamdır.
+D: 0,67, duyarlılıktır: 40 / (40 + 20).
+E: 0,60 hiçbir formüle uymaz.
+*: (40 + 30) / (40 + 10 + 20 + 30) = 70 / 100 = 0,70.
+@soru C
+Aşağıdakilerden hangisi asimetrik (açık anahtarlı) bir şifreleme algoritmasıdır?
+A) AES
+B) DES
+C) RSA
+D) SHA-256
+E) MD5
+A: AES simetriktir.
+B: DES simetriktir.
+D: SHA-256 bir özet (hash) algoritmasıdır.
+E: MD5 bir özet (hash) algoritmasıdır.
+@alt Çözümler
+@cozumler
+
+@bolum deneme1 | Deneme Sınavı 1 (20 soru · 30 dakika)
+@sifirla
+@sari Nasıl çöz?
+Saat tut: 30 dakika. Cevapları bir kâğıda yaz, sonra anahtara bak. Net = doğru − yanlış ÷ 4.
+@soru C
+Algoritmanın her adımının yapılabilir ve basit olmasını ifade eden ölçüt hangisidir?
+A) Sonluluk
+B) Belirlilik
+C) Etkinlik
+D) Çıkış
+E) Giriş
+*: Yapılabilirlik = etkinlik. Belirlilik "net olmak", sonluluk "bitmek" demektir.
+@soru A
+Problemi alt problemlere bölüp çözümleri birleştiren algoritma türü hangisidir?
+A) Böl ve fethet
+B) Açgözlü
+C) Kaba kuvvet
+D) Geri izleme
+E) Rastgele
+*: Böl, çöz, birleştir = böl ve fethet.
+@soru E
+Aşağıdakilerden hangisi basit (ilkel) bir veri türüdür?
+A) Dizi
+B) Kayıt
+C) Ağaç
+D) Kuyruk
+E) Mantıksal
+*: Mantıksal (boolean) tek değer tutar. Diğerleri karmaşık yapılardır.
+@soru B
+Aşağıdakilerden hangisi doğrusal bir veri yapısıdır?
+A) Graf
+B) Yığın
+C) İkili ağaç
+D) İkili arama ağacı
+E) Ağaç
+*: Yığın tek sıra hâlindedir. Graf ve ağaç türleri doğrusal değildir.
+@soru D
+Akış şemasında başla ve bitir adımları hangi şekille gösterilir?
+A) Dikdörtgen
+B) Paralelkenar
+C) Eşkenar dörtgen
+D) Elips
+E) Ok
+*: Elips = başla/bitir.
+@soru C
+Programlama dilinden bağımsız, koda benzeyen algoritma ifade biçimi hangisidir?
+A) Akış şeması
+B) Makine dili
+C) Sözde kod
+D) Derleyici
+E) Günlük dil
+*: Sözde kod koda benzer ama bir dile bağlı değildir. Akış şeması şekillerle çizilir.
+@soru A
+Aşağıdaki kodun çıktısı nedir?
+```
+x = 0
+while x < 10:
+    x = x + 3
+print(x)
+```
+A) 12
+B) 9
+C) 10
+D) 3
+E) 0
+*: x: 0 → 3 → 6 → 9 → 12. 12 < 10 yanlış, döngü biter. Çıktı 12.
+@soru B
+switch yapısında hiçbir duruma uymayan değer için çalışan bölüm hangisidir?
+A) break
+B) default
+C) continue
+D) else if
+E) case
+*: default "hiçbiri" durumudur. break çıkışı sağlar.
+@soru E
+Döngüyü tamamen sonlandıran komut hangisidir?
+A) continue
+B) default
+C) case
+D) else
+E) break
+*: break çıkar, continue yalnızca turu atlar.
+@soru D
+f(n) = 5n + 100 olan algoritmanın Büyük O gösterimi nedir?
+A) O(1)
+B) O(5n)
+C) O(n²)
+D) O(n)
+E) O(100)
+*: Sabitler atılır: O(n).
+@soru A
+Aşağıdaki karmaşıklıklardan hangisi en yavaş büyür (en verimlidir)?
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+E) O(2ⁿ)
+*: Sabit zaman, veri ne kadar büyürse büyüsün aynı kalır.
+@soru C
+Bir algoritmanın alt sınırını (en iyi durumunu) göstermek için hangi gösterim kullanılır?
+A) Büyük O
+B) Teta
+C) Omega
+D) Sigma
+E) Delta
+*: Omega alt sınırdır. Büyük O üst sınır, Teta sıkı sınırdır.
+@soru B
+İkili aramanın adım sayısı yaklaşık log₂ n kadardır. 1024 elemanlı sıralı bir dizide bu değer kaçtır?
+A) 1024
+B) 10
+C) 512
+D) 100
+E) 32
+*: 1024 = 2¹⁰, yani log₂ 1024 = 10. Her adımda dizi yarıya iner.
+@soru E
+En küçük elemanı bulup başa yerleştiren ve bunu kalan elemanlar için tekrarlayan sıralama hangisidir?
+A) Kabarcık
+B) Hızlı
+C) Birleştirmeli
+D) Eklemeli
+E) Seçmeli
+*: "En küçüğü seç" = seçmeli sıralama.
+@soru D
+Birleştirmeli sıralamanın (merge sort) zaman karmaşıklığı nedir?
+A) O(n)
+B) O(n²)
+C) O(log n)
+D) O(n log n)
+E) O(1)
+*: Böler (log n seviye), her seviyede n eleman birleştirir: O(n log n).
+@soru A
+Boş bir kuyruğa sırasıyla A, B, C eklendikten sonra bir eleman çıkarılırsa hangisi çıkar?
+A) A
+B) B
+C) C
+D) A ve B
+E) Hiçbiri
+*: FIFO: ilk giren A ilk çıkar.
+@soru C
+Bağlı listede her düğüm hangi iki bilgiyi tutar?
+A) İndeks ve boyut
+B) Kök ve yaprak
+C) Veri ve sonraki düğümün adresi
+D) Anahtar ve şifre
+E) Satır ve sütun
+*: Düğüm = veri + işaretçi.
+@soru B
+İkili ağaçta bir düğümün en fazla kaç çocuğu olabilir?
+A) 1
+B) 2
+C) 3
+D) 4
+E) Sınırsız
+*: İkili = en fazla iki.
+@soru E
+Aşağıdakilerden hangisi geri çevrilemeyen bir özet (hash) algoritmasıdır?
+A) RSA
+B) AES
+C) DES
+D) Çaprazlama
+E) SHA-256
+*: SHA-256 hash'tir. RSA asimetrik, AES ve DES simetriktir.
+@soru D
+Genetik algoritmada çözümlere küçük rastgele değişiklikler yaparak çeşitlilik sağlayan adım hangisidir?
+A) Seçim
+B) Çaprazlama
+C) Uygunluk
+D) Mutasyon
+E) Sınıflandırma
+*: Mutasyon küçük rastgele değişikliktir.
+@h Cevap anahtarı
+@anahtar
+@h Kısa açıklamalar
+@cozumler kisa
+
+@bolum deneme2 | Deneme Sınavı 2 (20 soru · 30 dakika)
+@sifirla
+@soru D
+"Gerektiği kadar bekle" ifadesi içeren bir algoritma adımı hangi ölçüte aykırıdır?
+A) Çıkış
+B) Giriş
+C) Sonluluk
+D) Belirlilik
+E) Verim
+*: "Gerektiği kadar" belirsizdir; bekleme süresi net değil.
+@soru B
+Tekrar eden alt problemlerin sonuçlarını saklayarak yeniden hesaplamayı önleyen yaklaşım hangisidir?
+A) Kaba kuvvet
+B) Dinamik programlama
+C) Açgözlü
+D) Geri izleme
+E) Sıralı arama
+*: "Sakla, tekrar hesaplama" = dinamik programlama.
+@soru A
+Unutulan 4 haneli bir şifreyi 0000'dan 9999'a kadar tek tek deneyerek bulmak hangi algoritma türüne örnektir?
+A) Kaba kuvvet
+B) Böl ve fethet
+C) Dinamik programlama
+D) Açgözlü
+E) Özyinelemeli
+*: Bütün olasılıkları denemek kaba kuvvettir.
+@soru E
+Farklı türden verileri (ad, yaş, borç) tek bir yapıda bir arada tutan veri yapısı hangisidir?
+A) Dizi
+B) Yığın
+C) Kuyruk
+D) Mantıksal
+E) Kayıt
+*: Kayıt farklı türleri bir arada tutar; dizi yalnızca aynı türü.
+@soru C
+Boyutu program çalışırken değiştirilemeyen veri yapısı türü hangisidir?
+A) Dinamik
+B) Doğrusal olmayan
+C) Statik
+D) Bağlı
+E) Özyinelemeli
+*: Statik yapıların boyutu sabittir.
+@soru B
+Akış şemasında "Sonucu ekrana yaz" adımı hangi şekille gösterilir?
+A) Eşkenar dörtgen
+B) Paralelkenar
+C) Elips
+D) Dikdörtgen
+E) Küçük daire
+*: Çıkış işlemi paralelkenarla gösterilir.
+@soru D
+Program geliştirme sürecinde kodlamadan hemen sonra gelen aşama hangisidir?
+A) Analiz
+B) Tasarım
+C) Problem tanımı
+D) Test
+E) Algoritma yazma
+*: Tanımla → analiz → tasarım → kodla → test → bakım.
+@soru A
+Aşağıdaki kodun çıktısı nedir?
+```
+s = 0
+for i in range(5):
+    if i == 3:
+        break
+    s = s + i
+print(s)
+```
+A) 3
+B) 10
+C) 6
+D) 0
+E) 4
+*: i = 0, 1, 2 toplanır (0 + 1 + 2 = 3). i = 3 olunca break, döngü biter.
+@soru C
+Koşulu baştan yanlış olsa bile gövdesi bir kez çalışan döngü hangisidir?
+A) for
+B) while
+C) do-while
+D) if
+E) switch
+*: do-while koşulu sonda kontrol eder.
+@soru E
+İki ayrı (iç içe olmayan) döngü art arda çalışıyor ve her biri n kez dönüyor. Toplam zaman karmaşıklığı nedir?
+A) O(n²)
+B) O(1)
+C) O(log n)
+D) O(2ⁿ)
+E) O(n)
+*: n + n = 2n, sabit atılır: O(n). İç içe olsaydı O(n²) olurdu.
+@soru B
+Algoritma analizinde süre neden saniye yerine adım sayısıyla ölçülür?
+A) Saniye ölçülemediği için
+B) Süre bilgisayarın hızına göre değiştiği için
+C) Adım sayısı her zaman sabit olduğu için
+D) Bellek kullanımını gösterdiği için
+E) Programlama dili belirlendiği için
+*: Aynı algoritma hızlı bilgisayarda kısa sürer. Adım sayısı ise donanımdan bağımsızdır.
+@soru D
+Aşağıdakilerden hangisi O(n²) karmaşıklığa en tipik örnektir?
+A) Dizinin ilk elemanına erişmek
+B) İkili arama
+C) Listeyi bir kez gezmek
+D) İç içe iki döngüyle tüm eleman çiftlerini karşılaştırmak
+E) Birleştirmeli sıralama
+*: n × n karşılaştırma. A O(1), B O(log n), C O(n), E O(n log n).
+@soru A
+Sırasız bir listede bir elemanı aramak için kullanılabilecek yöntem hangisidir?
+A) Sıralı arama
+B) İkili arama
+C) Hızlı sıralama
+D) Birleştirme
+E) Mutasyon
+*: İkili arama sıralı liste ister; sıralı arama her listede çalışır.
+@soru C
+Hızlı sıralama (quick sort) diziyi bölmek için hangi elemanı kullanır?
+A) Yaprak
+B) Kök
+C) Pivot
+D) İşaretçi
+E) Anahtar
+*: Pivot seçilir; küçükler sola, büyükler sağa.
+@soru A
+[8, 3, 5] dizisine kabarcık sıralamasının yalnızca ilk turu uygulanırsa dizi nasıl görünür?
+A) [3, 5, 8]
+B) [8, 3, 5]
+C) [5, 3, 8]
+D) [3, 8, 5]
+E) [5, 8, 3]
+*: 8 ile 3 yer değiştirir → [3, 8, 5]; sonra 8 ile 5 yer değiştirir → [3, 5, 8]. D, turun yarısında kalmaktır.
+@soru B
+Yığına sırasıyla 1, 2, 3 push edilip bir kez pop yapılırsa, sonra 4 push edilirse en üstteki eleman nedir?
+A) 3
+B) 4
+C) 2
+D) 1
+E) Yığın boştur
+*: 3 çıkar, sonra 4 eklenir; en üstte 4 vardır.
+@soru D
+Bir ağaçta kökten en uzak yaprağa kadar olan uzaklığa ne ad verilir?
+A) Derece
+B) Derinlik
+C) Düğüm
+D) Yükseklik
+E) Dal
+*: Ağacın yüksekliği. Derinlik ise tek bir düğümün köke uzaklığıdır.
+@soru A
+Sınıflandırma ile ilgili hangisi doğrudur?
+A) Bir örneğin hangi kategoriye girdiğini tahmin eder.
+B) Etiketsiz veriyle çalışır.
+C) Sayısal bir değer tahmin eder.
+D) Bir şifreleme algoritmasıdır.
+E) Yalnızca genetik algoritmalarda kullanılır.
+*: Sınıflandırma kategori tahmin eder ve denetimlidir. Sayı tahmini regresyondur.
+@soru C
+Bir model "arızalanır" dediği 50 kombinin 40'ında haklı çıkmıştır. Bu oran hangi metriktir?
+A) Doğruluk
+B) Duyarlılık
+C) Kesinlik
+D) Mutasyon
+E) Uygunluk
+*: "Pozitif dediklerinin ne kadarı doğru" = kesinlik = 40 / 50 = 0,80.
+@soru E
+Asimetrik şifrelemede alıcıya gönderilecek mesaj hangi anahtarla şifrelenir?
+A) Göndericinin gizli anahtarı
+B) Simetrik anahtar
+C) Hash değeri
+D) Göndericinin açık anahtarı
+E) Alıcının açık anahtarı
+*: Alıcının açık anahtarıyla şifrelenir; yalnızca alıcının gizli anahtarıyla çözülebilir.
+@h Cevap anahtarı
+@anahtar
+@h Kısa açıklamalar
+@cozumler kisa
+
+@bolum ozet | Sınavdan önceki gece: 2 sayfalık özet
+| Ünite | Mutlaka bil |
+| 1 | 5 ölçüt: giriş, çıkış, belirlilik, sonluluk, etkinlik. Verim = zaman + bellek. Türler: kaba kuvvet, özyinelemeli, böl-fethet, dinamik programlama, açgözlü, geri izleme. |
+| 2 | Basit türler: tam sayı, ondalıklı, karakter, mantıksal. Dizi aynı tür, kayıt farklı türler. Doğrusal: dizi, liste, yığın, kuyruk. Doğrusal olmayan: ağaç, graf. Statik / dinamik. |
+| 3 | Süreç: tanım → analiz → tasarım → kod → test → bakım. Günlük dil, sözde kod, akış şeması. Elips: başla/bitir. Paralelkenar: giriş/çıkış. Dikdörtgen: işlem. Eşkenar dörtgen: karar. |
+| 4 | if, if-else, switch (break, default). for: sayısı belli. while: başta kontrol. do-while: en az bir kez. break çıkar, continue atlar. |
+| 5 | Adım sayısıyla analiz. En iyi / en kötü / ortalama. O üst, Ω alt, Θ sıkı sınır. O(1) < log n < n < n log n < n² < 2ⁿ < n!. Sabitler atılır. |
+| 6 | Kabarcık, seçmeli, eklemeli O(n²). Birleştirmeli O(n log n). Hızlı: pivot, en kötü O(n²). Sıralı arama O(n). İkili arama O(log n), sıralı liste ister. |
+| 7 | Düğüm = veri + işaretçi. Tek / çift yönlü / dairesel. Yığın LIFO (push, pop). Kuyruk FIFO. Kök, yaprak, derinlik, yükseklik. İkili ağaç ≤ 2 çocuk. Inorder → sıralı. |
+| 8 | Denetimli, denetimsiz (kümeleme), pekiştirmeli. Doğruluk, kesinlik, duyarlılık. Genetik: popülasyon → uygunluk → seçim → çaprazlama → mutasyon. Simetrik (AES, DES), asimetrik (RSA), hash (SHA-256). |
+@kirmizi Son 5 tuzak
+1. İkili arama sırasız listede çalışmaz.
+2. do-while en az bir kez çalışır.
+3. Açgözlü her zaman en iyiyi bulmaz.
+4. Hash geri çözülmez.
+5. 4 yanlış 1 doğruyu götürür. Emin değilsen ve iki şıkka inemediysen boş bırak.

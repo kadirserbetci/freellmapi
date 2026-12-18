@@ -114,7 +114,9 @@ def donustur(src):
             ham, i = ham_al(i)
             if komut == 'kod':
                 ham_e = html.escape(ham)
-                ham_e = re.sub(r'((?://|#|\').*)$', r'<span class="yorum">\1</span>', ham_e, flags=re.M) if arg != 'yorumsuz' else ham_e
+                yorum = {'py': r'#', 'cs': r'//', 'dart': r'//', 'js': r'//', 'vba': r"'"}.get(arg.strip())
+                if yorum:
+                    ham_e = re.sub(r'(\s|^)(' + yorum + r'.*)$', r'\1<span class="yorum">\2</span>', ham_e, flags=re.M)
                 out.append(f'<pre><code>{ham_e}</code></pre>')
             else:
                 out.append(f'<div class="{komut}">{html.escape(ham)}</div>')

@@ -3,7 +3,7 @@
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body {
   font-family: "Inter", "DejaVu Sans", sans-serif;
-  font-size: 13.5pt; line-height: 1.55; color: #1d1f24; margin: 0;
+  font-size: 12.5pt; line-height: 1.5; color: #1d1f24; margin: 0;
   font-feature-settings: "ss01" 0;
 }
 h1, h2, h3 { font-family: "Inter Display", "Inter", sans-serif; line-height: 1.2; color: #14213d; }
@@ -55,3 +55,6 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .ezber ol li { margin-bottom: 2mm; }
 .sema { font-family: "DejaVu Sans Mono", monospace; font-size: 11pt; line-height: 1.4; background: #fff; border: 1.5px solid #c3cad8; border-radius: 2mm; padding: 3mm 4mm; white-space: pre; break-inside: avoid; }
 .kucuk { font-size: 11pt; color: #5a6478; }
+.h4 { margin: 4mm 0 2mm; font-size: 13.5pt; color: #14213d; break-after: avoid; }
+table.anahtar th, table.anahtar td { text-align: center; padding: 1.5mm 1mm; }
+.ust-bant { font-size: 10.5pt; color: #5a6478; }

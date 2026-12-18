@@ -10,8 +10,11 @@ const [, , girdi, cikti, etiket = ''] = process.argv;
 const css = fs.readFileSync(path.join(__dirname, 'stil.css'), 'utf8');
 const govde = fs.readFileSync(girdi, 'utf8');
 
+const SEVIYE = process.env.TOC_SEVIYE || '1';
 const basliklar = [...govde.matchAll(/<h([23])[^>]*data-toc="(\d)"[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g)]
-  .map(m => ({ seviye: m[2], id: m[3], metin: m[4].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() }));
+  .map(m => ({ seviye: m[2], id: m[3], metin: m[4].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() }))
+  .filter(b => b.seviye <= SEVIYE);
+const SON_ISARET = 'Başlığa dokunarak ilgili sayfaya gidebilirsin.';
 
 function tocHtml(sayfalar) {
   return basliklar.map((b, i) =>
@@ -21,7 +24,7 @@ function tocHtml(sayfalar) {
 
 function sayfaHtml(sayfalar) {
   const g = govde.replace(/<nav class="icindekiler"[^>]*>[\s\S]*?<\/nav>/,
-    `<nav class="icindekiler">${tocHtml(sayfalar)}</nav>`);
+    `<nav class="icindekiler">${tocHtml(sayfalar)}</nav><p class="kucuk">${SON_ISARET}</p>`);
   return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>${css}</style></head><body>${g}</body></html>`;
 }
 
@@ -46,10 +49,9 @@ function normal(s) { return s.replace(/\s+/g, ' ').toLocaleLowerCase('tr'); }
   const n = parseInt(execFileSync('pdfinfo', [cikti]).toString().match(/Pages:\s+(\d+)/)[1], 10);
   const metinler = [];
   for (let i = 1; i <= n; i++) metinler.push(normal(execFileSync('pdftotext', ['-f', String(i), '-l', String(i), cikti, '-']).toString()));
-  // İçindekiler sayfalarını atla: içindekiler son başlığın da göründüğü ilk sayfalardır
-  let bas = 0;
-  const tocSon = metinler.findIndex(t => t.includes('içindekiler'));
-  if (tocSon >= 0) { bas = tocSon; while (bas + 1 < n && basliklar.length && metinler[bas].includes(normal(basliklar[basliklar.length - 1].metin))) bas++; }
+  // İçindekiler sayfalarını atla: son işaretin bulunduğu sayfadan sonra ara
+  const isaret = metinler.findIndex(t => t.includes(normal(SON_ISARET)));
+  const bas = isaret >= 0 ? isaret + 1 : 0;
   const sayfalar = [];
   let imlec = bas;
   for (const b of basliklar) {

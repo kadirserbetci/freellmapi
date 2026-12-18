@@ -7,7 +7,7 @@ Son güncelleme: 18 Aralık 2026 · Sınav: 16-17 Ocak 2027
   - Sınav kuralları resmî kaynaktan doğrulandı.
   - Ünite başlıkları resmî ders kataloğundan alındı. Kitapla teyit edilmeleri gerekiyor.
 - [~] 2. adım: Çıkmış soru analizi **yapılamadı**. Çıkmış sorular yalnızca eKampüs'te (giriş gerekli). Herkese açık kaynakta bu 8 dersin sorusu bulunamadı.
-- [x] Örnek PDF: `pdf/ORNEK_Algoritmalar_Unite1.pdf` (18 sayfa) → **ONAY BEKLENİYOR**
+- [x] Örnek PDF onaylandı. İstenen değişiklik: Her ders tek PDF olsun, orta uzunlukta konu anlatımı, sorular ve bütün çıkmış sorular.
 
 ## Bekleyenler (kullanıcıdan)
 - [ ] Örnek PDF için onay ya da düzeltme isteği
@@ -16,7 +16,7 @@ Son güncelleme: 18 Aralık 2026 · Sınav: 16-17 Ocak 2027
 ## Ders ilerlemesi
 | # | Ders | Kod | PDF | Durum |
 |---|---|---|---|---|
-| 1 | Algoritmalar | BİL113U | – | Yalnızca 1. ünite örneği var |
+| 1 | Algoritmalar | BİL113U | `pdf/Algoritmalar_BIL113U.pdf` (66 s.) | **Bitti** (çıkmış sorular hariç) |
 | 2 | Web Tabanlı Kodlama | WTK207U | – | Başlamadı |
 | 3 | Bilişim Teknolojileri | YBS101U | – | Başlamadı |
 | 4 | İşlem Tablosu Programlama | YBS301U | – | Başlamadı |
@@ -27,6 +27,10 @@ Son güncelleme: 18 Aralık 2026 · Sınav: 16-17 Ocak 2027
 | – | Günlük çalışma planı | – | – | En sonda yapılacak |
 
 ## Teknik notlar (devam etmek için)
+- **Yeni akış:** İçerik sade metin olarak `kaynak-kod/<ders>/icerik.txt` dosyasına yazılır → `python3 -I md2html.py <ders>/icerik.txt <ders>/icerik.html` → `node build.js <ders>/icerik.html ../pdf/<Ad>.pdf "<alt bilgi>"`.
+  - Komutlar: @kapak, @bolum, @unite, @alt, @h, @mavi/@sari/@kirmizi/@yesil/@gri, @kod py|cs|vba|dart|js|yorumsuz … @son, @cikti … @son, @sema … @son, @soru <harf> [cikmis resmi | yıl · tür · kaynak], @cozumler [kisa], @anahtar, @sifirla.
+  - Çıkmış soru eklemek için: `@soru C cikmis resmi | 2025-2026 Güz Dönem Sonu · eKampüs`
+- Ünite başına hedef: konu anlatımı ~2-3 sayfa, 5 benzer soru ve çözümleri; sonda 2 deneme (20'şer soru) ve gece özeti.
 - İçerik HTML olarak `kaynak-kod/<ders>/` altında yazılır. Ortak stil: `kaynak-kod/stil.css`.
 - PDF oluşturma: `cd kaynak-kod && node build.js <icerik.html> ../pdf/<ad>.pdf "<alt bilgi>"`
   - İçindekiler `<h2 data-toc="1" id=…>` ve `<h3 data-toc="2" id=…>` başlıklarından otomatik üretilir. Sayfa numaraları iki geçişte doldurulur.
