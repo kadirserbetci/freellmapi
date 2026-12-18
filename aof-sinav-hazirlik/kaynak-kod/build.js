@@ -7,7 +7,9 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const [, , girdi, cikti, etiket = ''] = process.argv;
-const css = fs.readFileSync(path.join(__dirname, 'stil.css'), 'utf8');
+const KOMPAKT = process.env.KOMPAKT === '1';
+const css = fs.readFileSync(path.join(__dirname, 'stil.css'), 'utf8')
+  + (KOMPAKT ? fs.readFileSync(path.join(__dirname, 'stil-kompakt.css'), 'utf8') : '');
 const govde = fs.readFileSync(girdi, 'utf8');
 
 const SEVIYE = process.env.TOC_SEVIYE || '1';
@@ -23,12 +25,16 @@ function tocHtml(sayfalar) {
 }
 
 function sayfaHtml(sayfalar) {
-  const g = govde.replace(/<nav class="icindekiler"[^>]*>[\s\S]*?<\/nav>/,
+  let g = govde.replace(/<nav class="icindekiler"[^>]*>[\s\S]*?<\/nav>/,
     `<nav class="icindekiler">${tocHtml(sayfalar)}</nav><p class="kucuk">${SON_ISARET}</p>`);
+  if (KOMPAKT) {
+    const k = g.indexOf('</section>', g.indexOf('class="icindekiler"')) + '</section>'.length;
+    g = g.slice(0, k) + '<div class="govde-sutun">' + g.slice(k) + '</div>';
+  }
   return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>${css}</style></head><body>${g}</body></html>`;
 }
 
-const altBilgi = `<div style="width:100%;font-family:Inter,DejaVu Sans,sans-serif;font-size:9pt;color:#5a6478;padding:0 15mm;display:flex;justify-content:space-between;">
+const altBilgi = `<div style="width:100%;font-family:Inter,DejaVu Sans,sans-serif;font-size:7.5pt;color:#5a6478;padding:0 ${KOMPAKT ? 8 : 15}mm;display:flex;justify-content:space-between;">
   <span>${etiket}</span><span>Sayfa <span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
 
 async function yaz(page, html, dosya) {
@@ -36,7 +42,7 @@ async function yaz(page, html, dosya) {
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({ path: dosya, format: 'A4', printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<div></div>', footerTemplate: altBilgi, outline: true, tagged: true,
-    margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' } });
+    margin: KOMPAKT ? { top: '9mm', bottom: '11mm', left: '8mm', right: '8mm' } : { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' } });
 }
 
 function normal(s) { return s.replace(/\s+/g, ' ').toLocaleLowerCase('tr'); }
@@ -51,7 +57,8 @@ function normal(s) { return s.replace(/\s+/g, ' ').toLocaleLowerCase('tr'); }
   for (let i = 1; i <= n; i++) metinler.push(normal(execFileSync('pdftotext', ['-f', String(i), '-l', String(i), cikti, '-']).toString()));
   // İçindekiler sayfalarını atla: son işaretin bulunduğu sayfadan sonra ara
   const isaret = metinler.findIndex(t => t.includes(normal(SON_ISARET)));
-  const bas = isaret >= 0 ? isaret + 1 : 0;
+  let bas = 0;
+  if (isaret >= 0) { const m = normal(SON_ISARET); metinler[isaret] = metinler[isaret].slice(metinler[isaret].indexOf(m) + m.length); bas = isaret; }
   const sayfalar = [];
   let imlec = bas;
   for (const b of basliklar) {

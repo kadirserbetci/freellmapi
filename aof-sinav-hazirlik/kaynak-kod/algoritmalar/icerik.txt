@@ -664,8 +664,10 @@ def kabarcik(dizi):
     n = len(dizi)
     for tur in range(n - 1):
         for j in range(n - 1 - tur):
-            if dizi[j] > dizi[j + 1]:    # ters sıradaysa
-                dizi[j], dizi[j + 1] = dizi[j + 1], dizi[j]
+            if dizi[j] > dizi[j + 1]:  # ters sıra
+                gecici = dizi[j]           # yer değiştir
+                dizi[j] = dizi[j + 1]
+                dizi[j + 1] = gecici
         print("tur", tur + 1, ":", dizi)
     return dizi
 

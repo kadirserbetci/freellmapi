@@ -1,0 +1,39 @@
+/* Az kâğıt: stil.css'in üstüne yüklenir */
+@page { size: A4; margin: 9mm 8mm 11mm 8mm; }
+body { font-size: 9.3pt; line-height: 1.32; }
+.yeni-sayfa { break-before: auto; }
+.kapak { height: auto; display: block; padding: 0 0 2mm; border-bottom: 2px solid #14213d; margin-bottom: 2mm; }
+.kapak .ust { font-size: 8pt; }
+.kapak h1 { font-size: 17pt; margin: 0.5mm 0; }
+.kapak .alt { font-size: 9pt; }
+.kapak .not { margin-top: 1.5mm; font-size: 8pt; padding-left: 2mm; }
+.kapak .not p { margin: 0; }
+.kapak + .yeni-sayfa h2 { display: none; }
+.icindekiler { columns: 3; column-gap: 5mm; font-size: 8pt; }
+.icindekiler a { padding: .3mm 0; }
+.icindekiler + .kucuk { font-size: 6.5pt; margin: 0; color: #8a93a6; }
+.govde-sutun { columns: 2; column-gap: 5mm; column-rule: 0.5px solid #d5dbe8; }
+h1, h2, h3 { break-after: avoid; }
+h2 { font-size: 11.5pt; margin: 2.5mm 0 1.2mm; padding: 1mm 2mm; border: none; background: #14213d; color: #fff; border-radius: 1mm; column-span: none; }
+h3 { font-size: 10pt; margin: 2mm 0 .8mm; color: #1f5fae; }
+.h4 { font-size: 9.5pt; margin: 1.5mm 0 .5mm; }
+p { margin: 0 0 1.2mm; }
+ul, ol { margin: 0 0 1.2mm; padding-left: 4mm; }
+li { margin-bottom: .3mm; }
+.kutu { padding: 1.3mm 2mm; margin: 1.3mm 0; border-width: 1px; border-radius: 1.2mm; }
+.kutu > .etiket { font-size: 7pt; margin-bottom: .3mm; }
+table { font-size: 8pt; margin: 1mm 0 1.5mm; }
+th, td { padding: .6mm 1.2mm; }
+pre { font-size: 7pt; line-height: 1.28; padding: 1.5mm 2mm; margin: 1mm 0; border-radius: 1mm; }
+.cikti { font-size: 7.4pt; padding: 1mm 2mm; margin: .5mm 0 1.5mm; }
+.cikti::before { font-size: 6.5pt; margin-bottom: 0; }
+.sema { font-size: 7pt; line-height: 1.2; padding: 1mm 2mm; white-space: pre; overflow: hidden; }
+.soru { margin: 1.5mm 0; }
+.soru p { margin-bottom: .5mm; }
+.soru .rozet { font-size: 6.5pt; padding: .2mm 1.2mm; margin-bottom: .4mm; }
+.soru ol.siklar { margin-top: .4mm; }
+.soru ol.siklar li { margin-bottom: 0; padding-left: 4mm; text-indent: -4mm; }
+.cozum ul li { padding-left: 3mm; text-indent: -3mm; margin-bottom: 0; }
+.cozumler .kutu { margin: .8mm 0; }
+.kucuk { font-size: 7.5pt; }
+table.anahtar { font-size: 8pt; }

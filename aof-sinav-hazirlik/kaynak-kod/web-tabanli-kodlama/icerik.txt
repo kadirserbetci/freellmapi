@@ -689,10 +689,11 @@ Faydaları: Arama motorları sayfayı daha iyi anlar, ekran okuyucular kolay gez
 @kod js
 <canvas id="tuval" width="200" height="100"></canvas>
 <script>
-  const t = document.getElementById("tuval");   // tuvali bul
-  const ctx = t.getContext("2d");               // 2 boyutlu çizim kalemi al
-  ctx.fillStyle = "red";                        // dolgu rengi
-  ctx.fillRect(10, 10, 80, 50);                 // x=10, y=10, genişlik 80, yükseklik 50
+  // tuvali bul ve 2 boyutlu kalemi al
+  const t = document.getElementById("tuval");
+  const ctx = t.getContext("2d");
+  ctx.fillStyle = "red";          // dolgu rengi
+  ctx.fillRect(10, 10, 80, 50);   // x, y, gen., yük.
 </script>
 @son
 - `getContext("2d")`: İki boyutlu çizim için "kalemi" verir.
