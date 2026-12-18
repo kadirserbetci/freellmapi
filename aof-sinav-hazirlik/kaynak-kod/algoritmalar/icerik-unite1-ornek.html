@@ -1,0 +1,387 @@
+<section class="kapak">
+  <div class="ust">AÖF Bilgisayar Programcılığı · BİL113U</div>
+  <h1>Algoritmalar</h1>
+  <div class="alt">Dönem Sonu Hazırlık · <b>ÖRNEK: Yalnızca 1. Ünite</b></div>
+  <div class="alt" style="margin-top:4mm">Güz dönem sonu sınavı: 16-17 Ocak 2027 · Kapsam: 1-8. üniteler</div>
+  <div class="not">
+    Bu bir örnek dosyadır. Tasarımı ve anlatım dilini onaylaman için hazırlandı.<br>
+    Ders kitabı ve çıkmış sorular eKampüs'te, giriş gerektiriyor. Henüz elimde değiller.
+    Bu yüzden ünite başlıkları resmî ders kataloğundan alındı. Buradaki sorular <b>çıkmış soru değil</b>, hepsi "BENZER SORU".
+  </div>
+</section>
+
+<section class="yeni-sayfa">
+  <h2 style="border:none;margin-top:0">İçindekiler</h2>
+  <nav class="icindekiler"></nav>
+</section>
+
+<section class="yeni-sayfa">
+  <h2 data-toc="1" id="sinav">Sınav bilgisi</h2>
+  <table>
+    <tr><th style="width:42%">Ne?</th><th>Değer</th></tr>
+    <tr><td>Tarih</td><td><b>16-17 Ocak 2027</b> (oturum saatin Sınava Giriş Belgesi'nde yazar)</td></tr>
+    <tr><td>Soru / süre</td><td><b>20 soru, 30 dakika</b>, 5 şıklı test</td></tr>
+    <tr><td>Yanlış cezası</td><td><b>4 yanlış, 1 doğruyu götürür</b></td></tr>
+    <tr><td>Not hesabı</td><td>Ara sınavın %30'u + dönem sonunun %70'i</td></tr>
+    <tr><td>Geçme sınırı</td><td>Başarı notu en az <b>35</b>. Altı FF olur.</td></tr>
+    <tr><td>Kapsam</td><td>1-8. üniteler (ara sınavda 1-4 idi)</td></tr>
+  </table>
+  <div class="kutu sari"><span class="etiket">İpucu · Kaç puan lazım?</span>
+    <p>Gereken dönem sonu puanı = (35 − 0,30 × ara sınav puanın) ÷ 0,70</p>
+    <p>Ara sınavdan 40 aldıysan: (35 − 12) ÷ 0,70 ≈ 33. Yani 20 sorudan net 7 yeterli. (Her soru 5 puan.)</p>
+  </div>
+  <div class="kutu kirmizi"><span class="etiket">Tuzak · Boş bırakmak</span>
+    <p>4 yanlış 1 doğruyu götürür. İki şıkka kadar indirebildiysen işaretle, bu genelde kârlıdır. Hiç fikrin yoksa boş bırak.</p>
+  </div>
+
+  <h2 data-toc="1" id="oncelik">En çok soru çıkan konular</h2>
+  <div class="kutu kirmizi"><span class="etiket">Dürüst not</span>
+    <p>Bu ders için henüz hiç çıkmış soru elimde yok. Bu yüzden aşağıdaki tablo <b>sayıma dayanmıyor, bir tahmin</b>. 20 soru 8 üniteye bölünür, yani her üniteden ortalama 2-3 soru gelir. Çıkmış sorular gelince tablo gerçek sayılarla değişecek.</p>
+  </div>
+  <table>
+    <tr><th>Ünite</th><th>Tahmini soru</th><th>Neden?</th></tr>
+    <tr><td>1. Algoritma Kavramı ve Türleri</td><td>2-3</td><td>Tanım ve tür soruları kolay yazılır, sık sorulur</td></tr>
+    <tr><td>2-8. üniteler</td><td>2-3'er</td><td>Tam sürüm PDF'te doldurulacak</td></tr>
+  </table>
+
+  <h2 data-toc="1" id="azvakit">Vaktin azsa önce bunları çalış</h2>
+  <ol>
+    <li>Algoritmanın 5 ölçütü: giriş, çıkış, belirlilik, sonluluk, etkinlik</li>
+    <li>Verimi belirleyen iki ölçüt: zaman ve bellek</li>
+    <li>6 algoritma türünün tek cümlelik tanımı (Ünite 1 tablosu)</li>
+    <li>Açgözlü ile dinamik programlama farkı</li>
+  </ol>
+</section>
+
+<section class="yeni-sayfa">
+  <h2 data-toc="1" id="u1">Ünite 1: Algoritma Kavramı ve Algoritma Türleri</h2>
+
+  <h3 data-toc="2" id="u1-ne">1. Bu ünite ne anlatıyor?</h3>
+  <div class="kutu mavi"><span class="etiket">Kısaca</span>
+    <p>Algoritmanın ne olduğunu ve iyi bir algoritmanın hangi kurallara uyması gerektiğini anlatır. Bir algoritmanın "iyi" olup olmadığını nasıl ölçtüğümüzü gösterir. Son olarak problemleri çözmek için kullanılan algoritma türlerini tanıtır.</p>
+  </div>
+
+  <h3 data-toc="2" id="u1-ders">2. Ders anlatımı</h3>
+
+  <p><b>Algoritma nedir?</b></p>
+  <div class="kutu mavi"><span class="etiket">Anlatım</span>
+    <p><span class="terim">Algoritma:</span> Bir işi yapmak için sırayla izlenen, açık ve sonlu adımlar listesidir.</p>
+    <p>Bir kombi arızasına gittiğini düşün. Kafanda hep aynı sıra vardır:</p>
+    <ol>
+      <li>Ekrandaki hata kodunu oku.</li>
+      <li>Su basıncına bak. 1 bar'ın altındaysa su ekle.</li>
+      <li>Gaz vanası açık mı, kontrol et.</li>
+      <li>Hâlâ çalışmıyorsa elektrodu kontrol et.</li>
+      <li>Arızayı ve yaptığın işi müşteri kaydına yaz.</li>
+    </ol>
+    <p>İşte bu bir algoritmadır. Bilgisayar da aynı şeyi yapar. Tek farkı, adımları senin kadar "anlayarak" değil, <b>harfiyen</b> uygulamasıdır.</p>
+  </div>
+
+  <p><b>Algoritma ile program aynı şey mi?</b></p>
+  <p>Hayır. Algoritma <b>fikirdir</b>, yani adımların planıdır. Kâğıda Türkçe de yazılabilir.
+  <span class="terim">Program</span> ise o fikrin bir programlama diliyle (Python, C# gibi) bilgisayarın çalıştırabileceği hâle getirilmiş biçimidir.
+  Aynı algoritma farklı dillerde yazılabilir.</p>
+
+  <p><b>İyi bir algoritmanın 5 ölçütü</b></p>
+  <p><span class="terim">Ölçüt:</span> Bir şeyin doğru olup olmadığını anlamak için baktığımız kural.</p>
+  <table>
+    <tr><th style="width:22%">Ölçüt</th><th>Anlamı</th><th style="width:36%">Kombi örneği</th></tr>
+    <tr><td><b>Giriş</b></td><td>Algoritma dışarıdan veri alabilir (sıfır veya daha fazla).</td><td>Hata kodu, basınç değeri</td></tr>
+    <tr><td><b>Çıkış</b></td><td>En az bir sonuç üretmelidir.</td><td>"Elektrot değişecek" kararı</td></tr>
+    <tr><td><b>Belirlilik</b> (kesinlik)</td><td>Her adım açık olmalı, iki anlama gelmemeli.</td><td>"Biraz su ekle" <b style="color:#a42424">✗</b> · "Basınç 1,5 bar olana kadar su ekle" ✔</td></tr>
+    <tr><td><b>Sonluluk</b></td><td>Sonlu sayıda adımda mutlaka bitmelidir.</td><td>"Çalışana kadar resetle" sonsuza gidebilir. "En fazla 3 kez resetle" bitiyor.</td></tr>
+    <tr><td><b>Etkinlik</b> (yapılabilirlik)</td><td>Her adım gerçekten yapılabilir ve basit olmalı.</td><td>"Arızayı sezgiyle bul" yapılamaz</td></tr>
+  </table>
+  <div class="kutu sari"><span class="etiket">İpucu · Akılda tutma</span>
+    <p><b>"GİÇ-BeSE"</b>: <b>Gi</b>riş, <b>Ç</b>ıkış, <b>Be</b>lirlilik, <b>S</b>onluluk, <b>E</b>tkinlik.</p>
+  </div>
+
+  <p><b>Algoritmanın verimi: "iyi" algoritmayı nasıl ölçeriz?</b></p>
+  <p>İki algoritma da doğru sonucu verebilir. Ama biri daha hızlı, biri daha az yer kaplıyor olabilir. Buna <span class="terim">verim</span> (verimlilik) denir. İki temel ölçüt vardır:</p>
+  <ul>
+    <li><span class="terim">Zaman (çalışma süresi):</span> Algoritma kaç adımda biter? Veri büyüdükçe süre ne kadar artar?</li>
+    <li><span class="terim">Bellek (alan):</span> Çalışırken bilgisayarın hafızasında ne kadar yer kaplar?</li>
+  </ul>
+  <p>Günlük hayattan örnek: Depoda 500 yedek parça var. Aradığın parçayı rafları tek tek gezerek de bulursun, raflar alfabetik dizilmişse ortadan başlayarak çok daha hızlı da bulursun. İki yöntem de doğrudur, ama <b>zaman</b> verimi farklıdır.</p>
+  <div class="kutu kirmizi"><span class="etiket">Tuzak</span>
+    <p>Verim, bilgisayarın markası ya da programın kaç satır olduğu ile ölçülmez. Sınavda "kod satırı sayısı" veya "işlemci hızı" şıkları çeldiricidir. Doğru cevap <b>zaman ve bellek</b>.</p>
+  </div>
+
+  <p><b>Algoritma türleri</b></p>
+  <p>Problemleri çözmek için kullanılan birkaç hazır "strateji" vardır. Her birinin amacı farklıdır.</p>
+  <table>
+    <tr><th style="width:26%">Tür</th><th>Ne yapar?</th><th style="width:34%">Günlük örnek</th></tr>
+    <tr><td><b>Kaba kuvvet</b> (brute force)</td><td>Bütün olasılıkları tek tek dener.</td><td>Unutulan 3 haneli kilit şifresini 000'dan 999'a kadar denemek</td></tr>
+    <tr><td><b>Özyinelemeli</b> (recursive)</td><td>Problemi, kendisinin daha küçük bir kopyasına indirger. Kendini çağırır.</td><td>İç içe kutular: kutuyu aç, içinde yine kutu varsa aynısını yap</td></tr>
+    <tr><td><b>Böl ve fethet</b></td><td>Problemi parçalara böler, her parçayı ayrı çözer, sonuçları birleştirir.</td><td>1000 müşteri kaydını 4 teknisyene bölüp her birinin kendi payını kontrol etmesi</td></tr>
+    <tr><td><b>Dinamik programlama</b></td><td>Tekrar tekrar karşılaşılan alt problemlerin sonucunu bir tabloya yazar, yeniden hesaplamaz.</td><td>Her model kombinin parça fiyatını bir kez hesaplayıp deftere yazmak</td></tr>
+    <tr><td><b>Açgözlü</b> (greedy)</td><td>Her adımda o an en iyi görüneni seçer, geri dönmez.</td><td>Para üstünü hep en büyük banknotla başlayarak vermek</td></tr>
+    <tr><td><b>Geri izleme</b> (backtracking)</td><td>Bir yol dener. Çıkmaza girerse son karara geri döner, başka yol dener.</td><td>Arıza ararken bir parçayı değiştirip düzelmezse eskisini takıp diğerini denemek</td></tr>
+  </table>
+  <div class="kutu kirmizi"><span class="etiket">Uyarı · Kaynak</span>
+    <p>Bu 6 tür, Anadolu Üniversitesi'nin eski "Algoritmalar ve Programlama" kitabının içindekiler sayfasına ve yaygın ders kitaplarına dayanıyor. Güncel BİL113U kitabındaki liste farklı olabilir. Kitap PDF'i gelince kontrol edilecek.</p>
+  </div>
+
+  <h3 data-toc="2" id="u1-kod">3. Şema ve kısa kodlar</h3>
+  <p><b>Akış: Basınç kontrol algoritması</b></p>
+<div class="sema">  ┌──────────┐
+  │ BAŞLA    │
+  └────┬─────┘
+       ▼
+  ┌──────────────────┐
+  │ basıncı oku      │   ← GİRİŞ
+  └────┬─────────────┘
+       ▼
+  ◇ basınç < 1,0 ? ◇──── Evet ──► "Su takviyesi yap"
+       │ Hayır                          │
+       ▼                                ▼
+  "Basınç normal"                       │
+       └───────────────┬────────────────┘
+                       ▼
+              "Kontrol bitti"           ← ÇIKIŞ
+                       ▼
+                    ┌──────┐
+                    │ BİTİR│            ← SONLULUK
+                    └──────┘</div>
+
+  <p>Aynı algoritma Python ile:</p>
+<pre><code>basinc = 0.6              <span class="yorum"># kombinin su basıncı (bar)</span>
+if basinc &lt; 1.0:
+    print("Basınç düşük: su takviyesi yap")
+else:
+    print("Basınç normal")
+print("Kontrol bitti")</code></pre>
+  <ul>
+    <li><b>1. satır:</b> <code>basinc</code> adlı bir kutuya (değişkene) 0.6 değerini koyar. Bu, algoritmanın girişidir.</li>
+    <li><b>2. satır:</b> "Basınç 1'den küçük mü?" diye sorar.</li>
+    <li><b>3. satır:</b> Cevap evetse ekrana uyarı yazar.</li>
+    <li><b>4-5. satır:</b> Cevap hayırsa "Basınç normal" yazar.</li>
+    <li><b>6. satır:</b> Her durumda çalışır ve algoritma biter.</li>
+  </ul>
+  <div class="cikti">Basınç düşük: su takviyesi yap
+Kontrol bitti</div>
+
+  <p><b>Özyinelemeli örnek: faktöriyel</b></p>
+  <p><span class="terim">Faktöriyel:</span> 4! = 4 × 3 × 2 × 1 = 24. Özyinelemede fonksiyon kendini daha küçük bir sayıyla çağırır.</p>
+<pre><code>def faktoriyel(n):
+    if n == 0:                        <span class="yorum"># durma koşulu</span>
+        return 1
+    return n * faktoriyel(n - 1)      <span class="yorum"># kendini daha küçük n ile çağırır</span>
+
+print(faktoriyel(4))</code></pre>
+  <ul>
+    <li><b>1. satır:</b> <code>faktoriyel</code> adında bir fonksiyon (tekrar kullanılabilir iş parçası) tanımlar.</li>
+    <li><b>2-3. satır:</b> <span class="terim">Durma koşulu:</span> n sıfır olunca 1 döndürür ve kendini çağırmayı bırakır.</li>
+    <li><b>4. satır:</b> n'i, bir küçüğünün faktöriyeliyle çarpar: 4 × 3!, sonra 3 × 2! … diye iner.</li>
+    <li><b>6. satır:</b> 4'ün faktöriyelini yazdırır.</li>
+  </ul>
+  <div class="cikti">24</div>
+  <div class="kutu kirmizi"><span class="etiket">Tuzak</span>
+    <p>Durma koşulu olmayan özyinelemeli fonksiyon hiç bitmez. Bu, <b>sonluluk</b> ölçütünün ihlalidir.</p>
+  </div>
+
+  <p><b>Açgözlü örnek: para üstü</b></p>
+<pre><code>def para_ustu(tutar):
+    banknotlar = [200, 100, 50, 20, 10, 5]
+    verilen = []
+    for b in banknotlar:              <span class="yorum"># büyükten küçüğe dolaş</span>
+        while tutar &gt;= b:             <span class="yorum"># bu banknot sığdıkça ver</span>
+            verilen.append(b)
+            tutar = tutar - b
+    return verilen
+
+print(para_ustu(385))</code></pre>
+  <ul>
+    <li><b>2. satır:</b> Elimizdeki banknotlar, büyükten küçüğe sıralı.</li>
+    <li><b>3. satır:</b> Verilen banknotları tutacak boş bir liste.</li>
+    <li><b>4. satır:</b> Her banknota sırayla bakar.</li>
+    <li><b>5-7. satır:</b> Kalan tutar o banknottan büyük ya da eşitse banknotu verir ve tutardan düşer. Bu, "o an en iyi seçim" kuralıdır.</li>
+    <li><b>8. satır:</b> Listeyi geri döndürür.</li>
+  </ul>
+  <div class="cikti">[200, 100, 50, 20, 10, 5]</div>
+  <div class="kutu kirmizi"><span class="etiket">Tuzak · Açgözlü her zaman en iyisini bulmaz</span>
+    <p>Banknotlar 4, 3 ve 1 TL olsaydı ve 6 TL verseydik, açgözlü yöntem <code>[4, 1, 1]</code> verir (3 banknot). Oysa en iyisi <code>3 + 3</code> (2 banknot). Bu kodu çalıştırıp doğruladım.</p>
+  </div>
+
+  <p><b>Kaba kuvvet örneği: stokta parça arama</b></p>
+<pre><code>stok = ["conta", "pompa", "fan", "elektrot", "sensör"]
+aranan = "elektrot"
+for sira, parca in enumerate(stok):   <span class="yorum"># tek tek hepsine bak</span>
+    if parca == aranan:
+        print(aranan, "bulundu, raf no:", sira)
+        break</code></pre>
+  <ul>
+    <li><b>1. satır:</b> Stoktaki parçaların listesi. Sayma 0'dan başlar.</li>
+    <li><b>3. satır:</b> Her parçayı sıra numarasıyla birlikte tek tek alır.</li>
+    <li><b>4-6. satır:</b> Aranan parçaysa yazdırır, <code>break</code> ile aramayı bitirir.</li>
+  </ul>
+  <div class="cikti">elektrot bulundu, raf no: 3</div>
+  <div class="kutu sari"><span class="etiket">İpucu</span>
+    <p>Raf no 3 çıktı, 4 değil. Çünkü Python saymaya 0'dan başlar: conta=0, pompa=1, fan=2, elektrot=3.</p>
+  </div>
+
+  <h3 data-toc="2" id="u1-sinav">4. Sınavda böyle sorarlar</h3>
+  <div class="kutu sari"><span class="etiket">İpucu · Soru kalıpları</span>
+    <ul>
+      <li>"Aşağıdakilerden hangisi algoritmanın özelliklerinden biri <b>değildir</b>?" Olumsuz kelimenin altını çiz.</li>
+      <li>Bir adım verilir, "hangi ölçütü ihlal eder?" diye sorulur. "Biraz", "uygun miktarda" gibi kelimeler görürsen cevap <b>belirlilik</b>tir.</li>
+      <li>Tanım verilir, tür sorulur: "o an en iyisi" → açgözlü, "tabloya kaydet" → dinamik programlama.</li>
+    </ul>
+  </div>
+  <div class="kutu kirmizi"><span class="etiket">Tuzak · Karıştırılan kavramlar</span>
+    <ul>
+      <li><b>Belirlilik ve etkinlik:</b> Belirlilik "adım net mi?" sorusudur. Etkinlik "adım yapılabilir mi?" sorusudur.</li>
+      <li><b>Böl ve fethet ve dinamik programlama:</b> İkisi de problemi böler. Dinamik programlama alt problemler <b>tekrar ettiğinde</b> sonuçları saklar.</li>
+      <li><b>Açgözlü ve geri izleme:</b> Açgözlü asla geri dönmez. Geri izleme çıkmaza girince geri döner.</li>
+      <li><b>Algoritma ve program:</b> Algoritma dilden bağımsızdır, program bir dile bağlıdır.</li>
+    </ul>
+  </div>
+
+  <h3 data-toc="2" id="u1-ezber">5. Ezberlenecek bilgiler</h3>
+  <div class="kutu gri ezber"><span class="etiket">Ezber listesi</span>
+    <ol>
+      <li>Algoritma: bir işi yapmak için sıralı, açık ve sonlu adımlar.</li>
+      <li>5 ölçüt: giriş, çıkış, belirlilik, sonluluk, etkinlik.</li>
+      <li>Giriş sıfır olabilir. Çıkış en az bir tane olmalı.</li>
+      <li>Verim ölçütleri: zaman ve bellek (alan).</li>
+      <li>Kaba kuvvet: tüm olasılıkları dener.</li>
+      <li>Özyineleme: fonksiyon kendini çağırır, durma koşulu şarttır.</li>
+      <li>Böl ve fethet: böl, çöz, birleştir.</li>
+      <li>Dinamik programlama: alt sonuçları saklar, tekrar hesaplamaz.</li>
+      <li>Açgözlü: o anki en iyi seçim, geri dönüş yok, her zaman en iyi sonucu vermez.</li>
+      <li>Geri izleme: dene, çıkmazsa geri dön, başka yol dene.</li>
+    </ol>
+  </div>
+
+  <h3 data-toc="2" id="u1-sorular">6. Sorular</h3>
+  <div class="kutu kirmizi"><span class="etiket">Çıkmış soru durumu</span>
+    <p>Bu ünite için çıkmış soru elimde yok. Aşağıdaki 9 sorunun hepsini ben yazdım. Bunlar <b>"BENZER SORU"</b>: Konu ve kalıp olarak sınava benzer, ama gerçek sınavda çıkmamıştır.</p>
+  </div>
+
+  <div class="soru"><span class="rozet benzer">BENZER SORU 1</span>
+    <p>Bir algoritmanın sonlu sayıda adımdan sonra mutlaka bitmesi gerektiğini ifade eden ölçüt hangisidir?</p>
+    <ol class="siklar"><li>A) Belirlilik</li><li>B) Sonluluk</li><li>C) Etkinlik</li><li>D) Giriş</li><li>E) Çıkış</li></ol>
+  </div>
+  <div class="soru"><span class="rozet benzer">BENZER SORU 2</span>
+    <p>Bir arıza algoritmasında "Kombinin basıncını uygun miktarda artır." adımı bulunmaktadır. Bu adım algoritmanın hangi ölçütüne aykırıdır?</p>
+    <ol class="siklar"><li>A) Sonluluk</li><li>B) Çıkış</li><li>C) Belirlilik</li><li>D) Giriş</li><li>E) Verimlilik</li></ol>
+  </div>
+  <div class="soru"><span class="rozet benzer">BENZER SORU 3</span>
+    <p>Bir algoritmanın verimini belirleyen iki temel ölçüt aşağıdakilerden hangisidir?</p>
+    <ol class="siklar"><li>A) Çalışma zamanı ve bellek kullanımı</li><li>B) Kod satırı sayısı ve değişken adları</li><li>C) Programlama dili ve işletim sistemi</li><li>D) Giriş sayısı ve çıkış sayısı</li><li>E) Derleyici sürümü ve işlemci markası</li></ol>
+  </div>
+  <div class="soru"><span class="rozet benzer">BENZER SORU 4</span>
+    <p>Problemi daha küçük alt problemlere bölen, her alt problemi ayrı çözen ve sonra çözümleri birleştiren algoritma türü hangisidir?</p>
+    <ol class="siklar"><li>A) Açgözlü</li><li>B) Kaba kuvvet</li><li>C) Geri izleme</li><li>D) Böl ve fethet</li><li>E) Rastgele</li></ol>
+  </div>
+  <div class="soru"><span class="rozet benzer">BENZER SORU 5</span>
+    <p>Her adımda o an için en iyi görünen seçeneği seçen ve verdiği kararı daha sonra değiştirmeyen algoritma türü hangisidir?</p>
+    <ol class="siklar"><li>A) Dinamik programlama</li><li>B) Geri izleme</li><li>C) Özyinelemeli</li><li>D) Kaba kuvvet</li><li>E) Açgözlü</li></ol>
+  </div>
+  <div class="soru"><span class="rozet benzer">BENZER SORU 6</span>
+    <p>Tekrar eden alt problemlerin sonuçlarını bir tabloda saklayarak aynı hesaplamanın yeniden yapılmasını önleyen yaklaşım hangisidir?</p>
+    <ol class="siklar"><li>A) Dinamik programlama</li><li>B) Kaba kuvvet</li><li>C) Açgözlü</li><li>D) Geri izleme</li><li>E) Sıralı arama</li></ol>
+  </div>
+  <div class="soru"><span class="rozet benzer">BENZER SORU 7</span>
+    <p>Aşağıdaki Python kodunun çıktısı nedir?</p>
+<pre><code>def f(n):
+    if n == 0:
+        return 1
+    return n * f(n - 1)
+print(f(3))</code></pre>
+    <ol class="siklar"><li>A) 3</li><li>B) 1</li><li>C) 6</li><li>D) 9</li><li>E) 0</li></ol>
+  </div>
+  <div class="soru"><span class="rozet benzer">BENZER SORU 8</span>
+    <p>Algoritmalar ile ilgili aşağıdaki ifadelerden hangisi <b>yanlıştır</b>?</p>
+    <ol class="siklar"><li>A) Algoritma en az bir çıkış üretmelidir.</li><li>B) Algoritmanın her adımı açık ve tek anlamlı olmalıdır.</li><li>C) Algoritma sonlu sayıda adımda bitmelidir.</li><li>D) Algoritma mutlaka bir programlama diliyle yazılmalıdır.</li><li>E) Algoritmanın giriş almaması mümkündür.</li></ol>
+  </div>
+  <div class="soru"><span class="rozet benzer">BENZER SORU 9</span>
+    <p>Bir labirentte ilerlerken çıkmaza giren ve son yol ayrımına dönüp başka bir yolu deneyen algoritma türü hangisidir?</p>
+    <ol class="siklar"><li>A) Açgözlü</li><li>B) Geri izleme</li><li>C) Böl ve fethet</li><li>D) Dinamik programlama</li><li>E) Kaba kuvvet</li></ol>
+  </div>
+
+  <h3 data-toc="2" id="u1-cozum">7. Çözümler</h3>
+  <p class="kucuk">Resmî cevap değildir. Sorular benim yazdığım sorulardır.</p>
+
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 1 · Cevap B</span>
+    <ul>
+      <li><span class="dogru">B) Sonluluk ✔</span> Tanımın kendisi: algoritma bitmelidir.</li>
+      <li>A) Belirlilik adımların net olmasıdır, bitmekle ilgili değildir.</li>
+      <li>C) Etkinlik adımların yapılabilir olmasıdır.</li>
+      <li>D-E) Giriş ve çıkış verilerle ilgilidir, bitişle değil.</li>
+    </ul>
+  </div>
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 2 · Cevap C</span>
+    <ul>
+      <li><span class="dogru">C) Belirlilik ✔</span> "Uygun miktar" kişiden kişiye değişir, adım net değildir.</li>
+      <li>A) Adım tek seferlik olduğu için sonsuz döngü yoktur.</li>
+      <li>B) Sorun bir sonuç üretmemekle ilgili değildir.</li>
+      <li>D) Adımın veri almasıyla ilgili bir sorun yoktur.</li>
+      <li>E) Verimlilik algoritmanın hızı ve bellek kullanımıdır. Adımın net olup olmamasıyla ilgili değildir.</li>
+    </ul>
+  </div>
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 3 · Cevap A</span>
+    <ul>
+      <li><span class="dogru">A) Zaman ve bellek ✔</span> Verim bu ikisiyle ölçülür.</li>
+      <li>B) Satır sayısı kısa kodun hızlı olduğunu göstermez.</li>
+      <li>C) Dil ve işletim sistemi algoritmanın değil, programın ortamıdır.</li>
+      <li>D) Giriş ve çıkış, verimin değil algoritmanın ölçütleridir.</li>
+      <li>E) Donanım markası algoritmanın kendi verimini ölçmez.</li>
+    </ul>
+  </div>
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 4 · Cevap D</span>
+    <ul>
+      <li><span class="dogru">D) Böl ve fethet ✔</span> Böl, çöz, birleştir.</li>
+      <li>A) Açgözlü bölmez, her adımda en iyiyi seçer.</li>
+      <li>B) Kaba kuvvet tüm olasılıkları dener.</li>
+      <li>C) Geri izleme dener ve geri döner.</li>
+      <li>E) Rastgele algoritmalar rastgele seçim kullanır, bu tanıma uymaz.</li>
+    </ul>
+  </div>
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 5 · Cevap E</span>
+    <ul>
+      <li><span class="dogru">E) Açgözlü ✔</span> "O an en iyi" ve "geri dönmez" anahtar kelimeleri.</li>
+      <li>A) Dinamik programlama sonuçları saklar, tüm seçenekleri değerlendirir.</li>
+      <li>B) Geri izleme tam tersine kararını geri alabilir.</li>
+      <li>C) Özyineleme bir yazım biçimidir, seçim stratejisi değildir.</li>
+      <li>D) Kaba kuvvet seçim yapmaz, hepsini dener.</li>
+    </ul>
+  </div>
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 6 · Cevap A</span>
+    <ul>
+      <li><span class="dogru">A) Dinamik programlama ✔</span> "Tabloda sakla, tekrar hesaplama" tam tanımıdır.</li>
+      <li>B) Kaba kuvvet hiçbir şeyi saklamaz, hepsini yeniden dener.</li>
+      <li>C) Açgözlü geçmiş sonuçları kullanmaz.</li>
+      <li>D) Geri izleme yolları dener, sonuç tablosu tutmaz.</li>
+      <li>E) Sıralı arama bir arama yöntemidir, bu ünitenin türlerinden değildir.</li>
+    </ul>
+  </div>
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 7 · Cevap C</span>
+    <p>f(3) = 3 × f(2) = 3 × 2 × f(1) = 3 × 2 × 1 × f(0) = 3 × 2 × 1 × 1 = <b>6</b>. Kodu çalıştırıp doğruladım.</p>
+    <ul>
+      <li><span class="dogru">C) 6 ✔</span></li>
+      <li>A) 3 yalnızca ilk çarpanı almak olur.</li>
+      <li>B) 1 durma koşulunun değeridir, sonucun kendisi değildir.</li>
+      <li>D) 9, 3 × 3 hatasıdır.</li>
+      <li>E) 0, durma koşulunda 0 döndüğünü sanmaktan gelir. Oysa 1 döner.</li>
+    </ul>
+  </div>
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 8 · Cevap D</span>
+    <ul>
+      <li><span class="dogru">D) ✔ Yanlış ifade budur.</span> Algoritma Türkçe, sözde kod ya da akış şemasıyla da yazılabilir.</li>
+      <li>A) Doğru ifade: en az bir çıkış gerekir.</li>
+      <li>B) Doğru ifade: belirlilik ölçütü.</li>
+      <li>C) Doğru ifade: sonluluk ölçütü.</li>
+      <li>E) Doğru ifade: giriş sıfır olabilir.</li>
+    </ul>
+  </div>
+  <div class="kutu yesil cozum"><span class="etiket">Çözüm 9 · Cevap B</span>
+    <ul>
+      <li><span class="dogru">B) Geri izleme ✔</span> Çıkmaz, geri dön, başka yol dene.</li>
+      <li>A) Açgözlü geri dönmez.</li>
+      <li>C) Böl ve fethet labirenti parçalara bölmez.</li>
+      <li>D) Dinamik programlama sonuç saklamaya dayanır.</li>
+      <li>E) Kaba kuvvet tüm yolları sırayla dener, "son ayrıma dönme" mantığı yoktur.</li>
+    </ul>
+  </div>
+</section>

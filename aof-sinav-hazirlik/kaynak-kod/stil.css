@@ -1,0 +1,57 @@
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Inter", "DejaVu Sans", sans-serif;
+  font-size: 13.5pt; line-height: 1.55; color: #1d1f24; margin: 0;
+  font-feature-settings: "ss01" 0;
+}
+h1, h2, h3 { font-family: "Inter Display", "Inter", sans-serif; line-height: 1.2; color: #14213d; }
+h1 { font-size: 26pt; margin: 0 0 6mm; }
+h2 { font-size: 19pt; margin: 9mm 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #d5dbe8; break-after: avoid; }
+h3 { font-size: 15pt; margin: 6mm 0 2.5mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 7mm; }
+li { margin-bottom: 1.5mm; }
+.yeni-sayfa { break-before: page; }
+.kapak { height: 245mm; display: flex; flex-direction: column; justify-content: center; }
+.kapak .ust { font-size: 13pt; letter-spacing: .08em; text-transform: uppercase; color: #5a6478; }
+.kapak h1 { font-size: 34pt; margin: 4mm 0; }
+.kapak .alt { font-size: 15pt; color: #3b4458; }
+.kapak .not { margin-top: 14mm; font-size: 11.5pt; color: #5a6478; border-left: 3px solid #c3cad8; padding-left: 4mm; }
+.icindekiler a { color: inherit; text-decoration: none; display: flex; gap: 3mm; padding: 2mm 0; border-bottom: 1px dotted #c3cad8; }
+.icindekiler a .bas { flex: 1; }
+.icindekiler a.d2 { padding-left: 7mm; font-size: 12.5pt; }
+.icindekiler a .no { font-variant-numeric: tabular-nums; color: #3b4458; }
+.kutu { border-radius: 3mm; padding: 4mm 5mm; margin: 4mm 0; border: 1.5px solid; break-inside: avoid; }
+.kutu > .etiket { font-size: 10.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1.5mm; display: block; }
+.kutu p:last-child, .kutu ul:last-child, .kutu ol:last-child { margin-bottom: 0; }
+.mavi   { background: #eaf2fd; border-color: #8db4ea; } .mavi > .etiket { color: #1f5fae; }
+.sari   { background: #fff7d6; border-color: #e7c64f; } .sari > .etiket { color: #8a6500; }
+.kirmizi{ background: #fdecec; border-color: #e79a9a; } .kirmizi > .etiket { color: #a42424; }
+.yesil  { background: #e9f7ee; border-color: #86c79c; } .yesil > .etiket { color: #1d7a3e; }
+.gri    { background: #f3f4f7; border-color: #cfd4de; } .gri > .etiket { color: #4a5263; }
+.terim { font-weight: 700; color: #14213d; }
+table { border-collapse: collapse; width: 100%; margin: 3mm 0 4mm; font-size: 12pt; break-inside: avoid; }
+th, td { border: 1px solid #c9cfdb; padding: 2mm 3mm; text-align: left; vertical-align: top; }
+th { background: #e8ecf3; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 11pt; line-height: 1.45; background: #1f2430; color: #e9edf5;
+      padding: 3.5mm 4mm; border-radius: 2.5mm; margin: 3mm 0; white-space: pre-wrap; break-inside: avoid; }
+pre .yorum { color: #9fb3cf; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: .88em; background: #eef1f6; padding: .2mm 1.2mm; border-radius: 1mm; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.cikti { font-family: "DejaVu Sans Mono", monospace; font-size: 11pt; background: #f3f4f7; border: 1px dashed #aab2c2; padding: 2.5mm 4mm; border-radius: 2mm; margin: 2mm 0 4mm; white-space: pre-wrap; }
+.cikti::before { content: "ÇIKTI"; display: block; font-family: "Inter", sans-serif; font-size: 9.5pt; font-weight: 700; color: #5a6478; letter-spacing: .08em; margin-bottom: 1mm; }
+.soru { break-inside: avoid; margin: 5mm 0; }
+.soru .rozet { display: inline-block; font-size: 9.5pt; font-weight: 700; letter-spacing: .05em; padding: .6mm 2.2mm; border-radius: 1.5mm; margin-bottom: 1.5mm; }
+.rozet.benzer { background: #e4e7ee; color: #3b4458; }
+.rozet.cikmis { background: #14213d; color: #fff; }
+.soru ol.siklar { list-style: none; padding-left: 0; margin: 2mm 0 0; }
+.soru ol.siklar li { margin-bottom: 1mm; padding-left: 7mm; text-indent: -7mm; }
+.cozum { break-inside: avoid; }
+.cozum ul { list-style: none; padding-left: 0; }
+.cozum li { padding-left: 7mm; text-indent: -7mm; }
+.dogru { color: #1d7a3e; font-weight: 700; }
+.ezber ol li { margin-bottom: 2mm; }
+.sema { font-family: "DejaVu Sans Mono", monospace; font-size: 11pt; line-height: 1.4; background: #fff; border: 1.5px solid #c3cad8; border-radius: 2mm; padding: 3mm 4mm; white-space: pre; break-inside: avoid; }
+.kucuk { font-size: 11pt; color: #5a6478; }

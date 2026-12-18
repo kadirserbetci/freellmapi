@@ -1,0 +1,35 @@
+# Durum: AÖF Dönem Sonu Hazırlık
+
+Son güncelleme: 18 Aralık 2026 · Sınav: 16-17 Ocak 2027
+
+## Tamamlananlar
+- [x] 1. adım: Kaynak taraması → `kaynaklar.md`
+  - Sınav kuralları resmî kaynaktan doğrulandı.
+  - Ünite başlıkları resmî ders kataloğundan alındı. Kitapla teyit edilmeleri gerekiyor.
+- [~] 2. adım: Çıkmış soru analizi **yapılamadı**. Çıkmış sorular yalnızca eKampüs'te (giriş gerekli). Herkese açık kaynakta bu 8 dersin sorusu bulunamadı.
+- [x] Örnek PDF: `pdf/ORNEK_Algoritmalar_Unite1.pdf` (18 sayfa) → **ONAY BEKLENİYOR**
+
+## Bekleyenler (kullanıcıdan)
+- [ ] Örnek PDF için onay ya da düzeltme isteği
+- [ ] eKampüs'ten kitap PDF'leri ve çıkmış sorular → `kaynaklar/<ders>/` (ayrıntılar `kaynaklar.md` §4'te)
+
+## Ders ilerlemesi
+| # | Ders | Kod | PDF | Durum |
+|---|---|---|---|---|
+| 1 | Algoritmalar | BİL113U | – | Yalnızca 1. ünite örneği var |
+| 2 | Web Tabanlı Kodlama | WTK207U | – | Başlamadı |
+| 3 | Bilişim Teknolojileri | YBS101U | – | Başlamadı |
+| 4 | İşlem Tablosu Programlama | YBS301U | – | Başlamadı |
+| 5 | Kullanıcı Deneyimi Tasarımı | YBS303U | – | Başlamadı |
+| 6 | Programlama II | BİL203U | – | Başlamadı. Katalogda konu yok, kitap şart |
+| 7 | Veri Yapıları | BİL207U | – | Başlamadı |
+| 8 | Mobil Uygulama Geliştirme | BİL209U | – | Başlamadı |
+| – | Günlük çalışma planı | – | – | En sonda yapılacak |
+
+## Teknik notlar (devam etmek için)
+- İçerik HTML olarak `kaynak-kod/<ders>/` altında yazılır. Ortak stil: `kaynak-kod/stil.css`.
+- PDF oluşturma: `cd kaynak-kod && node build.js <icerik.html> ../pdf/<ad>.pdf "<alt bilgi>"`
+  - İçindekiler `<h2 data-toc="1" id=…>` ve `<h3 data-toc="2" id=…>` başlıklarından otomatik üretilir. Sayfa numaraları iki geçişte doldurulur.
+- Kod örnekleri `kaynak-kod/<ders>/*.py` dosyalarında. PDF'teki çıktılar bu dosyalar çalıştırılarak alındı.
+- Kontrol: `pdftoppm` ile sayfaları görüntüye çevir. Taşma, bozuk harf ve boş sayfaya bak. `pdffonts` ile yazı tiplerinin gömüldüğünü doğrula.
+- Erişim izni verilen adresler: anadolu.edu.tr, www.anadolu.edu.tr, aof.anadolu.edu.tr, abp.anadolu.edu.tr, kitapsatis.anadolu.edu.tr (bu sonuncusu bağlantıyı kesti).
