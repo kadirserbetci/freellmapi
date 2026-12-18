@@ -135,11 +135,16 @@ def donustur(src):
                         k.append(lines[i]); i += 1
                     s['kod'].append('\n'.join(k)); i += 1; continue
                 m = re.match(r'^([A-E])\) (.*)', t)
-                n = re.match(r'^([A-E]): (.*)', t)
+                n = re.match(r'^([A-E](?:, [A-E])*): (.*)', t)
                 if m: s['siklar'].append((m.group(1), m.group(2)))
-                elif n: s['aciklama'][n.group(1)] = n.group(2)
+                elif n:
+                    for h in n.group(1).split(', '):
+                        s['aciklama'][h] = n.group(2)
                 elif t.startswith('*: '): s['genel'] = t[3:]
-                else: s['metin'].append(t)
+                else:
+                    if s['siklar'] and t.strip():
+                        raise SystemExit(f'Şıklardan sonra beklenmeyen satır (satır {i+1}): {t}')
+                    s['metin'].append(t)
                 i += 1
             sayac += 1
             s['no'] = sayac

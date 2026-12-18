@@ -17,7 +17,7 @@ Son güncelleme: 18 Aralık 2026 · Sınav: 16-17 Ocak 2027
 | # | Ders | Kod | PDF | Durum |
 |---|---|---|---|---|
 | 1 | Algoritmalar | BİL113U | `pdf/Algoritmalar_BIL113U.pdf` (66 s.) | **Bitti** (çıkmış sorular hariç) |
-| 2 | Web Tabanlı Kodlama | WTK207U | – | Başlamadı |
+| 2 | Web Tabanlı Kodlama | WTK207U | `pdf/Web_Tabanli_Kodlama_WTK207U.pdf` (67 s.) | **Bitti** (çıkmış sorular hariç) |
 | 3 | Bilişim Teknolojileri | YBS101U | – | Başlamadı |
 | 4 | İşlem Tablosu Programlama | YBS301U | – | Başlamadı |
 | 5 | Kullanıcı Deneyimi Tasarımı | YBS303U | – | Başlamadı |

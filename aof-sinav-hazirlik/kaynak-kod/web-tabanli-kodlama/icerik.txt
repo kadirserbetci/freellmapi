@@ -1,0 +1,1345 @@
+@kapak AÖF Bilgisayar Programcılığı · WTK207U | Web Tabanlı Kodlama | Dönem Sonu Hazırlık · 1-8. Üniteler · Sınav: 16-17 Ocak 2027
+**Çıkmış sorular henüz eklenmedi.** Çıkmış sorular yalnızca eKampüs'te (giriş gerekli). Dosyaları yüklediğinde her ünitenin "Sorular" bölümüne "ÇIKMIŞ SORU" etiketiyle eklenecek.
+
+Bu kitapçıktaki bütün sorular **BENZER SORU**: Sınav tarzında ben yazdım. Ünite başlıkları resmî ders kataloğundan (8 konu başlığı) alındı, ders kitabıyla henüz karşılaştırılmadı.
+
+@bolum sinav | Sınav bilgisi
+| Ne? | Değer |
+| Tarih | **16-17 Ocak 2027** |
+| Soru / süre | **20 soru, 30 dakika**, 5 şık |
+| Yanlış cezası | **4 yanlış 1 doğruyu götürür** |
+| Not | Ara sınav %30 + dönem sonu %70 · Geçme: en az **35** |
+| Kapsam | 1-8. üniteler |
+
+@bolum azvakit devam | Vaktin azsa önce bunları çalış
+1. Web'i kim, ne zaman icat etti; HTML, HTTP, URL ne demek (Ünite 1)
+2. Başlık, paragraf, kalın, liste etiketleri (Ünite 2)
+3. img, audio, video etiketleri ve alt niteliği (Ünite 3)
+4. table, tr, th, td, colspan, rowspan (Ünite 4)
+5. form, input türleri, GET ve POST farkı (Ünite 5)
+6. header, nav, section, article, footer ve canvas (Ünite 6)
+7. Bootstrap, React, Angular, Vue ne işe yarar (Ünite 7)
+8. Web 1.0, 2.0, 3.0 farkı (Ünite 8)
+
+@bolum oncelik | Konuların önemi
+@kirmizi Dürüst not
+Çıkmış soru elimde olmadığı için bu tablo **tahmine** dayanıyor. Her üniteden ortalama 2-3 soru beklenir. HTML etiketi soruları bu derste en kolay puan kaynağıdır.
+| Ünite | Tahmini soru | En önemli konu |
+| 1. Web'in Doğuşu ve Gelişimi | 2-3 | Tim Berners-Lee, HTTP, URL, tarayıcı |
+| 2. Metinlerin Biçimlendirilmesi | 2-3 | h1-h6, p, strong, em, ul/ol, a |
+| 3. Çokluortam Öğeleri | 2-3 | img, alt, audio, video, controls |
+| 4. Tablolar | 2-3 | tr, td, th, colspan, rowspan |
+| 5. Form ve Veri İletimi | 2-3 | input türleri, GET / POST |
+| 6. Bölüm ve Kanvas | 2-3 | Anlamsal etiketler, canvas |
+| 7. Web Çatıları | 2-3 | Bootstrap, React, Angular, Vue |
+| 8. Web'in Geleceği | 2-3 | Web 3.0, anlamsal web, PWA |
+
+@unite u1 | Ünite 1: Web Teknolojisinin Doğuşu ve Gelişimi
+@mavi Bu ünite ne anlatıyor?
+İnternet ile Web'in farkını ve Web'in nasıl doğduğunu anlatır. Bir web sayfasının bize nasıl ulaştığını (istemci, sunucu, HTTP) gösterir. Web'in zamanla nasıl geliştiğini özetler.
+
+@alt Konu anlatımı
+@h İnternet ve Web aynı şey değil
+**İnternet**, dünyadaki bilgisayarları birbirine bağlayan dev bir ağdır; yollar gibidir. **Web** (World Wide Web, WWW) ise bu yolların üzerinde çalışan hizmetlerden biridir: birbirine bağlantılarla bağlı sayfalar. E-posta da internette çalışır ama Web değildir.
+
+@h Web'in doğuşu
+Web'i **Tim Berners-Lee**, **1989**'da İsviçre'deki **CERN** araştırma merkezinde önerdi. Amacı bilim insanlarının belgeleri kolayca paylaşmasıydı. Web'in üç temel taşını o geliştirdi:
+| Kavram | Ne işe yarar? | Günlük karşılığı |
+| **HTML** | Sayfanın içeriğini ve yapısını yazan işaretleme dili | Servis formunun kendisi |
+| **HTTP** | Tarayıcı ile sunucu arasındaki iletişim kuralı (protokol) | Telefonla sipariş verme usulü |
+| **URL** | Bir sayfanın adresi | Müşterinin açık adresi |
+Bugün çoğu sitede **HTTPS** kullanılır; sondaki S "güvenli" demektir ve veriyi şifreler.
+
+@h Bir sayfa bize nasıl gelir?
+1. Tarayıcıya adresi yazarsın (örnek: `https://www.ornek.com`).
+2. **DNS**, bu ismi bilgisayarların anladığı bir numaraya (**IP adresi**) çevirir. Rehberden telefon numarası bulmak gibi.
+3. **Tarayıcı** (istemci) **sunucuya** HTTP isteği gönderir.
+4. Sunucu HTML dosyasını geri yollar, tarayıcı onu ekranda gösterir.
+**İstemci** hizmet isteyen taraftır (senin telefonun). **Sunucu** hizmet veren taraftır (sitenin bilgisayarı).
+
+@h Web'i oluşturan üç dil
+- **HTML**: İçerik ve iskelet (duvarlar).
+- **CSS**: Görünüm, renk, yazı tipi (boya ve dekorasyon).
+- **JavaScript**: Etkileşim ve hareket (elektrik tesisatı).
+
+@h Web'in gelişimi
+| Dönem | Özellik | Örnek |
+| **Web 1.0** | Yalnızca okunur, durağan sayfalar | Eski kurumsal tanıtım siteleri |
+| **Web 2.0** | Kullanıcı içerik üretir, etkileşim ve sosyal paylaşım | Sosyal medya, Vikipedi, yorumlar |
+| **Web 3.0** | Anlamsal web, makinelerin veriyi "anlaması", kişiselleştirme, merkeziyetsizlik | Akıllı öneriler, blokzincir tabanlı uygulamalar |
+**W3C** (World Wide Web Consortium), Web standartlarını belirleyen kuruluştur; Tim Berners-Lee kurmuştur.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- İnternet ≠ Web. İnternet ağdır, Web onun üzerindeki bir hizmettir.
+- HTML bir **programlama** dili değil, **işaretleme** dilidir.
+- Web 2.0'ın anahtar kelimesi "kullanıcı içeriği", Web 3.0'ınki "anlamsal" ve "merkeziyetsiz".
+@sari İpucu
+Soruda "1989", "CERN" ya da "Berners-Lee" geçiyorsa konu Web'in doğuşudur. "Standart belirleyen kuruluş" denirse cevap W3C'dir.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Web: Tim Berners-Lee, 1989, CERN.
+2. HTML = içerik, CSS = görünüm, JavaScript = etkileşim.
+3. HTTP iletişim kuralı, HTTPS güvenli (şifreli) hâli.
+4. URL = adres. DNS = alan adını IP'ye çevirir.
+5. İstemci ister, sunucu cevap verir.
+6. Web 1.0 okunur, 2.0 etkileşimli, 3.0 anlamsal.
+7. W3C Web standartlarını belirler.
+
+@alt Sorular
+@soru C
+World Wide Web'i 1989 yılında CERN'de öneren kişi kimdir?
+A) Bill Gates
+B) Steve Jobs
+C) Tim Berners-Lee
+D) Mark Zuckerberg
+E) Linus Torvalds
+A: Microsoft'un kurucusudur.
+B: Apple'ın kurucusudur.
+D: Facebook'un kurucusudur.
+E: Linux çekirdeğini geliştirmiştir.
+@soru A
+Tarayıcı ile web sunucusu arasındaki iletişimi düzenleyen protokol hangisidir?
+A) HTTP
+B) HTML
+C) CSS
+D) URL
+E) SQL
+B: HTML sayfanın içerik dilidir.
+C: CSS görünüm dilidir.
+D: URL bir adrestir, protokol değildir.
+E: SQL veritabanı sorgu dilidir.
+@soru E
+Alan adını (www.ornek.com) IP adresine çeviren sistem hangisidir?
+A) HTTP
+B) HTML
+C) W3C
+D) FTP
+E) DNS
+A: HTTP iletişim kuralıdır.
+B: HTML sayfa dilidir.
+C: W3C standart kuruluşudur.
+D: FTP dosya aktarım protokolüdür.
+@soru B
+Kullanıcıların içerik üretip paylaşabildiği, etkileşimin öne çıktığı Web dönemi hangisidir?
+A) Web 1.0
+B) Web 2.0
+C) Web 3.0
+D) Web 4.0
+E) Arpanet
+A: Web 1.0 yalnızca okunurdur.
+C: Web 3.0 anlamsal ve merkeziyetsiz web'dir.
+D: Ders kapsamında temel dönem olarak öne çıkmaz.
+E: Arpanet internetin öncüsüdür, Web dönemi değildir.
+@soru D
+Bir web sayfasının görünümünü (renk, yazı tipi, yerleşim) belirleyen dil hangisidir?
+A) HTML
+B) JavaScript
+C) HTTP
+D) CSS
+E) PHP
+A: HTML içerik ve yapıyı belirler.
+B: JavaScript etkileşim ekler.
+C: HTTP bir protokoldür.
+E: PHP sunucu tarafı programlama dilidir.
+@alt Çözümler
+@cozumler
+
+@unite u2 | Ünite 2: Metinlerin Biçimlendirilmesi
+@mavi Bu ünite ne anlatıyor?
+Bir HTML sayfasının temel iskeletini anlatır. Başlık, paragraf, kalın-italik yazı, listeler ve bağlantılar gibi metin etiketlerini gösterir.
+
+@alt Konu anlatımı
+@h Etiket nedir?
+HTML, içeriği **etiketlerle** (tag) işaretler. Etiket köşeli parantez içinde yazılır: `<p>`. Çoğu etiketin bir **açılış** bir de **kapanış** etiketi vardır; kapanışta eğik çizgi bulunur: `<p>Merhaba</p>`. Bazı etiketler kapanmaz: `<br>` (alt satır), `<img>`, `<hr>` (yatay çizgi).
+Etiketlere ek bilgi **nitelik** (attribute) ile verilir: `<a href="adres">`. Burada `href` niteliktir.
+
+@h Sayfa iskeleti
+@kod yorumsuz
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8">
+    <title>Kombi Servisi</title>
+  </head>
+  <body>
+    <h1>Kombi Bakımı</h1>
+    <p>Yıllık bakım <strong>şarttır</strong>.</p>
+  </body>
+</html>
+@son
+- `<!DOCTYPE html>`: Tarayıcıya "bu bir HTML5 belgesi" der.
+- `<html>`: Bütün sayfayı sarar.
+- `<head>`: Ekranda **görünmeyen** bilgiler: başlık, karakter seti.
+- `<meta charset="UTF-8">`: Türkçe karakterlerin (ğ, ş, ı) doğru görünmesini sağlar.
+- `<title>`: Tarayıcı **sekmesinde** görünen başlık.
+- `<body>`: Ekranda **görünen** her şey.
+Tarayıcıda "Kombi Bakımı" büyük başlık olarak, altında "Yıllık bakım **şarttır**." cümlesi görünür.
+
+@h Metin etiketleri
+| Etiket | Görevi |
+| `<h1>` … `<h6>` | Başlıklar. h1 en büyük ve en önemli, h6 en küçük |
+| `<p>` | Paragraf |
+| `<br>` | Satır sonu (kapanmaz) |
+| `<strong>` / `<b>` | Kalın. strong "önemli" anlamı da taşır |
+| `<em>` / `<i>` | İtalik. em "vurgu" anlamı taşır |
+| `<u>` | Altı çizili |
+| `<mark>` | Fosforlu kalemle işaretlenmiş gibi |
+| `<sup>` / `<sub>` | Üst simge (m²) / alt simge (H₂O) |
+| `<hr>` | Yatay çizgi |
+| `<!-- not -->` | Yorum; ekranda görünmez |
+
+@h Listeler ve bağlantı
+- `<ul>`: **Sırasız** liste (madde işaretli). `<ol>`: **Sıralı** (numaralı) liste. Her madde `<li>` ile yazılır.
+- `<a href="https://ornek.com">Siteye git</a>`: Bağlantı (link). `target="_blank"` yeni sekmede açar.
+@kod yorumsuz
+<ol>
+  <li>Basıncı kontrol et</li>
+  <li>Filtreyi temizle</li>
+</ol>
+@son
+Tarayıcıda "1. Basıncı kontrol et" ve "2. Filtreyi temizle" diye numaralı görünür.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- `<title>` sayfanın içinde değil, **sekmede** görünür. Sayfadaki büyük başlık `<h1>`'dir.
+- `<ul>` sırasız, `<ol>` sıralıdır. "o = ordered = sıralı" diye hatırla.
+- Bağlantının adresi `href` niteliğindedir, `src` değil. (`src` resim ve videoda kullanılır.)
+- `<br>` ve `<hr>` kapanış etiketi almaz.
+@sari İpucu
+Soruda "en önemli başlık" denirse `<h1>`. "Ekranda görünmeyen bilgiler bölümü" denirse `<head>`.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. head görünmez, body görünür.
+2. title sekmede görünür.
+3. h1 en büyük, h6 en küçük başlık.
+4. p paragraf, br satır sonu, hr yatay çizgi.
+5. strong/b kalın, em/i italik.
+6. ul sırasız, ol sıralı, li madde.
+7. a href = bağlantı, target="_blank" yeni sekme.
+8. meta charset="UTF-8" Türkçe karakterler için.
+
+@alt Sorular
+@soru B
+HTML'de numaralı (sıralı) liste oluşturmak için hangi etiket kullanılır?
+A) `<ul>`
+B) `<ol>`
+C) `<li>`
+D) `<dl>`
+E) `<list>`
+A: ul madde işaretli, sırasız listedir.
+C: li listenin bir maddesidir, listenin kendisi değil.
+D: dl tanım listesidir.
+E: HTML'de list adlı bir etiket yoktur.
+@soru D
+Tarayıcının sekmesinde görünen sayfa başlığı hangi etiketle belirlenir?
+A) `<h1>`
+B) `<head>`
+C) `<header>`
+D) `<title>`
+E) `<meta>`
+A: h1 sayfanın içindeki en büyük başlıktır.
+B: head, title'ı da içeren görünmeyen bölümdür.
+C: header sayfanın üst bölümüdür, sekmede görünmez.
+E: meta, karakter seti gibi bilgileri verir.
+@soru A
+`<a href="https://ornek.com">Tıkla</a>` kodunda `href` nedir?
+A) Bağlantının gideceği adresi belirten nitelik
+B) Kapanış etiketi
+C) Bağlantı metni
+D) Bir CSS özelliği
+E) Bir yorum satırı
+B: Kapanış etiketi `</a>`'dır.
+C: Bağlantı metni "Tıkla"dır.
+D: CSS özelliği değil, HTML niteliğidir.
+E: Yorum `<!-- -->` ile yazılır.
+@soru E
+Aşağıdaki etiketlerden hangisinin kapanış etiketi yoktur?
+A) `<p>`
+B) `<strong>`
+C) `<h2>`
+D) `<li>`
+E) `<br>`
+A, B, C, D: Hepsi açılış ve kapanış etiketiyle kullanılır.
+@soru C
+Sayfada görünmeyen, karakter seti ve başlık gibi bilgileri içeren bölüm hangisidir?
+A) `<body>`
+B) `<footer>`
+C) `<head>`
+D) `<section>`
+E) `<p>`
+A: body görünen bölümdür.
+B: footer sayfanın alt bilgisidir, görünür.
+D: section görünür bir içerik bölümüdür.
+E: p paragraftır.
+@alt Çözümler
+@cozumler
+
+@unite u3 | Ünite 3: Çokluortam Öğelerinin Sunumu
+@mavi Bu ünite ne anlatıyor?
+Web sayfasına resim, ses ve video eklemeyi anlatır. Bu öğelerin nitelikleri ve dosya biçimleri üzerinde durur.
+
+@alt Konu anlatımı
+**Çokluortam** (multimedya), metnin yanında resim, ses, video ve animasyonun birlikte kullanılmasıdır. Bir kombi tanıtım sayfasında ürün fotoğrafı, kullanım videosu ve sesli anlatım olabilir.
+
+@h Resim: img
+@kod yorumsuz
+<img src="kombi.jpg" alt="Duvar tipi kombi" width="300" height="200">
+@son
+- `src`: Resim dosyasının yolu. Zorunludur.
+- `alt`: Resim yüklenmezse görünen yazı. Görme engelli kullanıcıların ekran okuyucuları da bu yazıyı okur, arama motorları da kullanır. **Erişilebilirlik** için önemlidir.
+- `width` / `height`: Genişlik ve yükseklik (piksel).
+- img kapanış etiketi almaz.
+
+Yaygın resim biçimleri: **JPEG** (fotoğraf, küçük boyut), **PNG** (saydamlık destekler), **GIF** (basit animasyon), **SVG** (vektör, büyütünce bozulmaz), **WebP** (modern, sıkıştırılmış).
+
+@h Ses ve video
+@kod yorumsuz
+<audio src="uyari.mp3" controls></audio>
+
+<video width="400" controls autoplay muted loop poster="kapak.jpg">
+  <source src="bakim.mp4" type="video/mp4">
+  Tarayıcınız videoyu desteklemiyor.
+</video>
+@son
+| Nitelik | Görevi |
+| `controls` | Oynat, durdur, ses düğmelerini gösterir |
+| `autoplay` | Sayfa açılınca kendiliğinden başlar |
+| `muted` | Sessiz başlatır |
+| `loop` | Bitince yeniden başlatır |
+| `poster` | Video başlamadan önce görünen kapak resmi (yalnızca video) |
+| `<source>` | Farklı biçimlerde birden çok dosya verir; tarayıcı desteklediğini seçer |
+Ses biçimleri: MP3, WAV, OGG. Video biçimleri: MP4, WebM, OGG.
+
+@h Başka içerik gömmek
+`<iframe>`, başka bir sayfayı (örneğin bir harita ya da video sitesinden bir video) kendi sayfanın içinde bir pencere gibi gösterir.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- Resim için `src`, bağlantı için `href` kullanılır.
+- `alt` resmin **başlığı** değil, **alternatif metnidir**.
+- `poster` yalnızca `<video>` için geçerlidir.
+- `controls` yazılmazsa video sayfada görünür ama oynatma düğmeleri görünmez.
+@sari İpucu
+"Saydam arka plan" → PNG. "Büyütünce bozulmayan" → SVG. "Animasyonlu basit resim" → GIF.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. img: src (yol) + alt (alternatif metin), kapanmaz.
+2. alt erişilebilirlik ve arama motorları için önemlidir.
+3. audio ve video: controls, autoplay, muted, loop.
+4. poster: videonun kapak resmi.
+5. source: farklı biçimlerde dosya seçeneği.
+6. PNG saydam, SVG vektör, GIF animasyon, JPEG fotoğraf.
+7. iframe başka bir sayfayı gömer.
+
+@alt Sorular
+@soru C
+Resim yüklenemediğinde görüntülenen ve ekran okuyucular tarafından okunan metni belirleyen nitelik hangisidir?
+A) src
+B) title
+C) alt
+D) href
+E) width
+A: src dosya yoludur.
+B: title fareyle üzerine gelince çıkan ipucudur.
+D: href bağlantı adresidir.
+E: width genişliktir.
+@soru E
+Videonun oynat ve durdur düğmelerinin görünmesini sağlayan nitelik hangisidir?
+A) autoplay
+B) loop
+C) muted
+D) poster
+E) controls
+A: autoplay kendiliğinden başlatır.
+B: loop tekrar oynatır.
+C: muted sesi kapatır.
+D: poster kapak resmidir.
+@soru B
+Büyütüldüğünde kalitesi bozulmayan vektörel resim biçimi hangisidir?
+A) JPEG
+B) SVG
+C) GIF
+D) BMP
+E) PNG
+A: JPEG piksel tabanlıdır, büyütünce bozulur.
+C: GIF piksel tabanlıdır.
+D: BMP piksel tabanlıdır ve boyutu büyüktür.
+E: PNG de piksel tabanlıdır, saydamlık destekler.
+@soru A
+Bir videonun oynatılmadan önce gösterilecek kapak resmini belirleyen nitelik hangisidir?
+A) poster
+B) alt
+C) src
+D) source
+E) controls
+B: alt img'nin alternatif metnidir.
+C: src video dosyasının kendisidir.
+D: source alternatif dosya etiketidir.
+E: controls düğmeleri gösterir.
+@soru D
+Başka bir web sayfasını (örneğin bir haritayı) sayfanın içinde bir pencere olarak göstermek için hangi etiket kullanılır?
+A) `<img>`
+B) `<audio>`
+C) `<source>`
+D) `<iframe>`
+E) `<link>`
+A: img yalnızca resim gösterir.
+B: audio ses çalar.
+C: source, medya dosyası seçeneğidir.
+E: link, CSS dosyası bağlamak için head içinde kullanılır.
+@alt Çözümler
+@cozumler
+
+@unite u4 | Ünite 4: Tablo Yapılarının Oluşturulması
+@mavi Bu ünite ne anlatıyor?
+Verileri satır ve sütunlar hâlinde göstermek için HTML tablolarının nasıl kurulduğunu anlatır. Hücre birleştirme ve tablo bölümlerini gösterir.
+
+@alt Konu anlatımı
+Servis fiyat listesini düşün: Satırlarda parçalar, sütunlarda fiyat ve işçilik. HTML'de tablo böyle kurulur:
+@kod yorumsuz
+<table border="1">
+  <caption>Parça Fiyatları</caption>
+  <thead>
+    <tr> <th>Parça</th> <th>Fiyat</th> </tr>
+  </thead>
+  <tbody>
+    <tr> <td>Pompa</td> <td>2500 TL</td> </tr>
+    <tr> <td>Elektrot</td> <td>300 TL</td> </tr>
+  </tbody>
+</table>
+@son
+| Etiket | Görevi |
+| `<table>` | Tablonun tamamı |
+| `<caption>` | Tablo başlığı (tablonun üstünde) |
+| `<tr>` | Satır (table row) |
+| `<th>` | Başlık hücresi; kalın ve ortalı görünür (table header) |
+| `<td>` | Normal veri hücresi (table data) |
+| `<thead>`, `<tbody>`, `<tfoot>` | Başlık, gövde ve alt bölüm grupları |
+Bu kod tarayıcıda 3 satır, 2 sütunlu bir tablo çizer. En üstte "Parça Fiyatları" yazar, ilk satır kalın başlıklardır.
+
+@h Hücre birleştirme
+- `colspan="2"`: Hücre **yan yana 2 sütunu** kaplar (yatay birleştirme).
+- `rowspan="2"`: Hücre **alt alta 2 satırı** kaplar (dikey birleştirme).
+@kod yorumsuz
+<tr> <td colspan="2">Toplam: 2800 TL</td> </tr>
+@son
+Bu satırda tek bir hücre iki sütunun genişliğini kaplar.
+
+@h Tablo görünümü
+Eski HTML'de `border`, `cellpadding` (hücre içi boşluk), `cellspacing` (hücreler arası boşluk) nitelikleri kullanılırdı. Bugün bu işler **CSS** ile yapılır: `border`, `padding`, `border-collapse: collapse` (çift çizgiyi teke indirir).
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- **colspan** sütun birleştirir (yatay), **rowspan** satır birleştirir (dikey). Ters karıştırma!
+- `<tr>` satırdır; sütun için ayrı bir etiket yoktur. Sütunlar, her satırdaki hücrelerden oluşur.
+- `<th>` başlık hücresidir, `<thead>` ise başlık satırlarının grubudur.
+@sari İpucu
+Tabloda kaç sütun olduğunu bulmak için bir satırdaki td/th sayısını say; colspan varsa o kadar ekle.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. table → tr (satır) → td (veri) / th (başlık).
+2. caption: tablo başlığı.
+3. thead, tbody, tfoot: bölümler.
+4. colspan: sütun birleştirme (yatay).
+5. rowspan: satır birleştirme (dikey).
+6. cellpadding hücre içi, cellspacing hücreler arası boşluk.
+7. Görünüm bugün CSS ile verilir.
+
+@alt Sorular
+@soru B
+HTML tablosunda yeni bir satır oluşturmak için hangi etiket kullanılır?
+A) `<td>`
+B) `<tr>`
+C) `<th>`
+D) `<tc>`
+E) `<row>`
+A: td veri hücresidir.
+C: th başlık hücresidir.
+D: tc diye bir etiket yoktur.
+E: row diye bir etiket yoktur.
+@soru A
+Bir hücrenin alt alta iki satırı kaplaması için hangi nitelik kullanılır?
+A) rowspan="2"
+B) colspan="2"
+C) cellspacing="2"
+D) cellpadding="2"
+E) border="2"
+B: colspan yan yana sütunları birleştirir.
+C: Hücreler arası boşluktur.
+D: Hücre içi boşluktur.
+E: Kenarlık kalınlığıdır.
+@soru D
+Tablonun başlığını (tablonun üstünde görünen açıklama yazısını) belirleyen etiket hangisidir?
+A) `<th>`
+B) `<thead>`
+C) `<title>`
+D) `<caption>`
+E) `<h1>`
+A: th bir başlık hücresidir.
+B: thead başlık satırları grubudur.
+C: title sayfa sekmesindeki başlıktır.
+E: h1 sayfa başlığıdır, tabloya bağlı değildir.
+@soru E
+Bir satırda 3 adet `<td>` bulunuyor ve bunlardan birinde `colspan="2"` yazıyor. Bu satır tabloda kaç sütun genişliği kaplar?
+A) 1
+B) 2
+C) 3
+D) 5
+E) 4
+A, B, C: colspan'ın eklediği sütun hesaba katılmamıştır.
+D: 3 + 2 toplanmış; oysa colspan'lı hücre 1 değil 2 sayılır, toplam 2 + 1 + 1 = 4.
+*: İki normal hücre (1 + 1) + iki sütunluk hücre (2) = 4.
+@soru C
+Başlık hücresi olarak kullanılan ve içindeki yazıyı varsayılan olarak kalın ve ortalı gösteren etiket hangisidir?
+A) `<td>`
+B) `<tr>`
+C) `<th>`
+D) `<tbody>`
+E) `<caption>`
+A: td normal hücredir.
+B: tr satırdır.
+D: tbody gövde grubudur.
+E: caption tablo başlığıdır, hücre değildir.
+@alt Çözümler
+@cozumler
+
+@unite u5 | Ünite 5: Form Tasarımı ve Veri İletimi
+@mavi Bu ünite ne anlatıyor?
+Kullanıcıdan bilgi almak için form kurmayı anlatır. Farklı giriş alanı türlerini ve verinin sunucuya GET ya da POST ile nasıl gönderildiğini gösterir.
+
+@alt Konu anlatımı
+Sitende "Servis Talebi" formu olsun: müşteri adını, telefonunu, kombi markasını ve arızayı yazsın, "Gönder"e bassın.
+@kod yorumsuz
+<form action="kaydet.php" method="post">
+  <label for="ad">Ad Soyad:</label>
+  <input type="text" id="ad" name="ad" required>
+
+  <input type="tel" name="telefon" placeholder="05xx">
+  <input type="email" name="eposta">
+
+  <select name="marka">
+    <option>Vaillant</option>
+    <option>Baymak</option>
+  </select>
+
+  <input type="radio" name="tip" value="arıza"> Arıza
+  <input type="radio" name="tip" value="bakım"> Bakım
+  <input type="checkbox" name="garanti"> Garantili
+
+  <textarea name="aciklama" rows="4"></textarea>
+  <input type="submit" value="Gönder">
+</form>
+@son
+
+@h Formun parçaları
+| Öğe | Görevi |
+| `<form>` | Formu sarar |
+| `action` | Verinin gönderileceği adres (sunucudaki program) |
+| `method` | Gönderme yöntemi: get ya da post |
+| `<label>` | Alanın açıklama yazısı; `for` ile alana bağlanır |
+| `name` | Verinin sunucudaki adı; **gönderim için gereklidir** |
+| `placeholder` | Alan boşken görünen soluk ipucu yazısı |
+| `required` | Alan doldurulmadan form gönderilmez |
+| `<select>` + `<option>` | Açılır liste |
+| `<textarea>` | Çok satırlı metin alanı |
+
+@h input türleri
+| type | Ne yapar? |
+| text | Tek satır metin |
+| password | Yazılanı nokta ile gizler |
+| email | E-posta biçimini denetler |
+| number | Yalnızca sayı |
+| tel | Telefon |
+| date | Tarih seçici |
+| radio | **Tek seçim** (aynı name'li gruptan yalnızca biri) |
+| checkbox | **Çoklu seçim** (işaret kutusu) |
+| file | Dosya yükleme |
+| submit | Formu gönderir |
+| reset | Formu temizler |
+| hidden | Görünmeyen alan |
+
+@h GET ve POST
+| | GET | POST |
+| Veri nerede? | Adres çubuğunda (URL'de) görünür: `?ad=Ali` | İsteğin gövdesinde gider, adreste görünmez |
+| Güvenlik | Şifre gibi bilgiler için uygun değil | Daha uygun |
+| Boyut | Sınırlı | Büyük veri ve dosya gönderilebilir |
+| Kullanım | Arama kutuları | Üyelik, giriş, sipariş formları |
+Dosya yüklenecekse form `method="post"` ve `enctype="multipart/form-data"` olmalıdır.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- **radio** tek seçim, **checkbox** çoklu seçim.
+- Radio düğmelerinin aynı grupta olması için `name` değerleri **aynı** olmalıdır.
+- POST "tamamen güvenli" değildir; yalnızca veriyi adreste göstermez. Gerçek güvenlik için HTTPS gerekir.
+- `action` adresi, `method` yöntemi belirtir. Karıştırma.
+@sari İpucu
+"Şifre girişi" → password ve POST. "Arama kutusu" → GET.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. form: action (nereye) + method (nasıl).
+2. GET: URL'de görünür, sınırlı. POST: gövdede, büyük veri.
+3. name olmadan alanın verisi gönderilmez.
+4. radio tek seçim, checkbox çoklu seçim.
+5. select + option açılır liste, textarea çok satır.
+6. required zorunlu alan, placeholder ipucu yazısı.
+7. Dosya yükleme: type="file" + enctype="multipart/form-data".
+
+@alt Sorular
+@soru C
+Bir grup seçenekten yalnızca birinin seçilebilmesi için hangi input türü kullanılır?
+A) checkbox
+B) text
+C) radio
+D) submit
+E) file
+A: checkbox çoklu seçime izin verir.
+B: text metin alanıdır.
+D: submit gönderme düğmesidir.
+E: file dosya seçmeye yarar.
+@soru A
+Form verilerinin adres çubuğunda (URL'de) görünerek gönderildiği yöntem hangisidir?
+A) GET
+B) POST
+C) PUT
+D) SEND
+E) ACTION
+B: POST veriyi istek gövdesinde gönderir.
+C: PUT form method değeri olarak kullanılmaz.
+D: SEND diye bir yöntem yoktur.
+E: action bir yöntem değil, adres niteliğidir.
+@soru E
+Form verilerinin gönderileceği sunucu tarafındaki dosyayı belirten nitelik hangisidir?
+A) method
+B) name
+C) type
+D) value
+E) action
+A: method gönderme yöntemidir.
+B: name alanın adıdır.
+C: type alan türüdür.
+D: value alanın değeridir.
+@soru D
+Kullanıcı yazarken karakterlerin nokta ile gizlenmesi için hangi input türü kullanılır?
+A) hidden
+B) text
+C) email
+D) password
+E) tel
+A: hidden alanı tamamen görünmez yapar, kullanıcı yazamaz.
+B: text yazılanı gösterir.
+C: email biçim denetler, gizlemez.
+E: tel telefon içindir.
+@soru B
+Birden çok satır metin girişi için kullanılan form öğesi hangisidir?
+A) `<input type="text">`
+B) `<textarea>`
+C) `<select>`
+D) `<option>`
+E) `<label>`
+A: Tek satırlıktır.
+C: select açılır listedir.
+D: option açılır listenin bir seçeneğidir.
+E: label açıklama yazısıdır.
+@alt Çözümler
+@cozumler
+
+@unite u6 | Ünite 6: Bölüm ve Kanvas Yapılarının Kullanımı
+@mavi Bu ünite ne anlatıyor?
+Sayfayı anlamlı bölümlere ayırmayı (div, span ve HTML5 anlamsal etiketleri) anlatır. canvas etiketiyle JavaScript kullanarak sayfaya çizim yapmayı gösterir.
+
+@alt Konu anlatımı
+@h div ve span
+- `<div>`: **Blok** düzeyinde kutu. Kendi satırını kaplar, alt alta dizilir. Sayfayı bölümlere ayırmak için kullanılır.
+- `<span>`: **Satır içi** kutu. Yalnızca içindeki yazı kadar yer kaplar. Bir cümlenin içindeki tek kelimeyi renklendirmek için kullanılır.
+Bu iki etiket tek başına bir anlam taşımaz; görünüm CSS ile verilir (`class` ve `id` nitelikleriyle).
+
+@h HTML5 anlamsal (semantik) etiketler
+"Anlamsal", etiketin **adının içeriği anlatması** demektir. Bir eve tabela asmak gibi: mutfak, salon, banyo.
+| Etiket | Ne içerir? |
+| `<header>` | Sayfanın ya da bölümün üst kısmı: logo, başlık |
+| `<nav>` | Gezinme menüsü (bağlantılar) |
+| `<main>` | Sayfanın ana içeriği (bir kez) |
+| `<section>` | Konuyla ilgili bölüm |
+| `<article>` | Kendi başına anlamlı içerik: blog yazısı, haber |
+| `<aside>` | Yan içerik: kenar çubuğu, reklam |
+| `<footer>` | Alt bilgi: iletişim, telif |
+| `<figure>` + `<figcaption>` | Resim ve açıklaması |
+Faydaları: Arama motorları sayfayı daha iyi anlar, ekran okuyucular kolay gezinir, kod daha okunaklı olur.
+
+@sema
++--------------------- header ---------------------+
+| Logo   |  nav: Ana Sayfa · Hizmetler · İletişim  |
++------------------------------+-------------------+
+| main                         | aside             |
+|   section: Hizmetlerimiz     |  Kampanyalar      |
+|   article: Kış bakımı yazısı |                   |
++------------------------------+-------------------+
+|                    footer: © Servis              |
++--------------------------------------------------+
+@son
+
+@h canvas
+`<canvas>`, sayfada boş bir **çizim alanı** açar. Çizimi **JavaScript** ile yaparsın.
+@kod js
+<canvas id="tuval" width="200" height="100"></canvas>
+<script>
+  const t = document.getElementById("tuval");   // tuvali bul
+  const ctx = t.getContext("2d");               // 2 boyutlu çizim kalemi al
+  ctx.fillStyle = "red";                        // dolgu rengi
+  ctx.fillRect(10, 10, 80, 50);                 // x=10, y=10, genişlik 80, yükseklik 50
+</script>
+@son
+- `getContext("2d")`: İki boyutlu çizim için "kalemi" verir.
+- `fillRect(x, y, genişlik, yükseklik)`: Dolu dikdörtgen çizer. (0, 0) noktası **sol üst köşedir**.
+- Diğerleri: `strokeRect` (içi boş dikdörtgen), `arc` (daire), `beginPath` / `moveTo` / `lineTo` / `stroke` (çizgi), `fillText` (yazı).
+Sonuç: 200×100 alanın sol üstüne yakın, kırmızı dolu bir dikdörtgen.
+canvas piksel tabanlıdır; SVG ise vektör tabanlıdır.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- div **blok**, span **satır içi**.
+- canvas tek başına çizim yapmaz; çizim **JavaScript** ile yapılır.
+- Canvas'ta y ekseni **aşağı** doğru artar; (0, 0) sol üst köşedir.
+- `<article>` kendi başına anlamlıdır; `<section>` daha geniş bir konu bölümüdür.
+@sari İpucu
+"Menü" → nav. "Telif ve iletişim" → footer. "Kenar çubuğu" → aside. "Blog yazısı" → article.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. div blok, span satır içi.
+2. header, nav, main, section, article, aside, footer.
+3. Anlamsal etiketler: arama motoru ve erişilebilirlik.
+4. canvas + JavaScript = çizim.
+5. getContext("2d") çizim bağlamını verir.
+6. fillRect dolu, strokeRect boş dikdörtgen.
+7. canvas piksel, SVG vektör.
+
+@alt Sorular
+@soru D
+Sayfadaki gezinme menüsü bağlantılarını içermesi amaçlanan HTML5 etiketi hangisidir?
+A) `<aside>`
+B) `<footer>`
+C) `<article>`
+D) `<nav>`
+E) `<span>`
+A: aside yan içeriktir.
+B: footer alt bilgidir.
+C: article bağımsız içeriktir.
+E: span anlamsız satır içi kutudur.
+@soru B
+`<canvas>` öğesine çizim yapmak için kullanılan dil hangisidir?
+A) CSS
+B) JavaScript
+C) SQL
+D) PHP
+E) XML
+A: CSS görünüm verir, canvas'a çizemez.
+C: SQL veritabanı dilidir.
+D: PHP sunucuda çalışır.
+E: XML veri işaretleme dilidir.
+@soru A
+Satır içinde yalnızca içeriği kadar yer kaplayan, anlam taşımayan kapsayıcı etiket hangisidir?
+A) `<span>`
+B) `<div>`
+C) `<section>`
+D) `<header>`
+E) `<main>`
+B: div bloktur, tüm satırı kaplar.
+C: section anlamsal ve bloktur.
+D: header anlamsal ve bloktur.
+E: main anlamsal ve bloktur.
+@soru E
+`ctx.fillRect(20, 30, 100, 50)` komutu ne çizer?
+A) Merkezi (20, 30) olan, yarıçapı 50 daire
+B) (20, 30) noktasından (100, 50) noktasına çizgi
+C) İçi boş bir dikdörtgen
+D) 20 genişliğinde, 30 yüksekliğinde dikdörtgen
+E) Sol üst köşesi (20, 30) olan, 100 genişliğinde ve 50 yüksekliğinde dolu dikdörtgen
+A: Daire için arc kullanılır.
+B: Çizgi için moveTo/lineTo kullanılır.
+C: İçi boş dikdörtgen strokeRect'tir.
+D: Parametrelerin sırası karıştırılmıştır.
+@soru C
+Bir blogdaki tek bir yazı gibi kendi başına anlamlı içerik için en uygun etiket hangisidir?
+A) `<nav>`
+B) `<aside>`
+C) `<article>`
+D) `<div>`
+E) `<span>`
+A: nav menüdür.
+B: aside yan içeriktir.
+D: div anlam taşımaz.
+E: span anlam taşımaz.
+@alt Çözümler
+@cozumler
+
+@unite u7 | Ünite 7: Önemli Web Çatıları ve Kullanımları
+@mavi Bu ünite ne anlatıyor?
+Web geliştirmeyi hızlandıran hazır araçları (çatı ve kütüphane) anlatır. En bilinen ön yüz ve arka yüz çatılarını ve ne işe yaradıklarını tanıtır.
+
+@alt Konu anlatımı
+@h Çatı (framework) nedir?
+Bir ev yaparken her tuğlayı kendin pişirmezsin; hazır tuğla, hazır kapı kullanırsın. **Çatı (framework)**, hazır kod parçaları ve kurallardan oluşan bir iskelettir; projeyi onun kurallarına göre yazarsın. **Kütüphane (library)** ise ihtiyaç duyduğunda çağırdığın hazır fonksiyonlar topluluğudur.
+Kısaca: Kütüphaneyi **sen çağırırsın**, çatı **seni çağırır** (kontrol çatıdadır).
+
+@h Ön yüz ve arka yüz
+- **Ön yüz (front-end)**: Kullanıcının tarayıcıda gördüğü kısım. HTML, CSS, JavaScript.
+- **Arka yüz (back-end)**: Sunucuda çalışan kısım. Veritabanı, kullanıcı girişi, sipariş kaydı.
+- **Tam yığın (full-stack)**: İkisini birden yapmak.
+
+@h Bilinen araçlar
+| Araç | Tür | Ne işe yarar? |
+| **Bootstrap** | CSS çatısı | Hazır düğme, menü, ızgara (grid) sistemi; **duyarlı** tasarım. 12 sütunlu ızgara kullanır |
+| **Tailwind CSS** | CSS çatısı | Küçük hazır sınıflarla tasarım |
+| **jQuery** | JavaScript kütüphanesi | HTML öğelerini kolay seçme ve değiştirme |
+| **React** | JavaScript kütüphanesi (Meta) | Bileşen tabanlı arayüz, sanal DOM |
+| **Angular** | JavaScript/TypeScript çatısı (Google) | Büyük, kapsamlı uygulamalar |
+| **Vue.js** | JavaScript çatısı | Öğrenmesi kolay, aşamalı kullanılabilir |
+| **Node.js** | Çalışma ortamı | JavaScript'i sunucuda çalıştırır |
+| **Express** | Node.js çatısı | Sunucu ve API yazmak |
+| **Laravel** | PHP çatısı | Arka yüz |
+| **Django** | Python çatısı | Arka yüz |
+| **ASP.NET** | C# çatısı (Microsoft) | Arka yüz |
+
+@h Önemli kavramlar
+- **Duyarlı (responsive) tasarım**: Sayfanın telefon, tablet ve bilgisayarda kendini ekrana göre ayarlaması.
+- **Bileşen (component)**: Tekrar kullanılabilir arayüz parçası; örneğin her kombi için aynı "ürün kartı".
+- **DOM**: Tarayıcının sayfayı ağaç şeklinde tuttuğu yapı. JavaScript sayfayı DOM üzerinden değiştirir.
+- **Tek sayfa uygulaması (SPA)**: Sayfa yeniden yüklenmeden içeriğin değiştiği uygulama (React, Angular, Vue ile yapılır).
+- **MVC**: Model (veri), View (görünüm), Controller (kontrol) olarak üç parçaya ayırma deseni.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- React genellikle **kütüphane**, Angular **çatı** olarak geçer.
+- Bootstrap bir **CSS** çatısıdır, JavaScript çatısı değildir (yardımcı JS bileşenleri olsa da).
+- Node.js bir programlama dili değil, JavaScript'in **sunucuda çalışma ortamıdır**.
+@sari İpucu
+Arka yüz eşleştirmesi: PHP → Laravel, Python → Django, C# → ASP.NET, JavaScript → Node.js/Express.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Çatı iskelet ve kural verir; kütüphane çağrılan araçtır.
+2. Ön yüz: tarayıcı. Arka yüz: sunucu.
+3. Bootstrap: CSS, duyarlı, 12 sütunlu ızgara.
+4. React (Meta): bileşen, sanal DOM.
+5. Angular (Google), Vue.js.
+6. Node.js: JavaScript'i sunucuda çalıştırır.
+7. Laravel (PHP), Django (Python), ASP.NET (C#).
+8. Duyarlı tasarım: ekrana uyum.
+
+@alt Sorular
+@soru B
+Duyarlı (responsive) tasarım için hazır CSS sınıfları ve 12 sütunlu ızgara sistemi sunan çatı hangisidir?
+A) Django
+B) Bootstrap
+C) Node.js
+D) Laravel
+E) Express
+A: Django Python arka yüz çatısıdır.
+C: Node.js sunucu çalışma ortamıdır.
+D: Laravel PHP arka yüz çatısıdır.
+E: Express Node.js sunucu çatısıdır.
+@soru E
+JavaScript kodlarının tarayıcı dışında, sunucu tarafında çalıştırılmasını sağlayan ortam hangisidir?
+A) React
+B) Bootstrap
+C) jQuery
+D) Vue.js
+E) Node.js
+A, C, D: Bunlar tarayıcıda çalışan ön yüz araçlarıdır.
+B: Bootstrap bir CSS çatısıdır.
+@soru A
+Python programlama dili ile web uygulaması geliştirmek için kullanılan çatı hangisidir?
+A) Django
+B) Laravel
+C) Angular
+D) ASP.NET
+E) Bootstrap
+B: Laravel PHP içindir.
+C: Angular ön yüz çatısıdır (TypeScript).
+D: ASP.NET C# içindir.
+E: Bootstrap CSS içindir.
+@soru C
+Tekrar kullanılabilir arayüz parçalarına ne ad verilir?
+A) Protokol
+B) Sunucu
+C) Bileşen (component)
+D) Alan adı
+E) Önbellek
+A: Protokol iletişim kuralıdır.
+B: Sunucu hizmet veren bilgisayardır.
+D: Alan adı site adresidir.
+E: Önbellek geçici depolamadır.
+@soru D
+Sayfa yeniden yüklenmeden içeriğin dinamik olarak değiştiği web uygulamalarına ne ad verilir?
+A) Statik site
+B) Web 1.0
+C) MVC
+D) Tek sayfa uygulaması (SPA)
+E) FTP
+A: Statik site içeriği değişmez.
+B: Web 1.0 durağandır.
+C: MVC bir tasarım desenidir.
+E: FTP dosya aktarım protokolüdür.
+@alt Çözümler
+@cozumler
+
+@unite u8 | Ünite 8: Web Teknolojisinin Geleceği
+@mavi Bu ünite ne anlatıyor?
+Web'in nereye gittiğini anlatır: anlamsal web, Web 3.0, yapay zekâ, nesnelerin interneti, artırılmış gerçeklik ve yeni web uygulama türleri.
+
+@alt Konu anlatımı
+@h Anlamsal web ve Web 3.0
+Bugün bilgisayar bir sayfadaki "Ankara" kelimesini sadece harf dizisi olarak görür. **Anlamsal (semantik) web**'de veri, anlamıyla birlikte etiketlenir: "Ankara bir şehirdir, Türkiye'nin başkentidir." Böylece makineler veriyi **anlayabilir** ve birbirine bağlayabilir. Tim Berners-Lee'nin vizyonudur. Kullanılan teknolojiler: **RDF**, **OWL** (ontoloji), bağlı veri.
+**Web 3.0** anlamsal webi, yapay zekâyı ve **merkeziyetsizliği** (blokzincir) birleştirir. Veri tek bir şirketin sunucusunda değil, ağa dağıtılmış olarak tutulur.
+
+@h Yeni teknolojiler
+| Teknoloji | Ne demek? | Örnek |
+| **Nesnelerin İnterneti (IoT)** | Eşyaların internete bağlanıp veri alışverişi yapması | Telefondan kontrol edilen akıllı kombi termostatı |
+| **Yapay zekâ** | Öneri, sohbet botu, otomatik çeviri | Sitede 7/24 cevap veren destek botu |
+| **Artırılmış gerçeklik (AR)** | Gerçek görüntünün üstüne sanal bilgi eklemek | Kameradan bakınca kombinin parçalarının adlarını görmek |
+| **Sanal gerçeklik (VR)** | Tamamen sanal bir ortama girmek | Sanal mağaza turu |
+| **Blokzincir** | Değiştirilemeyen, dağıtık kayıt defteri | Kripto paralar |
+| **Bulut bilişim** | Sunucu, depolama ve yazılımı internetten kiralamak | Müşteri kayıtlarını bulutta tutmak |
+
+@h Yeni web uygulama türleri
+- **Aşamalı web uygulaması (PWA)**: Web sitesi gibi açılır ama telefon uygulaması gibi davranır: ana ekrana eklenir, **çevrimdışı** çalışabilir, bildirim gönderir. Arkada **service worker** adlı betik çalışır.
+- **WebAssembly**: Tarayıcıda neredeyse makine hızında kod çalıştırmayı sağlar (C, C++, Rust ile yazılmış kodlar).
+- **Sunucusuz (serverless) mimari**: Geliştirici sunucuyu yönetmez, yalnızca fonksiyon yazar; bulut sağlayıcı çalıştırır.
+- **Sesli arama ve erişilebilirlik**: Herkesin, engelli kullanıcılar dahil, Web'i kullanabilmesi giderek daha önemli hâle geliyor.
+
+@alt Sınavda böyle sorarlar
+@kirmizi Tuzak
+- AR gerçek dünyaya **ekler**; VR tamamen **sanal** bir ortama taşır.
+- PWA bir uygulama mağazasından indirilmek **zorunda değildir**; tarayıcıdan yüklenir.
+- Anlamsal web "anlamsal HTML etiketleri" (header, nav) ile aynı şey değildir; verinin anlamını makinelere anlatmaktır.
+@sari İpucu
+"Çevrimdışı çalışma" + "ana ekrana ekleme" → PWA. "Eşyaların internete bağlanması" → IoT. "Merkeziyetsiz" → Web 3.0 ve blokzincir.
+
+@alt Ezberlenecekler
+@gri Ezber listesi
+1. Anlamsal web: makineler verinin anlamını anlar (RDF, OWL).
+2. Web 3.0: anlamsal + yapay zekâ + merkeziyetsiz.
+3. IoT: eşyaların internete bağlanması.
+4. AR ekler, VR taşır.
+5. PWA: çevrimdışı, ana ekran, bildirim; service worker.
+6. WebAssembly: tarayıcıda hızlı kod.
+7. Bulut ve sunucusuz mimari.
+
+@alt Sorular
+@soru A
+Web sitesi olarak açılan ancak ana ekrana eklenebilen ve çevrimdışı çalışabilen uygulama türü hangisidir?
+A) Aşamalı web uygulaması (PWA)
+B) Statik web sitesi
+C) Masaüstü uygulaması
+D) FTP sunucusu
+E) Web 1.0 sitesi
+B: Statik site çevrimdışı çalışmaz.
+C: Masaüstü uygulaması tarayıcıda açılmaz.
+D: FTP dosya aktarımıdır.
+E: Web 1.0 durağan sitelerdir.
+@soru C
+Gerçek dünya görüntüsünün üzerine dijital bilgiler ekleyen teknoloji hangisidir?
+A) Sanal gerçeklik
+B) Blokzincir
+C) Artırılmış gerçeklik
+D) Bulut bilişim
+E) WebAssembly
+A: VR tamamen sanal ortamdır.
+B: Blokzincir kayıt teknolojisidir.
+D: Bulut kaynak kiralamadır.
+E: WebAssembly hızlı kod çalıştırmadır.
+@soru E
+Verilerin anlamlarıyla birlikte tanımlanarak makineler tarafından anlaşılabildiği web yaklaşımı hangisidir?
+A) Web 1.0
+B) Duyarlı web
+C) Statik web
+D) Karanlık web
+E) Anlamsal web
+A: Web 1.0 durağan, yalnızca okunur sayfalardır.
+B: Duyarlı tasarım ekrana uyumdur.
+C: Statik web içeriği değişmeyen sayfalardır.
+D: Karanlık web, arama motorlarınca dizinlenmeyen gizli ağ bölümüdür.
+@soru B
+Akıllı termostatın internet üzerinden telefonla kontrol edilmesi hangi teknolojiye örnektir?
+A) WebAssembly
+B) Nesnelerin İnterneti (IoT)
+C) Sanal gerçeklik
+D) Anlamsal web
+E) Web 1.0
+A: WebAssembly tarayıcıda kod hızlandırmadır.
+C: VR sanal ortamdır.
+D: Anlamsal web verinin anlamıyla ilgilidir.
+E: Web 1.0 eski durağan web'dir.
+@soru D
+PWA'ların çevrimdışı çalışmasını ve bildirim göndermesini sağlayan, arka planda çalışan betik hangisidir?
+A) DNS
+B) Cookie
+C) iframe
+D) Service worker
+E) Canvas
+A: DNS adres çözümlemesidir.
+B: Cookie küçük veri dosyasıdır.
+C: iframe sayfa gömmedir.
+E: Canvas çizim alanıdır.
+@alt Çözümler
+@cozumler
+
+@bolum deneme1 | Deneme Sınavı 1 (20 soru · 30 dakika)
+@sifirla
+@sari Nasıl çöz?
+30 dakika tut. Cevapları kâğıda yaz, sonra anahtara bak. Net = doğru − yanlış ÷ 4.
+@soru D
+HTML'nin açılımı aşağıdakilerden hangisidir?
+A) High Text Machine Language
+B) Hyper Transfer Markup Language
+C) Home Tool Markup Language
+D) HyperText Markup Language
+E) HyperText Machine Language
+*: HyperText Markup Language: köprü metni işaretleme dili.
+@soru A
+Web standartlarını belirleyen kuruluş hangisidir?
+A) W3C
+B) CERN
+C) DNS
+D) HTTP
+E) ICANN
+*: W3C. CERN Web'in doğduğu yerdir; ICANN alan adlarını yönetir.
+@soru C
+HTTPS'teki "S" harfi neyi ifade eder?
+A) Server
+B) Style
+C) Secure (güvenli)
+D) Static
+E) Script
+*: Secure; veri şifreli iletilir.
+@soru E
+Aşağıdakilerden hangisi istemci-sunucu modelinde istemciye örnektir?
+A) Veritabanı sunucusu
+B) DNS sunucusu
+C) Web sunucusu
+D) Dosya sunucusu
+E) Web tarayıcısı
+*: Tarayıcı isteği gönderen taraftır.
+@soru B
+En büyük ve en önemli başlığı oluşturan etiket hangisidir?
+A) `<h6>`
+B) `<h1>`
+C) `<head>`
+D) `<title>`
+E) `<header>`
+*: h1 en büyük başlıktır. title sekmededir, head görünmez.
+@soru D
+Metni kalın ve "önemli" anlamıyla vurgulayan etiket hangisidir?
+A) `<em>`
+B) `<i>`
+C) `<u>`
+D) `<strong>`
+E) `<mark>`
+*: strong kalın ve önemlidir. em italik vurgudur.
+@soru A
+Türkçe karakterlerin doğru görünmesi için head içine yazılması gereken etiket hangisidir?
+A) `<meta charset="UTF-8">`
+B) `<title>`
+C) `<link>`
+D) `<script>`
+E) `<br>`
+*: UTF-8 karakter kodlaması Türkçe harfleri kapsar.
+@soru C
+Bağlantıya tıklandığında sayfanın yeni sekmede açılmasını sağlayan nitelik hangisidir?
+A) href="_new"
+B) src="_blank"
+C) target="_blank"
+D) rel="new"
+E) alt="_blank"
+*: target="_blank" yeni sekmede açar.
+@soru E
+Saydam arka planı destekleyen ve kayıpsız sıkıştırma yapan resim biçimi hangisidir?
+A) JPEG
+B) BMP
+C) MP4
+D) MP3
+E) PNG
+*: PNG saydamlık destekler. MP4 video, MP3 sestir.
+@soru B
+Sesin, sayfa açılır açılmaz kendiliğinden çalmasını sağlayan nitelik hangisidir?
+A) controls
+B) autoplay
+C) loop
+D) poster
+E) muted
+*: autoplay otomatik başlatır.
+@soru D
+Tabloda veri hücresi oluşturan etiket hangisidir?
+A) `<tr>`
+B) `<th>`
+C) `<table>`
+D) `<td>`
+E) `<caption>`
+*: td = table data.
+@soru A
+Hücrelerin yan yana sütunları birleştirmesini sağlayan nitelik hangisidir?
+A) colspan
+B) rowspan
+C) cellspacing
+D) cellpadding
+E) border
+*: colspan sütun (yatay) birleştirir.
+@soru C
+Form içindeki bir alanın doldurulmadan gönderilmemesini sağlayan nitelik hangisidir?
+A) placeholder
+B) value
+C) required
+D) readonly
+E) hidden
+*: required zorunlu yapar. placeholder yalnızca ipucu yazısıdır.
+@soru E
+Birden fazla seçeneğin aynı anda işaretlenebildiği input türü hangisidir?
+A) radio
+B) submit
+C) text
+D) password
+E) checkbox
+*: checkbox çoklu seçimdir.
+@soru B
+Şifre içeren bir giriş formu için en uygun gönderme yöntemi hangisidir?
+A) GET
+B) POST
+C) LINK
+D) HEAD
+E) HREF
+*: POST veriyi adreste göstermez. (HTTPS ile birlikte kullanılmalıdır.)
+@soru D
+Sayfanın alt kısmında telif ve iletişim bilgilerini içeren HTML5 etiketi hangisidir?
+A) `<header>`
+B) `<nav>`
+C) `<aside>`
+D) `<footer>`
+E) `<main>`
+*: footer alt bilgidir.
+@soru A
+`<div>` etiketi ile ilgili hangisi doğrudur?
+A) Blok düzeyinde bir kapsayıcıdır.
+B) Satır içi bir kapsayıcıdır.
+C) Resim eklemek için kullanılır.
+D) Yalnızca head içinde kullanılır.
+E) Kapanış etiketi yoktur.
+*: div bloktur; satır içi olan span'dir.
+@soru C
+Canvas üzerinde içi boş bir dikdörtgen çizen metot hangisidir?
+A) fillRect
+B) fillText
+C) strokeRect
+D) getContext
+E) arc
+*: strokeRect çerçeve çizer; fillRect içi dolu çizer.
+@soru E
+Google tarafından geliştirilen, TypeScript tabanlı ön yüz çatısı hangisidir?
+A) React
+B) Laravel
+C) Django
+D) Bootstrap
+E) Angular
+*: Angular Google'ındır; React Meta'nındır.
+@soru B
+Eşyaların internete bağlanarak birbiriyle veri alışverişi yapmasına ne ad verilir?
+A) Anlamsal web
+B) Nesnelerin İnterneti
+C) Bulut bilişim
+D) PWA
+E) DNS
+*: Nesnelerin İnterneti (IoT).
+@h Cevap anahtarı
+@anahtar
+@h Kısa açıklamalar
+@cozumler kisa
+
+@bolum deneme2 | Deneme Sınavı 2 (20 soru · 30 dakika)
+@sifirla
+@soru B
+Web'in üç temel bileşeni olarak Tim Berners-Lee'nin geliştirdiği üçlü hangisidir?
+A) CSS, PHP, SQL
+B) HTML, HTTP, URL
+C) Java, C, Python
+D) DNS, FTP, SMTP
+E) JPEG, PNG, GIF
+*: HTML (içerik), HTTP (iletişim), URL (adres).
+@soru E
+Sayfaya etkileşim ve hareket kazandıran dil hangisidir?
+A) HTML
+B) CSS
+C) XML
+D) SQL
+E) JavaScript
+*: JavaScript etkileşim katar.
+@soru A
+Web 1.0 döneminin temel özelliği hangisidir?
+A) Kullanıcının yalnızca içerik okuduğu durağan sayfalar
+B) Sosyal medya paylaşımları
+C) Merkeziyetsiz blokzincir uygulamaları
+D) Yapay zekâ destekli öneriler
+E) Kullanıcıların içerik ürettiği wikiler
+*: Web 1.0 okunur ve durağandır. B ve E Web 2.0'dır, C ve D Web 3.0'dır.
+@soru C
+HTML'de yorum satırı nasıl yazılır?
+A) // yorum
+B) # yorum
+C) `<!-- yorum -->`
+D) /* yorum */
+E) ' yorum
+*: HTML yorumu `<!-- -->` ile yazılır. /* */ CSS'te, // JavaScript'te kullanılır.
+@soru D
+Kimyasal formüldeki "H₂O" ifadesinde 2 rakamını aşağıda göstermek için hangi etiket kullanılır?
+A) `<sup>`
+B) `<small>`
+C) `<mark>`
+D) `<sub>`
+E) `<em>`
+*: sub alt simge, sup üst simgedir.
+@soru B
+Madde işaretli (sırasız) liste oluşturmak için hangi etiket kullanılır?
+A) `<ol>`
+B) `<ul>`
+C) `<dl>`
+D) `<dt>`
+E) `<menu>`
+*: ul = unordered list.
+@soru E
+`<img>` etiketinde resim dosyasının yolunu belirten nitelik hangisidir?
+A) href
+B) alt
+C) link
+D) path
+E) src
+*: src kaynak dosyayı gösterir; href bağlantı içindir.
+@soru A
+Videonun bittiğinde yeniden başlamasını sağlayan nitelik hangisidir?
+A) loop
+B) autoplay
+C) controls
+D) poster
+E) muted
+*: loop tekrar oynatır.
+@soru C
+Bir video için tarayıcının desteklediği biçimi seçebilmesi amacıyla birden çok dosya vermeye yarayan etiket hangisidir?
+A) `<track>`
+B) `<embed>`
+C) `<source>`
+D) `<param>`
+E) `<link>`
+*: video içine birden çok source yazılır.
+@soru D
+Bir hücrenin dikey olarak iki satırı kaplamasını sağlayan kod hangisidir?
+A) `<td colspan="2">`
+B) `<tr rowspan="2">`
+C) `<th colspan="2">`
+D) `<td rowspan="2">`
+E) `<table rowspan="2">`
+*: rowspan hücreye (td/th) yazılır, satırları birleştirir.
+@soru B
+Tablonun alt bilgi (toplam satırı gibi) bölümünü gruplayan etiket hangisidir?
+A) `<thead>`
+B) `<tfoot>`
+C) `<tbody>`
+D) `<footer>`
+E) `<caption>`
+*: tfoot tablo alt bölümüdür; footer sayfa alt bilgisidir.
+@soru E
+Açılır liste oluşturmak için hangi etiketler birlikte kullanılır?
+A) `<ul>` ve `<li>`
+B) `<input>` ve `<label>`
+C) `<table>` ve `<tr>`
+D) `<form>` ve `<textarea>`
+E) `<select>` ve `<option>`
+*: select açılır listeyi, option seçenekleri oluşturur.
+@soru A
+Dosya yükleyen bir formda `enctype` değeri ne olmalıdır?
+A) multipart/form-data
+B) text/plain
+C) application/json
+D) image/png
+E) text/html
+*: Dosya göndermek için multipart/form-data gerekir.
+@soru C
+Form alanı boşken içinde soluk renkte görünen ipucu yazısını belirleyen nitelik hangisidir?
+A) value
+B) required
+C) placeholder
+D) name
+E) label
+*: placeholder ipucu yazısıdır; value gerçek değerdir.
+@soru D
+Kenar çubuğu gibi ana içerikle dolaylı ilgili içerik için kullanılan etiket hangisidir?
+A) `<main>`
+B) `<section>`
+C) `<nav>`
+D) `<aside>`
+E) `<article>`
+*: aside yan içeriktir.
+@soru B
+Canvas'ta (0, 0) koordinatı nerededir?
+A) Alanın tam ortası
+B) Sol üst köşe
+C) Sol alt köşe
+D) Sağ üst köşe
+E) Sağ alt köşe
+*: Canvas'ta başlangıç sol üst köşedir, y aşağı doğru artar.
+@soru E
+Aşağıdaki eşleştirmelerden hangisi yanlıştır?
+A) Laravel - PHP
+B) Django - Python
+C) ASP.NET - C#
+D) Express - Node.js
+E) Bootstrap - SQL
+*: Bootstrap bir CSS çatısıdır, SQL ile ilgisi yoktur.
+@soru C
+Meta tarafından geliştirilen, bileşen tabanlı ve sanal DOM kullanan JavaScript kütüphanesi hangisidir?
+A) Angular
+B) Vue.js
+C) React
+D) jQuery
+E) Bootstrap
+*: React Meta'nın kütüphanesidir.
+@soru A
+Kullanıcıyı tamamen sanal bir ortama taşıyan teknoloji hangisidir?
+A) Sanal gerçeklik (VR)
+B) Artırılmış gerçeklik (AR)
+C) Nesnelerin İnterneti
+D) Bulut bilişim
+E) PWA
+*: VR tamamen sanaldır; AR gerçeğe ekler.
+@soru D
+C, C++ ya da Rust ile yazılmış kodların tarayıcıda yüksek hızda çalışmasını sağlayan teknoloji hangisidir?
+A) jQuery
+B) DNS
+C) Bootstrap
+D) WebAssembly
+E) RDF
+*: WebAssembly tarayıcıda hızlı ikili kod çalıştırır.
+@h Cevap anahtarı
+@anahtar
+@h Kısa açıklamalar
+@cozumler kisa
+
+@bolum ozet | Sınavdan önceki gece: 2 sayfalık özet
+| Ünite | Mutlaka bil |
+| 1 | Tim Berners-Lee, 1989, CERN. HTML içerik, CSS görünüm, JS etkileşim. HTTP iletişim, HTTPS güvenli, URL adres, DNS isim → IP. İstemci/sunucu. Web 1.0 okunur, 2.0 etkileşimli, 3.0 anlamsal. W3C standart. |
+| 2 | DOCTYPE, html, head (görünmez), title (sekme), body (görünür). h1-h6, p, br, hr, strong/b, em/i, sub/sup. ul sırasız, ol sıralı, li. a href, target="_blank". meta charset="UTF-8". |
+| 3 | img src + alt (kapanmaz). audio/video: controls, autoplay, muted, loop, poster (video). source çoklu biçim. PNG saydam, SVG vektör, GIF animasyon. iframe gömme. |
+| 4 | table → tr → td/th. caption başlık. thead/tbody/tfoot. colspan yatay, rowspan dikey birleştirme. |
+| 5 | form action (nereye), method (nasıl). GET URL'de, POST gövdede. name şart. radio tek, checkbox çok. select/option, textarea. required, placeholder. Dosya: multipart/form-data. |
+| 6 | div blok, span satır içi. header, nav, main, section, article, aside, footer. canvas + JavaScript: getContext("2d"), fillRect, strokeRect. (0,0) sol üst. |
+| 7 | Çatı iskelet, kütüphane araç. Bootstrap CSS (12 sütun, duyarlı). React (Meta), Angular (Google), Vue. Node.js sunucuda JS. Laravel PHP, Django Python, ASP.NET C#. SPA, bileşen, MVC. |
+| 8 | Anlamsal web (RDF, OWL). Web 3.0 merkeziyetsiz. IoT, AR ekler, VR taşır. PWA: çevrimdışı, service worker. WebAssembly. Bulut, sunucusuz. |
+@kirmizi Son 5 tuzak
+1. title sekmede, h1 sayfada.
+2. Resimde src, bağlantıda href.
+3. colspan yatay, rowspan dikey.
+4. radio tek seçim, checkbox çoklu seçim.
+5. 4 yanlış 1 doğruyu götürür. İki şıkka inemediysen boş bırak.
