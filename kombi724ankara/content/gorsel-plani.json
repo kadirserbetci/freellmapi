@@ -1,0 +1,418 @@
+{
+ "ortak": "Photorealistic professional photograph, natural soft light, sharp focus, horizontal 16:9. Typical residential apartment in Turkey. White wall-hung gas combi boiler of the kind used in Turkish homes. Absolutely no text, no letters, no numbers, no logos, no brand names, no labels, no stickers, no serial numbers anywhere in the image. Realistic hands with five fingers, technically correct pipe connections, uncluttered composition.",
+ "gorseller": [
+  {
+   "no": 1,
+   "dosya": "hero/ankara-kombi-servisi",
+   "kullanim": "Ana sayfa büyük görsel",
+   "istem": "A modern, clean Turkish apartment kitchen corner. A white wall-hung condensing combi boiler is mounted on a light wall, with neat copper and white pipes and valves underneath. A professional technician in a navy work uniform checks the boiler front panel. Calm, premium, trustworthy atmosphere.",
+   "alt": ""
+  },
+  {
+   "no": 2,
+   "dosya": "kombi-tamiri/kombi-tamiri",
+   "kullanim": "Kombi Tamiri",
+   "istem": "A technician in a navy uniform repairs a wall-hung combi boiler with the front cover removed. The internal components are visible: heat exchanger, fan, pump and tidy wiring. He uses a screwdriver; a toolbox is on the floor of a utility room.",
+   "alt": ""
+  },
+  {
+   "no": 3,
+   "dosya": "kombi-bakimi/kombi-bakimi",
+   "kullanim": "Kombi Bakımı",
+   "istem": "A technician performs annual maintenance on a wall-hung combi boiler. He gently cleans the burner area with a soft brush. The front cover is placed aside and a clean protective cloth lies on the floor.",
+   "alt": ""
+  },
+  {
+   "no": 4,
+   "dosya": "kombi-revizyonu/kombi-revizyonu",
+   "kullanim": "Kombi Revizyonu",
+   "istem": "An opened combi boiler with new replacement parts (gaskets, a pump, a sensor) laid out neatly on a cloth. Technician hands inspect the internal hydraulic group.",
+   "alt": ""
+  },
+  {
+   "no": 5,
+   "dosya": "anakart-tamiri/kombi-anakart-tamiri",
+   "kullanim": "Kombi Anakart Tamiri",
+   "istem": "An electronics repair workbench with a combi boiler control circuit board showing relays, capacitors, resistors, connectors and terminal blocks. A technician holds a digital multimeter probe and a soldering iron. Anti-static mat, magnifier lamp. No writing on the board.",
+   "alt": ""
+  },
+  {
+   "no": 6,
+   "dosya": "petek-temizligi/petek-temizleme-makinesi",
+   "kullanim": "Petek Temizliği",
+   "istem": "Radiator flushing in a Turkish apartment. A compact power-flush machine on the floor is connected with two flexible hoses to the valves of a white panel radiator under a window. A technician monitors the machine; protective covers are on the floor.",
+   "alt": ""
+  },
+  {
+   "no": 7,
+   "dosya": "kombi-tamiri/kombi-ariza-tespiti",
+   "kullanim": "Kombi Arıza Tespiti",
+   "istem": "A technician diagnoses a wall-hung combi boiler, holding a combustion analyzer probe near the boiler flue connection, with a notebook in his other hand.",
+   "alt": ""
+  },
+  {
+   "no": 8,
+   "dosya": "kombi-parcalari/kombi-manometre",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "Extreme close-up of an analog boiler pressure gauge (manometer) with a white dial and a black needle pointing at about 1.5. The dial has simple tick marks only and no text. It is mounted at the bottom of a white combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 9,
+   "dosya": "kombi-parcalari/kombi-genlesme-tanki",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A red cylindrical expansion vessel inside an opened wall-hung combi boiler, with its small air valve on the side, connected to the heating pipe.",
+   "alt": ""
+  },
+  {
+   "no": 10,
+   "dosya": "kombi-parcalari/kombi-sirkulasyon-pompasi",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A combi boiler circulation pump (round motor head with cable, brass pump body) inside an opened boiler, connected to the hydraulic group.",
+   "alt": ""
+  },
+  {
+   "no": 11,
+   "dosya": "kombi-parcalari/kombi-ana-esanjor",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The main heat exchanger of a condensing combi boiler (stainless steel coil block) seen inside the opened boiler.",
+   "alt": ""
+  },
+  {
+   "no": 12,
+   "dosya": "kombi-parcalari/kombi-plakali-esanjor",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A small stainless steel plate heat exchanger for domestic hot water, mounted on the hydraulic group of an opened combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 13,
+   "dosya": "kombi-parcalari/kombi-uc-yollu-vana",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The three-way diverter valve with its small motor actuator on the brass hydraulic group of an opened combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 14,
+   "dosya": "kombi-parcalari/kombi-gaz-valfi",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The gas valve of a combi boiler (metal body with coils and connectors) inside the opened boiler, at the gas inlet pipe.",
+   "alt": ""
+  },
+  {
+   "no": 15,
+   "dosya": "kombi-parcalari/kombi-fan-motoru",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The fan (blower) of a condensing combi boiler: a round metal housing with a motor, mounted on top of the combustion chamber.",
+   "alt": ""
+  },
+  {
+   "no": 16,
+   "dosya": "kombi-parcalari/kombi-hava-prosestati",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A small air pressure switch with two thin silicone tubes connected, inside a combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 17,
+   "dosya": "kombi-parcalari/kombi-ntc-sensoru",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A small NTC temperature sensor clipped onto a copper pipe inside a combi boiler, with a two-wire connector.",
+   "alt": ""
+  },
+  {
+   "no": 18,
+   "dosya": "kombi-parcalari/kombi-akis-turbini",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A flow sensor (turbine) with a small cable connector on the cold water inlet of a combi boiler's hydraulic group.",
+   "alt": ""
+  },
+  {
+   "no": 19,
+   "dosya": "kombi-parcalari/kombi-emniyet-ventili",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A brass pressure relief safety valve with a small lever and drain outlet on a combi boiler's hydraulic group.",
+   "alt": ""
+  },
+  {
+   "no": 20,
+   "dosya": "kombi-parcalari/kombi-doldurma-muslugu",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The small filling tap (knob) under a combi boiler between the pipes, with a hand turning it gently.",
+   "alt": ""
+  },
+  {
+   "no": 21,
+   "dosya": "kombi-parcalari/kombi-otomatik-hava-purjoru",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A small brass automatic air vent with a cap on top of the circulation pump in an opened boiler.",
+   "alt": ""
+  },
+  {
+   "no": 22,
+   "dosya": "kombi-parcalari/kombi-atesleme-elektrodu",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "Ignition and ionisation electrodes (thin metal rods with ceramic insulators) at the burner of an opened combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 23,
+   "dosya": "kombi-parcalari/kombi-bruler",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The cylindrical burner of a condensing combi boiler, removed and held in gloved hands for inspection.",
+   "alt": ""
+  },
+  {
+   "no": 24,
+   "dosya": "kombi-parcalari/kombi-anakart",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A combi boiler control circuit board on a bench, top view, with relays, capacitors and connectors, and no writing.",
+   "alt": ""
+  },
+  {
+   "no": 25,
+   "dosya": "kombi-parcalari/kombi-tesisat-filtresi",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A heating system magnetic filter installed on the return pipe under a combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 26,
+   "dosya": "kombi-parcalari/kombi-su-basinc-sensoru",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "A small water pressure sensor with a wire connector on the brass hydraulic group of a combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 27,
+   "dosya": "kombi-parcalari/kombi-kondens-sifonu",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The condensate trap (siphon) at the bottom of a condensing combi boiler with a flexible drain hose.",
+   "alt": ""
+  },
+  {
+   "no": 28,
+   "dosya": "kombi-parcalari/kombi-baca-baglantisi",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The top of a wall-hung condensing combi boiler with a white concentric (pipe-in-pipe) flue elbow going into the wall.",
+   "alt": ""
+  },
+  {
+   "no": 29,
+   "dosya": "kombi-parcalari/yogusmali-kombi-baca-disi",
+   "kullanim": "Kombi parçası sayfası",
+   "istem": "The exterior wall of a Turkish apartment with a white concentric flue terminal coming out of the wall and a light plume of water vapour.",
+   "alt": ""
+  },
+  {
+   "no": 30,
+   "dosya": "blog/ankara-kis-sartlarinda-verimli-isinma",
+   "kullanim": "Blog kapağı",
+   "istem": "A cozy Turkish living room on a snowy winter evening, warm light, a white panel radiator under the window, snow visible outside.",
+   "alt": ""
+  },
+  {
+   "no": 31,
+   "dosya": "blog/dogal-gaz-faturasi-nasil-okunur",
+   "kullanim": "Blog kapağı",
+   "istem": "A residential natural gas meter on a wall; its digits are out of focus and unreadable. A hand holds a blank paper envelope.",
+   "alt": ""
+  },
+  {
+   "no": 32,
+   "dosya": "blog/internetteki-hata-kodu-listeleri-neden-yaniltir",
+   "kullanim": "Blog kapağı",
+   "istem": "A person holding a smartphone in front of a combi boiler whose display glows with abstract symbols. Neither the phone screen nor the display has readable characters.",
+   "alt": ""
+  },
+  {
+   "no": 33,
+   "dosya": "blog/kis-oncesi-kombi-bakimi",
+   "kullanim": "Blog kapağı",
+   "istem": "A technician servicing a combi boiler in autumn; orange leaves are visible through the window.",
+   "alt": ""
+  },
+  {
+   "no": 34,
+   "dosya": "blog/kis-ortasi-kombi-kontrol-listesi",
+   "kullanim": "Blog kapağı",
+   "istem": "A homeowner checking the pressure gauge under a combi boiler in winter, with a warm sweater and a mug on the counter.",
+   "alt": ""
+  },
+  {
+   "no": 35,
+   "dosya": "blog/kis-ortasinda-kombi-bozulursa",
+   "kullanim": "Blog kapağı",
+   "istem": "A family wrapped in blankets in a cold apartment in winter, with a combi boiler on the kitchen wall in the background.",
+   "alt": ""
+  },
+  {
+   "no": 36,
+   "dosya": "blog/kombi-arizasinin-erken-belirtileri",
+   "kullanim": "Blog kapağı",
+   "istem": "A small water drop under a combi boiler's pipes and a slightly discoloured spot on the wall.",
+   "alt": ""
+  },
+  {
+   "no": 37,
+   "dosya": "blog/kombi-bakim-ucretini-etkileyen-faktorler",
+   "kullanim": "Blog kapağı",
+   "istem": "A technician's open toolbox with a set of maintenance tools and new gaskets next to a combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 38,
+   "dosya": "blog/kombi-bakimi-ne-siklikla-yapilmali",
+   "kullanim": "Blog kapağı",
+   "istem": "A wall calendar with no text, made of blank colored squares, next to a clean combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 39,
+   "dosya": "blog/kombi-bakiminda-teknisyene-sorulacak-sorular",
+   "kullanim": "Blog kapağı",
+   "istem": "A homeowner talking with a technician in a navy uniform in front of an opened combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 40,
+   "dosya": "blog/kombi-garantisi-nasil-isler",
+   "kullanim": "Blog kapağı",
+   "istem": "A brand-new white combi boiler freshly installed on a wall, with protective film edges and clean new pipes.",
+   "alt": ""
+  },
+  {
+   "no": 41,
+   "dosya": "blog/kombi-hata-kodu-dogru-nasil-okunur",
+   "kullanim": "Blog kapağı",
+   "istem": "Close-up of a combi boiler control panel with a glowing display showing a simple abstract warning icon and no characters.",
+   "alt": ""
+  },
+  {
+   "no": 42,
+   "dosya": "blog/kombi-kullaniminda-sik-yapilan-hatalar",
+   "kullanim": "Blog kapağı",
+   "istem": "A towel hung over a panel radiator and a closed radiator valve, in a dim room.",
+   "alt": ""
+  },
+  {
+   "no": 43,
+   "dosya": "blog/kombi-mi-isi-pompasi-mi",
+   "kullanim": "Blog kapağı",
+   "istem": "The outdoor unit of an air-source heat pump on a balcony, next to a window, in winter. No logos.",
+   "alt": ""
+  },
+  {
+   "no": 44,
+   "dosya": "blog/kombi-mi-merkezi-sistem-mi",
+   "kullanim": "Blog kapağı",
+   "istem": "An apartment block in Ankara in winter, with flue terminals on the facade and snow on the balconies.",
+   "alt": ""
+  },
+  {
+   "no": 45,
+   "dosya": "blog/kombi-model-ve-seri-numarasi-nasil-bulunur",
+   "kullanim": "Blog kapağı",
+   "istem": "A hand with a flashlight lighting up a blank, unreadable rating plate on the side of a combi boiler.",
+   "alt": ""
+  },
+  {
+   "no": 46,
+   "dosya": "blog/kombi-parcasi-degisiminde-dikkat-edilecekler",
+   "kullanim": "Blog kapağı",
+   "istem": "An old worn boiler pump and a new pump side by side on a workbench.",
+   "alt": ""
+  },
+  {
+   "no": 47,
+   "dosya": "blog/kombi-servisi-cagirmadan-once-kontrol-listesi",
+   "kullanim": "Blog kapağı",
+   "istem": "A homeowner checking the gas valve under a combi boiler, with a hand on the yellow-handled valve.",
+   "alt": ""
+  },
+  {
+   "no": 48,
+   "dosya": "blog/kombi-servisi-secerken-dikkat-edilecekler",
+   "kullanim": "Blog kapağı",
+   "istem": "A technician in a navy uniform arriving at an apartment door with a toolbox; a friendly greeting.",
+   "alt": ""
+  },
+  {
+   "no": 49,
+   "dosya": "blog/kombi-tamir-mi-yenisi-mi",
+   "kullanim": "Blog kapağı",
+   "istem": "An old yellowed combi boiler on a kitchen wall next to a modern new white condensing combi boiler (side-by-side comparison scene).",
+   "alt": ""
+  },
+  {
+   "no": 50,
+   "dosya": "blog/kombi-ve-karbonmonoksit-guvenligi",
+   "kullanim": "Blog kapağı",
+   "istem": "A white carbon monoxide detector mounted on the wall near a combi boiler. No text on the detector.",
+   "alt": ""
+  },
+  {
+   "no": 51,
+   "dosya": "blog/kombide-en-sik-degisen-parcalar",
+   "kullanim": "Blog kapağı",
+   "istem": "A neat flat-lay of common boiler spare parts on a grey cloth: pump, three-way valve motor, sensors, gaskets.",
+   "alt": ""
+  },
+  {
+   "no": 52,
+   "dosya": "blog/oda-termostati-secim-rehberi",
+   "kullanim": "Blog kapağı",
+   "istem": "A modern wireless room thermostat on a living room wall with a blank or abstract display.",
+   "alt": ""
+  },
+  {
+   "no": 53,
+   "dosya": "blog/petek-secimi-rehberi",
+   "kullanim": "Blog kapağı",
+   "istem": "A row of new white panel radiators of different sizes leaning against a wall in a bright room.",
+   "alt": ""
+  },
+  {
+   "no": 54,
+   "dosya": "blog/petek-temizligi-ne-zaman-yapilmali",
+   "kullanim": "Blog kapağı",
+   "istem": "A hand touching a panel radiator that is warm at the top and cold at the bottom; a subtle thermal-style colour gradient.",
+   "alt": ""
+  },
+  {
+   "no": 55,
+   "dosya": "blog/petek-temizligi-oncesi-ve-sonrasi",
+   "kullanim": "Blog kapağı",
+   "istem": "Two glass jars side by side: one with dark sludgy radiator water, one with clear water, on a floor cloth next to a radiator.",
+   "alt": ""
+  },
+  {
+   "no": 56,
+   "dosya": "blog/petek-temizligi-yontemleri-karsilastirma",
+   "kullanim": "Blog kapağı",
+   "istem": "A power-flush machine with hoses next to a bucket and a radiator key, comparing cleaning tools.",
+   "alt": ""
+  },
+  {
+   "no": 57,
+   "dosya": "blog/tadilatta-kalorifer-tesisati",
+   "kullanim": "Blog kapağı",
+   "istem": "An apartment under renovation with exposed heating pipes in the floor and walls, and new radiators not yet hung.",
+   "alt": ""
+  },
+  {
+   "no": 58,
+   "dosya": "blog/yaz-aylarinda-kombi",
+   "kullanim": "Blog kapağı",
+   "istem": "A bright summer kitchen with an open window and a combi boiler on the wall, with sunlight.",
+   "alt": ""
+  },
+  {
+   "no": 59,
+   "dosya": "blog/yeni-kombi-ilk-ay-rehberi",
+   "kullanim": "Blog kapağı",
+   "istem": "A homeowner reading a blank instruction booklet in front of a newly installed white combi boiler.",
+   "alt": ""
+  }
+ ]
+}

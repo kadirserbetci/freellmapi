@@ -1,0 +1,4 @@
+{
+  "aciklama": "Hizmet sayfaları için SEO başlığı ve meta açıklaması üzerine yazma kayıtları. Boş bırakılan alanlarda src/content/services.mjs içindeki değer kullanılır. İçerik yönetim panelinden (/yonetim/icerik/) düzenlenebilir.",
+  "hizmetler": []
+}

@@ -1,0 +1,2374 @@
+[
+ {
+  "city": "Ankara",
+  "name": "Keçiören Kombi Servisi",
+  "url": "https://keciorenkombiservisi.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://keciorenkombiservisi.com.tr/",
+   "https://keciorenkombiservisi.com.tr/list/2/hizmetlerimiz",
+   "https://keciorenkombiservisi.com.tr/iletisim.html"
+  ],
+  "loadMs": 12163,
+  "status": 200,
+  "home": {
+   "url": "https://keciorenkombiservisi.com.tr/",
+   "title": "Keçiören Kombi Servisi - Kombi Bakım Onarım - Kombi Tamiri",
+   "description": "Keçiören Kombi Servisi, kaliteli hizmeti uygun fiyatlarla sunar. Bütçenizi zorlamadan kombi servisi ihtiyaçlarınızı karşılarız.",
+   "ogImage": "",
+   "h1": [],
+   "h2": [
+    "Keçiören Kombi Servisi",
+    "KOMBİ ARIZA VE BAKIM HİZMETLERİMİZ",
+    "Hizmet Bölgelerimiz",
+    "İletişim",
+    "İletişim Bilgileri"
+   ],
+   "nav": [
+    "ANA SAYFA",
+    "KURUMSAL",
+    "Hakkımızda",
+    "HİZMETLERİMİZ",
+    "Kombi Bakım ve Onarım",
+    "Kombi Arıza Servisi",
+    "Kombi Tesisat ve Petek Temizliği",
+    "HİZMET BÖLGELERİMİZ",
+    "Kuşcağız Kombi Servisi",
+    "Uyanış Kombi Servisi",
+    "Aktepe Kombi Servisi",
+    "Tepebaşı Kombi Servisi",
+    "Etlik Kombi Servisi",
+    "Keçiören Kombi Servisi",
+    "Hacıkadın Kombi Servisi",
+    "Gazino Kombi Servisi",
+    "Mecidiye Kombi Servisi",
+    "İncirli Kombi Servisi",
+    "Ufuktepe Kombi Servisi",
+    "Bağlum Kombi Servisi",
+    "Dutluk Kombi Servisi",
+    "Yükseltepe Kombi Servisi",
+    "Subayevleri Kombi Tamircisi",
+    "Esertepe Kombi Servisi",
+    "Hasköy Kombi Servisi"
+   ],
+   "tel": [
+    "tel:+905323135686"
+   ],
+   "wa": true,
+   "forms": [
+    {
+     "fields": [
+      "adsoyad",
+      "eposta",
+      "telefon",
+      "konu",
+      "nerden",
+      "nereye",
+      "sirket",
+      "mesaj"
+     ]
+    }
+   ],
+   "schemaTypes": [],
+   "imgCount": 7,
+   "webp": 0,
+   "lazy": 0,
+   "words": 340,
+   "fonts": [
+    "Poppins",
+    "Roboto",
+    "Teko"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1",
+   "internal": [
+    "https://keciorenkombiservisi.com.tr/index.html",
+    "https://keciorenkombiservisi.com.tr/list/1/kurumsal",
+    "https://keciorenkombiservisi.com.tr/hakkimizda.html",
+    "https://keciorenkombiservisi.com.tr/list/2/hizmetlerimiz",
+    "https://keciorenkombiservisi.com.tr/kombi-bakim-ve-onarim.html",
+    "https://keciorenkombiservisi.com.tr/kombi-ariza-servisi.html",
+    "https://keciorenkombiservisi.com.tr/kombi-tesisat-ve-petek-temizligi.html",
+    "https://keciorenkombiservisi.com.tr/list/31/hizmet-bolgelerimiz",
+    "https://keciorenkombiservisi.com.tr/kuscagiz-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/uyanis-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/aktepe-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/tepebasi-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/etlik-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/kecioren-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/hacikadin-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/gazino-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/mecidiye-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/incirli-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/ufuktepe-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/baglum-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/dutluk-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/yukseltepe-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/subayevleri-kombi-tamircisi.html",
+    "https://keciorenkombiservisi.com.tr/esertepe-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/haskoy-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/pinarbasi-kombi-servisi.html",
+    "https://keciorenkombiservisi.com.tr/iletisim.html",
+    "https://keciorenkombiservisi.com.tr/"
+   ],
+   "blogLinks": [],
+   "serviceLinks": [
+    "https://keciorenkombiservisi.com.tr/list/2/hizmetlerimiz",
+    "https://keciorenkombiservisi.com.tr/kombi-bakim-ve-onarim.html",
+    "https://keciorenkombiservisi.com.tr/kombi-ariza-servisi.html",
+    "https://keciorenkombiservisi.com.tr/kombi-tesisat-ve-petek-temizligi.html",
+    "https://keciorenkombiservisi.com.tr/list/31/hizmet-bolgelerimiz",
+    "https://keciorenkombiservisi.com.tr/subayevleri-kombi-tamircisi.html"
+   ],
+   "contactLinks": [
+    "https://keciorenkombiservisi.com.tr/iletisim.html"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": true,
+   "fixedEls": [
+    " × İletişim Gönder İletişim Bilgileri İletişim +905323135686 +905323135686 info@keciorenkombiservisi.com.tr Adres Keçiören / Ankara",
+    " ",
+    " "
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#d5d5d5",
+    "share": 75
+   },
+   {
+    "hex": "#ffffff",
+    "share": 11
+   },
+   {
+    "hex": "#62281c",
+    "share": 5
+   },
+   {
+    "hex": "#c3b6b4",
+    "share": 3
+   },
+   {
+    "hex": "#eeeeee",
+    "share": 3
+   },
+   {
+    "hex": "#dad5d5",
+    "share": 1
+   },
+   {
+    "hex": "#d5d5d6",
+    "share": 1
+   },
+   {
+    "hex": "#5ce3a7",
+    "share": 1
+   }
+  ],
+  "transferKB": 1042,
+  "inner": {
+   "hizmet": {
+    "url": "https://keciorenkombiservisi.com.tr/list/2/hizmetlerimiz",
+    "title": "Keçiören Kombi Servisi - Kombi Bakım Onarım - Kombi Tamiri",
+    "h1": [],
+    "h2": [
+     "Hizmetlerimiz",
+     "İletişim",
+     "İletişim Bilgileri"
+    ],
+    "words": 170,
+    "forms": [
+     {
+      "fields": [
+       "adsoyad",
+       "eposta",
+       "telefon",
+       "konu",
+       "nerden",
+       "nereye",
+       "sirket",
+       "mesaj"
+      ]
+     }
+    ],
+    "schemaTypes": [],
+    "imgCount": 6
+   },
+   "iletisim": {
+    "url": "https://keciorenkombiservisi.com.tr/iletisim.html",
+    "title": "",
+    "h1": [],
+    "h2": [],
+    "words": 3,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 0
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "ANA SAYFA KURUMSAL HİZMETLERİMİZ HİZMET ",
+   "× İletişim Gönder İletişim Bilgileri İle"
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "İstanbul",
+  "name": "Evrensel Kombi Servisi",
+  "url": "https://www.evrenselkombiservisi.com/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.evrenselkombiservisi.com/"
+ },
+ {
+  "city": "İstanbul",
+  "name": "Erciyes Petek",
+  "url": "https://erciyespetek.com/",
+  "ok": true,
+  "pages": [
+   "https://erciyespetek.com/"
+  ],
+  "loadMs": 318,
+  "status": 503,
+  "home": {
+   "url": "https://erciyespetek.com/",
+   "title": "503: SERVICE_UNAVAILABLE",
+   "description": "",
+   "ogImage": "",
+   "h1": [],
+   "h2": [],
+   "nav": [],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 0,
+   "webp": 0,
+   "lazy": 0,
+   "words": 48,
+   "fonts": [
+    "sf pro text"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width,initial-scale=1",
+   "internal": [],
+   "blogLinks": [],
+   "serviceLinks": [],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 92
+   },
+   {
+    "hex": "#bbbec2",
+    "share": 2
+   },
+   {
+    "hex": "#e2e5e7",
+    "share": 1
+   },
+   {
+    "hex": "#fcfcfc",
+    "share": 1
+   },
+   {
+    "hex": "#fdfdfd",
+    "share": 1
+   },
+   {
+    "hex": "#f1f2f2",
+    "share": 1
+   },
+   {
+    "hex": "#f8f9fa",
+    "share": 1
+   },
+   {
+    "hex": "#feffff",
+    "share": 1
+   }
+  ],
+  "transferKB": 5,
+  "inner": {},
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "İstanbul",
+  "name": "Kombine Teknik Servis",
+  "url": "https://kombineteknikservis.com/",
+  "ok": true,
+  "pages": [
+   "https://kombineteknikservis.com/"
+  ],
+  "loadMs": 663,
+  "status": 403,
+  "home": {
+   "url": "https://kombineteknikservis.com/",
+   "title": "403 Forbidden",
+   "description": "",
+   "ogImage": "",
+   "h1": [
+    "403"
+   ],
+   "h2": [
+    "Forbidden"
+   ],
+   "nav": [],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 0,
+   "webp": 0,
+   "lazy": 0,
+   "words": 11,
+   "fonts": [
+    "Arial"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, shrink-to-fit=no",
+   "internal": [],
+   "blogLinks": [],
+   "serviceLinks": [],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 98
+   },
+   {
+    "hex": "#d0d0d0",
+    "share": 0
+   },
+   {
+    "hex": "#a5a5a5",
+    "share": 0
+   },
+   {
+    "hex": "#eaeaea",
+    "share": 0
+   },
+   {
+    "hex": "#383838",
+    "share": 0
+   },
+   {
+    "hex": "#797979",
+    "share": 0
+   },
+   {
+    "hex": "#f7f7f7",
+    "share": 0
+   },
+   {
+    "hex": "#4b4b4b",
+    "share": 0
+   }
+  ],
+  "transferKB": 1,
+  "inner": {},
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "",
+   "Ana Sayfa Hakkımızda Hizmetlerimiz İleti",
+   "",
+   ""
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Türkiye geneli",
+  "name": "Kombi Teknik Servisi",
+  "url": "https://www.kombiteknikservisi.com/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.kombiteknikservisi.com/"
+ },
+ {
+  "city": "İzmir",
+  "name": "İzmir Kombi Bakım Servis",
+  "url": "https://izmirkombibakimservis.com.tr/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://izmirkombibakimservis.com.tr/"
+ },
+ {
+  "city": "İzmir",
+  "name": "İzmir Kombi Servisi (org)",
+  "url": "https://izmirkombiservisi.org/",
+  "ok": true,
+  "pages": [
+   "https://izmirkombiservisi.org/",
+   "https://izmirkombiservisi.org/hizmetlerimiz",
+   "https://izmirkombiservisi.org/iletisim"
+  ],
+  "loadMs": 9179,
+  "status": 200,
+  "home": {
+   "url": "https://izmirkombiservisi.org/",
+   "title": "İzmir Kombi Servisi | Kombi Bakım Onarım ve Montaj",
+   "description": "Tüm İzmir'de 20 yıllık tecrübeyle yetkili servis kalitesinde kombi tamiri ve petek temizliği yapıyoruz. Hemen arayın: 05323066711",
+   "ogImage": "https://izmirkombiservisi.org/wp-content/uploads/2025/12/izmir-kombi-servisi.webp",
+   "h1": [
+    "İzmir Kombi Servisi: Profesyonel Bakım ve Garantili Onarım Çözümleri",
+    "İzmir Kombi Servisi: Profesyonel Bakım ve Garantili Onarım"
+   ],
+   "h2": [
+    "Neden Bizi Tercih Etmelisiniz?",
+    "HİZMETLER",
+    "Kombi Servisi",
+    "Kombi Bakımı",
+    "Kombi Tamiri",
+    "Kombi Montajı",
+    "Kombi Arıza Tespiti",
+    "Petek Temizleme",
+    "SERVİS NOKTALARI",
+    "HİZMET VERDİĞİMİZ MARKALAR"
+   ],
+   "nav": [
+    "ANASAYFA",
+    "HAKKIMIZDA",
+    "HİZMETLER",
+    "SERVİS BÖLGELERİ",
+    "İLETİŞİM",
+    "BÖLGELER"
+   ],
+   "tel": [
+    "tel:+905323066711",
+    "tel:05323066711"
+   ],
+   "wa": true,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 56,
+   "webp": 41,
+   "lazy": 49,
+   "words": 1657,
+   "fonts": [
+    "Roboto",
+    "Trebuchet",
+    "Tahoma"
+   ],
+   "generator": "WordPress 7.1.5",
+   "wordpress": true,
+   "viewport": "width=device-width, initial-scale=1, maximum-scale=1",
+   "internal": [
+    "https://izmirkombiservisi.org/",
+    "https://izmirkombiservisi.org/hakkimizda",
+    "https://izmirkombiservisi.org/hizmetlerimiz",
+    "https://izmirkombiservisi.org/servis-bolgeleri",
+    "https://izmirkombiservisi.org/iletisim",
+    "https://izmirkombiservisi.org/kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kombi-servisi.webp",
+    "https://izmirkombiservisi.org/kombi-bakimi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kombi-bakimi.webp",
+    "https://izmirkombiservisi.org/kombi-tamiri.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kombi-tamiri.webp",
+    "https://izmirkombiservisi.org/kombi-montaji.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kombi-montaji.webp",
+    "https://izmirkombiservisi.org/kombi-ariza-tespiti.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kombi-ariza-tespiti.webp",
+    "https://izmirkombiservisi.org/petek-temizleme.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/petek-temizleme.webp",
+    "https://izmirkombiservisi.org/izmir-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/izmir-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/gaziemir-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/gaziemir-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/karabaglar-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/karabaglar-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/buca-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/buca-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/konak-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/konak-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/aliaga-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/aliaga-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/balcova-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/balcova-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/bayindir-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/bayindir-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/bayrakli-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/bayrakli-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/bergama-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/bergama-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/beydag-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/beydag-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/bornova-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/bornova-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/cesme-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/cesme-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/cigli-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/cigli-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/dikili-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/dikili-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/foca-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/foca-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/guzelbahce-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/guzelbahce-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/karaburun-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/karaburun-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/karsiyaka-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/karsiyaka-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/kemalpasa-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kemalpasa-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/kinik-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kinik-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/kiraz-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kiraz-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/menderes-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/menderes-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/menemen-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/menemen-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/narlidere-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/narlidere-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/odemis-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/odemis-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/seferihisar-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/seferihisar-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/selcuk-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/selcuk-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/tire-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/tire-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/torbali-kombi-servisi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/torbali-kombi-servisi.webp",
+    "https://izmirkombiservisi.org/imunify-bot-check"
+   ],
+   "blogLinks": [],
+   "serviceLinks": [
+    "https://izmirkombiservisi.org/hizmetlerimiz",
+    "https://izmirkombiservisi.org/kombi-bakimi.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kombi-bakimi.webp",
+    "https://izmirkombiservisi.org/kombi-tamiri.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kombi-tamiri.webp",
+    "https://izmirkombiservisi.org/kombi-ariza-tespiti.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/kombi-ariza-tespiti.webp",
+    "https://izmirkombiservisi.org/petek-temizleme.html",
+    "https://izmirkombiservisi.org/wp-content/uploads/2025/12/petek-temizleme.webp"
+   ],
+   "contactLinks": [
+    "https://izmirkombiservisi.org/iletisim"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 100
+   }
+  ],
+  "transferKB": 1142,
+  "inner": {
+   "hizmet": {
+    "url": "https://izmirkombiservisi.org/hizmetlerimiz",
+    "title": "Hizmetlerimiz | İzmir Kombi Servisi",
+    "h1": [
+     "Hizmetlerimiz"
+    ],
+    "h2": [
+     "Kombi Servisi",
+     "Kombi Bakımı",
+     "Kombi Tamiri",
+     "Kombi Montajı",
+     "Kombi Arıza Tespiti",
+     "Petek Temizleme"
+    ],
+    "words": 272,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 10
+   },
+   "iletisim": {
+    "url": "https://izmirkombiservisi.org/iletisim",
+    "title": "İletişim | İzmir Kombi Servisi",
+    "h1": [
+     "İletişim",
+     "İletişim: İzmir Kombi Servisi Yanınızda!"
+    ],
+    "h2": [
+     "Sıkça Sorulan Sorular (S.S.S)"
+    ],
+    "words": 349,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 4
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "Acil Arama 0532 306 67 11 WhatsApp 0532 "
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "İzmir",
+  "name": "İzmir Kombi Bakımı",
+  "url": "https://www.izmirkombibakimi.com/",
+  "ok": true,
+  "pages": [
+   "https://www.izmirkombibakimi.com/"
+  ],
+  "loadMs": 444,
+  "status": 429,
+  "home": {
+   "url": "https://www.izmirkombibakimi.com/",
+   "title": "",
+   "description": "",
+   "ogImage": "",
+   "h1": [],
+   "h2": [],
+   "nav": [],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 0,
+   "webp": 0,
+   "lazy": 0,
+   "words": 1,
+   "fonts": [],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "",
+   "internal": [],
+   "blogLinks": [],
+   "serviceLinks": [],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 100
+   }
+  ],
+  "transferKB": 0,
+  "inner": {},
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Antalya",
+  "name": "Antalya Kombi",
+  "url": "https://www.antalyakombi.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.antalyakombi.com.tr/",
+   "https://www.antalyakombi.com.tr/pg_19_kombi-bakimi",
+   "https://www.antalyakombi.com.tr/mdl_iletisim"
+  ],
+  "loadMs": 5204,
+  "status": 200,
+  "home": {
+   "url": "https://www.antalyakombi.com.tr/",
+   "title": "Antalya Kombi Servisi | SATILIK SiTE | ☎️ 0.312.427 2090",
+   "description": " ☎️ 0.312.427 2090 | Antalya Kombi servisi olarak tüm markaların  kombi ve şofben ürünlerin her türlü arıza tamir ve bakımını yapmaktayız",
+   "ogImage": "http://www.antalyakombi.com.tr",
+   "h1": [
+    "SATILIK SiTE"
+   ],
+   "h2": [
+    "Servis Hizmetleri",
+    "SATILIK SiTE",
+    "Her marka kombiye servis hizmeti verilir.",
+    "Sık Sorulan Sorular",
+    "Hizmetler",
+    "Antalya Kombi Servisi"
+   ],
+   "nav": [
+    "info@antalyakombi.com.tr",
+    "0.312.427 2090",
+    "Ana Sayfa",
+    "Hizmetler",
+    "Kombi Servisi",
+    "Kombi Bakımı",
+    "Kombi Tamiri",
+    "Kombi Montajı",
+    "Petek Temizleme",
+    "Klima Servisi",
+    "Servis",
+    "Antalya Kombi Servisi",
+    "Döşemealtı Kombi Servisi",
+    "Kepez Kombi Servisi",
+    "Muratpaşa Kombi Servisi",
+    "Altındağ Kombi Servisi",
+    "Kızıltoprak Kombi Servisi",
+    "Serik Kombi Servisi",
+    "Belek Kombi Servisi",
+    "Olimpos Kombi Servisi",
+    "Dutlubağçe Kombi Servisi",
+    "Soğuksu Kombi Servisi",
+    "kaleiçi Kombi Servisi",
+    "Bahçelievler Kombi Servisi",
+    "Konuksever Kombi Servisi"
+   ],
+   "tel": [
+    "tel:0.312.427 2090",
+    "tel:0.505.777 1632"
+   ],
+   "wa": true,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 295,
+   "webp": 0,
+   "lazy": 0,
+   "words": 1992,
+   "fonts": [
+    "DM Sans"
+   ],
+   "generator": "UltraEdit",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0",
+   "internal": [
+    "https://www.antalyakombi.com.tr/index.php",
+    "https://www.antalyakombi.com.tr/",
+    "https://www.antalyakombi.com.tr/pg_18_kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_19_kombi-bakimi",
+    "https://www.antalyakombi.com.tr/pg_20_kombi-tamiri",
+    "https://www.antalyakombi.com.tr/pg_23_kombi-montaji",
+    "https://www.antalyakombi.com.tr/pg_22_petek-temizleme",
+    "https://www.antalyakombi.com.tr/pg_24_klima-servisi",
+    "https://www.antalyakombi.com.tr/pg_20000_antalya-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20001_dosemealti-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20002_kepez-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20003_muratpasa-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20004_altindag-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20005_kiziltoprak-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20006_serik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20007_belek-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20008_olimpos-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20009_dutlubagce-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20010_soguksu-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20011_kaleici-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20012_bahcelievler-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20013_konuksever-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20014_saranpol-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20015_meltem-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20016_hurma-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20017_hocacihan-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20018_gulluk-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20019_deniz-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20020_yuzuncuyil-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20021_memurevleri-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20022_guvenlik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20023_dogugaraji-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20024_ucgen-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20025_balbey-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20026_yenigun-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20027_keles-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20028_aksu-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20029_meydan-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20030_kizilsaray-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20031_konyaalti-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20032_lara-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20033_akkuyu-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20034_altinkum-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20035_gursu-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20036_arapsuyu-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20037_hurma-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20038_liman-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20039_kuskavagi-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20040_horozluhan-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20041_ogretmenevi-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20042_uncali-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20043_siteler-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20044_antalyada-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20087_acil-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20088_724-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20089_uzman-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20090_ucuz-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20091_hesapli-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20092_yerinde-onarim-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20093_bolge-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20094_genel-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20095_merkez-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20096_teknik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20097_ozel-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20098_en-iyi-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_20099_en-yakin-kombi-servisi",
+    "https://www.antalyakombi.com.tr/pg_2000_antalya-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2001_dosemealti-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2002_aksu-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2003_kepez-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2004_muratpasa-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2005_altindag-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2006_kiziltoprak-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2007_etiler-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2008_serik-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2009_belek-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2010_olimpos-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2011_dutlubagce-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2012_yesildere-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2013_soguksu-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2014_kaleici-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2015_bahcelievler-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2016_konuksever-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2017_saranpol-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2018_meltem-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2019_hurma-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2020_gulluk-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2021_gulluk-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2022_deniz-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2023_yuzuncuyil-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2024_memurevleri-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2025_guvenlik-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2026_dogugaraji-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2027_ucgen-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2028_balbey-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2029_yenigun-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2030_meydan-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2031_kizilsaray-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2032_konyaalti-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2033_lara-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2034_akkuyu-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2035_altinkum-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2036_gursu-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2037_arapsuyu-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2038_hurma-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2039_liman-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2040_kuskavagi-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2041_mollayusuf-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2042_pinarbasi-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2043_ogretmenevi-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2044_uncali-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2045_siteler-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2046_antalyada-sofben-servisi",
+    "https://www.antalyakombi.com.tr/pg_2100_antalya-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2101_dosemealti-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2102_aksu-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2103_kepez-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2104_doyran-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2105_altindag-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2106_kiziltoprak-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2107_etiler-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2108_serik-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2109_belek-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2110_olimpos-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2111_dutlubagce-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2112_yesildere-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2113_soguksu-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2114_kaleici-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2115_bahcelievler-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2116_konuksever-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2117_saranpol-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2118_meltem-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2119_hurma-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2120_gulluk-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2121_gulluk-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2122_deniz-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2123_yuzuncuyil-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2124_memurevleri-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2125_guvenlik-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2126_dogugaraji-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2127_ucgen-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2128_balbey-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2129_yenigun-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2130_meydan-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2131_kizilsaray-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2132_konyaalti-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2133_lara-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2134_akkuyu-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2135_altinkum-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2136_gursu-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2137_arapsuyu-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2138_hurma-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2139_liman-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2140_kuskavagi-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2141_mollayusuf-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2142_pinarbasi-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2143_ogretmenevi-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2144_uncali-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2145_siteler-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/pg_2146_antalyada-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/kategori_20_1_antalya-airfel-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_21_1_antalya-alarko-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_22_1_antalya-arcelik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_23_1_antalya-ariston-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_24_1_antalya-baykan-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_25_1_antalya-baymak-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_26_1_antalya-beko-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_27_1_antalya-bosch-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_28_1_antalya-buderus-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_29_1_antalya-copa-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_30_1_antalya-daikin-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_31_1_antalya-daylux-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_32_1_antalya-demirdokum-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_33_1_antalya-dogsan-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_34_1_antalya-dolcevita-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_35_1_antalya-eca-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_36_1_antalya-ferroli-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_37_1_antalya-isisan-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_38_1_antalya-immergas-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_39_1_antalya-lambert-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_40_1_antalya-maktek-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_41_1_antalya-protherm-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_42_1_antalya-sanica-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_43_1_antalya-susler-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_44_1_antalya-termodinamik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_45_1_antalya-termoteknik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_46_1_antalya-thermex-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_47_1_antalya-vaillant-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_48_1_antalya-viessmann-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_49_1_antalya-warmhaus-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_50_1_antalya-wolf-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_51_1_antalya-termoakim-kombi-servisi",
+    "https://www.antalyakombi.com.tr/mdl_iletisim",
+    "https://www.antalyakombi.com.tr/kategori_92_1_antalya-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_141_1_antalya-sofben-servisi",
+    "https://www.antalyakombi.com.tr/kategori_185_1_antalya-termosifon-servisi",
+    "https://www.antalyakombi.com.tr/kategori_49_1_antalya-Warmhaus-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_29_1_antalya-Copa-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_26_1_antalya-Beko-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_21_1_antalya-Alarko-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_24_1_antalya-Baykan-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_30_1_antalya-Daikin-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_41_1_antalya-Protherm-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_34_1_antalya-Dolcevita-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_22_1_antalya-Arcelik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_39_1_antalya-Lambert-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_27_1_antalya-Bosch-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_35_1_antalya-ECA-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_33_1_antalya-Dogsan-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_40_1_antalya-Maktek-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_44_1_antalya-Termodinamik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_50_1_antalya-Wolf-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_25_1_antalya-Baymak-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_51_1_antalya-Termoakim-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_45_1_antalya-Termoteknik-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_47_1_antalya-Vaillant-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_32_1_antalya-Demirdokum-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_36_1_antalya-Ferroli-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_48_1_antalya-Viessmann-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_31_1_antalya-Daylux-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_43_1_antalya-Susler-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_23_1_antalya-Ariston-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_42_1_antalya-Sanica-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_46_1_antalya-Thermex-kombi-servisi",
+    "https://www.antalyakombi.com.tr/kategori_281_antalya-Buderus-kombi-servisi"
+   ],
+   "blogLinks": [],
+   "serviceLinks": [
+    "https://www.antalyakombi.com.tr/pg_19_kombi-bakimi",
+    "https://www.antalyakombi.com.tr/pg_20_kombi-tamiri",
+    "https://www.antalyakombi.com.tr/pg_22_petek-temizleme"
+   ],
+   "contactLinks": [
+    "https://www.antalyakombi.com.tr/mdl_iletisim"
+   ],
+   "reviews": false,
+   "prices": true,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [
+    " Ana Sayfa Hizmetler Kombi Servisi Kombi Bakımı Kombi Tamiri Kombi Montajı Petek Temizleme Klima Servisi Servis Kombi Servisi Antalya Kombi Servisi Döşemealtı Kombi Servisi Kepez Kombi Servisi Muratpaşa Kombi Servisi Altındağ Kombi Servisi Kızıltoprak Kombi Servisi Serik Kombi Servisi Belek Kombi Servisi Olimpos Kombi Servisi Dutlubağçe Kombi Servisi Soğuksu Kombi Servisi kaleiçi Kombi Servisi Bahçelievler Kombi Servisi Konuksever Kombi Servisi Şaranpol Kombi Servisi Meltem Kombi Servisi Hurma Kombi Servisi Hocacihan Kombi Servisi Güllük Kombi Servisi Deniz Kombi Servisi Yüzüncüyıl Kombi Servisi Memurevleri Kombi Servisi Güvenlik Kombi Servisi Doğugarajı Kombi Servisi Üçgen Kombi Servisi Balbey Kombi Servisi Yenigün Kombi Servisi Keles Kombi Servisi Aksu Kombi Servisi Meydan Kombi Servisi Kızılsaray Kombi Servisi Konyaaltı Kombi Servisi Lara Kombi Servisi Akkuyu Kombi Servisi Altınkum Kombi Servisi Gürsu Kombi Servisi Arapsuyu Kombi Servisi Hurma Kombi Servisi Liman Kombi Servisi Kuşkavağı Kombi Servisi Horozluhan Kombi Servisi Öğretmenevi Kombi Servisi Uncalı Kombi Servisi Siteler Kombi Servisi Antalyada Kombi Servisi Acil Kombi Servisi 724 Kombi Servisi Uzman Kombi Servisi Ucuz Kombi Servisi Hesaplı Kombi Servisi Yerinde Onarım Kombi Servisi Bölge Kombi Servisi Genel Kombi Servisi Merkez Kombi Servisi Teknik Kombi Servisi Özel Kombi Servisi En İyi Kombi Servisi En Yakın Kombi Servisi Şofben Servisi Antalya Şofben Servisi Döşemealtı Şofben Servisi Aksu Şofben Servisi Kepez Şofben Servisi Muratpaşa Şofben Servisi Altındağ Şofben Servisi Kızıltoprak Şofben Servisi Etiler Şofben Servisi Serik Şofben Servisi Belek Şofben Servisi Olimpos Şofben Servisi Dutlubağçe Şofben Servisi Yeşildere Şofben Servisi Soğuksu Şofben Servisi kaleiçi Şofben Servisi Bahçelievler Şofben Servisi Konuksever Şofben Servisi Şaranpol Şofben Servisi Meltem Şofben Servisi Hurma Şofben Servisi Güllük Şofben Servisi Güllük Şofben Servisi Deniz Şofben Servisi Yüzüncüyıl Şofben Servisi Memurevleri Şofben Servisi Güvenlik Şofben Servisi Doğugarajı Şofben Servisi Üçgen Şofben Servisi Balbey Şofben Servisi Yenigün Şofben Servisi Meydan Şofben Servisi Kızılsaray Şofben Servisi Konyaaltı Şofben Servisi Lara Şofben Servisi Akkuyu Şofben Servisi Altınkum Şofben Servisi Gürsu Şofben Servisi Arapsuyu Şofben Servisi Hurma Şofben Servisi Liman Şofben Servisi Kuşkavağı Şofben Servisi Mollayusuf Şofben Servisi Pınarbaşı Şofben Servisi Öğretmenevi Şofben Servisi Uncalı Şofben Servisi Siteler Şofben Servisi Antalyada Şofben Servisi Termosifon Servisi Antalya Termosifon Servisi Döşemealtı Termosifon Servisi Aksu Termosifon Servisi Kepez Termosifon Servisi Doyran Termosifon Servisi Altındağ Termosifon Servisi Kızıltoprak Termosifon Servisi Etiler Termosifon Servisi Serik Termosifon Servisi Belek Termosifon Servisi Olimpos Termosifon Servisi Dutlubağçe Termosifon Servisi Yeşildere Termosifon Servisi Soğuksu Termosifon Servisi kaleiçi Termosifon Servisi Bahçelievler Termosifon Servisi Konuksever Termosifon Servisi Şaranpol Termosifon Servisi Meltem Termosifon Servisi Hurma Termosifon Servisi Güllük Termosifon Servisi Güllük Termosifon Servisi Deniz Termosifon Servisi Yüzüncüyıl Termosifon Servisi Memurevleri Termosifon Servisi Güvenlik Termosifon Servisi Doğugarajı Termosifon Servisi Üçgen Termosifon Servisi Balbey Termosifon Servisi Yenigün Termosifon Servisi Meydan Termosifon Servisi Kızılsaray Termosifon Servisi Konyaaltı Termosifon Servisi Lara Termosifon Servisi Akkuyu Termosifon Servisi Altınkum Termosifon Servisi Gürsu Termosifon Servisi Arapsuyu Termosifon Servisi Hurma Termosifon Servisi Liman Termosifon Servisi Kuşkavağı Termosifon Servisi Mollayusuf Termosifon Servisi Pınarbaşı Termosifon Servisi Öğretmenevi Termosifon Servisi Uncalı Termosifon Servisi Siteler Termosifon Servisi Antalyada Termosifon Servisi Kombi Servisi Antalya Airfel Kombi ServisiAntalya Alarko Kombi ServisiAntalya Arçelik Kombi ServisiAntalya Ariston Kombi ServisiAntalya Baykan Kombi ServisiAntalya Baymak Kombi ServisiAntalya Beko Kombi ServisiAntalya Bosch Kombi ServisiAntalya Buderus Kombi ServisiAntalya Copa Kombi ServisiAntalya Daikin Kombi ServisiAntalya Daylux Kombi ServisiAntalya Demirdöküm Kombi ServisiAntalya Doğsan Kombi ServisiAntalya Dolcevita Kombi ServisiAntalya ECA Kombi ServisiAntalya Ferroli Kombi ServisiAntalya Isısan Kombi ServisiAntalya İmmergas Kombi ServisiAntalya Lambert Kombi ServisiAntalya Maktek Kombi ServisiAntalya Protherm Kombi ServisiAntalya Sanica Kombi ServisiAntalya Süsler Kombi ServisiAntalya Termodinamik Kombi ServisiAntalya Termoteknik Kombi ServisiAntalya Thermex Kombi ServisiAntalya Vaillant Kombi ServisiAntalya Viessmann Kombi ServisiAntalya Warmhaus Kombi ServisiAntalya Wolf Kombi ServisiAntalya Termoakım Kombi Servisi S.S.S. İletişim Telefon 0.312.427 2090 Eposta info@antalyakombi.com.tr Adres 665. Sk. No:30/4 Hilal Mah. Çankaya Ankara",
+    " ",
+    " ",
+    " Ana Sayfa Hizmetler Kombi Servisi Kombi Bakımı Kombi Tamiri Kombi Montajı Petek Temizleme Klima Servisi Servis Kombi Servisi Antalya Kombi Servisi Döşemealtı Kombi Servisi Kepez Kombi Servisi Muratpaşa Kombi Servisi Altındağ Kombi Servisi Kızıltoprak Kombi Servisi Serik Kombi Servisi Belek Kombi Servisi Olimpos Kombi Servisi Dutlubağçe Kombi Servisi Soğuksu Kombi Servisi kaleiçi Kombi Servisi Bahçelievler Kombi Servisi Konuksever Kombi Servisi Şaranpol Kombi Servisi Meltem Kombi Servisi Hurma Kombi Servisi Hocacihan Kombi Servisi Güllük Kombi Servisi Deniz Kombi Servisi Yüzüncüyıl Kombi Servisi Memurevleri Kombi Servisi Güvenlik Kombi Servisi Doğugarajı Kombi Servisi Üçgen Kombi Servisi Balbey Kombi Servisi Yenigün Kombi Servisi Keles Kombi Servisi Aksu Kombi Servisi Meydan Kombi Servisi Kızılsaray Kombi Servisi Konyaaltı Kombi Servisi Lara Kombi Servisi Akkuyu Kombi Servisi Altınkum Kombi Servisi Gürsu Kombi Servisi Arapsuyu Kombi Servisi Hurma Kombi Servisi Liman Kombi Servisi Kuşkavağı Kombi Servisi Horozluhan Kombi Servisi Öğretmenevi Kombi Servisi Uncalı Kombi Servisi Siteler Kombi Servisi Antalyada Kombi Servisi Acil Kombi Servisi 724 Kombi Servisi Uzman Kombi Servisi Ucuz Kombi Servisi Hesaplı Kombi Servisi Yerinde Onarım Kombi Servisi Bölge Kombi Servisi Genel Kombi Servisi Merkez Kombi Servisi Teknik Kombi Servisi Özel Kombi Servisi En İyi Kombi Servisi En Yakın Kombi Servisi Şofben Servisi Antalya Şofben Servisi Döşemealtı Şofben Servisi Aksu Şofben Servisi Kepez Şofben Servisi Muratpaşa Şofben Servisi Altındağ Şofben Servisi Kızıltoprak Şofben Servisi Etiler Şofben Servisi Serik Şofben Servisi Belek Şofben Servisi Olimpos Şofben Servisi Dutlubağçe Şofben Servisi Yeşildere Şofben Servisi Soğuksu Şofben Servisi kaleiçi Şofben Servisi Bahçelievler Şofben Servisi Konuksever Şofben Servisi Şaranpol Şofben Servisi Meltem Şofben Servisi Hurma Şofben Servisi Güllük Şofben Servisi Güllük Şofben Servisi Deniz Şofben Servisi Yüzüncüyıl Şofben Servisi Memurevleri Şofben Servisi Güvenlik Şofben Servisi Doğugarajı Şofben Servisi Üçgen Şofben Servisi Balbey Şofben Servisi Yenigün Şofben Servisi Meydan Şofben Servisi Kızılsaray Şofben Servisi Konyaaltı Şofben Servisi Lara Şofben Servisi Akkuyu Şofben Servisi Altınkum Şofben Servisi Gürsu Şofben Servisi Arapsuyu Şofben Servisi Hurma Şofben Servisi Liman Şofben Servisi Kuşkavağı Şofben Servisi Mollayusuf Şofben Servisi Pınarbaşı Şofben Servisi Öğretmenevi Şofben Servisi Uncalı Şofben Servisi Siteler Şofben Servisi Antalyada Şofben Servisi Termosifon Servisi Antalya Termosifon Servisi Döşemealtı Termosifon Servisi Aksu Termosifon Servisi Kepez Termosifon Servisi Doyran Termosifon Servisi Altındağ Termosifon Servisi Kızıltoprak Termosifon Servisi Etiler Termosifon Servisi Serik Termosifon Servisi Belek Termosifon Servisi Olimpos Termosifon Servisi Dutlubağçe Termosifon Servisi Yeşildere Termosifon Servisi Soğuksu Termosifon Servisi kaleiçi Termosifon Servisi Bahçelievler Termosifon Servisi Konuksever Termosifon Servisi Şaranpol Termosifon Servisi Meltem Termosifon Servisi Hurma Termosifon Servisi Güllük Termosifon Servisi Güllük Termosifon Servisi Deniz Termosifon Servisi Yüzüncüyıl Termosifon Servisi Memurevleri Termosifon Servisi Güvenlik Termosifon Servisi Doğugarajı Termosifon Servisi Üçgen Termosifon Servisi Balbey Termosifon Servisi Yenigün Termosifon Servisi Meydan Termosifon Servisi Kızılsaray Termosifon Servisi Konyaaltı Termosifon Servisi Lara Termosifon Servisi Akkuyu Termosifon Servisi Altınkum Termosifon Servisi Gürsu Termosifon Servisi Arapsuyu Termosifon Servisi Hurma Termosifon Servisi Liman Termosifon Servisi Kuşkavağı Termosifon Servisi Mollayusuf Termosifon Servisi Pınarbaşı Termosifon Servisi Öğretmenevi Termosifon Servisi Uncalı Termosifon Servisi Siteler Termosifon Servisi Antalyada Termosifon Servisi Kombi Servisi Antalya Airfel Kombi ServisiAntalya Alarko Kombi ServisiAntalya Arçelik Kombi ServisiAntalya Ariston Kombi ServisiAntalya Baykan Kombi ServisiAntalya Baymak Kombi ServisiAntalya Beko Kombi ServisiAntalya Bosch Kombi ServisiAntalya Buderus Kombi ServisiAntalya Copa Kombi ServisiAntalya Daikin Kombi ServisiAntalya Daylux Kombi ServisiAntalya Demirdöküm Kombi ServisiAntalya Doğsan Kombi ServisiAntalya Dolcevita Kombi ServisiAntalya ECA Kombi ServisiAntalya Ferroli Kombi ServisiAntalya Isısan Kombi ServisiAntalya İmmergas Kombi ServisiAntalya Lambert Kombi ServisiAntalya Maktek Kombi ServisiAntalya Protherm Kombi ServisiAntalya Sanica Kombi ServisiAntalya Süsler Kombi ServisiAntalya Termodinamik Kombi ServisiAntalya Termoteknik Kombi ServisiAntalya Thermex Kombi ServisiAntalya Vaillant Kombi ServisiAntalya Viessmann Kombi ServisiAntalya Warmhaus Kombi ServisiAntalya Wolf Kombi ServisiAntalya Termoakım Kombi Servisi S.S.S. İletişim"
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#616365",
+    "share": 20
+   },
+   {
+    "hex": "#060a10",
+    "share": 15
+   },
+   {
+    "hex": "#555252",
+    "share": 14
+   },
+   {
+    "hex": "#343335",
+    "share": 13
+   },
+   {
+    "hex": "#010002",
+    "share": 13
+   },
+   {
+    "hex": "#181619",
+    "share": 10
+   },
+   {
+    "hex": "#3f4855",
+    "share": 9
+   },
+   {
+    "hex": "#757678",
+    "share": 6
+   }
+  ],
+  "transferKB": 2547,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.antalyakombi.com.tr/pg_19_kombi-bakimi",
+    "title": "Kombi Bakımı | SATILIK SiTE | ☎️ 0.312.427 2090",
+    "h1": [
+     "Kombi Bakımı"
+    ],
+    "h2": [
+     "7/24 Arayabilirsiniz"
+    ],
+    "words": 280,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 5
+   },
+   "iletisim": {
+    "url": "https://www.antalyakombi.com.tr/mdl_iletisim",
+    "title": "Antalya Kombi Servisi İletişim Bilgileri | SATILIK SiTE | ☎️ 0.312.427 2090",
+    "h1": [
+     "İletişim"
+    ],
+    "h2": [
+     "Bize Ulaşın",
+     "Yerimiz"
+    ],
+    "words": 63,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 4
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "",
+   "",
+   ""
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Antalya",
+  "name": "Antalya Kombi Servisçim",
+  "url": "https://antalyakombiserviscim.com.tr/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://antalyakombiserviscim.com.tr/"
+ },
+ {
+  "city": "Antalya",
+  "name": "Kombi Servis Antalya",
+  "url": "https://www.kombiservisantalya.com/",
+  "ok": true,
+  "pages": [
+   "https://www.kombiservisantalya.com/",
+   "https://www.kombiservisantalya.com/menus/2/hizmetlerimiz.html",
+   "https://www.kombiservisantalya.com/blog/4/kombi-alirken-dikkat-edilmesi-gereken-bazi-onemli-noktalar-nelerdir.html",
+   "https://www.kombiservisantalya.com/iletisim.html"
+  ],
+  "loadMs": 5575,
+  "status": 200,
+  "home": {
+   "url": "https://www.kombiservisantalya.com/",
+   "title": "Antalya Kombi Servisi – Özel Teknik Servis | Aynı Gün Destek",
+   "description": "Antalya genelinde kombi tamir ve bakımında özel servis hizmeti. Aynı gün randevu, işçilik garantisi, şeffaf fiyat. Üretici markalarla resmi bağımız yoktur.",
+   "ogImage": "https://www.kombiservisantalya.comupload/logo/Logo-15d108b8ec6a83.png",
+   "h1": [],
+   "h2": [
+    "3 Adımda Servis",
+    "AntalyaKombi Servisi",
+    "Antalya Kombi Servisi 0850 259 82 12 — Servis Kaydı İçin Hemen Arayın.",
+    "Kombi Hakkında Faydalı Bilgiler",
+    "Sık Sorulan Sorular"
+   ],
+   "nav": [
+    "Anasayfa",
+    "Kurumsal",
+    "Hizmetlerimiz",
+    "Antalya Kombi Servisi",
+    "Viessmann Kombi Servisi",
+    "Baymak Kombi Servisi",
+    "Bosch Kombi Servisi",
+    "E.C.A. Kombi Servisi",
+    "Protherm Kombi Servisi",
+    "Ariston Kombi Servisi",
+    "Arçelik Kombi Servisi",
+    "Vaillant Kombi Servisi",
+    "Buderus Kombi Servisi",
+    "DİĞER İÇERİKLERİ GÖSTER",
+    "Servis Ağımız",
+    "Aksu Kombi Servisi",
+    "Döşemealtı kombi servisi",
+    "Kepez Kombi Servisi",
+    "Konyaaltı Kombi Servisi",
+    "Muratpaşa Kombi Servisi Ustam Yolda",
+    "Alanya Kombi Servisi",
+    "Serik Kombi Servisi",
+    "Akseki Kombi Servisi",
+    "Manavgat Kombi Servisi",
+    "Demre Kombi Servisi"
+   ],
+   "tel": [
+    "tel:08502598212",
+    "tel:0850 259 82 12"
+   ],
+   "wa": true,
+   "forms": [],
+   "schemaTypes": [
+    "HVACBusiness",
+    "ImageObject",
+    "PostalAddress",
+    "City",
+    "OfferCatalog",
+    "Offer",
+    "Service",
+    "WebSite",
+    "SearchAction",
+    "EntryPoint"
+   ],
+   "imgCount": 16,
+   "webp": 0,
+   "lazy": 0,
+   "words": 447,
+   "fonts": [
+    "Poppins",
+    "Open Sans"
+   ],
+   "generator": "WegaBT CMS",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+   "internal": [
+    "https://www.kombiservisantalya.com/",
+    "https://www.kombiservisantalya.com/index.html",
+    "https://www.kombiservisantalya.com/menu/1/kurumsal.html",
+    "https://www.kombiservisantalya.com/page/38/antalya-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/46/viessmann-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/47/baymak-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/48/bosch-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/49/eca-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/50/protherm-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/51/ariston-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/71/arcelik-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/43/vaillant-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/44/buderus-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/menus/2/hizmetlerimiz.html",
+    "https://www.kombiservisantalya.com/page/52/aksu-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/53/dosemealti-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/54/kepez-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/55/konyaalti-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/56/muratpasa-kombi-servisi-ustam-yolda.html",
+    "https://www.kombiservisantalya.com/page/57/alanya-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/58/serik-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/59/akseki-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/60/manavgat-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/page/61/demre-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/menus/3/servis-agimiz.html",
+    "https://www.kombiservisantalya.com/yorumlar.html",
+    "https://www.kombiservisantalya.com/iletisim.html",
+    "https://www.kombiservisantalya.com/marka-baglanti-yok",
+    "https://www.kombiservisantalya.com/uygunfiyatli-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/garantili-kombi-tamiri.html",
+    "https://www.kombiservisantalya.com/antalya-kombi-kart-tamiri.html",
+    "https://www.kombiservisantalya.com/blog/4/kombi-alirken-dikkat-edilmesi-gereken-bazi-onemli-noktalar-nelerdir.html",
+    "https://www.kombiservisantalya.com/blog/3/populer-kombi-markalari-ve-ozellikleri.html",
+    "https://www.kombiservisantalya.com/blog/2/kombi-bakimini-neden-yaptirmali.html",
+    "https://www.kombiservisantalya.com/blog.html",
+    "https://www.kombiservisantalya.com/antaly-kombi-bakimi.html",
+    "https://www.kombiservisantalya.com/antalya-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/antalya-kombi-tamiri.html",
+    "https://www.kombiservisantalya.com/antalya-kombi-montaji.html",
+    "https://www.kombiservisantalya.com/aksu-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/kepez-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/muratpsa-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/konyaalti-kombi-servisi.html",
+    "https://www.kombiservisantalya.com/dosemealti-kombi-satisi.html",
+    "https://www.kombiservisantalya.com/blog/1/kombi-nedir-ve-nasil-kullanilir.html"
+   ],
+   "blogLinks": [
+    "https://www.kombiservisantalya.com/blog/4/kombi-alirken-dikkat-edilmesi-gereken-bazi-onemli-noktalar-nelerdir.html",
+    "https://www.kombiservisantalya.com/blog/3/populer-kombi-markalari-ve-ozellikleri.html",
+    "https://www.kombiservisantalya.com/blog/2/kombi-bakimini-neden-yaptirmali.html",
+    "https://www.kombiservisantalya.com/blog.html",
+    "https://www.kombiservisantalya.com/blog/1/kombi-nedir-ve-nasil-kullanilir.html"
+   ],
+   "serviceLinks": [
+    "https://www.kombiservisantalya.com/menus/2/hizmetlerimiz.html",
+    "https://www.kombiservisantalya.com/garantili-kombi-tamiri.html",
+    "https://www.kombiservisantalya.com/antalya-kombi-kart-tamiri.html",
+    "https://www.kombiservisantalya.com/blog/2/kombi-bakimini-neden-yaptirmali.html",
+    "https://www.kombiservisantalya.com/antaly-kombi-bakimi.html",
+    "https://www.kombiservisantalya.com/antalya-kombi-tamiri.html"
+   ],
+   "contactLinks": [
+    "https://www.kombiservisantalya.com/iletisim.html"
+   ],
+   "reviews": true,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": true,
+   "ozel": true,
+   "fixedEls": [
+    " İLETİŞİM BİLGİLERİ 0850 259 82 12 0850 259 8212 7/24 Çağrı Desteği servis@kombiservisantalya.com Varsak karşıyaka mah. Süleyman Demirel Bulv. No 93",
+    " Telefonla Servis Oluştur",
+    " Telefonla Servis Çağır WhatsApp ile Servis Kaydı"
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#b6b1b4",
+    "share": 25
+   },
+   {
+    "hex": "#ffffff",
+    "share": 23
+   },
+   {
+    "hex": "#75737d",
+    "share": 14
+   },
+   {
+    "hex": "#353438",
+    "share": 11
+   },
+   {
+    "hex": "#869bb5",
+    "share": 9
+   },
+   {
+    "hex": "#fdfcfc",
+    "share": 9
+   },
+   {
+    "hex": "#f1f3f4",
+    "share": 7
+   },
+   {
+    "hex": "#9ec7b5",
+    "share": 1
+   }
+  ],
+  "transferKB": 1679,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.kombiservisantalya.com/menus/2/hizmetlerimiz.html",
+    "title": "Antalya Kombi Servisi – Özel Teknik Servis | Aynı Gün Destek",
+    "h1": [
+     "Hizmetlerimiz"
+    ],
+    "h2": [],
+    "words": 294,
+    "forms": [
+     {
+      "fields": [
+       "Adsoyad",
+       "Email",
+       "Telefon",
+       "Aciklama",
+       "islem"
+      ]
+     }
+    ],
+    "schemaTypes": [
+     "HVACBusiness",
+     "PostalAddress"
+    ],
+    "imgCount": 19
+   },
+   "blog": {
+    "url": "https://www.kombiservisantalya.com/blog/4/kombi-alirken-dikkat-edilmesi-gereken-bazi-onemli-noktalar-nelerdir.html",
+    "title": "Kombi alırken dikkat edilmesi gereken bazı önemli noktalar nelerdir?",
+    "h1": [],
+    "h2": [],
+    "words": 100,
+    "forms": [],
+    "schemaTypes": [
+     "HVACBusiness",
+     "PostalAddress"
+    ],
+    "imgCount": 4
+   },
+   "iletisim": {
+    "url": "https://www.kombiservisantalya.com/iletisim.html",
+    "title": "Antalya Kombi Servisi – Özel Teknik Servis | Aynı Gün Destek",
+    "h1": [
+     "İletişim Bilgileri"
+    ],
+    "h2": [],
+    "words": 219,
+    "forms": [
+     {
+      "fields": [
+       "website",
+       "Adsoyad",
+       "Email",
+       "Telefon",
+       "Konu",
+       "Aciklama"
+      ]
+     }
+    ],
+    "schemaTypes": [
+     "HVACBusiness",
+     "PostalAddress"
+    ],
+    "imgCount": 9
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "ANASAYFA KURUMSAL HİZMETLERİMİZ SERVİS A",
+   "Telefonla Servis Oluştur",
+   "Telefonla Servis Çağır WhatsApp ile Serv"
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Adana",
+  "name": "Adana Kombi Servisi",
+  "url": "https://www.adanakombiservisi.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.adanakombiservisi.com.tr/"
+  ],
+  "loadMs": 524,
+  "status": 403,
+  "home": {
+   "url": "https://www.adanakombiservisi.com.tr/",
+   "title": "403 Forbidden",
+   "description": "",
+   "ogImage": "",
+   "h1": [
+    "403"
+   ],
+   "h2": [
+    "Forbidden"
+   ],
+   "nav": [],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 0,
+   "webp": 0,
+   "lazy": 0,
+   "words": 11,
+   "fonts": [
+    "Arial"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, shrink-to-fit=no",
+   "internal": [],
+   "blogLinks": [],
+   "serviceLinks": [],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 98
+   },
+   {
+    "hex": "#d0d0d0",
+    "share": 0
+   },
+   {
+    "hex": "#a5a5a5",
+    "share": 0
+   },
+   {
+    "hex": "#eaeaea",
+    "share": 0
+   },
+   {
+    "hex": "#383838",
+    "share": 0
+   },
+   {
+    "hex": "#797979",
+    "share": 0
+   },
+   {
+    "hex": "#f7f7f7",
+    "share": 0
+   },
+   {
+    "hex": "#4b4b4b",
+    "share": 0
+   }
+  ],
+  "transferKB": 1,
+  "inner": {},
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Gaziantep",
+  "name": "Gaziantep Kombici Servisi",
+  "url": "https://www.gaziantepkombiciservisi.com/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.gaziantepkombiciservisi.com/"
+ },
+ {
+  "city": "Gaziantep",
+  "name": "Tomar Teknik",
+  "url": "https://www.tomarkombiservisi.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.tomarkombiservisi.com.tr/",
+   "https://www.tomarkombiservisi.com.tr/hizmetlerimiz",
+   "https://www.tomarkombiservisi.com.tr/blog",
+   "https://www.tomarkombiservisi.com.tr/iletisim"
+  ],
+  "loadMs": 5397,
+  "status": 200,
+  "home": {
+   "url": "https://www.tomarkombiservisi.com.tr/",
+   "title": "Gaziantep Kombi Servisi | 30 Dk'da Acil Tamir | Tomar Teknik",
+   "description": "Gaziantep kombi tamiri, bakımı ve petek temizliği. 15 yıllık tecrübe, 1 yıl parça garantisi. Şahinbey & Şehitkamil 7/24 Acil Hat: 0539 738 66 87",
+   "ogImage": "/assets/images/tomar-teknik-logo.png",
+   "h1": [],
+   "h2": [
+    "Gaziantep Kombi Servisi",
+    "Kombi̇ Bakım & Kombi̇ Montaj",
+    "Gaziantep Kombi Servisi",
+    "Kombi̇ Bakım & Kombi̇ Montaj",
+    "Gaziantep Kombi Servisi",
+    "Kombi̇ Bakım & Kombi̇ Montaj",
+    "Hızlı Menü",
+    "Kombi Hizmetlerimiz",
+    "Hizmet Bölgemiz"
+   ],
+   "nav": [
+    "Anasayfa",
+    "Hakkımızda",
+    "Hizmetlerimiz",
+    "Kombi Bakım",
+    "Kombi Tamir",
+    "Kombi Montaj",
+    "Petek Temizliği",
+    "Kombi Yedek Parça",
+    "Acil Kombi Servisi",
+    "Kombi Yenileme",
+    "Hizmet Bölgemiz",
+    "YEDEK PARÇA / MAĞAZA",
+    "İletişim",
+    "Hemen Arayın"
+   ],
+   "tel": [
+    "tel:+905397386687"
+   ],
+   "wa": true,
+   "forms": [
+    {
+     "fields": [
+      "name",
+      "email",
+      "phone_number"
+     ]
+    }
+   ],
+   "schemaTypes": [
+    "Organization",
+    "Article",
+    "WebPage",
+    "ImageObject"
+   ],
+   "imgCount": 56,
+   "webp": 0,
+   "lazy": 0,
+   "words": 738,
+   "fonts": [
+    "Outfit",
+    "Lato"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
+   "internal": [
+    "https://www.tomarkombiservisi.com.tr/",
+    "https://www.tomarkombiservisi.com.tr/hakkimizda",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-bakim",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-tamir",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-montaj",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/petek-temizligi",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-yedek-parca",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/acil-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-yenileme",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi",
+    "https://www.tomarkombiservisi.com.tr/magaza.php",
+    "https://www.tomarkombiservisi.com.tr/iletisim",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgelerimiz",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi/gaziantep-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi/sehitkamil-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi/sahinbey-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi/nizip-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi/islahiye-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi/araban-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi/karatas-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi/yeditepe-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/blog",
+    "https://www.tomarkombiservisi.com.tr/iade-kosullari.php",
+    "https://www.tomarkombiservisi.com.tr/mesafeli-satis-sozlesmesi.php",
+    "https://www.tomarkombiservisi.com.tr/gizlilik-politikasi.php"
+   ],
+   "blogLinks": [
+    "https://www.tomarkombiservisi.com.tr/blog"
+   ],
+   "serviceLinks": [
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-bakim",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-tamir",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-montaj",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/petek-temizligi",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-yedek-parca",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/acil-kombi-servisi",
+    "https://www.tomarkombiservisi.com.tr/hizmetlerimiz/kombi-yenileme",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgesi",
+    "https://www.tomarkombiservisi.com.tr/hizmet-bolgelerimiz"
+   ],
+   "contactLinks": [
+    "https://www.tomarkombiservisi.com.tr/iletisim"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": true,
+   "fixedEls": [
+    " ",
+    " ",
+    "https://api.whatsapp.com/send?phone=+905397386687&text=Merhaba ",
+    " ",
+    " Anasayfa Hakkımızda Hizmetlerimiz Kombi Bakım Kombi Tamir Kombi Montaj Petek Temizliği Kombi Yedek Parça Acil Kombi Servisi Kombi Yenileme Hizmet Bölgemiz YEDEK PARÇA / MAĞAZA İletişim info@tomarkombiservisi.com.tr +90 539 738 6687 Facebook Twitter Instagram Linkedin",
+    "# Yukarı dön"
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 25
+   },
+   {
+    "hex": "#f4d7d8",
+    "share": 16
+   },
+   {
+    "hex": "#fcf8f9",
+    "share": 13
+   },
+   {
+    "hex": "#eaedf1",
+    "share": 12
+   },
+   {
+    "hex": "#fde8e7",
+    "share": 11
+   },
+   {
+    "hex": "#fffcfc",
+    "share": 10
+   },
+   {
+    "hex": "#a29297",
+    "share": 9
+   },
+   {
+    "hex": "#fffeff",
+    "share": 4
+   }
+  ],
+  "transferKB": 3791,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.tomarkombiservisi.com.tr/hizmetlerimiz",
+    "title": "Hizmetlerimiz - Tomar Teknik - Gaziantep Kombi Servisi",
+    "h1": [],
+    "h2": [
+     "Hizmetlerimiz",
+     "Hızlı Menü",
+     "Kombi Hizmetlerimiz",
+     "Hizmet Bölgemiz"
+    ],
+    "words": 68,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 12
+   },
+   "blog": {
+    "url": "https://www.tomarkombiservisi.com.tr/blog",
+    "title": "Deneme Blog - Tomar Teknik - Gaziantep Kombi Servisi",
+    "h1": [],
+    "h2": [
+     "Blog",
+     "Hızlı Menü",
+     "Kombi Hizmetlerimiz",
+     "Hizmet Bölgemiz"
+    ],
+    "words": 41,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 6
+   },
+   "iletisim": {
+    "url": "https://www.tomarkombiservisi.com.tr/iletisim",
+    "title": "İletişim - Tomar Teknik - Gaziantep Kombi Servisi",
+    "h1": [],
+    "h2": [
+     "Her türlü soru, görüş ve arıza bildiriminizi yazın",
+     "Hızlı Menü",
+     "Kombi Hizmetlerimiz",
+     "Hizmet Bölgemiz"
+    ],
+    "words": 80,
+    "forms": [
+     {
+      "fields": [
+       "name",
+       "email",
+       "message"
+      ]
+     }
+    ],
+    "schemaTypes": [
+     "Organization",
+     "Article",
+     "WebPage",
+     "ImageObject"
+    ],
+    "imgCount": 6
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "",
+   ""
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Kocaeli",
+  "name": "Uzman Kombi Servisi",
+  "url": "https://www.uzmankombiservisi.com.tr/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.uzmankombiservisi.com.tr/"
+ },
+ {
+  "city": "Kocaeli",
+  "name": "İzmit Kombi Tamir ve Bakımı",
+  "url": "https://www.izmitkombiservisi.com/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.izmitkombiservisi.com/"
+ },
+ {
+  "city": "Kayseri",
+  "name": "Kayseri Kombi Servis",
+  "url": "https://kayserikombiservis.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://kayserikombiservis.com.tr/",
+   "https://kayserikombiservis.com.tr/hizmetlerimiz/",
+   "https://kayserikombiservis.com.tr/bilgilendirme/",
+   "https://kayserikombiservis.com.tr/iletisim/"
+  ],
+  "loadMs": 4249,
+  "status": 200,
+  "home": {
+   "url": "https://kayserikombiservis.com.tr/",
+   "title": "Kayseri Kombi Servisi-0542 698 90 90",
+   "description": "Kayseri kombi servisi olarak tüm marka kombilerde bakım, onarım ve montaj hizmeti sunuyoruz. Hızlı, güvenilir ve uygun fiyatlı çözümler.",
+   "ogImage": "",
+   "h1": [
+    "Kayseri Profesyonel Kombi Servisi",
+    "Hizmetlerimiz"
+   ],
+   "h2": [
+    "Hakkımızda",
+    "Neden Bizi Tercih Etmelisiniz ?",
+    "Bize Ulaşın",
+    "Sıkça sorulan sorular"
+   ],
+   "nav": [
+    "Ana Sayfa",
+    "Hakkımızda",
+    "Hizmetlerimiz",
+    "Kayseri Kombi Tamiri",
+    "Kayseri Kombi Bakımı",
+    "Kayseri Kombi Tesisat Temizleme",
+    "Kayseri Kombi Anakart Tamiri",
+    "Kayseri Kombi Yedek Parça",
+    "Kombi Markaları",
+    "Kayseri Vailant Kombi Servisi",
+    "Kayseri Arçelik Kombi Servisi",
+    "Kayseri Termoteknik Kombi Servisi",
+    "Kayseri Alarko Kombi Servisi",
+    "Kayseri Protherm Kombi Servisi",
+    "Kayseri Ferroli Kombi Servisi",
+    "Kayseri Viessmann Kombi Servisi",
+    "Kayseri Buderus Kombi Servisi",
+    "Kayseri Ariston Kombi Servisi",
+    "Kayseri Bosch Kombi Servisi",
+    "Kayseri E.C.A Kombi Servisi",
+    "Kayseri Baymak Kombi Servisi",
+    "Kayseri DemirDöküm Kombi Servisi",
+    "Şofben Markaları",
+    "Kayseri Termodinamik Şofben Servisi",
+    "Kayseri Baymak Şofben Servisi"
+   ],
+   "tel": [
+    "tel:0542%20698%2090%2090",
+    "tel:0542 698 90 90"
+   ],
+   "wa": true,
+   "forms": [
+    {
+     "fields": [
+      "form_fields[name]",
+      "form_fields[email]",
+      "form_fields[message]"
+     ]
+    }
+   ],
+   "schemaTypes": [
+    "Organization",
+    "ImageObject",
+    "WebSite",
+    "SearchAction",
+    "WebPage",
+    "Person",
+    "Article"
+   ],
+   "imgCount": 9,
+   "webp": 1,
+   "lazy": 4,
+   "words": 191,
+   "fonts": [
+    "Sora",
+    "Manrope"
+   ],
+   "generator": "WordPress 6.8.13",
+   "wordpress": true,
+   "viewport": "width=device-width, initial-scale=1",
+   "internal": [
+    "https://kayserikombiservis.com.tr/",
+    "https://kayserikombiservis.com.tr/hakkimizda/",
+    "https://kayserikombiservis.com.tr/hizmetlerimiz/",
+    "https://kayserikombiservis.com.tr/kayseri-kombi-tamiri/",
+    "https://kayserikombiservis.com.tr/kayseri-kombi-bakimi/",
+    "https://kayserikombiservis.com.tr/kayseri-kombi-tesisat-temizleme/",
+    "https://kayserikombiservis.com.tr/kayseri-kombi-anakart-tamiri/",
+    "https://kayserikombiservis.com.tr/kayseri-kombi-yedek-parca/",
+    "https://kayserikombiservis.com.tr/kayseri-vailant-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-arcelik-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-termoteknik-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-alarko-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-protherm-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-ferroli-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-viessmann-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-buderus-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-ariston-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-bosch-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-e-c-a-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-baymak-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-demirdokum-kombi-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-termodinamik-sofben-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-baymak-sofben-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-e-c-a-sofben-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-ariston-sofben-servisi/",
+    "https://kayserikombiservis.com.tr/kayseri-demirdokum-sofben-servisi/",
+    "https://kayserikombiservis.com.tr/bilgilendirme/",
+    "https://kayserikombiservis.com.tr/gizlilik-politikasi/",
+    "https://kayserikombiservis.com.tr/kvkk-aydinlatma-metni/",
+    "https://kayserikombiservis.com.tr/cerez-politikasi/",
+    "https://kayserikombiservis.com.tr/blog/",
+    "https://kayserikombiservis.com.tr/iletisim/"
+   ],
+   "blogLinks": [
+    "https://kayserikombiservis.com.tr/bilgilendirme/",
+    "https://kayserikombiservis.com.tr/blog/"
+   ],
+   "serviceLinks": [
+    "https://kayserikombiservis.com.tr/hizmetlerimiz/",
+    "https://kayserikombiservis.com.tr/kayseri-kombi-tamiri/",
+    "https://kayserikombiservis.com.tr/kayseri-kombi-bakimi/",
+    "https://kayserikombiservis.com.tr/kayseri-kombi-anakart-tamiri/"
+   ],
+   "contactLinks": [
+    "https://kayserikombiservis.com.tr/iletisim/"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 74
+   },
+   {
+    "hex": "#2c3753",
+    "share": 5
+   },
+   {
+    "hex": "#f8f8f8",
+    "share": 5
+   },
+   {
+    "hex": "#787e91",
+    "share": 5
+   },
+   {
+    "hex": "#939398",
+    "share": 4
+   },
+   {
+    "hex": "#fdfdfd",
+    "share": 3
+   },
+   {
+    "hex": "#c4c7cf",
+    "share": 3
+   },
+   {
+    "hex": "#feffff",
+    "share": 1
+   }
+  ],
+  "transferKB": 257,
+  "inner": {
+   "hizmet": {
+    "url": "https://kayserikombiservis.com.tr/hizmetlerimiz/",
+    "title": "Hizmetlerimiz - Kayseri Kombi Servisi | Profesyonel Kombi Bakım & Tamir Hizmeti",
+    "h1": [
+     "Hizmetlerimiz",
+     "Hizmetlerimiz"
+    ],
+    "h2": [
+     "Sıkça sorulan sorular"
+    ],
+    "words": 168,
+    "forms": [],
+    "schemaTypes": [
+     "Organization",
+     "ImageObject",
+     "WebSite",
+     "WebPage",
+     "Person",
+     "Article"
+    ],
+    "imgCount": 8
+   },
+   "blog": {
+    "url": "https://kayserikombiservis.com.tr/bilgilendirme/",
+    "title": "Bilgilendirme - Kayseri Kombi Servisi | Profesyonel Kombi Bakım & Tamir Hizmeti",
+    "h1": [
+     "Bilgilendirme",
+     "Kişisel Verilerin Korunması ve Kullanımı Hakkında Bilgilendirme"
+    ],
+    "h2": [
+     "Kişisel Verilerin Toplanması ve İşlenmesi",
+     "Kişisel Verilerin Paylaşılması",
+     "Çerez Politikası",
+     "Kişisel Veri Sahibi Olarak Haklarınız",
+     "İletişim Bilgileri"
+    ],
+    "words": 341,
+    "forms": [],
+    "schemaTypes": [
+     "Organization",
+     "ImageObject",
+     "WebSite",
+     "WebPage",
+     "Person",
+     "Article"
+    ],
+    "imgCount": 3
+   },
+   "iletisim": {
+    "url": "https://kayserikombiservis.com.tr/iletisim/",
+    "title": "İletişim - Kayseri Kombi Servisi | Profesyonel Kombi Bakım & Tamir Hizmeti",
+    "h1": [
+     "İletişim"
+    ],
+    "h2": [
+     "Hizmet Talep Formu"
+    ],
+    "words": 208,
+    "forms": [
+     {
+      "fields": [
+       "form_fields[name]",
+       "form_fields[email]",
+       "form_fields[field_2c5a1e4]",
+       "form_fields[field_043f1d1]",
+       "form_fields[field_bfb7c55]",
+       "form_fields[message]"
+      ]
+     }
+    ],
+    "schemaTypes": [
+     "Organization",
+     "ImageObject",
+     "WebSite",
+     "WebPage",
+     "Person",
+     "Article"
+    ],
+    "imgCount": 3
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "Hemen Ara"
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Samsun",
+  "name": "Arda Kombi Servisi",
+  "url": "https://www.ardakombiservisi.com/",
+  "ok": true,
+  "pages": [
+   "https://www.ardakombiservisi.com/"
+  ],
+  "loadMs": 515,
+  "status": 429,
+  "home": {
+   "url": "https://www.ardakombiservisi.com/",
+   "title": "",
+   "description": "",
+   "ogImage": "",
+   "h1": [],
+   "h2": [],
+   "nav": [],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 0,
+   "webp": 0,
+   "lazy": 0,
+   "words": 1,
+   "fonts": [],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "",
+   "internal": [],
+   "blogLinks": [],
+   "serviceLinks": [],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 100
+   }
+  ],
+  "transferKB": 0,
+  "inner": {},
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   ""
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Sakarya",
+  "name": "Expert Servis",
+  "url": "https://expertservis.com.tr/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://expertservis.com.tr/"
+ },
+ {
+  "city": "Manisa",
+  "name": "Manisa Kombi",
+  "url": "https://www.manisakombi.com.tr/",
+  "ok": true,
+  "pages": [
+   "https://www.manisakombi.com.tr/",
+   "https://www.manisakombi.com.tr/kombi-bakim-hakkimizda.html",
+   "https://www.manisakombi.com.tr/iletisim.html"
+  ],
+  "loadMs": 4966,
+  "status": 200,
+  "home": {
+   "url": "https://www.manisakombi.com.tr/",
+   "title": "Manisa Kombi Servisi - Manisa Kombi Bakım, Manisa Petek Bakım, Manisa Kombi Arıza, kombi özel servis, Manisa ısıtma ve soğutma sistemleri",
+   "description": "Manisa Kombi Servisi - Manisa Kombi Bakım, Manisa Petek Bakım, Manisa Kombi Arıza, kombi özel servis, Manisa ısıtma ve soğutma sistemleri",
+   "ogImage": "",
+   "h1": [
+    "Manisa Kombi Bakımları",
+    "Manisa Kombi Bakımları",
+    "Manisa Kombi Servisi"
+   ],
+   "h2": [
+    "Marka gözetmeden tüm kombi cihazlarına servis hizmetimiz mevcuttur.",
+    "Marka gözetmeden tüm kombi cihazlarına servis hizmetimiz mevcuttur.",
+    "Marka gözetmeden tüm kombi cihazlarına servis hizmetimiz mevcuttur.",
+    "Marka gözetmeden tüm kombi cihazlarına servis hizmetimiz mevcuttur.",
+    "Marka gözetmeden tüm kombi cihazlarına servis hizmetimiz mevcuttur.",
+    "Marka gözetmeden tüm kombi cihazlarına servis hizmetimiz mevcuttur.",
+    "Marka gözetmeden tüm kombi cihazlarına servis hizmetimiz mevcuttur.",
+    "Isınma sorunlarınıza % 100 kesin çözüm sunmaktayız."
+   ],
+   "nav": [
+    "Ana Sayfa",
+    "Hakkımızda",
+    "Bakım Hizmetlerimiz",
+    "Satış Hizmetlerimiz",
+    "Galeri",
+    "İletişim"
+   ],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 7,
+   "webp": 0,
+   "lazy": 0,
+   "words": 351,
+   "fonts": [
+    "Raleway",
+    "Trebuchet MS"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no",
+   "internal": [
+    "https://www.manisakombi.com.tr/",
+    "https://www.manisakombi.com.tr/index.html",
+    "https://www.manisakombi.com.tr/kombi-bakim-hakkimizda.html",
+    "https://www.manisakombi.com.tr/kombi-bakim-hizmetleri.html",
+    "https://www.manisakombi.com.tr/kombi-sarf-malzeme-hizmetleri.html",
+    "https://www.manisakombi.com.tr/kombi-bakim-galeri.html",
+    "https://www.manisakombi.com.tr/iletisim.html",
+    "https://www.manisakombi.com.tr/petek-bakim-hizmetleri.html"
+   ],
+   "blogLinks": [],
+   "serviceLinks": [
+    "https://www.manisakombi.com.tr/kombi-bakim-hakkimizda.html",
+    "https://www.manisakombi.com.tr/kombi-bakim-hizmetleri.html",
+    "https://www.manisakombi.com.tr/kombi-sarf-malzeme-hizmetleri.html",
+    "https://www.manisakombi.com.tr/kombi-bakim-galeri.html",
+    "https://www.manisakombi.com.tr/petek-bakim-hizmetleri.html"
+   ],
+   "contactLinks": [
+    "https://www.manisakombi.com.tr/iletisim.html"
+   ],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [
+    "# "
+   ],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#313132",
+    "share": 26
+   },
+   {
+    "hex": "#ffffff",
+    "share": 24
+   },
+   {
+    "hex": "#261e1b",
+    "share": 17
+   },
+   {
+    "hex": "#091125",
+    "share": 17
+   },
+   {
+    "hex": "#f6f7f7",
+    "share": 9
+   },
+   {
+    "hex": "#73727b",
+    "share": 4
+   },
+   {
+    "hex": "#4c2220",
+    "share": 3
+   },
+   {
+    "hex": "#fbffff",
+    "share": 1
+   }
+  ],
+  "transferKB": 1524,
+  "inner": {
+   "hizmet": {
+    "url": "https://www.manisakombi.com.tr/kombi-bakim-hakkimizda.html",
+    "title": "Manisa Kombi Servisi - Manisa Kombi Bakım, Manisa Petek Bakım, Manisa Kombi Arıza, kombi özel servis, Manisa ısıtma ve soğutma sistemleri",
+    "h1": [],
+    "h2": [
+     "Manisa Kombi Isıtma ve Soğutma Teknolojileri",
+     "Isınma sorunlarınıza % 100 kesin çözüm sunmaktayız.",
+     "Kombi, pedek arızaları ve periyodik bakım hizmeti için lütfen iletişime geçiniz."
+    ],
+    "words": 232,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 3
+   },
+   "iletisim": {
+    "url": "https://www.manisakombi.com.tr/iletisim.html",
+    "title": "Manisa Kombi Servisi - Manisa Kombi Bakım, Manisa Petek Bakım, Manisa Kombi Arıza, kombi özel servis, Manisa ısıtma ve soğutma sistemleri",
+    "h1": [],
+    "h2": [],
+    "words": 100,
+    "forms": [],
+    "schemaTypes": [],
+    "imgCount": 1
+   }
+  },
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   "",
+   ""
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Denizli",
+  "name": "Denizli Kombi Servis",
+  "url": "https://www.denizlikombiservis.com/",
+  "ok": true,
+  "pages": [
+   "https://www.denizlikombiservis.com/"
+  ],
+  "loadMs": 670,
+  "status": 403,
+  "home": {
+   "url": "https://www.denizlikombiservis.com/",
+   "title": "403 Forbidden",
+   "description": "",
+   "ogImage": "",
+   "h1": [
+    "403"
+   ],
+   "h2": [
+    "Forbidden"
+   ],
+   "nav": [],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 0,
+   "webp": 0,
+   "lazy": 0,
+   "words": 11,
+   "fonts": [
+    "Arial"
+   ],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "width=device-width, initial-scale=1, shrink-to-fit=no",
+   "internal": [],
+   "blogLinks": [],
+   "serviceLinks": [],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 98
+   },
+   {
+    "hex": "#d0d0d0",
+    "share": 0
+   },
+   {
+    "hex": "#a5a5a5",
+    "share": 0
+   },
+   {
+    "hex": "#eaeaea",
+    "share": 0
+   },
+   {
+    "hex": "#383838",
+    "share": 0
+   },
+   {
+    "hex": "#797979",
+    "share": 0
+   },
+   {
+    "hex": "#f7f7f7",
+    "share": 0
+   },
+   {
+    "hex": "#4b4b4b",
+    "share": 0
+   }
+  ],
+  "transferKB": 1,
+  "inner": {},
+  "mobileOverflow": 0,
+  "mobileFixed": [
+   ""
+  ],
+  "sitemap": null
+ },
+ {
+  "city": "Mersin",
+  "name": "Merkez Mersin Servis",
+  "url": "https://merkezmersinservis.com/",
+  "ok": true,
+  "pages": [
+   "https://merkezmersinservis.com/"
+  ],
+  "loadMs": 600,
+  "status": 502,
+  "home": {
+   "url": "https://merkezmersinservis.com/",
+   "title": "",
+   "description": "",
+   "ogImage": "",
+   "h1": [],
+   "h2": [],
+   "nav": [],
+   "tel": [],
+   "wa": false,
+   "forms": [],
+   "schemaTypes": [],
+   "imgCount": 0,
+   "webp": 0,
+   "lazy": 0,
+   "words": 3,
+   "fonts": [],
+   "generator": "",
+   "wordpress": false,
+   "viewport": "",
+   "internal": [],
+   "blogLinks": [],
+   "serviceLinks": [],
+   "contactLinks": [],
+   "reviews": false,
+   "prices": false,
+   "errorCodes": false,
+   "yetkili": false,
+   "ozel": false,
+   "fixedEls": [],
+   "cookieBanner": false
+  },
+  "palette": [
+   {
+    "hex": "#ffffff",
+    "share": 100
+   },
+   {
+    "hex": "#c0c0c0",
+    "share": 0
+   },
+   {
+    "hex": "#f4f4f4",
+    "share": 0
+   },
+   {
+    "hex": "#fefefe",
+    "share": 0
+   },
+   {
+    "hex": "#d4d4d4",
+    "share": 0
+   },
+   {
+    "hex": "#f1f1f1",
+    "share": 0
+   },
+   {
+    "hex": "#f7f7f7",
+    "share": 0
+   },
+   {
+    "hex": "#fbfbfb",
+    "share": 0
+   }
+  ],
+  "transferKB": 0,
+  "inner": {},
+  "mobileOverflow": 0,
+  "mobileFixed": [],
+  "sitemap": null
+ },
+ {
+  "city": "Balıkesir",
+  "name": "Öz-Bal Teknik",
+  "url": "https://www.balikesirozteknik.com/",
+  "ok": false,
+  "pages": [],
+  "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.balikesirozteknik.com/"
+ }
+]

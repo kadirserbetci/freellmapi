@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /sw.js
+Disallow: /assets/js/main.js
+
+Sitemap: https://kombi724ankara.com/sitemap.xml

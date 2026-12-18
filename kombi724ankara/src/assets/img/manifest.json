@@ -1,0 +1,1225 @@
+{
+ "saha-kontrol": {
+  "w": 960,
+  "h": 1130,
+  "widths": [
+   480,
+   720,
+   960
+  ]
+ },
+ "saha-bakim": {
+  "w": 1000,
+  "h": 960,
+  "widths": [
+   480,
+   720,
+   1000
+  ]
+ },
+ "saha-ariza": {
+  "w": 1000,
+  "h": 880,
+  "widths": [
+   480,
+   720,
+   1000
+  ]
+ },
+ "saha-revizyon": {
+  "w": 720,
+  "h": 790,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "saha-petek": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "saha-teknisyen": {
+  "w": 1400,
+  "h": 933,
+  "widths": [
+   480,
+   800,
+   1200,
+   1400
+  ]
+ },
+ "saha-fan": {
+  "w": 1125,
+  "h": 1850,
+  "widths": [
+   480,
+   800,
+   1125
+  ]
+ },
+ "saha-anakart": {
+  "w": 1125,
+  "h": 1440,
+  "widths": [
+   480,
+   800,
+   1125
+  ]
+ },
+ "saha-panel": {
+  "w": 2000,
+  "h": 1125,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "saha-esanjor": {
+  "w": 1125,
+  "h": 1680,
+  "widths": [
+   480,
+   800,
+   1125
+  ]
+ },
+ "saha-acik": {
+  "w": 1125,
+  "h": 1900,
+  "widths": [
+   480,
+   800,
+   1125
+  ]
+ },
+ "saha-test": {
+  "w": 1125,
+  "h": 1880,
+  "widths": [
+   480,
+   800,
+   1125
+  ]
+ },
+ "saha-baca": {
+  "w": 795,
+  "h": 1250,
+  "widths": [
+   480,
+   795
+  ]
+ },
+ "kombi-teknisyen-ayar": {
+  "w": 1024,
+  "h": 612,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kombi-teknisyen-kontrol": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kombi-modern-duvar": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kombi-yakin-teknisyen": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kombi-mutfak-genis": {
+  "w": 1023,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "kombi-alt-kontrol": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "baca-kontrol": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kondens-borusu-donma": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "kondens-borusu": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "kondens-isitici-kablo": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "servis-ziyareti": {
+  "w": 1023,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "petek-hava-alma": {
+  "w": 1023,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "petek-hava-alma-teknisyen": {
+  "w": 1023,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "petek-teknisyen": {
+  "w": 681,
+  "h": 1023,
+  "widths": [
+   480,
+   681
+  ]
+ },
+ "petek-teknisyen-vana": {
+  "w": 682,
+  "h": 1024,
+  "widths": [
+   480,
+   682
+  ]
+ },
+ "petek-anahtari": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "petek-bosaltma": {
+  "w": 687,
+  "h": 1023,
+  "widths": [
+   480,
+   687
+  ]
+ },
+ "kombi-reset-dugmesi": {
+  "w": 1023,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "kombi-panel-ekran": {
+  "w": 681,
+  "h": 1023,
+  "widths": [
+   480,
+   681
+  ]
+ },
+ "termomanometre": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "manometre-bar": {
+  "w": 1023,
+  "h": 682,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "termostatik-vana": {
+  "w": 1000,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "termostatik-vana-hesap": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "akilli-termostat": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "termostat-ayari": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kart-tamiri-lehim": {
+  "w": 1023,
+  "h": 685,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "devre-karti": {
+  "w": 1023,
+  "h": 602,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "devre-karti-yakin": {
+  "w": 1023,
+  "h": 731,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "lehim-calismasi": {
+  "w": 1024,
+  "h": 752,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "sirkulasyon-pompasi": {
+  "w": 1024,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "gaz-alevi": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "gaz-alevi-koyu": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "gaz-alevi-halka": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "alev-yakin": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "bakir-tesisat": {
+  "w": 1023,
+  "h": 604,
+  "widths": [
+   480,
+   800,
+   1023
+  ]
+ },
+ "tesisat-baglantilari": {
+  "w": 972,
+  "h": 729,
+  "widths": [
+   480,
+   800,
+   972
+  ]
+ },
+ "dus-sicak-su": {
+  "w": 1024,
+  "h": 685,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "isinma-maliyeti": {
+  "w": 1024,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "donmus-boru": {
+  "w": 1024,
+  "h": 679,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "buzlanmis-tesisat": {
+  "w": 1024,
+  "h": 681,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "kis-apartman": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "karli-ev": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "ai-kapak-teknisyen": {
+  "w": 3358,
+  "h": 1874,
+  "widths": [
+   640,
+   960,
+   1280,
+   1600,
+   1920,
+   2560
+  ]
+ },
+ "ai-ekip-bakim": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-yanma": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200,
+   1344
+  ]
+ },
+ "ai-ekip-olcum": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-revizyon": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-anakart": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-basinc": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-tesisat": {
+  "w": 1344,
+  "h": 756,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-ekip-teknisyen": {
+  "w": 739,
+  "h": 493,
+  "widths": [
+   480,
+   739
+  ]
+ },
+ "ai-ankara-kombi-servisi": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-tamiri": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-bakimi": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-revizyonu": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-anakart-tamiri": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-petek-temizleme-makinesi": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-ariza-tespiti": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-manometre": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-genlesme-tanki": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-ana-esanjor": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-plakali-esanjor": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ai-kombi-uc-yollu-vana": {
+  "w": 1376,
+  "h": 768,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "foto-debi-sensoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-fan-motoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-akis-turbini--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-ana-esanjor--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-baca-sistemi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-doldurma-muslugu--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-elektronik-ana-kart--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-emniyet-ventili--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-gaz-dagitim-sistemi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-gaz-valfi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-genlesme-tanki--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-hava-prosestati--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kondens-sifonu--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-limit-termostat--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-manometre--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-ntc-sensoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-otomatik-hava-purjoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-sicaklik-sensorleri--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-sigorta--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-sirkulasyon-pompasi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-su-akis-anahtari--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-su-basinc-sensoru--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-uc-yollu-vana--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-yogusma-gideri--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-alev-algilama-sistemi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-atesleme-elektrodu--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-bruler--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-iyonizasyon-elektrodu--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-plakali-esanjor--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-tesisat-filtresi--gorevi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-alev-algilamiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-alevi-kesiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-asiri-isiniyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-atesleme-yapmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-basinc-dusuruyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-basinc-yukseltiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-calisip-duruyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-devreye-girmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-donma-korumasina-geciyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-dusuk-basincta-calismiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-ekranda-hata-gosteriyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-elektrik-almiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-fazla-gaz-yakiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-gec-isitiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-hata-kodu-veriyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-kisa-araliklarla-calisiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-petekleri-isitmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-peteklerin-tamamini-isitmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-pompa-sesi--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-reset-istiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-ses-yapiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-sicak-su-dalgali--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-sicak-su-vermiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-sicak-suya-gecmiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-sigorta-attiriyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-su-akitiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-su-eksiltiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-surekli-kapaniyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-suyu-isitmadan-devreden-cikiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-yuksek-basinca-cikiyor--belirtiler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-dis-hava-sensoru-ve-isitma-egrisi--isitma-egrisi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-isi-kayiplari-nereden-olur--binadan-kayip": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-dogal-gaz-tuketimi-nasil-azaltilir--oncelik-sirasiyla-yapilacaklar": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombi-kapasitesi-nasil-secilir--iki-ihtiyac-tek-cihaz": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-kombinin-dusuk-verimle-calismasinin-nedenleri--teknik-nedenler": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-termostatik-vana-ile-oda-bazli-isitma--her-oda-ayni-sicakligi-istemez": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-yogusmali-kombi-verimi-nasil-artirilir--anahtar-donus-suyu-sicakligi": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ },
+ "foto-baca-gazi-analizi-nedir--ne-olculur": {
+  "w": 1008,
+  "h": 672,
+  "widths": [
+   560,
+   960
+  ]
+ }
+}

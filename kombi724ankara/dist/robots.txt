@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /kombi-teknik-bilgi-merkezi/arama/
+Disallow: /yonetim/
+
+Sitemap: https://kombi724ankara.com/sitemap.xml
