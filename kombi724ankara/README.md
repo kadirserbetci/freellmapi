@@ -13,7 +13,9 @@ kombi724ankara.com için baştan tasarlanan statik site: kurumsal ana sayfa, 13 
 src/config.mjs              İşletme bilgileri (telefon, adres, saatler, GA4 / Search Console kimlikleri, KVKK bilgileri)
 src/content/                Hizmetler (services.mjs, services-new.mjs), ilçeler, SSS, yasal metinler, görsel atıfları
 src/templates/              Sayfa şablonları: pages (genel), kb (bilgi merkezi, hata kodları), blog, components, diagram (kesit şeması)
-src/assets/                 CSS, JS, fontlar (Archivo, OFL), işlenmiş fotoğraflar (AVIF/WebP), marka dosyaları
+src/assets/                 CSS (css/NN-*.css parçaları; kurallar: design/design-system.md), JS, fontlar (Archivo, OFL),
+                            işlenmiş fotoğraflar (AVIF/WebP), marka dosyaları
+src/lib/css.mjs             CSS parçalarını sırayla birleştirir (derleyici ve paylaşım kartı üreticisi kullanır)
 src/images-src/             Fotoğraf kaynakları: işletme fotoğrafları ve ai/ altında Gemini görselleri (cc/ stok fotoğrafları kullanılmıyor)
 content/                    Bilgi merkezi içerikleri (parçalar, arızalar, çalışma sistemi, kullanım, petek, bakım, enerji,
                             marka rehberleri, sözlük), hata kodları, blog yazıları (blog/*.md), içerik takvimi, seo.json

@@ -23,11 +23,11 @@ import * as KBT from './templates/kb.mjs';
 import * as BT from './templates/blog.mjs';
 import * as MT from './templates/markalar.mjs';
 import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
+import * as K from './templates/kurumsal.mjs';
 import { modelHubPage, gorselEnvanteriPage, ENVANTER_YOLU, servisModelVerisi } from './templates/modeller.mjs';
 import { MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
-import { kombi3dCss } from './templates/kombi3d.mjs';
-import { hero3dCss } from './templates/hero3d.mjs';
+import { readSiteCss } from './lib/css.mjs';
 import { semtPage, semtYolu } from './templates/semt.mjs';
 import { semtSayfalari } from './content/semt-sayfalari.mjs';
 import { BRANDS } from './content/markalar.mjs';
@@ -72,8 +72,7 @@ const minCss = (s) =>
     .replace(/:\s+/g, ':')
     .replace(/;}/g, '}')
     .trim();
-let css = minCss(readFileSync(join(SRC, 'assets/css/site.css'), 'utf8'));
-css += kombi3dCss() + hero3dCss(); // 3D sahne konumları (CSP: satır içi stil yok)
+let css = minCss(readSiteCss());
 css += areaMapCss(); // hizmet bölgesi haritası pin konumları (CSP: satır içi stil yok)
 const ucretJs = readFileSync(join(SRC, 'assets/js/ucret.js'), 'utf8');
 // Önizlemede (tek dosya) hesaplayıcı betiği ana betiğe eklenir; canlıda yalnızca hesaplayıcı sayfasında yüklenir.
@@ -215,6 +214,9 @@ for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/
 for (const c of BT.blogCategories) add(`/blog/kategori/${c.slug}/`, BT.blogCategoryPage(c, posts), { priority: 0.5, changefreq: 'weekly' });
 for (const p of posts) add(`/blog/${p.slug}/`, BT.blogPost(p, posts), { priority: 0.6, lastmod: p.updated });
 add('/hakkimizda/', P.aboutPage(), { priority: 0.5, changefreq: 'yearly' });
+add(K.NASIL_YOLU, K.nasilCalisiyoruzPage(), { priority: 0.5, changefreq: 'yearly' });
+add(K.ACIL_YOLU, K.acilDurumPage(), { priority: 0.6, changefreq: 'yearly' });
+add(K.HARITA_YOLU, K.siteHaritasiPage(), { priority: 0.3 });
 add(P.SAHA_YOLU, P.sahaGaleriPage(), { priority: 0.4, changefreq: 'yearly' });
 add('/iletisim/', P.contactPage(), { priority: 0.7, changefreq: 'yearly' });
 add('/servis-kaydi/', P.formPage(), { priority: 0.8, changefreq: 'yearly' });
@@ -269,8 +271,6 @@ const markUnits = (s) => s.replace(/<(h[1-3])([^>]*)>([\s\S]*?)<\/\1>/g, (m, t, 
 const previewize = (html, path) => relativize((html
   .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
   .replace(/<script src="[^"]*" data-js="[^"]*" defer><\/script>/, () => jsTag)
-  .replace(/(<img class="gx__foto-img" src=")data:image\/gif[^"]*/, '$1/images/ai-kombi-tamiri-1200.webp')
-  .replace('<img class="gx__arka-img" src="/images/gx-arka-240.webp"', '<img class="gx__arka-img" src="/images/ai-kombi-tamiri-1200.webp"')
   .replace(/<link rel="preload"[^>]+>\n?/g, '')
   .replace(/<link rel="manifest"[^>]+>\n?/, '')
   .replace('<html lang="tr"', () => `<html lang="tr" data-env="preview" data-kok="${(posix.relative(posix.dirname('/' + pageFile(path)), '/') || '.') + '/'}"`)
@@ -295,7 +295,7 @@ if (PREVIEW) {
   }
   const clean = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
   const groupOf = (path) => {
-    if (path === '/' || /^\/(hakkimizda|iletisim|servis-kaydi|sss)\//.test(path)) return 'Ana sayfa ve kurumsal';
+    if (path === '/' || /^\/(hakkimizda|iletisim|servis-kaydi|sss|nasil-calisiyoruz|acil-durum|site-haritasi)\//.test(path)) return 'Ana sayfa ve kurumsal';
     if (path.startsWith('/hizmetler/')) return 'Hizmetler';
     if (path.startsWith('/bolgeler/')) return 'Hizmet bölgeleri';
     if (path.startsWith('/blog/')) return 'Blog';
@@ -625,7 +625,7 @@ ${n === 'hizmetler' ? "              - { label: Açıklama, name: aciklama, widg
     '> Ankara’nın 9 ilçesinde kombi arıza tamiri, periyodik bakım, makineli petek temizliği ve kombi teknik servis hizmeti veren, Keçiören merkezli profesyonel kombi teknik servisi.',
     '',
     '## İletişim',
-    `- Telefon ve WhatsApp: ${site.phone.display} (${site.phone.e164})`,
+    `- WhatsApp (sesli arama ve mesaj): ${site.phone.display} (${site.phone.e164}); arama ve mesaj yalnızca WhatsApp’tan yapılır`,
     `- Adres: ${site.address.street}, ${site.address.postalCode} ${site.address.district} / ${site.address.city}`,
     `- Servis talepleri: ${site.hours.label}`,
     `- Online servis kaydı: ${site.url}/servis-kaydi/`,
@@ -641,6 +641,13 @@ ${n === 'hizmetler' ? "              - { label: Açıklama, name: aciklama, widg
     '## Hizmet verilen kombi markaları',
     ...BRANDS.map((b) => `- [${b.name} kombi bakım ve tamiri](${site.url}/markalar/${b.slug}-kombi-servisi/)`),
     '- Listede olmayan markalar dahil tüm marka kombilere hizmet verilir.',
+    '',
+    '## Kurumsal',
+    `- [Hakkımızda](${site.url}/hakkimizda/)`,
+    `- [Nasıl çalışıyoruz?](${site.url}${K.NASIL_YOLU}): talepten teslime dört adım, ücretin ne zaman bildirildiği, servis öncesi hazırlık`,
+    `- [Acil durumda ne yapılır?](${site.url}${K.ACIL_YOLU}): gaz kokusu, karbon monoksit, su kaçağı ve yanık kokusunda ilk adımlar (187 Doğal Gaz Acil, 112 Acil Çağrı)`,
+    `- [Sıkça sorulan sorular](${site.url}/sss/)`,
+    `- [Site haritası](${site.url}${K.HARITA_YOLU})`,
     '',
     '## Kombi rehberi',
     ...posts.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}/)`),

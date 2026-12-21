@@ -26,7 +26,7 @@ const baseServices = [
     imageAlt: 'Arızalı fan motorunu kombiden söken teknisyen',
     title: 'Ankara Kombi Arıza Servisi ve Tamiri | Kombi 7/24 Ankara',
     description:
-      'Kombiniz yanmıyor, sönüyor ya da hata kodu veriyorsa Ankara genelinde arıza tespiti ve onarım. Telefon, WhatsApp veya online servis kaydı ile ulaşın.',
+      'Kombiniz yanmıyor, sönüyor ya da hata kodu veriyorsa Ankara genelinde arıza tespiti ve onarım. WhatsApp’tan arayın, yazın ya da online servis kaydı açın.',
     h1: 'Ankara Kombi Arıza Tamiri',
     lead: 'Kombiniz ateşleme yapmıyor, kendiliğinden sönüyor ya da ekranda hata kodu görünüyorsa önce arızanın kaynağını buluruz. Onarım ve ücret bilgisini paylaşır, onayınızı aldıktan sonra işleme başlarız.',
     short: 'Ateşleme, fan, pompa, vana, sensör ve kart kaynaklı arızalarda yerinde tespit ve onarım.',
@@ -93,7 +93,7 @@ const baseServices = [
       },
       {
         q: 'Aynı gün servis mümkün mü?',
-        a: 'Talebinizi aldığımızda konumunuza ve o günkü yoğunluğa göre en yakın uygun zamanı planlarız; mümkün olduğunda aynı gün içinde yönlendirme yapılır. Kesin saat telefonda ya da WhatsApp üzerinden netleştirilir.',
+        a: 'Talebinizi aldığımızda konumunuza ve o günkü yoğunluğa göre en yakın uygun zamanı planlarız; mümkün olduğunda aynı gün içinde yönlendirme yapılır. Kesin saat WhatsApp üzerinden, sesli arama ya da mesajla netleştirilir.',
       },
       {
         q: 'Hangi marka kombilerin arızalarına bakıyorsunuz?',

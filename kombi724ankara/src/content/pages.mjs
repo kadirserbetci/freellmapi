@@ -204,5 +204,5 @@ export const about = {
   description:
     'Kombi 7/24 Ankara; Keçiören merkezli, Ankara’nın 9 ilçesinde kombi arıza, bakım ve petek temizliği hizmeti veren profesyonel teknik servis. Çalışma ilkelerimiz.',
   h1: 'Kombi 7/24 Ankara Hakkında',
-  lead: 'Keçiören Osmangazi’deki adresimizden Ankara’nın 9 ilçesinde kombi arıza, bakım ve petek temizliği hizmeti veriyoruz. Servis taleplerini 7 gün 24 saat telefon, WhatsApp ve internet sitemiz üzerinden alıyoruz.',
+  lead: 'Keçiören Osmangazi’deki adresimizden Ankara’nın 9 ilçesinde kombi arıza, bakım ve petek temizliği hizmeti veriyoruz. Servis taleplerini 7 gün 24 saat WhatsApp’tan (sesli arama ya da mesaj) ve internet sitemizdeki servis kaydı formundan alıyoruz.',
 };

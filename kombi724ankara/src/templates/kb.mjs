@@ -240,7 +240,6 @@ export function kbHub() {
     <nav class="crumbs" aria-label="Sayfa konumu"><ol><li><a href="/">Ana Sayfa</a>${icon('chev-r', 'ico ico--xs')}</li><li><span aria-current="page">Teknik Bilgi Merkezi</span></li></ol></nav>
     <div class="kb-hero__grid">
       <div>
-        <p class="eyebrow eyebrow--light">Kombi Teknik Bilgi Merkezi</p>
         <h1>Kombiniz hakkında bilmeniz gereken her şey</h1>
         <p class="kb-hero__lead">Kombinin nasıl çalıştığı, parçaların görevleri, arıza belirtileri ve günlük kullanım rehberleri. ${total} sayfalık, kaynağı belirtilmiş ve sade Türkçe bir teknik kütüphane.</p>
         ${searchBox({ id: 'kb-ara-hero' })}
@@ -254,8 +253,7 @@ ${section({
   id: 'kategoriler',
   title: 'Kategoriler',
   intro: 'Sorununuzu bir belirtiden ya da bir parçadan başlayarak bulabilirsiniz.',
-  body: html`<ul class="catgrid">${kb.categories.map((c, i) => html`<li><a class="catcard" href="${c.path}">
-    <span class="catcard__num">${String(i + 1).padStart(2, '0')}</span>
+  body: html`<ul class="catgrid">${kb.categories.map((c) => html`<li><a class="catcard" href="${c.path}">
     <span class="catcard__icon">${icon(c.icon, 'ico ico--lg')}</span>
     <span class="catcard__name">${esc(c.name)}</span>
     <span class="catcard__text">${esc(c.short)}</span>

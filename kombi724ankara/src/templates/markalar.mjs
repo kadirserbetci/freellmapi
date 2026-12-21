@@ -20,7 +20,7 @@ const HUB = { name: 'Kombi Markaları', path: '/markalar/' };
 const guideOf = (slug) => brandGuides.find((g) => g.slug === slug);
 const modelSayisi = (slug) => markaModelListesi(slug).length;
 /** Marka kartının bağlantısı: modeli olan markada doğrudan model listesine gider */
-const markaModelHref = (b) => (modelSayisi(b.slug) ? `${brandPath(b.slug)}#modeller` : brandPath(b.slug));
+export const markaModelHref = (b) => (modelSayisi(b.slug) ? `${brandPath(b.slug)}#modeller` : brandPath(b.slug));
 
 const FOREIGN = new Set(['vaillant', 'bosch', 'buderus', 'viessmann', 'ariston', 'protherm', 'ferroli']);
 /** Büyük harfe çevrilen düğmelerde yabancı marka adı Türkçe kurala göre “VİESSMANN” olmasın */
@@ -53,28 +53,6 @@ export const brandLogoWall = ({ exclude } = {}) => html`<ul class="logowall">${B
 
 /** Marka çipleri: düz metin bağlantılar (hizmet ve ilçe sayfaları) */
 const brandChips = (cls = 'brandtags') => html`<ul class="${cls}">${BRANDS.map((b) => html`<li><a class="brandtag" href="${brandPath(b.slug)}"><span>${brandNameHtml(b)}</span></a></li>`)}</ul>`;
-
-/** Ana sayfa: hizmet verilen markalar. Kaydırma ya da sürükleme yok; 12 logo ve "diğer markalar" kartı
- *  tek bakışta ekrana sığan bir ızgarada durur (masaüstü 7, tablet 4, telefon 3 sütun). */
-export const brandLogoMarquee = () => html`<section class="markabant" aria-labelledby="markalar-serit">
-  <div class="wrap">
-    <div class="markabant__bas">
-      <div class="markabant__yazi">
-        <h2 id="markalar-serit" class="markabant__baslik">Her marka, her model kombi</h2>
-        <p class="markabant__metin">En sık baktığımız markalar aşağıda. Kombiniz bu listede olmasa da, yıllar önce üretilmiş bir model de olsa fark etmez: Ankara’da <strong>tüm marka ve model kombilere</strong> bakım, arıza tespiti ve onarım hizmeti veriyoruz.</p>
-      </div>
-      <a class="link-strong markabant__tum" href="/markalar/">Tüm markalar${icon('chev-r', 'ico ico--sm')}</a>
-    </div>
-    <ul class="markabant__izgara">
-      ${BRANDS.map((b) => html`<li><a class="markabant__logo" href="${markaModelHref(b)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}<span class="sr-only">${esc(b.name)} kombi bakım ve tamiri</span></a></li>`)}
-      <li class="markabant__diger-li"><a class="markabant__diger" href="/servis-kaydi/#servis-formu" data-track="form_cta_click" data-loc="markalar-diger">
-        <span class="markabant__arti" aria-hidden="true">+</span>
-        <span class="markabant__diger-metin"><strong>Markanız listede yok mu?</strong><span>Ona da bakıyoruz. Servis kaydında markayı yazmanız yeterli.</span></span>
-        ${icon('chev-r', 'ico markabant__ok')}
-      </a></li>
-    </ul>
-  </div>
-</section>`;
 
 /** Kompakt marka satırı (hizmet ve ilçe sayfaları): her çip marka servis sayfasına gider */
 export const brandLogoRow = () => html`${brandLogoWall()}
@@ -134,7 +112,7 @@ export function brandPage(b) {
   const body = html`${pageHero({
     crumbs,
     h1: `${b.name} kombi bakım ve tamiri`,
-    lead: `Ankara’da ${b.name} kombilerin bakımı, arıza tespiti, anakart tamiri, revizyonu ve petek temizliği için profesyonel teknik servis. Telefon, WhatsApp veya online servis kaydıyla ulaşın.`,
+    lead: `Ankara’da ${b.name} kombilerin bakımı, arıza tespiti, anakart tamiri, revizyonu ve petek temizliği için profesyonel teknik servis. WhatsApp’tan arayın, yazın ya da online servis kaydı açın.`,
     ctas: ctaTrio({ loc: 'marka-hero', waMsg, formHref }),
     media: html`<div class="brandhero">
       <span class="brandhero__logo">${brandLogo(b, { eager: true })}</span>
@@ -239,6 +217,22 @@ export const factsBand = () => {
  * “Kombiniz hata kodu mu veriyor?” bölümü (işletme sahibinin isteği): kodun anlamı yazılmaz; müşteri ekrandaki
  * kodu servis kaydına yazar, ekip gelip yerinde bakar. Form ?kod= ve ?marka= ile servis kaydını ön doldurur.
  */
+// Kod formu: ekrandaki kod (ve marka seçilmemişse marka) servis kaydına ?kod=&marka= ile taşınır.
+export const kodFormu = ({ b, loc } = {}) => html`<form class="kodcta__form" action="/servis-kaydi/#servis-formu" method="get" data-track="hata_kodu_servis" data-loc="${loc || (b ? 'marka' : 'genel')}">
+      <label class="kodcta__field"><span>Ekrandaki kod</span>
+        <input name="kod" type="text" maxlength="12" autocomplete="off" placeholder="Ekranda ne yazıyor?" enterkeyhint="go"></label>
+      ${b
+        ? html`<input type="hidden" name="marka" value="${esc(b.name)}">`
+        : html`<label class="kodcta__field"><span>Kombinizin markası</span>
+        <select name="marka"><option value="">Seçiniz</option>${BRANDS.map((x) => html`<option>${esc(x.name)}</option>`)}<option>Diğer</option></select></label>`}
+      <button class="btn btn--ember btn--lg kodcta__btn" type="submit">Servis kaydı aç${icon('chev-r', 'ico ico--sm')}</button>
+    </form>`;
+export const kodAdimlari = () => html`<ol class="kodcta__steps">
+      <li>${icon('check', 'ico ico--sm')}<span><strong>Kodu yazın</strong> Ekranda göründüğü gibi.</span></li>
+      <li>${icon('check', 'ico ico--sm')}<span><strong>Servis kaydını oluşturun</strong> Marka, model ve adresinizle.</span></li>
+      <li>${icon('check', 'ico ico--sm')}<span><strong>Ekibimiz gelsin, baksın</strong> Arızayı yerinde tespit eder, ücreti işe başlamadan söyler.</span></li>
+    </ol>`;
+
 export const hataKoduBolumu = ({ marka } = {}) => {
   const b = marka && BRANDS.find((x) => x.slug === marka);
   return html`<section class="section kodcta" id="hata-kodu" aria-labelledby="hata-kodu-baslik">
@@ -247,20 +241,8 @@ export const hataKoduBolumu = ({ marka } = {}) => {
       <h2 id="hata-kodu-baslik">${b ? html`${esc(b.name)} kombiniz hata kodu mu veriyor?` : 'Kombiniz hata kodu mu veriyor?'}</h2>
       <p>Ekranda gördüğünüz kodu servis kaydına yazın, kaydınızı oluşturun. Ekibimiz gelsin, kombinize yerinde baksın. Kodun anlamını araştırmanıza gerek yok; arızayı cihazı görerek tespit ederiz.</p>
     </div>
-    <form class="kodcta__form" action="/servis-kaydi/#servis-formu" method="get" data-track="hata_kodu_servis" data-loc="${b ? 'marka' : 'genel'}">
-      <label class="kodcta__field"><span>Ekrandaki kod</span>
-        <input name="kod" type="text" maxlength="12" autocomplete="off" placeholder="Ekranda ne yazıyor?" enterkeyhint="go"></label>
-      ${b
-        ? html`<input type="hidden" name="marka" value="${esc(b.name)}">`
-        : html`<label class="kodcta__field"><span>Kombinizin markası</span>
-        <select name="marka"><option value="">Seçiniz</option>${BRANDS.map((x) => html`<option>${esc(x.name)}</option>`)}<option>Diğer</option></select></label>`}
-      <button class="btn btn--ember btn--lg kodcta__btn" type="submit">Servis kaydı aç${icon('chev-r', 'ico ico--sm')}</button>
-    </form>
-    <ol class="kodcta__steps">
-      <li>${icon('check', 'ico ico--sm')}<span><strong>Kodu yazın</strong> Ekranda göründüğü gibi.</span></li>
-      <li>${icon('check', 'ico ico--sm')}<span><strong>Servis kaydını oluşturun</strong> Marka, model ve adresinizle.</span></li>
-      <li>${icon('check', 'ico ico--sm')}<span><strong>Ekibimiz gelsin, baksın</strong> Arızayı yerinde tespit eder, ücreti işe başlamadan söyler.</span></li>
-    </ol>
+    ${kodFormu({ b })}
+    ${kodAdimlari()}
     ${b ? '' : html`<figure class="kodcta__foto">${img('ai-kombi-ariza-tespiti', 'Kombinin ekranını ve bağlantılarını ölçüm cihazıyla kontrol eden teknisyen', { sizes: '(min-width: 1000px) 900px, 92vw', cls: 'kodcta__img' })}<figcaption><span class="kodcta__foto-not">Temsilî görsel</span><strong>Kodun anlamını değil, kombinizi biz inceleriz.</strong> Ekrandaki kod yalnızca hazırlıklı gelmemize yardımcı olur.</figcaption></figure>`}
   </div>
 </section>`;

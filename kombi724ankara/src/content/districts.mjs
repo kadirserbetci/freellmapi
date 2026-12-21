@@ -38,7 +38,7 @@ export const districts = [
     locative: 'Çankaya’da',
     title: 'Çankaya Kombi Servisi | Kombi 7/24 Ankara',
     description:
-      'Çankaya kombi servisi: Kızılay, Bahçelievler, Ayrancı, Dikmen, Balgat ve Çayyolu’nda kombi arıza tamiri, bakım ve petek temizliği. Telefon, WhatsApp veya online kayıt.',
+      'Çankaya kombi servisi: Kızılay, Bahçelievler, Ayrancı, Dikmen, Balgat ve Çayyolu’nda kombi arıza tamiri, bakım ve petek temizliği. WhatsApp’tan arayın, yazın ya da online servis kaydı açın.',
     intro:
       'Çankaya, Ankara’nın en kalabalık ve en geniş yerleşim alanlarından biridir. Kızılay’daki eski apartmanlardan Çayyolu’ndaki yeni sitelere kadar çok farklı konut tiplerinde kombi servis talepleri alıyoruz.',
     neighborhoods: ['Kızılay', 'Bahçelievler', 'Ayrancı', 'Dikmen', 'Balgat', 'Çayyolu', 'Ümitköy'],
@@ -107,7 +107,7 @@ export const districts = [
       },
       {
         q: 'Bağlıca ve Göksu’ya servis geliyor mu?',
-        a: 'Bağlıca ve Göksu Etimesgut ilçesi içindedir ve hizmet bölgemize dahildir. Planlama telefonda ya da WhatsApp üzerinden netleştirilir.',
+        a: 'Bağlıca ve Göksu Etimesgut ilçesi içindedir ve hizmet bölgemize dahildir. Planlama WhatsApp üzerinden, sesli arama ya da mesajla netleştirilir.',
       },
     ],
   },

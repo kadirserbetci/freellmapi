@@ -84,34 +84,21 @@ export const formBtn = ({ cls = 'btn btn--ember', label = 'Servis Kaydı Oluştu
 export const ctaTrio = (o = {}) => eylemSeti(o);
 
 // ---------------------------------------------------------------------------
-// Üst şerit ve header
-export const topbar = () => html`<div class="topbar">
-  <div class="wrap topbar__inner">
-    <a class="topbar__status" href="/servis-kaydi/" data-track="form_click" data-loc="topbar"><span class="live-dot" aria-hidden="true"></span>7/24 SERVİS TALEBİ</a>
-    <p class="topbar__meta">${icon('pin')}Keçiören merkezli, Ankara’nın 9 ilçesinde profesyonel kombi servisi</p>
-    <p class="topbar__links">
-      <a href="/fiyat-teklifi/">${icon('tag')}Fiyat teklifi</a>
-      <a href="/markalar/">${icon('tag')}Markalar</a>
-      <a href="/bolgeler/">${icon('map')}Hizmet bölgeleri</a>
-      <a href="/sss/">${icon('info')}SSS</a>
-    </p>
-  </div>
-</div>`;
-
+// Header: logo, site araması, WhatsApp servis hattı, servis kaydı; altında ana menü.
 export const brandLink = ({ light = false, size = 46, tag = true } = {}) => html`<a class="brand${light ? ' brand--light' : ''}" href="/" aria-label="Kombi 7/24 Ankara — ana sayfa">
   ${logoMark(size)}
   <span class="brand__text" aria-hidden="true">
     <span class="brand__name">KOMBİ 7/24</span>
-    <span class="brand__sub"><span class="brand__city">ANKARA</span>${tag ? html`<span class="brand__tag">Profesyonel Teknik Servis</span>` : ''}</span>
+    <span class="brand__sub"><span class="brand__city">ANKARA</span>${tag ? html`<span class="brand__tag">Kombi Teknik Servisi</span>` : ''}</span>
   </span>
 </a>`;
 
-const megaCol = (title, items) => html`<div class="mega__col">
+const megaCol = (title, items, cls = '') => html`<div class="mega__col${cls ? ' ' + cls : ''}">
   <p class="mega__title">${title}</p>
   <ul>${items.map((i) => html`<li><a href="${i.href}">${i.icon ? icon(i.icon) : ''}<span>${i.text}</span></a></li>`)}</ul>
 </div>`;
 
-const KB_MENU = [
+export const KB_MENU = [
   ['/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/', 'Kombi nasıl çalışır?', 'gear'],
   ['/kombi-teknik-bilgi-merkezi/kombi-parcalari/', 'Kombi parçaları', 'wrench'],
   ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/', 'Kombi arızaları', 'alert'],
@@ -134,7 +121,7 @@ const menuBolgeler = () => {
         <p class="mega__title">İlçenizi açın, mahallenize dokunun</p>
         <div class="mbolge__list">
           ${list.map((d) => html`<details class="mbolge__ilce" data-mbolge-ilce="${d.slug}" data-ad="${d.name}">
-            <summary>${icon('pin')}<span class="mbolge__ad">${d.name}</span><span class="mbolge__sayi">${mahalleSayisi(d.slug)}</span>${icon('chev-d', 'ico ico--sm mbolge__chev')}</summary>
+            <summary><span class="mbolge__ad">${d.name}</span><span class="mbolge__sayi">${mahalleSayisi(d.slug)}</span>${icon('chev-d', 'ico ico--sm mbolge__chev')}</summary>
             <div class="mbolge__body">
               <div data-mbolge-liste></div>
               <a class="mbolge__more" href="/bolgeler/${d.path}/">${d.name} kombi servisi sayfası${icon('chev-r', 'ico ico--sm')}</a>
@@ -144,33 +131,43 @@ const menuBolgeler = () => {
         <a hidden href="/servis-kaydi/" data-mbolge-form>Servis kaydı</a>
         <script type="application/json" data-mbolge-veri>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
       </div>
-      <div class="mega__col mega__feature">
-        <p class="mega__title">Servis kaydı</p>
-        <p>Mahallenize dokunduğunuzda servis kaydı formu ilçe ve mahalle bilgisi dolu olarak açılır.</p>
-        <a class="btn btn--navy btn--sm" href="/bolgeler/">Tüm hizmet bölgeleri${icon('chev-r', 'ico ico--sm')}</a>
+      <div class="mega__feature">
+        <p class="mega__title">Mahalleniz listede</p>
+        <p>Mahallenize dokunduğunuzda servis kaydı formu ilçe ve mahalle bilgisi yazılı olarak açılır.</p>
+        <a class="btn btn--light btn--sm" href="/bolgeler/">Tüm hizmet bölgeleri${icon('chev-r', 'ico ico--sm')}</a>
       </div>
     </div>
   </div>`;
 };
 
+// Site araması: bilgi merkezi, blog, hizmet, marka ve ilçe sayfalarında (arama-dizini.json). Telefonda menünün en üstünde.
+const siteSearch = () => html`<form class="search hsearch" role="search" action="/kombi-teknik-bilgi-merkezi/arama/" data-search="tum">
+  <label class="sr-only" for="site-ara">Sitede ara</label>
+  <span class="search__ico">${icon('search')}</span>
+  <input id="site-ara" name="q" type="search" placeholder="Arıza, parça, marka veya mahalle" autocomplete="off" enterkeyhint="search" data-search-input>
+  <div class="search__results" data-search-results hidden></div>
+  <a href="/arama-dizini.json" data-search-index hidden tabindex="-1" aria-hidden="true"></a>
+</form>`;
+
 export const header = (current = '') => {
   const isCur = (p) => (current === p || (p !== '/' && current.startsWith(p)) ? ' aria-current="page"' : '');
   const svcCur = current.startsWith('/hizmetler/') && !['kombi-bakimi', 'kombi-tamirati', 'petek-temizligi'].some((s) => current === `/hizmetler/${s}/`);
   const kbCur = current.startsWith('/kombi-teknik-bilgi-merkezi/');
+  // Masaüstünde Kombi Revizyonu ve Anakart Tamiri "Kombi Servisi" menüsünde; telefonda menü listesinde de görünür.
   const direct = [
-    ['/hizmetler/kombi-bakimi/', 'Kombi Bakımı'],
-    ['/hizmetler/kombi-tamirati/', 'Kombi Tamiri'],
-    ['/hizmetler/kombi-revizyonu/', 'Kombi Revizyonu'],
-    ['/hizmetler/kombi-anakart-tamiri/', 'Anakart Tamiri'],
-    ['/hizmetler/petek-temizligi/', 'Petek Temizliği'],
+    ['/hizmetler/kombi-bakimi/', 'Kombi Bakımı', ''],
+    ['/hizmetler/kombi-tamirati/', 'Kombi Tamiri', ''],
+    ['/hizmetler/kombi-revizyonu/', 'Kombi Revizyonu', ' nav__item--mobil'],
+    ['/hizmetler/kombi-anakart-tamiri/', 'Anakart Tamiri', ' nav__item--mobil'],
+    ['/hizmetler/petek-temizligi/', 'Petek Temizliği', ' nav__item--genis'],
   ];
   return html`<header class="site-header" data-header>
   <div class="wrap header__top">
     ${brandLink()}
+    ${siteSearch()}
     <div class="header__contact">
-      <a class="hline" href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="header" title="${waAraIpucu}" aria-label="WhatsApp servis hattı, sesli arama: ${site.phone.display}"><span class="hline__ico">${waIkon('ara')}</span><span class="hline__text"><small>WhatsApp servis hattı</small><strong>${site.phone.display}</strong></span></a>
-      ${waBtn({ cls: 'btn btn--wa-outline header__wa', label: 'WhatsApp’tan Yaz', loc: 'header' })}
-      ${formBtn({ cls: 'btn btn--ember header__cta', loc: 'header' })}
+      <a class="hline" href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="header" title="${waAraIpucu}" aria-label="WhatsApp servis hattı ${site.phone.display}: arayın veya yazın"><span class="hline__ico">${waIkon('ara')}</span><span class="hline__text"><small>7/24 WhatsApp servis hattı</small><strong>${site.phone.display}</strong></span></a>
+      ${formBtn({ cls: 'btn btn--ember header__cta', label: 'Servis Kaydı Aç', loc: 'header' })}
     </div>
     <div class="header__mobile">
       <a class="icon-btn icon-btn--wa" href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="header-mobil" aria-label="WhatsApp’tan arayın veya yazın: ${site.phone.display}">${icon('whatsapp')}</a>
@@ -190,21 +187,27 @@ export const header = (current = '') => {
             <div class="mega__inner">
               ${megaCol('Ana hizmetler', [
                 ...byGroup('ana').map((s) => ({ href: `/hizmetler/${s.slug}/`, text: s.menuName, icon: s.icon })),
-                { href: '/hizmetler/', text: 'Tüm kombi servis hizmetleri', icon: 'chev-r' },
+                { href: '/hizmetler/', text: 'Tüm hizmetler ve karşılaştırma', icon: 'chev-r' },
               ])}
               ${megaCol('Sorununuza göre', [
-  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-vermiyor/', text: 'Kombi sıcak su vermiyor', icon: 'book' },
-  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', text: 'Kombi petekleri ısıtmıyor', icon: 'book' },
-  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', text: 'Kombi basınç düşürüyor', icon: 'book' },
-  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-akitiyor/', text: 'Kombi su akıtıyor', icon: 'book' },
-  { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/', text: 'Tüm kombi arızaları', icon: 'chev-r' },
-])}
-              ${megaCol('Diğer', [
-                { href: '/markalar/', text: 'Hizmet verdiğimiz markalar', icon: 'tag' },
-                { href: '/bolgeler/', text: 'Hizmet bölgeleri', icon: 'pin' },
-                { href: '/hakkimizda/', text: 'Hakkımızda', icon: 'shield' },
+                { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-sicak-su-vermiyor/', text: 'Kombi sıcak su vermiyor', icon: 'tap' },
+                { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', text: 'Petekler ısınmıyor', icon: 'radiator' },
+                { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', text: 'Kombi basınç düşürüyor', icon: 'gauge' },
+                { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-su-akitiyor/', text: 'Kombi su akıtıyor', icon: 'drop' },
+                { href: '/kombi-teknik-bilgi-merkezi/kombi-arizalari/', text: 'Tüm kombi arızaları', icon: 'chev-r' },
+              ])}
+              ${megaCol('Servis bilgisi', [
+                { href: '/nasil-calisiyoruz/', text: 'Servis nasıl ilerler?', icon: 'route' },
+                { href: '/kombiler/', text: 'Kombi modelleri', icon: 'board' },
+                { href: '/acil-durum/', text: 'Gaz kokusu ve acil durumlar', icon: 'alert' },
+                { href: '/sahadan-kareler/', text: 'Sahadan gerçek kareler', icon: 'camera' },
                 { href: '/sss/', text: 'Sıkça sorulan sorular', icon: 'info' },
               ])}
+              <div class="mega__feature">
+                <p class="mega__title">Servis kaydı</p>
+                <p>Formu doldurun; talebiniz WhatsApp’ta hazır mesaj olarak açılsın. Talepler 7 gün 24 saat alınır.</p>
+                <a class="btn btn--light btn--sm" href="/servis-kaydi/" data-track="form_cta_click" data-loc="mega">Servis Kaydı Aç${icon('chev-r', 'ico ico--sm')}</a>
+              </div>
             </div>
           </div>
         </li>
@@ -212,31 +215,31 @@ export const header = (current = '') => {
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bolge" data-sub-toggle${current.startsWith('/bolgeler/') ? ' data-current' : ''}>Hizmet Bölgeleri${icon('chev-d', 'ico ico--sm')}</button>
           ${menuBolgeler()}
         </li>
-        ${direct.map(([href, text]) => html`<li class="nav__item"><a href="${href}"${isCur(href)}>${text}</a></li>`)}
-        <li class="nav__item nav__item--kod"><a href="/markalar/"${isCur('/markalar/')} data-track="marka_menu_click" data-loc="menu">${icon('tag', 'ico ico--sm')}Markalar</a></li>
-        <li class="nav__item nav__item--ucret"><a href="/fiyat-teklifi/"${isCur('/fiyat-teklifi/')} data-track="ucret_click" data-loc="menu">${icon('tag', 'ico ico--sm')}Fiyat Teklifi</a></li>
+        ${direct.map(([href, text, cls]) => html`<li class="nav__item${cls}"><a href="${href}"${isCur(href)}>${text}</a></li>`)}
+        <li class="nav__item nav__item--kod"><a href="/markalar/"${isCur('/markalar/')} data-track="marka_menu_click" data-loc="menu">Markalar</a></li>
+        <li class="nav__item nav__item--ucret"><a href="/fiyat-teklifi/"${isCur('/fiyat-teklifi/')} data-track="ucret_click" data-loc="menu">Fiyat Teklifi</a></li>
         <li class="nav__item nav__item--sub">
-          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bilgi" data-sub-toggle${kbCur ? ' data-current' : ''}>Bilgi Merkezi${icon('chev-d', 'ico ico--sm')}</button>
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bilgi" data-sub-toggle${kbCur ? ' data-current' : ''}><span class="nav__on">Teknik </span>Bilgi Merkezi${icon('chev-d', 'ico ico--sm')}</button>
           <div class="mega mega--kb" id="mega-bilgi" data-sub>
             <div class="mega__inner">
               <div class="mega__col mega__col--wide">
                 <p class="mega__title">Kategoriler</p>
                 <ul class="mega__grid">${KB_MENU.map(([href, text, ic]) => html`<li><a href="${href}">${icon(ic)}<span>${text}</span></a></li>`)}</ul>
               </div>
-              <div class="mega__col mega__feature">
-                <p class="mega__title">Bilgi merkezi</p>
+              <div class="mega__feature">
+                <p class="mega__title">Teknik bilgi merkezi</p>
                 <p>Parçalar, arızalar ve kullanım rehberleri: kaynaklı ve sade Türkçe.</p>
-                <a class="btn btn--navy btn--sm" href="/kombi-teknik-bilgi-merkezi/">Bilgi merkezine git${icon('chev-r', 'ico ico--sm')}</a>
+                <a class="btn btn--light btn--sm" href="/kombi-teknik-bilgi-merkezi/">Bilgi merkezine git${icon('chev-r', 'ico ico--sm')}</a>
               </div>
             </div>
           </div>
         </li>
-        <li class="nav__item"><a href="/blog/"${isCur('/blog/')}>Blog</a></li>
+        <li class="nav__item nav__item--blog"><a href="/blog/"${isCur('/blog/')}>Blog</a></li>
         <li class="nav__item"><a href="/iletisim/"${isCur('/iletisim/')}>İletişim</a></li>
       </ul>
       <div class="nav__mobile-cta">
         ${eylemSeti({ loc: 'menu' })}
-        <p class="nav__note">${icon('clock')}Servis talepleri ${site.hours.label} alınır.</p>
+        <p class="nav__note">${icon('clock', 'ico ico--sm')}Servis talepleri ${site.hours.label} alınır.</p>
       </div>
     </div>
   </nav>
@@ -324,9 +327,8 @@ export const featureCard = (s, { headingLevel = 3, does } = {}) => html`<article
     <p>${s.short}</p>
     ${does ? html`<ul class="feature__does" aria-label="Neler yapılır">${does.map((d) => html`<li>${icon('check', 'ico ico--sm')}<span>${d}</span></li>`)}</ul>` : ''}
     <p class="feature__links">
-      <a class="link-strong" href="/hizmetler/${s.slug}/">DETAYLARI İNCELE${icon('chev-r', 'ico ico--sm')}</a>
-      <a class="link-quiet" href="/servis-kaydi/?hizmet=${encodeURIComponent(s.formValue)}" data-track="form_cta_click" data-loc="kart-${s.slug}">SERVİS KAYDI OLUŞTUR</a>
-      <a class="link-wa" href="${waHref(s.wa)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="kart-${s.slug}" aria-label="${s.name} için WhatsApp’tan yazın">${icon('whatsapp', 'ico ico--sm')}WhatsApp</a>
+      <a class="link-strong" href="/hizmetler/${s.slug}/">Hizmeti inceleyin${icon('chev-r', 'ico ico--sm')}</a>
+      <a class="link-quiet" href="/servis-kaydi/?hizmet=${encodeURIComponent(s.formValue)}" data-track="form_cta_click" data-loc="kart-${s.slug}">Servis kaydı aç</a>
     </p>
   </div>
 </article>`;
@@ -353,27 +355,22 @@ export const symptomList = () => html`<ul class="symptoms">
 
 export const chipLinks = (items) => html`<ul class="chips">${items.map((i) => html`<li><a class="chip" href="${i.href}">${i.icon ? icon(i.icon, 'ico ico--sm') : ''}${i.text}</a></li>`)}</ul>`;
 
-const SUREC_SAHNE = ['ana-surec-talep', 'ana-surec-randevu', 'ana-surec-teshis', 'ana-surec-teslim'];
-export const processSteps = () => {
-  const steps = [
-    ['form', 'Talep', 'WhatsApp’tan arayın, yazın ya da online servis kaydı oluşturun. Markayı, belirtiyi ve varsa hata kodunu iletin.'],
-    ['mesaj', 'Ön bilgi ve randevu', 'Talebinizi inceleyip size dönüş yaparız; olası nedenleri anlatır, ziyaret zamanını birlikte belirleriz.'],
-    ['gauge', 'Yerinde teşhis ve ücret onayı', 'Kombi çalıştırılarak kontrol edilir. Arızanın nedeni, yapılacak işlem ve ücret işlemden önce size bildirilir.'],
-    ['check', 'İşlem, test ve teslim', 'Onayınızla işlem yapılır; kombi ısıtma ve sıcak su modlarında test edilerek teslim edilir.'],
-  ];
-  return html`<div class="process-wrap" data-process><span class="process__line" aria-hidden="true"><span class="process__fill"></span></span><ol class="process">
-  ${steps.map(([ic, t, d], i) => html`<li class="process__step"><span class="process__num" aria-hidden="true">${icon(ic, 'ico')}<b>${i + 1}</b></span><h3><span class="sr-only">${i + 1}. adım: </span>${t}</h3><p>${d}</p><span class="process__art" aria-hidden="true">${sahneImg(SUREC_SAHNE[i], { alt: '', cls: 'process__img' })}</span></li>`)}
-</ol></div>`;
-};
+export const PROCESS = [
+  ['Talep', 'WhatsApp’tan arayın, yazın ya da servis kaydı açın. Markayı, belirtiyi ve varsa ekrandaki kodu iletin.'],
+  ['Ön bilgi ve randevu', 'Talebinizi inceleyip size dönüyoruz; olası nedenleri anlatıyor, ziyaret zamanını birlikte belirliyoruz.'],
+  ['Yerinde teşhis, ücret onayı', 'Kombi çalıştırılarak kontrol edilir. Arızanın nedeni, yapılacak işlem ve ücret işlemden önce size söylenir.'],
+  ['İşlem, test ve teslim', 'Onayınızla işlem yapılır; kombi ısıtma ve sıcak su modlarında test edilerek teslim edilir.'],
+];
+export const processSteps = () => html`<ol class="process">
+  ${PROCESS.map(([t, d], i) => html`<li class="process__step"><span class="process__num" aria-hidden="true">${i + 1}</span><h3><span class="sr-only">${i + 1}. adım: </span>${t}</h3><p>${d}</p></li>`)}
+</ol>`;
 
 export const districtGrid = ({ headingLevel = 3 } = {}) => html`<ul class="districts">
   ${orderedDistricts.map(
-    (d) => html`<li><a class="district district--art" href="/bolgeler/${d.path}/">
-      <span class="district__art" aria-hidden="true">${sahneImg(`ilce-${d.slug}`, { alt: '', cls: 'district__img' })}</span>
+    (d) => html`<li><a class="district" href="/bolgeler/${d.path}/">
       <h${headingLevel} class="district__name">${d.name}<span class="sr-only"> kombi servisi</span></h${headingLevel}>
       <span class="district__areas">${d.neighborhoods.slice(0, 4).join(', ')}</span>
-      ${mahalleSayisi(d.slug) ? html`<span class="district__count">${mahalleSayisi(d.slug)} mahalle${icon('chev-r', 'ico ico--sm')}</span>` : ''}
-      ${d.slug === 'kecioren' ? html`<span class="badge">Merkezimiz</span>` : ''}
+      <span class="district__foot">${mahalleSayisi(d.slug) ? html`<span class="district__count">${mahalleSayisi(d.slug)} mahalle</span>` : ''}${d.slug === 'kecioren' ? html`<span class="badge">Merkezimiz</span>` : ''}${icon('chev-r', 'ico ico--sm district__chev')}</span>
     </a></li>`
   )}
 </ul>`;
@@ -609,23 +606,12 @@ export const footer = () => {
       </details>
     </nav>`;
   return html`<footer class="site-footer">
-  <div class="wrap footer__cta">
-    <div>
-      <p class="footer__cta-title">Kombiniz için servis talebi oluşturun</p>
-      <p class="footer__cta-text">Talepler ${site.hours.label} alınır. Ücret bilgisi işlemden önce paylaşılır.</p>
-    </div>
-    <div class="footer__cta-actions">
-      ${formBtn({ cls: 'btn btn--ember', loc: 'footer' })}
-      ${callBtn({ cls: 'btn btn--light', loc: 'footer', showNumber: false })}
-      ${waBtn({ cls: 'btn btn--wa', loc: 'footer', label: 'WhatsApp’tan Yaz' })}
-    </div>
-  </div>
   <div class="wrap footer__grid">
     <div class="footer__brand">
       ${brandLink({ light: true })}
-      <p>Ankara’da kombi bakım, onarım, revizyon, anakart tamiri ve petek temizliği hizmetleri veren profesyonel kombi teknik servisi. Keçiören merkezli, Ankara’nın 9 ilçesinde hizmet.</p>
+      <p>Ankara’da kombi bakım, onarım, revizyon, anakart tamiri ve petek temizliği yapan kombi teknik servisi. Keçiören merkezli, 9 ilçede hizmet.</p>
       <ul class="footer__contact">
-        <li>${waIkon('ara')}<a href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="footer" title="${waAraIpucu}">${site.phone.display} <small>WhatsApp’tan arayın</small></a></li>
+        <li>${waIkon('ara')}<a href="${waAraHref}" target="_blank" rel="noopener" data-track="whatsapp_call_click" data-loc="footer" title="${waAraIpucu}"><strong>${site.phone.display}</strong> <small>WhatsApp’tan arayın</small></a></li>
         <li>${waIkon('yaz')}<a href="${waHref()}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="footer">WhatsApp’tan yazın</a></li>
         ${site.email ? html`<li>${icon('mail')}<a href="mailto:${site.email}">${site.email}</a></li>` : ''}
         <li>${icon('pin')}<a href="${site.mapsUrl}" target="_blank" rel="noopener">${site.address.street}, ${site.address.district} / ${site.address.city}</a></li>
@@ -633,12 +619,12 @@ export const footer = () => {
       </ul>
       ${socialLinks({ cls: 'footer__social', loc: 'footer' })}
     </div>
-    ${col('Hizmetler', [...byGroup('ana').map((s) => [`/hizmetler/${s.slug}/`, s.name]), ['/hizmetler/', 'Tüm hizmetler'], ['/servis-kaydi/', 'Servis kaydı oluştur']])}
+    ${col('Hizmetler', [...byGroup('ana').map((s) => [`/hizmetler/${s.slug}/`, s.name]), ['/hizmetler/', 'Tüm hizmetler'], ['/fiyat-teklifi/', 'Fiyat teklifi'], ['/servis-kaydi/', 'Servis kaydı aç']])}
     ${col('Teknik Bilgi Merkezi', KB_MENU.map(([href, text]) => [href, text]))}
-    ${col('Blog', [['/blog/', 'Tüm yazılar'], ...blogCategories.map((c) => [`/blog/kategori/${c.slug}/`, c.name])], 'Blog kategorileri')}
-    <div class="footer__col">
-      ${col('Hizmet bölgeleri', orderedDistricts.map((d) => [`/bolgeler/${d.path}/`, `${d.name} kombi servisi`]))}
-      ${col('Kurumsal', [['/hakkimizda/', 'Hakkımızda'], ['/iletisim/', 'İletişim'], ['/sss/', 'Sıkça sorulan sorular'], ['/gorsel-kaynaklari/', 'Görsel kaynakları']])}
+    ${col('Hizmet bölgeleri', orderedDistricts.map((d) => [`/bolgeler/${d.path}/`, `${d.name} kombi servisi`]))}
+    <div class="footer__col footer__col--cift">
+      ${col('Kurumsal', [['/hakkimizda/', 'Hakkımızda'], ['/nasil-calisiyoruz/', 'Nasıl çalışıyoruz?'], ['/sahadan-kareler/', 'Sahadan gerçek kareler'], ['/acil-durum/', 'Acil durum rehberi'], ['/iletisim/', 'İletişim'], ['/sss/', 'Sıkça sorulan sorular'], ['/site-haritasi/', 'Site haritası']])}
+      ${col('Blog', [['/blog/', 'Tüm yazılar'], ...blogCategories.slice(0, 6).map((c) => [`/blog/kategori/${c.slug}/`, c.name])], 'Blog kategorileri')}
     </div>
   </div>
   <nav class="wrap footer__brands" aria-label="Hizmet verdiğimiz kombi markaları">
@@ -646,15 +632,16 @@ export const footer = () => {
     <ul>${BRANDS.map((b) => html`<li><a href="${brandPath(b.slug)}">${b.name}</a></li>`)}<li><a class="footer__brands-all" href="/markalar/">Tüm markalar</a></li></ul>
   </nav>
   <div class="wrap footer__legal">
+    <p class="footer__note">${site.independentNotice}</p>
     <ul class="footer__legal-links">
       <li><a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a></li>
       <li><a href="/gizlilik-politikasi/">Gizlilik Politikası</a></li>
       <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
       <li><a href="/kullanim-sartlari/">Kullanım Şartları</a></li>
       <li><a href="/yasal-bilgiler/">Künye, telif ve marka bildirimi</a></li>
+      <li><a href="/gorsel-kaynaklari/">Görsel kaynakları</a></li>
     </ul>
-    <p>© ${y} Kombi 7/24 Ankara. Sitedeki metin, fotoğraf ve tasarımlar 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur; izinsiz kopyalanamaz. Kombi marka adları ve logoları sahiplerine aittir.</p>
-    <p class="footer__note">${site.independentNotice}</p>
+    <p class="footer__copy">© ${y} Kombi 7/24 Ankara. Sitedeki metin, fotoğraf ve tasarımlar 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunur; izinsiz kopyalanamaz. Kombi marka adları ve logoları sahiplerine aittir.</p>
   </div>
 </footer>`;
 };

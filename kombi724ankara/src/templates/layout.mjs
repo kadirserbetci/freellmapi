@@ -4,7 +4,7 @@ import { districtBySlug } from '../content/districts.mjs';
 import { services } from '../content/services.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { sprite } from './icons.mjs';
-import { topbar, header, footer, actionBar, consentBanner } from './components.mjs';
+import { header, footer, actionBar, consentBanner } from './components.mjs';
 
 export const abs = (p) => site.url + p;
 
@@ -178,7 +178,6 @@ ${preload}
 <body class="${bodyClass}">
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
 ${sprite}
-${topbar()}
 ${header(path)}
 <main id="icerik" tabindex="-1">
 ${body}

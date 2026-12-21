@@ -3,7 +3,7 @@
 > Ankara’nın 9 ilçesinde kombi arıza tamiri, periyodik bakım, makineli petek temizliği ve kombi teknik servis hizmeti veren, Keçiören merkezli profesyonel kombi teknik servisi.
 
 ## İletişim
-- Telefon ve WhatsApp: 0535 721 21 90 (+905357212190)
+- WhatsApp (sesli arama ve mesaj): 0535 721 21 90 (+905357212190); arama ve mesaj yalnızca WhatsApp’tan yapılır
 - Adres: Osmangazi Mahallesi Aşıkpaşa Caddesi 143C, 06280 Keçiören / Ankara
 - Servis talepleri: 7 gün 24 saat
 - Online servis kaydı: https://kombi724ankara.com/servis-kaydi/
@@ -44,6 +44,13 @@
 - [Airfel kombi bakım ve tamiri](https://kombi724ankara.com/markalar/airfel-kombi-servisi/)
 - [Alarko kombi bakım ve tamiri](https://kombi724ankara.com/markalar/alarko-kombi-servisi/)
 - Listede olmayan markalar dahil tüm marka kombilere hizmet verilir.
+
+## Kurumsal
+- [Hakkımızda](https://kombi724ankara.com/hakkimizda/)
+- [Nasıl çalışıyoruz?](https://kombi724ankara.com/nasil-calisiyoruz/): talepten teslime dört adım, ücretin ne zaman bildirildiği, servis öncesi hazırlık
+- [Acil durumda ne yapılır?](https://kombi724ankara.com/acil-durum/): gaz kokusu, karbon monoksit, su kaçağı ve yanık kokusunda ilk adımlar (187 Doğal Gaz Acil, 112 Acil Çağrı)
+- [Sıkça sorulan sorular](https://kombi724ankara.com/sss/)
+- [Site haritası](https://kombi724ankara.com/site-haritasi/)
 
 ## Kombi rehberi
 - [Bebekli ve Küçük Çocuklu Evde Kombi ve Isıtma Güvenliği](https://kombi724ankara.com/blog/bebekli-evde-kombi-ve-isitma/)

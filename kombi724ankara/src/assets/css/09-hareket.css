@@ -1,0 +1,35 @@
+/* =====================================================================
+   09 Hareket ve baskı
+   Tek açılış hareketi: ana sayfa kapağı sayfa yüklenince bir kez belirir.
+   Kaydırmaya bağlı belirme, eğilme veya döngü yoktur. Azaltılmış harekette her şey durur.
+   ===================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes giris {
+    from { opacity: .01; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  .kapak [data-giris] { animation: giris .55s var(--ease) both; }
+  .kapak .kapak__medya[data-giris] { animation-delay: .08s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ baskı */
+@media print {
+  .site-header, .action-bar, .wa-float, .consent-bar, .readbar, .final-cta, .skip-link,
+  .gmaps, .mapbox, .nav, .crumbs, .search, .quick, .kodcta__form, .sform, .form-card, .footer__social, .footer__brands { display: none !important; }
+  body { color: #000; background: #fff; font-size: 11pt; }
+  .kapak, .kodcta, .site-footer, .side-card, .facts { background: #fff !important; color: #000 !important; }
+  .kapak h1, .kodcta h2, .site-footer * { color: #000 !important; }
+  a { color: #000; text-decoration: underline; }
+  .section { padding-block: 16pt; }
+  img { max-width: 60% !important; }
+}

@@ -19,6 +19,7 @@ import { BRANDS } from '../src/content/markalar.mjs';
 import { districts } from '../src/content/districts.mjs';
 import { mahalleSayisi } from '../src/content/mahalleler.mjs';
 import { site } from '../src/config.mjs';
+import { readSiteCss } from '../src/lib/css.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -29,8 +30,8 @@ mkdirSync(OUT, { recursive: true });
 const dataUrl = (file, type) => `data:${type};base64,${readFileSync(file).toString('base64')}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Sitenin yazı tipi: site.css'teki @font-face blokları, dosyalar gömülü
-const css = readFileSync(join(ROOT, 'src/assets/css/site.css'), 'utf8');
+// Sitenin yazı tipi: stil dosyasındaki @font-face blokları (src/assets/css/01-temel.css), dosyalar gömülü
+const css = readSiteCss();
 const fontFaces = (css.match(/@font-face\s*{[^}]*}/g) || [])
   .map((b) => b.replace(/url\(\/assets\/([^)]+)\)/g, (m, f) => `url(${dataUrl(join(ROOT, 'src/assets/fonts', f), 'font/woff2')})`))
   .join('\n');

@@ -1,0 +1,169 @@
+/* =====================================================================
+   02 Eylem: düğmeler, iletişim kartları, bağlantılar, çipler, rozetler
+   Tek düğme ailesi: WhatsApp yeşil (yalnızca WhatsApp), kor turuncusu (servis kaydı), lacivert, çerçeveli.
+   ===================================================================== */
+
+.btn {
+  --b-bg: var(--paper); --b-fg: var(--navy); --b-bd: var(--line-strong);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 20px;
+  border: 1.5px solid var(--b-bd); border-radius: 12px;
+  background: var(--b-bg); color: var(--b-fg);
+  font-size: 1rem; font-weight: 650; font-stretch: 104%; line-height: 1.15; letter-spacing: 0;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--t), border-color var(--t), color var(--t), transform var(--t), box-shadow var(--t);
+}
+.btn:hover { color: var(--b-fg); transform: translateY(-1px); box-shadow: var(--shadow-1); }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.btn .ico { width: 20px; height: 20px; }
+.btn--ember { --b-bg: var(--ember); --b-fg: #fff; --b-bd: var(--ember); }
+.btn--ember:hover { --b-bg: var(--ember-strong); --b-bd: var(--ember-strong); }
+.btn--wa { --b-bg: var(--wa); --b-fg: #fff; --b-bd: var(--wa); }
+.btn--wa:hover { --b-bg: var(--wa-strong); --b-bd: var(--wa-strong); }
+.btn--wa .ico { stroke: none; }
+.btn--navy { --b-bg: var(--navy); --b-fg: #fff; --b-bd: var(--navy); }
+.btn--navy:hover { --b-bg: var(--navy-2); --b-bd: var(--navy-2); }
+.btn--outline:hover { --b-bd: var(--navy); }
+.btn--light { --b-bg: #fff; --b-fg: var(--navy); --b-bd: #fff; }
+.btn--light:hover { --b-bg: var(--porcelain); --b-bd: var(--porcelain); }
+.btn--wa-outline { --b-bg: #fff; --b-fg: var(--wa-strong); --b-bd: #9fd1b3; }
+.btn--wa-outline:hover { --b-bd: var(--wa); }
+.btn--wa-outline .ico { color: var(--wa); }
+.btn--sm { min-height: 44px; padding: 0 16px; font-size: var(--fs-s); border-radius: 10px; }
+.btn--lg { min-height: 56px; padding: 0 26px; font-size: 1.0625rem; }
+.btn--block { display: flex; width: 100%; }
+.btn--wrap { white-space: normal; text-align: left; padding-block: 10px; }
+.btn__num { display: block; font-size: .8125rem; font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
+
+/* WhatsApp simgesi + rozet (ahize: ara, balon: yaz) */
+.wa-ikon { position: relative; display: inline-grid; place-items: center; flex: none; line-height: 0; }
+.wa-ikon > .ico { stroke: none; }
+.wa-ikon__rozet {
+  position: absolute; right: -5px; bottom: -4px;
+  display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%;
+  background: #25d366; color: #063d22; box-shadow: 0 0 0 1.5px #fff;
+}
+.wa-ikon .wa-ikon__rozet .ico { width: 8px; height: 8px; fill: none; stroke: currentColor; stroke-width: 3; }
+.btn .wa-ikon > .ico { width: 20px; height: 20px; }
+.btn--navy .wa-ikon__rozet { box-shadow: 0 0 0 1.5px var(--navy); }
+.btn--wa .wa-ikon__rozet { box-shadow: 0 0 0 1.5px var(--wa); }
+.btn--light .wa-ikon > .ico, .btn--outline .wa-ikon > .ico { color: var(--wa); }
+.wa-ikon--xl > .ico { width: 40px; height: 40px; color: var(--wa); }
+.wa-ikon--xl .wa-ikon__rozet { width: 22px; height: 22px; right: -6px; bottom: -4px; box-shadow: 0 0 0 2.5px #fff; }
+.wa-ikon--xl .wa-ikon__rozet .ico { width: 12px; height: 12px; stroke-width: 2.6; }
+
+/* ------------------------------------------------------------------ iletişim kartları (eylem) */
+/* Ne olacağını söyleyen büyük dokunma alanları: WhatsApp numarası + servis kaydı. */
+.eylemler { display: grid; gap: 10px; }
+.eylem {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  min-height: 64px; padding: 10px 14px 10px 12px;
+  border: 1.5px solid transparent; border-radius: var(--radius);
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  transition: background-color var(--t), border-color var(--t), transform var(--t), box-shadow var(--t);
+}
+.eylem:hover { transform: translateY(-1px); box-shadow: var(--shadow-1); }
+.eylem:active { transform: translateY(1px); box-shadow: none; }
+.eylem__ikon, .eylem__uclu {
+  position: relative; display: grid; place-items: center; flex: none;
+  width: 42px; height: 42px; border-radius: 11px; background: rgba(255, 255, 255, .16);
+}
+.eylem__ikon > .ico, .eylem__uclu > .ico { width: 24px; height: 24px; }
+.eylem--yaz .eylem__uclu > .ico, .eylem--ara .eylem__ikon > .ico, .eylem--gonder .eylem__ikon > .ico { stroke: none; }
+.eylem__rozet, .eylem__mini {
+  position: absolute; display: grid; place-items: center;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: #fff; color: var(--wa-strong);
+}
+.eylem__rozet { right: -4px; bottom: -4px; }
+.eylem__mini { bottom: -5px; }
+.eylem__mini:nth-of-type(1) { left: -5px; }
+.eylem__mini:nth-of-type(2) { right: -5px; }
+.eylem__rozet .ico, .eylem__mini .ico { width: 10px; height: 10px; stroke-width: 2.6; }
+.eylem__metin { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.2; }
+.eylem__metin strong { font-size: 1.0625rem; font-weight: 720; font-stretch: 104%; }
+.eylem__metin small { font-size: .84rem; opacity: .86; }
+.eylem__numara { font-size: 1.3rem !important; font-stretch: var(--wide) !important; font-weight: 780 !important; letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eylem__ok { margin-left: auto; opacity: .7; transition: transform var(--t); }
+.eylem:hover .eylem__ok { transform: translateX(3px); }
+.eylem--yaz, .eylem--ara, .eylem--gonder { background: var(--wa); border-color: var(--wa); color: #fff; }
+.eylem--yaz:hover, .eylem--ara:hover, .eylem--gonder:hover { background: var(--wa-strong); border-color: var(--wa-strong); color: #fff; }
+.eylem--form { background: var(--navy); border-color: var(--navy); color: #fff; }
+.eylem--form:hover { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
+.eylem--form .eylem__ikon { color: #fff; background: var(--ember); }
+.eylemler--dark .eylem--form { background: #fff; border-color: #fff; color: var(--navy); }
+.eylemler--dark .eylem--form:hover { background: var(--porcelain); border-color: var(--porcelain); color: var(--navy); }
+.eylemler--dark .eylem--form small { color: var(--muted); opacity: 1; }
+.eylem--gonder { justify-content: flex-start; }
+
+/* Yan yana iki eylem (kapak, kapanış bandı); dar ekranda alt alta */
+@media (min-width: 560px) {
+  .phero .eylemler, .final-cta .eylemler, .faqhub .eylemler, .notfound .eylemler, .ilkeband__cta .eylemler { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+}
+
+/* ------------------------------------------------------------------ bağlantılar */
+.link-strong {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1.5px; text-underline-offset: .22em;
+  transition: color var(--t), text-decoration-color var(--t);
+}
+.link-strong:hover { color: var(--ember-strong); text-decoration-color: currentColor; }
+.link-strong .ico { transition: transform var(--t); }
+.link-strong:hover .ico { transform: translateX(3px); }
+.link-quiet { color: var(--muted); font-weight: 600; }
+.link-wa { display: inline-flex; align-items: center; gap: 6px; color: var(--wa-strong); font-weight: 700; }
+.link-wa .ico { stroke: none; }
+.center-link { margin-top: 32px; text-align: center; }
+
+/* ------------------------------------------------------------------ çipler, etiketler, rozetler */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip, .pill-links a {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+  color: var(--navy); font-size: var(--fs-s); font-weight: 600; text-decoration: none; line-height: 1.25;
+  transition: border-color var(--t), background-color var(--t), color var(--t), transform var(--t);
+}
+.chip:hover, .pill-links a:hover { border-color: var(--navy); color: var(--navy); transform: translateY(-1px); }
+.chip .ico { color: var(--ember); }
+.chip em, .qa-nav__n { font-style: normal; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
+.pill-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.25em; padding: 0; list-style: none; }
+.pill-links li { margin: 0 !important; padding: 0 !important; }
+.pill-links li::before { display: none !important; }
+.pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--ember-strong); font-size: var(--fs-s); font-weight: 650; }
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--navy); color: #fff; font-size: .75rem; font-weight: 700; }
+.eyebrow { margin: 0 0 10px; color: var(--ember-strong); font-size: var(--fs-s); font-weight: 650; }
+.eyebrow--light { color: var(--ember-on-navy); }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--navy);
+  text-decoration: none; cursor: pointer; transition: border-color var(--t), background-color var(--t);
+}
+.icon-btn:hover { border-color: var(--navy); color: var(--navy); }
+.icon-btn--wa { color: var(--wa); border-color: #b8dcc6; }
+.icon-btn--wa .ico { stroke: none; }
+
+/* Canlı nokta: "talep alınıyor" (kombi ekranındaki yanan alev gibi) */
+.live-dot {
+  position: relative; display: inline-block; flex: none;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--ember-on-navy); box-shadow: 0 0 0 3px rgba(255, 122, 69, .25);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit;
+    animation: nabiz 2.4s var(--ease) infinite;
+  }
+  @keyframes nabiz { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
+}
+.live-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 18px 0 14px;
+  border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+  background: rgba(255, 255, 255, .08); color: #fff; text-decoration: none;
+  transition: background-color var(--t), border-color var(--t);
+}
+.live-btn:hover { color: #fff; background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .5); }
+.live-btn strong { font-size: .875rem; font-weight: 760; font-stretch: var(--wider); letter-spacing: .06em; }
+.live-btn .ico { opacity: .75; }

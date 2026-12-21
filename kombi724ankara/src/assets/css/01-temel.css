@@ -1,0 +1,206 @@
+/* =====================================================================
+   Kombi 7/24 Ankara — tasarım sistemi (2026-12, v9)
+   01 Temel: yazı tipi, değişkenler, sıfırlama, tipografi, yardımcılar
+   Parçalar ad sırasıyla birleştirilir (src/lib/css.mjs).
+   ===================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  src: url(/assets/archivo-tr-latin.woff2) format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+2010-203A, U+2122, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url(/assets/archivo-tr-ext.woff2) format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
+:root {
+  /* Renk: marka lacivert ve kor turuncusu; yeşil yalnızca WhatsApp */
+  --navy: #0b2545;
+  --navy-2: #13315c;
+  --navy-3: #1f4472;
+  --ink: #06162c;            /* ekran ve alt bilgi zemini */
+  --ember: #e03400;          /* birincil eylem; beyazla 4,5:1 */
+  --ember-strong: #bd2e0a;   /* üzerine gelme ve beyaz zeminde küçük vurgu metni */
+  --ember-soft: #fdebe3;
+  --ember-on-navy: #ff7a45;  /* koyu zeminde vurgu */
+  --wa: #0e7a3e;
+  --wa-strong: #0a6332;
+  --wa-soft: #e5f3ea;
+  --paper: #ffffff;
+  --porcelain: #f2f5f8;      /* kombi gövdesinin soğuk beyazı */
+  --mist: #e5ebf1;
+  --line: #d6dee8;
+  --line-strong: #b4c2d2;
+  --text: #13223a;
+  --muted: #4b596e;
+  --steel: #5a6b85;
+  --on-navy: #ffffff;
+  --muted-on-navy: #c3cfe0;
+  --ok: #217a4c;
+  --ok-soft: #e6f3ec;
+  --cold: #2f6299;
+  --cold-soft: #e7eff8;
+  --warn: #9a5800;
+  --warn-soft: #fff3df;
+  --danger: #b42318;
+  --danger-soft: #fdeceb;
+  --focus: #e03400;
+
+  /* Tipografi: Archivo; başlıklar geniş kesim (font-stretch), metin normal */
+  --font: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --fs-xs: .8125rem;   /* 13 */
+  --fs-s: .9375rem;    /* 15 */
+  --fs-body: 1.0625rem;/* 17 */
+  --fs-lead: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+  --fs-h4: 1.125rem;
+  --fs-h3: clamp(1.1875rem, 1.1rem + .35vw, 1.375rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.625rem);
+  --fs-h1: clamp(2.125rem, 1.45rem + 2.6vw, 3.5rem);
+  --fs-hero: clamp(2.75rem, 1.2rem + 6vw, 6.25rem);
+  --wide: 112%;
+  --wider: 122%;
+
+  /* Yerleşim */
+  --wrap: 1200px;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --radius-xs: 6px;
+  --radius-s: 10px;
+  --radius: 14px;
+  --radius-l: 22px;
+  --header-h: 64px;
+  --nav-h: 48px;
+  --bar-h: 64px;
+  --space: clamp(64px, 3.2rem + 3.6vw, 120px);
+  --space-s: clamp(40px, 2rem + 2vw, 72px);
+  --shadow-1: 0 1px 2px rgba(11, 37, 69, .06), 0 8px 24px -12px rgba(11, 37, 69, .24);
+  --shadow-2: 0 2px 6px rgba(11, 37, 69, .06), 0 24px 48px -20px rgba(11, 37, 69, .38);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t: .18s;
+}
+
+/* ------------------------------------------------------------------ sıfırlama */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+@media (min-width: 1100px) { html { scroll-padding-top: calc(var(--header-h) + var(--nav-h) + 20px); } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  overflow-x: clip;
+}
+img, svg, video, picture { display: block; max-width: 100%; }
+img, video { height: auto; }
+picture > img { width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:where(ul, ol)[class] { list-style: none; margin: 0; padding: 0; }
+/* Gezinme listeleri (menü, altbilgi, sayfalama, site haritası) madde işaretsiz */
+:where(nav, .mega, .haritasi) :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+figure, blockquote, dl, dd { margin: 0; }
+address { font-style: normal; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+[hidden] { display: none !important; }
+table { border-collapse: collapse; }
+summary { cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+::selection { background: var(--navy); color: #fff; }
+
+/* ------------------------------------------------------------------ tipografi */
+h1, h2, h3, h4 {
+  margin: 0 0 .5em;
+  color: var(--navy);
+  font-weight: 760;
+  line-height: 1.12;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); font-stretch: var(--wide); letter-spacing: -.02em; line-height: 1.06; }
+h2 { font-size: var(--fs-h2); font-stretch: var(--wide); letter-spacing: -.018em; }
+h3 { font-size: var(--fs-h3); font-weight: 720; font-stretch: 104%; }
+h4 { font-size: var(--fs-h4); font-weight: 700; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+strong, b { font-weight: 700; }
+small { font-size: var(--fs-s); }
+a { color: var(--navy-2); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { color: var(--ember-strong); }
+abbr[title] { text-decoration: none; }
+.birim { text-transform: none; }
+
+/* Odak: her yerde görünür, başlığın altında kalmaz */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+:focus:not(:focus-visible) { outline: none; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ------------------------------------------------------------------ yardımcılar */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) + var(--gutter-r));
+  margin-inline: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-r);
+}
+.wrap--narrow { max-width: calc(820px + var(--gutter) + var(--gutter-r)); }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -80px; z-index: 200;
+  padding: 12px 18px; border-radius: var(--radius-s);
+  background: var(--navy); color: #fff; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+.muted { color: var(--muted); }
+.narrow { max-width: 68ch; }
+.small-note { font-size: var(--fs-s); color: var(--muted); }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.anchor-alias { position: relative; display: block; height: 0; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Simgeler: çizgi simgeler; WhatsApp simgesi dolgulu (sprite içinde) */
+.ico {
+  width: 22px; height: 22px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.ico--xs { width: 14px; height: 14px; }
+.ico--sm { width: 18px; height: 18px; }
+.ico--lg { width: 28px; height: 28px; }
+.ico--xl { width: 40px; height: 40px; }
+.logo-mark { width: 46px; height: 46px; flex: none; }
+
+/* İlüstrasyonlar (icons.mjs) */
+.illus { width: 100%; height: auto; }
+.illus-tile { display: grid; place-items: center; padding: clamp(16px, 3vw, 32px); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l); }
+.illus-tile--hero .illus { width: min(100%, 360px); }
+.illus-inline { max-width: 320px; margin: 28px 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--paper); }
+
+/* Görsel notu: yapay zekâ görselleri "Temsilî görsel" notuyla gösterilir */
+.post-card__not, .temsili {
+  position: absolute; left: 10px; bottom: 10px; z-index: 1;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(6, 22, 44, .72); color: #fff;
+  font-size: .75rem; font-weight: 600; letter-spacing: .01em; line-height: 1.5;
+  pointer-events: none;
+}
+.credit { margin-top: 8px; font-size: var(--fs-xs); color: var(--muted); }
+.credit a { color: inherit; }

@@ -13,11 +13,10 @@ import { icon, illustrations } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
 import { creditByImage, kb } from '../../content/bilgi-merkezi.mjs';
 import { searchBox as kbSearchBox } from './kb.mjs';
-import { brandLogo, brandLogoMarquee, brandLogoRow, factsBand, hataKoduBolumu } from './markalar.mjs';
+import { brandLogo, brandLogoRow, factsBand, hataKoduBolumu, markaModelHref } from './markalar.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
-import { HIZMETLER, UCRET_YOLU } from './hesaplayici.mjs';
-import { kombi3dAna, kombi3dHizmet } from './kombi3d.mjs';
-import { amblem3d, yorunge3d } from './hero3d.mjs';
+import { UCRET_YOLU } from './hesaplayici.mjs';
+import { onPanel } from './onpanel.mjs';
 import { semtBaglantilari, semtlerIlce } from './semt.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
@@ -108,23 +107,6 @@ const sahaSeridi = (slug) => {
   </section>`;
 };
 
-const HERO_HIZMET = [
-  ['/hizmetler/kombi-bakimi/', 'Bakım'],
-  ['/hizmetler/kombi-tamirati/', 'Tamirat'],
-  ['/hizmetler/kombi-revizyonu/', 'Revizyon'],
-  ['/hizmetler/kombi-ariza-tespiti/', 'Arıza Tespiti'],
-];
-
-// Ana sayfa: "Ne yapmak istiyorsunuz?" yönlendirme kartları
-const ROUTES = [
-  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-ekip-yanma'],
-  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-ekip-bakim'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve makineli petek temizliği.', 'ai-ekip-tesisat'],
-  ['/markalar/', 'tag', 'Modelimi seçeyim', 'Markanıza dokunun, modelinizi seçin; servis kaydı hazır açılsın.', 'ai-ekip-olcum'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor, basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-ekip-basinc'],
-  ['/fiyat-teklifi/', 'tag', 'Fiyat teklifi istiyorum', 'Hizmeti ve markanızı seçin, teklifi WhatsApp’tan alın.', 'ai-ekip-revizyon'],
-];
-
 // Ana sayfa hizmet kartları: "neler yapılır" (hizmet sayfalarındaki adımların özeti)
 const HOME_DOES = {
   'kombi-tamirati': ['Arızanın kaynağı kombi çalıştırılarak bulunur', 'Ateşleme, fan, pompa, vana, sensör ve kart kontrolü', 'Onarım sonrası ısıtma ve sıcak su modunda test'],
@@ -134,15 +116,6 @@ const HOME_DOES = {
   'petek-temizligi': ['Makine banyodaki petekten bağlanır, petekler sökülmez', 'Petekler basınçlı hava ve suyla, ilaçsız yıkanır', 'Tesisat temiz suyla doldurulur, havası alınır, kombi test edilir'],
   'kombi-ariza-tespiti': ['Gaz, su, elektrik ve baca bağlantılarının kontrolü', 'Ateşleme, alev denetimi ve emniyet elemanları', 'Pompa ve üç yollu vananın iki modda çalışması'],
 };
-
-// Ücret şeffaflığı: fiyat yazılmaz, ücreti belirleyen etkenler anlatılır
-const PRICE_FACTORS = [
-  ['Kombi tipi', 'Yoğuşmalı kombilerde sifon, yoğuşma gideri ve yanma ayarı gibi ek adımlar bulunur.'],
-  ['İşlemin kapsamı', 'Bakım, arıza onarımı, revizyon ya da petek temizliği farklı işlem ve süre gerektirir.'],
-  ['Cihazın durumu', 'Uzun süre bakım görmemiş, kireçlenmiş ya da kurumlanmış cihazda temizlik daha uzun sürer.'],
-  ['Parça ihtiyacı', 'Değişmesi gereken parça varsa gerekçesi ve ücreti önceden söylenir; onayınız alınır.'],
-];
-const PRICE_MSG = 'Merhaba, Kombi 7/24 Ankara. Kombim için fiyat teklifi almak istiyorum.\nİhtiyacım olan hizmet: \nKombi markam / modelim: \nİlçem: ';
 
 // Ana sayfa: "Mahallenizi arayın" kutusu (brif: mahalle bulununca servis formu o ilçe ve mahalleyle dolar).
 // Veri sayfaya JSON olarak gömülür; bağlantı tabanları gizli <a> öğelerinden okunur (önizlemede göreli yollara çevrilir).
@@ -189,79 +162,65 @@ const mahalleDizini = ({ headingLevel = 3 } = {}) => {
 
 // ---------------------------------------------------------------------------
 // ANA SAYFA
-// Hero arka planı CSS ile bulanık gösterilir: telefonda 240 px'lik küçük sürüm yeter (1,5 KB),
-// geniş ekranda tam görsel. Böylece telefonda sayfa ilk çizimde hazır olur.
-const GX_ARKA_AVIF = 'data:image/avif;base64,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';
-const GX_ARKA = html`<picture><source media="(min-width: 900px)" type="image/avif" srcset="/images/ai-kombi-tamiri-800.avif 800w, /images/ai-kombi-tamiri-1200.avif 1200w" sizes="100vw"><source media="(min-width: 900px)" srcset="/images/ai-kombi-tamiri-800.webp 800w, /images/ai-kombi-tamiri-1200.webp 1200w" sizes="100vw"><source type="image/avif" srcset="${GX_ARKA_AVIF}"><img class="gx__arka-img" src="/images/gx-arka-240.webp" width="1376" height="768" alt="" decoding="async" fetchpriority="high"></picture>`;
+// Sıra: kapak (lacivert) → markalar → hizmetler + hızlı talep → kombinin ön paneli (manometre ve ekran kodu)
+// → servis süreci ve ücret ilkesi → sahadan gerçek kareler → 7/24 servis talebi formu → bölgeler → rehber → SSS → harita.
+const KAPAK_MSG = 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.';
+
+/** Kapaktaki WhatsApp kartı: üstte “WhatsApp’tan Ara · Yaz”, altında numara (işletme sahibinin seçtiği düzen) */
+const kapakWa = () => html`<a class="eylem eylem--yaz eylem--kapak" href="${waHref(KAPAK_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero" title="${waAraIpucu}" aria-label="WhatsApp’tan arayın veya yazın: ${site.phone.display}"><span class="eylem__uclu" aria-hidden="true">${icon('whatsapp')}<span class="eylem__mini">${icon('phone')}</span><span class="eylem__mini">${icon('mesaj')}</span></span><span class="eylem__metin"><small>WhatsApp’tan Ara · Yaz</small><strong class="eylem__numara">${site.phone.display}</strong></span>${icon('chev-r', 'ico eylem__ok')}</a>`;
+
+/** Ana sayfa mozaiği: yalnızca gerçek saha fotoğrafları (CLAUDE.md: “Sahadan gerçek kareler” bölümü) */
+const MOZAIK = [
+  ['saha-petek', '(min-width: 1100px) 640px, (min-width: 800px) 56vw, 92vw'],
+  ['saha-kontrol', '(min-width: 1100px) 320px, (min-width: 800px) 28vw, 46vw'],
+  ['saha-fan', '(min-width: 1100px) 320px, (min-width: 800px) 28vw, 46vw'],
+  ['saha-anakart', '(min-width: 1100px) 320px, (min-width: 800px) 28vw, 46vw'],
+  ['saha-test', '(min-width: 1100px) 320px, (min-width: 800px) 28vw, 46vw'],
+];
 
 export function homePage(posts = []) {
   const ana = byGroup('ana');
   const latest = posts.slice(0, 3);
   const body = html`
-<section class="gx" aria-labelledby="hero-baslik" data-hero-isi>
-  <div class="gx__arka" aria-hidden="true">${GX_ARKA}</div>
-  <div class="gx__zemin" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="kor" aria-hidden="true">${Array.from({ length: 12 }, () => html`<i></i>`)}</div>
-  <div class="wrap gx__ic">
-    <div class="gx__sol">
-      <a class="live-btn gx__ust" href="#servis-talebi" data-track="form_cta_click" data-loc="hero-live"><span class="live-dot" aria-hidden="true"></span><span class="gx__cevrim">Çevrim içi</span><strong>7/24 KOMBİ SERVİS TALEBİ</strong>${icon('chev-r', 'ico ico--sm')}</a>
-      <div class="gx__baslik-kap">
-      <h1 id="hero-baslik" class="gx__baslik" lang="tr"><span class="gx__satir"><span>Ankara</span></span> <span class="gx__satir"><span class="gx__ates">Kombi Servisi</span></span></h1>
-      ${amblem3d()}
-      </div>
-      <p class="gx__slogan">Kombiniz mi arızalandı? <em>Tek dokunuşla bize ulaşın.</em></p>
-      <ul class="gx__hizmet" aria-label="Hizmetlerimiz">
-        ${HERO_HIZMET.map(([href, t]) => html`<li><a href="${href}">${t}</a></li>`)}
-        <li class="gx__acil"><a href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombim acil arıza verdi, servis talep ediyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-acil">${icon('alert', 'ico')}Acil Arıza Desteği</a></li>
-      </ul>
-      <p class="gx__vaat"><b>Kapınıza gelen profesyonel teknik servis.</b> Ücret işlemden önce bildirilir, onayınız olmadan onarıma başlanmaz.</p>
-      <div class="gx__eylem">
-        <a class="gx__wa" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero" title="${waAraIpucu}" aria-label="WhatsApp’tan arayın veya yazın: ${site.phone.display}">
-          <span class="gx__wa-ico">${icon('whatsapp', 'ico')}</span>
-          <span class="gx__wa-yazi"><small>WhatsApp’tan Ara · Yaz</small><strong>${site.phone.display}</strong></span>
-        </a>
-        <a class="gx__kayit" href="#kayit" data-track="form_cta_click" data-loc="hero">
-          <span class="gx__kayit-ico">${icon('form', 'ico')}</span>
-          <span class="gx__kayit-yazi"><strong>Servis Kaydı Aç</strong><small>1 dakikada oluşturun</small></span>
-        </a>
+<section class="kapak" aria-labelledby="kapak-baslik">
+  <div class="wrap kapak__ic">
+    <div class="kapak__metin" data-giris>
+      <a class="live-btn kapak__canli" href="#servis-talebi" data-track="form_cta_click" data-loc="hero-live"><span class="live-dot" aria-hidden="true"></span><strong>7/24 KOMBİ SERVİS TALEBİ</strong>${icon('chev-r', 'ico ico--sm')}</a>
+      <h1 id="kapak-baslik" class="kapak__baslik"><span class="kapak__satir">Ankara</span> <span class="kapak__satir">Kombi Servisi</span></h1>
+      <p class="kapak__giris">${site.heroPromise}</p>
+      <div class="eylemler eylemler--dark kapak__eylemler">
+        ${kapakWa()}
+        ${formKart({ href: '#kayit', loc: 'hero' })}
       </div>
     </div>
-    <div class="gx__sag">
-      <figure class="gx__foto">
-        <div class="gx__sahne3d">
-        <div class="gx__cerceve">
-          <picture><source media="(min-width: 1000px)" type="image/avif" srcset="/images/ai-kombi-tamiri-800.avif 800w, /images/ai-kombi-tamiri-1200.avif 1200w" sizes="46vw"><source media="(min-width: 1000px)" srcset="/images/ai-kombi-tamiri-800.webp 800w, /images/ai-kombi-tamiri-1200.webp 1200w" sizes="46vw"><img class="gx__foto-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1376" height="768" alt="Açık kombinin iç aksamında onarım yapan teknisyen" decoding="async" fetchpriority="high"></picture>
-          <span class="gx__tarama" aria-hidden="true"></span>
-          <span class="gx__temsili">Temsilî görsel</span>
-          <span class="hs hs--1" aria-hidden="true"><i></i><b>Yerinde onarım</b></span>
-          <span class="hs hs--2" aria-hidden="true"><i></i><b>Tam donanımlı ekipman</b></span>
-          <a class="gx__durum" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimle ilgili servis talebi oluşturmak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-durum"><span class="gx__durum-ust"><span class="live-dot" aria-hidden="true"></span>Çevrim içi</span><strong>Şu an talep alıyoruz</strong><small>Saat <span data-gx-saat>--:--</span> · talepler 7/24 alınır</small></a>
-          <div class="gx__sohbet" aria-hidden="true">
-            <p class="gx__sohbet-bas">${icon('whatsapp', 'ico')}WhatsApp’tan böyle yazabilirsiniz <span>örnek</span></p>
-            <p class="gx__balon gx__balon--siz">Merhaba, kombim su akıtıyor, basınç düşüyor. Çankaya’dayım.</p>
-            <p class="gx__balon gx__balon--yaziyor"><i></i><i></i><i></i></p>
-            <p class="gx__balon gx__balon--biz">Mesajınız alındı. Ön bilgi ve randevu için size dönüyoruz.</p>
-          </div>
-        </div>
-        ${yorunge3d()}
-        </div>
+    <div class="kapak__medya" data-giris>
+      <figure class="kapak__foto">
+        ${img('ai-kombi-tamiri', 'Açık kombinin iç aksamında onarım yapan teknisyen', { sizes: '(min-width: 1240px) 560px, (min-width: 960px) 46vw, 92vw', loading: 'eager', cls: 'kapak__img' })}
+        <span class="temsili">Temsilî görsel</span>
       </figure>
+      <p class="kapak__durum">${icon('pin', 'ico')}<span><strong>Keçiören merkezli, yerinde servis</strong><small>Ankara’nın ${orderedDistricts.length} ilçesinde ${orderedDistricts.reduce((n, d) => n + mahalleSayisi(d.slug), 0)} mahalle</small></span></p>
     </div>
-    <ul class="gx__guven" aria-label="Neden Kombi 7/24 Ankara">
-      <li>${icon('gear', 'ico')}<span><b>Yerinde servis</b><small>Kapınıza geliyoruz</small></span></li>
-      <li>${icon('pin', 'ico')}<span><b>Merkez ilçelerde</b><small>Ankara’nın dört bir yanında</small></span></li>
-      <li>${icon('clock', 'ico')}<span><b>7/24 servis talebi</b><small>Gece gündüz yazabilirsiniz</small></span></li>
-      <li>${icon('shield', 'ico')}<span><b>Şeffaf ücret</b><small>İşlemden önce bildirilir</small></span></li>
-    </ul>
   </div>
-  <nav class="gx__ilceler" aria-label="Hizmet verilen ilçeler"><div class="wrap"><span class="gx__ilceler-bas">${icon('pin', 'ico ico--sm')}Hizmet bölgeleri</span><ul>${districts.map((d) => html`<li><a href="/bolgeler/${d.path}/">${d.name}</a></li>`)}</ul></div></nav>
-  <div class="gx__markalar"><div class="wrap">
-    <p class="gx__marka-bas" id="gx-marka">${icon('check', 'ico')}<span><strong>Tüm marka ve modellere hizmet veriyoruz</strong> <small>Listede olmayan markalar dahil</small></span></p>
-    <ul class="gx__marka-liste" aria-labelledby="gx-marka">
-      ${BRANDS.map((b) => html`<li><a href="${brandPath(b.slug)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}</a></li>`)}
-    </ul>
-  </div></div>
-  <div class="wrap">
+  <nav class="kapak__ilceler" aria-label="Hizmet verilen ilçeler">
+    <div class="wrap">
+      <p class="kapak__ilce-bas">${icon('pin', 'ico ico--sm')}Hizmet bölgeleri</p>
+      <ul>${orderedDistricts.map((d) => html`<li><a href="/bolgeler/${d.path}/">${d.name}</a></li>`)}</ul>
+    </div>
+  </nav>
+</section>
+
+<div class="markaband" role="region" aria-labelledby="markaband-baslik">
+  <div class="wrap markaband__ic">
+    <p class="markaband__bas" id="markaband-baslik">${icon('check', 'ico')}<span><strong>Tüm marka ve modellere hizmet veriyoruz</strong><small>Listede olmayan markalar dahil. Markanıza dokunun, modelinizi seçin.</small></span></p>
+    <ul class="markaband__liste">${BRANDS.map((b) => html`<li><a href="${markaModelHref(b)}" title="${esc(b.name)} kombi servisi">${brandLogo(b)}<span class="sr-only"> kombi modelleri</span></a></li>`)}</ul>
+  </div>
+</div>
+
+${section({
+  id: 'hizmetler',
+  title: 'Kombi servis hizmetlerimiz',
+  intro: 'Ankara genelinde tüm marka ve model kombiler için altı ana hizmet. Her kartta yerinde neler yapıldığı yazıyor.',
+  body: html`<div class="features features--home">${ana.map((sv) => featureCard(sv, { does: HOME_DOES[sv.slug] }))}</div>
     <form class="quick" action="https://wa.me/${site.whatsapp.number}" method="get" target="_blank" rel="noopener" data-quick-form aria-labelledby="hizli-baslik">
       <p class="quick__title" id="hizli-baslik">${icon('whatsapp')}Hızlı servis talebi</p>
       <label class="quick__field"><span>Hizmet</span>
@@ -270,149 +229,55 @@ export function homePage(posts = []) {
         <select data-quick="ilce"><option value="">Seçiniz</option>${formDistricts.map((d) => html`<option>${d}</option>`)}</select></label>
       <input type="hidden" name="text" value="${site.whatsapp.defaultMessage}">
       ${gonderKart({ loc: 'hizli-talep' })}
-    </form>
-  </div>
-</section>
-
-<section class="routes" aria-labelledby="yonlendirme-baslik">
-  <div class="wrap">
-    <h2 id="yonlendirme-baslik" class="routes__title">Ne yapmak istiyorsunuz?</h2>
-    <ul class="routes__grid">${ROUTES.map(([href, ic, t, d, art]) => html`<li><a class="route route--art${art.startsWith('saha-') ? ' route--saha' : ''}" href="${href}">
-      <span class="route__art" aria-hidden="true">${img(art, '', { sizes: '(min-width: 1100px) 380px, (min-width: 560px) 46vw, 110px', cls: 'route__img' })}<span class="route__etiket${art.startsWith('saha-') ? ' route__etiket--gercek' : ''}">${art.startsWith('saha-') ? 'Sahadan' : 'Temsilî görsel'}</span></span>
-      <span class="route__row"><span class="route__icon">${icon(ic, 'ico ico--lg')}</span>
-      <span class="route__text"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico route__chev')}</span>
-    </a></li>`)}</ul>
-    <p class="credit routes__not">Kart görselleri temsilî görsellerdir.</p>
-  </div>
-</section>
-
-${kombi3dAna()}
-
-${hataKoduBolumu()}
-
-${trustStrip()}
-${brandLogoMarquee()}
-
-${section({
-  id: 'hizmetler',
-  title: 'Kombi servis hizmetlerimiz',
-  intro: 'Kombi tamiri, bakımı, makineli petek temizliği, revizyon, anakart tamiri ve arıza tespiti: Ankara genelinde tüm marka ve model kombiler için altı ana hizmet.',
-  body: html`<div class="features features--home">${ana.map((sv) => featureCard(sv, { does: HOME_DOES[sv.slug] }))}</div>`,
+    </form>`,
 })}
 
-${section({
-  id: 'nasil-calisiyoruz',
-  cls: 'section--alt',
-  title: 'Servis nasıl işler?',
-  intro: 'Servis talebinden teslime kadar dört adım. Her adımda ne yapılacağını ve ücreti önceden bilirsiniz.',
-  body: processSteps(),
-})}
+${onPanel()}
 
-<section class="olcum" aria-labelledby="olcum-baslik">
+<section class="section section--alt" id="nasil-calisiyoruz" aria-labelledby="nasil-calisiyoruz-baslik">
   <div class="wrap">
-    <div class="olcum__kart">
-      <figure class="olcum__fig">
-        ${img('ai-ekip-teknisyen-genis', 'Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen; yanında takım çantası ve alet panosu', { sizes: '(min-width: 1100px) 480px, (min-width: 900px) 42vw, 92vw', cls: 'olcum__img' })}
-        <span class="olcum__rozet">${icon('gauge', 'ico ico--sm')}Uzman teknisyen</span>
-        <figcaption class="olcum__credit">Temsilî görsel</figcaption>
-      </figure>
-      <div class="olcum__metin">
-        <h2 id="olcum-baslik">Kapınıza işini bilen usta, eksiksiz takımıyla gelir</h2>
-        <p class="olcum__giris">Teknisyenimiz her gün farklı marka ve modelde kombiyle çalışır; belirtiyi dinler, sorunun nereden geldiğini bilir. Takım çantası yanındadır, iş yarıda kalmaz. Ne yapılacağını ve ücretini başlamadan söyler; işi bitirince kombiyi sizin önünüzde çalıştırır, evinizi temiz bırakır.</p>
-        <ol class="olcum__adimlar">
-          <li><span class="olcum__no" aria-hidden="true">1</span><strong>Dinler ve inceler</strong><span>Kombi ve tesisat baştan sona kontrol edilir.</span></li>
-          <li><span class="olcum__no" aria-hidden="true">2</span><strong>Söyler</strong><span>Sorun ve ücret işlemden önce bildirilir; karar sizindir.</span></li>
-          <li><span class="olcum__no" aria-hidden="true">3</span><strong>Teslim eder</strong><span>Kombi sizin önünüzde çalıştırılıp denenir.</span></li>
-        </ol>
-        ${ikili({ loc: 'olcum' })}
+    <header class="section__head section__head--yan">
+      <div>
+        <h2 id="nasil-calisiyoruz-baslik">Servis nasıl işler?</h2>
+        <p class="section__intro">Talepten teslime dört adım. Ne yapılacağını ve ücretini işlemden önce bilirsiniz.</p>
       </div>
+      <a class="link-strong" href="/nasil-calisiyoruz/">Çalışma şeklimizin ayrıntıları${icon('chev-r', 'ico ico--sm')}</a>
+    </header>
+    ${processSteps()}
+    <div class="ucret-ilke">
+      <span class="ucret-ilke__ikon">${icon('shield', 'ico')}</span>
+      <p><strong>Ücret, kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir.</strong> Onayınız olmadan işlem yapılmaz, parça değiştirilmez. Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir.</p>
+      <a class="btn btn--outline ucret-ilke__btn" href="${UCRET_YOLU}" data-track="ucret_click" data-loc="ana-surec">${icon('tag')}<span>Fiyat teklifi alın</span></a>
     </div>
   </div>
 </section>
 
-${factsBand()}
-
-${section({
-  id: 'neden-biz',
-  title: 'Neden Kombi 7/24 Ankara?',
-  body: html`<div class="why">
-    <div class="why__text">
-      <p class="why__lead">Kombi servisinde güven, ne yapıldığını ve neden yapıldığını bilmekle başlar. Çalışma şeklimizi dört ilkeyle özetliyoruz.</p>
-      <ul class="principles">
-        <li>${icon('gauge', 'ico ico--lg')}<div><h3>Önce teşhis, sonra işlem</h3><p>Kombi çalıştırılarak kontrol edilir; arızanın nedeni bulunmadan parça değişimine gidilmez.</p></div></li>
-        <li>${icon('shield', 'ico ico--lg')}<div><h3>Ücret önceden, onay sizden</h3><p>Yapılacak işlem ve ücret işlemden önce paylaşılır. Onayınız olmadan parça değiştirilmez.</p></div></li>
-        <li>${icon('check', 'ico ico--lg')}<div><h3>Test ederek teslim</h3><p>İşlem sonrası kombi ısıtma ve sıcak su modlarında çalıştırılır, basınç ve bağlantılar kontrol edilir.</p></div></li>
-        <li>${icon('clock', 'ico ico--lg')}<div><h3>7/24 servis talebi</h3><p>WhatsApp’tan arayın veya yazın ya da online servis kaydı oluşturun.</p></div></li>
+<section class="section sahadan" id="sahadan" aria-labelledby="sahadan-baslik">
+  <div class="wrap sahadan__ic">
+    <div class="sahadan__metin">
+      <h2 id="sahadan-baslik">Sahadan gerçek kareler</h2>
+      <p class="section__intro">Ekibimizin servis sırasında çektiği fotoğraflar. Yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır; içerikleri değiştirilmemiştir.</p>
+      <ul class="ilke-kisa">
+        <li>${icon('gauge', 'ico')}<span><strong>Önce teşhis, sonra işlem.</strong> Kombi çalıştırılarak kontrol edilir; neden bulunmadan parça değiştirilmez.</span></li>
+        <li>${icon('shield', 'ico')}<span><strong>Ücret önceden, onay sizden.</strong> Yapılacak işlem ve ücret işlemden önce söylenir.</span></li>
+        <li>${icon('check', 'ico')}<span><strong>Test ederek teslim.</strong> Kombi ısıtma ve sıcak su modlarında çalıştırılır; basınç ve bağlantılar kontrol edilir.</span></li>
       </ul>
-      <div class="why__cta">
-        <p><strong>Kombinizde ne olduğunu anlatın.</strong> Olası nedenleri telefonda konuşalım; yapılacak işlemi ve ücreti cihazı gördükten sonra, işlemden önce söyleyelim.</p>
-        ${ikili({ loc: 'neden-biz' })}
-      </div>
-    </div>
-    <figure class="mosaic">
-      <figcaption class="mosaic__tag">${icon('check', 'ico ico--sm')}Sahadan gerçek kareler</figcaption>
-      <ul class="mosaic__grid">
-        <li class="mosaic__a">${img('saha-kontrol', 'Ön kapağı açılmış kombide elektronik ve hidrolik bölüm kontrolü', { sizes: '(min-width: 1000px) 300px, 46vw' })}</li>
-        <li class="mosaic__b">${img('saha-fan', SAHA['saha-fan'][0], { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
-        <li class="mosaic__c">${img('saha-anakart', SAHA['saha-anakart'][0], { sizes: '(min-width: 1000px) 220px, 46vw' })}</li>
-        <li class="mosaic__d">${img('saha-petek', 'Evde makineli petek temizliği yapan Kombi 7/24 Ankara teknisyeni', { sizes: '(min-width: 1000px) 520px, 92vw' })}</li>
-      </ul>
-      <p class="mosaic__note">Kombi 7/24 Ankara’nın gerçek servis fotoğrafları; yalnızca ışık, renk ve netlik iyileştirmesi yapılmıştır.</p>
       ${tumKareler()}
-    </figure>
-  </div>`,
-})}
-
-<section class="section section--alt price" id="ucret" aria-labelledby="ucret-baslik">
-  <div class="wrap price__grid">
-    <div class="price__text">
-      <p class="eyebrow">Fiyat teklifi</p>
-      <h2 id="ucret-baslik">Fiyat teklifini WhatsApp’tan alın</h2>
-      <p class="price__lead">${icon('shield', 'ico')}<span><strong>Ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir.</strong> Onayınız olmadan işlem yapılmaz, parça değiştirilmez. Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir.</span></p>
-      <p class="muted">Telefonda tek bir rakam söylemek yerine kombinizin bilgilerine göre teklif veriyoruz. Teklifi belirleyen başlıca etkenler:</p>
-      <ul class="price__factors">${PRICE_FACTORS.map(([t, d]) => html`<li>${icon('check', 'ico')}<span><strong>${t}.</strong> ${d}</span></li>`)}</ul>
-      <div class="cta-row">
-        <a class="btn btn--wa" href="${waHref(PRICE_MSG)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>WhatsApp’tan teklif iste</span></a>
-        <a class="btn btn--outline" href="${UCRET_YOLU}#hizmetler">${icon('book')}<span>Hizmetler ve parçalar</span></a>
-      </div>
     </div>
-    <div class="ucret price__calc" aria-labelledby="ucret-adim1">
-      <h3 class="ucret__baslik" id="ucret-adim1"><span class="ucret__no">${icon('whatsapp', 'ico ico--sm')}</span>Hangi hizmet için teklif istiyorsunuz?</h3>
-      <ul class="ucret__secenekler price__secim">${HIZMETLER.map((h) => html`<li><a class="ucret__kart" href="${UCRET_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="ucret-${h.id}"><span class="ucret__kart-ic"><span class="ucret__ikon">${icon(h.ikon, 'ico')}</span><span class="ucret__kart-metin"><strong>${h.ad}</strong><small>${h.alt}</small></span></span></a></li>`)}</ul>
-      <p class="price__calc-not">${icon('whatsapp', 'ico ico--sm')}Seçiminizle teklif formu açılır; markanızı, ilçenizi ve notunuzu yazarsınız. Talebiniz WhatsApp’ta açılır; size kabataslak bir ücret tahmini iletiriz.</p>
-    </div>
+    <ul class="sahadan__mozaik">${MOZAIK.map(([n, sizes], i) => html`<li class="sahadan__kare sahadan__kare--${i + 1}">${sahaFig(n, sizes)}</li>`)}</ul>
   </div>
 </section>
 
 <section class="section section--form talep" id="servis-kaydi" aria-labelledby="talep-baslik">
   <span id="kayit" class="anchor-alias" aria-hidden="true"></span><span id="servis-talebi" class="anchor-alias" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="talep__head">
-      <p class="live-pill"><span class="live-dot" aria-hidden="true"></span>Çevrim içi · talepler 7/24 alınır</p>
-      <h2 id="talep-baslik" class="talep__title">7/24 KOMBİ SERVİS TALEBİ</h2>
-      <p class="talep__lead">Gece ya da gündüz, size uygun yolu seçin. Talebinizi aldıktan sonra sizi arar, arızayı dinler ve ziyaret zamanını birlikte planlarız.</p>
-    </div>
-    <ol class="talep__ways">
-      <li class="talep__way">
-        <span class="talep__num" aria-hidden="true">1</span>
-        <h3>WhatsApp’tan arayın</h3>
-        <p>Sohbet açılınca telefon simgesine dokunun; arızayı anlatın, hangi kontrolleri yapabileceğinizi birlikte bakalım.</p>
-        ${callBtn({ cls: 'btn btn--ember btn--block', loc: 'talep247' })}
-      </li>
-      <li class="talep__way">
-        <span class="talep__num" aria-hidden="true">2</span>
-        <h3>WhatsApp’tan yazın</h3>
-        <p>Ekrandaki kodun ya da kombinin fotoğrafını gönderin, hazırlıklı gelelim.</p>
-        ${waBtn({ cls: 'btn btn--wa btn--block', label: 'WHATSAPP’TAN ULAŞ', loc: 'talep247', msg: 'Merhaba, Kombi 7/24 Ankara. 7/24 kombi servis talebi oluşturmak istiyorum.' })}
-      </li>
-      <li class="talep__way">
-        <span class="talep__num" aria-hidden="true">3</span>
-        <h3>Servis kaydı açın</h3>
-        <p>Aşağıdaki formu yaklaşık 1 dakikada doldurun; talep WhatsApp mesajı olarak hazırlanır.</p>
-        <a class="btn btn--navy btn--block" href="#servis-formu" data-track="form_cta_click" data-loc="talep247">${icon('form')}<span>SERVİS KAYDI OLUŞTUR</span></a>
-      </li>
-    </ol>
-    <div class="form-layout talep__form">
+    <header class="section__head talep__bas">
+      <p class="talep__canli"><span class="live-dot" aria-hidden="true"></span>Talepler 7 gün 24 saat alınır</p>
+      <h2 id="talep-baslik" class="talep__baslik">7/24 KOMBİ SERVİS TALEBİ</h2>
+      <p class="section__intro">Formu doldurun ya da WhatsApp’tan arayın, yazın. Talebinizi aldıktan sonra size dönüyor, arızayı dinliyor ve ziyaret zamanını birlikte planlıyoruz.</p>
+    </header>
+    <div class="form-layout">
+      ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
       <div class="form-layout__aside">
         <h3 class="form-layout__title">Arama yapmadan servis kaydı</h3>
         <p>Formu doldurup “WhatsApp ile Gönder” düğmesine dokunun. Talebiniz hazır bir mesaj olarak WhatsApp’ta açılır; mesajı göndermeniz yeterli.</p>
@@ -422,63 +287,50 @@ ${section({
           <li>${icon('check')}Ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir</li>
           <li>${icon('check')}Bilgileriniz sitemizde saklanmaz</li>
         </ul>
-        <figure class="form-layout__art">${sahneImg('sayfa-servis-kaydi')}</figure>
+        <div class="aside-call"><p>Form yerine konuşmayı mı tercih edersiniz?</p>${ikili({ loc: 'talep247', msg: 'Merhaba, Kombi 7/24 Ankara. 7/24 kombi servis talebi oluşturmak istiyorum.' })}</div>
       </div>
-      ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
     </div>
   </div>
 </section>
 
 ${section({
   id: 'bolgeler',
-  cls: 'section--alt',
   title: 'Ankara hizmet bölgeleri',
   intro: 'Merkezimiz Keçiören Osmangazi’de. Aşağıdaki 9 ilçenin tüm mahallelerinde kombi bakım, onarım, revizyon ve petek temizliği hizmeti veriyoruz.',
   body: html`<div class="areas"><div class="areas__side">${serviceAreaMap({ compact: true })}${mahalleFinder()}</div>${districtGrid()}</div>${mahalleDizini()}`,
 })}
 
-<section class="section kbshow" aria-labelledby="bilgi-baslik">
-  <div class="wrap kbshow__grid">
-    <div class="kbshow__text">
-      <p class="eyebrow">Kombi Teknik Bilgi Merkezi</p>
-      <h2 id="bilgi-baslik">Kombinizi tanıyın, sorunu doğru anlatın</h2>
-      <p class="section__intro">Kombinin nasıl çalıştığını, 30 parçanın görevini, ve 30 arızanın olası nedenlerini sade Türkçe ile anlattık. Her sayfada güvenle yapabileceğiniz kontroller ve kaynaklar yer alır.</p>
-      ${kbSearchBox({ id: 'ana-ara' })}
-      <ul class="kbshow__cats">${kb.categories.map((c) => html`<li><a href="${c.path}">${icon(c.icon)}<span>${esc(c.name)}</span><em>${c.count}</em></a></li>`)}</ul>
+<section class="section section--alt rehber" id="rehber" aria-labelledby="rehber-baslik">
+  <div class="wrap">
+    <div class="rehber__ust">
+      <div class="rehber__bas">
+        <h2 id="rehber-baslik">Kombinizi tanıyın, sorunu doğru anlatın</h2>
+        <p class="section__intro">Kombinin nasıl çalıştığını, parçalarını ve arızaların olası nedenlerini sade Türkçeyle anlattık. Her sayfada güvenle yapabileceğiniz kontroller ve kaynaklar yer alır.</p>
+        ${kbSearchBox({ id: 'ana-ara' })}
+      </div>
+      <ul class="rehber__kat" aria-label="Kombi Teknik Bilgi Merkezi bölümleri">${kb.categories.map((c) => html`<li><a href="${c.path}">${icon(c.icon, 'ico')}<span>${esc(c.name)}</span><em>${c.count}</em></a></li>`)}</ul>
     </div>
-    <figure class="kbshow__fig">
-      <img src="/images/sema/genel-numarali.svg" width="400" height="650" alt="Duvar tipi kombinin numaralı şematik kesit görünümü" loading="lazy" decoding="async">
-      <figcaption>Özgün kesit şeması · <a href="/kombi-teknik-bilgi-merkezi/#kesit">parçaları inceleyin</a></figcaption>
-    </figure>
+    ${latest.length ? html`<div class="rehber__blog">
+      <div class="rehber__blog-bas"><h3>Blogdan son yazılar</h3><a class="link-strong" href="/blog/">Tüm yazılar${icon('chev-r', 'ico ico--sm')}</a></div>
+      <ul class="posts posts--3">${latest.map((p) => postCard(p, { headingLevel: 4 }))}</ul>
+    </div>` : ''}
   </div>
 </section>
-
-${latest.length ? section({
-  id: 'blog',
-  cls: 'section--alt',
-  title: 'Kombi rehberi: son yazılar',
-  intro: 'Mevsimsel bakım, enerji tasarrufu ve karar destek rehberleri.',
-  body: html`<ul class="posts posts--3 posts--kaydir">${latest.map((p) => postCard(p))}</ul><p class="center-link"><a class="link-strong" href="/blog/">Tüm yazılar${icon('chev-r', 'ico ico--sm')}</a></p>`,
-}) : ''}
 
 ${section({
   id: 'sss',
   title: 'Sıkça sorulan sorular',
   intro: 'Kombi arızası, bakım ve servis süreciyle ilgili en çok merak edilenler.',
   body: html`<div class="faqhome">
-    <div class="faqhome__list">${faqList(homeFaq)}<p class="center-link"><a class="link-strong" href="/sss/">Tüm soruları görün${icon('chev-r', 'ico ico--sm')}</a></p></div>
+    <div class="faqhome__list">${faqList(homeFaq)}<p class="faqhome__tumu"><a class="link-strong" href="/sss/">Tüm soruları görün${icon('chev-r', 'ico ico--sm')}</a></p></div>
     <aside class="faqhome__ask" aria-labelledby="sss-sor">
-      <span class="faqhome__art" aria-hidden="true">${sahneImg('sayfa-iletisim', { alt: '', cls: 'faqhome__img' })}</span>
-      <div class="faqhome__body">
-        <h3 id="sss-sor">Sorunuz burada yok mu?</h3>
-        <p>Kombinizin markasını, belirtiyi ve varsa ekrandaki kodu iletin; size dönüş yapalım. Talepler 7 gün 24 saat alınır.</p>
-        <div class="faqhome__ctas">${ikili({ loc: 'sss-yan', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili bir sorum var: ' })}</div>
-      </div>
+      <h3 id="sss-sor">Sorunuz burada yok mu?</h3>
+      <p>Kombinizin markasını, belirtiyi ve varsa ekrandaki kodu iletin; size dönüş yapalım. Talepler 7 gün 24 saat alınır.</p>
+      ${ikili({ loc: 'sss-yan', msg: 'Merhaba, Kombi 7/24 Ankara. Kombimle ilgili bir sorum var: ' })}
     </aside>
   </div>`,
 })}
 
-${selfCheck()}
 ${googleMapsSection()}
 ${finalCta({ formHref: '#kayit' })}`;
 
@@ -631,7 +483,6 @@ export function servicePage(s) {
     media,
     ctas: html`${ctaTrio({ loc: 'hizmet-hero', waMsg, formHref })}${UCRET_HIZMET[s.slug] ? html`<p class="hero__ucret"><a class="link-strong" href="${UCRET_YOLU}?hizmet=${UCRET_HIZMET[s.slug]}" data-track="ucret_click" data-loc="hizmet-hero">${icon('tag', 'ico ico--sm')}Bu hizmet için fiyat teklifi alın${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}`,
   })}
-${kombi3dHizmet(s.slug)}
 <div class="wrap content-grid">
   <article class="prose">
     <nav class="toc" aria-label="Bu sayfada"><p class="toc__title">Bu sayfada</p><ol>${toc.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}<li><a href="#sss">Sık sorulan sorular</a></li></ol></nav>
@@ -716,7 +567,7 @@ export function districtsHub() {
   ${section({
     title: 'Listede olmayan bir bölgedeyseniz',
     headId: 'diger-bolge',
-    body: html`<p class="narrow">Şu anda yukarıdaki 9 ilçede düzenli hizmet veriyoruz. Farklı bir ilçedeyseniz telefonla ya da WhatsApp üzerinden sorabilirsiniz; uygunluk durumunu size açıkça bildiririz.</p>`,
+    body: html`<p class="narrow">Şu anda yukarıdaki 9 ilçede düzenli hizmet veriyoruz. Farklı bir ilçedeyseniz WhatsApp’tan arayarak ya da yazarak sorabilirsiniz; uygunluk durumunu size açıkça bildiririz.</p>`,
   })}
   ${finalCta()}`;
   return page({
@@ -848,7 +699,7 @@ export function aboutPage() {
       <li>Yapılacak işlemi ve ücreti işlemden önce paylaşır, onayınızı alırız.</li>
       <li>Gereksiz işlem önermeyiz; revizyon ya da onarımın mantıklı olmadığı durumda bunu açıkça söyleriz.</li>
       <li>İşi bitirdiğimizde kombiyi ısıtma ve sıcak su modlarında test ederek teslim ederiz.</li>
-      <li>Servis taleplerini 7 gün 24 saat telefon, WhatsApp ve internet sitemiz üzerinden alırız.</li>
+      <li>Servis taleplerini 7 gün 24 saat WhatsApp’tan (sesli arama ya da mesaj) ve internet sitemizdeki servis kaydı formundan alırız.</li>
     </ul>
     <h2>Bağımsız servis bildirimi</h2>
     <p>Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel ve Alarko başta olmak üzere farklı marka kombilere hizmet veriyoruz. Bu markaların yetkili servisi değiliz; marka adları yalnızca hizmet verdiğimiz cihazları belirtmek için kullanılır. Garanti süresi devam eden cihazlarda garanti şartlarını kontrol etmenizi öneririz.</p>
