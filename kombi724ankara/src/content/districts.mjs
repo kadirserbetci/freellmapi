@@ -22,7 +22,7 @@ export const districts = [
     faq: [
       {
         q: 'Keçiören’deki adresinize gelerek bilgi alabilir miyim?',
-        a: 'Adresimiz Osmangazi Mahallesi Aşıkpaşa Caddesi 143C, Keçiören’dir. Ekip sahada olabileceği için gelmeden önce 0535 721 21 90 numarasından WhatsApp’tan arayıp yazmanızı öneririz.',
+        a: 'Adresimiz Osmangazi Mahallesi Aşıkpaşa Caddesi 143C, Keçiören’dir. Ekip sahada olabileceği için gelmeden önce 0535 721 21 90 numarasını aramanızı ya da WhatsApp’tan yazmanızı öneririz.',
       },
       {
         q: 'Keçiören içinde aynı gün servis planlanabilir mi?',
@@ -242,7 +242,7 @@ export const districts = [
       },
       {
         q: 'Gölbaşı’na servis için önceden randevu almam gerekir mi?',
-        a: 'Planlamayı kolaylaştırmak için servis kaydı oluşturmanızı ya da WhatsApp’tan arayıp yazmanızı öneririz. Kesin zaman görüşmede netleştirilir.',
+        a: 'Planlamayı kolaylaştırmak için servis kaydı oluşturmanızı, aramanızı ya da WhatsApp’tan yazmanızı öneririz. Kesin zaman görüşmede netleştirilir.',
       },
     ],
   },

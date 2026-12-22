@@ -6,8 +6,7 @@ import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page } from './layout.mjs';
-import { finalCta } from './components.mjs';
-import { pageHero, HOME } from './pages.mjs';
+import { HOME, finalCta, pageHero } from './ic.mjs';
 import { independentBox, brandLogo, brandNameHtml } from './markalar.mjs';
 
 const HUB = { name: 'Kombi Modelleri', path: MODELLER_YOLU };
@@ -18,7 +17,7 @@ export const modelServisHref = (markaAdi, modelAdi) =>
 
 /** Marka sayfalarında ve /kombiler/ sayfasında kullanılan model listesi.
  * Yalnızca model adı yazılır (güç seçeneği yok). Her model servis kaydını marka ve modeliyle hazır açar. */
-export const modelListesiHtml = (b, { sofbensiz = false } = {}) => {
+export const modelListesiHtml = (b, { sofbensiz = false, altsiz = false } = {}) => {
   const liste = markaModelListesi(b.slug);
   if (!liste.length) return '';
   return html`<div class="serilist">
@@ -28,7 +27,7 @@ export const modelListesiHtml = (b, { sofbensiz = false } = {}) => {
   </a></li>`)}</ul>
   ${!sofbensiz && markaSofbenleri(b.slug).length ? html`<h3 class="serilist__baslik" id="${b.slug}-sofben">${esc(b.name)} şofben modelleri</h3>
   ${sofbenListesiHtml(b)}` : ''}
-  <div class="serilist__alt"><p>Modelinizi listede bulamadınız mı? Kombinin etiketindeki model adını servis kaydına yazmanız yeterli.</p><a class="btn btn--ember btn--wrap" href="/servis-kaydi/?marka=${encodeURIComponent(b.name)}#servis-formu" data-track="form_cta_click" data-loc="model-listesi-alt">${icon('form', 'ico ico--sm')}<span>${esc(b.name)} için servis kaydı aç</span></a></div>
+  ${altsiz ? '' : html`<div class="serilist__alt"><p>Modelinizi listede bulamadınız mı? Kombinin etiketindeki model adını servis kaydına yazmanız yeterli.</p><a class="btn btn--ember btn--wrap" href="/servis-kaydi/?marka=${encodeURIComponent(b.name)}#servis-formu" data-track="form_cta_click" data-loc="model-listesi-alt">${icon('form', 'ico ico--sm')}<span>${brandNameHtml(b)} için servis kaydı aç</span></a></div>`}
 </div>`;
 };
 
@@ -46,20 +45,20 @@ export function modelHubPage() {
   const sofbenMarkalari = BRANDS.filter((b) => markaSofbenleri(b.slug).length);
   const sofbenSayi = sofbenMarkalari.reduce((n, b) => n + markaSofbenleri(b.slug).length, 0);
   const body = html`${pageHero({
-    crumbs,
+    crumbs, tur: 'ara',
     h1: 'Kombi modelleri',
     lead: `${BRANDS.length} markanın geçmişten bugüne ${toplam} kombi modeli ve ${sofbenSayi} şofben modeli. Modelinize dokunun; servis kaydı marka ve modeliyle hazır açılır. Listede olmayan modelleri servis kaydında yazabilirsiniz.`,
-    extra: html`<form class="search" role="search" data-model-ara><label class="sr-only" for="model-ara">Model ara</label><input id="model-ara" type="search" placeholder="Model adı yazın (örn. vintomiX, Duotec)" autocomplete="off"></form>`,
+    extra: html`<form class="search" role="search" data-model-ara><label class="sr-only" for="model-ara">Model ara</label><span class="search__ico">${icon('search')}</span><input id="model-ara" type="search" placeholder="Model adı yazın (örn. vintomiX, Duotec)" autocomplete="off"></form>`,
   })}
 ${independentBox()}
-<div class="wrap section">
+<div class="wrap section modeller">
   <nav class="modelnav" aria-label="Markalar">${BRANDS.map((b) => html`<a href="#${b.slug}">${brandNameHtml(b)}</a>`)}<a href="#sofbenler">Şofbenler</a></nav>
   ${BRANDS.map((b) => {
     if (!markaModelListesi(b.slug).length) return '';
     return html`<section class="modelgrup" id="${b.slug}" aria-labelledby="mg-${b.slug}">
-      <h2 id="mg-${b.slug}"><span class="modelgrup__logo">${brandLogo(b)}</span>${brandNameHtml(b)} kombi modelleri</h2>
-      ${modelListesiHtml(b, { sofbensiz: true })}
-      <p class="modelgrup__alt"><a class="link-strong" href="${brandPath(b.slug)}">${esc(b.name)} kombi servisi${icon('chev-r', 'ico ico--sm')}</a></p>
+      <h2 id="mg-${b.slug}"><span class="modelgrup__logo">${brandLogo(b)}</span><span>${brandNameHtml(b)} kombi modelleri</span></h2>
+      ${modelListesiHtml(b, { sofbensiz: true, altsiz: true })}
+      <p class="modelgrup__alt"><a class="link-strong" href="/servis-kaydi/?marka=${encodeURIComponent(b.name)}#servis-formu" data-track="form_cta_click" data-loc="model-listesi-alt">Modelim listede yok, servis kaydı aç${icon('chev-r', 'ico ico--sm')}</a><a class="link-strong" href="${brandPath(b.slug)}">${esc(b.name)} kombi servisi${icon('chev-r', 'ico ico--sm')}</a></p>
     </section>`;
   })}
   <section class="modelgrup" id="sofbenler" aria-labelledby="mg-sofben">

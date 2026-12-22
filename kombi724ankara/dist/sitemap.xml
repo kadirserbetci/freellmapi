@@ -2,25 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kombi724ankara.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-servis-kaydi.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hizmetler.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-tamirati/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -32,7 +26,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-bakimi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -44,7 +38,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-revizyonu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -56,7 +50,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-anakart-tamiri/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -68,7 +62,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/petek-temizligi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -80,7 +74,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/hizmetler/kombi-ariza-tespiti/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -92,121 +86,94 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/kecioren-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-kecioren.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-kecioren.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-cankaya.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-cankaya.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/yenimahalle-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-yenimahalle.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-yenimahalle.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/etimesgut-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-etimesgut.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-etimesgut.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/mamak-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-mamak.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-mamak.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/sincan-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-sincan.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-sincan.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/altindag-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-altindag.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-altindag.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/pursaklar-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-pursaklar.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-pursaklar.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/golbasi-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://kombi724ankara.com/images/og/ilce-golbasi.jpg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-golbasi.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/cayyolu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -215,7 +182,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/umitkoy/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -224,7 +191,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/yasamkent/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -233,7 +200,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/alacaatli/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -242,7 +209,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/konutkent/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -251,7 +218,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/bilkent/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -260,7 +227,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/oran/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -269,7 +236,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/gaziosmanpasa/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -278,7 +245,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/kavaklidere/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -287,7 +254,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/cukurambar/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -296,7 +263,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/dikmen/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -305,7 +272,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/ayranci/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -314,7 +281,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/bahcelievler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -323,7 +290,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/balgat/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -332,7 +299,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/kizilay/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -341,7 +308,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/golbasi-kombi-servisi/incek/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -350,7 +317,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/yenimahalle-kombi-servisi/batikent/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -359,7 +326,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/yenimahalle-kombi-servisi/demetevler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -368,7 +335,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/kecioren-kombi-servisi/etlik/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -377,7 +344,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/kecioren-kombi-servisi/kalaba/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -386,7 +353,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/kecioren-kombi-servisi/baglum/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -395,7 +362,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/etimesgut-kombi-servisi/eryaman/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -404,7 +371,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/etimesgut-kombi-servisi/elvankent/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -413,7 +380,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/mamak-kombi-servisi/abidinpasa/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -422,7 +389,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/sincan-kombi-servisi/torekent/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -431,7 +398,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/altindag-kombi-servisi/aydinlikevler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -440,7 +407,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/esat/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -449,7 +416,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/cebeci/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -458,7 +425,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/seyranbaglari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -467,7 +434,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/maltepe/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -476,7 +443,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/ovecler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -485,7 +452,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/ahlatlibel/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -494,7 +461,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/yildiz/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -503,7 +470,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/cankaya-kombi-servisi/birlik/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -512,7 +479,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/golbasi-kombi-servisi/golbasi-merkez/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -521,7 +488,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/golbasi-kombi-servisi/karagedik/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -530,7 +497,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/kecioren-kombi-servisi/osmangazi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -539,7 +506,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/kecioren-kombi-servisi/subayevleri/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -548,7 +515,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/kecioren-kombi-servisi/esertepe/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -557,7 +524,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/kecioren-kombi-servisi/kuscagiz/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -566,7 +533,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/yenimahalle-kombi-servisi/besevler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -575,7 +542,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/yenimahalle-kombi-servisi/yenimahalle-merkez/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -584,7 +551,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/yenimahalle-kombi-servisi/karsiyaka/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -593,7 +560,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/yenimahalle-kombi-servisi/ivedik/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -602,7 +569,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/etimesgut-kombi-servisi/etimesgut-merkez/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -611,7 +578,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/etimesgut-kombi-servisi/goksu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -620,7 +587,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/etimesgut-kombi-servisi/seker/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -629,7 +596,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/etimesgut-kombi-servisi/yapracik/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -638,7 +605,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/mamak-kombi-servisi/kayas/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -647,7 +614,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/mamak-kombi-servisi/demirlibahce/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -656,7 +623,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/mamak-kombi-servisi/huseyingazi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -665,7 +632,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/mamak-kombi-servisi/lalahan/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -674,7 +641,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/sincan-kombi-servisi/sincan-merkez/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -683,7 +650,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/sincan-kombi-servisi/yenikent/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -692,7 +659,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/sincan-kombi-servisi/temelli/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -701,7 +668,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/altindag-kombi-servisi/ulus/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -710,7 +677,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/altindag-kombi-servisi/hacettepe/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -719,7 +686,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/pursaklar-kombi-servisi/pursaklar-merkez/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -728,7 +695,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/bolgeler/pursaklar-kombi-servisi/saray/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -737,13 +704,13 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/vaillant-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -752,7 +719,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/demirdokum-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -761,7 +728,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/baymak-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -770,7 +737,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/bosch-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -779,7 +746,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/buderus-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -788,7 +755,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/eca-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -797,7 +764,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/viessmann-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -806,7 +773,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/ariston-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -815,7 +782,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/protherm-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -824,7 +791,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/ferroli-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -833,7 +800,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/airfel-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -842,7 +809,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/markalar/alarko-kombi-servisi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -851,13 +818,13 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-nasil-calisir/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -971,7 +938,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-parcalari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1175,7 +1142,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-arizalari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1517,7 +1484,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-bakimi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1583,7 +1550,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-kullanimi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1778,12 +1745,9 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/petek-nasil-calisir.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/petek-ve-kalorifer-tesisati/petek-nasil-calisir/</loc>
@@ -1946,7 +1910,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/enerji-verimliligi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2021,7 +1985,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-markalari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2138,7 +2102,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/kombi-soru-cevap/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2396,7 +2360,7 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombi-teknik-bilgi-merkezi/teknik-sozluk/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -2852,91 +2816,91 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/sayfa/2/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/sayfa/3/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/sayfa/4/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/kombi-arizalari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/kombi-bakimi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/kombi-kullanimi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/kombi-parcalari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/kombi-markalari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/petek-temizligi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/kalorifer-tesisati/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/enerji-verimliligi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/teknik-bilgiler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/kombi-karsilastirmalari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/blog/kategori/mevsimsel-bakim-rehberleri/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3302,61 +3266,49 @@
   </url>
   <url>
     <loc>https://kombi724ankara.com/hakkimizda/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hakkimizda.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/sahadan-kareler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/iletisim/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-iletisim.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/servis-kaydi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-servis-kaydi.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/fiyat-teklifi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-servis-kaydi.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kombiler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/sss/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/gorsel-kaynaklari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
     <image:image>
@@ -3645,33 +3597,6 @@
       <image:loc>https://kombi724ankara.com/images/sahne/ariza-pompasi-surekli-calisiyor.svg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-kecioren.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-cankaya.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-yenimahalle.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-etimesgut.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-mamak.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-sincan.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-altindag.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-pursaklar.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ilce-golbasi.svg</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-tamirati.svg</image:loc>
     </image:image>
     <image:image>
@@ -3689,79 +3614,34 @@
     <image:image>
       <image:loc>https://kombi724ankara.com/images/sahne/hizmet-kombi-ariza-tespiti.svg</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-calismiyor.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-bakim.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-petek.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-kod.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-su.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-rota-ucret.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-surec-talep.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-surec-randevu.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-surec-teshis.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/ana-surec-teslim.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-404.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-servis-kaydi.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-iletisim.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hizmetler.svg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://kombi724ankara.com/images/sahne/sayfa-hakkimizda.svg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kvkk-aydinlatma-metni/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/gizlilik-politikasi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/cerez-politikasi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/kullanim-sartlari/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://kombi724ankara.com/yasal-bilgiler/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>

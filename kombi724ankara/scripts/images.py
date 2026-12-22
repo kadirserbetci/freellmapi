@@ -132,7 +132,8 @@ def main():
     old = json.load(open(mpath)) if os.path.exists(mpath) else {}
     if '--yeni' in sys.argv:  # yalnızca henüz işlenmemiş görseller (ör. yeni üretilen fotoğraflar)
         only = {k for k in list(OWN) + list(CC) + list(AI) if k not in old}
-    manifest = {}
+    # 3D görseller (scripts/3d/gorsel.py) bu betiğin listesinde değildir; kayıtları olduğu gibi korunur
+    manifest = {k: v for k, v in old.items() if k not in OWN and k not in CC and k not in AI}
     for name, (src, box, rects, widths), own in [(k, v, True) for k, v in OWN.items()] + [(k, v, False) for k, v in CC.items()] + [(k, v, False) for k, v in AI.items()]:
         if only is not None and name not in only and name in old:
             manifest[name] = old[name]

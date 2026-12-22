@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, 'dist');
 const SITE = 'https://kombi724ankara.com';
-const WA_ARA = 'https://wa.me/905357212190'; // iletişim yalnızca WhatsApp'tan: sitede hiçbir tel: bağlantısı olmaz (187/112 dahil; numaralar düz metin)
+const TEL = 'tel:+905357212190'; // arama yalnızca işletmenin hattına; 187/112 gibi acil numaralar düz metindir
 const WA = '905357212190';
 const { site: CFG } = await import('../src/config.mjs');
 const NOTICE = CFG.independentNotice;
@@ -41,6 +41,7 @@ const visibleText = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(
 const titles = new Map();
 const descs = new Map();
 let linkCount = 0, anchorCount = 0, imgCount = 0;
+const stats0 = {};
 
 // ---------------------------------------------------------------- sayfa bazında kontroller
 for (const [path, h] of pages) {
@@ -104,11 +105,41 @@ for (const [path, h] of pages) {
   }
 
   // İletişim bağlantıları
-  // Telefon bağlantısı yok: arama ve mesaj yalnızca WhatsApp'tan (işletme sahibinin kararı; 187/112 düz metin)
-  for (const m of h.matchAll(/href="(tel:[^"]+)"/g)) fail(path, `telefon bağlantısı kalmış (WhatsApp olmalı): ${m[1]}`);
-  if (/<header class="site-header"/.test(h) && !h.includes(`class="hline" href="${WA_ARA}"`)) fail(path, 'üstteki servis hattı WhatsApp’a gitmiyor');
+  // Arama 0535 721 21 90'a, mesaj aynı numaranın WhatsApp'ına gider (işletme sahibinin kararı; 187/112 düz metin)
+  for (const m of h.matchAll(/href="(tel:[^"]+)"/g)) if (m[1] !== TEL) fail(path, `beklenmeyen telefon bağlantısı: ${m[1]}`);
+  if (/<header class="site-header"/.test(h)) {
+    if (!h.includes(`class="hline" href="${TEL}"`)) fail(path, 'üstteki servis hattı telefonu aramıyor');
+    const cubuk = (h.match(/<nav class="action-bar"[\s\S]*?<\/nav>/) || [''])[0];
+    if (!cubuk.includes(`href="${TEL}"`) || !cubuk.includes(`href="https://wa.me/${WA}?text=`)) fail(path, 'telefondaki sabit ARA / WHATSAPP çubuğu eksik');
+  }
   for (const m of h.matchAll(/https:\/\/wa\.me\/(\d+)/g)) if (m[1] !== WA) fail(path, `beklenmeyen WhatsApp numarası: ${m[1]}`);
   for (const m of h.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) if (!/rel="[^"]*noopener/.test(m[0])) fail(path, 'target=_blank bağlantıda noopener yok');
+
+  // Erişilebilirlik: kimlikler tekil, başvurular geçerli, düğme ve bağlantıların adı, alanların etiketi var
+  {
+    const kimlik = [...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    const tekrar = kimlik.filter((k, i) => kimlik.indexOf(k) !== i);
+    if (tekrar.length) fail(path, `tekrarlanan id: ${[...new Set(tekrar)].slice(0, 5).join(', ')}`);
+    const var_ = new Set(kimlik);
+    for (const m of h.matchAll(/\s(aria-labelledby|aria-describedby|aria-controls|for)="([^"]+)"/g)) for (const k of m[2].split(/\s+/)) if (!var_.has(k)) fail(path, `${m[1]} olmayan öğeyi gösteriyor: ${k}`);
+    for (const m of h.matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+      const ad = visibleText(m[3]).trim() || (m[3].match(/\salt="([^"]+)"/) || [])[1] || (m[2].match(/aria-label="([^"]+)"/) || [])[1];
+      if (!ad && !/aria-hidden="true"/.test(m[2])) fail(path, `adı olmayan ${m[1] === 'a' ? 'bağlantı' : 'düğme'}: ${m[0].slice(0, 90)}`);
+    }
+    for (const m of h.matchAll(/<(input|select|textarea)\b([^>]*)>/g)) {
+      if (/type="(hidden|submit|button)"/.test(m[2]) || /aria-label(ledby)?="/.test(m[2])) continue;
+      const id = (m[2].match(/\sid="([^"]+)"/) || [])[1];
+      const once = h.slice(0, m.index);
+      if (!(id && h.includes(`for="${id}"`)) && once.lastIndexOf('<label') <= once.lastIndexOf('</label>')) fail(path, `etiketi olmayan alan: ${m[0].slice(0, 90)}`);
+    }
+    // Başlık düzeyi atlanmaz (h2'den h4'e geçilmez)
+    let onceki = 0;
+    for (const m of h.slice(h.indexOf('<main'), h.indexOf('</main>')).matchAll(/<h([1-6])[\s>]/g)) { const n = Number(m[1]); if (onceki && n > onceki + 1) { fail(path, `başlık düzeyi atlanmış: h${onceki} → h${n}`); break; } onceki = n; }
+    if (!/<a class="skip[^"]*" href="#icerik"/.test(h) || !/<main[^>]*id="icerik"/.test(h)) fail(path, '“içeriğe geç” bağlantısı ya da hedefi yok');
+  }
+
+  // 3D sahne dosyaları yayında olmalı
+  for (const m of h.matchAll(/\sdata-(?:motor|model|doku|golge|sistem|js)="(\/[^"]+)"/g)) for (const u of m[1].split(' ')) if (!existsSync(join(DIST, u))) fail(path, `betik ya da 3D dosyası yok: ${u}`);
 
   // İçerik kuralları
   const text = visibleText(h);
@@ -159,6 +190,8 @@ for (const u of smUrls) {
   if (!pages.has(u)) fail('sitemap.xml', `sayfası olmayan adres: ${u}`);
   else if (/<meta name="robots" content="noindex/.test(pages.get(u))) fail('sitemap.xml', `noindex sayfa sitemap’te: ${u}`);
 }
+// Dizine açık her sayfa site haritasında olmalı
+for (const [path, h] of pages) if (!/<meta name="robots" content="noindex/.test(h) && !path.startsWith('/yonetim/') && !smUrls.includes(path)) fail('sitemap.xml', `eksik sayfa: ${path}`);
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt', 'sitemap satırı yok');
 if (/Disallow: \/\s*$/m.test(robots)) fail('robots.txt', 'site tamamen engellenmiş');
@@ -166,6 +199,21 @@ if (!existsSync(join(DIST, 'arama-dizini.json'))) fail('arama-dizini.json', 'yok
 else JSON.parse(readFileSync(join(DIST, 'arama-dizini.json'), 'utf8'));
 const headers = readFileSync(join(DIST, '_headers'), 'utf8');
 for (const hname of ['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Strict-Transport-Security']) if (!headers.includes(hname)) fail('_headers', `${hname} yok`);
+
+// Güvenlik başlıkları her sayfa yolunu kapsamalı (Netlify "/*.html" kuralı klasör adreslerine uygulanmaz)
+{
+  const kural = headers.split('\n').filter((l) => /^\//.test(l)).map((l) => l.trim());
+  for (const path of pages.keys()) if (!kural.some((k) => (k.endsWith('/*') ? path.startsWith(k.slice(0, -1)) : k === path || (k === '/*.html' && path.endsWith('.html'))))) fail('_headers', `CSP uygulanmayan sayfa: ${path}`);
+}
+// Dosya boyutu sınırları (gzip): sayfa açılışını yavaşlatacak büyüme burada yakalanır
+{
+  const { gzipSync } = await import('node:zlib');
+  const kb = (f) => gzipSync(readFileSync(f)).length / 1024;
+  const varlik = readdirSync(join(DIST, 'assets'));
+  const top = (re) => varlik.filter((f) => re.test(f)).reduce((t, f) => t + kb(join(DIST, 'assets', f)), 0);
+  const olcu = { 'ortak CSS': [top(/^site\..*css$/), 34], 'ana sayfaya özel CSS': [top(/^ana\..*css$/), 16], 'açılış betikleri': [top(/^(gecis|yukle|site|bolumler|sahne3d)\..*js$/), 34], '3D motoru (sonradan yüklenir)': [top(/^uc\..*js$/), 160], 'ana sayfa HTML': [kb(join(DIST, 'index.html')), 58] };
+  for (const [ad, [n, sinir]] of Object.entries(olcu)) { if (n > sinir) fail('boyut', `${ad}: ${n.toFixed(1)} KB (sınır ${sinir} KB)`); stats0[ad + ' KB'] = Number(n.toFixed(1)); }
+}
 
 // ---------------------------------------------------------------- sayılar
 const count = (re) => [...pages.keys()].filter((p) => re.test(p)).length;
@@ -179,6 +227,7 @@ const stats = {
   'iç bağlantı': linkCount,
   'çapa': anchorCount,
   görsel: imgCount,
+  ...stats0,
 };
 // v3: merkezi marka listesi, 6 ana hizmet ve 7/24 servis talebi
 {
@@ -194,7 +243,7 @@ const stats = {
   const want = ['kombi-anakart-tamiri', 'kombi-ariza-tespiti', 'kombi-bakimi', 'kombi-revizyonu', 'kombi-tamirati', 'petek-temizligi'];
   if (JSON.stringify(svc) !== JSON.stringify(want)) fail('/hizmetler/', `hizmet sayfaları 6 ana hizmetle aynı değil: ${svc.join(', ')}`);
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
-  if (!/<a class="live-btn[^"]*" href="#servis-talebi"[^>]*><span class="live-dot"[\s\S]*?7\/24 KOMBİ SERVİS TALEBİ<\/strong>/.test(home)) fail('/', 'kapaktaki çevrim içi 7/24 KOMBİ SERVİS TALEBİ düğmesi yok');
+  if (!/<a class="gx__ust" href="#servis-talebi"[^>]*>(?:(?!<\/a>)[\s\S])*class="live-dot"(?:(?!<\/a>)[\s\S])*<strong>7\/24 KOMBİ SERVİS TALEBİ<\/strong>/.test(home)) fail('/', 'kapaktaki 7/24 KOMBİ SERVİS TALEBİ düğmesi yok');
   if (!/id="servis-talebi"/.test(home) || !/>7\/24 KOMBİ SERVİS TALEBİ<\/h2>/.test(home)) fail('/', '7/24 KOMBİ SERVİS TALEBİ bölümü yok');
 }
 
@@ -212,7 +261,7 @@ const stats = {
     const n = markaModelListesi(b.slug).length + markaSofbenleri(b.slug).length;
     if (!n) continue;
     const h = pages.get(brandPath(b.slug));
-    const sec = (h.match(/<section class="section "\s*id="modeller"[\s\S]*?<\/section>/) || [''])[0];
+    const sec = (h.match(/<section class="section[^"]*"[^>]*\sid="modeller"[\s\S]*?<\/section>/) || [''])[0];
     if (!sec) { fail(brandPath(b.slug), 'model listesi bölümü (#modeller) yok'); continue; }
     const links = (sec.match(/href="\/servis-kaydi\/\?marka=[^"]*&(?:amp;)?model=[^"]*#servis-formu"/g) || []).length;
     if (links !== n) fail(brandPath(b.slug), `${n} modelden ${links} tanesi servis kaydına bağlanıyor`);
@@ -289,21 +338,22 @@ const stats = {
       else if (!h.includes(`/images/sahne/${s.key}.svg`)) fail(s.hedef, `sahne kullanılmamış: ${s.key}`);
     }
   }
-  // Rehber, arıza, ilçe ve hizmet sayfalarının tamamında sahne olmalı
+  // Rehber, arıza ve hizmet sayfalarının tamamında sahne, ilçe sayfalarında o ilçenin seçili olduğu kabartma harita olmalı
   for (const [path, h] of pages) {
-    if (/^\/(kombi-teknik-bilgi-merkezi\/(kombi-bakimi|kombi-kullanimi|petek-ve-kalorifer-tesisati|enerji-verimliligi|kombi-markalari|kombi-arizalari)\/[^/]+\/|bolgeler\/[^/]+\/|hizmetler\/[^/]+\/)$/.test(path) && !h.includes('/images/sahne/')) fail(path, 'sayfada özgün çizim yok');
+    if (/^\/(kombi-teknik-bilgi-merkezi\/(kombi-bakimi|kombi-kullanimi|petek-ve-kalorifer-tesisati|enerji-verimliligi|kombi-markalari|kombi-arizalari)\/[^/]+\/|hizmetler\/[^/]+\/)$/.test(path) && !h.includes('/images/sahne/')) fail(path, 'sayfada özgün çizim yok');
+    if (/^\/bolgeler\/[^/]+\/$/.test(path) && !/<svg class="kh/.test(h)) fail(path, 'ilçe haritası yok');
   }
   stats['özgün çizim'] = sahneler.length;
 }
 // Önizleme (varsa): dosya sınırı, göreli bağlantılar dosyaya çözülüyor
 {
   const PV = join(ROOT, 'preview');
-  if (existsSync(join(PV, 'ana-sayfa/index.html'))) {
+  if (existsSync(join(PV, 'index.html'))) {
     const pvFiles = [];
     const walkPv = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walkPv(p); else pvFiles.push(p); } };
     walkPv(PV);
-    // Claude önizlemesi bir sürümde en çok 511 dosya taşır; fazlası parça parça yüklenir (tam yayın: Vercel/Netlify)
-    if (pvFiles.length > 511) warn.push(`preview: önizleme 511 dosyadan büyük (${pvFiles.length}); Claude önizlemesine parça parça yüklenir`);
+    // Claude önizlemesine bir seferde en çok 256 dosya gönderilir
+    if (pvFiles.length > 256) warn.push(`preview: önizleme 256 dosyadan büyük (${pvFiles.length}); birkaç seferde gönderilir`);
     let broken = 0;
     for (const f of pvFiles.filter((p) => p.endsWith('.html') && !p.endsWith('_artifact-main.html'))) {
       const h = readFileSync(f, 'utf8').replace(/<script(?! type="application\/json")[\s\S]*?<\/script>/g, '');
@@ -318,7 +368,11 @@ const stats = {
 console.log('Sayılar:', JSON.stringify(stats, null, 1));
 if (warn.length) console.log(`\nUyarılar (${warn.length}):\n` + warn.slice(0, 40).join('\n') + (warn.length > 40 ? `\n… +${warn.length - 40}` : ''));
 if (errors.length) {
-  console.error(`\nHATALAR (${errors.length}):\n` + errors.slice(0, 80).join('\n') + (errors.length > 80 ? `\n… +${errors.length - 80}` : ''));
+  // Tür başına sayı ve ilk örnekler; tek bir kural yüzlerce sayfada takılınca liste okunur kalır
+  const tur = new Map();
+  for (const e of errors) { const k = e.replace(/^[^:]+: /, '').replace(/[:(“].*$/, '').trim(); if (!tur.has(k)) tur.set(k, []); tur.get(k).push(e); }
+  console.error(`\nHATALAR (${errors.length}):`);
+  for (const [k, l] of [...tur].sort((x, y) => y[1].length - x[1].length)) console.error(`\n${l.length} × ${k}\n  ` + l.slice(0, 6).join('\n  ') + (l.length > 6 ? `\n  … +${l.length - 6}` : ''));
   process.exit(1);
 }
 console.log('\nTüm statik kontroller geçti.');

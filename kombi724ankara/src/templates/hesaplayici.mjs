@@ -10,11 +10,11 @@ import { site } from '../config.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page, faqSchema } from './layout.mjs';
-import { breadcrumbs, ctaTrio, callBtn, faqList, sahneImg, waHref, orderedDistricts } from './components.mjs';
+import { callBtn, waHref } from './components.mjs';
+import { HOME, finalCta, pageHero, sssBolumu, yanEsya } from './ic.mjs';
 import { BRANDS } from '../content/markalar.mjs';
 import { districts } from '../content/districts.mjs';
 import { mahalleler } from '../content/mahalleler.mjs';
-import { kb } from '../../content/bilgi-merkezi.mjs';
 
 export const TEKLIF_YOLU = '/fiyat-teklifi/';
 export const UCRET_YOLU = TEKLIF_YOLU; // eski ad; diğer şablonlar bu adı kullanır
@@ -107,12 +107,14 @@ function sihirbaz() {
     </label>
   </div>
   <label class="field teklif__mesaj"><span class="field__label">WhatsApp mesajınız <small>(göndermeden önce düzenleyebilirsiniz)</small></span><textarea rows="8" data-mesaj></textarea></label>
-  <p class="teklif__not">${icon('shield', 'ico ico--sm')}<span><strong>WhatsApp’tan ilettiğimiz teklif kabataslak bir ücret tahminidir.</strong> Kesin ücret, kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir; onayınız olmadan işlem yapılmaz.</span></p>
-  <p class="teklif__not teklif__not--servis">${icon('info', 'ico ico--sm')}<span>Servis ücreti; teknisyenimizin adresinize gelişi, kombinizin incelenmesi ve arıza tespiti için alınan ziyaret ücretidir. Tespitten sonra yapılacak işlemi ve ücretini size bildiririz; onarım kararı sizindir.</span></p>
-  <p class="teklif__not teklif__not--kvkk">${icon('info', 'ico ico--sm')}<span>Form bilgileri hiçbir sunucuya gönderilmez; yalnızca WhatsApp mesajınızı hazırlar. Kişisel verileriniz <a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında, yalnızca teklif talebiniz için işlenir.</span></p>
+  <ul class="teklif__notlar">
+  <li>${icon('shield', 'ico ico--sm')}<span><strong>WhatsApp’tan ilettiğimiz teklif kabataslak bir ücret tahminidir.</strong> Kesin ücret, kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir; onayınız olmadan işlem yapılmaz.</span></li>
+  <li>${icon('info', 'ico ico--sm')}<span>Servis ücreti; teknisyenimizin adresinize gelişi, kombinizin incelenmesi ve arıza tespiti için alınan ziyaret ücretidir. Tespitten sonra yapılacak işlemi ve ücretini size bildiririz; onarım kararı sizindir.</span></li>
+  <li>${icon('info', 'ico ico--sm')}<span>Form bilgileri hiçbir sunucuya gönderilmez; yalnızca WhatsApp mesajınızı hazırlar. Kişisel verileriniz <a href="/kvkk-aydinlatma-metni/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında, yalnızca teklif talebiniz için işlenir.</span></li>
+  </ul>
   <div class="ucret__eylemler">
     <a class="btn btn--wa btn--lg" href="${waHref('Merhaba, Kombi 7/24 Ankara. Fiyat teklifi almak istiyorum.')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="teklif-form" data-wa-git>${icon('whatsapp')}<span>WhatsApp ile fiyat teklifi al</span></a>
-    ${callBtn({ cls: 'btn btn--navy btn--lg', loc: 'teklif-form' })}
+    ${callBtn({ cls: 'btn btn--ink btn--lg', loc: 'teklif-form' })}
   </div>
 </form>
 <script type="application/json" id="ucret-verisi">${JSON.stringify(veri()).replace(/</g, '\\u003c')}</script>`;
@@ -158,29 +160,26 @@ const SSS = [
 ];
 
 export function ucretPage() {
-  const crumbs = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Fiyat Teklifi', path: TEKLIF_YOLU }];
-  const body = html`<section class="phero phero--light phero--compact ucret-hero">
-  <div class="wrap">${breadcrumbs(crumbs)}
-    <h1>Kombi Servisi Fiyat Teklifi Alın</h1>
-    <p class="phero__lead">Hizmeti ve kombinizin markasını seçin; WhatsApp’tan size kabataslak bir ücret tahmini iletelim. <strong>Kesin ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir.</strong></p>
-    <p class="ucret-hero__baglanti"><a class="link-strong" href="#hizmetler">${icon('book', 'ico ico--sm')}Hizmetlerimiz ve değiştirdiğimiz parçalar</a></p>
-  </div>
-</section>
-<section class="section section--tight ucret-bolum" aria-label="Teklif formu">
-  <div class="wrap ucret-duzen">
-    ${sihirbaz()}
-    <aside class="ucret-yan">
-      <figure class="ucret-yan__gorsel">${sahneImg('sayfa-servis-kaydi')}</figure>
+  const crumbs = [HOME, { name: 'Fiyat Teklifi', path: TEKLIF_YOLU }];
+  const waMsg = 'Merhaba, Kombi 7/24 Ankara. Kombim için fiyat teklifi almak istiyorum.';
+  const body = html`${pageHero({
+    crumbs,
+    h1: 'Kombi Servisi Fiyat Teklifi Alın',
+    lead: html`Hizmeti ve kombinizin markasını seçin; WhatsApp’tan size kabataslak bir ücret tahmini iletelim. <strong>Kesin ücret kombi görüldükten ve arıza tespiti yapıldıktan sonra, işlemden önce bildirilir.</strong>`,
+    extra: html`<p class="ust__baglanti"><a class="link-strong" href="#hizmetler">Teklif alabileceğiniz hizmetler${icon('chev-r', 'ico ico--sm')}</a></p>`,
+    tur: 'form',
+    media: sihirbaz(),
+    yan: html`<aside class="ucret-yan">
+      ${yanEsya('adim-teshis')}
       <h2 class="ucret-yan__baslik">Teklif nasıl verilir?</h2>
       <ol class="steps-inline">
         <li>Arıza veya talep türünü, kombinizin markasını ve ilçenizi seçin; mesajınız hazırlanır.</li>
         <li>Mesajı WhatsApp’tan gönderin. Size kabataslak bir ücret tahmini (ön teklif) iletiriz.</li>
         <li>Teknisyenimiz adrese gelir, kombinizi inceler ve arızayı tespit eder. Kesin ücret bu tespitten sonra, işlemden önce bildirilir; onayınız olmadan işlem yapılmaz.</li>
       </ol>
-      <div class="aside-call"><p>Hemen konuşmak isterseniz</p>${callBtn({ cls: 'btn btn--navy btn--block', loc: 'ucret-yan' })}</div>
-    </aside>
-  </div>
-</section>
+      <div class="aside-call"><p>Hemen konuşmak isterseniz</p>${callBtn({ cls: 'btn btn--ink btn--block', loc: 'ucret-yan' })}</div>
+    </aside>`,
+  })}
 <section class="section" aria-labelledby="sorun-baslik">
   <div class="wrap">
     <div class="section__head"><h2 id="sorun-baslik">Kombiniz ne yapıyor?</h2>
@@ -188,7 +187,7 @@ export function ucretPage() {
     ${sorunBolumu()}
   </div>
 </section>
-<section class="section section--alt" id="hizmetler" aria-labelledby="hizmetler-baslik">
+<section class="section" id="hizmetler" aria-labelledby="hizmetler-baslik">
   <div class="wrap">
     <div class="section__head"><h2 id="hizmetler-baslik">Teklif alabileceğiniz hizmetler</h2>
       <p class="section__intro">Ankara’da tüm marka kombiler için. Sitede ücret yazmıyoruz; teklifi kombinizin bilgilerine göre WhatsApp’tan veriyoruz. “Teklif al” o hizmet için hazır bir mesaj açar.</p></div>
@@ -202,11 +201,8 @@ export function ucretPage() {
     <ul class="ucret-etken__liste">${etkenler.map((e) => html`<li>${icon('check', 'ico ico--sm')}<span>${esc(e)}</span></li>`)}</ul>
   </div>
 </section>
-<section class="section section--alt" aria-labelledby="ucret-sss-baslik">
-  <div class="wrap wrap--narrow"><h2 id="ucret-sss-baslik">Fiyat teklifiyle ilgili sık sorulan sorular</h2>${faqList(SSS, { idPrefix: 'ucret' })}
-    ${ctaTrio({ loc: 'ucret-sss', waMsg: 'Merhaba, Kombi 7/24 Ankara. Kombim için fiyat teklifi almak istiyorum.' })}
-  </div>
-</section>`;
+${sssBolumu({ baslik: 'Fiyat teklifiyle ilgili sorular', metin: 'Yanıtını bulamadığınız soruyu kombinizin markasıyla birlikte yazın.', sorular: SSS, idPrefix: 'ucret', loc: 'ucret-sss', waMsg })}
+${finalCta({ waMsg })}`;
   return page({
     path: TEKLIF_YOLU,
     title: 'Kombi Servisi Fiyat Teklifi | Kombi 7/24 Ankara',

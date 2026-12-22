@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Statik site üretici. Bağımlılık gerektirmez (yalnızca Node.js 18+).
 //   node src/build.mjs            → dist/     (Netlify'a yüklenecek canlı site)
-//   node src/build.mjs --preview  → preview/  (göreli bağlantılı, CSS/JS gömülü önizleme)
+//   node src/build.mjs --preview  → preview/  (özel Claude önizlemesi: göreli adresler, seçilmiş sayfalar; src/lib/onizleme.mjs)
 
 import { mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative, posix } from 'node:path';
@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 import { site, districtOrder } from './config.mjs';
-import { aiFor, aiImages } from './content/ai-hedefler.mjs';
+import { aiFor } from './content/ai-hedefler.mjs';
 import { isCC, CC_IMAGES } from './content/gorsel-politika.mjs';
 import { services } from './content/services.mjs';
 import { districts, districtBySlug } from './content/districts.mjs';
@@ -26,8 +26,9 @@ import { ucretPage, UCRET_YOLU } from './templates/hesaplayici.mjs';
 import { modelHubPage, gorselEnvanteriPage, ENVANTER_YOLU, servisModelVerisi } from './templates/modeller.mjs';
 import { MODELLER_YOLU } from '../content/modeller.mjs';
 import { areaMapCss } from './templates/components.mjs';
-import { kombi3dCss } from './templates/kombi3d.mjs';
-import { hero3dCss } from './templates/hero3d.mjs';
+import { homePage } from './templates/anasayfa.mjs';
+import { ucNoktaCss } from './templates/uc-boyut.mjs';
+import { gorselListesi, onizlemeSayfa, onizlemeSec, panelListesi } from './lib/onizleme.mjs';
 import { semtPage, semtYolu } from './templates/semt.mjs';
 import { semtSayfalari } from './content/semt-sayfalari.mjs';
 import { BRANDS } from './content/markalar.mjs';
@@ -47,13 +48,7 @@ const write = (rel, content) => {
   const file = join(OUT, rel);
   mkdirSync(dirname(file), { recursive: true });
   // Yapay zekâ fotoğrafları: sayfanın ilgili bölümüne (content/foto-plani.mjs)
-  if (rel.endsWith('index.html')) {
-    const yeni = fotolariYerlestir('/' + rel.slice(0, -'index.html'.length), content);
-    // Önizlemede sonradan eklenen fotoğraflar da yalnızca WebP ve dosya-göreli bağlantı kullanır
-    content = PREVIEW && yeni !== content
-      ? relativize(yeni.replace(/<source type="image\/avif"[^>]*>/g, '').replace(/ srcset="[^"]*"/g, '').replace(/ sizes="[^"]*"/g, ''), '/' + rel.slice(0, -'index.html'.length))
-      : yeni;
-  }
+  if (rel.endsWith('index.html') && !PREVIEW) content = fotolariYerlestir('/' + rel.slice(0, -'index.html'.length), content);
   writeFileSync(file, content);
 };
 const copy = (from, rel) => {
@@ -61,7 +56,9 @@ const copy = (from, rel) => {
   mkdirSync(dirname(file), { recursive: true });
   copyFileSync(from, file);
 };
-const hash = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
+const ozet = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
+// Varlık adı: canlıda içerik özetli (uzun süre önbelleğe alınır), önizlemede sabit (yalnız değişen dosya yeniden yüklenir)
+const damga = (ad, uz, buf) => (PREVIEW ? `${ad}.${uz}` : `${ad}.${ozet(buf)}.${uz}`);
 
 // ---------------------------------------------------------------- varlıklar
 const minCss = (s) =>
@@ -72,43 +69,48 @@ const minCss = (s) =>
     .replace(/:\s+/g, ':')
     .replace(/;}/g, '}')
     .trim();
-let css = minCss(readFileSync(join(SRC, 'assets/css/site.css'), 'utf8'));
-css += kombi3dCss() + hero3dCss(); // 3D sahne konumları (CSP: satır içi stil yok)
-css += areaMapCss(); // hizmet bölgesi haritası pin konumları (CSP: satır içi stil yok)
-const ucretJs = readFileSync(join(SRC, 'assets/js/ucret.js'), 'utf8');
-// Önizlemede (tek dosya) hesaplayıcı betiği ana betiğe eklenir; canlıda yalnızca hesaplayıcı sayfasında yüklenir.
-const js = readFileSync(join(SRC, 'assets/js/site.js'), 'utf8') + (PREVIEW ? '\n' + ucretJs : '');
-const fonts = { latin: 'archivo-tr-latin.woff2', ext: 'archivo-tr-ext.woff2' };
+// Stil sırası: temel + iç sayfalar (site), başlık ve alt bilgi (kabuk), formlar (form), 3D sahneler (uc), sayfa bölümleri (bolumler), iç sayfa düzenleri (ic)
+let css = ['site', 'kabuk', 'form', 'uc', 'bolumler', 'ic'].map((n) => minCss(readFileSync(join(SRC, `assets/css/${n}.css`), 'utf8'))).join('');
+css += ucNoktaCss(); // 3D poster üzerindeki parça işaretleri (CSP: satır içi stil yok)
+const js = readFileSync(join(SRC, 'assets/js/site.js'), 'utf8');
+// Yalnızca ihtiyaç duyan sayfada yüklenen stiller (page({ extraCss })): ana sayfa
+const EK_STIL = ['ana'];
+const ekCss = Object.fromEntries(EK_STIL.map((n) => [n, minCss(readFileSync(join(SRC, `assets/css/${n}.css`), 'utf8'))]));
+ekCss.ana += areaMapCss(); // hizmet bölgesi haritası pin konumları (CSP: satır içi stil yok)
+// Yalnızca ihtiyaç duyan sayfada yüklenen betikler (page({ extraScripts })): fiyat teklifi, ana sayfa bölümleri, 3D yükleyici
+const EK_BETIK = ['ucret', 'bolumler', 'sahne3d'];
+// 3D çalışma zamanı ve model: ilgili bölüm yaklaşınca sahne3d.js tarafından istenir (scripts/3d ile üretilir)
+const UC_DOSYA = { motor: 'js/uc.js', model: '3d/kombi.bin', doku: '3d/kombi-doku.webp', golge: '3d/duvar-golge.webp', sistem: '3d/sistem.bin' };
+const fonts = { archivo: 'archivo-tr-latin.woff2', archivoEk: 'archivo-tr-ext.woff2' };
 
-let cssTag, jsTag;
-if (PREVIEW) {
-  // Önizleme ortamı yalnızca gömülü CSS/JS'e izin verir; fontlar data URI olarak eklenir.
-  for (const f of Object.values(fonts)) {
-    const b64 = readFileSync(join(SRC, 'assets/fonts', f)).toString('base64');
-    css = css.replaceAll(`url(/assets/${f})`, `url(data:font/woff2;base64,${b64})`);
-  }
-  cssTag = `<style>${css}</style>`;
-  jsTag = `<script>${js}</script>`;
-} else {
+{
   const fontNames = {};
   for (const [k, f] of Object.entries(fonts)) {
     const buf = readFileSync(join(SRC, 'assets/fonts', f));
-    const name = f.replace('.woff2', `.${hash(buf)}.woff2`);
+    const name = damga(f.replace('.woff2', ''), 'woff2', buf);
     fontNames[k] = name;
     copy(join(SRC, 'assets/fonts', f), `assets/${name}`);
     css = css.replaceAll(`url(/assets/${f})`, `url(/assets/${name})`);
   }
-  const cssName = `site.${hash(css)}.css`;
-  const jsName = `site.${hash(js)}.js`;
+  if (PREVIEW) css = css.replaceAll('url(/assets/', 'url('); // stil dosyası da assets/ içinde
+  const cssName = damga('site', 'css', css);
+  const jsName = damga('site', 'js', js);
   write(`assets/${cssName}`, css);
   write(`assets/${jsName}`, js);
-  const ucretName = `ucret.${hash(ucretJs)}.js`;
-  write(`assets/${ucretName}`, ucretJs);
+  const damgali = (yol) => { // assets/<ad>.<özet>.<uzantı>
+    const buf = readFileSync(join(SRC, 'assets', yol)), [ad, uz] = yol.split('/').pop().split('.');
+    const name = damga(ad, uz, buf);
+    copy(join(SRC, 'assets', yol), `assets/${name}`);
+    return `/assets/${name}`;
+  };
+  const extra = Object.fromEntries(EK_BETIK.map((n) => [n, damgali(`js/${n}.js`)]));
+  const uc = Object.fromEntries(Object.entries(UC_DOSYA).map(([k, yol]) => [k, damgali(yol)]));
   // Yükleyici: site betiğini sayfa ilk kez çizildikten sonra başlatır (ilk çizimi ve etkileşimi hızlandırır).
   const yukleJs = readFileSync(join(SRC, 'assets/js/yukle.js'), 'utf8');
-  const yukleName = `yukle.${hash(yukleJs)}.js`;
+  const yukleName = damga('yukle', 'js', yukleJs);
   write(`assets/${yukleName}`, yukleJs);
-  setAssets({ yukle: `/assets/${yukleName}`, extra: { ucret: `/assets/${ucretName}` }, css: `/assets/${cssName}`, js: `/assets/${jsName}`, fontLatin: `/assets/${fontNames.latin}`, fontExt: `/assets/${fontNames.ext}` });
+  const stil = Object.fromEntries(EK_STIL.map((n) => { const ad = damga(n, 'css', ekCss[n]); write(`assets/${ad}`, ekCss[n]); return [n, `/assets/${ad}`]; }));
+  setAssets({ stil, gecis: damgali('js/gecis.js'), yukle: `/assets/${yukleName}`, extra, uc, css: `/assets/${cssName}`, js: `/assets/${jsName}`, fontlar: Object.values(fontNames).map((n) => `/assets/${n}`) });
 }
 
 // Görseller
@@ -116,17 +118,11 @@ const imgDir = join(SRC, 'assets/img');
 const IMG_MANIFEST = JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'));
 // Model fotoğrafı kullanılmaz (modeller yalnızca liste halinde, servis kaydına yönlendirir)
 setImageManifest(IMG_MANIFEST);
-// Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede yalnızca WebP kullanılır.
-{
-  // Önizleme yayını 512 dosyayla sınırlı: önizlemede her görselin yalnızca en geniş WebP sürümü kullanılır.
-  const imgManifest = JSON.parse(readFileSync(join(imgDir, 'manifest.json'), 'utf8'));
-  const previewKeep = new Set(Object.entries(imgManifest).map(([n, m]) => `${n}-${m.widths[m.widths.length - 1]}.webp`));
-  for (const f of readdirSync(imgDir)) {
-    if (f.endsWith('.json') || f === 'modeller') continue; // model fotoğrafları kullanılmıyor
-    if (CC_IMAGES.has(f.replace(/(-\d+)?\.(webp|avif|jpg)$/, ''))) continue; // stok fotoğraflar kullanılmıyor
-    if (PREVIEW && !previewKeep.has(f)) continue;
-    copy(join(imgDir, f), `images/${f}`);
-  }
+// Önizlemede görseller en sonda kopyalanır: yalnız seçilen sayfaların kullandıkları (src/lib/onizleme.mjs).
+if (!PREVIEW) for (const f of readdirSync(imgDir)) {
+  if (f.endsWith('.json') || f === 'modeller') continue; // model fotoğrafları kullanılmıyor
+  if (CC_IMAGES.has(f.replace(/(-\d+)?\.(webp|avif|jpg)$/, ''))) continue; // stok fotoğraflar kullanılmıyor
+  copy(join(imgDir, f), `images/${f}`);
 }
 const brandDir = join(SRC, 'assets/brand');
 for (const f of ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'logo.svg']) {
@@ -136,16 +132,15 @@ if (existsSync(join(brandDir, 'favicon.ico'))) copy(join(brandDir, 'favicon.ico'
 if (existsSync(join(brandDir, 'og-kapak.jpg'))) copy(join(brandDir, 'og-kapak.jpg'), 'images/og-kapak.jpg');
 copy(join(ROOT, 'public/brand/favicon.svg'), 'icons/favicon.svg');
 // Marka logoları (üreticilerin resmî sitelerinden, kurumsal renkleriyle; yalnızca cihaz markasını belirtmek için),
-// statik konum ve bölge haritaları (© OpenStreetMap katkıda bulunanlar, ODbL). Önizlemede yalnızca büyük harita kullanılır.
-// Paylaşım kartları (scripts/og-kartlari.mjs) yalnızca canlı derlemede: önizlemede gerekmez, dosya sınırı var.
-for (const dir of PREVIEW ? ['markalar', 'harita', 'video'] : ['markalar', 'harita', 'video', 'og']) {
+// statik konum ve bölge haritaları (© OpenStreetMap katkıda bulunanlar, ODbL), paylaşım kartları (scripts/og-kartlari.mjs).
+if (!PREVIEW) for (const dir of ['markalar', 'harita', 'video', 'og']) {
   for (const f of readdirSync(join(SRC, 'assets', dir))) {
-    if (f.endsWith('.json') || (PREVIEW && /-\d+\.webp$/.test(f))) continue; // önizlemede yalnızca büyük sürüm
+    if (f.endsWith('.json')) continue;
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
   }
 }
 // Kesit şemaları (özgün SVG)
-for (const [name, svg] of Object.entries(KBT.diagramFiles(boilerDiagram))) write(`images/sema/${name}.svg`, svg);
+if (!PREVIEW) for (const [name, svg] of Object.entries(KBT.diagramFiles(boilerDiagram))) write(`images/sema/${name}.svg`, svg);
 // Özgün sahne çizimleri (content/sahneler.mjs). Önizlemede sayfalara gömülür.
 setSahneGomulu(PREVIEW);
 if (!PREVIEW) for (const s of sahneler) write(`images/sahne/${s.key}.svg`, s.svg);
@@ -182,7 +177,7 @@ const pages = [];
 const add = (path, html, { sitemap = true, priority = 0.6, changefreq = 'monthly', lastmod = today } = {}) =>
   pages.push({ path, html, sitemap, priority, changefreq, lastmod });
 
-add('/', P.homePage(posts), { priority: 1.0, changefreq: 'weekly' });
+add('/', homePage(posts), { priority: 1.0, changefreq: 'weekly' });
 add('/hizmetler/', P.servicesHub(), { priority: 0.9, changefreq: 'weekly' });
 for (const s of services) add(`/hizmetler/${s.slug}/`, P.servicePage(s), { priority: s.group === 'ana' ? 0.9 : 0.8 });
 add('/bolgeler/', P.districtsHub(), { priority: 0.8, changefreq: 'weekly' });
@@ -210,7 +205,7 @@ for (const c of kb.categories) {
 // Servis kaydı formu: marka → modeller
 write('servis-modelleri.json', JSON.stringify(servisModelVerisi()));
 write('arama-dizini.json', JSON.stringify(KBT.searchIndex(posts, services)));
-const blogPages = Math.ceil(posts.length / BT.PER_PAGE);
+const blogPages = BT.blogSayfaSayisi(posts);
 for (let n = 1; n <= blogPages; n++) add(n === 1 ? '/blog/' : `/blog/sayfa/${n}/`, BT.blogIndex(posts, n), { priority: n === 1 ? 0.7 : 0.4, changefreq: 'weekly' });
 for (const c of BT.blogCategories) add(`/blog/kategori/${c.slug}/`, BT.blogCategoryPage(c, posts), { priority: 0.5, changefreq: 'weekly' });
 for (const p of posts) add(`/blog/${p.slug}/`, BT.blogPost(p, posts), { priority: 0.6, lastmod: p.updated });
@@ -227,32 +222,6 @@ for (const slug of Object.keys(legalPages)) add(`/${slug}/`, P.legalPage(slug), 
 add('/404.html', P.notFoundPage(), { sitemap: false });
 
 const outFile = (path) => (path.endsWith('.html') ? path.slice(1) : posix.join(path.slice(1), 'index.html'));
-// Önizlemede ana sayfa ana-sayfa/ klasörüne yazılır; kök sayfa düzenleme ekranıdır.
-const PREVIEW_HOME = 'ana-sayfa/index.html';
-const pageFile = (path) => (PREVIEW && path === '/' ? PREVIEW_HOME : outFile(path));
-
-// Önizlemede kök-göreli bağlantıları dosya-göreli hale getirir (…/index.html).
-function relativize(html, fromPath) {
-  const fromDir = posix.dirname('/' + pageFile(fromPath));
-  return html.replace(/(href|src|action|poster)="(\/[^"]*)"/g, (m, attr, url) => {
-    if (url.startsWith('//')) return m;
-    let [p, hashPart] = url.split('#');
-    let query = '';
-    if (p.includes('?')) [p, query] = p.split('?');
-    if (p === '' && hashPart !== undefined) return m;
-    let target = p.endsWith('/') ? p + 'index.html' : p;
-    if (!/\.[a-z0-9]+$/i.test(target)) target += '/index.html';
-    if (target === '/index.html') target = '/' + PREVIEW_HOME;
-    let rel = posix.relative(fromDir, target) || 'index.html';
-    return `${attr}="${rel}${query ? '?' + query : ''}${hashPart !== undefined ? '#' + hashPart : ''}"`;
-  }).replace(/srcset="([^"]+)"/g, (m, set) =>
-    `srcset="${set.split(', ').map((part) => {
-      const [u, w] = part.split(' ');
-      return u.startsWith('/') ? `${posix.relative(fromDir, u)} ${w}` : part;
-    }).join(', ')}"`
-  );
-}
-
 // Yabancı marka adları büyük harfe çevrilen başlık ve düğmelerde Türkçe kurala göre “VAİLLANT” olmasın diye
 // yalnızca metin düğümlerinde lang="en" ile işaretlenir (ekran okuyucular da adı doğru telaffuz eder).
 const FOREIGN_BRANDS = /\b(Vaillant|Bosch|Buderus|Viessmann|Ariston|Protherm|Ferroli)\b/g;
@@ -265,66 +234,33 @@ const BIRIM = /(^|[\s(])(kWh|kW|kcal\/h|mbar|m³)(?=[\s,.?)!:;]|$)/g;
 const markUnits = (s) => s.replace(/<(h[1-3])([^>]*)>([\s\S]*?)<\/\1>/g, (m, t, a, inner) =>
   `<${t}${a}>${inner.replace(/(^|>)([^<]+)/g, (mm, gt, text) => gt + text.replace(BIRIM, '$1<span class="birim">$2</span>'))}</${t}>`);
 
-// Önizleme: CSS/JS gömülür, yalnızca WebP kullanılır, bağlantılar dosya-göreli olur.
-const previewize = (html, path) => relativize((html
-  .replace(/<link rel="stylesheet" href="[^"]+">/, () => cssTag)
-  .replace(/<script src="[^"]*" data-js="[^"]*" defer><\/script>/, () => jsTag)
-  .replace(/(<img class="gx__foto-img" src=")data:image\/gif[^"]*/, '$1/images/ai-kombi-tamiri-1200.webp')
-  .replace('<img class="gx__arka-img" src="/images/gx-arka-240.webp"', '<img class="gx__arka-img" src="/images/ai-kombi-tamiri-1200.webp"')
-  .replace(/<link rel="preload"[^>]+>\n?/g, '')
-  .replace(/<link rel="manifest"[^>]+>\n?/, '')
-  .replace('<html lang="tr"', () => `<html lang="tr" data-env="preview" data-kok="${(posix.relative(posix.dirname('/' + pageFile(path)), '/') || '.') + '/'}"`)
-  .replace(/<source type="image\/avif"[^>]*>/g, '')
-  .replace(/ srcset="[^"]*"/g, '')
-  .replace(/ sizes="[^"]*"/g, '')
-  // Önizleme penceresi dış çerçeveleri engeller: Google haritası yerine statik konum haritası görünür
-  .replace(/<iframe class="mapbox__frame"[^>]*><\/iframe>/g, '')), path);
-
-for (const p of pages) {
-  const html = markUnits(markForeign(p.html));
-  write(pageFile(p.path), PREVIEW ? previewize(html, p.path) : html);
-}
-
-// Önizleme yayınının ana sayfası (scripts/onizleme-kabuk.html): araç çubuğu olmadan doğrudan sitenin ana sayfasını açar.
-if (PREVIEW) {
-  copy(join(ROOT, 'public/brand/png/og-kapak-1200x630.jpg'), 'thumb.jpg'); // galeri kartı küçük resmi
-  const KB_GROUP = {};
-  for (const p of pages) {
-    const m = p.path.match(/^\/kombi-teknik-bilgi-merkezi\/([^/]+)\/$/);
-    if (m) KB_GROUP[m[1]] = (p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
+const bitmis = new Map(pages.map((p) => [p.path, markUnits(markForeign(p.html))]));
+if (!PREVIEW) for (const [path, html] of bitmis) write(outFile(path), html);
+else {
+  const sayfalar = new Set(pages.map((p) => p.path));
+  const bagli = new Set([...bitmis.get('/').matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]));
+  const yalniz = (process.argv.find((a) => a.startsWith('--sayfalar=')) || '').slice(11);
+  const dahil = onizlemeSec(pages, bagli, yalniz && yalniz.split(','));
+  const cikti = new Map();
+  // Kesit şemaları sayfaya gömülür (dosya sayısı sınırı)
+  const semalar = KBT.diagramFiles(boilerDiagram);
+  const semaGom = (h) => h.replace(/src="\/images\/sema\/([^"]+)\.svg"/g, (m, n) => `src="data:image/svg+xml,${encodeURIComponent(semalar[n])}"`);
+  for (const path of dahil) cikti.set(path, onizlemeSayfa(semaGom(fotolariYerlestir(path, bitmis.get(path))), path, dahil, sayfalar));
+  for (const [path, html] of cikti) write(outFile(path), html);
+  // Yalnız kullanılan görseller
+  const kaynak = [[/^images\/(markalar|harita|video|og)\//, (f) => join(SRC, 'assets', f.slice(7))], [/^images\//, (f) => join(imgDir, f.slice(7))], [/^icons\//, () => null]];
+  const eksik = [];
+  for (const f of gorselListesi([...cikti.values()], css + Object.values(ekCss).join(''))) {
+    if (existsSync(join(OUT, f))) continue;
+    const yol = kaynak.find(([re]) => re.test(f))[1](f);
+    if (yol && existsSync(yol)) copy(yol, f); else if (yol) eksik.push(f);
   }
-  const clean = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
-  const groupOf = (path) => {
-    if (path === '/' || /^\/(hakkimizda|iletisim|servis-kaydi|sss)\//.test(path)) return 'Ana sayfa ve kurumsal';
-    if (path.startsWith('/hizmetler/')) return 'Hizmetler';
-    if (path.startsWith('/bolgeler/')) return 'Hizmet bölgeleri';
-    if (path.startsWith('/blog/')) return 'Blog';
-    const kb = path.match(/^\/kombi-teknik-bilgi-merkezi\/([^/]+)\//);
-    if (kb && KB_GROUP[kb[1]]) return 'Bilgi merkezi · ' + clean(KB_GROUP[kb[1]]);
-    if (path.startsWith('/kombi-teknik-bilgi-merkezi/')) return 'Bilgi merkezi';
-    return 'Yasal ve diğer';
-  };
-  const list = pages
-    .filter((p) => p.path !== '/404.html' && p.path !== '/kombi-teknik-bilgi-merkezi/arama/')
-    .map((p) => {
-      const h1 = clean((p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]);
-      const t = p.path === '/' ? 'Ana sayfa' : h1 || clean((p.html.match(/<title>([^<]*)<\/title>/) || [])[1]).split(' | ')[0];
-      return { p: p.path, t, g: groupOf(p.path) };
-    });
-  const groups = [];
-  for (const it of list) {
-    let g = groups.find((x) => x.g === it.g);
-    if (!g) groups.push((g = { g: it.g, items: [] }));
-    g.items.push(it);
-  }
-  const escH = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const options = groups
-    .map((g) => `<optgroup label="${escH(g.g)}">${g.items.map((it) => `<option value="${escH(it.p)}">${escH(it.t)}</option>`).join('')}</optgroup>`)
-    .join('');
-  const pagesJson = JSON.stringify(list.map(({ p, t }) => ({ p, t }))).replace(/</g, '\\u003c');
-  const logo = readFileSync(join(ROOT, 'public/brand/sembol.svg'), 'utf8').replace(/<\?xml[^>]*>\s*/, '').replace(/ width="64" height="64"/, '').replace('role="img" aria-label="Kombi 7/24 Ankara"', 'aria-hidden="true"');
-  void logo; void options; void pagesJson; // sayfa listesi artık yalnızca kontrol için üretilir
-  write('_artifact-main.html', readFileSync(join(ROOT, 'scripts/onizleme-kabuk.html'), 'utf8'));
+  if (eksik.length) console.warn('Önizlemede bulunamayan görsel:', eksik.join(', '));
+  // Arama dizini yalnız önizlemedeki sayfaları gösterir; panel sayfa listesiyle birlikte yazılır
+  write('arama-dizini.json', JSON.stringify(KBT.searchIndex(posts, services).filter((x) => dahil.has(x.u.split('#')[0]))));
+  write('assets/onizleme-panel.css', readFileSync(join(ROOT, 'scripts/onizleme/panel.css'), 'utf8'));
+  write('assets/onizleme-panel.js', readFileSync(join(ROOT, 'scripts/onizleme/panel.js'), 'utf8').replace('/*SAYFALAR*/[]', () => JSON.stringify(panelListesi(pages, dahil))));
+  console.log(`Önizlemede ${dahil.size} sayfa`);
 }
 
 // ---------------------------------------------------------------- SEO ve Netlify dosyaları

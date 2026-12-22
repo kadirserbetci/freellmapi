@@ -6,13 +6,16 @@ import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { markdown } from '../lib/markdown.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { section, faqList, finalCta, sideCard, img, formBtn, waBtn, chipLinks } from './components.mjs';
-import { pageHero, HOME, postCard } from './pages.mjs';
+import { section, faqList, img, formBtn, waBtn } from './components.mjs';
+import { postCard } from './pages.mjs';
+import { HOME, finalCta, pageHero, sideCard } from './ic.mjs';
 import { searchBox } from './kb.mjs';
 import { blogCategories, blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 import { articleByKey, creditByImage } from '../../content/bilgi-merkezi.mjs';
 
 export const PER_PAGE = 12;
+/** İlk sayfada öne çıkan yazı ayrıca durur; liste öne çıkan dışındaki yazılardan 12'şerli bölünür */
+export const blogSayfaSayisi = (posts) => Math.max(1, Math.ceil((posts.length - 1) / PER_PAGE));
 const BLOG = { name: 'Blog', path: '/blog/' };
 
 // ---------------------------------------------------------------- yazı ayrıştırma
@@ -57,7 +60,7 @@ export function parsePost(slug, data, body) {
   };
 }
 
-const categoryNav = (current) => html`<nav class="catnav" aria-label="Blog kategorileri"><ul>
+const categoryNav = (current) => html`<nav class="catnav" aria-label="Yazı konuları"><ul>
   <li><a href="/blog/"${!current ? ' aria-current="page"' : ''}>Tümü</a></li>
   ${blogCategories.map((c) => html`<li><a href="/blog/kategori/${c.slug}/"${current === c.slug ? ' aria-current="page"' : ''}>${esc(c.name)}</a></li>`)}
 </ul></nav>`;
@@ -88,15 +91,13 @@ const featuredCard = (p) => {
 
 // ---------------------------------------------------------------- blog ana sayfası ve sayfalama
 export function blogIndex(posts, pageNo = 1) {
-  const total = Math.ceil(posts.length / PER_PAGE);
+  const total = blogSayfaSayisi(posts);
   const path = pageNo === 1 ? '/blog/' : `/blog/sayfa/${pageNo}/`;
   const crumbs = pageNo === 1 ? [HOME, BLOG] : [HOME, BLOG, { name: `Sayfa ${pageNo}`, path }];
   const featured = posts.find((p) => p.featured) || posts[0];
-  const rest = pageNo === 1 ? posts.filter((p) => p !== featured) : posts;
-  const start = pageNo === 1 ? 0 : (pageNo - 1) * PER_PAGE - 1;
-  const slice = pageNo === 1 ? rest.slice(0, PER_PAGE - 1) : rest.slice(start, start + PER_PAGE);
+  const slice = posts.filter((p) => p !== featured).slice((pageNo - 1) * PER_PAGE, pageNo * PER_PAGE);
   const body = html`${pageHero({
-    crumbs,
+    crumbs, tur: 'ara',
     h1: pageNo === 1 ? 'Kombi Rehberi' : `Kombi Rehberi — Sayfa ${pageNo}`,
     lead: 'Mevsimsel bakım, enerji tasarrufu, arıza durumunda yapılacaklar, karşılaştırmalar ve karar destek rehberleri. Teknik ayrıntılar için yazılarda Teknik Bilgi Merkezi’ne bağlantı verilir.',
     extra: searchBox({ id: 'blog-ara', scope: 'blog', placeholder: 'Blogda arayın: fatura, petek, garanti, termostat…' }),
@@ -108,7 +109,7 @@ export function blogIndex(posts, pageNo = 1) {
   <ul class="posts posts--3">${slice.map((p) => postCard(p))}</ul>
   ${pager('/blog/', pageNo, total)}
 </div>
-${section({ cls: 'section--alt', title: 'Kategoriler', headId: 'kategoriler', body: html`<ul class="catlist">${blogCategories.map((c) => {
+${section({ title: 'Kategoriler', headId: 'kategoriler', body: html`<ul class="catlist">${blogCategories.map((c) => {
     const n = posts.filter((p) => p.category === c.slug).length;
     return html`<li><a href="/blog/kategori/${c.slug}/"><strong>${esc(c.name)}</strong><span>${esc(c.desc)}</span><em>${n} yazı</em></a></li>`;
   })}</ul>` })}
@@ -169,7 +170,7 @@ export function blogPost(p, all) {
   const media = !p.cover ? html`<figure class="phero__fig phero__fig--art">${coverArt(p, { label: `${p.title} – yazı kapağı`, uid: 'h' })}</figure>` : html`<figure class="phero__fig">${img(p.cover, p.coverAlt, { loading: 'eager', sizes: '(min-width: 1000px) 480px, 92vw' })}${
     credit ? html`<figcaption class="credit">Fotoğraf: ${esc(credit.creator)} · <a href="/gorsel-kaynaklari/#${p.cover}">${esc(credit.license)}</a></figcaption>` : p.cover.startsWith('ai-') ? html`<figcaption class="credit">Temsilî görsel · <a href="/gorsel-kaynaklari/#${p.cover}">Görsel kaynakları</a></figcaption>` : ''}</figure>`;
   const body = html`${pageHero({
-    crumbs,
+    crumbs, tur: 'kb',
     h1: esc(p.title),
     lead: esc(p.description),
     media,
@@ -200,7 +201,7 @@ export function blogPost(p, all) {
     ${kbLinks.length ? html`<nav class="side-links" aria-label="Teknik bilgi"><p class="side-links__title">Teknik Bilgi Merkezi</p><ul>${kbLinks.map((a) => html`<li><a href="${a.path}">${icon('book')}<span>${esc(a.shortTitle || a.title)}</span></a></li>`)}</ul></nav>` : ''}
   </div>
 </div>
-${related.length ? section({ cls: 'section--alt', title: 'İlgili yazılar', headId: 'ilgili-yazilar', body: html`<ul class="posts posts--3">${related.map((r) => postCard(r))}</ul>` }) : ''}
+${related.length ? section({ title: 'İlgili yazılar', headId: 'ilgili-yazilar', body: html`<ul class="posts posts--3">${related.map((r) => postCard(r))}</ul>` }) : ''}
 ${finalCta({ waMsg, formHref })}`;
   return page({
     path,

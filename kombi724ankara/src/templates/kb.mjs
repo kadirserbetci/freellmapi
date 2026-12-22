@@ -6,14 +6,16 @@ import { esc, html, stripTags, trDate } from '../lib/html.mjs';
 import { markdown } from '../lib/markdown.mjs';
 import { icon } from './icons.mjs';
 import { page, abs, businessId, faqSchema } from './layout.mjs';
-import { waHref, waAraHref, waAraIpucu, waIkon, ikili, formKart, callBtn, waBtn, formBtn, ctaTrio, section, faqList, finalCta, sideCard, img, imageManifest, ogFor, sahneImg, sahneFig, sahneByHedef } from './components.mjs';
-import { pageHero, HOME } from './pages.mjs';
+import { waBtn, formBtn, section, faqList, img, imageManifest, ogFor, sahneImg, sahneFig, sahneByHedef } from './components.mjs';
+import { HOME, finalCta, pageHero, sideCard } from './ic.mjs';
 import { kb, KB_ROOT, articleByKey } from '../../content/bilgi-merkezi.mjs';
 import { diagramParts } from './diagram.mjs';
-import { brandLogo, brandSideCard, brandNameHtml, independentBox, independentNote } from './markalar.mjs';
+import { brandSideCard, brandNameHtml, independentNote } from './markalar.mjs';
 import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { districts } from '../content/districts.mjs';
 import { mahalleler } from '../content/mahalleler.mjs';
+import { ucByKb } from '../content/uc-parcalar.mjs';
+import { ucGorsel } from './ic.mjs';
 
 const KB = { name: 'Teknik Bilgi Merkezi', path: KB_ROOT };
 const md = (s) => markdown(s || '').html;
@@ -23,7 +25,11 @@ const formHrefFor = (svc, note) => `/servis-kaydi/?hizmet=${encodeURIComponent(s
 
 // Görsel: fotoğraf veya şema
 export const diagramSrc = (name) => `/images/sema/${name}.svg`;
-export const mediaFor = (a, { eager = false, sizes = '(min-width: 1000px) 460px, 92vw', sahne = true } = {}) => {
+/** 3D modeldeki sekiz bileşenin parça sayfasında ve kartında üç boyutlu portre kullanılır */
+const ucParcasi = (a) => (a.cat === 'kombi-parcalari' ? ucByKb[a.slug] : undefined);
+export const mediaFor = (a, { eager = false, sizes = '(min-width: 900px) 560px, 92vw', sahne = true } = {}) => {
+  const uc = ucParcasi(a);
+  if (uc) return html`<figure class="kb-fig kb-fig--uc">${img(`uc-parca-${uc.ad}`, `${uc.isim}, üç boyutlu temsilî model`, { loading: eager ? 'eager' : 'lazy', sizes: '(min-width: 900px) 420px, 80vw' })}<figcaption>Genel bir kombinin üç boyutlu modelinden; markaya göre değişir. <a href="/#kombinin-ici">Kombinin içindeki yerini görün</a></figcaption></figure>`;
   if (a.image && imageManifest[a.image]) {
     return html`<figure class="kb-fig">${img(a.image, a.imageAlt || a.title, { loading: eager ? 'eager' : 'lazy', sizes })}${
       a.credit ? html`<figcaption>${a.imageCaption ? esc(a.imageCaption) + ' · ' : ''}${a.credit}</figcaption>` : /^(ai|foto)-/.test(a.image) ? html`<figcaption>${a.imageCaption ? esc(a.imageCaption) + ' · ' : ''}Temsilî görsel</figcaption>` : a.imageCaption ? html`<figcaption>${esc(a.imageCaption)}</figcaption>` : ''
@@ -41,10 +47,12 @@ const diagramFig = (a, { eager = false } = {}) => html`<figure class="kb-fig kb-
 // Kod sayfalarındaki dört adımın süs çizimi (metin zaten adımı anlatır)
 
 const thumb = (a) => {
+  const uc = ucParcasi(a);
+  if (uc) return img(`uc-parca-${uc.ad}`, '', { sizes: '300px', cls: 'kcard__uc' });
   if (a.image && imageManifest[a.image]) return img(a.image, '', { sizes: '(min-width: 1000px) 300px, (min-width: 700px) 45vw, 92vw' }) + (/^(ai|foto)-/.test(a.image) ? '<span class="post-card__not">Temsilî görsel</span>' : '');
   const s = sahneByHedef[a.path];
   if (s) return sahneImg(s.key, { alt: '', cls: 'kcard__sahne' });
-  if (a.thumbDiagram || a.diagram) return html`<img class="kcard__diagram" src="${diagramSrc(a.thumbDiagram || a.diagram)}" alt="" width="300" height="300" loading="lazy" decoding="async">`;
+  if (a.thumbDiagram || a.diagram) return html`<img class="kcard__diagram${a.thumbDiagram ? ' kcard__diagram--yakin' : ''}" src="${diagramSrc(a.thumbDiagram || a.diagram)}" alt="" width="300" height="300" loading="lazy" decoding="async">`;
   return html`<span class="kcard__icon">${icon(a.icon || 'info', 'ico ico--xl')}</span>`;
 };
 
@@ -57,11 +65,16 @@ export const kbCard = (a, { headingLevel = 3, showCat = false } = {}) => html`<l
   </div>
 </article></li>`;
 
-export const searchBox = ({ id = 'kb-ara', scope = 'tum', placeholder = 'Örn. basınç düşüyor, genleşme tankı' } = {}) => html`<form class="search" role="search" action="${KB_ROOT}arama/" data-search="${scope}">
+const SIK_ARANAN = html`<p class="ust__sik">Sık arananlar <a href="${KB_ROOT}kombi-arizalari/kombi-basinc-dusuruyor/">Basınç düşüyor</a> <a href="${KB_ROOT}kombi-arizalari/kombi-sicak-su-vermiyor/">Sıcak su yok</a> <a href="${KB_ROOT}petek-ve-kalorifer-tesisati/petek-neden-isinmaz/">Petek ısınmıyor</a></p>`;
+
+/** Konu listesi: simge, ad ve içerik sayısı (ana sayfa ve arama sayfası) */
+export const konuListesi = () => html`<ul class="konular">${kb.categories.map((c) => html`<li><a href="${c.path}">${icon(c.icon)}<span>${esc(c.name)}</span><em>${c.count}</em></a></li>`)}</ul>`;
+
+export const searchBox = ({ id = 'kb-ara', scope = 'tum', placeholder = 'Örn. basınç düşüyor' } = {}) => html`<form class="search" role="search" action="${KB_ROOT}arama/" data-search="${scope}">
   <label class="sr-only" for="${id}">Bilgi merkezinde ara</label>
   <span class="search__ico">${icon('search')}</span>
   <input id="${id}" name="q" type="search" placeholder="${placeholder}" autocomplete="off" enterkeyhint="search" data-search-input>
-  <button class="btn btn--navy btn--sm" type="submit">Ara</button>
+  <button class="btn btn--ink btn--sm" type="submit">Ara</button>
   <div class="search__results" data-search-results hidden></div>
   <a href="/arama-dizini.json" data-search-index hidden tabindex="-1" aria-hidden="true"></a>
 </form>`;
@@ -113,7 +126,7 @@ function articleShell(a, { lead, mainHtml, toc, aside = '', after = '', schema =
   // Fotoğraflı ya da şemalı makalede (arıza sayfaları hariç: şema parçalar bölümüne taşınır) sahne metnin içinde gösterilir.
   const sahneInline = Boolean(sahneByHedef[a.path] && ((a.image && imageManifest[a.image]) || (a.diagram && a.cat !== 'kombi-arizalari')));
   const body = html`${pageHero({
-    crumbs,
+    crumbs, tur: 'kb',
     h1: esc(a.h1 || a.title),
     lead: esc(lead || a.lead || a.description),
     media: mediaFor(a, { eager: true, sahne: !sahneInline }),
@@ -155,10 +168,9 @@ ${finalCta({ waMsg, formHref, title: 'Kombinizle ilgili teknik destek mi gerekiy
 }
 
 const relatedSection = (title, items, id) => (items.length ? section({
-  cls: 'section--alt',
   title,
   headId: id,
-  body: html`<ul class="kcards kcards--4">${items.slice(0, 8).map((x) => kbCard(x, { showCat: true }))}</ul>`,
+  body: html`<ul class="kcards kcards--4 kcards--sekiz">${items.slice(0, 8).map((x) => kbCard(x, { showCat: true }))}</ul>`,
 }) : '');
 
 // ---------------------------------------------------------------------------
@@ -235,27 +247,18 @@ export function faultPage(f) {
 export function kbHub() {
   const crumbs = [HOME, KB];
   const total = kb.all.length;
-  const body = html`<section class="kb-hero">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Sayfa konumu"><ol><li><a href="/">Ana Sayfa</a>${icon('chev-r', 'ico ico--xs')}</li><li><span aria-current="page">Teknik Bilgi Merkezi</span></li></ol></nav>
-    <div class="kb-hero__grid">
-      <div>
-        <p class="eyebrow eyebrow--light">Kombi Teknik Bilgi Merkezi</p>
-        <h1>Kombiniz hakkında bilmeniz gereken her şey</h1>
-        <p class="kb-hero__lead">Kombinin nasıl çalıştığı, parçaların görevleri, arıza belirtileri ve günlük kullanım rehberleri. ${total} sayfalık, kaynağı belirtilmiş ve sade Türkçe bir teknik kütüphane.</p>
-        ${searchBox({ id: 'kb-ara-hero' })}
-        <p class="kb-hero__quick">Sık arananlar: <a href="${KB_ROOT}kombi-arizalari/kombi-basinc-dusuruyor/">Basınç düşüyor</a> · <a href="${KB_ROOT}kombi-arizalari/kombi-sicak-su-vermiyor/">Sıcak su yok</a> · <a href="${KB_ROOT}petek-ve-kalorifer-tesisati/petek-neden-isinmaz/">Petek ısınmıyor</a></p>
-      </div>
-      <figure class="kb-hero__diagram"><img src="${diagramSrc('genel-numarali')}" width="400" height="650" alt="Duvar tipi kombinin numaralı şematik kesit görünümü" fetchpriority="high"></figure>
-    </div>
-  </div>
-</section>
+  const body = html`${pageHero({
+    crumbs, boy: 'buyuk', tur: 'kombi',
+    h1: 'Kombiniz hakkında bilmeniz gereken her şey',
+    lead: `Kombinin nasıl çalıştığı, parçaların görevleri, arıza belirtileri ve günlük kullanım rehberleri. ${total} sayfalık, kaynağı belirtilmiş ve sade Türkçe bir teknik kütüphane.`,
+    media: ucGorsel('uc-acik', 'Kapağı açılmış duvar tipi kombinin üç boyutlu iç görünümü'),
+    extra: html`${searchBox({ id: 'kb-ara-hero' })}${SIK_ARANAN}`,
+  })}
 ${section({
   id: 'kategoriler',
   title: 'Kategoriler',
   intro: 'Sorununuzu bir belirtiden ya da bir parçadan başlayarak bulabilirsiniz.',
-  body: html`<ul class="catgrid">${kb.categories.map((c, i) => html`<li><a class="catcard" href="${c.path}">
-    <span class="catcard__num">${String(i + 1).padStart(2, '0')}</span>
+  body: html`<ul class="catgrid">${kb.categories.map((c) => html`<li><a class="catcard" href="${c.path}">
     <span class="catcard__icon">${icon(c.icon, 'ico ico--lg')}</span>
     <span class="catcard__name">${esc(c.name)}</span>
     <span class="catcard__text">${esc(c.short)}</span>
@@ -263,17 +266,16 @@ ${section({
   </a></li>`)}</ul>`,
 })}
 ${section({
-  cls: 'section--alt',
   id: 'kesit',
   title: 'Kombinin içinde neler var?',
-  intro: 'Şemadaki numaralar, kombinin ana parçalarını gösterir. Her parçanın görevini ve arıza belirtilerini kendi sayfasında anlattık.',
+  intro: html`Şemadaki numaralar, kombinin ana parçalarını gösterir. Her parçanın görevini ve arıza belirtilerini kendi sayfasında anlattık. Parçaları <a href="/#kombinin-ici">üç boyutlu kombide</a> de inceleyebilirsiniz.`,
   body: html`<div class="legend-grid"><figure class="legend-grid__fig"><img src="${diagramSrc('genel-numarali')}" width="400" height="650" alt="Numaralı kombi kesit şeması" loading="lazy"></figure>
   <ol class="legend">${kb.legend.map((l) => html`<li>${l.path ? html`<a href="${l.path}">${esc(l.name)}</a>` : esc(l.name)}</li>`)}</ol></div>`,
 })}
 ${section({
   id: 'one-cikan',
   title: 'En çok ihtiyaç duyulan rehberler',
-  body: html`<ul class="kcards kcards--4">${kb.featured.map((a) => kbCard(a, { showCat: true }))}</ul>`,
+  body: html`<ul class="kcards kcards--4 kcards--sekiz">${kb.featured.map((a) => kbCard(a, { showCat: true }))}</ul>`,
 })}
 ${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde tespit edelim. Servis talebinizi oluşturun ya da WhatsApp’tan hemen arayın.' })}`;
   return page({
@@ -294,14 +296,21 @@ ${finalCta({ title: 'Okuduğunuz arıza sizde de mi var?', text: 'Sorunu yerinde
 const qaGroupsHtml = (groups) => html`<nav class="qa-nav" aria-label="Soru grupları"><ul class="chips">${groups.map((g, gi) => html`<li><a class="chip" href="#grup-${gi + 1}">${icon(g.icon || 'info', 'ico ico--sm')}${esc(g.title)}<span class="qa-nav__n">${g.items.length}</span></a></li>`)}</ul></nav>
 <div class="qa-groups">${groups.map((g, gi) => html`<section class="qa-group" aria-labelledby="grup-${gi + 1}"><h2 class="qa-group__title" id="grup-${gi + 1}"><span class="qa-group__ico">${icon(g.icon || 'info')}</span>${esc(g.title)}</h2><ul class="qa-list">${g.items.map((a) => html`<li><a class="qa-item" href="${a.path}"><span class="qa-item__q">${esc(a.title)}</span><span class="qa-item__a">${esc(a.lead)}</span>${icon('chev-r', 'ico ico--sm qa-item__go')}</a></li>`)}</ul></section>`)}</div>`;
 
+// Kategori başlığındaki 3D görsel (diğer kategorilerde şema ya da ilk yazının çizimi)
+const KATEGORI_UC = {
+  'kombi-parcalari': ['uc-ayrik', 'Parçaları ayrılmış yoğuşmalı kombinin üç boyutlu görünümü'],
+  'petek-ve-kalorifer-tesisati': ['uc-sistem', 'Kombi, petekler ve tesisat borularının üç boyutlu gösterimi: sıcak gidiş turuncu, soğuyan dönüş mavi'],
+};
+
 export function kbCategoryPage(cat) {
   const crumbs = [HOME, KB, { name: cat.name, path: cat.path }];
   const groups = cat.groups || [{ title: '', items: cat.items }];
+  const uc = KATEGORI_UC[cat.slug];
   const body = html`${pageHero({
-    crumbs,
+    crumbs, tur: 'kb',
     h1: esc(cat.h1 || cat.name),
     lead: esc(cat.lead),
-    media: cat.diagram ? html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(cat.diagram)}" width="400" height="650" alt="${esc(cat.name)} şeması" fetchpriority="high"></figure>` : cat.image ? html`<figure class="kb-fig">${img(cat.image, cat.imageAlt || cat.name, { loading: 'eager' })}</figure>` : (() => { const a = cat.items.find((x) => sahneByHedef[x.path]); return a ? sahneHero(sahneByHedef[a.path].key, { eager: true }) : ''; })(),
+    media: uc ? html`<figure class="kb-fig ${cat.slug === 'kombi-parcalari' ? 'kb-fig--uc' : ''}">${ucGorsel(...uc)}</figure>` : cat.diagram ? html`<figure class="kb-fig kb-fig--diagram"><img src="${diagramSrc(cat.diagram)}" width="400" height="650" alt="${esc(cat.name)} şeması" fetchpriority="high"></figure>` : cat.image ? html`<figure class="kb-fig">${img(cat.image, cat.imageAlt || cat.name, { loading: 'eager' })}</figure>` : (() => { const a = cat.items.find((x) => sahneByHedef[x.path]); return a ? sahneHero(sahneByHedef[a.path].key, { eager: true }) : ''; })(),
     extra: searchBox({ id: `ara-${cat.slug}` }),
   })}
 <div class="wrap section kb-cat">
@@ -309,7 +318,7 @@ export function kbCategoryPage(cat) {
   ${cat.slug === 'kombi-arizalari' ? arizaBulucu() : ''}
   ${cat.qaGroups ? qaGroupsHtml(groups) : groups.map((g, gi) => html`${g.title ? html`<h2 class="kb-cat__group" id="grup-${gi + 1}">${esc(g.title)}</h2>` : ''}<ul class="kcards kcards--4">${g.items.map((a) => kbCard(a, { headingLevel: g.title ? 3 : 2 }))}</ul>`)}
 </div>
-${section({ cls: 'section--alt', title: 'Diğer kategoriler', headId: 'diger-kat', body: html`<ul class="chips">${kb.categories.filter((c) => c !== cat).map((c) => html`<li><a class="chip" href="${c.path}">${icon(c.icon, 'ico ico--sm')}${esc(c.name)}</a></li>`)}</ul>` })}
+${section({ title: 'Diğer kategoriler', headId: 'diger-kat', body: html`<ul class="chips">${kb.categories.filter((c) => c !== cat).map((c) => html`<li><a class="chip" href="${c.path}">${icon(c.icon, 'ico ico--sm')}${esc(c.name)}</a></li>`)}</ul>` })}
 ${finalCta()}`;
   return page({
     path: cat.path,
@@ -327,8 +336,12 @@ ${finalCta()}`;
 // Arama sayfası (istemci tarafı)
 export function searchPage() {
   const crumbs = [HOME, KB, { name: 'Arama', path: `${KB_ROOT}arama/` }];
-  const body = html`${pageHero({ crumbs, h1: 'Bilgi merkezinde arama', lead: 'Belirti, parça adı ya da marka yazın.', extra: searchBox({ id: 'ara-sayfa', scope: 'sayfa' }) })}
-<div class="wrap section"><div class="search-page" data-search-page><p class="muted" data-search-status>Aramak istediğiniz kelimeyi yukarıya yazın.</p><ul class="search-list" data-search-list></ul></div></div>`;
+  const body = html`${pageHero({ crumbs, tur: 'ara', h1: 'Bilgi merkezinde arama', lead: 'Belirti, parça adı ya da marka yazın.', extra: html`${searchBox({ id: 'ara-sayfa', scope: 'sayfa' })}${SIK_ARANAN}` })}
+<div class="wrap section search-page" data-search-page>
+  <p class="muted" data-search-status aria-live="polite"></p>
+  <ul class="search-list" data-search-list></ul>
+  <div data-search-bos><h2>Konudan başlayın</h2>${konuListesi()}</div>
+</div>`;
   return page({ path: `${KB_ROOT}arama/`, title: 'Arama | Kombi Teknik Bilgi Merkezi', description: 'Kombi 7/24 Ankara Teknik Bilgi Merkezi ve blog yazıları arasında belirti, parça adı veya marka adıyla arama yapın.', body, crumbs, noindex: true, pageType: 'search' });
 }
 
@@ -354,7 +367,7 @@ export function brandGuidePage(g) {
   const blocks = html`${brandSideCard(g.slug)}${independentNote()}${bodyHtml}
   ${BRANDS.some((x) => x.slug === g.slug) ? html`<h2 id="modeller">${esc(g.name)} kombi modelleri</h2>
   <p>${esc(g.name)} kombinizin modelini seçin; servis kaydı marka ve modeliyle hazır açılır.</p>
-  <p><a class="btn btn--navy btn--wrap" href="${brandPath(g.slug)}#modeller"><span>${(() => { const L = BRANDS.find((x) => x.slug === g.slug); return brandNameHtml(L); })()} modelleri</span>${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
+  <p><a class="btn btn--ink btn--wrap" href="${brandPath(g.slug)}#modeller"><span>${(() => { const L = BRANDS.find((x) => x.slug === g.slug); return brandNameHtml(L); })()} modelleri</span>${icon('chev-r', 'ico ico--sm')}</a></p>` : ''}
   <h2 id="bakim">Bakım ve kullanım</h2>
   <p>Marka fark etmeksizin kombilerin ısıtma sezonu öncesi yılda bir kez bakımdan geçirilmesi, basıncın düzenli izlenmesi ve yoğuşmalı modellerde yoğuşma giderinin açık tutulması önerilir. Garanti süresi devam eden cihazlarda bakım şartları için garanti belgesine bakılmalıdır.</p>
   <ul class="pill-links"><li><a href="${KB_ROOT}kombi-bakimi/kombi-bakimi-nasil-yapilir/">Kombi bakımı nasıl yapılır?</a></li><li><a href="${KB_ROOT}kombi-kullanimi/kombi-basinci-nasil-ayarlanir/">Basınç nasıl ayarlanır?</a></li><li><a href="${KB_ROOT}kombi-kullanimi/kombi-ekranindaki-semboller/">Ekrandaki semboller</a></li></ul>
@@ -363,7 +376,7 @@ export function brandGuidePage(g) {
   return articleShell({ ...g, faq: g.faq }, {
     toc: [...headings, ...(BRANDS.some((x) => x.slug === g.slug) ? [{ id: 'modeller', text: 'Modeller' }] : []), { id: 'bakim', text: 'Bakım ve kullanım' }, { id: 'ariza-belirtileri', text: 'Arıza belirtileri' }, ...(g.faq?.length ? [{ id: 'sss', text: 'Sık sorulan sorular' }] : [])],
     mainHtml: blocks,
-    after: section({ cls: 'section--alt', title: 'Diğer markalar', headId: 'diger-markalar', body: html`<ul class="chips">${kb.byCat['kombi-markalari'].items.filter((x) => x !== g).map((x) => html`<li><a class="chip" href="${x.path}">${esc(x.name)}</a></li>`)}</ul>` }),
+    after: section({ title: 'Diğer markalar', headId: 'diger-markalar', body: html`<ul class="chips">${kb.byCat['kombi-markalari'].items.filter((x) => x !== g).map((x) => html`<li><a class="chip" href="${x.path}">${esc(x.name)}</a></li>`)}</ul>` }),
   });
 }
 
@@ -374,10 +387,10 @@ export function glossaryPage(cat) {
   const letters = [...new Set(terms.map((t) => t.term[0].toLocaleUpperCase('tr')))];
   const crumbs = [HOME, KB, { name: cat.name, path: cat.path }];
   const tid = (t) => 'terim-' + t.toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const body = html`${pageHero({ crumbs, h1: 'Kombi teknik sözlüğü', lead: esc(cat.lead), extra: searchBox({ id: 'sozluk-ara', scope: 'sozluk', placeholder: 'Terim arayın: by-pass, NTC, modülasyon…' }) })}
+  const body = html`${pageHero({ crumbs, tur: 'ara', h1: 'Kombi teknik sözlüğü', lead: esc(cat.lead), extra: searchBox({ id: 'sozluk-ara', scope: 'sozluk', placeholder: 'Terim arayın: by-pass, NTC, modülasyon…' }) })}
 <div class="wrap section">
   <nav class="az" aria-label="Harf dizini">${letters.map((l) => html`<a href="#harf-${l}">${l}</a>`)}</nav>
-  ${letters.map((l) => html`<section class="gloss" aria-labelledby="harf-${l}"><h2 id="harf-${l}" class="gloss__letter">${l}</h2><dl>${terms.filter((t) => t.term[0].toLocaleUpperCase('tr') === l).map((t) => html`<div class="gloss__item" id="${tid(t.term)}" data-term><dt>${t.slug ? html`<a href="${termPath(t)}">${esc(t.term)}</a>` : esc(t.term)}${t.en ? html` <span lang="en">(${esc(t.en)})</span>` : ''}</dt><dd>${md(t.def)}${t.slug || t.link ? html`<p>${t.slug ? html`<a class="link-strong" href="${termPath(t)}">${esc(t.term)} nedir?${icon('chev-r', 'ico ico--sm')}</a>` : ''}${t.slug && t.link ? ' · ' : ''}${t.link ? html`<a class="link-strong" href="${t.link}">${t.slug ? 'İlgili konu' : 'Ayrıntılı bilgi'}${icon('chev-r', 'ico ico--sm')}</a>` : ''}</p>` : ''}</dd></div>`)}</dl></section>`)}
+  ${letters.map((l) => html`<section class="gloss" aria-labelledby="harf-${l}"><h2 id="harf-${l}" class="gloss__letter">${l}</h2><dl>${terms.filter((t) => t.term[0].toLocaleUpperCase('tr') === l).map((t) => html`<div class="gloss__item" id="${tid(t.term)}" data-term><dt>${t.slug ? html`<a href="${termPath(t)}">${esc(t.term)}</a>` : esc(t.term)}${t.en ? html` <span lang="en">(${esc(t.en)})</span>` : ''}</dt><dd>${md(t.def)}${t.slug || t.link ? html`<p class="gloss__git">${t.slug ? html`<a class="link-strong" href="${termPath(t)}">${esc(t.term)} nedir?${icon('chev-r', 'ico ico--sm')}</a>` : ''}${t.link ? html`<a class="link-strong" href="${t.link}">${t.slug ? 'İlgili konu' : 'Ayrıntılı bilgi'}${icon('chev-r', 'ico ico--sm')}</a>` : ''}</p>` : ''}</dd></div>`)}</dl></section>`)}
 </div>
 ${finalCta()}`;
   return page({

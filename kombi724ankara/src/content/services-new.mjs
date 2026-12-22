@@ -43,6 +43,6 @@ export const newServices = [
       { q: 'Kart değişince kombimin ayarları kaybolur mu?', a: 'Yeni kart fabrika değerleriyle gelir. Cihaz tipi ve gerekli parametreler modeline göre yeniden ayarlanır ve kombi test edilerek teslim edilir.' },
       { q: 'Garantili kombimde kart arızası varsa?', a: 'Garanti süresi devam eden cihazlarda öncelikle üreticinin yetkili servisine başvurmanızı öneririz. Kombi 7/24 Ankara üreticilerin yetkili servisi değildir.' },
     ],
-    related: ['kombi-tamirati', 'kombi-tamirati', 'kombi-ariza-tespiti'],
+    related: ['kombi-ariza-tespiti', 'kombi-tamirati', 'kombi-revizyonu'],
   },
 ];

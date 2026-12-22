@@ -100,7 +100,7 @@ const baseServices = [
         a: 'Vaillant, DemirDöküm, Baymak, Bosch, Buderus, E.C.A., Viessmann, Ariston, Protherm, Ferroli, Airfel ve Alarko başta olmak üzere farklı marka ve modellerde hizmet veriyoruz. Kombi 7/24 Ankara profesyonel bir kombi teknik servisidir; bu markaların yetkili servisi değildir.',
       },
     ],
-    related: ['kombi-ariza-tespiti', 'kombi-tamirati', 'kombi-tamirati'],
+    related: ['kombi-ariza-tespiti', 'kombi-anakart-tamiri', 'kombi-bakimi'],
   },
 
   {
@@ -271,7 +271,7 @@ const baseServices = [
         a: 'Temizlik sonrası sistem doldurulup havası alındıktan sonra kombi çalıştırılır ve petekler kontrol edilir. Isınmanın dengesi tesisatın tasarımına da bağlıdır; uzak peteklerde fark devam ediyorsa vana ayarları gözden geçirilir.',
       },
     ],
-    related: ['kombi-tamirati', 'kombi-bakimi', 'kombi-tamirati'],
+    related: ['kombi-bakimi', 'kombi-revizyonu', 'kombi-ariza-tespiti'],
   },
 
   {
@@ -338,7 +338,7 @@ const baseServices = [
         a: 'Kombinin son bakımının ne zaman yapıldığını bilmiyorsanız kış başlamadan bir kontrol ya da bakım yaptırmak, olası sorunları önceden görmenizi sağlar.',
       },
     ],
-    related: ['kombi-tamirati', 'kombi-bakimi', 'kombi-tamirati'],
+    related: ['kombi-tamirati', 'kombi-anakart-tamiri', 'kombi-bakimi'],
   },
 
   {
@@ -389,7 +389,7 @@ const baseServices = [
         a: 'Revizyon maliyeti yüksekse, parça bulmak zorsa ya da cihaz çok eskiyse yeni bir cihaz daha mantıklı olabilir. Kontrol sonrasında iki seçeneği maliyet ve beklenen kullanım süresi açısından karşılaştırmanız için bilgi veririz.',
       },
     ],
-    related: ['kombi-tamirati', 'kombi-bakimi', 'kombi-tamirati'],
+    related: ['kombi-bakimi', 'kombi-tamirati', 'petek-temizligi'],
   },
 
 ];

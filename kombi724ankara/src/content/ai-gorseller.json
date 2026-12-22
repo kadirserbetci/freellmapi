@@ -1,5 +1,5 @@
 [
- { "name": "ai-ekip-teknisyen-genis", "src": "ai/ekip/teknisyen.jpg", "title": "Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen, yanında takım çantası ve alet panosu", "where": "Ana sayfa: ölçümle teşhis bandı (görselin tamamı)", "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)", "widths": [480, 800, 1194], "targets": [] },
+ { "name": "ai-ekip-teknisyen-genis", "src": "ai/ekip/teknisyen-sade.jpg", "title": "Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen, yanında takım çantası ve alet panosu", "where": "Ana sayfa: ölçümle teşhis bandı (görselin tamamı)", "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı); duvardaki temsilî sertifika çerçevesi, yanıltıcı olmaması için görselden silindi", "widths": [480, 800, 1194], "targets": [] },
  {
   "name": "ai-ekip-teknisyen-tam",
   "src": "ai/ekip/teknisyen.jpg",

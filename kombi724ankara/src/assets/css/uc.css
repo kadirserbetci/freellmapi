@@ -1,0 +1,158 @@
+/* ==================================================================
+   3D sahneler: poster → canlı tuval geçişi, işaret noktaları, anatomi ve ısıtma sistemi bölümleri
+   ================================================================== */
+
+/* Bölüm başı: turuncu çizgi, büyük harf başlık, altında kısa açıklama */
+.ikibas { max-width: 780px; margin-bottom: clamp(22px, 3vw, 38px); }
+.ikibas h2 { font-size: var(--fs-ed); line-height: 1.08; text-wrap: balance; }
+.ikibas h2::before { content: ""; display: block; width: 46px; height: 5px; margin-bottom: 14px; border-radius: 3px; background: linear-gradient(90deg, var(--ember), #ff8a5c); }
+.ikibas p { max-width: 62ch; margin-top: 12px; color: var(--muted); font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.ikibas p strong { color: var(--ink); }
+.ikibas p a { color: var(--ink); font-weight: 650; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ---------------------------------------------------------------- sahne */
+.uc { position: relative; width: 100%; border-radius: 4px; -webkit-user-select: none; user-select: none; }
+.uc picture { display: block; width: 100%; height: 100%; }
+.uc__poster { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
+.uc__tuval { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s linear; pointer-events: none; }
+.uc--hazir .uc__tuval { opacity: 1; }
+.uc--hazir .uc__poster { opacity: 0; transition: opacity .3s linear .35s; }
+.uc--anatomi { aspect-ratio: 1; }
+.uc--anatomi.uc--hazir { cursor: grab; touch-action: pan-y; }
+.uc.uc--tut { cursor: grabbing; }
+.uc__ac { position: absolute; left: 50%; bottom: 14px; z-index: 4; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px; translate: -50% 0; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: 700 .9375rem/1 var(--font); white-space: nowrap; cursor: pointer; box-shadow: 0 14px 26px -14px rgba(11, 37, 69, .7); }
+.uc__ac[hidden] { display: none; }
+.uc__ac:hover { background: var(--ink-2); }
+.uc__ac[aria-busy="true"] { opacity: .7; cursor: progress; }
+
+/* İşaret noktaları: turuncu nokta + ad etiketi. Canlı modelde konumu betik verir, posterde derlemenin yazdığı yüzdeler geçerlidir. */
+.uc__noktalar { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.nokta { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; pointer-events: auto; transition: opacity .25s; }
+.uc--hazir .nokta { left: 0; top: 0; }
+.nokta::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--ember); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--ember), 0 6px 14px -2px rgba(11, 37, 69, .55); transition: transform .25s var(--ease-out), background-color .2s; }
+.nokta:hover::before, .nokta:focus-visible::before { transform: scale(1.2); }
+.nokta[aria-pressed="true"]::before { background: var(--ink); box-shadow: 0 0 0 3px var(--ember), 0 6px 14px -2px rgba(11, 37, 69, .55); }
+.nokta > span { position: absolute; left: 38px; top: 50%; translate: 0 -50%; padding: 8px 12px; border-radius: 999px; background: #fff; color: var(--ink); font-size: .8125rem; font-weight: 700; line-height: 1.15; white-space: nowrap; box-shadow: 0 10px 24px -8px rgba(11, 37, 69, .5); opacity: 0; transform: translateX(-4px); transition: opacity .18s, transform .25s var(--ease-out); pointer-events: none; }
+.nokta:hover > span, .nokta:focus-visible > span { opacity: 1; transform: none; }
+[data-anatomi][data-kapak="kapali"] .nokta { opacity: 0; visibility: hidden; }
+@media (pointer: coarse) { .nokta > span { display: none; } }
+
+/* ---------------------------------------------------------------- anatomi bölümü */
+.anatomi { position: relative; padding-block: 0 var(--bosluk); overflow: clip; background: #fff; }
+.anatomi__ic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.anatomi__sahne { min-width: 0; margin-inline: calc(var(--gutter) * -1) calc(var(--gutter-r) * -1); }
+.uc__dugme { display: flex; justify-content: center; gap: 8px; padding-inline: 12px; }
+.uc__dugme button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 650 .9rem/1.1 var(--font); cursor: pointer; transition: border-color .2s, background-color .2s; }
+.uc__dugme button:hover { border-color: var(--ink); }
+.uc__dugme .ico { width: 19px; height: 19px; color: var(--ember); }
+.anatomi__yan { min-width: 0; }
+
+.psec { display: flex; gap: 8px; margin: 0 calc(var(--gutter-r) * -1) 0 calc(var(--gutter) * -1); padding: 2px var(--gutter-r) 6px var(--gutter); list-style: none; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.psec::-webkit-scrollbar { display: none; }
+.psec li { flex: none; scroll-snap-align: center; }
+.psec__b { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 6px 14px 6px 8px; border: 1.5px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); font: 650 .9375rem/1.2 var(--font); text-align: left; cursor: pointer; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.psec__b:hover { border-color: var(--ink); }
+.psec__b[aria-pressed="true"] { border-color: var(--ember); background: #fff6f2; box-shadow: 0 10px 20px -14px rgba(224, 52, 0, .7); }
+.psec picture { flex: none; }
+.psec__r { display: block; width: 44px; height: 44px; object-fit: contain; mix-blend-mode: multiply; }
+
+.pkutu { margin-top: 14px; }
+.pkart { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-l); background: #fff; box-shadow: 0 1px 2px rgba(11, 37, 69, .06), 0 24px 50px -32px rgba(11, 37, 69, .45); }
+.pkart[hidden] { display: none; }
+.pkart__bas { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pkart__ad { font-size: 1.3rem; line-height: 1.15; }
+.pkart__kisa { margin-top: 6px; color: var(--ember-strong); font-weight: 650; font-size: .9688rem; }
+.pkart__resim { display: block; width: 96px; height: 96px; object-fit: contain; }
+.pkart__gorev { margin-top: 12px; line-height: 1.6; }
+.pkart__alt { margin-top: 18px; font-weight: 700; font-size: .9688rem; color: var(--ink); }
+.pkart__belirti { margin: 6px 0 0; padding: 0; list-style: none; }
+.pkart__belirti li { position: relative; padding: 7px 0 7px 20px; color: var(--muted); font-size: .9688rem; line-height: 1.45; }
+.pkart__belirti li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 7px; height: 7px; border-radius: 50%; background: var(--ember); }
+.pkart__uyari { display: flex; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--warn-soft); color: #5b3500; font-size: .9063rem; line-height: 1.5; }
+.pkart__uyari .ico { flex: none; width: 20px; height: 20px; color: var(--warn); }
+.pkart__yol { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
+.pkart__yol .link-strong { min-height: 44px; font-size: .9375rem; }
+.anatomi__not { margin-top: 24px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.anatomi__liste { min-height: 32px; padding: 0; border: 0; background: none; color: var(--ink); font: 650 .9rem/1.4 var(--font); text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+.anatomi--metin .pkutu { display: grid; gap: 12px; }
+.anatomi--metin .pkart[hidden] { display: block !important; } /* genel [hidden] kuralını aşar */
+@media (max-width: 379px) { .uc__dugme { gap: 6px; } .uc__dugme button span { font-size: .8125rem; white-space: nowrap; } }
+@media (max-width: 599px) { .uc__dugme button { flex: 1; padding: 0 6px; } .uc__dugme .ico { display: none; } }
+@media (min-width: 1000px) {
+  .anatomi__ic { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 44px; align-items: start; }
+  .anatomi__sahne { margin-inline: -60px 0; }
+  .uc__dugme { margin-top: -8px; }
+  .uc__dugme button { padding: 0 16px; }
+  .psec { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; overflow: visible; }
+  .pkart { padding: 26px; }
+  .pkart__resim { width: 132px; height: 132px; margin: -14px -8px -8px 0; }
+  .anatomi--metin .anatomi__ic { grid-template-columns: 1fr; }
+  .anatomi--metin .anatomi__sahne { display: none; }
+  .anatomi--metin .pkutu { grid-template-columns: 1fr 1fr; }
+  .anatomi--metin .pkart { min-height: 0; }
+}
+/* JS yoksa her bileşenin metni görünür, denetimler gizlenir */
+@media (scripting: none) {
+  .uc__dugme, .psec, .uc__noktalar, .anatomi__liste { display: none; }
+  .pkart[hidden] { display: block !important; } /* genel [hidden] kuralını aşar */
+  .pkutu { display: grid; gap: 12px; }
+}
+
+/* ---------------------------------------------------------------- gece: işletmenin sitesindeki lacivert 3D pano (hizmet sayfasında üst bölümün altında) */
+.ust:has(+ .anatomi--gece) { border-bottom: 0; }
+.anatomi--gece { padding: 0 10px; background: none; }
+.anatomi--gece > .wrap { --gutter: 20px; --gutter-r: 20px; max-width: calc(var(--wrap) + 40px); padding-block: 34px 26px; border-radius: 24px; overflow: clip; color: #dbe4ef; box-shadow: 0 40px 60px -40px rgba(11, 37, 69, .7); background: radial-gradient(84% 30% at 50% 36%, rgba(84, 152, 226, .55), transparent 74%), radial-gradient(70% 30% at 100% 100%, rgba(224, 52, 0, .28), transparent 72%), linear-gradient(170deg, #12325c, var(--gece) 80%); }
+.anatomi--gece :is(h2, .pkart__ad, .pkart__alt, .link-strong, .anatomi__liste) { color: #fff; }
+.anatomi--gece .ikibas { margin-bottom: 8px; }
+.anatomi--gece .ikibas p { color: #cfd9e6; }
+.anatomi--gece .uc { isolation: isolate; }
+.anatomi--gece .uc::before, .anatomi--gece .uc::after { content: ""; position: absolute; z-index: -1; left: 10%; top: 48%; width: 80%; aspect-ratio: 1; border-radius: 50%; transform: rotateX(79deg); pointer-events: none; }
+.anatomi--gece .uc::before { background: radial-gradient(circle, rgba(255, 122, 69, .6), rgba(255, 122, 69, .2) 44%, transparent 68%); }
+.anatomi--gece .uc::after { border: 4px dashed rgba(255, 138, 92, .85); }
+.anatomi--gece .uc__ac { background: #fff; color: var(--ink); }
+.anatomi--gece .uc__dugme button { border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .09); color: #fff; }
+.anatomi--gece .uc__dugme button:hover { border-color: #fff; }
+.anatomi--gece .uc__dugme .ico { color: var(--ember-on-dark); }
+.anatomi--gece .psec__b { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .08); color: #fff; }
+.anatomi--gece .psec__b:hover { border-color: rgba(255, 255, 255, .7); }
+.anatomi--gece .psec__b[aria-pressed="true"] { border-color: var(--ember-on-dark); background: rgba(224, 52, 0, .3); box-shadow: none; }
+.anatomi--gece .psec__r { padding: 2px; border-radius: 10px; background: #fff; mix-blend-mode: normal; }
+.anatomi--gece .pkart { border-color: rgba(255, 255, 255, .16); background: rgba(6, 22, 42, .5); box-shadow: none; }
+.anatomi--gece .pkart__resim { display: none; }
+.anatomi--gece .pkart__kisa { color: var(--ember-on-dark); }
+.anatomi--gece .pkart__belirti li { color: #cfd9e6; }
+.anatomi--gece .pkart__belirti li::before { background: var(--ember-on-dark); }
+.anatomi--gece .pkart__uyari { background: rgba(255, 190, 80, .15); color: #ffe6bb; }
+.anatomi--gece .pkart__uyari .ico { color: #ffc35c; }
+.anatomi--gece .anatomi__not { color: #a9b8cc; }
+@media (prefers-reduced-motion: no-preference) {
+  .anatomi--gece .uc--hazir::after { animation: halka-don 70s linear infinite; }
+  @keyframes halka-don { from { transform: rotateX(79deg) rotate(0deg); } to { transform: rotateX(79deg) rotate(360deg); } }
+}
+@media (min-width: 1000px) {
+  /* Kartlar aynı hücrede durur: parça değişince pano boyu değişmez */
+  .anatomi:not(.anatomi--metin) .pkutu { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .anatomi:not(.anatomi--metin) .pkart { grid-area: 1 / 1; display: flex; flex-direction: column; min-height: 0; }
+  .anatomi:not(.anatomi--metin) .pkart[hidden] { display: flex !important; visibility: hidden; }
+  .anatomi:not(.anatomi--metin) .pkart__yol { margin-top: auto; padding-top: 18px; }
+  .anatomi--gece { padding-inline: 24px; }
+  .anatomi--gece > .wrap { padding: 50px 52px 28px; background: radial-gradient(42% 60% at 74% 42%, rgba(84, 152, 226, .55), transparent 74%), radial-gradient(40% 50% at 100% 100%, rgba(224, 52, 0, .28), transparent 72%), linear-gradient(165deg, #12325c, var(--gece) 80%); }
+  .anatomi--gece:not(.anatomi--metin) > .wrap { display: grid; grid-template: "bas sahne" auto "yan sahne" 1fr "not not" auto / minmax(0, 9fr) minmax(0, 10fr); column-gap: 28px; }
+  .anatomi--gece:not(.anatomi--metin) .anatomi__ic { display: contents; }
+  .anatomi--gece .ikibas { grid-area: bas; margin-bottom: 24px; }
+  /* Kombi panonun sağ yarısını doldurur: sahnenin boş kenarları metin sütununun altına ve panonun dışına taşar */
+  .anatomi--gece .anatomi__sahne { grid-area: sahne; align-self: center; margin: -34px -118px -10px -96px; }
+  .anatomi--gece .uc__dugme { margin: -36px 22px 0 0; }
+  .anatomi--gece :is(.ikibas, .anatomi__yan) { position: relative; z-index: 1; }
+  .anatomi--gece .anatomi__yan { grid-area: yan; }
+  .anatomi--gece .anatomi__not { grid-area: not; margin-top: 18px; }
+  .anatomi--gece .psec__b { min-height: 56px; gap: 8px; padding: 5px 8px 5px 6px; font-size: .875rem; }
+  .anatomi--gece .psec__r { width: 40px; height: 40px; }
+  @media (min-width: 1240px) { .anatomi--gece .psec { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .anatomi--gece .pkart { padding: 22px 24px; }
+}
+
+/* ---------------------------------------------------------------- ısıtma sistemi */
+[data-kip="isitma"] :is(.etk--plaka, .etk--vana, .etk--sicak, .etk--soguk), [data-kip="sicaksu"] :is(.etk--gidis, .etk--donus, .etk--petek, .etk--pompa) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .uc__tuval, .uc__poster, .nokta, .nokta::before { transition: none !important; }
+}
