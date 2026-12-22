@@ -237,6 +237,8 @@
 
   // Kapalı "Randevu zamanı, fotoğraf ve not" bölümündeki alan görünür olmalı
   function bolumuAc(el) { var d = el && el.closest && el.closest('details'); if (d) d.open = true; }
+  // Alan, formun başka bir adımındaysa o adıma geçilir (adimlar.js)
+  function gorunurYap(el) { bolumuAc(el); if (el && el.form && el.form._adimAc) el.form._adimAc(el); }
 
   function showSummary(form, errors) {
     var box = $('[data-error-summary]', form);
@@ -251,11 +253,12 @@
       var a = document.createElement('a');
       a.href = '#' + e.el.id;
       a.textContent = e.msg;
-      a.addEventListener('click', function (ev) { ev.preventDefault(); bolumuAc(e.el); e.el.focus(); });
+      a.addEventListener('click', function (ev) { ev.preventDefault(); gorunurYap(e.el); e.el.focus(); });
       bolumuAc(e.el);
       li.appendChild(a); ul.appendChild(li);
     });
     box.appendChild(p); box.appendChild(ul);
+    gorunurYap(errors[0].el);
     box.hidden = false;
     box.focus();
   }
@@ -494,8 +497,17 @@
       });
     }
 
+    // Adımlı form (adimlar.js) ve sayfadaki "servis kaydı" düğmeleri için
+    form._oku = function () { return collect(form); };
+    form._hatalar = function (kap) { return Object.keys(RULES).filter(function (n) { return form.elements[n] && kap.contains(form.elements[n]); }).map(function (n) { return validateField(form, n); }).filter(Boolean); };
+    form._basla = function () { // ilk boş zorunlu alana gider
+      var el = ['ad', 'telefon', 'ilce', 'mahalle', 'adres', 'marka', 'ariza', 'kvkk'].map(function (n) { return form.elements[n]; }).filter(function (x) { return x && (x.type === 'checkbox' ? !x.checked : !clean(x.value)); })[0];
+      if (el) { gorunurYap(el); el.focus({ preventScroll: true }); }
+    };
+
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      if (form._adimSonra && form._adimSonra()) return; // ara adımda Enter: sonraki adım
       // Spam tuzağı: gizli alan doluysa (bot) hiçbir şey gönderilmez
       if (form.elements.web && form.elements.web.value) return;
       var errors = validate(form);
@@ -823,8 +835,7 @@
           ['input', 'change'].forEach(function (t) { form.elements[n].dispatchEvent(new Event(t, { bubbles: true })); });
         });
         form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-        var next = form.elements.adres || form.elements.ad;
-        if (next) setTimeout(function () { next.focus({ preventScroll: true }); }, 450);
+        setTimeout(form._basla, 450);
       });
     });
   })();
@@ -853,8 +864,7 @@
         ['input', 'change'].forEach(function (t) { form.elements[n].dispatchEvent(new Event(t, { bubbles: true })); });
       });
       form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      var next = form.elements.adres || form.elements.ad;
-      if (next) setTimeout(function () { next.focus({ preventScroll: true }); }, 450);
+      setTimeout(form._basla, 450);
       status.textContent = hit.m + ' (' + hit.ilce + ') servis kaydı formuna yazıldı.';
       return true;
     }

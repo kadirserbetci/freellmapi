@@ -17,23 +17,22 @@ import { SAHA, SAHA_YOLU } from './pages.mjs';
 const bas = (id, baslik, metin = '') => html`<div class="ikibas"><h2 id="${id}">${baslik}</h2>${metin ? html`<p>${metin}</p>` : ''}</div>`;
 
 // ---------------------------------------------------------------- ne yapmak istiyorsunuz
+// Eşyalar 3D çizimdir (scripts/3d/esyalar.py, is-*); rengi zemine açık tonda yayılır.
 const YONLER = [
-  ['/hizmetler/kombi-tamirati/', 'alert', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.', 'ai-ekip-yanma'],
-  ['/hizmetler/kombi-bakimi/', 'check', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?', 'ai-ekip-bakim'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'radiator', 'Petekler ısınmıyor', 'Olası nedenler ve makineli petek temizliği.', 'ai-ekip-tesisat'],
-  ['/markalar/', 'tag', 'Modelimi seçeyim', 'Markanıza dokunun, modelinizi seçin; servis kaydı hazır açılsın.', 'ai-ekip-olcum'],
-  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'drop', 'Su akıtıyor, basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?', 'ai-ekip-basinc'],
-  ['/fiyat-teklifi/', 'mesaj', 'Fiyat teklifi istiyorum', 'Hizmeti ve markanızı seçin, teklifi WhatsApp’tan alın.', 'ai-ekip-revizyon'],
+  ['/hizmetler/kombi-tamirati/', 'ariza', 'Kombim çalışmıyor', 'Yanmıyor, sönüyor ya da arızaya geçiyor.'],
+  ['/hizmetler/kombi-bakimi/', 'bakim', 'Bakım zamanı geldi', 'Yıllık bakımda neler yapılır, nasıl randevu alınır?'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-petekleri-isitmiyor/', 'petek', 'Petekler ısınmıyor', 'Olası nedenler ve makineli petek temizliği.'],
+  ['/markalar/', 'model', 'Modelimi seçeyim', 'Modelinizi seçin; servis kaydı hazır açılsın.'],
+  ['/kombi-teknik-bilgi-merkezi/kombi-arizalari/kombi-basinc-dusuruyor/', 'basinc', 'Su akıtıyor, basınç düşüyor', 'Basınç neden düşer, ne zaman servis gerekir?'],
+  ['/fiyat-teklifi/', 'teklif', 'Fiyat teklifi istiyorum', 'Hizmeti ve markayı seçin, teklifi WhatsApp’tan alın.'],
 ];
 export const yonlendirme = () => html`<section class="section yonlen" aria-labelledby="yonlen-baslik">
   <div class="wrap">
     ${bas('yonlen-baslik', 'Ne yapmak istiyorsunuz?')}
-    <ul class="yonlen__liste">${YONLER.map(([href, ic, t, d, g]) => html`<li><a class="yol k3" href="${href}">
-      <span class="yol__foto">${img(g, '', { sizes: '(min-width: 1240px) 390px, (min-width: 900px) 31vw, 46vw' })}</span>
-      <span class="yol__ikon">${icon(ic)}</span>
+    <ul class="yonlen__liste">${YONLER.map(([href, g, t, d]) => html`<li><a class="yol yol--${g} k3" href="${href}">
+      <span class="yol__esya">${img(`is-${g}`, '', { sizes: '(min-width: 640px) 230px, 46vw' })}</span>
       <span class="yol__yazi"><strong>${t}</strong><span>${d}</span></span>${icon('chev-r', 'ico yol__ok')}
     </a></li>`)}</ul>
-    <p class="credit">Kart görselleri temsilî görsellerdir.</p>
   </div>
 </section>`;
 
@@ -133,24 +132,27 @@ export const ucretAna = () => html`<section class="section ucretana" id="ucret" 
   </div>
 </section>`;
 
-// ---------------------------------------------------------------- servis talebi: üç yol ve form
+// ---------------------------------------------------------------- servis talebi: arama, WhatsApp ve adımlı form
 export const talepAna = () => html`<section class="section talep" id="servis-kaydi" aria-labelledby="talep-baslik">
   <span id="kayit" class="anchor-alias" aria-hidden="true"></span><span id="servis-talebi" class="anchor-alias" aria-hidden="true"></span>
   <div class="wrap">
-    <p class="canli"><span class="live-dot" aria-hidden="true"></span>Çevrim içi, talepler 7/24 alınır</p>
-    <h2 id="talep-baslik">7/24 KOMBİ SERVİS TALEBİ</h2>
-    <p class="talep__metin">Gece ya da gündüz, size uygun yolu seçin. Talebinizi aldıktan sonra size dönüş yapar, arızayı dinler ve ziyaret zamanını birlikte planlarız.</p>
-    <ol class="yollar">
-      <li class="k3"><h3>Hemen arayın</h3><p>Arızayı anlatın; güvenle yapabileceğiniz kontrollere birlikte bakalım.</p>${araKart({ loc: 'talep247' })}</li>
-      <li class="k3"><h3>WhatsApp’tan yazın</h3><p>Ekrandaki kodun ya da kombinin fotoğrafını gönderin, hazırlıklı gelelim.</p>${yazKart({ msg: 'Merhaba, Kombi 7/24 Ankara. 7/24 kombi servis talebi oluşturmak istiyorum.', loc: 'talep247' })}</li>
-      <li class="k3"><h3>Servis kaydı açın</h3><p>Aşağıdaki formu yaklaşık bir dakikada doldurun; talep WhatsApp mesajı olarak hazırlanır.</p><a class="btn btn--ink" href="#servis-formu" data-track="form_cta_click" data-loc="talep247">${icon('form')}<span>Forma geçin</span></a></li>
-    </ol>
+    <div class="talep__bas">
+      <div>
+        <p class="canli"><span class="live-dot" aria-hidden="true"></span>Çevrim içi, talepler 7/24 alınır</p>
+        <h2 id="talep-baslik">7/24 KOMBİ SERVİS TALEBİ</h2>
+        <p class="talep__metin">Gece ya da gündüz, size uygun yolu seçin. Talebinizi aldıktan sonra size dönüş yapar, arızayı dinler ve ziyaret zamanını birlikte planlarız.</p>
+      </div>
+      <ul class="yollar">
+        <li class="k3"><p><strong>Hemen arayın.</strong> Arızayı anlatın; güvenle yapabileceğiniz kontrollere birlikte bakalım.</p>${araKart({ loc: 'talep247' })}</li>
+        <li class="k3"><p><strong>WhatsApp’tan yazın.</strong> Ekrandaki kodun ya da kombinin fotoğrafını gönderin, hazırlıklı gelelim.</p>${yazKart({ msg: 'Merhaba, Kombi 7/24 Ankara. 7/24 kombi servis talebi oluşturmak istiyorum.', loc: 'talep247' })}</li>
+      </ul>
+    </div>
     <div class="talep__ic">
       <div class="talep__yan">
+        <span class="talep__gorsel" aria-hidden="true">${img('uc-kayit', '', { sizes: '(min-width: 1000px) 440px, 1px' })}</span>
         <h3>Arama yapmadan servis kaydı</h3>
         <p class="talep__metin">Formu doldurun; talebiniz WhatsApp’ta hazır mesaj olarak açılsın. Mesajı göndermeniz yeterli.</p>
         ${sembolListe(['Yaklaşık bir dakikada doldurulur', 'Hata kodunu ya da fotoğrafı eklerseniz hazırlıklı geliriz', 'Ücret, arıza tespitinden sonra ve işlemden önce bildirilir', 'Bilgileriniz sitemizde saklanmaz'])}
-        <span class="talep__gorsel" aria-hidden="true">${img('uc-kayit', '', { sizes: '(min-width: 1000px) 470px, 92vw' })}</span>
       </div>
       ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç', headingLevel: 3 })}
     </div>
@@ -161,7 +163,7 @@ export const talepAna = () => html`<section class="section talep" id="servis-kay
 const ilceKarti = (d, i) => {
   const n = mahalleSayisi(d.slug);
   return html`<li class="ilce k3" data-ilce="${d.slug}">
-      <span class="ilce__maket">${img(`maket-${d.slug}`, `${d.name} maketi: ${MAKET[d.slug]}`, { sizes: '(min-width: 1240px) 290px, (min-width: 1000px) 24vw, (min-width: 640px) 44vw, 80vw' })}</span>
+      <span class="ilce__maket">${img(`maket-${d.slug}`, `${d.name} maketi: ${MAKET[d.slug]}`, { sizes: '(min-width: 1000px) 230px, (min-width: 640px) 44vw, 80vw' })}</span>
       <h3 class="ilce__ad"><i aria-hidden="true">${i + 1}</i><a href="/bolgeler/${d.path}/">${d.name}<span class="sr-only"> kombi servisi</span></a>${d.slug === 'kecioren' ? html`<b>Merkezimiz</b>` : ''}</h3>
       <p class="ilce__metin">${d.neighborhoods.slice(0, 4).join(', ')}</p>
       <p class="ilce__yol"><a class="btn btn--ember btn--sm" href="/servis-kaydi/?ilce=${encodeURIComponent(d.name)}#servis-formu" data-talep-ilce="${d.name}" data-track="form_cta_click" data-loc="bolge-${d.slug}"><span>Servis kaydı</span></a><span>${n} mahalle${icon('chev-r', 'ico ico--sm')}</span></p>

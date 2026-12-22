@@ -752,7 +752,7 @@ h1, h2, h3 { letter-spacing: .01em; overflow-wrap: break-word; hyphens: manual; 
 .gmaps__note .ico { color: var(--ember); flex: none; }
 @media (max-width: 640px) {
   .mapbox--large .mapbox__map { height: 440px; }
-  .gmaps__actions .btn { flex: 1 1 100%; }
+  .gmaps__actions { display: grid; grid-template-columns: 1fr 1fr; } .gmaps__actions .btn { padding-inline: 8px; } .gmaps__actions .btn:not(:first-child) { font-size: .8125rem; letter-spacing: 0; white-space: nowrap; } .gmaps__actions .btn:first-child { grid-column: 1 / -1; }
 }
 /* Sosyal medya bağlantıları */
 .social { list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0 }

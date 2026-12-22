@@ -211,7 +211,7 @@ for (const hname of ['Content-Security-Policy', 'X-Content-Type-Options', 'Refer
   const kb = (f) => gzipSync(readFileSync(f)).length / 1024;
   const varlik = readdirSync(join(DIST, 'assets'));
   const top = (re) => varlik.filter((f) => re.test(f)).reduce((t, f) => t + kb(join(DIST, 'assets', f)), 0);
-  const olcu = { 'ortak CSS': [top(/^site\..*css$/), 34], 'ana sayfaya özel CSS': [top(/^ana\..*css$/), 16], 'açılış betikleri': [top(/^(gecis|yukle|site|bolumler|sahne3d)\..*js$/), 34], '3D motoru (sonradan yüklenir)': [top(/^uc\..*js$/), 160], 'ana sayfa HTML': [kb(join(DIST, 'index.html')), 58] };
+  const olcu = { 'ortak CSS': [top(/^site\..*css$/), 34], 'ana sayfaya özel CSS': [top(/^ana\..*css$/), 16], 'açılış betikleri': [top(/^(gecis|yukle|site|adimlar|bolumler|sahne3d)\..*js$/), 34], '3D motoru (sonradan yüklenir)': [top(/^uc\..*js$/), 160], 'ana sayfa HTML': [kb(join(DIST, 'index.html')), 58] };
   for (const [ad, [n, sinir]] of Object.entries(olcu)) { if (n > sinir) fail('boyut', `${ad}: ${n.toFixed(1)} KB (sınır ${sinir} KB)`); stats0[ad + ' KB'] = Number(n.toFixed(1)); }
 }
 

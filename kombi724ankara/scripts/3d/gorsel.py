@@ -27,6 +27,7 @@ IS = {
     **{f'makro-{m}': (f'makro-{m}', [480, 800, 1200], 58) for m in MAKRO},
     # eşyalar (esyalar.py) ve ilçe maketleri (maketler.py)
     **{f'adim-{a}': (f'adim-{a}', [360, 560, 960], 58) for a in ('talep', 'randevu', 'teshis', 'teslim')},
+    **{f'is-{a}': (f'is-{a}', [240, 400, 800], 58) for a in ('ariza', 'bakim', 'petek', 'model', 'basinc', 'teklif')},
     'uc-kayit': ('uc-kayit', [480, 760, 1100], 58), 'uc-soru': ('uc-soru', [420, 640, 960], 58), 'uc-arac': ('uc-arac', [480, 760, 1200], 58), 'uc-canta': ('uc-canta', [360, 560, 1000], 58),
     'uc-multimetre': ('uc-multimetre', [360, 560, 1000], 58), 'uc-manometre': ('uc-manometre', [360, 560, 1000], 60), 'uc-ibre': ('uc-ibre', [360, 560, 1000], 60), 'uc-ekran': ('uc-ekran', [420, 700, 1200], 58), 'uc-igne': ('uc-igne', [120, 240, 480], 60),
     **{f'ilce-{i}': (f'maket-{i}', [360, 560, 960], 58) for i in ILCE},

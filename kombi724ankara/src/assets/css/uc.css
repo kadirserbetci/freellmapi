@@ -54,7 +54,7 @@
 .psec__b:hover { border-color: var(--ink); }
 .psec__b[aria-pressed="true"] { border-color: var(--ember); background: #fff6f2; box-shadow: 0 10px 20px -14px rgba(224, 52, 0, .7); }
 .psec picture { flex: none; }
-.psec__r { display: block; width: 44px; height: 44px; object-fit: contain; mix-blend-mode: multiply; }
+.psec__r { display: block; width: 44px; height: 44px; object-fit: contain; }
 
 .pkutu { margin-top: 14px; }
 .pkart { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-l); background: #fff; box-shadow: 0 1px 2px rgba(11, 37, 69, .06), 0 24px 50px -32px rgba(11, 37, 69, .45); }
@@ -116,7 +116,7 @@
 .anatomi--gece .psec__b { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .08); color: #fff; }
 .anatomi--gece .psec__b:hover { border-color: rgba(255, 255, 255, .7); }
 .anatomi--gece .psec__b[aria-pressed="true"] { border-color: var(--ember-on-dark); background: rgba(224, 52, 0, .3); box-shadow: none; }
-.anatomi--gece .psec__r { padding: 2px; border-radius: 10px; background: #fff; mix-blend-mode: normal; }
+.anatomi--gece .psec__r { padding: 2px; border-radius: 10px; background: #fff; }
 .anatomi--gece .pkart { border-color: rgba(255, 255, 255, .16); background: rgba(6, 22, 42, .5); box-shadow: none; }
 .anatomi--gece .pkart__resim { display: none; }
 .anatomi--gece .pkart__kisa { color: var(--ember-on-dark); }

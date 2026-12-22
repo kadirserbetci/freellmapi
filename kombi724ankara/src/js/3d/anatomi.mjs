@@ -8,7 +8,7 @@ export function anatomiKur(el, kombi) {
   const tuval = el.querySelector('canvas');
   const isaret = Object.fromEntries([...kok.querySelectorAll('[data-nokta]')].map((b) => [b.dataset.nokta, b]));
   const ka = GORUNUM.anatomi, ay = GORUNUM.ayrik;
-  const y = { kapak: new Yay(0, 16), ayrik: new Yay(0, 13), yakin: new Yay(0, 14), dx: new Yay(0, 90), dy: new Yay(0, 90), sec: new Yay(0, 26), hx: new Yay(0, 26), hy: new Yay(3.7, 26), hz: new Yay(0, 26), uz: new Yay(ka.uzaklik, 26) };
+  const y = { kapak: new Yay(0, 16), ayrik: new Yay(0, 13), yakin: new Yay(0, 14), dx: new Yay(0, 90), dy: new Yay(0, 90), sec: new Yay(0, 26), hx: new Yay(0, 26), hy: new Yay(3.7, 26), hz: new Yay(0, 26), uz: new Yay(ka.uzaklik, 26), kay: new Yay(0, 40) };
   for (const p of PARCALAR) { y['s_' + p] = new Yay(0, 30); y['v_' + p] = new Yay(0, 90); }
   let secili = null, dokundu = false, zaman = [];
   const aninda = () => azHareket.matches;
@@ -100,7 +100,7 @@ export function anatomiKur(el, kombi) {
       const genel = karis(karis(ka.uzaklik * 1.16, ka.uzaklik, y.yakin.d), ay.uzaklik, a);
       kombi.uygula({
         koyu, kapak: y.kapak.d, ayrik: a, secim: s.secim, vurgu: s.vurgu,
-        yatay: karis(karis(karis(-34, ka.yatay, y.yakin.d), ay.yatay, a), -12, q) + y.dx.d,
+        yatay: karis(karis(karis(-34, ka.yatay, y.yakin.d), ay.yatay, a), -12, q) + y.dx.d + y.kay.d * 11 * (1 - 0.6 * q), // sayfa kaydıkça hafif dönüş
         dikey: karis(karis(ka.dikey, ay.dikey, a), 7, q) + y.dy.d,
         uzaklik: karis(genel, y.uz.d, q),
         hedef: [karis(ay.hedef[0] * a, y.hx.d, q), karis(karis(ka.hedef[1], ay.hedef[1], a), y.hy.d, q), karis(0, y.hz.d, q)],
@@ -119,6 +119,7 @@ export function anatomiKur(el, kombi) {
     },
     kapat() { kok.classList.remove('uc--hazir'); el.classList.remove('uc--hazir'); },
   });
+  motor.kaydir(el, y.kay);
   requestAnimationFrame(() => { el.classList.add('uc--hazir'); kok.classList.add('uc--hazir'); });
   api.alan = alan;
   return api;

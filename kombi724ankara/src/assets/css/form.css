@@ -19,11 +19,13 @@
 .sform__errors ul { margin: 8px 0 0; padding-left: 20px; }
 .sform__errors li { padding: 3px 0; }
 .sform__errors a { color: inherit; }
-.sform__grid, .sgrup { display: grid; gap: 18px 16px; }
+.sform__grid, .sgrup__ic { display: grid; gap: 18px 16px; }
 .sgrup { min-width: 0; margin: 0; padding: 0; border: 0; }
-.sgrup > legend { float: left; width: 100%; padding: 0; margin-bottom: -2px; color: var(--ink); font: 700 1.1875rem/1.25 var(--font); }
+/* Başlık yüzen blok, alanlar ayrı ızgara: ızgara fieldset içindeki legend'ı Safari farklı yerleştirir */
+.sgrup > legend { float: left; width: 100%; padding: 0 0 16px; color: var(--ink); font: 700 1.1875rem/1.25 var(--font); }
+.sgrup__ic { clear: both; }
 fieldset.sgrup + fieldset.sgrup, .sek + fieldset.sgrup { margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--line); }
-@media (min-width: 620px) { .sform__grid, .sgrup { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sgrup > legend { grid-column: 1 / -1; } }
+@media (min-width: 620px) { .sform__grid, .sgrup__ic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .field[hidden] { display: none; }
@@ -51,7 +53,7 @@ fieldset.sgrup + fieldset.sgrup, .sek + fieldset.sgrup { margin-top: 28px; paddi
 .sek > summary small { display: block; margin-top: 2px; color: var(--muted); font-size: .875rem; }
 .sek > summary .ico { flex: none; width: 22px; height: 22px; transition: transform .3s var(--ease-out); }
 .sek[open] > summary .ico { transform: rotate(180deg); }
-.sek > .sgrup { padding: 8px 18px 22px; }
+.sek > .sgrup__ic { padding: 8px 18px 22px; }
 
 .upload { position: relative; display: flex; align-items: center; min-height: 72px; border: 1.5px dashed var(--cizgi-alan); border-radius: var(--radius); background: #fff; transition: border-color .15s, background-color .15s; }
 .upload:hover, .upload:focus-within { border-color: var(--ink); }
@@ -101,3 +103,63 @@ fieldset.sgrup + fieldset.sgrup, .sek + fieldset.sgrup { margin-top: 28px; paddi
 .sform__done-title .ico { color: var(--ok); }
 .sform__photos { display: grid; gap: 12px; justify-items: start; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(14, 122, 62, .25); }
 .sform__submit[aria-busy="true"] { opacity: .75; cursor: progress; }
+
+/* ---------------------------------------------------------------- servis formunun adımları (adimlar.js)
+   Üstte sıcak su dolan boru ve adım halkaları; adımlar bir kutunun yüzleri gibi döner. Kartın altındaki yapraklar kalan adım sayısıdır. */
+.form-card--adimli { position: relative; transition: box-shadow .4s; box-shadow: 0 10px 0 -5px #fff, 0 10px 0 -4px var(--line), 0 20px 0 -10px #fff, 0 20px 0 -9px var(--line), 0 30px 0 -15px #fff, 0 30px 0 -14px var(--line), 0 46px 54px -34px rgba(11, 37, 69, .6); }
+.form-card--adimli[data-kalan="2"] { box-shadow: 0 10px 0 -5px #fff, 0 10px 0 -4px var(--line), 0 20px 0 -10px #fff, 0 20px 0 -9px var(--line), 0 20px 0 -10px #fff, 0 20px 0 -10px var(--line), 0 46px 54px -34px rgba(11, 37, 69, .6); }
+.form-card--adimli[data-kalan="1"] { box-shadow: 0 10px 0 -5px #fff, 0 10px 0 -4px var(--line), 0 10px 0 -5px #fff, 0 10px 0 -5px var(--line), 0 10px 0 -5px #fff, 0 10px 0 -5px var(--line), 0 46px 54px -34px rgba(11, 37, 69, .6); }
+.form-card--adimli[data-kalan="0"] { box-shadow: 0 0 0 0 #fff, 0 0 0 0 var(--line), 0 0 0 0 #fff, 0 0 0 0 var(--line), 0 0 0 0 #fff, 0 0 0 0 var(--line), 0 46px 54px -34px rgba(11, 37, 69, .6); }
+.form-card__gorsel { display: none; }
+.sadimlar { --n: 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 22px; padding: 0; list-style: none; }
+.sadimlar::before, .sadimlar::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 16px; height: 8px; border-radius: 4px; background: linear-gradient(#7d8da3, #f3f6f9 32%, #b9c4d2 58%, #74849b); }
+.sadimlar::after { background: linear-gradient(#a82700, #ff8a5c 32%, #e03400 58%, #9c2300); transform-origin: 0 50%; transform: scaleX(calc(var(--n) / 3)); transition: transform .5s var(--ease-out); }
+.sadimlar button { position: relative; z-index: 1; display: grid; justify-items: center; gap: 5px; width: 100%; padding: 0 0 4px; border: 0; background: none; color: var(--muted); font: 600 .8438rem/1.2 var(--font); cursor: pointer; }
+.sadimlar button:disabled { cursor: default; }
+.sadimlar i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); font-size: 1rem; font-style: normal; font-weight: 800; line-height: 1; background: radial-gradient(circle at 50% 50%, #fff 0 54%, transparent 55%), conic-gradient(from 210deg, #8b99ac, #f3f6f9 22%, #a3b1c2 40%, #687a92 58%, #dde5ed 78%, #8b99ac); box-shadow: 0 10px 14px -8px rgba(11, 37, 69, .55); }
+.sadimlar [aria-current] { color: var(--ink); font-weight: 750; }
+.sadimlar :is([aria-current] i, .is-tamam i) { color: #fff; background: radial-gradient(circle at 50% 50%, var(--ember) 0 54%, transparent 55%), conic-gradient(from 210deg, #8b99ac, #f3f6f9 22%, #a3b1c2 40%, #687a92 58%, #dde5ed 78%, #8b99ac); }
+.sozet { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 20px; padding: 0; list-style: none; }
+.sozet[hidden] { display: none; }
+.sozet li { min-width: 0; max-width: 100%; }
+.sozet button { display: block; max-width: 100%; min-height: 40px; padding: 7px 13px; border: 1px solid #bfe3cd; border-radius: 12px; background: #eefaf2; color: var(--ink); font: 650 .9063rem/1.3 var(--font); text-align: left; overflow-wrap: anywhere; cursor: pointer; transition: border-color .2s; }
+.sozet button:hover { border-color: var(--ok); }
+.sozet small { margin-right: 3px; color: #0d5c30; font-size: .8125rem; font-weight: 600; }
+.sozet--tam { display: grid; gap: 0; margin: 12px 0 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.sozet--tam li + li { border-top: 1px solid var(--line); }
+.sozet--tam button { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 0; background: #fff; font-size: 1rem; }
+.sozet--tam button:hover { background: var(--porcelain); }
+.sozet--tam button::after { content: "Değiştir"; color: var(--ember-strong); font-size: .875rem; font-weight: 650; }
+.sozet--tam small { margin: 0; color: var(--muted); font-size: .875rem; }
+
+.sadim { min-width: 0; }
+.is-adimli .sform__sahne { display: grid; grid-template-columns: minmax(0, 1fr); }
+.is-adimli .sadim { grid-area: 1 / 1; }
+.sadim :is(legend, .sadim__bas):focus { outline: none; }
+.sadim__bas { color: var(--ink); font: 700 1.1875rem/1.25 var(--font); }
+.sform fieldset.sgrup--tercih { margin-top: 20px; padding-top: 0; border-top: 0; }
+.sgrup--tercih > legend { padding-bottom: 12px; font-size: .9688rem; font-weight: 600; }
+.sform__gecis { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.sform__gecis .btn { min-height: 54px; padding-inline: 22px; }
+.sform__gecis [data-sadim-ileri] { flex: 1; max-width: 320px; margin-left: auto; }
+@media (max-width: 619px) { .sform__gecis [data-sadim-geri][hidden] ~ [data-sadim-ileri] { max-width: none; } }
+.sform__gecis [data-sadim-geri] .ico { transform: scaleX(-1); }
+.sform__gecis [hidden] { display: none; }
+@media (scripting: enabled) { .sform--adimli:not(.is-adimli) .sadim ~ .sadim { display: none; } }
+@media (scripting: none) { .sform--adimli :is(.sadimlar, .sform__gecis) { display: none; } }
+.js-hata .sform--adimli .sadim ~ .sadim { display: block; }
+.js-hata .sform--adimli:not(.is-adimli) :is(.sadimlar, .sform__gecis) { display: none; }
+.sform--adimli:not(.is-adimli) .sadim ~ .sadim { margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--line); }
+.is-adimli .sadim:not(.is-etkin, .is-giden) { display: none; }
+.is-donuyor { perspective: 1500px; overflow: hidden; overflow: clip; transition: height .44s var(--ease-out); }
+.is-donuyor .sadim { align-self: start; backface-visibility: hidden; }
+.is-donuyor .is-giden { pointer-events: none; transform-origin: calc(50% + var(--yon) * 50%) 50%; animation: sadim-git .44s cubic-bezier(.45, .05, .25, 1) both; }
+.is-donuyor .is-etkin { transform-origin: calc(50% - var(--yon) * 50%) 50%; animation: sadim-gel .44s cubic-bezier(.45, .05, .25, 1) both; }
+@keyframes sadim-git { to { opacity: .1; transform: translateX(calc(var(--yon) * -100%)) rotateY(calc(var(--yon) * -90deg)); } }
+@keyframes sadim-gel { from { opacity: .1; transform: translateX(calc(var(--yon) * 100%)) rotateY(calc(var(--yon) * 90deg)); } }
+@media (max-width: 999px) {
+  .form-card--adimli { scroll-margin-top: calc(var(--header-h) + 34px); }
+  .form-card--adimli .form-card__head { display: block; padding-right: 132px; }
+  .form-card__gorsel { display: block; position: absolute; right: -6px; top: -38px; width: 164px; pointer-events: none; }
+  .form-card__gorsel img { display: block; width: 100%; height: auto; }
+}

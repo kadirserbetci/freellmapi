@@ -12,7 +12,7 @@
 
 <link rel="preload" href="/assets/archivo-tr-latin.e262eb37f9.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/archivo-tr-ext.69d14e3bcf.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.1f9c6f3da5.css">
+<link rel="stylesheet" href="/assets/site.e48a935caa.css">
 <script src="/assets/gecis.0638424089.js" async blocking="render"></script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
@@ -271,15 +271,21 @@
 </section>
 <section class="section section--form section--tight" id="servis-kaydi" aria-label="Servis kayıt formu">
   <div class="wrap form-layout form-layout--form-first">
-    <div class="form-card" id="servis-formu-kart">
+    <div class="form-card form-card--adimli" id="servis-formu-kart">
   <div class="form-card__head">
     <h2 id="servis-formu-baslik">Servis Kaydı Aç</h2>
     <p class="req-note"><span aria-hidden="true">*</span> işaretli alanlar zorunludur.</p>
+    <span class="form-card__gorsel" aria-hidden="true"><picture><source type="image/avif" srcset="/images/uc-kayit-480.avif 480w, /images/uc-kayit-760.avif 760w, /images/uc-kayit-1100.avif 1100w" sizes="170px"><img class="" src="/images/uc-kayit-1100.webp" srcset="/images/uc-kayit-480.webp 480w, /images/uc-kayit-760.webp 760w, /images/uc-kayit-1100.webp 1100w" sizes="170px" width="1100" height="720" alt="" loading="lazy" decoding="async"></picture></span>
   </div>
-  <form class="sform" id="servis-formu" action="https://wa.me/905357212190" method="get" target="_blank" novalidate data-service-form aria-labelledby="servis-formu-baslik">
+  <form class="sform sform--adimli" id="servis-formu" action="https://wa.me/905357212190" method="get" target="_blank" novalidate data-service-form data-adimli aria-labelledby="servis-formu-baslik">
     <div class="sform__errors" role="alert" tabindex="-1" hidden data-error-summary></div>
+    <ol class="sadimlar" aria-label="Formun adımları"><li><button type="button" data-sadim-git="0" aria-current="step"><i>1</i><span>İletişim</span></button></li><li><button type="button" data-sadim-git="1" disabled><i>2</i><span>Adres</span></button></li><li><button type="button" data-sadim-git="2" disabled><i>3</i><span>Kombi</span></button></li><li><button type="button" data-sadim-git="3" disabled><i>4</i><span>Gönder</span></button></li></ol>
+    <ul class="sozet" aria-label="Seçtikleriniz" hidden data-sozet></ul>
+    <p class="sr-only" role="status" data-sadim-durum></p>
+    <div class="sform__sahne" data-sadim-sahne>
+    <div class="sadim is-etkin" data-sadim>
     <fieldset class="sgrup">
-      <legend>Size nasıl ulaşalım?</legend>
+      <legend tabindex="-1">Size nasıl ulaşalım?</legend><div class="sgrup__ic">
       <div class="field">
         <label for="servis-formu-ad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
         <input id="servis-formu-ad" name="ad" type="text" autocomplete="name" required maxlength="80" aria-describedby="servis-formu-ad-err">
@@ -290,9 +296,20 @@
         <input id="servis-formu-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05XX XXX XX XX" aria-describedby="servis-formu-telefon-err">
         <p class="field__err" id="servis-formu-telefon-err" hidden></p>
       </div>
+      </div>
     </fieldset>
+    <fieldset class="sgrup sgrup--tercih choice">
+      <legend>İletişim Tercihi</legend><div class="sgrup__ic">
+      <div class="choice__row field--full">
+        <label class="choice__opt"><input type="radio" name="iletisim" value="Telefonla aranmak istiyorum" checked><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Beni arayın</span></label>
+        <label class="choice__opt"><input type="radio" name="iletisim" value="WhatsApp’tan yazılmasını istiyorum"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp’tan yazın</span></label>
+      </div>
+      </div>
+    </fieldset>
+    </div>
+    <div class="sadim" data-sadim>
     <fieldset class="sgrup">
-      <legend>Kombi nerede?</legend>
+      <legend tabindex="-1">Kombi nerede?</legend><div class="sgrup__ic">
       <div class="field">
         <label for="servis-formu-ilce">İlçe <span class="req" aria-hidden="true">*</span></label>
         <select id="servis-formu-ilce" name="ilce" required aria-describedby="servis-formu-ilce-err">
@@ -318,9 +335,12 @@
         <textarea id="servis-formu-adres" name="adres" rows="2" required maxlength="300" autocomplete="street-address" placeholder="Cadde ya da sokak, bina ve daire no" aria-describedby="servis-formu-adres-err"></textarea>
         <p class="field__err" id="servis-formu-adres-err" hidden></p>
       </div>
+      </div>
     </fieldset>
+    </div>
+    <div class="sadim" data-sadim>
     <fieldset class="sgrup">
-      <legend>Kombiniz ve sorun</legend>
+      <legend tabindex="-1">Kombiniz ve sorun</legend><div class="sgrup__ic">
       <div class="field">
         <label for="servis-formu-marka">Kombi Markası <span class="req" aria-hidden="true">*</span></label>
         <select id="servis-formu-marka" name="marka" required aria-describedby="servis-formu-marka-err">
@@ -352,10 +372,11 @@
         <label for="servis-formu-kod">Ekrandaki Hata Kodu <small>isteğe bağlı</small></label>
         <input id="servis-formu-kod" name="kod" type="text" maxlength="12" placeholder="Ör. F.28" autocomplete="off">
       </div>
+      </div>
     </fieldset>
     <details class="sek" data-sform-ek>
       <summary><span><strong>Randevu zamanı, fotoğraf ve not ekleyin</strong><small>İsteğe bağlı</small></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-d"/></svg></summary>
-      <div class="sgrup">
+      <div class="sgrup__ic">
         <div class="field">
           <label for="servis-formu-tarih">Tercih Edilen Tarih</label>
           <input id="servis-formu-tarih" name="tarih" type="date" data-min-today>
@@ -385,17 +406,10 @@
         </div>
       </div>
     </details>
-    <fieldset class="sgrup sgrup--tercih choice">
-      <legend>İletişim Tercihi</legend>
-      <div class="choice__row field--full">
-        <label class="choice__opt"><input type="radio" name="iletisim" value="Telefonla aranmak istiyorum" checked><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Beni arayın</span></label>
-        <label class="choice__opt"><input type="radio" name="iletisim" value="WhatsApp’tan yazılmasını istiyorum"><span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp’tan yazın</span></label>
-      </div>
-    </fieldset>
-    <div class="hp" aria-hidden="true">
-      <label for="servis-formu-web">Bu alanı boş bırakın</label>
-      <input id="servis-formu-web" name="web" type="text" tabindex="-1" autocomplete="off">
     </div>
+    <div class="sadim" data-sadim>
+    <p class="sadim__bas" tabindex="-1">Kontrol edip gönderin</p>
+    <ul class="sozet sozet--tam" aria-label="Talebinizin özeti" hidden data-sozet="tam"></ul>
     <div class="field sform__onay">
       <label class="check">
         <input id="servis-formu-kvkk" name="kvkk" type="checkbox" required aria-describedby="servis-formu-kvkk-err">
@@ -409,6 +423,16 @@
       <details class="sform__onizleme"><summary>WhatsApp mesajını önizle</summary><pre data-wa-onizleme></pre></details>
       <p class="sform__note"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg><span>Talebiniz, WhatsApp’ta mesajı gönderdiğinizde bize ulaşır. Bilgileriniz sitemizde saklanmaz.</span></p>
       <p class="sform__note"><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir. Kesin ücret arıza tespitinden sonra, işlemden önce bildirilir.</span></p>
+    </div>
+    </div>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label for="servis-formu-web">Bu alanı boş bırakın</label>
+      <input id="servis-formu-web" name="web" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="sform__gecis">
+      <button class="btn btn--outline" type="button" hidden data-sadim-geri><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg><span>Geri</span></button>
+      <button class="btn btn--ember" type="button" data-sadim-ileri><span>Devam</span><svg class="ico ico--sm" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></button>
     </div>
     <div class="sform__done" tabindex="-1" hidden data-done>
       <p class="sform__done-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>WhatsApp mesajınız hazırlandı</p>
@@ -517,6 +541,6 @@
 </nav>
 <a class="wa-float" href="https://wa.me/905357212190?text=Merhaba%2C%20Kombi%207%2F24%20Ankara%20internet%20sitesi%20%C3%BCzerinden%20ula%C5%9F%C4%B1yorum.%20Kombimle%20ilgili%20teknik%20servis%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="yuzen-buton" aria-label="WhatsApp’tan yazın"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
 
-<script src="/assets/yukle.f4587370de.js" data-js="/assets/site.c6c2d328c5.js" defer></script>
+<script src="/assets/yukle.fffb05e02f.js" data-js="/assets/site.370ca45620.js /assets/adimlar.dcda0957b4.js" defer></script>
 </body>
 </html>

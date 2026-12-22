@@ -99,7 +99,7 @@ const sss = () => html`<section class="section sssana" id="sss" aria-labelledby=
   <div class="wrap">
     <div class="ikibas"><h2 id="sss-baslik">Sıkça sorulan sorular</h2><p>Kombi arızası, bakım ve servis süreciyle ilgili en çok merak edilenler.</p></div>
     <div class="sssana__ic">
-      <div>${faqList(homeFaq)}<p class="sssana__tum"><a class="link-strong" href="/sss/">Tüm soruları görün${icon('chev-r', 'ico ico--sm')}</a></p></div>
+      <div>${faqList(homeFaq, { openFirst: false })}<p class="sssana__tum"><a class="link-strong" href="/sss/">Tüm soruları görün${icon('chev-r', 'ico ico--sm')}</a></p></div>
       <aside class="sorkart" aria-labelledby="sss-sor">
         <span class="sorkart__gorsel" aria-hidden="true">${img('uc-soru', '', { sizes: '(min-width: 1000px) 380px, 86vw' })}</span>
         <h3 id="sss-sor">Sorunuz burada yok mu?</h3>

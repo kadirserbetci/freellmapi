@@ -122,6 +122,7 @@ export function page({
 }) {
   const title = seoTitle(hamBaslik);
   const description = seoDescription(hamAciklama);
+  const betikler = String(body).includes('data-adimli') ? ['adimlar', ...extraScripts] : extraScripts;
   const canonical = abs(path);
   const graph = [
     ...(path === '/' ? [businessSchema(), websiteSchema()] : []),
@@ -188,7 +189,7 @@ ${body}
 ${footer()}
 ${actionBar(waMsg)}
 ${site.analytics.ga4MeasurementId ? consentBanner() : ''}
-<script src="${assets.yukle}" data-js="${[assets.js, ...extraScripts.filter((n) => assets.extra?.[n]).map((n) => assets.extra[n])].join(' ')}" defer></script>
+<script src="${assets.yukle}" data-js="${[assets.js, ...betikler.filter((n) => assets.extra?.[n]).map((n) => assets.extra[n])].join(' ')}" defer></script>
 </body>
 </html>
 `;

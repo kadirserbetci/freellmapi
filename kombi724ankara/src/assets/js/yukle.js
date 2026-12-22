@@ -8,6 +8,7 @@
       var s = document.createElement('script');
       s.src = src;
       s.async = false; // sıra korunur
+      s.onerror = function () { document.documentElement.classList.add('js-hata'); }; // form adımlara bölünmeden, bütünüyle görünür
       document.body.appendChild(s);
     });
   }

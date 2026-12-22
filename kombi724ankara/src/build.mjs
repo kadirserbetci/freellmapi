@@ -78,7 +78,7 @@ const EK_STIL = ['ana'];
 const ekCss = Object.fromEntries(EK_STIL.map((n) => [n, minCss(readFileSync(join(SRC, `assets/css/${n}.css`), 'utf8'))]));
 ekCss.ana += areaMapCss(); // hizmet bölgesi haritası pin konumları (CSP: satır içi stil yok)
 // Yalnızca ihtiyaç duyan sayfada yüklenen betikler (page({ extraScripts })): fiyat teklifi, ana sayfa bölümleri, 3D yükleyici
-const EK_BETIK = ['ucret', 'bolumler', 'sahne3d'];
+const EK_BETIK = ['ucret', 'adimlar', 'bolumler', 'sahne3d'];
 // 3D çalışma zamanı ve model: ilgili bölüm yaklaşınca sahne3d.js tarafından istenir (scripts/3d ile üretilir)
 const UC_DOSYA = { motor: 'js/uc.js', model: '3d/kombi.bin', doku: '3d/kombi-doku.webp', golge: '3d/duvar-golge.webp', sistem: '3d/sistem.bin' };
 const fonts = { archivo: 'archivo-tr-latin.woff2', archivoEk: 'archivo-tr-ext.woff2' };

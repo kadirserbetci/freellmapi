@@ -121,7 +121,7 @@ export async function sistemKur(el, kombi, { sistem }) {
   sahne.add(ana, ana.target, new AmbientLight(0xeaf1fb, 0.95));
   const kamera = new PerspectiveCamera(21, 1, 10, 140);
 
-  const y = { px: new Yay(0, 22), py: new Yay(0, 22), dx: new Yay(0, 60), dy: new Yay(0, 60), isi: new Yay(1, 3) };
+  const y = { px: new Yay(0, 22), py: new Yay(0, 22), dx: new Yay(0, 60), dy: new Yay(0, 60), isi: new Yay(1, 3), kay: new Yay(0, 40) };
   let kip = 'isitma', t = 0;
   const api = {
     kip(k) {
@@ -168,7 +168,7 @@ export async function sistemKur(el, kombi, { sistem }) {
       durum.vurgu.esanjor = 0.18; kombi.uygula(durum, 1, 1); kombi.kok.updateMatrixWorld();
       const alevli = kombi.alev; const alevOn = alevli.parent;
       sahne.add(kombi.kok, alevli);
-      const a = (g.yatay + y.dx.d) * RAD, d = (g.dikey + y.dy.d) * RAD, h = g.hedef;
+      const a = (g.yatay + y.dx.d + y.kay.d * 7) * RAD, d = (g.dikey + y.dy.d) * RAD, h = g.hedef;
       kamera.position.set(h[0] + Math.sin(a) * Math.cos(d) * g.uzaklik, h[1] + Math.sin(d) * g.uzaklik, h[2] + Math.cos(a) * Math.cos(d) * g.uzaklik);
       kamera.lookAt(h[0], h[1], h[2]);
       const o = en / boy, yari = Math.tan((g.fov * RAD) / 2);
@@ -185,6 +185,7 @@ export async function sistemKur(el, kombi, { sistem }) {
     },
     kapat() { el.classList.remove('uc--hazir'); },
   });
+  motor.kaydir(el, y.kay);
   requestAnimationFrame(() => el.classList.add('uc--hazir'));
   api.alan = alan;
   return api;

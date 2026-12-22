@@ -56,6 +56,9 @@
       b.setAttribute('aria-expanded', acik);
       d.getElementById(b.getAttribute('aria-controls')).hidden = !acik;
     }
+    // Dar ekranda bölüm kapalı döşemelerle başlar; panel, dokunulan döşemenin altında açılır
+    if (!genis.matches) dugme.forEach(function (b) { ac(b, false); });
+    kok.classList.add('is-secildi');
     dugme.forEach(function (b) {
       b.addEventListener('click', function () {
         var acik = b.getAttribute('aria-expanded') === 'true';
@@ -139,7 +142,7 @@
   }
   function git() {
     (d.getElementById('servis-formu-kart') || form).scrollIntoView({ behavior: az ? 'auto' : 'smooth', block: 'start' });
-    setTimeout(function () { form.elements.ad.focus({ preventScroll: true }); }, az ? 0 : 700);
+    setTimeout(form._basla, az ? 0 : 700);
   }
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-talep-sec], [data-talep-ilce]');

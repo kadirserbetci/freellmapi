@@ -342,7 +342,7 @@ export const selfCheck = () => html`<section class="section section--check" aria
 
 
 // ---------------------------------------------------------------------------
-// Servis kayıt formu — orijinal sitedeki formun yapısı (alan adları, sıra, "WhatsApp ile Gönder").
+// Servis kayıt formu: orijinal sitedeki alanlar ve "WhatsApp ile Gönder", dört kısa adıma bölünmüş (adimlar.js; JS yoksa hepsi alt alta).
 // Veriler siteye kaydedilmez; tarayıcıda doğrulanıp wa.me bağlantısıyla WhatsApp mesajı olarak hazırlanır.
 // Eklenen alanlar: mahalle, kombi modeli, tercih edilen tarih/saat, fotoğraf (WhatsApp sohbetine eklenir), KVKK onayı.
 export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLevel = 2, title = 'Servis Kaydı Aç' } = {}) => {
@@ -350,15 +350,21 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
   const err = (name) => html`<p class="field__err" id="${id}-${name}-err" hidden></p>`;
   const zorunlu = html` <span class="req" aria-hidden="true">*</span>`;
   const mahalleVeri = JSON.stringify(Object.fromEntries(districts.filter((d) => mahalleler[d.slug]).map((d) => [d.name, mahalleler[d.slug].gruplar.flatMap((g) => g.liste)]))).replace(/</g, '\\u003c');
-  return html`<div class="form-card" id="${id}-kart">
+  return html`<div class="form-card form-card--adimli" id="${id}-kart">
   <div class="form-card__head">
     <h${headingLevel} id="${id}-baslik">${title}</h${headingLevel}>
     <p class="req-note"><span aria-hidden="true">*</span> işaretli alanlar zorunludur.</p>
+    <span class="form-card__gorsel" aria-hidden="true">${img('uc-kayit', '', { sizes: '170px' })}</span>
   </div>
-  <form class="sform" id="${id}" action="https://wa.me/${site.whatsapp.number}" method="get" target="_blank" novalidate data-service-form aria-labelledby="${id}-baslik">
+  <form class="sform sform--adimli" id="${id}" action="https://wa.me/${site.whatsapp.number}" method="get" target="_blank" novalidate data-service-form data-adimli aria-labelledby="${id}-baslik">
     <div class="sform__errors" role="alert" tabindex="-1" hidden data-error-summary></div>
+    <ol class="sadimlar" aria-label="Formun adımları">${['İletişim', 'Adres', 'Kombi', 'Gönder'].map((ad, i) => html`<li><button type="button" data-sadim-git="${i}"${i ? ' disabled' : ' aria-current="step"'}><i>${i + 1}</i><span>${ad}</span></button></li>`)}</ol>
+    <ul class="sozet" aria-label="Seçtikleriniz" hidden data-sozet></ul>
+    <p class="sr-only" role="status" data-sadim-durum></p>
+    <div class="sform__sahne" data-sadim-sahne>
+    <div class="sadim is-etkin" data-sadim>
     <fieldset class="sgrup">
-      <legend>Size nasıl ulaşalım?</legend>
+      <legend tabindex="-1">Size nasıl ulaşalım?</legend><div class="sgrup__ic">
       <div class="field">
         <label for="${id}-ad">Ad Soyad${zorunlu}</label>
         <input id="${id}-ad" name="ad" type="text" autocomplete="name" required maxlength="80" aria-describedby="${id}-ad-err">
@@ -369,9 +375,20 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
         <input id="${id}-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="05XX XXX XX XX" aria-describedby="${id}-telefon-err">
         ${err('telefon')}
       </div>
+      </div>
     </fieldset>
+    <fieldset class="sgrup sgrup--tercih choice">
+      <legend>İletişim Tercihi</legend><div class="sgrup__ic">
+      <div class="choice__row field--full">
+        <label class="choice__opt"><input type="radio" name="iletisim" value="Telefonla aranmak istiyorum" checked><span>${icon('phone')}Beni arayın</span></label>
+        <label class="choice__opt"><input type="radio" name="iletisim" value="WhatsApp’tan yazılmasını istiyorum"><span>${icon('whatsapp')}WhatsApp’tan yazın</span></label>
+      </div>
+      </div>
+    </fieldset>
+    </div>
+    <div class="sadim" data-sadim>
     <fieldset class="sgrup">
-      <legend>Kombi nerede?</legend>
+      <legend tabindex="-1">Kombi nerede?</legend><div class="sgrup__ic">
       <div class="field">
         <label for="${id}-ilce">İlçe${zorunlu}</label>
         <select id="${id}-ilce" name="ilce" required aria-describedby="${id}-ilce-err">
@@ -397,9 +414,12 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
         <textarea id="${id}-adres" name="adres" rows="2" required maxlength="300" autocomplete="street-address" placeholder="Cadde ya da sokak, bina ve daire no" aria-describedby="${id}-adres-err"></textarea>
         ${err('adres')}
       </div>
+      </div>
     </fieldset>
+    </div>
+    <div class="sadim" data-sadim>
     <fieldset class="sgrup">
-      <legend>Kombiniz ve sorun</legend>
+      <legend tabindex="-1">Kombiniz ve sorun</legend><div class="sgrup__ic">
       <div class="field">
         <label for="${id}-marka">Kombi Markası${zorunlu}</label>
         <select id="${id}-marka" name="marka" required aria-describedby="${id}-marka-err">
@@ -431,10 +451,11 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
         <label for="${id}-kod">Ekrandaki Hata Kodu <small>isteğe bağlı</small></label>
         <input id="${id}-kod" name="kod" type="text" maxlength="12" placeholder="Ör. F.28" autocomplete="off">
       </div>
+      </div>
     </fieldset>
     <details class="sek" data-sform-ek>
       <summary><span><strong>Randevu zamanı, fotoğraf ve not ekleyin</strong><small>İsteğe bağlı</small></span>${icon('chev-d')}</summary>
-      <div class="sgrup">
+      <div class="sgrup__ic">
         <div class="field">
           <label for="${id}-tarih">Tercih Edilen Tarih</label>
           <input id="${id}-tarih" name="tarih" type="date" data-min-today>
@@ -464,17 +485,10 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
         </div>
       </div>
     </details>
-    <fieldset class="sgrup sgrup--tercih choice">
-      <legend>İletişim Tercihi</legend>
-      <div class="choice__row field--full">
-        <label class="choice__opt"><input type="radio" name="iletisim" value="Telefonla aranmak istiyorum" checked><span>${icon('phone')}Beni arayın</span></label>
-        <label class="choice__opt"><input type="radio" name="iletisim" value="WhatsApp’tan yazılmasını istiyorum"><span>${icon('whatsapp')}WhatsApp’tan yazın</span></label>
-      </div>
-    </fieldset>
-    <div class="hp" aria-hidden="true">
-      <label for="${id}-web">Bu alanı boş bırakın</label>
-      <input id="${id}-web" name="web" type="text" tabindex="-1" autocomplete="off">
     </div>
+    <div class="sadim" data-sadim>
+    <p class="sadim__bas" tabindex="-1">Kontrol edip gönderin</p>
+    <ul class="sozet sozet--tam" aria-label="Talebinizin özeti" hidden data-sozet="tam"></ul>
     <div class="field sform__onay">
       <label class="check">
         <input id="${id}-kvkk" name="kvkk" type="checkbox" required aria-describedby="${id}-kvkk-err">
@@ -488,6 +502,16 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
       <details class="sform__onizleme"><summary>WhatsApp mesajını önizle</summary><pre data-wa-onizleme></pre></details>
       <p class="sform__note">${icon('lock', 'ico ico--sm')}<span>Talebiniz, WhatsApp’ta mesajı gönderdiğinizde bize ulaşır. Bilgileriniz sitemizde saklanmaz.</span></p>
       <p class="sform__note">${icon('shield', 'ico ico--sm')}<span>Servis ücreti, adrese geliş ve arıza tespiti için alınan ziyaret ücretidir. Kesin ücret arıza tespitinden sonra, işlemden önce bildirilir.</span></p>
+    </div>
+    </div>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label for="${id}-web">Bu alanı boş bırakın</label>
+      <input id="${id}-web" name="web" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="sform__gecis">
+      <button class="btn btn--outline" type="button" hidden data-sadim-geri>${icon('chev-r', 'ico ico--sm')}<span>Geri</span></button>
+      <button class="btn btn--ember" type="button" data-sadim-ileri><span>Devam</span>${icon('chev-r', 'ico ico--sm')}</button>
     </div>
     <div class="sform__done" tabindex="-1" hidden data-done>
       <p class="sform__done-title">${icon('check')}WhatsApp mesajınız hazırlandı</p>

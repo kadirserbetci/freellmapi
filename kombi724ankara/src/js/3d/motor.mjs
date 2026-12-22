@@ -1,5 +1,6 @@
 // Tek WebGL bağlamı, birden çok sahne alanı. Yalnızca görünen ve değişen sahne çizilir.
 import { NeutralToneMapping, PCFShadowMap, WebGLRenderer } from 'three';
+import { sinirla } from './yay.mjs';
 
 /** Dar ekran ya da dokunmatik cihaz: yerleşim ve giriş dizisi kısalır. Çizim kalitesini bu değil, motor.hafif belirler. */
 export const mobil = matchMedia('(max-width: 899px), (pointer: coarse)').matches;
@@ -61,6 +62,17 @@ class Motor {
     }, { rootMargin: '80px 0px' }).observe(alan.tuval.parentElement);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.uyan(); });
     return alan;
+  }
+
+  /** Sahne ekranın altından üstüne geçerken yay -1 → 1 değer alır; kamera buna göre hafifçe döner. Kaydırma tutulmaz. */
+  kaydir(el, yay) {
+    if (azHareket.matches || this.hafif) return;
+    const olc = () => {
+      const b = el.getBoundingClientRect(), y = innerHeight / 2;
+      if (b.bottom < -80 || b.top > innerHeight + 80) return;
+      yay.git(sinirla((y - b.top - b.height / 2) / (y + b.height / 2), -1)); this.uyan();
+    };
+    addEventListener('scroll', olc, { passive: true }); olc(); yay.ata(yay.h);
   }
 
   uyan() {
