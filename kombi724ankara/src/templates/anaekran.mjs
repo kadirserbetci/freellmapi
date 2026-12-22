@@ -48,7 +48,7 @@ const GUVENCE = [
 const oda = () => {
   const set = (ad, ext) => imageManifest[ad].widths.map((x) => `/images/${ad}-${x}.${ext} ${x}w`).join(', ');
   const g = imageManifest['gece-oda'], D = '(min-width: 1440px) 2093px, (min-width: 1000px) 1860px, 1500px', M = '119vw', dar = '(max-width: 599px)';
-  return html`<picture><source media="${dar}" type="image/avif" srcset="${set('gece-oda-m', 'avif')}" sizes="${M}"><source media="${dar}" type="image/webp" srcset="${set('gece-oda-m', 'webp')}" sizes="${M}"><source type="image/avif" srcset="${set('gece-oda', 'avif')}" sizes="${D}"><img src="/images/gece-oda-${g.widths[2]}.webp" srcset="${set('gece-oda', 'webp')}" sizes="${D}" width="${g.w}" height="${g.h}" alt="" decoding="async" fetchpriority="high"></picture>`;
+  return html`<picture><source media="${dar}" type="image/avif" srcset="${set('gece-oda-m', 'avif')}" sizes="${M}"><source media="${dar}" type="image/webp" srcset="${set('gece-oda-m', 'webp')}" sizes="${M}"><source type="image/avif" srcset="${set('gece-oda', 'avif')}" sizes="${D}"><img src="/images/gece-oda-${g.widths[2]}.webp" srcset="${set('gece-oda', 'webp')}" sizes="${D}" width="${g.w}" height="${g.h}" alt="" decoding="sync" fetchpriority="high"></picture>`;
 };
 
 const KOMBI = '(min-width: 1440px) 560px, (min-width: 1000px) 500px, (min-width: 600px) 380px, 60vw';
@@ -69,7 +69,7 @@ const sahne = () => html`<div class="gx__sahne" data-kapak-sahne>
     <div class="gs"><div class="gs__dunya">
       <span class="hs hs--1" aria-hidden="true"><i></i><b>Yerinde onarım</b></span>
       <a class="gx__durum" href="${waHref(talepMesaji)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero-durum"><span class="gx__durum-ust"><span class="live-dot" aria-hidden="true"></span>Çevrim içi</span><strong>Şu an talep alıyoruz</strong><small>Saat <span data-saat>--:--</span><span class="gx__durum-ek"> · talepler 7/24 alınır</span></small></a>
-      <a class="gx__kesfet" href="#kombinin-ici" data-track="anatomi_ac" data-loc="hero" aria-label="Kombinin içini 3D keşfedin">${icon('kup')}<span><span class="gx__genis">İçini </span>3D<span class="gx__genis"> keşfedin</span></span></a>
+      <a class="gx__kesfet" href="#kombinin-ici" data-track="anatomi_ac" data-loc="hero" aria-label="İçini 3D keşfedin: kombinin parçaları">${icon('kup')}<span><span class="gx__genis">İçini </span>3D<span class="gx__genis"> keşfedin</span></span></a>
     </div></div>
   </div>`;
 
@@ -108,12 +108,12 @@ export const kapakBolumu = () => html`<section class="gx" aria-labelledby="hero-
       </ul>
       <p class="gx__vaat"><b>Kombi bakım, tamir, arıza tespiti ve petek temizliğinde güvenilir teknik destek.</b> Ücret işlemden önce bildirilir, onayınız olmadan onarıma başlanmaz.</p>
       <div class="gx__eylem">
-        <a class="gx__wa" href="${waHref(talepMesaji)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero" aria-label="WhatsApp’tan ulaşın: ${site.phone.display}">
+        <a class="gx__wa" href="${waHref(talepMesaji)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="hero">
           <span class="gx__wa-ico">${icon('whatsapp')}</span>
-          <span class="gx__wa-yazi"><small>WhatsApp’tan Ulaşın</small><strong>${site.phone.display}</strong></span>
+          <span class="gx__wa-yazi"><small>WhatsApp’tan Ulaşın </small><strong>${site.phone.display}</strong></span>
           ${icon('chev-r', 'ico gx__wa-ok')}
         </a>
-        <a class="gx__ara" href="${telHref}" data-track="phone_click" data-loc="hero" aria-label="Hemen ara: ${site.phone.display}">${icon('phone')}<span><strong>Hemen Ara</strong><small>Tek dokunuşla<span class="gx__genis"> arayın</span></small></span></a>
+        <a class="gx__ara" href="${telHref}" data-track="phone_click" data-loc="hero">${icon('phone')}<span><strong>Hemen Ara</strong><small> Tek dokunuşla<span class="gx__genis"> arayın</span></small><span class="sr-only">: ${site.phone.display}</span></span></a>
         <a class="gx__kayit" href="#kayit" data-track="form_cta_click" data-loc="hero">${icon('form')}<span><strong>Servis Kaydı Oluştur</strong><small>1 dakikada oluşturun</small></span></a>
       </div>
       <div class="gx__sorun">

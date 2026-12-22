@@ -246,8 +246,9 @@ export const section = ({ id, cls = '', title, intro, body, headingLevel = 2, he
 
 const picture = (name, alt, { sizes = '(min-width: 1024px) 40vw, 100vw', widths, w, h, loading = 'lazy', cls = '' } = {}) => {
   const set = (ext) => widths.map((x) => `/images/${name}-${x}.${ext} ${x}w`).join(', ');
-  return html`<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img class="${cls}" src="/images/${name}-${widths[widths.length - 1]}.webp" srcset="${set('webp')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="${loading}" decoding="async"${
-    loading === 'eager' ? ' fetchpriority="high"' : ''
+  return html`<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img class="${cls}" src="/images/${name}-${widths[widths.length - 1]}.webp" srcset="${set('webp')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" loading="${loading}"${
+    // İlk ekrandaki görsel sayfayla aynı karede çizilir: Safari "async" görseli yazıdan bir süre sonra gösterir.
+    loading === 'eager' ? ' decoding="sync" fetchpriority="high"' : ' decoding="async"'
   }></picture>`;
 };
 
