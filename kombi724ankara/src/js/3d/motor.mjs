@@ -75,6 +75,9 @@ class Motor {
     addEventListener('scroll', olc, { passive: true }); olc(); yay.ata(yay.h);
   }
 
+  /** Sahne hazır: poster yerini canlı tuvale bırakır. Ekran kartı bağlamı o arada koptuysa poster kalır. */
+  hazir(...el) { requestAnimationFrame(() => { if (!this.kayip) for (const e of el) e.classList.add('uc--hazir'); }); }
+
   uyan() {
     if (this.calisiyor || this.kayip) return;
     this.calisiyor = true; this.son = 0; requestAnimationFrame(this.dongu);

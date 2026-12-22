@@ -53,7 +53,7 @@ main > .section + .section:not(.soncagri), main > .content-grid + .section:not(.
 }
 
 /* 3D eşya: servis aracı, soru balonu, takım çantası */
-@media (max-width: 899px) { .ust--esya .ust__gorsel { max-width: 360px; margin: -8px auto -14px; } }
+@media (max-width: 899px) { .ust--esya .ust__gorsel { max-width: 360px; margin: -8px auto -14px; } .is-form-page .ust__gorsel { display: none; } } /* formun başında aynı eşya var */
 @media (min-width: 900px) {
   .ust--esya .ust__ic { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 32px; align-items: center; }
   .ust--esya .ust__img { width: 110%; max-width: none; margin-left: -4%; }

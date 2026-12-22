@@ -80,6 +80,7 @@ const profiller = [
   ['küçük telefon 360', { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, ornek],
   ['tablet dikey 810', { ...devices['iPad (gen 7)'], deviceScaleFactor: 1 }, ornek],
   ['tablet yatay 1080', { ...devices['iPad (gen 7) landscape'], deviceScaleFactor: 1 }, ornek],
+  ['tablet yatay 1024', { viewport: { width: 1024, height: 768 }, isMobile: true, hasTouch: true }, ornek],
   ['geniş ekran 1920', { viewport: { width: 1920, height: 1080 } }, ornek],
 ];
 const taramaOzet = {};
@@ -174,24 +175,42 @@ test('menu', 'üst menü Hizmet Bölgeleri: ilçe → mahalle → servis kaydı 
 const f = '#servis-formu';
 const png = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082', 'hex');
 const foto = (n, boy = png.length) => Array.from({ length: n }, (_, i) => ({ name: `kombi-${i + 1}.png`, mimeType: 'image/png', buffer: boy > png.length ? Buffer.concat([png, Buffer.alloc(boy - png.length)]) : png }));
-async function zorunluAlanlar(page) {
-  await page.fill(alan('ad'), 'Ayşe Yılmaz');
-  await page.fill(alan('telefon'), '0532 111 22 33');
-  await page.selectOption(alan('ilce'), 'Keçiören');
-  await page.selectOption(alan('mahalle'), 'Osmangazi');
-  await page.fill(alan('adres'), 'Örnek Sokak No: 5 Daire: 3');
-  await page.selectOption(alan('marka'), 'Vaillant');
-  await page.selectOption(alan('ariza'), 'Kombi basıncı düşüyor');
+// Form dört adımlıdır: İletişim → Adres → Kombi → Gönder. Her adım dolunca “Devam” ile geçilir.
+const devam = (page) => page.click(`${f} [data-sadim-ileri]`);
+/** n. adım görünene ve 3D geçiş bitene kadar bekler */
+const adimda = (page, n) => page.waitForFunction(([s, i]) => {
+  const k = document.querySelector(s), a = [...k.querySelectorAll('[data-sadim]')];
+  return !k.querySelector('.is-donuyor') && a.every((x, j) => (x.offsetParent !== null) === (j === i - 1)) && k.querySelector('[data-sadim-git][aria-current=step]').dataset.sadimGit === String(i - 1);
+}, [f, n]);
+const adimlar = [
+  async (page) => { await page.fill(alan('ad'), 'Ayşe Yılmaz'); await page.fill(alan('telefon'), '0532 111 22 33'); },
+  async (page) => { await page.selectOption(alan('ilce'), 'Keçiören'); await page.selectOption(alan('mahalle'), 'Osmangazi'); await page.fill(alan('adres'), 'Örnek Sokak No: 5 Daire: 3'); },
+  async (page) => { await page.selectOption(alan('marka'), 'Vaillant'); await page.selectOption(alan('ariza'), 'Kombi basıncı düşüyor'); },
+];
+/** Önceki adımları doldurarak n. adıma kadar ilerler */
+async function adimaGel(page, n) {
+  await page.waitForSelector(`${f}.is-adimli`);
+  for (let i = 1; i < n; i++) { await adimlar[i - 1](page); await devam(page); await adimda(page, i + 1); }
 }
+const hatalar = (page) => page.$$eval(`${f} [aria-invalid=true]`, (a) => a.map((x) => x.name));
 for (const [cihaz, profil] of [['telefon', TELEFON], ['masaüstü', MASAUSTU]]) {
-  test('form', `servis formu (${cihaz}): eksik ve hatalı bilgi reddedilir, tam bilgi doğru WhatsApp mesajını açar`, sayfada(profil, { sahteAc: true }, async ({ page }) => {
+  test('form', `servis formu (${cihaz}): her adım kendi alanlarını denetler, tam bilgi doğru WhatsApp mesajını açar`, sayfada(profil, { sahteAc: true }, async ({ page }) => {
     await page.goto(BASE + '/servis-kaydi/');
-    await page.click(`${f} button[type=submit]`);
-    assert.equal(await page.locator(`${f} [data-error-summary] li`).count(), 8, 'boş gönderimde 8 zorunlu alan hatası beklenir');
-    assert.deepEqual(await page.evaluate(() => window.__opened), []);
+    await adimda(page, 1);
+    await devam(page);
+    assert.deepEqual(await hatalar(page), ['ad', 'telefon']);
     await page.fill(alan('telefon'), '123');
-    await page.click(`${f} button[type=submit]`);
+    await devam(page);
     assert.match(await page.textContent('#servis-formu-telefon-err'), /Geçerli bir telefon/);
+    await adimda(page, 1);
+    await adimaGel(page, 2);
+    await devam(page);
+    assert.deepEqual(await hatalar(page), ['ilce', 'mahalle', 'adres']);
+    await adimlar[1](page);
+    await devam(page);
+    await adimda(page, 3);
+    await devam(page);
+    assert.deepEqual(await hatalar(page), ['marka', 'ariza']);
 
     // İsteğe bağlı bölüm: tarih, saat, fotoğraf, not
     assert.equal(await page.isVisible(alan('tarih')), false);
@@ -200,20 +219,25 @@ for (const [cihaz, profil] of [['telefon', TELEFON], ['masaüstü', MASAUSTU]]) 
     assert.match(await page.textContent('#servis-formu-foto-err'), /En fazla 3/);
     await page.setInputFiles(alan('foto'), foto(1, 6 * 1024 * 1024));
     assert.match(await page.textContent('#servis-formu-foto-err'), /5 MB/);
-    // Hatalı fotoğrafla bölüm kapatılsa da gönderimde yeniden açılır
+    // Hatalı fotoğrafla bölüm kapatılsa da adım geçilmez, bölüm yeniden açılır
+    await adimlar[2](page);
     await page.click(`${f} [data-sform-ek] > summary`);
-    await page.click(`${f} button[type=submit]`);
-    assert.equal(await page.isVisible('#servis-formu-foto-err'), true);
+    await devam(page);
+    await page.waitForSelector('#servis-formu-foto-err', { state: 'visible' });
+    await adimda(page, 3);
 
-    await zorunluAlanlar(page);
     await page.waitForSelector(`${alan('model')} option[value="ecoTEC intro"]`, { state: 'attached' });
     await page.selectOption(alan('model'), 'ecoTEC intro');
     await page.fill(alan('tarih'), '2030-01-15');
     await page.selectOption(alan('saat'), '08:00–12:00');
     await page.setInputFiles(alan('foto'), foto(2));
     await page.fill(alan('aciklama'), 'Ekranda F.22 görünüyor.');
+    await devam(page);
+    await adimda(page, 4);
+    assert.deepEqual(await page.$$eval(`${f} [data-sozet="tam"] button`, (a) => a.map((x) => x.textContent)), ['Kişi Ayşe Yılmaz, 0532 111 22 33', 'Adres Osmangazi, Keçiören', 'Kombi Vaillant ecoTEC intro', 'Talep Kombi basıncı düşüyor']);
     await page.click(`${f} button[type=submit]`);
     assert.match(await page.textContent(`${f} [data-error-summary]`), /KVKK/);
+    assert.deepEqual(await page.evaluate(() => window.__opened), []);
     await page.check(alan('kvkk'));
     await page.click(`${f} button[type=submit]`);
     const acilan = await page.evaluate(() => window.__opened);
@@ -229,12 +253,65 @@ for (const [cihaz, profil] of [['telefon', TELEFON], ['masaüstü', MASAUSTU]]) 
     assert.equal(await page.isVisible('[data-photo-help]'), true);
   }));
 }
+test('form', 'servis formu adımları: geri dönülür, özetten adım açılır, bilgiler korunur, Enter sonraki adıma geçer', sayfada(TELEFON, { sahteAc: true }, async ({ page }) => {
+  await page.goto(BASE + '/servis-kaydi/');
+  await adimda(page, 1);
+  assert.deepEqual(await page.$$eval(`${f} [data-sadim-git]`, (b) => b.map((x) => x.disabled)), [false, true, true, true]);
+  await adimlar[0](page);
+  await page.press(alan('telefon'), 'Enter');
+  await adimda(page, 2);
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Kombi nerede?');
+  assert.match(await page.textContent(`${f} [data-sadim-durum]`), /2 \/ 4/);
+  await page.click(`${f} [data-sadim-geri]`);
+  await adimda(page, 1);
+  assert.equal(await deger(page, alan('ad')), 'Ayşe Yılmaz');
+  await devam(page);
+  await adimda(page, 2);
+  await adimlar[1](page);
+  await devam(page);
+  await adimda(page, 3);
+  await adimlar[2](page);
+  // Ara adımda özet: diğer adımların bilgisi; dokununca o adım açılır
+  await page.click(`${f} [data-sozet=""] button:has-text("Osmangazi, Keçiören")`);
+  await adimda(page, 2);
+  await page.fill(alan('adres'), 'Yeni Sokak No: 7');
+  await page.click(`${f} [data-sadim-git="2"]`);
+  await adimda(page, 3);
+  assert.equal(await deger(page, alan('marka')), 'Vaillant');
+  await devam(page);
+  await adimda(page, 4);
+  assert.match(await page.textContent('[data-wa-onizleme]'), /Adres: Yeni Sokak No: 7\n/);
+  // Gönderirken eski bir adımda eksik çıkarsa o adım açılır ve alan gösterilir
+  await page.check(alan('kvkk'));
+  await page.$eval(alan('ad'), (e) => { e.value = ''; });
+  await page.click(`${f} button[type=submit]`);
+  await adimda(page, 1);
+  assert.deepEqual(await hatalar(page), ['ad']);
+  assert.equal(await page.isVisible(`${f} [data-error-summary]`), true);
+  assert.deepEqual(await page.evaluate(() => window.__opened), []);
+}));
+test('form', 'servis formu: adım betiği yüklenemezse bütün alanlar görünür ve form yine çalışır', async () => {
+  const { ctx, page } = await ac(TELEFON, { sahteAc: true });
+  try {
+    await ctx.route(/\/assets\/adimlar\.[^/]*js$/, (r) => r.abort());
+    await page.goto(BASE + '/servis-kaydi/');
+    await page.waitForSelector('html.js-hata', { state: 'attached' });
+    for (const ad of ['ad', 'ilce', 'adres', 'marka', 'kvkk']) assert.equal(await page.isVisible(alan(ad)), true, `${ad} görünmüyor`);
+    assert.equal(await page.isVisible(`${f} [data-sadim-ileri]`), false);
+    await page.click(`${f} button[type=submit]`);
+    assert.equal(await page.locator(`${f} [data-error-summary] li`).count(), 8, 'boş gönderimde 8 zorunlu alan hatası beklenir');
+    for (const a of adimlar) await a(page);
+    await page.check(alan('kvkk'));
+    await page.click(`${f} button[type=submit]`);
+    assert.equal((await page.evaluate(() => window.__opened)).length, 1);
+  } finally { await ctx.close(); }
+});
 test('form', 'servis formu: WhatsApp yeni sekmede açılır; sayfa yerinde kalır ve “hazırlandı” kutusu görünür', async () => {
   const { ctx, page, sorun } = await ac(TELEFON);
   try {
     await ctx.route('https://wa.me/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'WhatsApp' }));
     await page.goto(BASE + '/servis-kaydi/');
-    await zorunluAlanlar(page);
+    await adimaGel(page, 4);
     await page.check(alan('kvkk'));
     const [yeni] = await Promise.all([ctx.waitForEvent('page'), page.click(`${f} button[type=submit]`)]);
     await yeni.waitForURL(/wa\.me/);
@@ -247,7 +324,7 @@ test('form', 'servis formu: WhatsApp yeni sekmede açılır; sayfa yerinde kalı
 });
 test('form', 'servis formu: gizli alanı dolduran bot hiçbir şey gönderemez', sayfada(TELEFON, { sahteAc: true }, async ({ page }) => {
   await page.goto(BASE + '/servis-kaydi/');
-  await zorunluAlanlar(page);
+  await adimaGel(page, 4);
   await page.check(alan('kvkk'));
   await page.$eval(alan('web'), (e) => { e.value = 'x'; });
   await page.click(`${f} button[type=submit]`);
@@ -257,6 +334,8 @@ test('form', '?hizmet=, ?konu= ve ?kod= bağlantıları talep türünü, notu ve
   await page.goto(BASE + '/servis-kaydi/?hizmet=' + encodeURIComponent('Petek Temizliği') + '&konu=' + encodeURIComponent('Petek neden ısınmaz?'));
   await page.waitForFunction((s) => document.querySelector(s).value === 'Petek Temizliği', alan('ariza'));
   assert.match(await deger(page, alan('aciklama')), /Konu: Petek neden ısınmaz\?/);
+  await adimlar[0](page); await devam(page); await adimda(page, 2);
+  await adimlar[1](page); await devam(page); await adimda(page, 3);
   assert.equal(await page.isVisible(alan('aciklama')), true, 'hazır not kapalı bölümde gizli kalmamalı');
   await page.goto(BASE + '/servis-kaydi/?kod=F.28&marka=Vaillant');
   await page.waitForFunction((s) => document.querySelector(s).value === 'F.28', alan('kod'));
@@ -264,6 +343,7 @@ test('form', '?hizmet=, ?konu= ve ?kod= bağlantıları talep türünü, notu ve
 }));
 test('form', 'model listesi: marka seçilince dolar, listede olmayan model elle yazılır', sayfada(TELEFON, {}, async ({ page }) => {
   await page.goto(BASE + '/servis-kaydi/');
+  await adimaGel(page, 3);
   assert.equal(await page.$eval(alan('model'), (e) => e.disabled), true);
   await page.selectOption(alan('marka'), 'Baymak');
   await page.waitForSelector(`${alan('model')} option[value="__diger"]`, { state: 'attached' });
@@ -284,6 +364,7 @@ test('form', 'model listesi: marka seçilince dolar, listede olmayan model elle 
 test('form', 'mahalle listesi: ilçeye göre dolar; “listede yok” ile elle yazılır', sayfada(MASAUSTU, {}, async ({ page }) => {
   await page.goto(BASE + '/servis-kaydi/');
   const sec = alan('mahalle');
+  await adimaGel(page, 2);
   await page.waitForFunction((s) => document.querySelectorAll(`${s} option`).length === 1, sec);
   await page.selectOption(alan('ilce'), 'Altındağ');
   assert.equal(await page.locator(`${sec} option`).count(), 26 + 2);
@@ -386,11 +467,17 @@ for (const [cihaz, profil] of [['telefon', TELEFON], ['masaüstü', MASAUSTU]]) 
     await git(page, '/');
     const b = page.locator('[data-belirti-sec]');
     assert.equal(await b.count(), 8);
+    // Telefonda bölüm kapalı döşemelerle başlar, geniş ekranda ilk belirtinin paneli açıktır
+    const ilkte = cihaz === 'telefon' ? 0 : 1;
+    assert.equal(await page.locator('[data-belirti-panel]:visible').count(), ilkte);
     for (let i = 7; i > 0; i -= 3) {
       await b.nth(i).click();
       assert.equal(await page.locator('[data-belirti-panel]:visible').count(), 1);
       assert.equal(await b.nth(i).getAttribute('aria-expanded'), 'true');
     }
+    await b.nth(1).click(); // açık döşemeye yeniden dokunma: telefonda kapanır, geniş ekranda açık kalır
+    assert.equal(await page.locator('[data-belirti-panel]:visible').count(), ilkte);
+    if (!ilkte) await b.nth(1).click();
     const kayit = page.locator('[data-belirti-panel]:visible [data-talep-sec]');
     const talep = await kayit.getAttribute('data-talep-sec');
     await kayit.click();
@@ -398,13 +485,62 @@ for (const [cihaz, profil] of [['telefon', TELEFON], ['masaüstü', MASAUSTU]]) 
     assert.equal(new URL(page.url()).pathname, '/');
   }));
 }
-test('akis', 'hizmet bölgeleri: ilçe düğmesi ve harita işareti ilçe bilgisini değiştirir, ilçe sayfasına bağlantı verir', sayfada(MASAUSTU, {}, async ({ page }) => {
+test('akis', 'hizmet bölgeleri: harita ile dokuz ilçe maketi birbirini gösterir; ilçe sayfası ve dolu servis kaydı açılır', async () => {
+  const secili = (page) => page.$$eval('.ilceler .is-secili', (a) => a.map((x) => x.dataset.ilce).join());
+  const haritada = (page) => page.$$eval('#bolgeler .areamap__ilce--aktif', (a) => a.map((x) => x.dataset.ilce).join());
+  await sayfada(TELEFON, {}, async ({ page }) => {
+    await git(page, '/');
+    assert.equal(await page.locator('.ilceler > li[data-ilce]').count(), 9);
+    // Haritadaki işaret maketi rafta ortaya getirir; raf kayınca haritada o ilçe yanar
+    await page.locator('#bolgeler .areamap__pin--mamak a').click();
+    await page.waitForFunction(() => document.querySelector('.ilceler .is-secili').dataset.ilce === 'mamak');
+    assert.equal(await haritada(page), 'mamak');
+    assert.equal(new URL(page.url()).pathname, '/');
+    await page.$eval('.ilceler', (r) => { r.scrollTo({ left: 0, behavior: 'instant' }); });
+    await page.waitForFunction(() => document.querySelector('.ilceler .is-secili').dataset.ilce !== 'mamak');
+    assert.equal(await haritada(page), await secili(page));
+  })();
+  await sayfada(MASAUSTU, {}, async ({ page }) => {
+    await git(page, '/');
+    await page.locator('.ilceler [data-ilce="golbasi"]').hover();
+    assert.equal(await haritada(page), 'golbasi');
+    await page.click('.ilceler [data-ilce="golbasi"] [data-talep-ilce]');
+    await page.waitForFunction((s) => document.querySelector(s).value === 'Gölbaşı', alan('ilce'));
+    assert.equal(new URL(page.url()).pathname, '/');
+    await page.click('#bolgeler .areamap__pin--cankaya a');
+    await page.waitForURL(/\/bolgeler\/cankaya-kombi-servisi\/$/);
+  })();
+});
+test('akis', 'fareyle eğilen kartlarda ve 3D panoda her düğme, üstüne gelindiğinde gerçekten tıklanabilir', sayfada(MASAUSTU, {}, async ({ page }) => {
+  for (const [yol, secici, enAz] of [['/', '.ilceler [data-talep-ilce], .ilceler .ilce__ad a, .yollar a, .uc__dugme button', 20], ['/hizmetler/kombi-bakimi/', '.uc__dugme button, .pkart:not([hidden]) a', 5]]) {
+    await git(page, yol);
+    const ogeler = await page.$$(secici), ortulu = [];
+    assert.ok(ogeler.length >= enAz, `${yol}: ${ogeler.length} öğe`);
+    for (const o of ogeler) {
+      const [x, y] = await o.evaluate(async (e) => { e.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      await page.mouse.move(x - 24, y - 18); await page.mouse.move(x, y, { steps: 3 });
+      await page.waitForTimeout(180); // kart eğilir, düğme öne çıkar
+      const ad = await o.evaluate((e, [a, b]) => { const h = document.elementFromPoint(a, b); return h && h.closest('a, button') === e ? '' : `${e.textContent.trim()} ← ${h && (h.closest('a, button') || h).outerHTML.slice(0, 90)}`; }, [x, y]);
+      if (ad) ortulu.push(ad);
+    }
+    assert.deepEqual(ortulu, [], yol);
+  }
+}));
+test('akis', 'ana sayfa: yazılan hata kodu cihazın ekranında yanar; sayaç ve basınç ibresi görününce çalışır', sayfada(TELEFON, {}, async ({ page }) => {
   await git(page, '/');
-  await page.click('#bolgeler button[data-ilce="mamak"]');
-  assert.equal(await page.isVisible('[data-ilce-panel="mamak"] a[href="/bolgeler/mamak-kombi-servisi/"]'), true);
-  await page.click('#bolgeler .areamap__pin--cankaya a');
-  assert.equal(await page.isVisible('[data-ilce-panel="cankaya"] a[href="/bolgeler/cankaya-kombi-servisi/"]'), true);
-  assert.equal(await page.locator('[data-ilce-panel]:visible').count(), 1);
+  const ekran = () => page.$$eval('[data-kod-ekran] g', (g) => g.map((x) => [...x.children].map((p) => Number(p.classList.contains('is-yanik'))).join('')).join(' '));
+  const bos = await ekran();
+  await page.fill('.kodcta__form [name=kod]', 'E1');
+  const e1 = await ekran();
+  assert.notEqual(e1, bos);
+  assert.match(e1, /1001111\S* 0110000\S*$/, `ekran: ${e1}`); // E ve 1
+  await page.fill('.kodcta__form [name=kod]', '');
+  assert.equal(await ekran(), bos);
+  const bekleyen = await page.locator('[data-gorunce].is-bekler').count();
+  assert.ok(bekleyen > 0, 'sayaç ve ibre başlangıç konumunda beklemiyor');
+  for (const k of await page.$$('[data-gorunce]')) await k.scrollIntoViewIfNeeded().then(() => k.waitForElementState('stable'));
+  await page.evaluate(async () => { for (const e of document.querySelectorAll('[data-gorunce]')) { e.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise((r) => setTimeout(r, 200)); } });
+  await page.waitForFunction(() => !document.querySelector('.is-bekler'));
 }));
 test('akis', 'mahalle arama ve mahalle dizini: ilçe ve mahalle servis formuna yazılır', sayfada({ viewport: { width: 1280, height: 900 } }, {}, async ({ page }) => {
   const mahalle = (m) => page.waitForFunction((v) => document.getElementById('servis-formu')?.elements.mahalle.value === v, m);
@@ -427,7 +563,7 @@ test('akis', 'mahalle arama ve mahalle dizini: ilçe ve mahalle servis formuna y
   // Sorgu düşse bile (gömülü önizleme) saklanan seçimle dolar
   await page.goto(BASE + '/bolgeler/');
   await page.click('.mdizin__ilce:has-text("Mamak") summary');
-  await page.evaluate(() => document.querySelector('.mdizin__ilce[open] .mdizin__ul a').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })));
+  await page.evaluate(() => { const a = document.querySelector('.mdizin__ilce[open] .mdizin__ul a'); a.addEventListener('click', (e) => e.preventDefault()); a.click(); });
   await page.goto(BASE + '/servis-kaydi/');
   await page.waitForFunction(() => document.getElementById('servis-formu').elements.ilce.value === 'Mamak');
 }));
@@ -563,9 +699,18 @@ test('gecis', '“hareketi azalt” açıkken geçiş ve kendiliğinden dönen 3
   await page.waitForURL(/\/hizmetler\//);
   await page.waitForFunction(() => window.__gecis);
   assert.equal(await page.evaluate(() => window.__gecis), 'yok');
-  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await git(page, '/');
   await page.waitForTimeout(1200);
   assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-uc]')].filter((e) => e._api).length), 0);
+  assert.equal(await page.locator('.is-bekler').count(), 0, 'sayaçlar bitmiş hâlde durmalı');
+  assert.deepEqual(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity).map((a) => a.animationName)), [], 'sürekli dönen animasyon');
+  // Form adımı 3D dönmeden, anında değişir
+  await page.goto(BASE + '/servis-kaydi/');
+  await page.waitForSelector(`${f}.is-adimli`);
+  await adimlar[0](page);
+  await devam(page);
+  assert.equal(await page.evaluate((s) => document.querySelector(s).querySelectorAll('.is-donuyor, .is-giden').length, f), 0);
+  await adimda(page, 2);
 }));
 
 // ================================================================= temel: JavaScript yokken, klavye
@@ -575,9 +720,18 @@ test('temel', 'JavaScript kapalıyken içerik, 3D parça listesi, belirtiler ve 
   assert.equal(await goster('h1'), 1);
   assert.equal(await goster('[data-parca-panel]'), 8);
   assert.equal(await goster('[data-belirti-panel]'), 8);
-  assert.equal(await goster('[data-ilce-panel]'), 9);
+  assert.equal(await goster('.ilceler > li h3 a[href^="/bolgeler/"]'), 9);
   assert.ok(await goster(`a[href="${TEL}"]`));
   assert.equal(await page.getAttribute(f, 'action'), `https://wa.me/${WA}`);
+  for (const ad of ['ad', 'telefon', 'ilce', 'adres', 'marka', 'ariza', 'kvkk']) assert.equal(await page.isVisible(alan(ad)), true, `${ad} alanı görünmüyor`);
+  assert.equal(await page.isVisible(`${f} button[type=submit]`), true);
+}));
+test('temel', 'duran kartlarda 3D katman bırakılmaz (Safari kaydırırken böyle katmanları kartın dışında çiziyordu)', sayfada(TELEFON, {}, async ({ page }) => {
+  for (const yol of ['/', '/hizmetler/', '/bolgeler/', '/markalar/']) {
+    await page.goto(BASE + yol, { waitUntil: 'load' });
+    const k = await page.$$eval('main li, main a, main article, main .k3', (a) => a.filter((x) => !x.closest('[data-kapak-sahne], .sayac') && getComputedStyle(x).transformStyle === 'preserve-3d').map((x) => x.className));
+    assert.deepEqual(k, [], yol);
+  }
 }));
 test('temel', 'klavye: “içeriğe geç” ilk odakta görünür, menü klavyeyle açılır', sayfada(MASAUSTU, {}, async ({ page }) => {
   await git(page, '/');

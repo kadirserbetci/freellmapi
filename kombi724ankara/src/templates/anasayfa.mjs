@@ -9,14 +9,14 @@ import { kb } from '../../content/bilgi-merkezi.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page, faqSchema } from './layout.mjs';
-import { araKart, faqList, formKart, googleMapsSection, img, waHref, yazKart } from './components.mjs';
+import { araKart, faqList, formKart, googleMapsSection, img, selfCheck, waHref, yazKart } from './components.mjs';
 import { hataKoduBolumu } from './markalar.mjs';
 import { hizmetKart, markaIzgarasi } from './ic.mjs';
 import { searchBox, konuListesi } from './kb.mjs';
 import { postCard } from './pages.mjs';
 import { anatomiBolumu, sistemBolumu } from './uc-boyut.mjs';
 import { kapakBolumu, talepMesaji } from './anaekran.mjs';
-import { bolgelerAna, nedenBiz, olcum, rakamlar, surecAna, talepAna, ucKontrol, ucretAna, yonlendirme } from './anabolum.mjs';
+import { bolgelerAna, nedenBiz, olcum, rakamlar, surecAna, talepAna, ucretAna, yonlendirme } from './anabolum.mjs';
 
 const ARIZA = '/kombi-teknik-bilgi-merkezi/kombi-arizalari/';
 
@@ -140,7 +140,7 @@ ${sistemBolumu({ cls: 'section' })}
 ${bilgi()}
 ${blog(posts)}
 ${sss()}
-${ucKontrol()}
+${selfCheck()}
 ${googleMapsSection()}
 ${sonCagri()}`;
 

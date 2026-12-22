@@ -186,7 +186,7 @@ export async function sistemKur(el, kombi, { sistem }) {
     kapat() { el.classList.remove('uc--hazir'); },
   });
   motor.kaydir(el, y.kay);
-  requestAnimationFrame(() => el.classList.add('uc--hazir'));
+  motor.hazir(el);
   api.alan = alan;
   return api;
 }

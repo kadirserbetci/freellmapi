@@ -12,6 +12,7 @@ export const kombiAl = (ayar) => (kombi ||= Kombi.yukle({ ...ayar, renderer: mot
 const hazirla = async (ayar) => {
   const k = await kombiAl(ayar);
   if ((await (hiz ||= motor.hizOlc(k, GORUNUM.kahraman))) > 60 && !ayar.zorla) throw Object.assign(new Error('Cihaz canlı 3D için yavaş'), { yavas: true });
+  if (motor.kayip) throw new Error('Ekran kartı bağlamı koptu'); // sonraki sahneler de hazır görselde kalır
   return k;
 };
 export const kahraman = async (el, ayar) => kahramanKur(el, await hazirla(ayar));

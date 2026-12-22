@@ -41,7 +41,7 @@
 .anatomi { position: relative; padding-block: 0 var(--bosluk); overflow: clip; background: #fff; }
 .anatomi__ic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .anatomi__sahne { min-width: 0; margin-inline: calc(var(--gutter) * -1) calc(var(--gutter-r) * -1); }
-.uc__dugme { display: flex; justify-content: center; gap: 8px; padding-inline: 12px; }
+.uc__dugme { position: relative; z-index: 2; display: flex; justify-content: center; gap: 8px; padding-inline: 12px; } /* sahnenin taşan kenarı düğmeleri örtmesin */
 .uc__dugme button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 650 .9rem/1.1 var(--font); cursor: pointer; transition: border-color .2s, background-color .2s; }
 .uc__dugme button:hover { border-color: var(--ink); }
 .uc__dugme .ico { width: 19px; height: 19px; color: var(--ember); }
@@ -71,6 +71,7 @@
 .pkart__uyari { display: flex; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--warn-soft); color: #5b3500; font-size: .9063rem; line-height: 1.5; }
 .pkart__uyari .ico { flex: none; width: 20px; height: 20px; color: var(--warn); }
 .pkart__yol { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
+.pkart__yol .btn { flex: 1 0 100%; }
 .pkart__yol .link-strong { min-height: 44px; font-size: .9375rem; }
 .anatomi__not { margin-top: 24px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
 .anatomi__liste { min-height: 32px; padding: 0; border: 0; background: none; color: var(--ink); font: 650 .9rem/1.4 var(--font); text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
@@ -110,7 +111,7 @@
 .anatomi--gece .uc::before { background: radial-gradient(circle, rgba(255, 122, 69, .6), rgba(255, 122, 69, .2) 44%, transparent 68%); }
 .anatomi--gece .uc::after { border: 4px dashed rgba(255, 138, 92, .85); }
 .anatomi--gece .uc__ac { background: #fff; color: var(--ink); }
-.anatomi--gece .uc__dugme button { border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .09); color: #fff; }
+.anatomi--gece .uc__dugme button { border-color: rgba(255, 255, 255, .3); background: #17345d; color: #fff; }
 .anatomi--gece .uc__dugme button:hover { border-color: #fff; }
 .anatomi--gece .uc__dugme .ico { color: var(--ember-on-dark); }
 .anatomi--gece .psec__b { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .08); color: #fff; }

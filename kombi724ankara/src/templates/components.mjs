@@ -10,7 +10,7 @@ import { services, formServiceOptions, formDistricts, formBrands } from '../cont
 import { districts, districtBySlug } from '../content/districts.mjs';
 import { blogCategories } from '../../content/blog-kategorileri.mjs';
 import { esc, html } from '../lib/html.mjs';
-import { icon, logoMark, gaugeSvg } from './icons.mjs';
+import { icon, logoMark } from './icons.mjs';
 import { sahneByKey } from '../../content/sahneler.mjs';
 
 // İletişim: "ara" telefon numarasını arar (tel:), "yaz" WhatsApp sohbetini hazır mesajla açar (wa.me).
@@ -322,20 +322,21 @@ export const faqList = (items, { idPrefix = 'sss', openFirst = true } = {}) => h
   )}
 </div>`;
 
-export const selfCheck = () => html`<section class="section section--check" aria-labelledby="kontrol-baslik">
-  <div class="wrap selfcheck">
-    <div class="selfcheck__gauge">${gaugeSvg({ value: 1.5 })}<p class="selfcheck__cap">Kombi soğukken ibre <strong>1–1,5 bar</strong> arasında olmalı.</p></div>
-    <div class="selfcheck__body">
-      <h2 id="kontrol-baslik">Servisi aramadan önce üç kontrol</h2>
-      <p>Bu kontroller kombinin kapağını açmadan, güvenle yapılabilir ve sorunu telefonda daha hızlı anlamamızı sağlar.</p>
-      <ol class="selfcheck__list">
-        <li><span><strong>Basınç göstergesi</strong> 1–2 bar aralığında mı? Çok düşükse kombi güvenlik nedeniyle çalışmayabilir.</span></li>
-        <li><span><strong>Gaz vanası</strong> açık mı, kombinin <strong>elektriği</strong> geliyor mu?</span></li>
-        <li><span><strong>Ekrandaki kodu</strong> not edin. Kombiyi en fazla bir kez resetleyin; hata tekrar ediyorsa denemeyi bırakın.</span></li>
+/** Servisi aramadan önce üç kontrol: 3D basınç göstergesi (ana sayfa, iletişim, SSS) */
+export const selfCheck = () => html`<section class="section kontrol" aria-labelledby="kontrol-baslik">
+  <div class="wrap kontrol__ic">
+    <figure class="kontrol__alet" data-gorunce>
+      <span class="kontrol__kadran">${img('uc-manometre', 'Kombi basınç göstergesi: ibre yeşil alanda, 1 ile 1,5 bar arasında', { sizes: '(min-width: 1000px) 420px, 72vw' })}<span class="kontrol__ibre" aria-hidden="true">${img('uc-ibre', '', { sizes: '(min-width: 1000px) 420px, 72vw' })}</span></span>
+      <figcaption>Kombi soğukken ibre <strong>1–1,5 bar</strong> arasında olmalı.</figcaption>
+    </figure>
+    <div>
+      <div class="ikibas"><h2 id="kontrol-baslik">Servisi aramadan önce üç kontrol</h2><p>Kombinin kapağını açmadan güvenle yapılır; sorunu daha hızlı anlamamızı sağlar.</p></div>
+      <ol class="kontrol__liste">
+        <li><strong>Basınç göstergesi</strong> 1–2 bar aralığında mı? Çok düşükse kombi güvenlik nedeniyle çalışmayabilir.</li>
+        <li><strong>Gaz vanası</strong> açık mı, kombinin <strong>elektriği</strong> geliyor mu?</li>
+        <li><strong>Ekrandaki kodu</strong> not edin. Kombiyi en fazla bir kez resetleyin; hata tekrar ediyorsa denemeyi bırakın.</li>
       </ol>
-      <aside class="callout callout--danger" aria-label="Gaz kokusu uyarısı">
-        <p>${icon('alert')}<span><strong>Gaz kokusu alırsanız</strong> kombiyi çalıştırmayın, elektrik anahtarlarına dokunmayın, gaz vanasını kapatın, ortamı havalandırın ve <strong>187 Doğal Gaz Acil</strong> hattını arayın.</span></p>
-      </aside>
+      <aside class="gazuyari" aria-label="Gaz kokusu uyarısı">${icon('alert')}<p><strong>Gaz kokusu alırsanız</strong> kombiyi çalıştırmayın, elektrik anahtarlarına dokunmayın. Gaz vanasını kapatın, ortamı havalandırın ve <strong>187 Doğal Gaz Acil</strong> hattını arayın.</p></aside>
     </div>
   </div>
 </section>`;

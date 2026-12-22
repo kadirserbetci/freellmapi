@@ -500,6 +500,7 @@
     // Adımlı form (adimlar.js) ve sayfadaki "servis kaydı" düğmeleri için
     form._oku = function () { return collect(form); };
     form._hatalar = function (kap) { return Object.keys(RULES).filter(function (n) { return form.elements[n] && kap.contains(form.elements[n]); }).map(function (n) { return validateField(form, n); }).filter(Boolean); };
+    form._alanaGit = function (el) { gorunurYap(el); el.focus(); }; // kapalı bölümdeyse önce onu açar
     form._basla = function () { // ilk boş zorunlu alana gider
       var el = ['ad', 'telefon', 'ilce', 'mahalle', 'adres', 'marka', 'ariza', 'kvkk'].map(function (n) { return form.elements[n]; }).filter(function (x) { return x && (x.type === 'checkbox' ? !x.checked : !clean(x.value)); })[0];
       if (el) { gorunurYap(el); el.focus({ preventScroll: true }); }

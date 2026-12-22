@@ -178,22 +178,3 @@ export const bolgelerAna = () => html`<section class="section bolgeana" id="bolg
     </div>
   </div>
 </section>`;
-
-// ---------------------------------------------------------------- servisi aramadan önce üç kontrol
-export const ucKontrol = () => html`<section class="section kontrol" aria-labelledby="kontrol-baslik">
-  <div class="wrap kontrol__ic">
-    <figure class="kontrol__alet" data-gorunce>
-      <span class="kontrol__kadran">${img('uc-manometre', 'Kombi basınç göstergesi: ibre yeşil alanda, 1 ile 1,5 bar arasında', { sizes: '(min-width: 1000px) 420px, 72vw' })}<span class="kontrol__ibre" aria-hidden="true">${img('uc-ibre', '', { sizes: '(min-width: 1000px) 420px, 72vw' })}</span></span>
-      <figcaption>Kombi soğukken ibre <strong>1–1,5 bar</strong> arasında olmalı.</figcaption>
-    </figure>
-    <div>
-      ${bas('kontrol-baslik', 'Servisi aramadan önce üç kontrol', 'Kombinin kapağını açmadan güvenle yapılır; sorunu daha hızlı anlamamızı sağlar.')}
-      <ol class="kontrol__liste">
-        <li><strong>Basınç göstergesi</strong> 1–2 bar aralığında mı? Çok düşükse kombi güvenlik nedeniyle çalışmayabilir.</li>
-        <li><strong>Gaz vanası</strong> açık mı, kombinin <strong>elektriği</strong> geliyor mu?</li>
-        <li><strong>Ekrandaki kodu</strong> not edin. Kombiyi en fazla bir kez resetleyin; hata tekrar ediyorsa denemeyi bırakın.</li>
-      </ol>
-      <aside class="gazuyari" aria-label="Gaz kokusu uyarısı">${icon('alert')}<p><strong>Gaz kokusu alırsanız</strong> kombiyi çalıştırmayın, elektrik anahtarlarına dokunmayın. Gaz vanasını kapatın, ortamı havalandırın ve <strong>187 Doğal Gaz Acil</strong> hattını arayın.</p></aside>
-    </div>
-  </div>
-</section>`;

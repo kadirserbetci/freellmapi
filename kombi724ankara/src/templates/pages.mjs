@@ -22,7 +22,7 @@ import {
 } from './components.mjs';
 import {
   HOME, MAKET, esyaGorsel, finalCta, guvenSeridi, hizmetKart, hizmetKartlari, hizmetSatirlari, ikiBas, ilceListesi, kapakEylem, kesifBandi, makroGorsel, pageHero,
-  sayfaIci, sideCard, sssBolumu, surecBolumu, telSatir, ucGorsel, yanEsya,
+  sayfaIci, sideCard, sssBolumu, surecBolumu, telSatir, ucGorsel,
 } from './ic.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 
@@ -580,15 +580,15 @@ ${selfCheck()}`;
 export function formPage() {
   const crumbs = [HOME, { name: 'Servis Kaydı', path: '/servis-kaydi/' }];
   const body = html`${pageHero({
-    crumbs, tur: 'form',
+    crumbs, tur: 'esya',
     h1: 'Online Servis Kaydı',
     lead: html`Formu doldurun ve “WhatsApp ile Gönder” düğmesine dokunun; talebiniz hazır bir mesaj olarak WhatsApp’ta açılır. Acil durumlarda <a href="${telHref}" data-track="phone_click" data-loc="servis-kaydi-ust">${site.phone.display}</a> numarasını arayın.`,
+    media: esyaGorsel('uc-kayit', 'Servis kaydı ekranı açık telefon, randevu takvimi ve servis formu (3D çizim)', { sizes: '(min-width: 900px) 46vw, 1px' }),
   })}
 <section class="section section--form section--tight" id="servis-kaydi" aria-label="Servis kayıt formu">
   <div class="wrap form-layout form-layout--form-first">
     ${serviceForm({ id: 'servis-formu', title: 'Servis Kaydı Aç' })}
     <div class="form-layout__aside form-layout__aside--after">
-      ${yanEsya('uc-kayit')}
       <h2 class="form-layout__title">Nasıl çalışır?</h2>
       <ol class="steps-inline">
         <li>Formu doldurun; hata kodu veya fotoğraf varsa ekleyin.</li>

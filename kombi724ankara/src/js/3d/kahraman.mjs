@@ -40,6 +40,6 @@ export function kahramanKur(el, kombi) {
     kapat() { el.classList.remove('uc--hazir'); },
   });
   olc(); y.kay.ata(y.kay.h);
-  requestAnimationFrame(() => el.classList.add('uc--hazir'));
+  motor.hazir(el);
   return alan;
 }

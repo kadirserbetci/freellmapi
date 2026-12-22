@@ -1,5 +1,5 @@
 // Servis formunun dört adımı: İletişim → Adres → Kombi → Gönder. Adım değişince form, bir kutunun yan yüzüne döner gibi 3D geçer.
-// JS yoksa bütün alanlar alt alta görünür. Alan denetimi ve WhatsApp mesajı site.js'tedir (form._hatalar, form._oku).
+// JS yoksa bütün alanlar alt alta görünür. Alan denetimi ve WhatsApp mesajı site.js'tedir (form._hatalar, form._oku, form._alanaGit).
 (function () {
   'use strict';
   var d = document, az = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,7 +53,7 @@
     }
     function ilerle() {
       var h = form._hatalar(adim[simdi]);
-      if (h.length) h[0].el.focus(); else goster(simdi + 1, true);
+      if (h.length) form._alanaGit(h[0].el); else goster(simdi + 1, true);
     }
 
     // Seçimlerin özeti: ara adımlarda diğer adımların bilgisi, son adımda tamamı. Dokununca ilgili adıma döner.
@@ -76,7 +76,7 @@
       });
     }
 
-    git.forEach(function (b, i) { b.addEventListener('click', function () { if (i > simdi) { var h = form._hatalar(adim[simdi]); if (h.length) { h[0].el.focus(); return; } } goster(i, true); }); });
+    git.forEach(function (b, i) { b.addEventListener('click', function () { if (i > simdi) { var h = form._hatalar(adim[simdi]); if (h.length) { form._alanaGit(h[0].el); return; } } goster(i, true); }); });
     geri.addEventListener('click', function () { goster(simdi - 1, true); });
     ileri.addEventListener('click', ilerle);
     form.addEventListener('change', ozetYaz);

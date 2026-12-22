@@ -107,7 +107,7 @@ export function anatomiKur(el, kombi) {
         fov: 24, oran: 1,
       }, en, boy);
       kombi.ciz(r);
-      alan.kenar = q; // odakta tuvalin dışına taşan parçalar kenarda söner
+      alan.kenar = Math.min(1, q * 3); // yaklaşırken tuvalin dışına taşan parçalar kenarda söner
       const gor = yumusak(y.kapak.d, 0.7, 1);
       for (const n of kombi.noktalar(en, boy)) {
         const b = isaret[n.ad]; if (!b) continue;
@@ -120,7 +120,7 @@ export function anatomiKur(el, kombi) {
     kapat() { kok.classList.remove('uc--hazir'); el.classList.remove('uc--hazir'); },
   });
   motor.kaydir(el, y.kay);
-  requestAnimationFrame(() => { el.classList.add('uc--hazir'); kok.classList.add('uc--hazir'); });
+  motor.hazir(el, kok);
   api.alan = alan;
   return api;
 }
