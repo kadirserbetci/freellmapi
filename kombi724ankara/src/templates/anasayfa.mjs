@@ -9,9 +9,9 @@ import { kb } from '../../content/bilgi-merkezi.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page, faqSchema } from './layout.mjs';
-import { araKart, faqList, formKart, googleMapsSection, img, selfCheck, waHref, yazKart } from './components.mjs';
+import { faqList, googleMapsSection, img, selfCheck, waHref, yazKart } from './components.mjs';
 import { hataKoduBolumu } from './markalar.mjs';
-import { hizmetKart, markaIzgarasi } from './ic.mjs';
+import { finalCta, hizmetKart, markaIzgarasi } from './ic.mjs';
 import { searchBox, konuListesi } from './kb.mjs';
 import { postCard } from './pages.mjs';
 import { anatomiBolumu, sistemBolumu } from './uc-boyut.mjs';
@@ -110,17 +110,6 @@ const sss = () => html`<section class="section sssana" id="sss" aria-labelledby=
   </div>
 </section>`;
 
-const sonCagri = () => html`<section class="son" aria-labelledby="son-cta-baslik">
-  <div class="son__kart">
-    <div class="son__yazi">
-      <h2 id="son-cta-baslik">Kombiniz İçin Profesyonel Teknik Destek Alın.</h2>
-      <p>Servis talebinizi oluşturun ya da hemen bizimle iletişime geçin. Talepler ${site.hours.label} alınır.</p>
-      <div class="son__yol">${yazKart({ msg: talepMesaji, loc: 'son-cta' })}${araKart({ loc: 'son-cta' })}${formKart({ href: '#kayit', loc: 'son-cta' })}</div>
-    </div>
-    <div class="son__arac" aria-hidden="true">${img('uc-arac', '', { sizes: '(min-width: 1000px) 640px, 94vw' })}</div>
-  </div>
-</section>`;
-
 export function homePage(posts = []) {
   const body = html`${kapakBolumu()}
 ${yonlendirme()}
@@ -142,7 +131,7 @@ ${blog(posts)}
 ${sss()}
 ${selfCheck()}
 ${googleMapsSection()}
-${sonCagri()}`;
+${finalCta({ title: 'Kombiniz İçin Profesyonel Teknik Destek Alın.', text: `Servis talebinizi oluşturun ya da hemen bizimle iletişime geçin. Talepler ${site.hours.label} alınır.`, waMsg: talepMesaji, formHref: '#kayit' })}`;
 
   return page({
     path: '/',

@@ -1,96 +1,93 @@
 # Tasarım sistemi
 
-Tek kaynak: `src/assets/css/site.css` (`:root` değişkenleri). Bu belge, değişkenlerin ve bileşenlerin ne zaman, nasıl kullanılacağını açıklar.
+Renk, yazı ve ölçü değişkenleri `src/assets/css/site.css` (`:root`) dosyasındadır. Renkler, yazı tipi ve bileşen stilleri orijinal siteden gelir; bu sürüm onları 3D ile geliştirir.
 
-## 1. Tasarım ilkeleri
+## 1. İlkeler
 
-1. **Önce eylem:** Her sayfanın ilk ekranında “Servis kaydı oluştur”, “Ara” ve “WhatsApp” görünür; mobilde alt sabit çubukta her zaman erişilebilir.
-2. **Tek cesur unsur:** Ana hero’daki geniş, büyük harf başlık ve manometre motifi. Geri kalan her şey sakin ve düzenli.
-3. **Bilgi hiyerarşisi:** Kurumsal üretici sitelerindeki gibi açık bölüm başlıkları, kısa giriş, kartlar ve tablo; süs yerine bilgi.
-4. **Doğrulanabilirlik:** Uydurma sayı, puan, yorum, rozet gösterilmez. Güven unsurları yalnızca gerçek bilgilerden kurulur (adres, telefon, hizmet bölgesi, çalışma ilkeleri, kaynak belgeler).
-5. **Erişilebilirlik:** WCAG 2.2 AA kontrastı, 44×44px dokunma alanı, görünür odak halkası, klavye ile tam kullanım, `prefers-reduced-motion` desteği.
+1. **Zemin beyazdır.** Porselen (`--porcelain`) yalnız kart içinde, lacivert yalnız ana ekranda, sayfanın içine oturan yuvarlak köşeli panolarda, üst şeritte ve alt bilgide kullanılır.
+2. **Önce eylem.** Servis kaydı, telefon ve WhatsApp her sayfanın başında ve sonunda vardır; telefonda alt çubuk hep ekrandadır.
+3. **Cesaret tek yerde.** Gerçek geometrili 3D kombi. Çevresindeki her şey sakin durur.
+4. **Yalnız doğru bilgi.** Uydurma puan, yorum, sayı, sertifika, yetki ya da fiyat yazılmaz.
+5. **Herkes kullanabilir.** WCAG 2.2 AA kontrastı, en az 44 px dokunma alanı, görünür odak, tam klavye kullanımı, “hareketi azalt” desteği. 3D’nin anlattığı her şey yazıyla da vardır.
 
-## 2. Değişkenler (tokens)
+## 2. Değişkenler
 
 ### Renk
 
-| Değişken | Değer | Kullanım | Kontrast |
-| --- | --- | --- | --- |
-| `--navy` | `#0B2545` | Başlık, koyu bant, footer | Beyazla 15,4:1 |
-| `--navy-2` / `--navy-3` | `#13315C` / `#1F4472` | Koyu bant kartı, hover | |
-| `--ember` | `#E03400` | Birincil buton zemini, simge, vurgu çizgisi | Beyaz yazı 4,5:1 |
-| `--ember-strong` | `#BD2E0A` | Hover, beyaz üstünde vurgu metni | Beyazla 5,9:1 |
-| `--ember-soft` | `#FDE9E1` | Simge kutusu, rozet zemini | |
-| `--ember-on-navy` | `#FF7A45` | Lacivert üstünde vurgu metni | Lacivertle 5,9:1 |
-| `--wa` / `--wa-strong` | `#0E7A3E` / `#0A6332` | Yalnızca WhatsApp | Beyaz yazı 5,4:1 |
-| `--paper` / `--porcelain` / `--mist` | `#FFF` / `#F3F6F9` / `#E6ECF2` | Zeminler | |
-| `--line` | `#D5DDE7` | Kenarlık, ayraç | |
-| `--text` / `--muted` / `--steel` | `#13223A` / `#4D5B70` / `#5A6B85` | Metin | Beyazla 15,1 / 6,9 / 5,4:1 |
-| `--ok`, `--cold`, `--warn`, `--danger` (+ `-soft`) | | Durum: güvenli kontrol, bilgi, uyarı, tehlike | |
+| Değişken | Değer | Kullanım |
+| --- | --- | --- |
+| `--ink`, `--ink-2`, `--ink-3` | `#0b2545`, `#13315c`, `#1f4472` | Başlıklar, lacivert panolar, üst şerit |
+| `--gece` | `#071a31` | Alt bilgi |
+| `--ember` | `#e03400` | Servis kaydı düğmesi, simge, vurgu (beyaz yazı 4,5:1) |
+| `--ember-strong` | `#bd2e0a` | Üzerine gelince; beyaz zeminde küçük vurgu metni (5,9:1) |
+| `--ember-on-dark` | `#ff7a45` | Lacivert zeminde vurgu metni (5,9:1) |
+| `--wa` | `#0e7a3e` | Yalnız WhatsApp (beyaz yazı 5,4:1) |
+| `--porcelain`, `--mist` | `#f3f6f9`, `#e6ecf2` | Kart içi yüzey |
+| `--line`, `--alan-cizgi` | `#d5dde7`, `#7c8ba1` | Kart kenarı; form alanı kenarı (3,5:1) |
+| `--text`, `--muted`, `--steel` | `#13223a`, `#4d5b70`, `#5a6b85` | Metin |
 
-### Tipografi
+**Eylem renkleri sabittir:** servis kaydı turuncu, WhatsApp yeşil, telefon lacivert (lacivert zeminde beyaz). Telefondaki alt çubukta ARA turuncu, WHATSAPP yeşildir.
+
+### Yazı
+
+**Archivo** (değişken genişlik, kendi sunucumuzdan). Başlık ve düğmeler geniş ve büyük harflidir; metin normal genişliktedir.
 
 | Değişken | Değer | Kullanım |
 | --- | --- | --- |
-| `--fs-hero` | `clamp(2.3rem, 1.15rem + 4.3vw, 4.5rem)` | Yalnızca ana sayfa H1 |
-| `--fs-h1` | `clamp(2rem, 1.45rem + 2.2vw, 3.1rem)` | Alt sayfa H1 |
-| `--fs-h2` | `clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem)` | Bölüm başlığı |
-| `--fs-h3` | `1.2rem` | Kart başlığı |
-| `--fs-body` / `--fs-small` / `--fs-xs` | 17 / 15 / 13px | Metin |
+| `--fs-hero` | `clamp(2.3rem, 1.15rem + 4.3vw, 4.5rem)` | Ana sayfa H1 |
+| `--fs-h1` | `clamp(2rem, 1.45rem + 2.2vw, 3.1rem)` | İç sayfa H1 |
+| `--fs-ed` | `clamp(1.6rem, 1.2rem + 1.75vw, 2.6rem)` | Ana sayfa bölüm başlığı |
+| `--fs-h2`, `--fs-h3` | `clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem)`, `1.2rem` | İç sayfa bölüm ve kart başlığı |
+| `--fs-body`, `--fs-small`, `--fs-xs` | 17, 15, 13 px | Metin |
 
-Başlık genişliği: H1 `font-stretch: 118–125%`, H2 `112%`, H3 `106%`. Metin satır uzunluğu en fazla `68ch`.
+Büyük harfe çevirme CSS ile yapılır (`lang="tr"` sayesinde i → İ doğru çıkar). Metin satırı en çok 68 karakterdir.
 
-### Ölçü ve yüzey
+### Ölçü
 
-- Kap genişliği `--wrap: 1200px`; başlık ve geniş bölümler 1360px.
-- Boşluk ölçeği (px): 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48 · 64 · 96. Bölüm dikey boşluğu `clamp(56px, 8vw, 104px)`.
-- Köşe: `--radius-s` 10px (alan, rozet), `--radius` 14px (kart), `--radius-l` 20px (hero görseli, büyük panel).
-- Gölge: `--shadow-1` (kart), `--shadow-2` (açılır menü, öne çıkan panel). Koyu bantta gölge yok.
+Kap `--wrap` 1200 px; lacivert panolar 40 px daha geniştir. Bölüm arası `--bosluk`: `clamp(48px, 7.4vw, 104px)`. Köşeler: alan 10, kart 14, büyük pano 20–26 px. Gölgeler lacivert tonludur (`--shadow-1`, `--shadow-2`, `--govde-golge`).
 
-## 3. Bileşenler
+## 3. Stil dosyaları
 
-| Bileşen | Sınıf / işlev | Not |
+| Dosya | İçerik | Yüklendiği yer |
 | --- | --- | --- |
-| Buton | `.btn` + `--ember` (birincil), `--navy`, `--wa`, `--outline`, `--light`; boyut `--sm`, `--lg`, `--block` | Ekranda tek birincil (turuncu) buton. Telefon butonunda numara `.btn__num` ile görünür. |
-| Eylem satırı | `.cta-row` | Mobilde 2 sütun; birincil buton tam genişlik. |
-| Üst şerit | `topbar()` | Masaüstünde adres, çalışma bilgisi, telefon. |
-| Başlık ve menü | `header()` | Masaüstünde açılır menüler (Hizmetler, Teknik Bilgi Merkezi), mobilde tam ekran panel; menü içinde Ara / WhatsApp / Servis kaydı. |
-| Hero | `.hero` | Ana sayfa: büyük harf H1, alt başlık, üç eylem, hızlı talep kartı, fotoğraf + manometre göstergesi. |
-| Görev kartları | `.tasks` | Hero altı: Servis kaydı · Hata kodumu bul · Kombim çalışmıyor. |
-| Güven şeridi | `trustStrip()` | Yalnızca doğrulanabilir bilgiler. |
-| Hizmet kartı | `featureCard()` | Fotoğraf, başlık, kısa açıklama, “Ayrıntılar” bağlantısı. |
-| Belirti listesi | `.symptoms` | Belirti → arıza rehberi sayfası. |
-| Süreç | `processSteps()` | Numaralı 4 adım. |
-| Bilgi kartı | `.kcard` | Bilgi merkezi kategorisi/konusu; simge veya şema küçük resmi. |
-| Kombi kesit şeması | `boilerDiagram({ highlight })` | Özgün SVG; parça sayfasında ilgili parça turuncu vurgulanır, diğerleri çelik. |
-| Bilgi kutuları | `.note--safe` (yeşil: kullanıcı yapabilir), `.note--stop` (kırmızı: yapmayın), `.note--info` (mavi), `.note--source` (kaynak belge) | Bilgi merkezi ve hata kodu sayfalarında tutarlı. |
-| Hata kodu tablosu | `.codes` | Kod · anlamı · olası nedenler · kullanıcı ne yapabilir; mobilde kart görünümü; arama kutusu. |
-| İçindekiler | `.toc` | Uzun yazılarda başlıklardan otomatik; masaüstünde yan sütunda yapışkan. |
-| SSS | `faqList()` | `<details>`; aynı sorular FAQPage şemasına girer. |
-| Form | `serviceForm()` | Adım adım gruplar, satır içi doğrulama, fotoğraf yükleme (en fazla 3 × 5 MB), KVKK onayı. |
-| Blog kartı | `.post-card` | Kapak, kategori, başlık, özet, okuma süresi. |
-| Filtre çubuğu | `.filters` | Blog ve bilgi merkezi: kategori çipleri + arama. |
-| Sayfalama | `.pager` | Önceki/sonraki ve sayfa numaraları. |
-| Kapanış CTA | `finalCta()` | Lacivert bant, telefon + WhatsApp + form. |
-| Alt sabit çubuk | `actionBar()` | Mobil/tablet: Ara · WhatsApp · Servis kaydı; güvenli alan boşluklu. |
-| Yönetim paneli | `/yonetim/` | Ayrı, sade arayüz: liste, filtre, durum rozeti, ayrıntı çekmecesi. |
+| `site.css` | Değişkenler, temel öğeler, düğmeler, ortak bileşenler | Bütün sayfalar (tek pakette) |
+| `kabuk.css` | Üst menü, telefon menüsü, alt çubuk, alt bilgi | ″ |
+| `form.css` | Servis formu ve adımları | ″ |
+| `uc.css` | 3D panolar, işaret noktaları, sayfa geçişi | ″ |
+| `bolumler.css` | Hizmet kartları, marka ızgarası, hata kodu ekranı, süreç, SSS, kapanış panosu | ″ |
+| `ic.css` | İç sayfa üst bölümleri ve düzenleri | ″ |
+| `ana.css` | Ana ekran ve ana sayfaya özel bölümler | Yalnız ana sayfa |
 
-### Durum rozetleri (yönetim paneli)
+Sınırlar (gzip): ortak paket 34 KB, ana sayfa eki 16 KB. `tests/check.mjs` denetler. Artan kuralları `node scripts/css-temizle.mjs` bulur.
 
-| Durum | Renk |
-| --- | --- |
-| Yeni | Turuncu |
-| İletişime geçildi | Mavi |
-| Randevu verildi | Lacivert |
-| Tamamlandı | Yeşil |
-| İptal | Gri |
+CSP satır içi stil ve betiğe izin vermez: şablonda `style="…"` yazılmaz.
 
-## 4. Hareket
+## 4. Bileşenler
 
-Süre 150–220 ms, `ease-out`. Yalnızca hover, açılır menü ve SSS açılışı. `prefers-reduced-motion: reduce` durumunda geçişler kapanır. Kayan banner, otomatik oynayan video ve paralaks yok.
+| Bileşen | Kaynak | Not |
+| --- | --- | --- |
+| Düğme | `.btn` + `--ember`, `--ink`, `--wa`, `--outline` | Bağlantı ve düğmelerin sonuna ok işareti konmaz |
+| Eylem kartı | `araKart`, `yazKart`, `formKart`, `gonderKart` (`components.mjs`) | Simge, eylem, kısa açıklama |
+| İç sayfa üst bölümü | `pageHero()` (`ic.mjs`) | `boy: buyuk` hizmet, marka, bölge; `sade` okuma sayfaları |
+| Kapanış panosu | `finalCta()` (`ic.mjs`) | Bütün sayfalarda aynı: üç yol ve gece ışığında servis aracı |
+| Hizmet kartı | `hizmetKart()` (`ic.mjs`) | 3D çizim, kısa açıklama |
+| 3D pano | `anatomiBolumu()`, `sistemBolumu()` (`uc-boyut.mjs`) | Bkz. `design/uc-boyut.md` |
+| Servis formu | `serviceForm()` (`components.mjs`) + `adimlar.js` | Dört adım; adım betiği yüklenmezse tek uzun form olarak çalışır |
+| Süreç | `processSteps()` | Dört 3D çizim, bağlayan çizgi kaydırdıkça uzar |
+| Hata kodu ekranı | `hataKoduBolumu()` (`markalar.mjs`) | Kod ve marka servis kaydına taşınır; teşhis yazılmaz |
+| Üç kontrol | `selfCheck()` | 3D manometre |
+| SSS | `faqList()` | `<details>`; aynı sorular FAQPage şemasına girer |
+| Alt çubuk | `actionBar()` | ARA ve WHATSAPP; 1100 px altında |
 
-## 5. Görseller
+## 5. Hareket
 
-- `img()` yardımcısı: AVIF + WebP `srcset`, `width/height` (yerleşim kayması yok), ilk ekran dışındakiler `loading="lazy"`.
-- Her lisanslı fotoğrafın altında kısa atıf (`figcaption`), tam liste `/gorsel-kaynaklari/`.
-- Alt metin, görselde ne olduğunu anlatır; anahtar kelime doldurulmaz.
+- Hareket bir şeyi anlatır: kapağın açılması, parçanın öne gelmesi, suyun yolu, adımın değişmesi, aracın gelmesi.
+- Kaydırma ele geçirilmez, uzun sabitlenmiş bölüm yoktur, içerik animasyonu beklemez.
+- Süre 150–600 ms (`--ease-out`). Sürekli dönen animasyon yalnız ana ekrandadır ve `transform`/`opacity` kullanır.
+- `prefers-reduced-motion: reduce` açıksa hepsi durur.
+
+## 6. Görseller
+
+- `img()` / `picture()`: AVIF + WebP, `srcset`, `width` ve `height` (yerleşim kaymaz); ilk ekran dışındakiler `loading="lazy"`.
+- Gerçek saha fotoğrafları (`saha-*`) yalnız “Sahadan gerçek kareler” bölümlerindedir. Yapay zekâ görselleri “Temsilî görsel” notu taşır. Tam liste: `/gorsel-kaynaklari/`.
+- Alt metin görselde ne olduğunu anlatır; süs görsellerinde boş bırakılır.

@@ -299,7 +299,7 @@ def kur(ad, mlz):
         agac(p, x, y, R.uniform(0.78, 1.12), i % 3 == 0, R)
     nesneye(t, mlz, 40).location.z += Z0; nesneye(p, mlz, 40).location.z += Z0
     if van:
-        x, y, r = van; a = E.arac(mlz); a.matrix_world = T(x, y, Z0 + 0.045, 0, 0, r, 0.31)
+        x, y, r = van; a = E.arac_sade(mlz); a.matrix_world = T(x, y, Z0 + 0.045, 0, 0, r, 0.31)
     return hedef
 
 

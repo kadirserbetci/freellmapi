@@ -197,24 +197,39 @@
   .sssana__bas { position: sticky; top: calc(var(--header-h) + 36px); }
 }
 
-/* ---------------------------------------------------------------- son çağrı */
-.soncagri { position: relative; overflow: clip; isolation: isolate; border-top: 1px solid var(--line); background: #fff; }
-.soncagri__ic { display: grid; padding-block: clamp(52px, 7vw, 92px); }
-.soncagri h2 { max-width: 19ch; font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.1rem); font-weight: 800; font-stretch: 118%; line-height: 1.04; text-wrap: balance; }
-.soncagri__tel { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; color: var(--ember); font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.9rem); font-weight: 800; font-stretch: 115%; line-height: 1.1; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
-.soncagri__tel:hover { color: var(--ember-strong); }
-.soncagri__yol { display: grid; gap: 10px; margin-top: 24px; }
-.soncagri__not { margin-top: 18px; color: var(--muted); font-size: .9688rem; }
-.soncagri__gorsel { display: none; }
-@media (min-width: 1000px) and (max-width: 1199px) { :is(.soncagri__yol, .kyol) .eylem__ok { display: none; } .soncagri__yol .eylem__metin strong { font-size: .9375rem; letter-spacing: 0; white-space: nowrap; } }
-@media (min-width: 640px) { .soncagri__yol { grid-template-columns: 1fr 1fr; gap: 12px; max-width: 660px; } .soncagri__yol > .eylem:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* ---------------------------------------------------------------- kapanış panosu: bütün sayfalarda aynıdır */
+.olcum__kart, .son__kart { background: radial-gradient(90% 80% at 0 0, rgba(224, 52, 0, .34), transparent 60%), radial-gradient(80% 90% at 100% 100%, rgba(58, 126, 200, .42), transparent 62%), var(--ink); color: #fff; }
+.son { padding: 0 10px clamp(28px, 4vw, 56px); }
+.son__kart { display: grid; grid-template-columns: minmax(0, 1fr); max-width: calc(var(--wrap) + 40px); margin-inline: auto; overflow: clip; border-radius: 26px; box-shadow: 0 40px 60px -40px rgba(11, 37, 69, .7); }
+.son__yazi { position: relative; z-index: 1; padding: 32px 20px 0; }
+.son h2 { color: #fff; font-size: clamp(1.45rem, 1.08rem + 1.72vw, 2.45rem); line-height: 1.08; text-wrap: balance; }
+.son__yazi p { margin-top: 12px; color: #cfd9e6; max-width: 48ch; }
+.son__yol { display: grid; gap: 10px; margin-top: 22px; }
+:is(.son, .olcum) .eylem--ara { background: #fff; color: var(--ink); }
+:is(.son, .olcum) .eylem--ara .eylem__ikon { background: var(--ink); color: #fff; }
+.son__tasit { position: relative; width: 116%; margin: 4px 0 -4% -8%; }
+.son__tasit img { position: relative; display: block; width: 100%; height: auto; }
+.son__isik { position: absolute; inset: 0 -8% -30%; background: radial-gradient(30% 11% at 82% 73%, rgba(255, 236, 204, .3), transparent), radial-gradient(50% 42% at 50% 42%, rgba(96, 152, 224, .46), transparent); }
+.son__far { position: absolute; left: 69.6%; top: 63.2%; width: 24%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(255, 250, 238, .75), rgba(190, 216, 255, .24) 24%, transparent); }
+.son__far--2 { left: 85.5%; top: 58.4%; width: 12%; }
+@media (min-width: 640px) { .son__yazi { padding: 42px 38px 0; } .son__yol { grid-template-columns: 1fr 1fr; } .son__yol > :last-child { grid-column: 1 / -1; } }
+@media (min-width: 1000px) and (max-width: 1279px) { .son__yol { grid-template-columns: 1fr; } }
+@media (min-width: 1280px) { .son__yol > :not(:last-child) .eylem__ok { display: none; } }
 @media (min-width: 1000px) {
-  .soncagri__ic { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 24px; }
-  .soncagri__gorsel { display: block; position: relative; height: 100%; }
-  .soncagri__img { position: absolute; left: 50%; top: 50%; width: 470px; height: auto; max-width: none; translate: -50% -49%; }
+  .son { padding-inline: 24px; }
+  .son__kart { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
+  .son__yazi { padding: 56px 0 56px 56px; }
+  .son__tasit { width: 124%; margin: 0 0 0 -13%; }
 }
-
-/* ---------------------------------------------------------------- derinlik: kapak yazısı geride kalır, hizmet kartları perspektifle yerine oturur */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { /* araç, kaydırdıkça sahneye girer; durunca farları yanar */
+    .son__arac { view-timeline: --arac; }
+    .son__tasit { animation: arac-gel linear both; animation-timeline: --arac; animation-range: entry 0% cover 48%; }
+    .son__far { animation: far-yan linear both; animation-timeline: --arac; animation-range: cover 34% cover 52%; }
+  }
+}
+@keyframes arac-gel { from { transform: translate(-7%, -9%) scale(.74); } to { transform: none; } }
+@keyframes far-yan { from { opacity: 0; } 30% { opacity: 1; } 50% { opacity: .2; } to { opacity: 1; } }
 
 /* ---------------------------------------------------------------- üç kontrol: manometre */
 .kontrol { overflow: clip; } /* dönen ibrenin köşeleri sayfayı yana taşırmasın */

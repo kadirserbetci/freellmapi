@@ -75,6 +75,20 @@ def gece():
     isik('on', (2.6, -14.0, 5.2), (0.2, 0, 3.7), 5.0, 5.0, 60, (0.80, 0.90, 1.0), math.radians(60))
 
 
+def gece_dis():
+    """Lacivert panellerdeki araç için dış gece ışığı: serin ana ışık, arkadan turuncu ve mavi kenar ışığı."""
+    w = bpy.data.worlds.new('gece_dis'); bpy.context.scene.world = w; w.use_nodes = True
+    nt = w.node_tree; bg = nt.nodes['Background']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); mr = nt.nodes.new('ShaderNodeMapRange')
+    mr.inputs['From Min'].default_value = -1; mr.inputs['From Max'].default_value = 1; mr.inputs['To Min'].default_value, mr.inputs['To Max'].default_value = 0.05, 0.42
+    nt.links.new(tc.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], mr.inputs['Value']); nt.links.new(mr.outputs[0], bg.inputs['Strength'])
+    bg.inputs['Color'].default_value = (0.26, 0.42, 0.76, 1)
+    isik('ana', (-7.0, -13.0, 9.5), (-0.5, 0, 3.0), 6.0, 6.0, 1080, (0.88, 0.94, 1.0))
+    isik('on', (10.5, -12.0, 5.0), (2.0, -0.5, 2.8), 4.0, 4.0, 330, (0.84, 0.91, 1.0))
+    isik('kor', (10.0, 6.0, 7.0), (1.5, 0, 3.4), 2.4, 5.0, 1500, (1.0, 0.36, 0.09))
+    isik('mavi', (-10.5, 5.5, 8.5), (-1.5, 0, 3.6), 3.0, 5.0, 900, (0.34, 0.56, 1.0))
+
+
 def kamera(hedef, uzaklik, yatay, dikey, fov, en, boy, kaydir=(0, 0)):
     """yatay/dikey: derece (yatay 0 = tam ön, + sağdan). fov: DİKEY görüş açısı (three.js ile aynı)."""
     a, b = math.radians(yatay), math.radians(dikey)

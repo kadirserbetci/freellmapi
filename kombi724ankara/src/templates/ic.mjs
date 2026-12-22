@@ -4,7 +4,7 @@ import { site } from '../config.mjs';
 import { BRANDS } from '../content/markalar.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
-import { breadcrumbs, faqList, formKart, img, orderedDistricts, processSteps, telHref, waHref, yazKart } from './components.mjs';
+import { araKart, breadcrumbs, faqList, formKart, img, orderedDistricts, processSteps, telHref, waHref, yazKart } from './components.mjs';
 import { brandLogo, markaModelHref, modelSayisi } from './markalar.mjs';
 
 export const HOME = { name: 'Ana Sayfa', path: '/' };
@@ -159,16 +159,15 @@ export const sssBolumu = ({ baslik = 'Sık sorulan sorular', metin = 'Yanıtın�
   </div>
 </section>`;
 
-/** Son çağrı */
-export const finalCta = ({ title = 'Kombiniz için teknik destek alın', text = `Servis talepleri ${site.hours.label} alınır.`, waMsg, loc = 'son-cta', formHref = '/servis-kaydi/' } = {}) => html`<section class="soncagri soncagri--ic" aria-labelledby="son-cta-baslik">
-  <div class="wrap soncagri__ic">
-    <div class="soncagri__yazi">
+/** Kapanış panosu: üç yol (WhatsApp, telefon, servis kaydı) ve gece ışığında servis aracı. Bütün sayfalarda aynıdır. */
+export const finalCta = ({ title = 'Kombiniz için teknik destek alın', text = `Servis talepleri ${site.hours.label} alınır.`, waMsg, loc = 'son-cta', formHref = '/servis-kaydi/' } = {}) => html`<section class="son" aria-labelledby="son-cta-baslik">
+  <div class="son__kart">
+    <div class="son__yazi">
       <h2 id="son-cta-baslik">${title}</h2>
-      <a class="soncagri__tel" href="${telHref}" data-track="phone_click" data-loc="${loc}" aria-label="Telefonla arayın: ${site.phone.display}">${site.phone.display}</a>
-      <div class="soncagri__yol">${formKart({ href: formHref, loc })}${yazKart({ msg: waMsg, loc })}</div>
-      <p class="soncagri__not">${text}</p>
+      <p>${text}</p>
+      <div class="son__yol">${yazKart({ msg: waMsg, loc })}${araKart({ loc })}${formKart({ href: formHref, loc })}</div>
     </div>
-    <div class="soncagri__gorsel" aria-hidden="true">${img('uc-kapali', '', { sizes: '(min-width: 1000px) 460px, 1px', cls: 'soncagri__img' })}</div>
+    <div class="son__arac" aria-hidden="true"><div class="son__tasit"><i class="son__isik"></i>${img('gece-arac', '', { sizes: '(min-width: 1000px) 800px, 112vw' })}<i class="son__far"></i><i class="son__far son__far--2"></i></div></div>
   </div>
 </section>`;
 

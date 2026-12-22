@@ -560,7 +560,6 @@
 @supports (overflow-anchor: auto) { .is-home main > section:nth-of-type(n + 3):not(.acik) { content-visibility: auto; contain-intrinsic-size: auto 1000px; } }
 .is-home main > .section { padding-block: 0 var(--bosluk); }
 .is-home main > .yonlen { padding-top: clamp(40px, 5.4vw, 76px); }
-.olcum__kart, .son__kart { background: radial-gradient(90% 80% at 0 0, rgba(224, 52, 0, .34), transparent 60%), radial-gradient(80% 90% at 100% 100%, rgba(58, 126, 200, .42), transparent 62%), var(--ink); color: #fff; }
 /* Kartın içindeki derinlik (preserve-3d + translateZ) yalnız fareyle eğilirken açıktır: Safari, duran kartlarda böyle katmanları
    kaydırma sırasında kartından koparıp sayfanın üstünde bırakıyor. */
 .k3 { transition: transform .6s var(--ease-out), box-shadow .3s, border-color .2s; }
@@ -804,17 +803,3 @@
 .sorkart p { margin: 10px 0 16px; color: var(--muted); }
 .sssana .sssana__ic { gap: 60px; }
 @media (min-width: 1000px) { .sssana .sssana__ic { grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; } .sorkart { position: sticky; top: calc(var(--header-h) + 60px); margin-top: 30px; } }
-
-/* ---------------------------------------------------------------- son çağrı */
-.son { padding: 0 10px clamp(28px, 4vw, 56px); }
-.son__kart { display: grid; grid-template-columns: minmax(0, 1fr); max-width: calc(var(--wrap) + 40px); margin-inline: auto; border-radius: 26px; box-shadow: 0 40px 60px -40px rgba(11, 37, 69, .7); }
-.son__yazi { padding: 32px 20px 0; }
-.son h2 { color: #fff; font-size: clamp(1.7rem, 1.2rem + 2.3vw, 2.9rem); line-height: 1.06; text-wrap: balance; }
-.son__yazi p { margin-top: 12px; color: #cfd9e6; max-width: 48ch; }
-.son__yol { display: grid; gap: 10px; margin-top: 22px; }
-:is(.son, .olcum) .eylem--ara { background: #fff; color: var(--ink); }
-:is(.son, .olcum) .eylem--ara .eylem__ikon { background: var(--ink); color: #fff; }
-.son__arac img { display: block; width: 100%; height: auto; margin: 2px 0 -10px; }
-@media (min-width: 640px) { .son__yol { grid-template-columns: 1fr 1fr; } .son__yol > :last-child { grid-column: 1 / -1; } }
-@media (min-width: 1000px) and (max-width: 1279px) { .son__yol { grid-template-columns: 1fr; } }
-@media (min-width: 1000px) { .son { padding-inline: 24px; } .son__kart { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } .son__yazi { padding: 56px 0 56px 56px; } .son__arac img { width: 112%; max-width: none; margin: -70px 0 -30px -9%; } }

@@ -27,7 +27,7 @@ export const modelListesiHtml = (b, { sofbensiz = false, altsiz = false } = {}) 
   </a></li>`)}</ul>
   ${!sofbensiz && markaSofbenleri(b.slug).length ? html`<h3 class="serilist__baslik" id="${b.slug}-sofben">${esc(b.name)} şofben modelleri</h3>
   ${sofbenListesiHtml(b)}` : ''}
-  ${altsiz ? '' : html`<div class="serilist__alt"><p>Modelinizi listede bulamadınız mı? Kombinin etiketindeki model adını servis kaydına yazmanız yeterli.</p><a class="btn btn--ember btn--wrap" href="/servis-kaydi/?marka=${encodeURIComponent(b.name)}#servis-formu" data-track="form_cta_click" data-loc="model-listesi-alt">${icon('form', 'ico ico--sm')}<span>${brandNameHtml(b)} için servis kaydı aç</span></a></div>`}
+  ${altsiz ? '' : html`<div class="serilist__alt"><p>Modelinizi listede bulamadınız mı? Kombinin etiketindeki model adını servis kaydına yazmanız yeterli.</p><a class="btn btn--ember btn--wrap" href="/servis-kaydi/?marka=${encodeURIComponent(b.name)}#servis-formu" data-track="form_cta_click" data-loc="model-listesi-alt">${icon('form', 'ico ico--sm')}<span>Servis kaydı aç<span class="sr-only"> (${esc(b.name)})</span></span></a></div>`}
 </div>`;
 };
 

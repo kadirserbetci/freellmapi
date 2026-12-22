@@ -28,17 +28,18 @@ IS = {
     # eşyalar (esyalar.py) ve ilçe maketleri (maketler.py)
     **{f'adim-{a}': (f'adim-{a}', [360, 560, 960], 58) for a in ('talep', 'randevu', 'teshis', 'teslim')},
     **{f'is-{a}': (f'is-{a}', [240, 400, 800], 58) for a in ('ariza', 'bakim', 'petek', 'model', 'basinc', 'teklif')},
-    'uc-kayit': ('uc-kayit', [480, 760, 1100], 58), 'uc-soru': ('uc-soru', [420, 640, 960], 58), 'uc-arac': ('uc-arac', [480, 760, 1200], 58), 'uc-canta': ('uc-canta', [360, 560, 1000], 58),
+    'uc-kayit': ('uc-kayit', [480, 760, 1100], 58), 'uc-soru': ('uc-soru', [420, 640, 960], 58), 'uc-arac': ('uc-arac', [480, 760, 1200], 58), 'gece-arac': ('gece-arac', [420, 760, 1400], 56), 'uc-canta': ('uc-canta', [360, 560, 1000], 58),
     'uc-multimetre': ('uc-multimetre', [360, 560, 1000], 58), 'uc-manometre': ('uc-manometre', [360, 560, 1000], 60), 'uc-ibre': ('uc-ibre', [360, 560, 1000], 60), 'uc-ekran': ('uc-ekran', [420, 700, 1200], 58), 'uc-igne': ('uc-igne', [120, 240, 480], 60),
     **{f'ilce-{i}': (f'maket-{i}', [360, 560, 960], 58) for i in ILCE},
 }
 ZEMIN = (255, 255, 255)
 GOLGE_RENK = np.array([11, 37, 69], dtype=np.float32) / 255  # sitenin laciverti
 GOLGE_GUC = 0.62
+GECE_RENK = np.array([3, 11, 25], dtype=np.float32) / 255
 
 
-def golge_ayir(im, maske):
-    """Siyah duvar gölgesini cisimden ayırır; laciverte boyar, kare kenarına doğru söndürür."""
+def golge_ayir(im, maske, renk=GOLGE_RENK, guc=GOLGE_GUC):
+    """Siyah gölgeyi cisimden ayırır; laciverte (lacivert panolarda koyu geceye) boyar, kare kenarına doğru söndürür."""
     d = np.asarray(im, dtype=np.float32) / 255
     ao = np.asarray(maske.convert('RGBA').getchannel('A'), dtype=np.float32) / 255
     a = d[..., 3]
@@ -53,9 +54,9 @@ def golge_ayir(im, maske):
     h, w = a.shape
     x = np.minimum(np.arange(w), np.arange(w)[::-1]) / w; y = np.minimum(np.arange(h), np.arange(h)[::-1]) / h
     yum = lambda v, u: (lambda t: t * t * (3 - 2 * t))(np.clip(v / u, 0, 1))  # noqa: E731
-    gs = gs * GOLGE_GUC * yum(x, 0.24)[None, :] * yum(y, 0.22)[:, None]
+    gs = gs * guc * yum(x, 0.24)[None, :] * yum(y, 0.22)[:, None]
     kat = gs * (1 - ao); yeni = ao + kat
-    c = (d[..., :3] * a[..., None] + GOLGE_RENK * kat[..., None]) / np.maximum(yeni, 1e-4)[..., None]
+    c = (d[..., :3] * a[..., None] + renk * kat[..., None]) / np.maximum(yeni, 1e-4)[..., None]
     return Image.fromarray((np.dstack([np.clip(c, 0, 1) * (yeni > 1e-3)[..., None], yeni]) * 255 + 0.5).astype(np.uint8), 'RGBA')
 
 
@@ -87,7 +88,7 @@ def isle(f, ad, cikis, enler, kalite):
         b = im.width / (ODA[0] + ODA[1]); im = im.crop((round((ODA[0] - ODA_M[0]) * b), 0, round((ODA[0] + ODA_M[1]) * b), im.height))
     m = f.with_name(f.name.replace('poster-', 'maske-'))
     if m != f and m.exists():
-        im = golge_ayir(im, Image.open(m))
+        im = golge_ayir(im, Image.open(m), *((GECE_RENK, 0.9) if ad == 'gece-arac' else ()))
     if ad.startswith('makro-'):
         z = Image.new('RGBA', im.size, ZEMIN + (255,)); z.alpha_composite(im); im = z.convert('RGB')
     elif ad.startswith('parca-'):

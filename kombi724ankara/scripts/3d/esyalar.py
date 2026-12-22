@@ -272,10 +272,16 @@ def igne(mlz, b=1.0, ad='igne'):
     o = nesneye(p, mlz); o.scale = (b, b, b); return o
 
 
-def arac(mlz, yazi=True, ad='arac'):
-    """Beyaz servis aracı, önü +x yönünde. 1 birim = 1 m kabul edilir; vitrin ölçüsü sahne içinde verilir."""
+def arac(mlz):
+    """Ayrıntılı servis aracı (arac.py), önü +x yönünde. 1 birim = 1 m; vitrin ölçüsü sahne içinde verilir."""
+    import arac as model
+    return model.kur(mlz, dokulu)
+
+
+def arac_sade(mlz, yazi=True, ad='arac'):
+    """Uzaktan görünen küçük araç (ilçe maketleri)."""
     if yazi:
-        dokulu(mlz, 'arac_yan', 'arac', 0.4, 0, 0, True)
+        dokulu(mlz, 'arac_yan', 'arac-sade', 0.4, 0, 0, True)
     p = Parca(ad); g = 1.92
     yan = [(-2.5, 0.36), (2.42, 0.36), (2.56, 0.48), (2.58, 0.86), (2.46, 1.06), (1.86, 1.27), (1.30, 2.02), (1.02, 2.22), (0.5, 2.30), (-2.28, 2.30), (-2.46, 2.18), (-2.54, 1.9)]
     # teker boşlukları
@@ -543,16 +549,42 @@ def soru(mlz):
     return (0.45, 0, ZEMIN + 1.75), 18.5, -8, 9, 16.5
 
 
+def yansima(yer, hedef, w, h, guc, yan=0, renk=(0.86, 0.93, 1.0)):
+    """Yalnız parlak yüzeylerde (cam, boya) görünen ışıklı yüzey: üstten alta sönen yumuşak yansıma."""
+    bpy.ops.mesh.primitive_plane_add(size=1); o = bpy.context.object; o.name = 'yansima'; o.scale = (w, h, 1); o.location = yer
+    o.rotation_euler = ((Vector(hedef) - Vector(yer)).to_track_quat('Z', 'Y') @ Matrix.Rotation(math.radians(yan), 4, 'Z').to_quaternion()).to_euler()
+    m = bpy.data.materials.new('yansima'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    e = nt.nodes.new('ShaderNodeEmission'); c = nt.nodes.new('ShaderNodeOutputMaterial'); k = nt.nodes.new('ShaderNodeTexCoord'); a = nt.nodes.new('ShaderNodeSeparateXYZ'); r = nt.nodes.new('ShaderNodeMapRange')
+    r.interpolation_type = 'SMOOTHSTEP'; r.inputs['From Min'].default_value = 0.0; r.inputs['From Max'].default_value = 0.9; r.inputs['To Min'].default_value = 0.0; r.inputs['To Max'].default_value = guc; e.inputs['Color'].default_value = (*renk, 1)
+    nt.links.new(k.outputs['UV'], a.inputs[0]); nt.links.new(a.outputs['Y'], r.inputs['Value']); nt.links.new(r.outputs[0], e.inputs['Strength']); nt.links.new(e.outputs[0], c.inputs[0]); o.data.materials.append(m)
+    o.visible_camera = o.visible_diffuse = o.visible_shadow = o.visible_transmission = False
+    return o
+
+
 def aracta(mlz):
-    yerlestir(arac(mlz), -0.3, 0, 0, 0, 0, 0, 1.62); yerlestir(igne(mlz), 5.1, 2.1, 0.0, 0, 0, 24, 1.5)
-    return (0.55, 0, ZEMIN + 1.85), 24, 27, 13, 16
+    a = yerlestir(arac(mlz), -0.62, 0, 0, 0, 0, -14, 1.5); i = yerlestir(igne(mlz), 4.3, 2.6, 0.0, 0, 0, 25, 1.32); i.visible_glossy = False
+    cam = a.matrix_world @ Vector((1.55, 0, 1.9)); yansima(cam + Vector((0.44, 0.655, 0.61)).normalized() * 14, cam, 11, 7, 2.4, 24)
+    yan = a.matrix_world @ Vector((0.95, -1.0, 1.75)); yansima(yan + Vector((-0.82, -0.56, 0.02)).normalized() * 14, yan, 14, 5, 1.5)
+    return (0.9, 0, ZEMIN + 1.78), 24, 27, 10, 14.2
+
+
+def gece_arac(mlz):
+    """Lacivert kapanış panelindeki araç: gece ışığı, farlar açık."""
+    a = yerlestir(arac(mlz), 0, 0, 0, 0, 0, -16, 1.5); mlz['arac_led'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 16; mlz['arac_far'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3.2
+    cam = a.matrix_world @ Vector((1.55, 0, 1.9)); yansima(cam + Vector((0.42, 0.675, 0.61)).normalized() * 14, cam, 11, 6, 5.0, 24, (0.40, 0.62, 1.0))
+    yan = a.matrix_world @ Vector((0.95, -1.0, 1.75)); yansima(yan + Vector((-0.855, -0.52, 0.02)).normalized() * 14, yan, 14, 5, 2.6, 0, (0.42, 0.64, 1.0))
+    yon = (a.matrix_world.to_3x3() @ Vector((1, 0, -0.16))).normalized()
+    for s in (-1, 1):  # farların yere düşen ışığı
+        i = bpy.data.lights.new('far', 'SPOT'); i.energy = 900; i.color = (1.0, 0.93, 0.82); i.spot_size = math.radians(52); i.spot_blend = 0.9; i.shadow_soft_size = 0.1
+        o = bpy.data.objects.new('far', i); o.location = a.matrix_world @ Vector((2.86, s * 0.74, 1.02)); o.rotation_euler = yon.to_track_quat('-Z', 'Y').to_euler(); bpy.context.scene.collection.objects.link(o)
+    return (0.12, 0, ZEMIN + 1.72), 24, 27, 9, 13.6
 
 
 ISLER = {'is-ariza': is_ariza, 'is-bakim': is_bakim, 'is-petek': is_petek, 'is-model': is_model, 'is-basinc': is_basinc, 'is-teklif': is_teklif}
 SAHNE = {  # ad: (kurucu, en, boy)
     **{a: (None, 800, 600) for a in ISLER},
     'adim-talep': (talep, 960, 680), 'adim-randevu': (randevu, 960, 680), 'adim-teshis': (teshis, 960, 680), 'adim-teslim': (None, 960, 680), 'uc-kayit': (kayit, 1100, 720), 'uc-soru': (soru, 960, 640),
-    'uc-arac': (aracta, 1200, 640), 'uc-multimetre': (None, 1000, 960), 'uc-manometre': (None, 1000, 1180), 'uc-ibre': (None, 1000, 1000), 'uc-canta': (None, 1000, 760),
+    'uc-arac': (aracta, 1200, 640), 'gece-arac': (gece_arac, 1400, 766), 'uc-multimetre': (None, 1000, 960), 'uc-manometre': (None, 1000, 1180), 'uc-ibre': (None, 1000, 1000), 'uc-canta': (None, 1000, 760),
     'uc-ekran': (None, 1200, 880), 'uc-igne': (None, 600, 900),
 }
 
@@ -596,7 +628,7 @@ def main():
         golge = False; yerlestir(igne(mlz), 0, 0, 0, 0, 0, -8, 1.4); g = (0, 0, ZEMIN + 1.88), 30, 0, 10, 7.8
     if golge:
         zemin()
-    studyo.studyo()
+    studyo.gece_dis() if ad.startswith('gece-') else studyo.studyo()
     studyo.kamera(*g, o(en), o(boy))
     yol = os.path.join(D['k'], f'poster-{ad}.png')
     studyo.ciz(yol, ornek, esik=0.012)

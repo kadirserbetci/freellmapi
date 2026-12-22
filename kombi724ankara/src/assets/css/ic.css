@@ -4,7 +4,7 @@
    ================================================================== */
 
 /* Beyaz bölümler art arda geldiğinde boşluk iki kez sayılmaz */
-main > .section + .section:not(.soncagri), main > .content-grid + .section:not(.soncagri) { padding-top: 0; }
+main > .section + .section, main > .content-grid + .section { padding-top: 0; }
 
 /* ---------------------------------------------------------------- üst bölüm */
 .ust { position: relative; isolation: isolate; overflow: clip; background: #fff; border-bottom: 1px solid var(--line); }
@@ -404,6 +404,7 @@ main > .section + .section:not(.soncagri), main > .content-grid + .section:not(.
   .ust--marka .ust__yazi { align-self: start; }
 }
 .indep-wrap { margin-top: 0; padding-block: 18px; }
+.indep-wrap + .kodcta { padding-top: 14px; }
 .indep, .prose > .indep { padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: .9375rem; }
 .indep .ico { color: var(--steel); }
 .secim h2 { margin-bottom: 16px; font-size: 1.375rem; }
@@ -481,12 +482,6 @@ main > .section + .section:not(.soncagri), main > .content-grid + .section:not(.
 .faqhub__head h2 { font-size: clamp(1.3rem, 1.15rem + .8vw, 1.7rem); }
 .faqhub__search { margin-top: 24px; }
 .faqhub__search .mahalle__search { max-width: 560px; margin: 0; }
-
-/* ---------------------------------------------------------------- son çağrı: iç sayfalarda daha alçak */
-.soncagri--ic .soncagri__ic { padding-block: clamp(44px, 6vw, 76px); }
-.soncagri--ic h2 { max-width: 24ch; font-size: clamp(1.6rem, 1.25rem + 1.7vw, 2.5rem); }
-.soncagri--ic .soncagri__tel { margin-top: 16px; font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.35rem); }
-@media (min-width: 1000px) { .soncagri--ic .soncagri__img { width: 400px; } }
 
 /* iki sütunlu tablolar telefonda yana kaymadan sığar */
 @media (max-width: 599px) {

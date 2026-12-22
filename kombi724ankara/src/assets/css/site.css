@@ -571,7 +571,7 @@ mark.todo { background: #fff3c4; color: #5b4600; padding: 0 4px; border-radius: 
 .catlist span { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
 .catlist em { font-style: normal; font-size: var(--fs-xs); font-weight: 700; color: var(--ember-strong); margin-top: 4px; }
 .blog-article h3 { font-size: 1.15rem; }
-.credits__grid { list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.credits__grid { list-style: none; display: grid; gap: 16px; margin: 18px 0 0; padding: 0; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .credits__grid li { scroll-margin-top: calc(var(--header-h) + 20px); }
 .credits__grid li:target figure { border-color: var(--ember); box-shadow: 0 0 0 3px var(--ember-soft); }
 .credits__grid figure { margin: 0; height: 100%; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }

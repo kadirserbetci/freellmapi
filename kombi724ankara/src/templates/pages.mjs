@@ -631,7 +631,7 @@ export function creditsPage() {
     <p>Görseller beş gruptan oluşur: bu site için hazırlanan <a href="#uc-boyutlu">3 boyutlu modeller</a>, Google Gemini ile özgün olarak üretilen görseller, işletmemize ait saha fotoğrafları, bu site için çizilen teknik şemalar ve <a href="#ozgun-cizimler">teknik çizimler</a>. Stok fotoğraf ya da rakip ve üretici sitelerinden alınmış görsel kullanılmamıştır. Yapay zekâ ile üretilen görseller gerçek bir kişiyi, markayı veya ürünü göstermez.</p>
   </div>
   <h2 class="kb-cat__group" id="uc-boyutlu">3 boyutlu modeller</h2>
-  <p class="muted">Ana sayfa ile hizmet ve parça sayfalarındaki kombi, kombi parçaları ve ısıtma sistemi bu site için üç boyutlu olarak modellenmiştir. Çalışma ilkesini anlatan kavramsal teknik çizimlerdir; belirli bir üreticinin ürününü ya da modelini göstermez.</p>
+  <p class="muted">Ana sayfa ile hizmet, marka, bölge ve parça sayfalarındaki kombi, kombi parçaları, ısıtma sistemi, ölçü aletleri, servis aracı ve ilçe maketleri bu site için üç boyutlu olarak modellenmiştir. Kombi ve parçaları çalışma ilkesini anlatan kavramsal teknik çizimlerdir; belirli bir üreticinin ürününü ya da modelini göstermez. Servis aracı ve maketler temsilîdir.</p>
   <h2 class="kb-cat__group" id="yapay-zeka">Yapay zekâ ile üretilen görseller (${aiImages.length})</h2>
   <p class="muted">Bu görseller Google Gemini ile bu site için özgün olarak üretilmiştir; gerçek bir kişi, marka veya ürünü göstermez.</p>
   <ul class="credits__grid">${aiImages.map((g) => html`<li id="${g.name}"><figure>${img(g.name, g.title, { sizes: '220px' })}<figcaption><strong>${esc(g.title)}</strong><span>${esc(g.where)} · ${esc(g.tool || 'Google Gemini')}</span></figcaption></figure></li>`)}</ul>
