@@ -548,8 +548,12 @@
 .is-home main > .section { padding-block: 0 var(--bosluk); }
 .is-home main > .yonlen { padding-top: clamp(40px, 5.4vw, 76px); }
 .olcum__kart, .son__kart { background: radial-gradient(90% 80% at 0 0, rgba(224, 52, 0, .34), transparent 60%), radial-gradient(80% 90% at 100% 100%, rgba(58, 126, 200, .42), transparent 62%), var(--ink); color: #fff; }
-.k3 { transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s var(--ease-out), box-shadow .3s, border-color .2s; }
-.k3.is-egik { transition-duration: .1s, .3s, .2s; }
+/* Kartın içindeki derinlik (preserve-3d + translateZ) yalnız fareyle eğilirken açıktır: Safari, duran kartlarda böyle katmanları
+   kaydırma sırasında kartından koparıp sayfanın üstünde bırakıyor. */
+.k3 { transition: transform .6s var(--ease-out), box-shadow .3s, border-color .2s; }
+.k3.is-egik { transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: .1s, .3s, .2s; }
+:is(.yol__ikon, .yol__yazi, .ilce__maket, .yollar > li > :last-child) { transition: transform .35s var(--ease-out), background-color .2s; }
+.is-egik .yol__ikon { transform: translateZ(34px); } .is-egik .yol__yazi { transform: translateZ(16px); } .is-egik .ilce__maket { transform: translateZ(26px); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .yonlen__liste > li, .yollar > li, .ilceler > li { animation: k3-gir linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; transform-origin: 50% 100%; }
@@ -564,9 +568,9 @@
 .yol > * { grid-column: 1; }
 .yol__foto { grid-row: 1; }
 .yol__foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 17px 17px 0 0; }
-.yol__ikon { grid-row: 1; place-self: end start; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 -20px 12px; border: 2px solid #fff; border-radius: 13px; background: var(--ink); color: #fff; box-shadow: 0 12px 18px -8px rgba(11, 37, 69, .75); transform: translateZ(34px); transition: background-color .2s; }
+.yol__ikon { grid-row: 1; place-self: end start; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 -20px 12px; border: 2px solid #fff; border-radius: 13px; background: var(--ink); color: #fff; box-shadow: 0 12px 18px -8px rgba(11, 37, 69, .75); }
 .yol__ikon .ico { width: 23px; height: 23px; }
-.yol__yazi { grid-row: 2; padding: 30px 14px 16px; transform: translateZ(16px); }
+.yol__yazi { grid-row: 2; padding: 30px 14px 16px; }
 .yol__yazi strong { display: block; padding-right: 18px; font-size: .9688rem; font-weight: 750; font-stretch: 104%; line-height: 1.25; text-wrap: balance; }
 .yol__yazi > span { display: none; margin-top: 6px; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
 .yol__ok { grid-row: 2; place-self: start end; width: 18px; height: 18px; margin: 32px 10px 0 0; color: var(--ember); }
@@ -678,10 +682,11 @@
 .canli { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 8px 15px 8px 13px; border: 1px solid #bfe3cd; border-radius: 999px; background: #eefaf2; color: #0d5c30; font-size: .9063rem; font-weight: 700; }
 .yollar { counter-reset: y; display: grid; gap: 14px; margin: 24px 0 36px; padding: 0; list-style: none; }
 .yollar > li { counter-increment: y; display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--govde-golge); }
-.yollar > li::before { content: counter(y); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; box-shadow: 0 10px 14px -7px rgba(11, 37, 69, .8); transform: translateZ(30px); }
+.yollar > li::before { content: counter(y); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; box-shadow: 0 10px 14px -7px rgba(11, 37, 69, .8); }
 .yollar h3 { font-size: 1.125rem; }
 .yollar p { margin: 8px 0 16px; color: var(--muted); }
-.yollar > li > :last-child { margin-top: auto; transform: translateZ(22px); }
+.yollar > li > :last-child { margin-top: auto; }
+.yollar > .is-egik > :last-child { transform: translateZ(22px); }
 .talep__yan > h3 { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.75rem); line-height: 1.12; }
 .talep__gorsel { display: block; margin-top: 26px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(168deg, #fde0d3, #fff 88%); }
 .talep__gorsel img { display: block; width: 100%; height: auto; margin-top: -22px; }
@@ -692,7 +697,7 @@
 .ilceler::-webkit-scrollbar { display: none; }
 .ilceler > .ilce { position: relative; flex: 0 0 82%; display: flex; flex-direction: column; padding: 0 16px 16px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(#e2edf8, #fff 52%); box-shadow: var(--govde-golge); scroll-snap-align: center; }
 .ilceler .ilce:nth-child(3n + 2) { background: linear-gradient(#fdeccd, #fff 52%); } .ilceler .ilce:nth-child(3n) { background: linear-gradient(#fbe0d4, #fff 52%); }
-.ilce__maket { display: block; margin: -14px -14px 0; transform: translateZ(26px); }
+.ilce__maket { display: block; margin: -14px -14px 0; }
 .ilce__maket img { display: block; width: 100%; height: auto; }
 .ilceler .ilce__ad { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 1.3125rem; line-height: 1.1; }
 .ilceler .ilce__ad i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .8125rem; font-style: normal; font-weight: 800; }

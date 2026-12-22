@@ -1,7 +1,7 @@
 // Isıtma sistemi: su devreleri, petekler ve musluk. İki çalışma biçimi: ısıtma ve sıcak su.
 import { AmbientLight, Color, DoubleSide, Group, Mesh, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, SpotLight, Vector3 } from 'three';
 import { modelYukle } from './model.mjs';
-import { azHareket, mobil, motor } from './motor.mjs';
+import { azHareket, motor } from './motor.mjs';
 import { Yay, karis, sinirla } from './yay.mjs';
 
 const RAD = Math.PI / 180;
@@ -117,7 +117,7 @@ export async function sistemKur(el, kombi, { sistem }) {
     m.position.set(x, -3.1 + 1.85, -0.45); m.renderOrder = 3; sahne.add(m);
   }
   const ana = new SpotLight(new Color(1, 0.985, 0.96), 1500, 0, 0.62, 0.7, 2); ana.position.set(-13, 21, 20); ana.target.position.set(4, -1, 0);
-  ana.castShadow = !mobil; ana.shadow.mapSize.set(2048, 2048); ana.shadow.bias = -0.0005; ana.shadow.normalBias = 0.05; ana.shadow.radius = 5; ana.shadow.camera.near = 12; ana.shadow.camera.far = 60;
+  ana.castShadow = !motor.hafif; ana.shadow.mapSize.set(2048, 2048); ana.shadow.bias = -0.0005; ana.shadow.normalBias = 0.05; ana.shadow.radius = 5; ana.shadow.camera.near = 12; ana.shadow.camera.far = 60;
   sahne.add(ana, ana.target, new AmbientLight(0xeaf1fb, 0.95));
   const kamera = new PerspectiveCamera(21, 1, 10, 140);
 

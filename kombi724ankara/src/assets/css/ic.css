@@ -210,8 +210,8 @@ main > .section + .section:not(.soncagri), main > .content-grid + .section:not(.
 /* ilçe kartları: her kartta ilçenin sınırlarıyla kesilmiş 3D maketi */
 .ilkartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin: 0; padding: 12px 0 0; list-style: none; }
 .ilkartlar li { --renk: #e2edf8; } .ilkartlar li:nth-child(3n + 2) { --renk: #fdeccd; } .ilkartlar li:nth-child(3n) { --renk: #fbe0d4; }
-.ilkart { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-l); background: linear-gradient(var(--renk), #fff 56%); color: var(--muted); text-decoration: none; transform-style: preserve-3d; box-shadow: var(--govde-golge); transition: transform .35s var(--ease-out), border-color .25s, box-shadow .35s; }
-.ilkart__maket { display: block; margin: -12px -10px 0; transform: translateZ(24px); }
+.ilkart { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-l); background: linear-gradient(var(--renk), #fff 56%); color: var(--muted); text-decoration: none; box-shadow: var(--govde-golge); transition: transform .35s var(--ease-out), border-color .25s, box-shadow .35s; }
+.ilkart__maket { display: block; margin: -12px -10px 0; transition: transform .35s var(--ease-out); }
 .ilkart__maket img { display: block; width: 100%; height: auto; }
 .ilkart h3 { margin-top: 4px; font-size: clamp(.875rem, .55rem + 1.5vw, 1.4rem); font-stretch: 108%; line-height: 1.15; }
 .ilkart p { margin-top: 6px; font-size: .9375rem; line-height: 1.5; }
@@ -230,8 +230,10 @@ main > .section + .section:not(.soncagri), main > .content-grid + .section:not(.
 @media (min-width: 1000px) { .ilkartlar { gap: 34px 22px; } .ilkart { padding: 0 24px 22px; } }
 /* ilçe sayfasında maket */
 .maketfig { margin: 34px 0 28px !important; }
-.maketfig__kutu { display: block; border: 1px solid var(--line); border-radius: var(--radius-l); background: linear-gradient(#e2edf8, #fff 72%); box-shadow: var(--govde-golge); transform-style: preserve-3d; }
-.maketfig img { display: block; width: 100%; height: auto; margin-top: -22px; transform: translateZ(30px); }
+.maketfig__kutu { display: block; border: 1px solid var(--line); border-radius: var(--radius-l); background: linear-gradient(#e2edf8, #fff 72%); box-shadow: var(--govde-golge); }
+.maketfig img { display: block; width: 100%; height: auto; margin-top: -22px; transition: transform .35s var(--ease-out); }
+:is(.ilkart, .maketfig__kutu).is-egik { transform-style: preserve-3d; } /* yalnız fareyle eğilirken: ana.css'teki .k3 notu */
+.ilkart.is-egik .ilkart__maket, .maketfig__kutu.is-egik img { transform: translateZ(28px); }
 .maketfig figcaption { margin-top: 10px; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 
 .semtler { display: grid; gap: 26px; }

@@ -24,7 +24,7 @@
     if (birak) birak.loseContext();
     if (zorla === 'zorla') return 'tam';
     var ag = navigator.connection || {};
-    if (!hizli || az || ag.saveData || /2g/.test(ag.effectiveType || '') || (navigator.deviceMemory || 8) < 4 || (navigator.hardwareConcurrency || 8) < 4) return 'sinirli';
+    if (!hizli || az || ag.saveData || /2g/.test(ag.effectiveType || '') || (navigator.deviceMemory || 8) < 4) return 'sinirli'; // çekirdek sayısına bakılmaz: iPhone gizlilik için hep 2 bildirir. Gerçek hızı motor.hizOlc ölçer
     return 'tam';
   }
 
@@ -191,7 +191,9 @@
   sahneler.forEach(function (el) {
     if (el.getAttribute('data-uc') === 'kahraman') {
       var basla = ilkHareket(function () { bosta(function () { kur(el); }); });
-      if (!mobil) { if (d.readyState === 'complete') bosta(basla); else addEventListener('load', function () { bosta(basla); }); }
+      // Telefonda ilk dokunuş beklenir; dokunulmazsa sayfa açıldıktan 2,5 saniye sonra kendiliğinden başlar
+      var acil = function () { if (mobil) setTimeout(function () { bosta(basla); }, 2500); else bosta(basla); };
+      if (d.readyState === 'complete') acil(); else addEventListener('load', acil);
       return;
     }
     var izle = function () {

@@ -81,7 +81,7 @@ export function anatomiKur(el, kombi) {
     if (e.key === 'Home') { e.preventDefault(); dur(); api.sifirla(); }
   });
 
-  const s = { secim: {}, vurgu: {} };
+  const s = { secim: {}, vurgu: {} }, koyu = kok.classList.contains('anatomi--gece');
   let bosta = 0;
   const alan = motor.ekle({
     el, tuval,
@@ -99,7 +99,7 @@ export function anatomiKur(el, kombi) {
       // dar ekranda ayrık parçalar için kamera biraz daha geriye gider
       const genel = karis(karis(ka.uzaklik * 1.16, ka.uzaklik, y.yakin.d), ay.uzaklik, a);
       kombi.uygula({
-        kapak: y.kapak.d, ayrik: a, secim: s.secim, vurgu: s.vurgu,
+        koyu, kapak: y.kapak.d, ayrik: a, secim: s.secim, vurgu: s.vurgu,
         yatay: karis(karis(karis(-34, ka.yatay, y.yakin.d), ay.yatay, a), -12, q) + y.dx.d,
         dikey: karis(karis(ka.dikey, ay.dikey, a), 7, q) + y.dy.d,
         uzaklik: karis(genel, y.uz.d, q),

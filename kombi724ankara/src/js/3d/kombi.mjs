@@ -3,7 +3,7 @@ import { AmbientLight, Color, DirectionalLight, Group, Mesh, PerspectiveCamera, 
 import { modelYukle } from './model.mjs';
 import { alevKur } from './alev.mjs';
 import { duvarGolgesi, geceOrtami, malzemeFabrikasi, studyoOrtami } from './malzeme.mjs';
-import { mobil } from './motor.mjs';
+import { motor } from './motor.mjs';
 import { karis, sinirla, yumusak } from './yay.mjs';
 import { AYRIK, NOKTA, ONE, PARCALAR } from './yerlesim.mjs';
 
@@ -20,14 +20,14 @@ export class Kombi {
   static async yukle({ model, doku, golge, renderer }) {
     const k = new Kombi();
     const [dugumler] = await Promise.all([modelYukle(model)]);
-    const fab = malzemeFabrikasi({ ince: mobil, atlasUrl: doku, renderer });
+    const hafif = k.hafif = motor.hafif, fab = malzemeFabrikasi({ ince: hafif, atlasUrl: doku, renderer });
     k.sahne = new Scene();
     k.ortam = { gun: studyoOrtami(renderer) }; k.renderer = renderer;
     k.kok = new Group(); k.sahne.add(k.kok); // ısıtma sistemi sahnesi bu kökü çizim sırasında ödünç alır
-    k.d = {};
+    k.d = {}; k.koyu = { value: 0 }; // 1: lacivert zemin
     for (const n of dugumler) {
       const g = new Group();
-      const u = { vurgu: { value: 0 }, sonuk: { value: 0 } };
+      const u = { vurgu: { value: 0 }, sonuk: { value: 0 }, koyu: k.koyu };
       g.position.set(...n.yer);
       g.userData = { u, yer: new Vector3(...n.yer), mat: [] };
       for (const p of n.ilkel) {
@@ -43,7 +43,7 @@ export class Kombi {
     k.alevler = alevKur(); k.d.yanma.add(k.alevler.g);
     k.duvar = duvarGolgesi(golge); k.sahne.add(k.duvar);
     const ana = k.ana = new SpotLight(0xffffff, 1, 0, 0.42, 0.6, 2);
-    ana.castShadow = !mobil; ana.shadow.mapSize.set(1536, 1536); ana.shadow.bias = -0.0004; ana.shadow.normalBias = 0.035; ana.shadow.radius = 4;
+    ana.castShadow = !hafif; ana.shadow.mapSize.set(1536, 1536); ana.shadow.bias = -0.0004; ana.shadow.normalBias = 0.035; ana.shadow.radius = 4;
     ana.shadow.camera.near = 5; ana.shadow.camera.far = 28;
     k.ic = new DirectionalLight(0xffffff, 0);
     k.alev = new PointLight(new Color(1, 0.30, 0.055), 0, 3.4, 1.7); k.alev.position.set(0.3, 4.72, -0.2);
@@ -74,10 +74,10 @@ export class Kombi {
     return true;
   }
 
-  /** durum: { gece, kapak, ayrik, secim:{ad:0..1}, vurgu, yatay, dikey, uzaklik, hedef:[x,y,z], fov, oran } */
+  /** durum: { gece, koyu, kapak, ayrik, secim:{ad:0..1}, vurgu, yatay, dikey, uzaklik, hedef:[x,y,z], fov, oran } */
   uygula(s, en, boy) {
     const { d } = this;
-    this.isikla(s.gece ? 'gece' : 'gun');
+    this.isikla(s.gece ? 'gece' : 'gun'); this.koyu.value = s.koyu ? 1 : 0;
     // kapak: öne çıkar, sola kayar ve kaybolur
     const kp = d.kapak, t = s.kapak;
     const one = yumusak(t, 0, 0.5), yana = yumusak(t, 0.34, 1);
@@ -86,7 +86,7 @@ export class Kombi {
     const op = 1 - yumusak(t, 0.62, 1);
     kp.visible = op > 0.004;
     for (const m of kp.userData.mat) { const say = op < 0.999; if (m.transparent !== say) { m.transparent = say; m.needsUpdate = true; } m.opacity = op; }
-    for (const m of kp.children) m.castShadow = !mobil && op > 0.6;
+    for (const m of kp.children) m.castShadow = !this.hafif && op > 0.6;
 
     const secili = Math.max(0, ...PARCALAR.map((p) => s.secim?.[p] || 0));
     PARCALAR.forEach((ad, i) => {

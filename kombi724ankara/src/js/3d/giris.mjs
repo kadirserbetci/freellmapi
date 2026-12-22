@@ -11,7 +11,7 @@ export const kombiAl = (ayar) => (kombi ||= Kombi.yukle({ ...ayar, renderer: mot
 /** Cihaz modeli akıcı çizemiyorsa canlı sahne kurulmaz, hazır görsel kalır. ayar.zorla: ziyaretçi modeli düğmeyle istedi. */
 const hazirla = async (ayar) => {
   const k = await kombiAl(ayar);
-  if (!ayar.zorla && (hiz ??= motor.hizOlc(k, GORUNUM.kahraman)) > 60) throw Object.assign(new Error('Cihaz canlı 3D için yavaş'), { yavas: true });
+  if ((await (hiz ||= motor.hizOlc(k, GORUNUM.kahraman))) > 60 && !ayar.zorla) throw Object.assign(new Error('Cihaz canlı 3D için yavaş'), { yavas: true });
   return k;
 };
 export const kahraman = async (el, ayar) => kahramanKur(el, await hazirla(ayar));

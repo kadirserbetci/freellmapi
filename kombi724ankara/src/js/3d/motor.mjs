@@ -1,6 +1,7 @@
 // Tek WebGL bağlamı, birden çok sahne alanı. Yalnızca görünen ve değişen sahne çizilir.
 import { NeutralToneMapping, PCFShadowMap, WebGLRenderer } from 'three';
 
+/** Dar ekran ya da dokunmatik cihaz: yerleşim ve giriş dizisi kısalır. Çizim kalitesini bu değil, motor.hafif belirler. */
 export const mobil = matchMedia('(max-width: 899px), (pointer: coarse)').matches;
 export const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -20,7 +21,7 @@ class Motor {
   constructor() {
     this.sahneler = new Set();
     this.son = 0; this.kare = 0;
-    this.enDpr = mobil ? 1.75 : 2;
+    this.enDpr = 2; this.hafif = false; this.taban = 0;
     this.dongu = this.dongu.bind(this);
   }
 
@@ -29,7 +30,11 @@ class Motor {
     const r = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     r.setClearColor(0x000000, 0);
     r.toneMapping = NeutralToneMapping;
-    r.shadowMap.enabled = !mobil;
+    // iPhone ve iPad ekran kartı ("Apple GPU") gölgeyi ve ince dokuyu akıcı çizer; öbür telefonlarda ikisi de kapalıdır
+    const gl = r.getContext(), ek = gl.getExtension('WEBGL_debug_renderer_info');
+    this.hafif = mobil && !/apple/i.test(String(ek ? gl.getParameter(ek.UNMASKED_RENDERER_WEBGL) : ''));
+    this.enDpr = this.hafif ? 1.75 : mobil ? 2.5 : 2;
+    r.shadowMap.enabled = !this.hafif;
     r.shadowMap.type = PCFShadowMap;
     r.domElement.addEventListener('webglcontextlost', (e) => {
       e.preventDefault(); this.kayip = true;
@@ -66,7 +71,7 @@ class Motor {
   dongu(t) {
     const dt = this.son ? Math.min(0.05, (t - this.son) / 1000) : 1 / 60;
     if (this.son) this.olc(t - this.son);
-    this.son = t;
+    this.son = t; this.cizdi = false;
     let surer = false;
     if (!document.hidden && !this.kayip) {
       for (const a of this.sahneler) {
@@ -80,6 +85,7 @@ class Motor {
   }
 
   cizAlan(a) {
+    this.cizdi = true;
     const r = this.r, dpr = Math.min(devicePixelRatio || 1, this.enDpr);
     const w = Math.round(a.en * dpr), h = Math.round(a.boy * dpr);
     if (a.tuval.width !== w || a.tuval.height !== h) { a.tuval.width = w; a.tuval.height = h; }
@@ -91,9 +97,11 @@ class Motor {
   }
 
   /** Modeli küçük bir alana çizip bir karenin süresini ölçer (ms). readPixels ekran kartının işi bitirmesini bekletir. */
-  hizOlc(kombi, gorunum) {
+  async hizOlc(kombi, gorunum) {
     const r = this.r, gl = r.getContext(), n = 480, px = new Uint8Array(4);
     r.setPixelRatio(1); r.setSize(n, n, false);
+    kombi.uygula({ ayrik: 0, ...gorunum, kapak: 1 }, n, n);
+    await r.compileAsync(kombi.sahne, kombi.kamera); // gölgelendiriciler sayfayı dondurmadan, arka planda derlenir
     kombi.uygula({ ayrik: 0, ...gorunum, kapak: 1 }, n, n);
     let en = Infinity;
     for (let i = 0; i < 3 && en > 20; i++) { // ilk kare gölgelendirici derlemesini içerir, sayılmaz
@@ -101,14 +109,17 @@ class Motor {
       kombi.ciz(r); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
       if (i) en = Math.min(en, performance.now() - t);
     }
+    if (mobil && en > 9) this.enDpr = Math.min(this.enDpr, en > 18 ? 1.5 : 2); // eski telefon: çözünürlük baştan düşük
     return en;
   }
 
-  /** Kare süresi uzarsa çözünürlük kademeli düşer. */
+  /** Kare süresi uzarsa çözünürlük kademeli düşer. Çizim yapılmayan karelerin süresi ekranın kendi hızıdır: düşük güç
+      kipinde (saniyede 30 kare) bekleme yavaşlık sayılmaz. */
   olc(ms) {
     if (ms > 250) return;
+    if (!this.cizdi) { this.taban = this.taban ? this.taban * 0.8 + ms * 0.2 : ms; return; }
     this.ort = this.ort ? this.ort * 0.92 + ms * 0.08 : ms;
-    if (++this.kare > 24 && this.ort > 26 && this.enDpr > 1) { this.enDpr = Math.max(1, this.enDpr - 0.35); this.kare = 0; this.ort = 0; for (const s of this.sahneler) s.kirli = true; }
+    if (++this.kare > 24 && this.ort > (this.taban ? Math.max(26, this.taban * 1.3) : 40) && this.enDpr > 1) { this.enDpr = Math.max(1, this.enDpr - 0.35); this.kare = 0; this.ort = 0; for (const s of this.sahneler) s.kirli = true; }
     else if (this.kare > 60 && this.ort > 42 && this.r.shadowMap.enabled) { this.r.shadowMap.enabled = false; this.kare = 0; this.ort = 0; }
   }
 }

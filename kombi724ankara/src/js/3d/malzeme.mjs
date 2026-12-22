@@ -30,12 +30,18 @@ const M = {
 };
 
 // Yüzey dokusu (kombi.py'deki gürültünün karşılığı) — ad: [ölçek, kabartma, pürüz oynaması]
-const DOKU = { aluminyum: [34, 0.045, 0.10], dolu: [34, 0.045, 0.10], dokum: [30, 0.10, 0.12], tank: [40, 0.02, 0.06], sac: [3.2, 0, 0.20], celik: [4, 0, 0.14], bakir: [3.5, 0, 0.16] };
+const DOKU = { aluminyum: [42, 0.028, 0.10], dolu: [42, 0.028, 0.10], dokum: [36, 0.06, 0.12], tank: [44, 0.012, 0.06], sac: [3.2, 0, 0.20], celik: [4, 0, 0.14], bakir: [3.5, 0, 0.16] };
+// Gradyan gürültüsü (değer + türev, iq): kafes yönü belli olmasın diye uzay döndürülür, iki katman toplanır
 const GURULTU = `varying vec3 vYer; uniform vec3 uDoku; uniform mat3 normalMatrix;
-float hs( vec3 p ){ p = fract( p * 0.3183099 + 0.1 ); p *= 17.0; return fract( p.x * p.y * p.z * ( p.x + p.y + p.z ) ); }
-float gr( vec3 x ){ vec3 i = floor( x ), f = fract( x ); f = f * f * ( 3.0 - 2.0 * f );
-  return mix( mix( mix( hs( i ), hs( i + vec3( 1, 0, 0 ) ), f.x ), mix( hs( i + vec3( 0, 1, 0 ) ), hs( i + vec3( 1, 1, 0 ) ), f.x ), f.y ),
-    mix( mix( hs( i + vec3( 0, 0, 1 ) ), hs( i + vec3( 1, 0, 1 ) ), f.x ), mix( hs( i + vec3( 0, 1, 1 ) ), hs( i + vec3( 1, 1, 1 ) ), f.x ), f.y ), f.z ); }`;
+const mat3 DON = mat3( 0.0, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64 );
+vec3 hg( vec3 p ){ p = vec3( dot( p, vec3( 127.1, 311.7, 74.7 ) ), dot( p, vec3( 269.5, 183.3, 246.1 ) ), dot( p, vec3( 113.5, 271.9, 124.6 ) ) ); return fract( sin( p ) * 43758.5453 ) * 2.0 - 1.0; }
+vec4 gr( vec3 x ){ vec3 i = floor( x ), w = fract( x ), u = w * w * w * ( w * ( w * 6.0 - 15.0 ) + 10.0 ), du = 30.0 * w * w * ( w * ( w - 2.0 ) + 1.0 );
+  vec3 a = hg( i ), b = hg( i + vec3( 1, 0, 0 ) ), c = hg( i + vec3( 0, 1, 0 ) ), d = hg( i + vec3( 1, 1, 0 ) ), e = hg( i + vec3( 0, 0, 1 ) ), f = hg( i + vec3( 1, 0, 1 ) ), g = hg( i + vec3( 0, 1, 1 ) ), h = hg( i + 1.0 );
+  float va = dot( a, w ), vb = dot( b, w - vec3( 1, 0, 0 ) ), vc = dot( c, w - vec3( 0, 1, 0 ) ), vd = dot( d, w - vec3( 1, 1, 0 ) ), ve = dot( e, w - vec3( 0, 0, 1 ) ), vf = dot( f, w - vec3( 1, 0, 1 ) ), vg = dot( g, w - vec3( 0, 1, 1 ) ), vh = dot( h, w - 1.0 );
+  float k = va - vb - vc + vd, l = va - vc - ve + vg, m = va - vb - ve + vf, n = vb + vc + ve + vh - va - vd - vf - vg;
+  return vec4( va + u.x * ( vb - va ) + u.y * ( vc - va ) + u.z * ( ve - va ) + u.x * u.y * k + u.y * u.z * l + u.z * u.x * m + n * u.x * u.y * u.z,
+    a + u.x * ( b - a ) + u.y * ( c - a ) + u.z * ( e - a ) + u.x * u.y * ( a - b - c + d ) + u.y * u.z * ( a - c - e + g ) + u.z * u.x * ( a - b - e + f ) + ( b + c + e + h - a - d - f - g ) * u.x * u.y * u.z
+    + du * ( vec3( vb, vc, ve ) - va + u.yzx * vec3( k, l, m ) + u.zxy * vec3( m, k, l ) + u.yzx * u.zxy * n ) ); }`;
 
 /** Işık panellerinden ortam haritası. gok: [renk, alt parlaklık, üst parlaklık]; panel: [x, y, z, en, boy, parlaklık]. */
 function ortam(renderer, [renk, alt, ust], paneller) {
@@ -89,27 +95,30 @@ export function malzemeFabrikasi({ ince, atlasUrl, renderer }) {
   const yama = (mat, u) => {
     const doku = !ince && DOKU[mat.name];
     mat.onBeforeCompile = (sh) => {
-      sh.uniforms.uVurgu = u.vurgu; sh.uniforms.uSonuk = u.sonuk;
+      sh.uniforms.uVurgu = u.vurgu; sh.uniforms.uSonuk = u.sonuk; sh.uniforms.uKoyu = u.koyu;
       if (doku) { // döküm ve sac yüzeyde ince pütür; piksel ayrıntıyı göstermeyecek kadar uzaktaysa kendiliğinden söner
         sh.uniforms.uDoku = { value: doku };
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vYer;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvYer = position;');
         sh.fragmentShader = sh.fragmentShader
           .replace('#include <common>', '#include <common>\n' + GURULTU)
           .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-  vec3 yp = vYer * uDoku.x;
-  float yk = 1.0 - smoothstep( 0.35, 1.0, max( length( dFdx( yp ) ), length( dFdy( yp ) ) ) ), yh = gr( yp );
-  roughnessFactor = clamp( roughnessFactor + ( yh * 0.65 + gr( yp * 2.03 + 7.0 ) * 0.35 - 0.5 ) * uDoku.z * yk, 0.06, 1.0 );`)
+  vec3 yp = DON * vYer * uDoku.x;
+  float yk = 1.0 - smoothstep( 0.35, 1.0, max( length( dFdx( yp ) ), length( dFdy( yp ) ) ) );
+  vec4 yh = vec4( 0.0 );
+  if ( yk > 0.0 ) { vec4 y1 = gr( yp ), y2 = gr( DON * yp * 1.93 + 7.0 ); yh = vec4( y1.x * 0.62 + y2.x * 0.38, y1.yzw * 0.62 + ( y2.yzw * DON ) * 0.73 ); }
+  roughnessFactor = clamp( roughnessFactor + yh.x * 0.9 * uDoku.z * yk, 0.06, 1.0 );`)
           .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-  if ( uDoku.y > 0.0 ) { vec3 eg = normalMatrix * ( vec3( gr( yp + vec3( 0.3, 0, 0 ) ), gr( yp + vec3( 0, 0.3, 0 ) ), gr( yp + vec3( 0, 0, 0.3 ) ) ) - yh ) / 0.3;
+  if ( uDoku.y > 0.0 ) { vec3 eg = normalMatrix * ( yh.yzw * DON );
     normal = normalize( normal - uDoku.y * yk * ( eg - dot( eg, normal ) * normal ) ); }`);
       }
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform float uVurgu;\nuniform float uSonuk;')
+        .replace('#include <common>', '#include <common>\nuniform float uVurgu;\nuniform float uSonuk;\nuniform float uKoyu;')
         .replace('#include <opaque_fragment>', `#include <opaque_fragment>
   { vec3 bak = normalize( vViewPosition );
     float kenar = pow( 1.0 - clamp( dot( normal, bak ), 0.0, 1.0 ), 3.2 );
     float gri = dot( gl_FragColor.rgb, vec3( 0.3, 0.59, 0.11 ) );
-    gl_FragColor.rgb = mix( gl_FragColor.rgb, mix( vec3( 0.50, 0.57, 0.67 ), vec3( 0.93, 0.945, 0.97 ), smoothstep( 0.0, 0.85, gri ) ), uSonuk ); // beyaz sayfada geri çekilen parça açılır
+    vec3 acik = mix( vec3( 0.50, 0.57, 0.67 ), vec3( 0.93, 0.945, 0.97 ), smoothstep( 0.0, 0.85, gri ) ), koyu = mix( vec3( 0.006, 0.026, 0.075 ), vec3( 0.070, 0.165, 0.345 ), smoothstep( 0.0, 0.85, gri ) );
+    gl_FragColor.rgb = mix( gl_FragColor.rgb, mix( acik, koyu, uKoyu ), uSonuk * ( 1.0 + 0.2 * uKoyu ) ); // geri çekilen parça sayfanın zeminine karışır: beyazda açılır, lacivert panoda koyulaşır
     gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( 0.80, 0.045, 0.002 ), min( 1.0, uVurgu * kenar * 1.35 ) ); }`);
     };
     mat.customProgramCacheKey = () => (doku ? 'k724d' : 'k724');
