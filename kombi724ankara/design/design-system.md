@@ -56,6 +56,7 @@ Kap `--wrap` 1200 px; lacivert panolar 40 px daha geniştir. Bölüm arası `--b
 | `uc.css` | 3D panolar, işaret noktaları, sayfa geçişi | ″ |
 | `bolumler.css` | Hizmet kartları, marka ızgarası, hata kodu ekranı, süreç, SSS, kapanış panosu | ″ |
 | `ic.css` | İç sayfa üst bölümleri ve düzenleri | ″ |
+| `sistem.css` | “Isı Nasıl Üretilir, Nasıl Dağıtılır?” bölümü | Ana sayfa ve bu bölümü gösteren bilgi merkezi sayfaları (`page({ extraCss: ['sistem'] })`) |
 | `ana.css` | Ana ekran ve ana sayfaya özel bölümler | Yalnız ana sayfa |
 
 Sınırlar (gzip): ortak paket 34 KB, ana sayfa eki 16 KB. `tests/check.mjs` denetler. Artan kuralları `node scripts/css-temizle.mjs` bulur.
@@ -73,6 +74,8 @@ CSP satır içi stil ve betiğe izin vermez: şablonda `style="…"` yazılmaz.
 | Hizmet kartı | `hizmetKart()` (`ic.mjs`) | 3D çizim, kısa açıklama |
 | 3D pano | `anatomiBolumu()`, `sistemBolumu()` (`uc-boyut.mjs`) | Bkz. `design/uc-boyut.md` |
 | Servis formu | `serviceForm()` (`components.mjs`) + `adimlar.js` | Dört adım; adım betiği yüklenmezse tek uzun form olarak çalışır |
+| Parça listesi | `parcaListesi()` (`kb.mjs`) | Küçük 3D görsel ve ad; arıza, parça ve çalışma prensibi sayfalarında |
+| Marka seçici | `modelHubPage()` (`modeller.mjs`) | Modeller sayfasında önce marka, sonra model |
 | Süreç | `processSteps()` | Dört 3D çizim, bağlayan çizgi kaydırdıkça uzar |
 | Hata kodu ekranı | `hataKoduBolumu()` (`markalar.mjs`) | Kod ve marka servis kaydına taşınır; teşhis yazılmaz |
 | Üç kontrol | `selfCheck()` | 3D manometre |

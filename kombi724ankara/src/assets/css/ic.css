@@ -88,8 +88,12 @@ main > .section + .section, main > .content-grid + .section { padding-top: 0; }
   .ust--ara :is(h1, .ust__ozet) { grid-column: 1; }
   .ust--ara :is(.search, .faqhub__search) { grid-column: 2; grid-row: 2 / span 2; max-width: none; margin: 0 0 4px; }
 }
-.kcard__media .kcard__diagram--yakin { padding: 0; object-fit: cover; }
 .kcard__media .kcard__uc { padding: 4px 0; background: #fff; object-fit: contain; }
+/* yazıda adı geçen parçalar: küçük 3D görsel ve ad */
+.prose .konular { padding: 0; }
+.prose .konular li { margin: 0; }
+.prose .konular a { text-decoration: none; }
+.konular--parca img { width: 56px; height: 56px; }
 
 /* telefonda bilgi merkezi kartları kompakt satır olur */
 .kb-cta .kb-cta__title { color: #fff !important; }
@@ -97,7 +101,7 @@ main > .section + .section, main > .content-grid + .section { padding-top: 0; }
   .kcards { gap: 10px; }
   .kcard { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 12px 14px 12px 12px; border-radius: var(--radius); }
   .kcard__media { aspect-ratio: 4 / 3; border: 1px solid var(--mist); border-radius: 10px; }
-  .kcard__media .kcard__diagram:not(.kcard__diagram--yakin) { padding: 4px; }
+  .kcard__media .kcard__diagram { padding: 4px; }
   .kcard__media .post-card__not { left: 5px; bottom: 5px; padding: 1px 5px; border-radius: 4px; font-size: .5938rem; }
   .kcard__body { gap: 4px; padding: 0; }
   .kcard__title { font-size: .9688rem; line-height: 1.25; }

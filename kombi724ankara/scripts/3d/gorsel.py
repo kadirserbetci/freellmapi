@@ -15,7 +15,10 @@ from PIL import Image, ImageFilter
 
 KOK = Path(__file__).resolve().parents[2]
 HEDEF = KOK / 'src/assets/img'
-PARCA = ['esanjor', 'yanma', 'fan', 'gazvalfi', 'tank', 'pompa', 'plaka', 'anakart']
+PARCA = ['esanjor', 'yanma', 'fan', 'gazvalfi', 'tank', 'pompa', 'plaka', 'anakart',
+         # parcalar.py: bilgi merkezindeki diğer parçalar ve çalışma prensibi kesitleri
+         'vana', 'turbin', 'debi', 'akisanahtari', 'emniyet', 'doldurma', 'purjor', 'basinc', 'ntc', 'sicaklik', 'limit', 'prosestat', 'baca', 'gazdagitim', 'atesleme', 'iyon', 'alev', 'sigorta', 'sifon', 'filtre', 'gider', 'manometre',
+         'pompakesit', 'tankkesit', 'vanakesit', 'gazhava', 'yogusma', 'fark']
 ILCE = ['kecioren', 'cankaya', 'yenimahalle', 'etimesgut', 'mamak', 'sincan', 'altindag', 'pursaklar', 'golbasi']
 MAKRO = ['tamir', 'bakim', 'revizyon', 'anakart', 'petek', 'ariza']
 IS = {

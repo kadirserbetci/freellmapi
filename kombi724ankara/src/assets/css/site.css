@@ -243,7 +243,7 @@ mark.todo { background: #fff3c4; color: #5b4600; padding: 0 4px; border-radius: 
 .prose h2 { font-size: clamp(1.45rem, 1.25rem + .8vw, 1.85rem); margin-top: 1.9em; }
 .prose h3 { font-size: 1.25rem; margin-top: 1.6em; }
 .prose section > h2 { margin-top: 1.9em; }
-.prose section:first-of-type > h2, .prose > h2:first-child { margin-top: 0; }
+.prose section:first-child > h2, .prose .toc + section > h2, .prose > h2:first-child { margin-top: 0; }
 .prose section > * + * { margin-top: 1em; }
 .prose p, .prose li { color: var(--text); }
 .prose ul, .prose ol { padding-left: 1.3em; }
@@ -429,12 +429,9 @@ mark.todo { background: #fff3c4; color: #5b4600; padding: 0 4px; border-radius: 
 .kb-fig--diagram img { border-radius: 8px; max-height: 520px; object-fit: contain; }
 .kb-fig figcaption { margin-top: 8px; color: var(--muted); font-size: var(--fs-xs); }
 .kb-fig figcaption a { color: inherit; }
-.kb-zoom { float: right; width: min(42%, 260px); margin: 4px 0 16px 24px; background: #F7F9FB; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+.kb-zoom { width: 100%; max-width: 260px; margin: 0; background: #F7F9FB; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
 .kb-zoom img { width: 100%; height: auto; display: block; }
 .kb-zoom figcaption { font-size: var(--fs-xs); color: var(--muted); margin-top: 6px; }
-@media (max-width: 599px) {
-  .kb-zoom { float: none; width: 100%; max-width: 320px; margin: 16px 0; }
-}
 .kb-article section { clear: both; }
 .kb-modes { margin: 0 0 2em; }
 .kb-modes__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -846,9 +843,8 @@ h1, h2, h3 { letter-spacing: .01em; overflow-wrap: break-word; hyphens: manual; 
 @media (max-width: 420px) {
   .mfind__ilce { display: none; }
 }
-/* Parça sayfası: "Kombideki yeri" metni ve yakın görünüm şeması yan yana */
+/* Parça sayfası: "Kombideki yeri" metni ve kesit şeması yan yana */
 .kb-place { display: grid; gap: 16px; }
-.kb-place .kb-zoom { float: none; width: 100%; max-width: 300px; margin: 0; }
 @media (min-width: 600px) {
   .kb-place { grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; align-items: start; }
 }

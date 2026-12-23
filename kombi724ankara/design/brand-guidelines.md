@@ -20,8 +20,8 @@
 ## 3. Yetki ve marka adları
 
 - Kombi 7/24 Ankara herhangi bir üreticinin yetkili servisi olarak **tanıtılmaz**; bu bilgi doğrulanmadıkça “yetkili”, “onaylı”, “orijinal servis” gibi ifadeler kullanılmaz.
-- Üretici logoları, sertifikaları ve marka renkleri kullanılmaz.
-- Marka adları (Vaillant, DemirDöküm, Baymak, Bosch, E.C.A. vb.) yalnızca **cihazı tanımlamak** için düz yazıyla geçer. Marka sayfalarının sonunda kısa bir bilgi notu yer alır: “Marka adları cihazları tanımlamak içindir. Kombi 7/24 Ankara, adı geçen üreticilerin yetkili servisi değildir; garanti kapsamındaki işlemler için üreticinin yetkili servisine başvurulmalıdır.”
+- Üretici logoları yalnızca **hizmet verilen cihazı tanıtmak** için kullanılır (marka sayfaları, marka seçiciler): üreticinin verdiği hâliyle, bizim logomuzdan küçük ve yetki izlenimi vermeden. Sertifika, rozet ve “yetkili” ibaresi kullanılmaz. İtiraz gelirse logo dosyası ve `logo` alanı kaldırılır.
+- Marka adları (Vaillant, DemirDöküm, Baymak, Bosch, E.C.A. vb.) yalnızca **cihazı tanımlamak** için geçer. Marka sayfalarında ve alt bilgide kısa bir bilgi notu yer alır: “Marka adları cihazları tanımlamak içindir. Kombi 7/24 Ankara, adı geçen üreticilerin yetkili servisi değildir; garanti kapsamındaki işlemler için üreticinin yetkili servisine başvurulmalıdır.”
 - Kurumsal görünüm; düzen, tipografi, tutarlılık ve açık bilgiyle sağlanır, taklitle değil.
 
 ## 4. Ses ve üslup
@@ -47,34 +47,35 @@
 | --- | --- | --- |
 | Gece laciverti (ana) | `#0B2545` | Logo zemini, başlıklar, koyu bantlar, footer |
 | Lacivert 2 / 3 | `#13315C` / `#1F4472` | Koyu bant içi kartlar, hover |
-| Kor turuncusu (vurgu) | `#E03400` | Birincil buton, vurgu çizgisi, logo yayı, simgeler |
+| Kor turuncusu (vurgu) | `#E03400` | Servis kaydı düğmesi, vurgu çizgisi, logo yayı, simgeler |
 | Kor koyu | `#BD2E0A` | Hover, beyaz zeminde küçük vurgu metni |
 | Kor açık (lacivert üstünde) | `#FF7A45` | Koyu zeminde vurgu metni |
-| Porselen | `#F3F6F9` | Açık bant zemini |
+| Porselen | `#F3F6F9` | Yalnız kart içi yüzey |
 | Çelik | `#5A6B85` | Logo alt yazısı, ikincil metin |
 | WhatsApp yeşili | `#0E7A3E` | Yalnızca WhatsApp eylemleri |
 
-Oran kuralı: sayfanın ~%70’i beyaz/porselen, ~%22’si lacivert, **en fazla ~%8’i turuncu**. Turuncu bir ekranda en fazla bir birincil eylemde dolgu olarak kullanılır.
+Sayfanın zemini **beyazdır**. Lacivert; ana ekranda, sayfaya oturan yuvarlak köşeli panolarda ve alt bilgide kullanılır. Turuncu dolgu yalnız “Servis kaydı” eyleminde (telefondaki alt çubukta ARA) kullanılır.
 
 ## 6. Tipografi
 
 **Archivo** (SIL Open Font License, kendi sunucumuzdan, Türkçe alt kümeli).
-- Ekran başlığı: Archivo 800, genişlik %125, BÜYÜK HARF (yalnızca ana hero ve büyük bölüm başlıkları).
-- Başlıklar: Archivo 700–750, genişlik %108–112.
+- Sayfa, bölüm ve kart başlıkları ile düğmeler: Archivo 700–800, geniş kesim, BÜYÜK HARF (çevrimi CSS yapar; metin kaynakta normal yazılır).
+- Küçük başlık ve etiketler: Archivo 600–700, normal yazım.
 - Metin: Archivo 400–500, genişlik %100, 17px, satır aralığı 1,6.
 - Rakamlar: `tabular-nums` (telefon, saat, basınç değerleri).
 
 ## 7. Görsel dil
 
-- **Fotoğraf:** Gerçek kombi, petek, tesisat ve teknisyen çalışma anları; doğal ışık, temiz arka plan. Stok gülümsemeleri, el sıkışma, üretici logosu yok. Lisans: işletmenin kendi fotoğrafları veya ticari kullanıma izin veren CC lisanslı fotoğraflar (bkz. `research/gorsel-kaynaklari.md`).
+- **3D çizim:** Sitenin ana görsel dili. Kombi, parçaları, aletler ve durumlar bu proje için modellendi; beyaz zeminde, aynı stüdyo ışığında durur. Belirli bir üreticinin cihazını göstermez, “temsilî” olduğu yazar (`design/uc-boyut.md`).
+- **Fotoğraf:** İşletmenin gerçek saha fotoğrafları (`saha-*`) yalnız saha bölümlerinde kullanılır ve kırpılmaz. Yapay zekâ fotoğrafları “Temsilî görsel” notu taşır. Stok fotoğraf, üretici logosu ve uydurma belge yoktur.
 - **Teknik şema:** Özgün kombi kesit çizimi; parça sayfalarında ilgili parça turuncu ile vurgulanır. Çizgi kalınlığı 2px, köşeler yuvarlatılmış, lacivert/çelik/turuncu.
-- **Motif:** Logodaki basınç göstergesi yayı. Hero’da manometre göstergesi, bölüm başlıklarında kısa turuncu çizgi olarak tekrar eder.
+- **Motif:** Logodaki basınç göstergesi yayı ve bölüm başlıklarının üstündeki kısa turuncu çizgi.
 - **Simgeler:** 24px ızgara, 2px çizgi, yuvarlak uç — sitedeki SVG sprite.
 
 ## 8. Marka kullanım kontrol listesi
 
 - [ ] “Özel teknik servis” ifadesi yok.
-- [ ] “Yetkili servis” iddiası yok; üretici logosu yok.
+- [ ] “Yetkili servis” iddiası yok; üretici logosu yalnız cihaz markasını tanıtıyor.
 - [ ] Telefon tek ve doğru: 0535 721 21 90.
 - [ ] Turuncu yalnızca birincil eylem ve vurguda.
 - [ ] Görselin lisansı kayıtlı ve atfı yapılmış.

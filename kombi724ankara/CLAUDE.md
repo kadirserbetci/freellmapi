@@ -1,6 +1,9 @@
 # Kombi 7/24 Ankara sitesi
 
-Statik site üreticisi: `node src/build.mjs` → `dist/`. Kontrol: `node tests/check.mjs` ve `node tests/e2e.mjs`.
+Statik site üreticisi: `node src/build.mjs` → `dist/`. Kontrol: `node tests/check.mjs` ve `node tests/e2e.mjs` (gruplar aynı anda çalışabilir: `--yalniz=form,uc`, `--yalniz=sayfa --parca=1/2`).
+
+- **Tasarım:** arka plan beyaz, renkler ve stiller orijinal siteden (`design/design-system.md`). Lacivert yalnız ana ekranda, sayfaya oturan panolarda ve alt bilgide.
+- **3D:** `design/uc-boyut.md` önce okunur (modeller, çizim komutları, Safari ve Chrome kuralları). `src/js/3d` değişince motor yeniden paketlenir.
 
 ## Yardımcılar
 
@@ -18,9 +21,9 @@ Statik site üreticisi: `node src/build.mjs` → `dist/`. Kontrol: `node tests/c
 
 ## İletişim kuralı
 
-- Arama ve mesaj yalnızca WhatsApp'tan yapılır. Sitede hiçbir `tel:` bağlantısı olmaz.
-- Telefon numarası görünür. Dokunulduğunda WhatsApp hattına (wa.me) yönlendirir.
-- "WhatsApp'tan Ara" düğmesi sohbeti açar. Sesli arama, sohbetteki telefon simgesinden yapılır.
+- Arama düğmeleri ve görünen telefon numarası telefonu arar: `tel:+905357212190`.
+- Mesaj düğmeleri WhatsApp sohbetini açar: `https://wa.me/905357212190`. Servis formu da yalnız WhatsApp mesajı hazırlar; sunucuya veri gönderilmez.
+- Bu kural, işletme sahibinin Aralık 2026 geliştirme talimatıyla geldi; önceki "yalnızca WhatsApp" kuralının yerine geçti.
 - 187 ve 112 gibi acil numaralar düz metin olarak yazılır, bağlantı olmaz. Bu, işletme sahibinin kararıdır.
 - `tests/check.mjs` ve `tests/e2e.mjs` bu kuralı denetler.
 

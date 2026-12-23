@@ -275,10 +275,8 @@ def yanma():
     return p
 
 
-def alevler(siddet=1.2, tohum=7):
-    """Brülörün çevresindeki alev dilleri (yalnız Cycles posterleri; tarayıcıda alev gölgelendiricidir: src/js/3d/alev.mjs)."""
-    import random
-    rs = random.Random(tohum)
+def alev_malzemesi(siddet=1.2):
+    """Dibi mavi, ucu turuncu alev; kenarda ve uçta saydamlaşır (UV y: dipten uca)."""
     m = bpy.data.materials.new('alev'); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear()
     uvn = nt.nodes.new('ShaderNodeUVMap'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(uvn.outputs[0], sp.inputs[0])
@@ -299,6 +297,13 @@ def alevler(siddet=1.2, tohum=7):
     carp = nt.nodes.new('ShaderNodeMath'); carp.operation = 'MULTIPLY'; nt.links.new(ters.outputs[0], carp.inputs[0]); nt.links.new(ar.outputs[0], carp.inputs[1])
     mix = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(carp.outputs[0], mix.inputs[0]); nt.links.new(say.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
     out = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(mix.outputs[0], out.inputs[0])
+    return m
+
+
+def alevler(siddet=1.2, tohum=7):
+    """Brülörün çevresindeki alev dilleri (yalnız Cycles posterleri; tarayıcıda alev gölgelendiricidir: src/js/3d/alev.mjs)."""
+    import random
+    rs = random.Random(tohum)
     p = Parca('alevler')
     for j in range(6):
         y = E.y - 0.84 + 0.14 + j * 0.18
@@ -310,7 +315,7 @@ def alevler(siddet=1.2, tohum=7):
             yon = Vector((math.cos(a), rs.uniform(-0.18, 0.05), math.sin(a) + 0.16)).normalized()
             M = Matrix.Translation((E.x + 0.395 * math.cos(a), y, E.z + 0.395 * math.sin(a))) @ yon.to_track_quat('Z', 'Y').to_matrix().to_4x4()
             p.ekle('alev', torna(prof, 9, kapat=False), M)
-    return nesneye(p, {'alev': m}, aci=180)
+    return nesneye(p, {'alev': alev_malzemesi(siddet)}, aci=180)
 
 
 def fan():

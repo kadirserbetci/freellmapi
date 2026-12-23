@@ -2026,5 +2026,257 @@
    480,
    960
   ]
+ },
+ "uc-parca-vana": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-turbin": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-debi": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-akisanahtari": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-emniyet": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-doldurma": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-purjor": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-basinc": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-ntc": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-sicaklik": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-limit": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-prosestat": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-baca": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-gazdagitim": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-atesleme": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-iyon": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-alev": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-sigorta": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-sifon": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-filtre": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-gider": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-manometre": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-pompakesit": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-tankkesit": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-vanakesit": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-gazhava": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-yogusma": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
+ },
+ "uc-parca-fark": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   120,
+   320,
+   640
+  ]
  }
 }

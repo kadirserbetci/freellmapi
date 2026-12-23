@@ -6,8 +6,8 @@ Sitedeki bütün 3D içerik bu projede modellendi; hazır model ya da stok görs
 
 | Katman | Nerede | Nasıl üretilir |
 | --- | --- | --- |
-| **Canlı 3D** (WebGL) | Ana ekrandaki kombi, “Kombinizin İçinde Neler Var?”, “Isı Nasıl Üretilir, Nasıl Dağıtılır?”, hizmet ve parça sayfalarındaki 3D pano | `src/js/3d/*.mjs` + three.js → `src/assets/js/uc.js` |
-| **Hazır çizim** (AVIF/WebP) | Canlı 3D’nin ilk karesi ve yedeği, hizmet kartları, adımlar, aletler, servis aracı, ilçe maketleri | Blender (Cycles) → `src/assets/img` |
+| **Canlı 3D** (WebGL) | Ana ekrandaki kombi, “Kombinizin İçinde Neler Var?”, “Isı Nasıl Üretilir, Nasıl Dağıtılır?”, hizmet sayfaları, bilgi merkezi girişi ve kategorileri, parça sayfaları | `src/js/3d/*.mjs` + three.js → `src/assets/js/uc.js` |
+| **Hazır çizim** (AVIF/WebP) | Canlı 3D’nin ilk karesi ve yedeği, hizmet kartları, adımlar, aletler, servis aracı, ilçe maketleri, 30 kombi parçası, çalışma prensibi kesitleri, blog kapakları | Blender (Cycles) → `src/assets/img` |
 
 Canlı sahne, hazır çizimin üstüne aynı kamerayla oturur. WebGL yoksa, cihaz yavaşsa ya da betik yüklenmezse hazır çizim ve parça listesi kalır; hiçbir bilgi yalnız 3D’de durmaz.
 
@@ -32,6 +32,8 @@ NODE_PATH=<node_modules> node scripts/3d/paketle.mjs && node src/build.mjs
 | `sistem.py` | Isıtma sistemi: petekler, musluk, renkli su yolları |
 | `arac.py` | Servis aracı: panelvan gövdesi, camlar, farlar, jantlar, tavan merdiveni, giydirme (ek paket: `scikit-image`) |
 | `esyalar.py` | Aletler, telefon, takvim, form, adım ve arıza çizimleri; sahneler `SAHNE` sözlüğündedir |
+| `parcalar.py` | Bilgi merkezindeki parçalar (üç yollu vana, sensörler, sifon, filtre, manometre…) ve önü açılmış kesitler (pompa, tank, vana, yoğuşma). Renk dili: mavi su ve hava, kırmızı sıcak, sarı gaz |
+| `yazilar.py` | Blog kapaklarının nesneleri: ev, dükkân, dedektör, sayaç, belge… |
 | `maketler.py` | Dokuz ilçe maketi (gerçek ilçe sınırı, temsilî yapılar) |
 | `oda.py`, `manzara.py`, `gece-usta.py` | Ana ekranın gece odası, penceredeki Ankara manzarası, teknisyen katmanı |
 | `geometri.py`, `studyo.py` | Ortak geometri; ışık düzenleri: `studyo()` beyaz, `gece()` ana ekran, `gece_dis()` lacivert panolar |
@@ -40,13 +42,23 @@ NODE_PATH=<node_modules> node scripts/3d/paketle.mjs && node src/build.mjs
 python scripts/3d/esyalar.py <klasor> uc-arac 160 1      # eşya: ad, örnek sayısı, ölçek (deneme: 12 0.5)
 node scripts/3d/esya-doku.cjs <klasor>                   # eşya dokuları (yazılar, ekranlar, araç giydirmesi)
 python scripts/3d/posterler.py <klasor> kapali 200 1     # kombi çizimleri
+python scripts/3d/parcalar.py <klasor> vana 144 1        # parça ve kesit çizimleri (çerçeveye kendiliğinden sığar)
+python scripts/3d/yazilar.py <klasor> yazi-ev 160 1      # blog kapakları
 python3 scripts/3d/gorsel.py <klasor> uc-arac            # AVIF/WebP + manifest.json (yeni ad önce IS sözlüğüne eklenir)
 python scripts/3d/aktar.py <doku> kombi-ham.glb          # canlı 3D modeli; köşe gölgesi pişer (incelt uzun kenarları böler)
 NODE_PATH=<node_modules> node scripts/3d/kucult.mjs kombi-ham.glb src/assets/3d/kombi.bin
 node scripts/3d/noktalar.mjs                             # işaret noktalarının yerleri
 ```
 
-`gorsel.py` aynı anda iki kez çalıştırılmaz (ikisi de `manifest.json` yazar). Kombi modeli değişince hazır çizimler, `kombi.bin` ve `noktalar.json` birlikte yenilenir.
+`gorsel.py` aynı anda iki kez çalıştırılmaz (ikisi de `manifest.json` yazar) ve o bitmeden site derlenmez. Kombi modeli değişince hazır çizimler, `kombi.bin` ve `noktalar.json` birlikte yenilenir.
+
+## Görselin sayfayla eşlenmesi
+
+| Dosya | Eşlediği |
+| --- | --- |
+| `src/content/uc-parcalar.mjs` | Canlı modeldeki sekiz parçanın metinleri; 30 parça sayfası ve çalışma prensibi yazılarının çizimi, alternatif metni ve açıklaması |
+| `src/templates/yazi-gorseli.mjs` | Blog yazısı → kapak ve kart görseli |
+| `src/templates/kb.mjs` | Bilgi merkezi kategorileri ve öne çıkan rehberler |
 
 ## CSS 3D ve tarayıcı kuralları
 

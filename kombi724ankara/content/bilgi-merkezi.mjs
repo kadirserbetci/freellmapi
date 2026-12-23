@@ -29,13 +29,11 @@ const cats = [
   { slug: 'kombi-nasil-calisir', name: 'Kombi çalışma sistemi', h1: 'Kombi nasıl çalışır?', icon: 'gear', items: workings,
     short: 'Yanma, ısıtma ve sıcak su devreleri; kontrol kartı, sensörler ve güvenlik sistemleri.',
     lead: 'Kombinin gazı nasıl yaktığını, ısıyı suya nasıl aktardığını, sıcak su ile kalorifer arasında nasıl geçiş yaptığını ve kendini nasıl koruduğunu adım adım anlatıyoruz.',
-    description: 'Kombi nasıl çalışır? Yanma sistemi, ısı eşanjörü, pompa, üç yollu vana, sensörler, güvenlik sistemleri ve yoğuşmalı kombinin çalışma prensibi.',
-    diagram: 'kat-calisma', diagramSpec: { mode: 'isitma' } },
+    description: 'Kombi nasıl çalışır? Yanma sistemi, ısı eşanjörü, pompa, üç yollu vana, sensörler, güvenlik sistemleri ve yoğuşmalı kombinin çalışma prensibi.' },
   { slug: 'kombi-parcalari', name: 'Kombi parçaları', h1: 'Kombi parçaları ve görevleri', icon: 'wrench', items: parts,
     short: '30 parçanın görevi, kombideki yeri ve arıza belirtileri.',
     lead: 'Kombinin içindeki her parçanın ne işe yaradığını, nerede durduğunu, arızalandığında nasıl belirti verdiğini ve serviste nelerin kontrol edildiğini parça parça anlattık.',
-    description: 'Kombi parçaları ne işe yarar? Eşanjör, pompa, genleşme tankı, üç yollu vana, gaz valfi, fan, sensörler ve anakart: görevleri ve arıza belirtileri.',
-    diagram: 'genel-numarali' },
+    description: 'Kombi parçaları ne işe yarar? Eşanjör, pompa, genleşme tankı, üç yollu vana, gaz valfi, fan, sensörler ve anakart: görevleri ve arıza belirtileri.' },
   { slug: 'kombi-arizalari', name: 'Kombi arızaları', h1: 'Kombi arıza rehberi', icon: 'alert', items: faults,
     short: 'Belirtiden nedene: sıcak su yok, petek ısınmıyor, basınç düşüyor ve diğer arızalar.',
     lead: 'Kombinizde gördüğünüz belirtiden yola çıkarak olası nedenleri, ilişkili parçaları, güvenle yapabileceğiniz kontrolleri ve servis gerektiren durumları bulun.',
@@ -117,7 +115,7 @@ for (const c of cats) {
       a.shortTitle ||= a.name;
       a.wa ||= `Kombimin ${a.name.toLocaleLowerCase('tr')} parçasıyla ilgili bir sorun olabilir.`;
       a.service ||= 'kombi-tamirati';
-      if (diagramGroups[a.slug] || diagramParts[a.slug]) { a.diagramSpec = { highlight: [a.slug] }; a.diagram = `parca-${a.slug}`; a.thumbDiagram = `${a.slug}-yakin`; }
+      if (diagramGroups[a.slug] || diagramParts[a.slug]) { a.diagramSpec = { highlight: [a.slug] }; a.diagram = `parca-${a.slug}`; }
     } else if (c.slug === 'kombi-arizalari') {
       a.title ||= a.q;
       a.shortTitle ||= a.q;

@@ -1,5 +1,7 @@
 # Kombi 7/24 Ankara — Proje sonuç raporu
 
+> Bu rapor 1 Aralık 2026 sürümünü anlatır ve kayıt olarak saklanır. Sitenin güncel durumu: [`README.md`](README.md).
+
 **Tarih:** 2026-12-01
 **Depo / dal:** `kadirserbetci/freellmapi`, dal `claude/happy-einstein-6fz456`, klasör `kombi724ankara/`
 **Durum:** Yerelde çalışan, test edilmiş, yayına hazır sürüm. **Canlı siteye dokunulmadı**; yayın için işletme onayı ve Netlify erişimi gerekiyor (bkz. Bölüm 14–15).
