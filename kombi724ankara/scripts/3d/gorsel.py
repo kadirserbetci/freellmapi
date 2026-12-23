@@ -2,6 +2,7 @@
 """Blender çıktılarını (posterler.py) site görsellerine çevirir: AVIF + WebP, birden çok genişlik, manifest kaydı.
 
     python3 scripts/3d/gorsel.py <poster-klasoru> [ad ...]
+    python3 scripts/3d/gorsel.py yer <acik-posteri-klasoru> <yerler.py-klasoru>   # 3D parça haritası + yerler.json
 
 Posterler saydamdır (sayfa zemini beyazdır). Duvar gölgesi, cisim maskesiyle ayrılır, laciverte boyanır ve
 kare kenarında söner; böylece beyaz sayfada çerçeve izi kalmaz. Makro kareler beyaz zemine basılır.
@@ -111,9 +112,70 @@ def isle(f, ad, cikis, enler, kalite):
     return cikis, {'w': enler[-1], 'h': round(im.height * enler[-1] / im.width), 'widths': enler}, boyut
 
 
+# ------------------------------------------------------------------ 3D parça haritası (yerler.py)
+YER_EN = [400, 800]
+# Numaralı genel görünümdeki 22 parça; sıra content/bilgi-merkezi.mjs `legend` listesiyle aynıdır
+GENEL = ['baca-sistemi', 'fan-motoru', 'hava-prosestati', 'ana-esanjor', 'bruler', 'atesleme-elektrodu', 'iyonizasyon-elektrodu', 'gaz-valfi', 'genlesme-tanki', 'limit-termostat', 'ntc-sensoru',
+         'uc-yollu-vana', 'plakali-esanjor', 'akis-turbini', 'sirkulasyon-pompasi', 'su-basinc-sensoru', 'emniyet-ventili', 'kondens-sifonu', 'elektronik-ana-kart', 'manometre', 'doldurma-muslugu', 'tesisat-filtresi']
+
+
+def soluk(im, guc=0.36):
+    """Açık kombi posteri: renksiz, açık mavi-gri; renkli parça üstünde öne çıkar."""
+    d = np.asarray(im, dtype=np.float32) / 255
+    p = 1 - (1 - d[..., :3] @ np.array([.2126, .7152, .0722], dtype=np.float32)) ** 0.9 * guc
+    return Image.fromarray((np.dstack([p * 0.945, p * 0.97, p, d[..., 3]]) * 255 + 0.5).astype(np.uint8), 'RGBA')
+
+
+def cizgili(im, renk=(224, 52, 0), kalin=0.0032, hale=0.55):
+    """Parçanın çevresine ince kontur ve yumuşak ışık koyar (kalın: görsel eninin oranı)."""
+    a = im.getchannel('A'); bulanik = lambda r: np.asarray(a.filter(ImageFilter.GaussianBlur(r * im.width)), dtype=np.float32) / 255  # noqa: E731
+    o = np.maximum(np.clip(bulanik(kalin) * 3.2, 0, 1), bulanik(0.013) * hale)
+    alt = Image.fromarray((np.dstack([np.broadcast_to(np.array(renk, dtype=np.float32) / 255, (*o.shape, 3)), o]) * 255 + 0.5).astype(np.uint8), 'RGBA')
+    alt.alpha_composite(im)
+    return alt
+
+
+def capa(im):
+    """Kılavuz çizgisinin değeceği nokta (yüzde): parçanın ağırlık merkezine yakın, kenarından uzak bir yer."""
+    a = np.asarray(im.getchannel('A').resize((250, 250), Image.LANCZOS)) > 110; ys, xs = np.nonzero(a); cy, cx = ys.mean(), xs.mean()
+    ic, kat = a.copy(), np.zeros(a.shape)
+    while ic.any():
+        kat += ic; ic = ic & np.roll(ic, 1, 0) & np.roll(ic, -1, 0) & np.roll(ic, 1, 1) & np.roll(ic, -1, 1)
+    puan = np.where(a, np.minimum(kat, 7) * 1.6 - np.hypot(*(np.indices(a.shape) - np.array([cy, cx])[:, None, None])) * 0.5, -1e9); y, x = np.unravel_index(puan.argmax(), puan.shape)
+    return [round(float(x) / 2.5, 1), round(float(y) / 2.5, 1)], int(a.sum())
+
+
+def yer_bas(ad, im, enler, kalite=54):
+    for en in enler:
+        k = kucult(im, en) if en != im.width else im; y = HEDEF / f'{ad}-{en}'
+        k.save(f'{y}.avif', quality=kalite, speed=4); k.save(f'{y}.webp', quality=80, method=6)
+    return {'w': enler[-1], 'h': enler[-1], 'widths': enler}
+
+
+def yer_haritasi(acik, klasor):
+    man = json.loads((HEDEF / 'manifest.json').read_text()); yer = {}; N = 1200
+    ac = lambda f: kucult(Image.open(f).convert('RGBA'), N)  # noqa: E731
+    taban = soluk(kucult(golge_ayir(Image.open(acik / 'poster-acik.png').convert('RGBA'), Image.open(acik / 'maske-acik.png')), N)); man['yer-taban'] = yer_bas('yer-taban', taban, YER_EN)
+    ham = {f.stem[4:]: ac(f) for f in sorted(klasor.glob('yer-*.png'))}
+    for ad in ('isitma', 'sicak-su'):
+        im = taban.copy(); im.alpha_composite(cizgili(ham.pop(ad), (11, 37, 69), 0.0016, 0.16)); man[f'yer-{ad}'] = yer_bas(f'yer-{ad}', im, YER_EN)
+    for ad, im in ham.items():
+        nokta, alan = capa(im); yer[ad] = [*nokta, alan]; man[f'yer-{ad}'] = yer_bas(f'yer-{ad}', cizgili(im), YER_EN)
+    genel = taban.copy()
+    for ad in sorted(GENEL, key=lambda a: -yer[a][2]):  # büyük parça altta
+        genel.alpha_composite(cizgili(ham[ad], (255, 255, 255), 0.0022, 0.2))
+    man['yer-genel'] = yer_bas('yer-genel', genel, [480, 800, 1200])
+    (HEDEF / 'manifest.json').write_text(json.dumps(man, ensure_ascii=False, indent=1) + '\n'); (KOK / 'src/assets/3d/yerler.json').write_text(json.dumps(yer) + '\n')
+    print(len(yer), 'parça')
+
+
 def main():
+    if sys.argv[1] == 'yer':
+        return yer_haritasi(Path(sys.argv[2]), Path(sys.argv[3]))
     kaynak = Path(sys.argv[1]); secim = set(sys.argv[2:])
     yol = HEDEF / 'manifest.json'; man = json.loads(yol.read_text())
+    # sahneler.py: bilgi merkezi, arıza ve hizmet sayfalarının çizimleri; ad klasördeki dosyadan gelir
+    IS.update({ad: (ad, [480, 800, 1200] if ad.startswith('sahne-hizmet-') else [400, 800], 58) for ad in (f.stem[7:] for f in sorted(kaynak.glob('poster-sahne-*.png')))})
     is_ = [(kaynak_dosya(kaynak, ad), ad, *b) for ad, b in IS.items() if (not secim or ad in secim) and kaynak_dosya(kaynak, ad).exists()]
     with ProcessPoolExecutor(3) as h:
         for cikis, kayit, boyut in h.map(isle, *zip(*is_)):

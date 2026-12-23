@@ -11,7 +11,6 @@ import { districts, districtBySlug } from '../content/districts.mjs';
 import { blogCategories } from '../../content/blog-kategorileri.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon, logoMark } from './icons.mjs';
-import { sahneByKey } from '../../content/sahneler.mjs';
 
 // İletişim: "ara" telefon numarasını arar (tel:), "yaz" WhatsApp sohbetini hazır mesajla açar (wa.me).
 export const telHref = `tel:${site.phone.e164}`;
@@ -258,28 +257,6 @@ export const img = (name, alt, opts = {}) => {
   const m = imageManifest[name];
   return picture(name, alt, { widths: m.widths, w: m.w, h: m.h, ...opts });
 };
-
-// Özgün sahne çizimleri (content/sahneler.mjs). Canlı sitede /images/sahne/<key>.svg dosyası kullanılır.
-// Önizleme yayını dosya sayısıyla sınırlı olduğundan önizlemede çizimler sayfaya gömülür (data URI).
-const SAHNE_DOSYA = new Set();
-let sahneGomulu = false;
-export const setSahneGomulu = (v) => (sahneGomulu = v);
-export { sahneler, sahneByKey, sahneByHedef, GRUPLAR as SAHNE_GRUPLARI } from '../../content/sahneler.mjs';
-export const sahneSrc = (key) =>
-  sahneGomulu && !SAHNE_DOSYA.has(key) ? `data:image/svg+xml,${encodeURIComponent(sahneByKey[key].svg).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%2C/g, ',').replace(/%3B/g, ';')}` : `/images/sahne/${key}.svg`;
-/** 640×400 sahne görseli; varsayılan olarak tembel yüklenir. alt '' verilirse süs görseli sayılır. */
-export const sahneImg = (key, { cls = 'sahne', loading = 'lazy', alt, priority = false } = {}) => {
-  const s = sahneByKey[key];
-  if (!s) return '';
-  return html`<img class="${cls}" src="${sahneSrc(key)}" width="640" height="400" alt="${esc(alt ?? s.alt)}" loading="${loading}" decoding="async"${priority ? ' fetchpriority="high"' : ''}>`;
-};
-/** Metin içi figür: çizim + kısa açıklama. */
-export const sahneFig = (key, { cap, cls = '', loading = 'lazy', priority = false } = {}) => {
-  const s = sahneByKey[key];
-  if (!s) return '';
-  return html`<figure class="sahne-fig${cls ? ' ' + cls : ''}">${sahneImg(key, { loading, priority })}<figcaption>${esc(cap || s.alt)}<span class="sahne-fig__not"> · Özgün çizim</span></figcaption></figure>`;
-};
-
 
 /** Talepten teslime dört adım: boru hattı ve her adımın 3D görseli (scripts/3d/esyalar.py) */
 export const processSteps = () => {

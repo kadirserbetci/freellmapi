@@ -211,8 +211,26 @@ for (const hname of ['Content-Security-Policy', 'X-Content-Type-Options', 'Refer
   const kb = (f) => gzipSync(readFileSync(f)).length / 1024;
   const varlik = readdirSync(join(DIST, 'assets'));
   const top = (re) => varlik.filter((f) => re.test(f)).reduce((t, f) => t + kb(join(DIST, 'assets', f)), 0);
-  const olcu = { 'ortak CSS': [top(/^site\..*css$/), 34], 'ana sayfaya özel CSS': [top(/^ana\..*css$/), 16], 'açılış betikleri': [top(/^(gecis|yukle|site|adimlar|bolumler|sahne3d)\..*js$/), 34], '3D motoru (sonradan yüklenir)': [top(/^uc\..*js$/), 160], 'ana sayfa HTML': [kb(join(DIST, 'index.html')), 58] };
+  const olcu = { 'ortak CSS': [top(/^site\..*css$/), 34], 'ana sayfaya özel CSS': [top(/^ana\..*css$/), 16], 'bilgi merkezine özel CSS': [top(/^kb\..*css$/), 6], 'açılış betikleri': [top(/^(gecis|yukle|site|adimlar|bolumler|sahne3d)\..*js$/), 34], '3D motoru (sonradan yüklenir)': [top(/^uc\..*js$/), 160], 'ana sayfa HTML': [kb(join(DIST, 'index.html')), 58] };
   for (const [ad, [n, sinir]] of Object.entries(olcu)) { if (n > sinir) fail('boyut', `${ad}: ${n.toFixed(1)} KB (sınır ${sinir} KB)`); stats0[ad + ' KB'] = Number(n.toFixed(1)); }
+}
+
+// Sayfaya özel stil dosyaları: yalnız ek dosyada tanımlı bir sınıf, o dosyayı yüklemeyen sayfada kullanılırsa stilsiz kalır
+{
+  const oku = (re) => readdirSync(join(DIST, 'assets')).filter((f) => re.test(f)).map((f) => readFileSync(join(DIST, 'assets', f), 'utf8')).join('\n');
+  const siniflar = (css) => new Set([...css.replace(/url\([^)]*\)/g, '').matchAll(/\.([A-Za-z_][\w-]*)/g)].map((m) => m[1]));
+  const ortak = siniflar(oku(/^site\..*css$/));
+  for (const ad of ['ana', 'sistem', 'kb']) {
+    const ozel = [...siniflar(oku(new RegExp(`^${ad}\\..*css$`)))].filter((s) => !ortak.has(s));
+    const baska = ['ana', 'sistem', 'kb'].filter((b) => b !== ad).map((b) => [b, siniflar(oku(new RegExp(`^${b}\\..*css$`)))]);
+    for (const [path, h] of pages) {
+      if (h.includes(`/assets/${ad}.`)) continue;
+      const kullanilan = new Set([...h.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)));
+      const yuklu = baska.filter(([b]) => h.includes(`/assets/${b}.`)).map(([, s]) => s);
+      const eksik = ozel.filter((s) => kullanilan.has(s) && !yuklu.some((y) => y.has(s)));
+      if (eksik.length) fail(path, `stili yalnız ${ad}.css içinde olan sınıf kullanılıyor: ${eksik.slice(0, 5).join(', ')}`);
+    }
+  }
 }
 
 // ---------------------------------------------------------------- sayılar
@@ -321,29 +339,40 @@ const stats = {
 }
 // Özgün sahne çizimleri: sayı, dosya, erişilebilirlik ve yerleşim
 {
-  const { sahneler } = await import('../content/sahneler.mjs');
-  if (sahneler.length < 100) fail('sahneler', `en az 100 sahne bekleniyordu, ${sahneler.length} var`);
+  const { sahneler } = await import('../content/sahneler.mjs'), man = JSON.parse(readFileSync(join(ROOT, 'src/assets/img/manifest.json'), 'utf8'));
   const keys = new Set();
   for (const s of sahneler) {
     if (keys.has(s.key)) fail('sahneler', `tekrarlanan anahtar: ${s.key}`);
     keys.add(s.key);
-    const f = join(DIST, 'images/sahne', `${s.key}.svg`);
-    if (!existsSync(f)) { fail('sahneler', `dosya yok: ${s.key}.svg`); continue; }
-    const svg = readFileSync(f, 'utf8');
-    if (!/<title>[^<]{10,}<\/title>/.test(svg)) fail('sahneler', `${s.key}.svg: <title> yok`);
-    if (statSync(f).size > 25 * 1024) fail('sahneler', `${s.key}.svg 25 KB’tan büyük`);
-    if (s.hedef.startsWith('/')) {
-      const h = pages.get(s.hedef);
-      if (!h) fail('sahneler', `${s.key}: hedef sayfa yok (${s.hedef})`);
-      else if (!h.includes(`/images/sahne/${s.key}.svg`)) fail(s.hedef, `sahne kullanılmamış: ${s.key}`);
-    }
+    if (!man[s.gorsel]) { fail('sahneler', `görsel yok: ${s.gorsel}`); continue; }
+    if (s.alt.length < 10) fail('sahneler', `${s.key}: alternatif metin yok`);
+    const h = pages.get(s.hedef);
+    if (!h) fail('sahneler', `${s.key}: hedef sayfa yok (${s.hedef})`);
+    else if (!h.includes(`/images/${s.gorsel}-`)) fail(s.hedef, `çizim kullanılmamış: ${s.gorsel}`);
   }
-  // Rehber, arıza ve hizmet sayfalarının tamamında sahne, ilçe sayfalarında o ilçenin seçili olduğu kabartma harita olmalı
+  // Rehber, arıza ve hizmet sayfalarının tamamında 3D çizim, ilçe sayfalarında o ilçenin seçili olduğu kabartma harita olmalı
   for (const [path, h] of pages) {
-    if (/^\/(kombi-teknik-bilgi-merkezi\/(kombi-bakimi|kombi-kullanimi|petek-ve-kalorifer-tesisati|enerji-verimliligi|kombi-markalari|kombi-arizalari)\/[^/]+\/|hizmetler\/[^/]+\/)$/.test(path) && !h.includes('/images/sahne/')) fail(path, 'sayfada özgün çizim yok');
+    if (/^\/(kombi-teknik-bilgi-merkezi\/(kombi-parcalari|kombi-nasil-calisir|kombi-bakimi|kombi-kullanimi|petek-ve-kalorifer-tesisati|enerji-verimliligi|kombi-markalari|kombi-arizalari|teknik-sozluk|kombi-soru-cevap)\/[^/]+\/|hizmetler\/[^/]+\/)$/.test(path) && !/<figure class="(kb-fig kb-fig--uc|sahne-fig)/.test(h)) fail(path, 'sayfada 3D çizim yok');
     if (/^\/bolgeler\/[^/]+\/$/.test(path) && !/<svg class="kh/.test(h)) fail(path, 'ilçe haritası yok');
   }
-  stats['özgün çizim'] = sahneler.length;
+  stats['3D sahne çizimi'] = sahneler.length;
+  // Parça haritası: her arıza ve parça sayfasında bir tane; numaraların çizgileri görselin içinde kalmalı
+  let harita = 0;
+  for (const [path, h] of pages) {
+    const n = (h.match(/<figure class="yer[ "]/g) || []).length; harita += n;
+    if (/^\/kombi-teknik-bilgi-merkezi\/(kombi-parcalari|kombi-arizalari)\/[^/]+\/$/.test(path) && n !== 1) fail('parça haritası', `${path}: ${n} harita`);
+    // Haritadaki numaralar yanındaki listeyle bire bir aynı olmalı
+    const no = [...h.matchAll(/<svg class="yer__no"[\s\S]*?<\/svg>/g)].flatMap(([svg]) => [...svg.matchAll(/<text [^>]*>(\d+)</g)].map((m) => +m[1])).sort((x, y) => x - y).join(), liste = path === '/kombi-teknik-bilgi-merkezi/' ? Array.from({ length: (h.match(/<ol class="legend">[\s\S]*?<\/ol>/)?.[0].match(/<li>/g) || []).length }, (_, i) => i + 1).join() : [...h.matchAll(/<b class="konular__no">(\d+)</g)].map((m) => m[1]).join();
+    if (no !== liste) fail('parça haritası', `${path}: numaralar listeyle uyuşmuyor (${no} / ${liste})`);
+    // Haritadaki her numara, listede aynı sıradaki parçanın sayfasını açar
+    const numaraBag = [...h.matchAll(/<a class="yer__n yer__n--(\d+)" href="([^"]+)"/g)].sort((a, b) => a[1] - b[1]).map((m) => m[2]);
+    if (numaraBag.length) {
+      const listeBag = [...(h.match(path === '/kombi-teknik-bilgi-merkezi/' ? /<ol class="legend">[\s\S]*?<\/ol>/ : /<div class="kb-parts">[\s\S]*?<\/ul>/)?.[0] || '').matchAll(/<li><a href="([^"]+)"/g)].map((m) => m[1]);
+      if (numaraBag.join() !== listeBag.join()) fail('parça haritası', `${path}: numaraların bağlantıları listeyle uyuşmuyor`);
+    } else if (liste) fail('parça haritası', `${path}: numaralar bağlantı değil`);
+    for (const [svg] of h.matchAll(/<svg class="yer__no"[\s\S]*?<\/svg>/g)) for (const m of svg.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)"/g)) if (+m[1] < 0 || +m[1] > 100 || +m[2] < 0 || +m[2] > 100) fail('parça haritası', `${path}: nokta görselin dışında (${m[1]}, ${m[2]})`);
+  }
+  stats['3D parça haritası'] = harita;
 }
 // Önizleme (varsa): dosya sınırı, göreli bağlantılar dosyaya çözülüyor
 {

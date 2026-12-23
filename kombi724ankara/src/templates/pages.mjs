@@ -18,13 +18,14 @@ import { semtYolu, semtlerIlce } from './semt.mjs';
 import { anatomiBolumu } from './uc-boyut.mjs';
 import { haritaKaynak, kabartmaHarita } from './harita.mjs';
 import {
-  telHref, waServiceMsg, araKart, formKart, gonderKart, yazKart, mapEmbed, ogFor, faqList, selfCheck, googleMapsSection, socialLinks, serviceForm, mahalleFinder, img, imageManifest, byGroup, orderedDistricts, sahneImg, sahneFig, sahneler, SAHNE_GRUPLARI,
+  telHref, waServiceMsg, araKart, formKart, gonderKart, yazKart, mapEmbed, ogFor, faqList, selfCheck, googleMapsSection, socialLinks, serviceForm, mahalleFinder, img, imageManifest, byGroup, orderedDistricts,
 } from './components.mjs';
 import {
   HOME, MAKET, esyaGorsel, finalCta, guvenSeridi, hizmetKart, hizmetKartlari, hizmetSatirlari, ikiBas, ilceListesi, kapakEylem, kesifBandi, makroGorsel, pageHero,
   sayfaIci, sideCard, sssBolumu, surecBolumu, telSatir, ucGorsel,
 } from './ic.mjs';
 import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
+import { sahneler, sahneByHedef, GRUPLAR as SAHNE_GRUPLARI } from '../../content/sahneler.mjs';
 
 
 // Blog kartı (ana sayfa, blog listeleri)
@@ -238,7 +239,9 @@ export function servicePage(s) {
   const waMsg = s.wa || waServiceMsg(s.name);
   const related = s.related.map((r) => serviceBySlug[r]);
   const uc = HIZMET_UC[s.slug];
-  // Metin içi görseller: teknik çizim ilgili bölümün, temsilî fotoğraf başka bir bölümün başında durur
+  // Metin içi görseller: üç boyutlu çizim ilgili bölümün, temsilî fotoğraf başka bir bölümün başında durur
+  const sahne = sahneByHedef[path];
+  const cizimFig = () => html`<figure class="sahne-fig">${img(sahne.gorsel, sahne.alt, { sizes: '(min-width: 1000px) 740px, 92vw' })}<figcaption>Temsilî çizimdir, modele göre değişir.</figcaption></figure>`;
   const cizimYeri = Math.min(SAHNE_BOLUM[s.slug] ?? 0, s.sections.length - 1), fotoYeri = cizimYeri === 2 ? 0 : 2;
   const foto = s.ustGorsel || s.image, fotoAlt = s.ustGorsel ? s.ustAlt : s.imageAlt;
   const fotoFig = () => html`<figure class="metin-foto">${img(foto, fotoAlt, { sizes: '(min-width: 1000px) 660px, 92vw' })}<figcaption>Temsilî görsel. <a href="/gorsel-kaynaklari/#${foto}">Görsel kaynakları</a></figcaption></figure>`;
@@ -254,7 +257,7 @@ ${anatomiBolumu({ id: 'parcalar', baslik: uc.baslik, metin: uc.giris, parcalar: 
 <div class="wrap content-grid">
   ${sayfaIci([...s.sections.map((sec, i) => ({ id: `b${i + 1}`, text: sec.h2 })), { id: 'sss', text: 'Sık sorulan sorular' }])}
   <article class="prose">
-    ${s.sections.map((sec, i) => html`<section aria-labelledby="b${i + 1}"><h2 id="b${i + 1}">${sec.h2}</h2>${i === cizimYeri ? sahneFig(`hizmet-${s.slug}`, { cls: 'sahne-fig--wide' }) : ''}${i === fotoYeri ? fotoFig() : ''}${sec.html}</section>`)}
+    ${s.sections.map((sec, i) => html`<section aria-labelledby="b${i + 1}"><h2 id="b${i + 1}">${sec.h2}</h2>${i === cizimYeri ? cizimFig() : ''}${i === fotoYeri ? fotoFig() : ''}${sec.html}</section>`)}
     ${s.slug === 'kombi-bakimi' ? bakimHatirlatici() : ''}
   </article>
   <div class="content-grid__side">${sideCard({ waMsg, formHref, loc: 'hizmet-yan' })}</div>
@@ -614,8 +617,10 @@ export function formPage() {
 }
 
 // ---------------------------------------------------------------------------
-// GÖRSEL KAYNAKLARI (CC BY / CC BY-SA atıf koşulu)
-export function creditsPage() {
+// GÖRSEL KAYNAKLARI
+export function creditsPage(sayfaAdi) {
+  const yer = (yol) => html`<span>Kullanıldığı yer: <a href="${yol}">${sayfaAdi(yol.split('#')[0])}</a></span>`;
+  const yapayZeka = aiImages.filter((g) => g.where !== 'Kullanılmıyor');
   const crumbs = [HOME, { name: 'Görsel kaynakları', path: '/gorsel-kaynaklari/' }];
   const own = [
     ['saha-kontrol', 'Kombi kontrolü'], ['saha-bakim', 'Kombi bakımı'], ['saha-ariza', 'Arıza tespiti'], ['saha-revizyon', 'Revizyon çalışması'], ['saha-petek', 'Makineli petek temizliği'], ['saha-fan', 'Fan motoru değişimi'], ['saha-anakart', 'Ana kart onarımı'], ['saha-panel', 'Kontrol paneli ve ekran'], ['saha-esanjor', 'Eşanjör ve brülör kontrolü'], ['saha-acik', 'İç aksam kontrolü'], ['saha-test', 'Çalıştırarak test'], ['saha-baca', 'Baca çıkışı kontrolü'],
@@ -623,31 +628,31 @@ export function creditsPage() {
   const body = html`${pageHero({
     crumbs,
     h1: 'Görsel kaynakları',
-    lead: `Sitedeki görsellerin kaynağı: bu site için hazırlanan 3 boyutlu kombi modeli, Google Gemini ile üretilen görseller, işletmemize ait fotoğraflar, özgün teknik şemalar ve ${sahneler.length} teknik çizim.`,
+    lead: `Bu site için hazırlanan 3 boyutlu modeller ve çizimler, işletmemize ait saha fotoğrafları ve yapay zekâ ile üretilen temsilî görseller.`,
   })}
 <div class="wrap section credits">
   <div class="prose prose--wide">
-    <p>Görseller beş gruptan oluşur: bu site için hazırlanan <a href="#uc-boyutlu">3 boyutlu modeller</a>, Google Gemini ile özgün olarak üretilen görseller, işletmemize ait saha fotoğrafları, bu site için çizilen teknik şemalar ve <a href="#ozgun-cizimler">teknik çizimler</a>. Stok fotoğraf ya da rakip ve üretici sitelerinden alınmış görsel kullanılmamıştır. Yapay zekâ ile üretilen görseller gerçek bir kişiyi, markayı veya ürünü göstermez.</p>
+    <p>Görseller üç gruptan oluşur: bu site için hazırlanan <a href="#uc-boyutlu">3 boyutlu modeller</a> ve <a href="#ozgun-cizimler">çizimler</a>, işletmemize ait <a href="#saha">saha fotoğrafları</a> ve <a href="#yapay-zeka">yapay zekâ ile üretilen görseller</a>. Stok fotoğraf ya da rakip ve üretici sitelerinden alınmış fotoğraf kullanılmamıştır. <a href="#marka-logolari">Marka logolarının</a> ve <a href="#harita">haritaların</a> kaynağı aşağıda ayrıca yazar.</p>
   </div>
   <h2 class="kb-cat__group" id="uc-boyutlu">3 boyutlu modeller</h2>
   <p class="muted">Ana sayfa ile hizmet, marka, bölge ve parça sayfalarındaki kombi, kombi parçaları, ısıtma sistemi, ölçü aletleri, servis aracı ve ilçe maketleri bu site için üç boyutlu olarak modellenmiştir. Kombi ve parçaları çalışma ilkesini anlatan kavramsal teknik çizimlerdir; belirli bir üreticinin ürününü ya da modelini göstermez. Servis aracı ve maketler temsilîdir.</p>
-  <h2 class="kb-cat__group" id="yapay-zeka">Yapay zekâ ile üretilen görseller (${aiImages.length})</h2>
-  <p class="muted">Bu görseller Google Gemini ile bu site için özgün olarak üretilmiştir; gerçek bir kişi, marka veya ürünü göstermez.</p>
-  <ul class="credits__grid">${aiImages.map((g) => html`<li id="${g.name}"><figure>${img(g.name, g.title, { sizes: '220px' })}<figcaption><strong>${esc(g.title)}</strong><span>${esc(g.where)} · ${esc(g.tool || 'Google Gemini')}</span></figcaption></figure></li>`)}</ul>
-  <h2 class="kb-cat__group">İşletmeye ait fotoğraflar</h2>
+  <h2 class="kb-cat__group">Parça haritaları</h2>
+  <p class="muted">Arıza, parça ve çalışma prensibi sayfalarındaki parça haritaları, sitenin 3 boyutlu kombi modelinden bu site için hazırlanmıştır. Gerçek bir modelin çizimi değildir; parçaların genel konumunu gösterir.</p>
+  <h2 class="kb-cat__group" id="ozgun-cizimler">3 boyutlu çizimler (${sahneler.length})</h2>
+  <p class="muted">Rehber, arıza ve hizmet sayfalarındaki çizimler, yukarıdaki 3 boyutlu modellerle bu site için hazırlanmıştır. Fotoğraf, stok görsel veya yapay zekâ çıktısı değildir; gerçek bir marka, model ya da kişiyi göstermez ve logo içermez. Ekranlardaki kod ve değerler örnektir.</p>
+  <ul class="sahne-sayac">${Object.entries(SAHNE_GRUPLARI).map(([g, ad]) => html`<li><strong>${sahneler.filter((x) => x.grup === g).length}</strong>${esc(ad)}</li>`)}</ul>
+  <ul class="credits__grid credits__grid--sahne">${sahneler.map((x) => html`<li id="sahne-${x.key}"><figure>${img(x.gorsel, x.alt, { sizes: '(min-width: 600px) 260px, 44vw' })}<figcaption><strong>${esc(x.alt)}</strong>${yer(x.hedef)}</figcaption></figure></li>`)}</ul>
+  <h2 class="kb-cat__group" id="saha">İşletmeye ait fotoğraflar</h2>
   <ul class="credits__grid">${own.map(([f, t]) => html`<li id="${f}"><figure>${img(f, t, { sizes: '220px' })}<figcaption><strong>${t}</strong><span>Kombi 7/24 Ankara saha fotoğrafı</span></figcaption></figure></li>`)}</ul>
+  <h2 class="kb-cat__group" id="yapay-zeka">Yapay zekâ ile üretilen görseller (${yapayZeka.length})</h2>
+  <p class="muted">Bu görseller Google Gemini ve benzeri yapay zekâ araçlarıyla bu site için üretilmiştir; gerçek bir kişiyi, kombi markasını veya ürünü göstermez.</p>
+  <ul class="credits__grid">${yapayZeka.map((g) => html`<li id="${g.name}"><figure>${img(g.name, g.title, { sizes: '220px' })}<figcaption><strong>${esc(g.title)}</strong>${yer(g.where)}</figcaption></figure></li>`)}</ul>
   <h2 class="kb-cat__group" id="marka-logolari">Marka logoları</h2>
   <p class="muted">Kombi markalarının logoları, kendi kurumsal renkleriyle üreticilerin resmî internet sitelerinden alınmıştır (Bosch logosu: Wikimedia Commons). Logolar ve marka adları sahiplerine aittir ve yalnızca hizmet verdiğimiz cihazların markasını belirtmek için kullanılır. ${site.independentNotice} Bir üretici logosunun kaldırılmasını isterse sitedeki iletişim bilgilerinden bize ulaşabilir.</p>
   <h2 class="kb-cat__group" id="harita">Konum ve hizmet bölgesi haritaları</h2>
   <p class="muted">Statik konum haritası, hizmet bölgesi haritası ve kabartma ilçe haritaları OpenStreetMap verilerinden üretilmiştir: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıda bulunanlar (ODbL). Etkileşimli harita Google Haritalar’dan yüklenir.</p>
-  <h2 class="kb-cat__group">Teknik şemalar</h2>
-  <p class="muted">Kombi kesit şeması ve parça vurguları bu site için özgün olarak çizilmiştir (SVG). Gerçek bir modelin çizimi değildir; parçaların genel konumunu gösterir.</p>
-  <h2 class="kb-cat__group" id="ozgun-cizimler">Teknik çizimler (${sahneler.length})</h2>
-  <p class="muted">Rehber, arıza ve hizmet sayfalarındaki çizimler bu site için tasarlanmış vektör çizimlerdir (SVG). Fotoğraf, stok görsel veya yapay zekâ çıktısı değildir; gerçek bir marka, model ya da kişiyi göstermez ve logo içermez. Marka rehberlerindeki çizimlerde ekranda yalnızca o markanın üretici belgelerinde doğrulanmış bir hata kodu görünür.</p>
-  <ul class="sahne-sayac">${Object.entries(SAHNE_GRUPLARI).map(([g, ad]) => html`<li><strong>${sahneler.filter((x) => x.grup === g).length}</strong>${esc(ad)}</li>`)}</ul>
-  <ul class="credits__grid credits__grid--sahne">${sahneler.map((x) => html`<li id="sahne-${x.key}"><figure>${sahneImg(x.key)}<figcaption><strong>${esc(SAHNE_GRUPLARI[x.grup])}</strong><span>${esc(x.alt)}</span><a href="${x.hedef}">Kullanıldığı sayfa</a></figcaption></figure></li>`)}</ul>
 </div>`;
-  return page({ path: '/gorsel-kaynaklari/', title: 'Görsel Kaynakları | Kombi 7/24 Ankara', description: 'Kombi 7/24 Ankara sitesindeki görsellerin kaynağı: Google Gemini ile üretilen görseller, işletmeye ait saha fotoğrafları, özgün teknik şemalar, 3 boyutlu modeller ve çizimler.', body, crumbs, pageType: 'credits' });
+  return page({ path: '/gorsel-kaynaklari/', title: 'Görsel Kaynakları | Kombi 7/24 Ankara', description: 'Kombi 7/24 Ankara sitesindeki görsellerin kaynağı: özgün 3 boyutlu modeller ve çizimler, işletmeye ait saha fotoğrafları ve yapay zekâ ile üretilen görseller.', body, crumbs, pageType: 'credits' });
 }
 
 export function faqPage() {

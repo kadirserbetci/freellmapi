@@ -124,6 +124,7 @@ export function page({
   const description = seoDescription(hamAciklama);
   const icerik = String(body);
   const betikler = [...(icerik.includes('data-adimli') ? ['adimlar'] : []), ...extraScripts, ...(icerik.includes(' data-uc="') ? ['sahne3d'] : [])];
+  const stiller = [...(path.startsWith('/kombi-teknik-bilgi-merkezi/') ? ['kb'] : []), ...extraCss];
   const canonical = abs(path);
   const graph = [
     ...(path === '/' ? [businessSchema(), websiteSchema()] : []),
@@ -157,7 +158,7 @@ ${site.verification.google ? html`<meta name="google-site-verification" content=
 ${assets.fontlar.map((f) => html`<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`)}
 ${preload}
 <link rel="stylesheet" href="${assets.css}">
-${extraCss.map((n) => html`<link rel="stylesheet" href="${assets.stil[n]}">
+${stiller.map((n) => html`<link rel="stylesheet" href="${assets.stil[n]}">
 `)}<script src="${assets.gecis}" async blocking="render"></script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">

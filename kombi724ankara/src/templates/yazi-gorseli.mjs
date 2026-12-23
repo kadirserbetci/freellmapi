@@ -23,7 +23,7 @@ const YAZI = {
   'kombi-servis-fisi-ve-fatura': ['yazi-belge', 'Servis formu, fatura ve garanti belgesi'],
   'kombi-servisi-cagirmadan-once-kontrol-listesi': ['adim-teshis', 'Ölçü aleti ve işaretlenmiş kontrol listesi'],
   'kombi-servisi-secerken-dikkat-edilecekler': ['uc-arac', 'Kombi 7/24 Ankara servis aracı'],
-  'kombi-ve-karbonmonoksit-guvenligi': ['yazi-co', 'Kombi ve karbonmonoksit dedektörü'],
+  'kombi-ve-karbonmonoksit-guvenligi': ['yazi-co', 'Kombi ve karbon monoksit dedektörü'],
   'kombide-ayni-ariza-tekrarliyorsa': ['uc-multimetre', 'Teknisyenin kullandığı dijital ölçü aleti'],
   'kucuk-isyerlerinde-kombi-kullanimi': ['yazi-dukkan', 'Tenteli küçük dükkân ve saat'],
   'oda-termostati-secim-rehberi': ['is-kullanim', 'Duvar tipi kombi ve oda termostatı'],

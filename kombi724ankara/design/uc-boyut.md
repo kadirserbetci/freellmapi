@@ -34,6 +34,8 @@ NODE_PATH=<node_modules> node scripts/3d/paketle.mjs && node src/build.mjs
 | `esyalar.py` | Aletler, telefon, takvim, form, adım ve arıza çizimleri; sahneler `SAHNE` sözlüğündedir |
 | `parcalar.py` | Bilgi merkezindeki parçalar (üç yollu vana, sensörler, sifon, filtre, manometre…) ve önü açılmış kesitler (pompa, tank, vana, yoğuşma). Renk dili: mavi su ve hava, kırmızı sıcak, sarı gaz |
 | `yazilar.py` | Blog kapaklarının nesneleri: ev, dükkân, dedektör, sayaç, belge… |
+| `sahneler.py` | Arıza, kullanım, petek, enerji, bakım ve hizmet sayfalarının sahneleri. Her sahne bir işlevdir (`ariza_su_akitiyor` → `sahne-ariza-su-akitiyor`); `otur()` nesneyi zemine koyar, kare nesnelere göre kendiliğinden ayarlanır |
+| `yerler.py` | 3D parça haritası: 30 parçanın her biri, `posterler.py` içindeki açık kombinin kamerasıyla ve tam yerinde tek başına çizilir (saydam); ayrıca kalorifer ve sıcak su yolları. Sayfada `src/templates/yerler.mjs` katmanları üst üste koyar, numaraları ve çizgileri yerleştirir |
 | `maketler.py` | Dokuz ilçe maketi (gerçek ilçe sınırı, temsilî yapılar) |
 | `oda.py`, `manzara.py`, `gece-usta.py` | Ana ekranın gece odası, penceredeki Ankara manzarası, teknisyen katmanı |
 | `geometri.py`, `studyo.py` | Ortak geometri; ışık düzenleri: `studyo()` beyaz, `gece()` ana ekran, `gece_dis()` lacivert panolar |
@@ -44,13 +46,16 @@ node scripts/3d/esya-doku.cjs <klasor>                   # eşya dokuları (yaz�
 python scripts/3d/posterler.py <klasor> kapali 200 1     # kombi çizimleri
 python scripts/3d/parcalar.py <klasor> vana 144 1        # parça ve kesit çizimleri (çerçeveye kendiliğinden sığar)
 python scripts/3d/yazilar.py <klasor> yazi-ev 160 1      # blog kapakları
-python3 scripts/3d/gorsel.py <klasor> uc-arac            # AVIF/WebP + manifest.json (yeni ad önce IS sözlüğüne eklenir)
+python scripts/3d/sahneler.py <doku> ariza-su-akitiyor 48 1   # sayfa sahnesi (cam ve kavanozlu sahnelerde 160 örnek); çıktı klasörü: CIKTI=<klasor>
+CIKTI=<klasor> python scripts/3d/yerler.py <doku> hepsi 64 0.86       # parça haritasının katmanları (adla tek tek de çizilir)
+python3 scripts/3d/gorsel.py yer <acik-posteri-klasoru> <klasor>        # soluk taban, konturlu katmanlar, numaralı genel görünüm ve yerler.json
+python3 scripts/3d/gorsel.py <klasor> uc-arac            # AVIF/WebP + manifest.json (yeni ad önce IS sözlüğüne eklenir; `sahne-*` kendiliğinden tanınır)
 python scripts/3d/aktar.py <doku> kombi-ham.glb          # canlı 3D modeli; köşe gölgesi pişer (incelt uzun kenarları böler)
 NODE_PATH=<node_modules> node scripts/3d/kucult.mjs kombi-ham.glb src/assets/3d/kombi.bin
 node scripts/3d/noktalar.mjs                             # işaret noktalarının yerleri
 ```
 
-`gorsel.py` aynı anda iki kez çalıştırılmaz (ikisi de `manifest.json` yazar) ve o bitmeden site derlenmez. Kombi modeli değişince hazır çizimler, `kombi.bin` ve `noktalar.json` birlikte yenilenir.
+`gorsel.py` aynı anda iki kez çalıştırılmaz (ikisi de `manifest.json` yazar) ve o bitmeden site derlenmez. Kombi modeli değişince hazır çizimler, `kombi.bin`, `noktalar.json` ve parça haritası (`yerler.py`) birlikte yenilenir.
 
 ## Görselin sayfayla eşlenmesi
 
@@ -58,7 +63,9 @@ node scripts/3d/noktalar.mjs                             # işaret noktalarını
 | --- | --- |
 | `src/content/uc-parcalar.mjs` | Canlı modeldeki sekiz parçanın metinleri; 30 parça sayfası ve çalışma prensibi yazılarının çizimi, alternatif metni ve açıklaması |
 | `src/templates/yazi-gorseli.mjs` | Blog yazısı → kapak ve kart görseli |
-| `src/templates/kb.mjs` | Bilgi merkezi kategorileri ve öne çıkan rehberler |
+| `content/sahneler.mjs` | Rehber, arıza ve hizmet sayfası → sahne görseli ve alternatif metni |
+| `content/sahneler.mjs` → `SOZLUK_CIZIM`, `SORU_CIZIM` | 75 sözlük terimi ve 42 soru-cevap sayfası → hazır görsel ve görselin altındaki kısa açıklama. Görsel terimin kendisi değilse açıklama bunu söyler |
+| `src/templates/kb.mjs` | Bilgi merkezi kategorilerinin üst görselleri |
 
 ## CSS 3D ve tarayıcı kuralları
 
@@ -71,6 +78,7 @@ Bunların her biri gerçek bir hatadan çıktı; değiştirirken Safari’de (We
 5. **`mix-blend-mode` görsellerde kullanılmaz** (Chromium’da siyah şerit).
 6. **`fieldset` ızgara yapılmaz**; Safari `legend` öğesini farklı yerleştirir. İçteki `div` ızgara olur.
 7. **İlk ekrandaki görseller `decoding="sync"`** ile basılır (`picture()`); Safari `async` olanı yazıdan sonra gösteriyordu.
+8. **Saydam görselin gölgesi `filter: drop-shadow` ile verilmez.** Safari gölgeyi görselin karesinde kesiyor, soluk bir kutu kalıyordu. Yer gölgesi, görselin altına konan elips geçişle çizilir (`.raf picture::after`).
 
 ## Sayfa geçişi
 

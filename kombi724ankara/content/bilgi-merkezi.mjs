@@ -11,7 +11,6 @@ import { energy } from './enerji-verimliligi.mjs';
 import { brandGuides } from './marka-rehberleri.mjs';
 import { glossary } from './teknik-sozluk.mjs';
 import { qa, qaGroups } from './soru-cevap.mjs';
-import { diagramParts, diagramGroups } from '../src/templates/diagram.mjs';
 import { readFileSync } from 'node:fs';
 
 // Lisanslı görsellerin atıf bilgisi (research/tools/credits.py üretir)
@@ -115,24 +114,21 @@ for (const c of cats) {
       a.shortTitle ||= a.name;
       a.wa ||= `Kombimin ${a.name.toLocaleLowerCase('tr')} parçasıyla ilgili bir sorun olabilir.`;
       a.service ||= 'kombi-tamirati';
-      if (diagramGroups[a.slug] || diagramParts[a.slug]) { a.diagramSpec = { highlight: [a.slug] }; a.diagram = `parca-${a.slug}`; }
     } else if (c.slug === 'kombi-arizalari') {
       a.title ||= a.q;
       a.shortTitle ||= a.q;
       a.service ||= 'kombi-tamirati';
-      if (a.highlight) { a.diagramSpec = { highlight: a.highlight }; a.diagram = `ariza-${a.slug}`; }
     } else if (c.slug === 'kombi-markalari') {
       a.title ||= `${a.name} kombi rehberi`;
       a.shortTitle ||= a.name;
       a.service ||= 'kombi-bakimi';
     } else {
       a.shortTitle ||= a.title;
-      if (a.highlight || a.mode) { a.diagramSpec = a.mode ? { mode: a.mode } : { highlight: a.highlight }; a.diagram ||= `${c.slug}-${a.slug}`; }
     }
     a.description ||= a.desc;
     const ai = aiFor(`kb:${c.slug}/${a.slug}`);
     if (ai) { a.image = ai.name; a.imageAlt = ai.title; a.credit = ''; }
-    if (isCC(a.image)) { delete a.image; a.credit = ''; } // stok fotoğraf yerine şema veya simge
+    if (isCC(a.image)) { delete a.image; a.credit = ''; } // stok fotoğraf yerine 3D çizim
     if (a.image && !a.credit && !ai) a.credit = creditHtml(a.image);
     articleByKey[`${c.slug}/${a.slug}`] = a;
     all.push(a);
@@ -155,10 +151,14 @@ export const kb = {
     'kombi-arizalari/kombi-basinc-dusuruyor', 'kombi-arizalari/kombi-sicak-su-vermiyor', 'kombi-arizalari/kombi-petekleri-isitmiyor', 'kombi-kullanimi/kombi-basinci-nasil-ayarlanir',
     'kombi-nasil-calisir/kombinin-temel-calisma-prensibi', 'kombi-parcalari/genlesme-tanki', 'petek-ve-kalorifer-tesisati/petek-neden-alttan-soguk-kalir', 'enerji-verimliligi/kombi-dogal-gaz-tuketimi-nasil-azaltilir',
   ]),
+  // Numaralı parça haritası (yer-genel görseli); sıra scripts/3d/gorsel.py `GENEL` listesiyle aynıdır
   legend: [
-    'baca-sistemi', 'fan-motoru', 'hava-prosestati', 'ana-esanjor', 'bruler', 'atesleme-elektrodu', 'iyonizasyon-elektrodu', 'gaz-valfi', 'genlesme-tanki', 'limit-termostat', 'ntc-sensoru',
-    'uc-yollu-vana', 'plakali-esanjor', 'akis-turbini', 'sirkulasyon-pompasi', 'su-basinc-sensoru', 'emniyet-ventili', 'kondens-sifonu', 'elektronik-ana-kart', 'manometre', 'doldurma-muslugu', 'tesisat-filtresi',
-  ].map((s) => ({ name: diagramParts[s].name, path: articleByKey[`kombi-parcalari/${s}`]?.path })),
+    ['baca-sistemi', 'Baca (atık gaz / taze hava)'], ['fan-motoru', 'Fan motoru'], ['hava-prosestati', 'Hava prosestatı'], ['ana-esanjor', 'Ana eşanjör'], ['bruler', 'Brülör'],
+    ['atesleme-elektrodu', 'Ateşleme elektrodu'], ['iyonizasyon-elektrodu', 'İyonizasyon (alev algılama) elektrodu'], ['gaz-valfi', 'Gaz valfi'], ['genlesme-tanki', 'Genleşme tankı'],
+    ['limit-termostat', 'Limit (aşırı ısı) termostatı'], ['ntc-sensoru', 'NTC sıcaklık sensörü'], ['uc-yollu-vana', 'Üç yollu vana'], ['plakali-esanjor', 'Plakalı (sıcak su) eşanjörü'],
+    ['akis-turbini', 'Akış türbini'], ['sirkulasyon-pompasi', 'Sirkülasyon pompası'], ['su-basinc-sensoru', 'Su basınç sensörü'], ['emniyet-ventili', 'Emniyet ventili'], ['kondens-sifonu', 'Kondens sifonu'],
+    ['elektronik-ana-kart', 'Elektronik ana kart'], ['manometre', 'Manometre (basınç göstergesi)'], ['doldurma-muslugu', 'Doldurma musluğu'], ['tesisat-filtresi', 'Tesisat (kalorifer) filtresi'],
+  ].map(([slug, name]) => ({ slug, name, path: articleByKey[`kombi-parcalari/${slug}`]?.path })),
 };
 export { articleByKey };
 export const setBlogIndex = (posts) => { kb.blogBySlug = Object.fromEntries(posts.map((p) => [p.slug, p])); };

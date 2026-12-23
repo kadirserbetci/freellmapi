@@ -105,7 +105,7 @@ Güneş alan odalar, mutfaklar ve kalabalık odalar ek ısı kazanır. Termostat
     title: 'Yoğuşmalı kombi verimi nasıl artırılır?',
     desc: 'Yoğuşmalı kombiden en yüksek verim nasıl alınır? Düşük dönüş sıcaklığı, ısıtma eğrisi, modülasyonlu kontrol, kısa döngünün önlenmesi ve tesisatın uyumu.',
     image: 'kombi-mutfak-genis', imageAlt: 'Mutfakta duvara monte yoğuşmalı kombi',
-    highlight: ['yogusma'],
+    harita: true,
     parts: ['ana-esanjor', 'kondens-sifonu'],
     related: ['kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi', 'kombi-kullanimi/yogusmali-kombi-nasil-kullanilir', 'enerji-verimliligi/dis-hava-sensoru-ve-isitma-egrisi'],
     body: `## Anahtar: dönüş suyu sıcaklığı
@@ -137,7 +137,7 @@ Yoğuşmalı kombinin ek kazancı, peteklerden dönen suyun baca gazındaki su b
     slug: 'dis-hava-sensoru-ve-isitma-egrisi',
     title: 'Dış hava sensörü ve ısıtma eğrisi',
     desc: 'Kombi dış hava sensörü ne işe yarar? Isıtma eğrisi (dış hava kompanzasyonu) nasıl çalışır, nasıl ayarlanır; konfor ve tasarrufa etkisi.',
-    highlight: ['ntc-sensoru', 'elektronik-ana-kart'],
+    harita: true,
     parts: ['sicaklik-sensorleri', 'elektronik-ana-kart'],
     related: ['kombi-nasil-calisir/kombi-sicakligi-nasil-kontrol-eder', 'enerji-verimliligi/yogusmali-kombi-verimi-nasil-artirilir'],
     body: `## Fikir: dışarısı ne kadar soğuksa su o kadar sıcak
@@ -242,7 +242,7 @@ Isı, sıcak ortamdan soğuk ortama doğru akar. Evden dışarıya başlıca şu
     slug: 'kombinin-dusuk-verimle-calismasinin-nedenleri',
     title: 'Kombinin düşük verimle çalışmasının nedenleri',
     desc: 'Kombi neden düşük verimle çalışır? Kurumlu eşanjör, bozuk yanma ayarı, kısa döngü, yüksek dönüş sıcaklığı, kireç ve çamur; verim kaybının teknik nedenleri.',
-    highlight: ['ana-esanjor', 'bruler', 'fan-motoru'],
+    harita: true,
     service: 'kombi-bakimi',
     parts: ['ana-esanjor', 'bruler', 'gaz-valfi', 'sirkulasyon-pompasi'],
     faults: ['kombi-fazla-gaz-yakiyor', 'kombi-kisa-araliklarla-calisiyor'],

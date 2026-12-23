@@ -28,6 +28,39 @@ const etiketYuz = () => { const cubuk = [9, 4, 4, 13, 4, 9, 17, 4, 4, 9, 13, 4, 
 const belgeYuz = (baslik, satir, ek = '', renk = LACI) => `<rect width="720" height="1000" fill="#fff"/><rect width="720" height="150" fill="${renk}"/>${T(48, 100, baslik.length > 14 ? 46 : 56, baslik, { r: '#fff', g: 114 })}
     ${satir.map(([t, w], i) => `${T(48, 232 + i * 104, 32, t, { w: 700, g: 100, r: '#4d5b70' })}<rect x="48" y="${252 + i * 104}" width="${w}" height="20" rx="10" fill="#c9d3df"/>`).join('')}${ek}`;
 
+// ---- kombi ekranı (sahneler.py): sitenin simge çizgileri, 24 birimlik kare
+const SIM = {
+  petek: '<path d="M4 5v15M8 5v15M12 5v15M16 5v15M20 5v15M4 8h16M4 17h16"/>',
+  musluk: '<path d="M3 7.5h9.500a5 5 0 0 1 5 5V15M3 12.500h7M8 7.500V4M5 4h6"/><path d="M17.500 18.500v2.500" stroke="#5b9bff"/>',
+  kar: '<path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500M4.300 10.500l3.400-.9-.9-3.400M19.700 13.500l-3.400.9.900 3.400M19.700 10.500l-3.400-.9.9-3.400M4.300 13.500l3.400.9-.9 3.400"/>',
+  anahtar: '<path d="M14.500 6.200a4.300 4.300 0 0 0 5.400 5.400l-8.400 8.400a2.100 2.100 0 0 1-3-3l8.400-8.400a4.300 4.300 0 0 1 5.400-5.400l-2.900 2.900.1 2.400 2.400.1"/>',
+  uyari: '<path d="M12 3.500L22 20.500H2zM12 10v5"/><path d="M12 17.700v.1" stroke-width="2.600"/>',
+  reset: '<path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M7 2.500v4.300h4.300"/>',
+  guc: '<path d="M12 3v8"/><path d="M6.600 6.600a7.500 7.500 0 1 0 10.800 0"/>',
+};
+const sim = (ad, x, y, b, renk, k = 1.8) => `<g transform="translate(${x} ${y}) scale(${b / 24})" fill="none" stroke="${renk}" stroke-width="${k}" stroke-linecap="round" stroke-linejoin="round">${SIM[ad]}</g>`;
+const SONUK = '#48525f', YANIK = '#eef2f7', KIZIL = '#ff4a1a';
+/** Kombinin ön ekranı (1024 × 232). Rakam ve simgeler örnektir; bir markanın ekranı değildir. */
+const panel = ({ petek = 0, musluk = 0, yanik = 0, sayi = '', birim = '°C', alt = '', sag = '', renk = '#fff', simge = '', srenk = KIZIL }) => `<rect width="1024" height="232" fill="#04060a"/>${sim('petek', 82, 84, 70, petek ? YANIK : SONUK)}${sim('musluk', 200, 82, 72, musluk ? YANIK : SONUK)}
+    ${simge ? sim(simge, 366, 70, 92, srenk, 2) : yanik ? alev(400, 74, 2.45, KIZIL) : ''}${T(486, 160, 132, sayi, { r: renk, w: 600, g: 100 })}${birim ? T(486 + sayi.length * (sayi.includes(',') ? 66 : 77), 106, 46, birim, { r: '#c4ccd6', w: 600, g: 100 }) : ''}${T(488, 204, 30, alt, { r: '#a2adbb', w: 600, g: 100 })}${sag ? T(700, 204, 30, sag, { r: '#a2adbb', w: 600, g: 100 }) : ''}
+    <path d="M806 116h44M916 116h44M938 94v44" stroke="#aeb6c0" stroke-width="7" stroke-linecap="round"/>`;
+/** Ekran yakın çekimi (1240 × 572): esyalar.py ekran() camını kaplar. */
+const cam = (ic) => `<rect width="1240" height="572" fill="#04060a"/>${ic}`;
+/** Oda termostatının ekranı: sayı, halkanın doluluğu (0–1), halka rengi, alttaki simge. */
+const termostatYuz = (sayi, dolu, renk = '#ff5a1f', alt = 'Oda sıcaklığı', simge = '') => {
+  const y = (a0, a1, r, k, c) => { const n = (a) => [450 + r * Math.cos(a * Math.PI / 180), 450 + r * Math.sin(a * Math.PI / 180)], [x0, y0] = n(a0), [x1, y1] = n(a1); return `<path d="M${x0} ${y0}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}" fill="none" stroke="${c}" stroke-width="${k}" stroke-linecap="round"/>`; };
+  let c = ''; for (let i = 0; i <= 40; i++) { const a = (140 + i * 6.5) * Math.PI / 180; c += `<path d="M${450 + 330 * Math.cos(a)} ${450 + 330 * Math.sin(a)}L${450 + 308 * Math.cos(a)} ${450 + 308 * Math.sin(a)}" stroke="#5f7390" stroke-width="6"/>`; }
+  const u = sayi.length;
+  return `<rect width="900" height="900" fill="#060d18"/>${c}${y(140, 400, 372, 30, '#1b2c45')}${y(140, 140 + 260 * dolu, 372, 30, renk)}${T(450, 344, 46, alt, { a: 'middle', r: '#a9b8cc', w: 650, g: 100 })}${T(432, 556, u > 2 ? 190 : 236, sayi, { a: 'middle', r: '#fff', g: 104 })}${T(u > 2 ? 668 : 606, u > 2 ? 484 : 470, 92, '°', { a: 'middle', r: '#fff', g: 104 })}${simge === 'alev' ? alev(428, 616, 1.95, '#ff5a1f') : simge ? sim(simge, 416, 612, 68, renk, 2) : ''}`;
+};
+/** Takvim yaprağı: başlık, işaretli gün, üstü çizili son gün. */
+const takvimYuz = (baslik, secili, cizili = 0, renk = KOR, gun = 30) => { let g = ''; ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].forEach((d, i) => { g += T(104 + i * 132, 292, 40, d, { a: 'middle', w: 800, r: i > 4 ? KOR : '#5a6b85', g: 104 }); });
+  for (let n = 1; n <= gun; n++) { const k = n + 1, x = 104 + (k % 7) * 132, y = 382 + Math.floor(k / 7) * 104; if (n === secili) g += `<circle cx="${x}" cy="${y - 19}" r="56" fill="${renk}"/>`; g += T(x, y, 54, n, { a: 'middle', w: 800, g: 104, r: n === secili ? '#fff' : n <= cizili ? '#a9b4c3' : k % 7 > 4 ? '#c9744f' : LACI }); if (n <= cizili) g += `<path d="M${x - 40} ${y + 10}l80-58" stroke="${KOR}" stroke-width="9" stroke-linecap="round"/>`; }
+  return `<rect width="1000" height="860" fill="#fff"/><rect width="1000" height="212" fill="${renk}"/>${T(500, 148, 104, baslik, { a: 'middle', r: '#fff', g: 125, h: 0.03 })}${g}`; };
+/** Pencereden görünen hava (760 × 900) */
+const hava = (ust, altr, ic) => `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ust}"/><stop offset="1" stop-color="${altr}"/></linearGradient></defs><rect width="760" height="900" fill="url(#g)"/>${ic}`;
+const taneler = (n, r0, r1) => { let g = '', q = 11; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < n; i++) g += `<circle cx="${rnd() * 760}" cy="${rnd() * 800}" r="${r0 + rnd() * (r1 - r0)}" fill="#fff"/>`; return g; };
+
 const YUZ = {
   'ekran-sohbet': [540, 1140, () => `<rect width="540" height="1140" fill="#e9efec"/><rect width="540" height="196" fill="${YESIL}"/>
     <circle cx="84" cy="128" r="42" fill="#fff"/>${alev(68, 101, 1.4, KOR)}${T(144, 122, 37, 'Kombi 7/24', { r: '#fff' })}${T(144, 162, 26, 'çevrim içi', { r: '#bff0d2', w: 600, g: 100 })}
@@ -61,6 +94,40 @@ const YUZ = {
   termostat: [900, 900, () => { const y = (a0, a1, r, k, renk) => { const n = (a) => [450 + r * Math.cos(a * Math.PI / 180), 450 + r * Math.sin(a * Math.PI / 180)], [x0, y0] = n(a0), [x1, y1] = n(a1); return `<path d="M${x0} ${y0}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}" fill="none" stroke="${renk}" stroke-width="${k}" stroke-linecap="round"/>`; };
     let c = ''; for (let i = 0; i <= 40; i++) { const a = (140 + i * 6.5) * Math.PI / 180; c += `<path d="M${450 + 330 * Math.cos(a)} ${450 + 330 * Math.sin(a)}L${450 + 308 * Math.cos(a)} ${450 + 308 * Math.sin(a)}" stroke="#5f7390" stroke-width="6"/>`; }
     return `<rect width="900" height="900" fill="#060d18"/>${c}${y(140, 400, 372, 30, '#1b2c45')}${y(140, 300, 372, 30, '#ff5a1f')}${T(450, 360, 44, 'Oda sıcaklığı', { a: 'middle', r: '#a9b8cc', w: 650, g: 100 })}${T(438, 540, 190, '21,5', { a: 'middle', r: '#fff', g: 104 })}${T(668, 468, 84, '°', { a: 'middle', r: '#fff', g: 104 })}${alev(428, 606, 1.95, '#ff5a1f')}`; }],
+  // bilgi merkezi sahneleri (sahneler.py): kombi ekranları, ekran yakın çekimleri, termostatlar, takvimler, pencere, kılavuz, ısıtma eğrisi
+  'panel-kis': [1024, 232, () => panel({ petek: 1, musluk: 1, yanik: 1, sayi: '55', alt: 'Isıtma', sag: '1,5 bar' })],
+  'panel-yaz': [1024, 232, () => panel({ musluk: 1, sayi: '45', alt: 'Sıcak su', sag: '1,4 bar' })],
+  'panel-su': [1024, 232, () => panel({ musluk: 1, yanik: 1, sayi: '45', alt: 'Sıcak su', sag: '1,4 bar' })],
+  'panel-basinc': [1024, 232, () => panel({ petek: 1, sayi: '0,6', birim: 'bar', alt: 'Basınç düşük', renk: KIZIL })],
+  'panel-kar': [1024, 232, () => panel({ sayi: '5', simge: 'kar', srenk: '#6fb2ff', alt: 'Donma koruması' })],
+  'panel-reset': [1024, 232, () => panel({ sayi: 'RESET', birim: '', simge: 'reset', renk: KIZIL }).replace('font-size="132"', 'font-size="112"').replace('y="160"', 'y="152"').replace(/<path d="M806[^>]*>/, '')],
+  'panel-uyari': [1024, 232, () => panel({ sayi: 'F.28', birim: '', simge: 'uyari', renk: KIZIL })],
+  'panel-bekleme': [1024, 232, () => panel({ sayi: '– –', birim: '', alt: 'Bekleme' }).replace(/#fff"/g, '#8d99a8"')],
+  'panel-tasarruf': [1024, 232, () => panel({ petek: 1, yanik: 1, sayi: '45', alt: 'Isıtma', sag: '1,5 bar' })],
+  'panel-sicak': [1024, 232, () => panel({ petek: 1, yanik: 1, sayi: '90', alt: 'Isıtma', sag: '1,9 bar', renk: KIZIL })],
+  'cam-kod': [1240, 572, () => cam(`${sim('uyari', 120, 150, 230, KIZIL, 2)}${T(440, 380, 300, 'F.28', { r: KIZIL, w: 700, g: 108 })}`)],
+  'cam-uyari': [1240, 572, () => cam(`${sim('uyari', 470, 70, 300, KIZIL, 2)}${T(620, 492, 78, 'Servise başvurun', { r: '#c4ccd6', w: 600, g: 104, a: 'middle' })}`)],
+  'cam-isitma': [1240, 572, () => cam(`${sim('petek', 96, 90, 150, YANIK)}${alev(104, 330, 4.1, KIZIL)}${T(370, 400, 330, '60', { r: '#fff', w: 600, g: 104 })}${T(790, 250, 130, '°C', { r: '#c4ccd6', w: 600, g: 104 })}${T(384, 506, 62, 'Isıtma suyu', { r: '#a2adbb', w: 600, g: 104 })}<path d="M1010 180h130M1075 115v130M1010 410h130" stroke="${KIZIL}" stroke-width="22" stroke-linecap="round"/>`)],
+  'cam-su': [1240, 572, () => cam(`${sim('musluk', 92, 96, 176, YANIK)}${alev(116, 340, 3.900, KIZIL)}${T(370, 400, 330, '45', { r: '#fff', w: 600, g: 104 })}${T(790, 250, 130, '°C', { r: '#c4ccd6', w: 600, g: 104 })}${T(384, 506, 62, 'Sıcak su', { r: '#a2adbb', w: 600, g: 104 })}<path d="M1010 180h130M1075 115v130M1010 410h130" stroke="${KIZIL}" stroke-width="22" stroke-linecap="round"/>`)],
+  'cam-simgeler': [1240, 572, () => cam([['alev', 'Alev'], ['petek', 'Isıtma'], ['musluk', 'Sıcak su'], ['kar', 'Donma'], ['anahtar', 'Servis'], ['uyari', 'Arıza']].map(([a, t], i) => { const x = 130 + (i % 3) * 400, y = 44 + Math.floor(i / 3) * 268; return (a === 'alev' ? alev(x + 38, y, 4.0, KIZIL) : sim(a, x, y, 148, a === 'kar' ? '#6fb2ff' : a === 'uyari' ? KIZIL : YANIK, 1.9)) + T(x + 74, y + 204, 50, t, { r: '#a9b4c2', w: 600, g: 100, a: 'middle' }); }).join(''))],
+  'termostat-21': [900, 900, () => termostatYuz('21', 0.62, '#ff5a1f', 'Oda sıcaklığı', 'alev')],
+  'termostat-18': [900, 900, () => termostatYuz('18', 0.42, '#6fb2ff', 'Gece ayarı')],
+  'termostat-12': [900, 900, () => termostatYuz('12', 0.20, '#6fb2ff', 'Koruma ayarı', 'kar')],
+  'termostat-23': [900, 900, () => termostatYuz('23', 0.76, '#ff5a1f', 'İstenen sıcaklık', 'alev')],
+  'takvim-eylul': [1000, 860, () => takvimYuz('EYLÜL', 15, 0, YESIL)],
+  'takvim-ekim': [1000, 860, () => takvimYuz('EKİM', 21, 20, KOR, 31)],
+  'hava-kar': [760, 900, () => hava('#5f86b3', '#c3d7ea', `<path d="M0 720c160-70 330-40 460 0s220 40 300 6v174H0z" fill="#fff"/><path d="M80 760l70-190 70 190zM560 780l56-150 56 150z" fill="#33597f"/><path d="M106 690l44-120 44 120c-28 16-60 16-88 0zM580 726l36-96 36 96c-24 12-48 12-72 0z" fill="#fff"/>${taneler(64, 7, 17)}`)],
+  'hava-gunes': [760, 900, () => hava('#4aa3e8', '#d9efff', `<circle cx="520" cy="230" r="112" fill="#ffc53d"/><circle cx="520" cy="230" r="164" fill="#ffc53d" opacity=".28"/><path d="M0 700c180-90 340-50 480-8s210 40 280 0v208H0z" fill="#4c9a57"/><path d="M0 780c200-60 420-10 760 10v110H0z" fill="#2f7d45"/>`)],
+  'hava-gece': [760, 900, () => hava('#071a31', '#1f4472', `<path d="M560 150a120 120 0 1 0 60 190 96 96 0 0 1-60-190z" fill="#ffe3a1"/>${[[120, 140], [250, 260], [90, 380], [340, 120], [660, 500], [420, 420], [200, 520]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${7 + (i % 3) * 3}" fill="#fff"/>`).join('')}<path d="M0 760c180-60 420-30 760 0v140H0z" fill="#04101f"/>`)],
+  'ekran-panel': [540, 1140, () => `<defs><linearGradient id="kz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#cfd7e1"/></linearGradient></defs><rect width="540" height="1140" fill="url(#kz)"/><rect width="540" height="150" fill="#071a31"/>${T(270, 122, 34, 'Ekranın fotoğrafını çekin', { r: '#fff', a: 'middle', w: 700, g: 100 })}
+    <rect x="40" y="352" width="460" height="256" rx="26" fill="#04060a"/>${sim('uyari', 72, 420, 112, KIZIL, 2)}${T(206, 526, 124, 'F.28', { r: KIZIL, w: 700, g: 104 })}
+    ${['M16 392v-80h80', 'M524 392v-80h-80', 'M16 568v80h80', 'M524 568v80h-80'].map((p) => `<path d="${p}" fill="none" stroke="${KOR}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+    <rect y="862" width="540" height="278" fill="#071a31"/><circle cx="270" cy="1000" r="82" fill="none" stroke="#fff" stroke-width="11"/><circle cx="270" cy="1000" r="62" fill="#fff"/>`],
+  ...Object.fromEntries([['dusuk', 'DÜŞÜK', '#5a6b85'], ['normal', 'NORMAL', YESIL], ['yuksek', 'YÜKSEK', KOR]].map(([a, t, r]) => ['pul-' + a, [640, 220, () => `<rect width="640" height="220" fill="${r}"/>${T(320, 144, 96, t, { r: '#fff', a: 'middle', w: 800, g: 118 })}`]])),
+  'belge-kilavuz': [720, 1000, () => `<rect width="720" height="1000" fill="${LACI}"/><rect x="0" y="0" width="34" height="1000" fill="#071a31"/>${T(92, 176, 66, 'KULLANMA', { r: '#fff', g: 120 })}${T(92, 256, 66, 'KILAVUZU', { r: '#fff', g: 120 })}<rect x="92" y="296" width="130" height="13" rx="6" fill="${KOR}"/>
+    <rect x="236" y="430" width="270" height="400" rx="26" fill="#fff"/><rect x="268" y="730" width="206" height="58" rx="10" fill="#04060a"/><path d="M330 430v-42a41 41 0 0 1 82 0v42" fill="none" stroke="#fff" stroke-width="26"/>${alev(344, 522, 2.4, KOR)}<path d="M280 830v60M336 830v60M406 830v60M462 830v60" stroke="#d58a4a" stroke-width="15" stroke-linecap="round"/>`],
+  'belge-egri': [1000, 760, () => `<rect width="1000" height="760" fill="#fff"/><rect width="1000" height="118" fill="${LACI}"/>${T(48, 82, 56, 'ISITMA EĞRİSİ', { r: '#fff', g: 118 })}<path d="M120 180v440h800" fill="none" stroke="${LACI}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>${[0, 1, 2, 3].map((i) => `<path d="M120 ${540 - i * 96}h790" stroke="#dfe6ee" stroke-width="5"/>`).join('')}
+    <path d="M170 256C330 296 560 420 890 566" fill="none" stroke="${KOR}" stroke-width="24" stroke-linecap="round"/><circle cx="330" cy="310" r="26" fill="#fff" stroke="${KOR}" stroke-width="14"/><circle cx="690" cy="471" r="26" fill="#fff" stroke="#2f6db5" stroke-width="14"/>${T(196, 700, 54, '−10°', { g: 104, r: '#2f6db5' })}${T(760, 700, 54, '+15°', { g: 104, r: KOR })}`],
   // teknik sözlüğün açık iki sayfası; terimler sitedeki sözlükten
   'kitap-sol': [760, 1060, () => { const S = [340, 300, 356, 280, 330]; return `<rect width="760" height="1060" fill="#fdfdfb"/>${T(70, 150, 62, 'TEKNİK SÖZLÜK', { g: 116 })}<rect x="70" y="182" width="120" height="12" rx="6" fill="${KOR}"/>
     ${['By-pass', 'Eşanjör', 'Kondens', 'Prosestat', 'Sirkülasyon'].map((t, i) => `${T(70, 292 + i * 152, 46, t, { g: 106 })}<rect x="70" y="${316 + i * 152}" width="610" height="14" rx="7" fill="#cfd8e3"/><rect x="70" y="${346 + i * 152}" width="${S[i] + 180}" height="14" rx="7" fill="#cfd8e3"/>`).join('')}`; }],

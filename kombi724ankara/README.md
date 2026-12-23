@@ -28,7 +28,7 @@ dist/                 Yayına hazır site (Netlify'ın yayın klasörü)
 | `layout.mjs`, `components.mjs`, `ic.mjs` | Sayfa kabuğu, ortak bileşenler, iç sayfa üst bölümleri ve kapanış panosu |
 | `pages.mjs`, `hesaplayici.mjs` | Hizmet, bölge, iletişim, servis kaydı, fiyat teklifi, SSS, kurumsal ve yasal sayfalar |
 | `markalar.mjs`, `modeller.mjs`, `semt.mjs` | Marka, model ve semt sayfaları |
-| `kb.mjs`, `diagram.mjs`, `sahne.mjs`, `sihirbaz.mjs` | Bilgi merkezi, kesit şemaları, arıza çizimleri, arıza bulucu |
+| `kb.mjs`, `yerler.mjs`, `sihirbaz.mjs` | Bilgi merkezi, 3D parça haritaları, arıza bulucu |
 | `blog.mjs`, `yazi-gorseli.mjs` | Blog ve yazıların 3D görselleri |
 | `uc-boyut.mjs` | Canlı 3D bölümleri: parçalar ve ısıtma sistemi |
 
@@ -54,7 +54,7 @@ python3 scripts/logo.py && node scripts/brand.mjs   # logo SVG'leri, favicon ve 
 ## İçerik ekleme
 
 - **Blog yazısı:** `content/blog/` klasörüne ön bilgili bir `.md` dosyası ekleyin (title, seoTitle, description, date, updated, category, cover, coverAlt, services, kb, related, sources, featured). Sorular için `## Sık sorulan sorular` başlığı altında `### Soru` ve cevap paragrafı yazın; SSS bileşeni ve FAQPage şeması kendiliğinden oluşur. Fotoğrafı olmayan yazıya `src/templates/yazi-gorseli.mjs` içinde bir 3D görsel atanır.
-- **Bilgi merkezi:** ilgili `content/*.mjs` dosyasına yeni nesne eklemek yeterlidir; adres, menü, arama dizini, sitemap ve şema kendiliğinden güncellenir. Parça ve çalışma prensibi sayfalarının 3D görselleri `src/content/uc-parcalar.mjs` içinde eşleşir.
+- **Bilgi merkezi:** ilgili `content/*.mjs` dosyasına yeni nesne eklemek yeterlidir; adres, menü, arama dizini, sitemap ve şema kendiliğinden güncellenir. Parça ve çalışma prensibi sayfalarının 3D görselleri `src/content/uc-parcalar.mjs` içinde eşleşir. Yazıya `harita: true` eklenince `parts` listesindeki parçalar kombinin üstünde numaralı gösterilir; arıza ve parça sayfalarında harita kendiliğinden çıkar. Yeni parça ayrıca `content/kombi-parcalari.mjs` içindeki `parcaGruplari` listesine kısa göreviyle yazılır; unutulursa derleme durur ve adını söyler.
 - **Marka ve model:** markalar `src/content/markalar.mjs`, modeller `content/modeller.mjs`. Logolar `src/assets/markalar/` altındadır; marka adları yalnız cihazı tanımlar, yetkili servis izlenimi verilmez.
 - **İlçe, semt, mahalle:** `districts.mjs`, `semtler.mjs`, `semt-sayfalari*.mjs`, `mahalleler.mjs` (`src/content/`). Bağlantılar formu `?ilce=…&mahalle=…&marka=…&model=…&kod=…` ile dolu açar.
 - **Hata kodu:** sitede kod listesi yoktur (işletme sahibinin kararı). Ana sayfa ve marka sayfalarındaki kod alanı, kodu ve markayı servis kaydına taşır.

@@ -2278,5 +2278,988 @@
    320,
    640
   ]
+ },
+ "yer-taban": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-isitma": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-sicak-su": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-akis-turbini": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-alev-algilama-sistemi": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-ana-esanjor": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-atesleme-elektrodu": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-baca-sistemi": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-bruler": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-debi-sensoru": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-doldurma-muslugu": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-elektronik-ana-kart": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-emniyet-ventili": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-fan-motoru": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-gaz-dagitim-sistemi": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-gaz-valfi": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-genlesme-tanki": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-hava-prosestati": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-iyonizasyon-elektrodu": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-kondens-sifonu": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-limit-termostat": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-manometre": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-ntc-sensoru": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-otomatik-hava-purjoru": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-plakali-esanjor": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-sicaklik-sensorleri": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-sigorta": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-sirkulasyon-pompasi": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-su-akis-anahtari": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-su-basinc-sensoru": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-tesisat-filtresi": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-uc-yollu-vana": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-yogusma-gideri": {
+  "w": 800,
+  "h": 800,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "yer-genel": {
+  "w": 1200,
+  "h": 1200,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "sahne-ariza-alev-algilamiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-alevi-kesiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-asiri-isiniyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-atesleme-yapmiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-basinc-yukseltiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-calisip-duruyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-devreye-girmiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-donma-korumasina-geciyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-dusuk-basincta-calismiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-ekranda-hata-gosteriyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-elektrik-almiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-fani-surekli-calisiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-fazla-gaz-yakiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-gec-isitiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-hata-kodu-veriyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-kisa-araliklarla-calisiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-musluk-kapaninca-calismaya-devam-ediyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-oda-termostatina-tepki-vermiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-peteklerin-tamamini-isitmiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-pompa-sesi": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-pompasi-surekli-calisiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-reset-istiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-ses-yapiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-sicak-su-cok-sicak-geliyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-sicak-su-dalgali": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-sicak-suya-gecmiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-sigorta-attiriyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-su-akitiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-su-eksiltiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-surekli-kapaniyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-suyu-isitmadan-devreden-cikiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-uzun-sure-kapali-kaldiktan-sonra-calismiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-yaz-modunda-petekleri-isitiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-ariza-yuksek-basinca-cikiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-bakim-nasil-yapilir": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-bakim-revizyon-farki": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-bakimin-onemi": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kalorifer-tesisati": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-bakim-zamani": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-basinc-ayari": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-basinc-kontrol": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-basinc-okunur": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-donma": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-ekonomik": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-ekran-sembolleri": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-gece": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-kis-modu": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-nasil-acilir": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-nasil-kapatilir": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-oda-termostati": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-petek-sicakligi": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-sicak-su-ayari": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-sicaklik-ayari": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-su-basinci": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-surekli-acik": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-uzun-sure": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-yaz-modu": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-yazin": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-kullanim-yogusmali": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-hava-alma": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-isinmiyor": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-nasil-calisir": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-temizligi-nedir": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-yarim-isinir": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-servis-gelmeden-once": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-sirkulasyon-pompasi": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-enerji-dis-hava": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-enerji-dogalgaz": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-enerji-isi-kayiplari": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-enerji-kapasite": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-enerji-oda-bazli": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-enerji-termostat": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-hizmet-kombi-bakimi": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "sahne-hizmet-kombi-revizyonu": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "sahne-hizmet-kombi-tamirati": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "sahne-isinma-verimsiz": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-marka-rehberi": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-vanalari": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-verimli": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-termostatik-vana": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-bakimsiz-sorunlar": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-alttan-soguk": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-petek-temizlik-belirtileri": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-tesisat-suyu": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-hizmet-kombi-anakart-tamiri": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "sahne-hizmet-petek-temizligi": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "sahne-petek-ustten-soguk": {
+  "w": 800,
+  "h": 600,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "sahne-hizmet-kombi-ariza-tespiti": {
+  "w": 1200,
+  "h": 750,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
  }
 }

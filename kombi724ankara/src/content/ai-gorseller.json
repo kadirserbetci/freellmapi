@@ -1,10 +1,10 @@
 [
- { "name": "ai-ekip-teknisyen-genis", "src": "ai/ekip/teknisyen-sade.jpg", "title": "Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen, yanında takım çantası ve alet panosu", "where": "Ana sayfa: ölçümle teşhis bandı (görselin tamamı)", "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı); duvardaki temsilî sertifika çerçevesi, yanıltıcı olmaması için görselden silindi", "widths": [480, 800, 1194], "targets": [] },
+ { "name": "ai-ekip-teknisyen-genis", "src": "ai/ekip/teknisyen-sade.jpg", "title": "Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen, yanında takım çantası ve alet panosu", "where": "/", "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı); duvardaki temsilî sertifika çerçevesi, yanıltıcı olmaması için görselden silindi", "widths": [480, 800, 1194], "targets": [] },
  {
   "name": "ai-ekip-teknisyen-tam",
   "src": "ai/ekip/teknisyen.jpg",
   "title": "Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen",
-  "where": "Hakkımızda: üst görsel",
+  "where": "/hakkimizda/",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [480, 739],
   "targets": [],
@@ -14,7 +14,7 @@
   "name": "ai-kapak-teknisyen",
   "src": "ai/hero/kapak-teknisyen.webp",
   "title": "Duvardaki kombinin kontrol panelinde tornavidayla ayar yapan, Kombi 7/24 Ankara iş kıyafetli teknisyen",
-  "where": "Ana sayfa kapağı",
+  "where": "Kullanılmıyor",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı); Real-ESRGAN ile 2 kat netleştirildi",
   "widths": [
    640,
@@ -32,7 +32,7 @@
   "name": "ai-ekip-bakim",
   "src": "ai/ekip/bakim.jpg",
   "title": "Kapağı açılmış kombinin yanma odasını fırça ve vakumla temizleyen Kombi 7/24 Ankara teknisyeni",
-  "where": "Kombi Bakımı",
+  "where": "/hizmetler/kombi-bakimi/",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [
    480,
@@ -49,7 +49,7 @@
   "name": "ai-ekip-yanma",
   "src": "ai/ekip/yanma.jpg",
   "title": "Brülörde alev yanarken yanma kontrolü yapan, analiz cihazı tutan teknisyen",
-  "where": "Kombi Tamiri",
+  "where": "/hizmetler/kombi-tamirati/",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [480, 800, 1200, 1344],
   "targets": [
@@ -60,7 +60,7 @@
   "name": "ai-ekip-olcum",
   "src": "ai/ekip/olcum.jpg",
   "title": "Kapağı açık kombinin kontrol kutusunda multimetreyle ölçüm yapan teknisyen",
-  "where": "Kombi Arıza Tespiti",
+  "where": "/hizmetler/kombi-ariza-tespiti/",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [
    480,
@@ -77,7 +77,7 @@
   "name": "ai-ekip-revizyon",
   "src": "ai/ekip/revizyon.jpg",
   "title": "Tezgâhta eşanjör, pompa ve hidrolik blok gibi kombi parçalarını temizleyip yenileyen teknisyen",
-  "where": "Kombi Revizyonu",
+  "where": "/hizmetler/kombi-revizyonu/",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [
    480,
@@ -93,7 +93,7 @@
   "name": "ai-ekip-anakart",
   "src": "ai/ekip/anakart.jpg",
   "title": "Büyüteçli lamba altında kombi elektronik kartında lehim yapan teknisyen",
-  "where": "Kombi Anakart Tamiri",
+  "where": "/hizmetler/kombi-anakart-tamiri/",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [
    480,
@@ -108,7 +108,7 @@
   "name": "ai-ekip-basinc",
   "src": "ai/ekip/basinc.jpg",
   "title": "Kombinin tesisat bağlantılarına basınç test cihazı bağlayıp ölçüm yapan teknisyen",
-  "where": "Ana sayfa: su akıtıyor / basınç düşüyor kartı",
+  "where": "Kullanılmıyor",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [
    480,
@@ -121,7 +121,7 @@
   "name": "ai-ekip-tesisat",
   "src": "ai/ekip/tesisat.jpg",
   "title": "Kombi altındaki tesisattan leğene boşaltılan çamurlu suyu kontrol eden teknisyen",
-  "where": "Petek ve tesisat yazıları",
+  "where": "/blog/petek-temizligi-oncesi-ve-sonrasi/",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [
    480,
@@ -137,7 +137,7 @@
   "name": "ai-ekip-teknisyen",
   "src": "ai/ekip/teknisyen.jpg",
   "title": "Kapağı açık kombinin kontrol kartında multimetreyle ölçüm yapan teknisyen",
-  "where": "Kullanılmıyor (tam hâli: ai-ekip-teknisyen-tam)",
+  "where": "/",
   "tool": "Yapay zekâ ile üretildi (işletme tarafından sağlandı)",
   "widths": [
    480,
@@ -157,42 +157,42 @@
   "name": "ai-ankara-kombi-servisi",
   "src": "ai/hero/ankara-kombi-servisi.webp",
   "title": "Mutfaktaki kombinin kontrol panelini ayarlayan teknisyen",
-  "where": "Blog kategori görseli ve yedek",
+  "where": "Kullanılmıyor",
   "targets": []
  },
  {
   "name": "ai-kombi-tamiri",
   "src": "ai/kombi-tamiri/kombi-tamiri.webp",
   "title": "Kapağı açık kombinin iç aksamında tornavidayla onarım yapan teknisyen",
-  "where": "Blog kategori görseli ve yedek",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/bruler/",
   "targets": []
  },
  {
   "name": "ai-kombi-bakimi",
   "src": "ai/kombi-bakimi/kombi-bakimi.webp",
   "title": "Kapağı açık kombinin brülör bölümünü fırçayla temizleyen teknisyen",
-  "where": "Blog kategori görseli ve yedek",
+  "where": "/hizmetler/kombi-bakimi/",
   "targets": []
  },
  {
   "name": "ai-kombi-revizyonu",
   "src": "ai/kombi-revizyonu/kombi-revizyonu.webp",
   "title": "Açık kombinin önünde örtü üzerine dizilmiş pompa, eşanjör ve vana gibi yedek parçalar",
-  "where": "Blog kategori görseli ve yedek",
+  "where": "/blog/kombi-tamir-mi-yenisi-mi/",
   "targets": []
  },
  {
   "name": "ai-kombi-anakart-tamiri",
   "src": "ai/anakart-tamiri/kombi-anakart-tamiri.webp",
   "title": "Kombi elektronik kartını ölçü aleti ve havyayla inceleyen teknisyen",
-  "where": "Blog kategori görseli ve yedek",
+  "where": "Kullanılmıyor",
   "targets": []
  },
  {
   "name": "ai-petek-temizleme-makinesi",
   "src": "ai/petek-temizligi/petek-temizleme-makinesi.webp",
   "title": "Hortumlarla petek vanalarına bağlanmış petek temizleme makinesini çalıştıran teknisyen",
-  "where": "Petek Temizliği",
+  "where": "/hizmetler/petek-temizligi/",
   "targets": [
    "hizmet:petek-temizligi",
    "blog:petek-temizligi-yontemleri-karsilastirma"
@@ -202,14 +202,14 @@
   "name": "ai-kombi-ariza-tespiti",
   "src": "ai/kombi-tamiri/kombi-ariza-tespiti.webp",
   "title": "Kombinin baca bağlantısında baca gazı analiz cihazıyla ölçüm yapan teknisyen",
-  "where": "Blog kategori görseli ve yedek",
+  "where": "Kullanılmıyor",
   "targets": []
  },
  {
   "name": "ai-kombi-manometre",
   "src": "ai/kombi-parcalari/kombi-manometre.webp",
   "title": "Kombinin alt panelindeki 0–4 bar ölçekli manometre (basınç göstergesi)",
-  "where": "Manometre ve basınç rehberleri",
+  "where": "/blog/kis-ortasi-kombi-kontrol-listesi/",
   "targets": [
    "kb:kombi-parcalari/manometre",
    "blog:kis-ortasi-kombi-kontrol-listesi"
@@ -219,7 +219,7 @@
   "name": "ai-kombi-genlesme-tanki",
   "src": "ai/kombi-parcalari/kombi-genlesme-tanki.webp",
   "title": "Hava valfi ve su bağlantısı görünen kırmızı kombi genleşme tankı",
-  "where": "Genleşme Tankı",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/genlesme-tanki/",
   "targets": [
    "kb:kombi-parcalari/genlesme-tanki"
   ]
@@ -228,7 +228,7 @@
   "name": "ai-kombi-ana-esanjor",
   "src": "ai/kombi-parcalari/kombi-ana-esanjor.webp",
   "title": "Bakır boru bağlantılı, kanatçıklı kombi ana eşanjörü",
-  "where": "Ana Eşanjör",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/ana-esanjor/",
   "targets": [
    "kb:kombi-parcalari/ana-esanjor"
   ]
@@ -237,7 +237,7 @@
   "name": "ai-kombi-plakali-esanjor",
   "src": "ai/kombi-parcalari/kombi-plakali-esanjor.webp",
   "title": "Dört bağlantı ağzı olan paslanmaz çelik plakalı eşanjör",
-  "where": "Plakalı Eşanjör",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/plakali-esanjor/",
   "targets": [
    "kb:kombi-parcalari/plakali-esanjor"
   ]
@@ -246,7 +246,7 @@
   "name": "ai-kombi-uc-yollu-vana",
   "src": "ai/kombi-parcalari/kombi-uc-yollu-vana.webp",
   "title": "Motorlu aktüatörü ve pirinç bağlantıları görünen üç yollu vana",
-  "where": "Üç Yollu Vana",
+  "where": "/kombi-teknik-bilgi-merkezi/kombi-parcalari/uc-yollu-vana/",
   "targets": [
    "kb:kombi-parcalari/uc-yollu-vana"
   ]

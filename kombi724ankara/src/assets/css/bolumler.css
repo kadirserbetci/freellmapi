@@ -210,7 +210,7 @@
 :is(.son, .olcum) .eylem--ara .eylem__ikon { background: var(--ink); color: #fff; }
 .son__tasit { position: relative; width: 116%; margin: 4px 0 -4% -8%; }
 .son__tasit img { position: relative; display: block; width: 100%; height: auto; }
-.son__isik { position: absolute; inset: 0 -8% -30%; background: radial-gradient(30% 11% at 82% 73%, rgba(255, 236, 204, .3), transparent), radial-gradient(50% 42% at 50% 42%, rgba(96, 152, 224, .46), transparent); }
+.son__isik { position: absolute; inset: 0 -34% -30% -8%; background: radial-gradient(24.5% 11% at 67% 73%, rgba(255, 236, 204, .3), transparent), radial-gradient(40.8% 42% at 40.8% 42%, rgba(96, 152, 224, .46), transparent); }
 .son__far { position: absolute; left: 69.6%; top: 63.2%; width: 24%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(255, 250, 238, .75), rgba(190, 216, 255, .24) 24%, transparent); }
 .son__far--2 { left: 85.5%; top: 58.4%; width: 12%; }
 @media (min-width: 640px) { .son__yazi { padding: 42px 38px 0; } .son__yol { grid-template-columns: 1fr 1fr; } .son__yol > :last-child { grid-column: 1 / -1; } }

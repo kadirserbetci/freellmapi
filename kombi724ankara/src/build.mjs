@@ -14,8 +14,9 @@ import { isCC, CC_IMAGES } from './content/gorsel-politika.mjs';
 import { services } from './content/services.mjs';
 import { districts, districtBySlug } from './content/districts.mjs';
 import { legalPages } from './content/pages.mjs';
+import { stripTags } from './lib/html.mjs';
 import { parseFrontMatter } from './lib/markdown.mjs';
-import { setImageManifest, setSahneGomulu, sahneler } from './templates/components.mjs';
+import { setImageManifest } from './templates/components.mjs';
 import { fotolariYerlestir } from './templates/foto.mjs';
 import { setAssets } from './templates/layout.mjs';
 import * as P from './templates/pages.mjs';
@@ -32,7 +33,6 @@ import { gorselListesi, onizlemeSayfa, onizlemeSec, panelListesi } from './lib/o
 import { semtPage, semtYolu } from './templates/semt.mjs';
 import { semtSayfalari } from './content/semt-sayfalari.mjs';
 import { BRANDS } from './content/markalar.mjs';
-import { boilerDiagram } from './templates/diagram.mjs';
 import { kb, KB_ROOT, setBlogIndex } from '../content/bilgi-merkezi.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -73,9 +73,9 @@ const minCss = (s) =>
 let css = ['site', 'kabuk', 'form', 'uc', 'bolumler', 'ic'].map((n) => minCss(readFileSync(join(SRC, `assets/css/${n}.css`), 'utf8'))).join('');
 css += ucNoktaCss(); // 3D poster üzerindeki parça işaretleri (CSP: satır içi stil yok)
 const js = readFileSync(join(SRC, 'assets/js/site.js'), 'utf8');
-// Yalnızca ihtiyaç duyan sayfada yüklenen stiller (page({ extraCss })): ana sayfa ve ısıtma sistemi bölümü.
+// Yalnızca ihtiyaç duyan sayfada yüklenen stiller (page({ extraCss })): ana sayfa, ısıtma sistemi bölümü ve bilgi merkezi (layout.mjs kendisi ekler).
 // Ana sayfanın dosyası ısıtma sistemini de içerir (tek istek); hizmet bölgesi haritasının pin konumları sona eklenir (CSP: satır içi stil yok).
-const EK_STIL = ['ana', 'sistem'];
+const EK_STIL = ['ana', 'sistem', 'kb'];
 const ekCss = Object.fromEntries(EK_STIL.map((n) => [n, minCss(readFileSync(join(SRC, `assets/css/${n}.css`), 'utf8'))]));
 ekCss.ana = ekCss.sistem + ekCss.ana + areaMapCss();
 // Yalnızca ihtiyaç duyan sayfada yüklenen betikler (page({ extraScripts })): fiyat teklifi, ana sayfa bölümleri, 3D yükleyici
@@ -140,11 +140,6 @@ if (!PREVIEW) for (const dir of ['markalar', 'harita', 'video', 'og']) {
     copy(join(SRC, 'assets', dir, f), `images/${dir}/${f}`);
   }
 }
-// Kesit şemaları (özgün SVG)
-if (!PREVIEW) for (const [name, svg] of Object.entries(KBT.diagramFiles(boilerDiagram))) write(`images/sema/${name}.svg`, svg);
-// Özgün sahne çizimleri (content/sahneler.mjs). Önizlemede sayfalara gömülür.
-setSahneGomulu(PREVIEW);
-if (!PREVIEW) for (const s of sahneler) write(`images/sahne/${s.key}.svg`, s.svg);
 
 // ---------------------------------------------------------------- blog
 const blogDir = join(ROOT, 'content/blog');
@@ -218,7 +213,9 @@ add(UCRET_YOLU, ucretPage(), { priority: 0.9, changefreq: 'weekly' });
 add(MODELLER_YOLU, modelHubPage(), { priority: 0.8, changefreq: 'weekly' });
 add(ENVANTER_YOLU, gorselEnvanteriPage(), { sitemap: false });
 add('/sss/', P.faqPage(), { priority: 0.6 });
-add('/gorsel-kaynaklari/', P.creditsPage(), { priority: 0.2, changefreq: 'yearly' });
+// Bağlantılarda hedef sayfanın kendi başlığı yazar
+const sayfaAdi = (yol) => (yol === '/' ? 'Ana sayfa' : stripTags(pages.find((p) => p.path === yol).html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]).trim());
+add('/gorsel-kaynaklari/', P.creditsPage(sayfaAdi), { priority: 0.2, changefreq: 'yearly' });
 for (const slug of Object.keys(legalPages)) add(`/${slug}/`, P.legalPage(slug), { priority: 0.2, changefreq: 'yearly' });
 add('/404.html', P.notFoundPage(), { sitemap: false });
 
@@ -243,10 +240,7 @@ else {
   const yalniz = (process.argv.find((a) => a.startsWith('--sayfalar=')) || '').slice(11);
   const dahil = onizlemeSec(pages, bagli, yalniz && yalniz.split(','));
   const cikti = new Map();
-  // Kesit şemaları sayfaya gömülür (dosya sayısı sınırı)
-  const semalar = KBT.diagramFiles(boilerDiagram);
-  const semaGom = (h) => h.replace(/src="\/images\/sema\/([^"]+)\.svg"/g, (m, n) => `src="data:image/svg+xml,${encodeURIComponent(semalar[n])}"`);
-  for (const path of dahil) cikti.set(path, onizlemeSayfa(semaGom(fotolariYerlestir(path, bitmis.get(path))), path, dahil, sayfalar));
+  for (const path of dahil) cikti.set(path, onizlemeSayfa(fotolariYerlestir(path, bitmis.get(path)), path, dahil, sayfalar));
   for (const [path, html] of cikti) write(outFile(path), html);
   // Yalnız kullanılan görseller
   const kaynak = [[/^images\/(markalar|harita|video|og)\//, (f) => join(SRC, 'assets', f.slice(7))], [/^images\//, (f) => join(imgDir, f.slice(7))], [/^icons\//, () => null]];
@@ -274,8 +268,8 @@ if (!PREVIEW) {
     .map((p) => {
       const mod = (p.html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})/) || [])[1] || p.lastmod;
       const og = (p.html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
-      // Sayfada kullanılan özgün çizimler de eklenir.
-      const imgs = [...(og && !og.endsWith('/images/og-kapak.jpg') ? [og] : []), ...new Set([...p.html.matchAll(/<img class="sahne" src="(\/images\/sahne\/[a-z0-9-]+\.svg)"/g)].map((m) => site.url + m[1]))];
+      // Sayfanın kendi 3D çizimi de eklenir (yazının üst görseli, hizmet sayfasının metin içi çizimi).
+      const imgs = [...(og && !og.endsWith('/images/og-kapak.jpg') ? [og] : []), ...new Set([...p.html.matchAll(/<figure class="(?:kb-fig kb-fig--uc|sahne-fig)[^>]*>[\s\S]*?<img [^>]*?src="(\/images\/[a-z0-9-]+\.webp)"/g)].map((m) => site.url + m[1]))];
       const img = imgs.map((u) => `\n    <image:image>\n      <image:loc>${xmlEsc(u)}</image:loc>\n    </image:image>`).join('');
       return `  <url>\n    <loc>${site.url}${p.path}</loc>\n    <lastmod>${mod}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>${img}\n  </url>`;
     })

@@ -221,7 +221,7 @@ body::before { background: #fff; }
 .footer__yol .ico { width: 20px; height: 20px; color: var(--ember-on-dark); }
 .footer__yol li:first-child .ico { color: #4fd38a; stroke: none; }
 .footer__adres { display: grid; gap: 6px; align-content: start; justify-items: start; }
-.footer__adres > a { align-items: flex-start; line-height: 1.6; }
+.footer__adres > a { align-items: flex-start; line-height: 1.6; text-wrap: balance; }
 .footer__adres > a .ico { color: var(--ember-on-dark); margin-top: 1px; }
 .site-footer .social { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .site-footer .social__link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; color: #fff; background: none; transition: background-color .2s, border-color .2s; }

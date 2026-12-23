@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kombi  # noqa: E402
 import studyo  # noqa: E402
-from geometri import Parca, T, boru, cerceve, civata, kalip, kutu, nesneye, silindir, supur, torna, yuvarlak_dortgen, yuvarla  # noqa: E402
+from geometri import Parca, T, boru, cerceve, kalip, kutu, nesneye, silindir, supur, torna, yuvarlak_dortgen, yuvarla  # noqa: E402
 
 ON = 90
 ZEMIN = 1.2  # eşyaların durduğu düzlem: stüdyo ışıkları z = 3,6 çevresine bakar

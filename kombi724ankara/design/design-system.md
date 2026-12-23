@@ -58,8 +58,9 @@ Kap `--wrap` 1200 px; lacivert panolar 40 px daha geniştir. Bölüm arası `--b
 | `ic.css` | İç sayfa üst bölümleri ve düzenleri | ″ |
 | `sistem.css` | “Isı Nasıl Üretilir, Nasıl Dağıtılır?” bölümü | Ana sayfa ve bu bölümü gösteren bilgi merkezi sayfaları (`page({ extraCss: ['sistem'] })`) |
 | `ana.css` | Ana ekran ve ana sayfaya özel bölümler | Yalnız ana sayfa |
+| `kb.css` | Teknik Bilgi Merkezi: 3D parça haritası, su yolu görselleri, konu kartları, makale düzeni | `/kombi-teknik-bilgi-merkezi/` altındaki bütün sayfalar (`layout.mjs` kendiliğinden ekler) |
 
-Sınırlar (gzip): ortak paket 34 KB, ana sayfa eki 16 KB. `tests/check.mjs` denetler. Artan kuralları `node scripts/css-temizle.mjs` bulur.
+Sınırlar (gzip): ortak paket 34 KB, ana sayfa eki 16 KB, bilgi merkezi eki 6 KB. `tests/check.mjs` denetler; yalnız bir ek dosyada tanımlı sınıf o dosyayı yüklemeyen bir sayfada kullanılırsa da uyarır (kuralı ortak dosyalara taşıyın). Artan kuralları `node scripts/css-temizle.mjs` bulur.
 
 CSP satır içi stil ve betiğe izin vermez: şablonda `style="…"` yazılmaz.
 

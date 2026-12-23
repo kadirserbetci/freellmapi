@@ -68,7 +68,8 @@ Sayfanın zemini **beyazdır**. Lacivert; ana ekranda, sayfaya oturan yuvarlak k
 
 - **3D çizim:** Sitenin ana görsel dili. Kombi, parçaları, aletler ve durumlar bu proje için modellendi; beyaz zeminde, aynı stüdyo ışığında durur. Belirli bir üreticinin cihazını göstermez, “temsilî” olduğu yazar (`design/uc-boyut.md`).
 - **Fotoğraf:** İşletmenin gerçek saha fotoğrafları (`saha-*`) yalnız saha bölümlerinde kullanılır ve kırpılmaz. Yapay zekâ fotoğrafları “Temsilî görsel” notu taşır. Stok fotoğraf, üretici logosu ve uydurma belge yoktur.
-- **Teknik şema:** Özgün kombi kesit çizimi; parça sayfalarında ilgili parça turuncu ile vurgulanır. Çizgi kalınlığı 2px, köşeler yuvarlatılmış, lacivert/çelik/turuncu.
+- **Parça haritası:** Aynı 3D kombi soluk ve renksiz çizilir; konuyla ilgili parçalar kendi renginde, turuncu konturla üstüne gelir. Numaralar lacivert dairelerde, kombinin iki yanındaki boşlukta durur ve ince çizgiyle parçaya bağlanır. Numaraya dokununca parçanın sayfası açılır; bilgisayarda listeyle harita birbirini öne çıkarır. Su yolları: kırmızı ısıtılan su, mavi dönüş ve soğuk su, turuncu kullanım suyu.
+- **Parça kataloğu:** Parçalar kombideki işine göre beş grupta durur (`content/kombi-parcalari.mjs` `parcaGruplari`). Kartta 3D görsel, ad ve en çok altı sözcüklük görev bulunur; görsel, zemindeki gölgesinin üstünde asılı durur. Gölge `filter` ile değil degrade ile yapılır: Safari süzgeç gölgesini görselin karesinde keser.
 - **Motif:** Logodaki basınç göstergesi yayı ve bölüm başlıklarının üstündeki kısa turuncu çizgi.
 - **Simgeler:** 24px ızgara, 2px çizgi, yuvarlak uç — sitedeki SVG sprite.
 

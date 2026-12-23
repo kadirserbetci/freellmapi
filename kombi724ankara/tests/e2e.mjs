@@ -663,7 +663,8 @@ test('uc', 'yavaş cihazda hazır görsel kalır, model düğmeyle açılır; ta
   await page.waitForFunction((s) => !document.querySelector(s).classList.contains('uc--hazir'), ANATOMI);
   await page.locator('#sec-pompa').click();
   assert.match(await page.locator('[data-parca-panel]:visible').textContent(), /pompa/i);
-  assert.match(await page.locator(`${ANATOMI} picture:visible img`).evaluate((i) => i.currentSrc), /uc-ayrik/);
+  // Hazır görsel bu anda istenir; yüklenip görünmesi beklenir
+  await page.waitForFunction((s) => [...document.querySelectorAll(`${s} picture img`)].some((i) => i.checkVisibility() && i.complete && i.naturalWidth && /uc-ayrik/.test(i.currentSrc)), ANATOMI);
 }));
 test('uc', 'ısıtma sistemi: ısıtma ve sıcak su anlatımı arasında geçilir', sayfada(TELEFON, {}, async ({ page }) => {
   await git(page, '/');

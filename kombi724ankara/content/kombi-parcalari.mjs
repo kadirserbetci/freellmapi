@@ -3,6 +3,50 @@
 // servis kontrol noktaları, kullanıcı notu, ilgili arızalar, SSS.
 // Değerler genel bilgidir; cihaza özel değerlerde kullanma/montaj kılavuzu esastır.
 
+/** Parça kataloğu: işine göre gruplar ve her parçanın birkaç sözcüklük görevi (kategori sayfası, parça kartları) */
+export const parcaGruplari = [
+  { ad: 'Gaz, alev ve ısı', metin: 'Gazın yakılıp ısının suya geçtiği bölüm.', parcalar: {
+    'gaz-valfi': 'Gazı açar, keser, ayarlar',
+    'gaz-dagitim-sistemi': 'Gazı brülöre eşit dağıtır',
+    'fan-motoru': 'Yanma havasını taşır',
+    'atesleme-elektrodu': 'Kıvılcımla gazı tutuşturur',
+    'iyonizasyon-elektrodu': 'Alevin yandığını algılar',
+    bruler: 'Gaz ile hava burada yanar',
+    'ana-esanjor': 'Isıyı suya aktarır',
+  } },
+  { ad: 'Su devresi', metin: 'Suyu dolaştıran, yönlendiren ve basıncını dengede tutan parçalar.', parcalar: {
+    'sirkulasyon-pompasi': 'Suyu peteklere gönderir',
+    'uc-yollu-vana': 'Suyu petek ya da sıcak su yönüne çevirir',
+    'plakali-esanjor': 'Musluk suyunu ısıtır',
+    'genlesme-tanki': 'Isınıp genleşen suya yer açar',
+    'otomatik-hava-purjoru': 'Sudaki havayı dışarı atar',
+    'tesisat-filtresi': 'Çamuru ve pası tutar',
+    'doldurma-muslugu': 'Su ekler, basıncı yükseltir',
+    manometre: 'Su basıncını gösterir',
+  } },
+  { ad: 'Kart ve sensörler', metin: 'Kombinin durumunu ölçen ve ne yapacağına karar veren elektronik.', parcalar: {
+    'elektronik-ana-kart': 'Bütün kombiyi yönetir',
+    sigorta: 'Aşırı akımda devreyi keser',
+    'ntc-sensoru': 'Suyun sıcaklığını ölçer',
+    'sicaklik-sensorleri': 'Sıcaklığı farklı noktalarda ölçer',
+    'su-basinc-sensoru': 'Basıncı karta bildirir',
+    'akis-turbini': 'Akan suyla döner, akışı gösterir',
+    'debi-sensoru': 'Akan suyun miktarını karta iletir',
+    'su-akis-anahtari': 'Musluğun açıldığını bildirir',
+  } },
+  { ad: 'Güvenlik elemanları', metin: 'Tehlikeli bir durumda gazı kesen ya da basıncı boşaltan parçalar.', parcalar: {
+    'emniyet-ventili': 'Basınç yükselince suyu boşaltır',
+    'limit-termostat': 'Aşırı ısınmada brülörü kapatır',
+    'hava-prosestati': 'Yanma havasının aktığını doğrular',
+    'alev-algilama-sistemi': 'Alev yoksa gazı kestirir',
+  } },
+  { ad: 'Baca ve yoğuşma', metin: 'Atık gazı ve yoğuşma suyunu dışarı taşıyan hat.', parcalar: {
+    'baca-sistemi': 'Atık gazı atar, temiz hava alır',
+    'kondens-sifonu': 'Yoğuşma suyunu toplar',
+    'yogusma-gideri': 'Yoğuşma suyunu gidere taşır',
+  } },
+];
+
 export const parts = [
   {
     slug: 'ana-esanjor',
@@ -1142,3 +1186,11 @@ export const parts = [
     ],
   },
 ];
+
+// Her parça katalogda bir kez yer alır; kısa görevi `kisa` alanına yazılır
+const kisaGorev = Object.assign({}, ...parcaGruplari.map((g) => g.parcalar));
+for (const p of parts) {
+  p.kisa = kisaGorev[p.slug];
+  if (!p.kisa) throw new Error(`Parça kataloğunda yok (parcaGruplari): ${p.slug}`);
+}
+if (parcaGruplari.reduce((n, g) => n + Object.keys(g.parcalar).length, 0) !== parts.length) throw new Error('parcaGruplari: bilinmeyen ya da yinelenen parça var');

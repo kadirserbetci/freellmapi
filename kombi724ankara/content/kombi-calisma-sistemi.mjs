@@ -1,13 +1,13 @@
 // Kombi çalışma sistemi — süreç ve sistem odaklı anlatımlar. Parça ayrıntıları parça sayfalarındadır.
-// highlight / mode: kesit şemasında vurgulanacak parçalar veya canlandırılacak devre.
+// harita: yazının altında 3D parça haritası çıkar. modes: gösterilecek su yolu görselleri (isitma, sicak-su).
 
 export const workings = [
   {
     slug: 'kombinin-temel-calisma-prensibi',
     title: 'Kombinin temel çalışma prensibi',
     desc: 'Kombi nasıl çalışır? Doğal gazın yakılmasından ısının peteklere ve musluğa ulaşmasına kadar duvar tipi kombinin temel çalışma prensibi, şemalı ve adım adım.',
+    harita: true,
     modes: ['isitma', 'sicak-su'],
-    mode: 'isitma',
     parts: ['bruler', 'ana-esanjor', 'sirkulasyon-pompasi', 'uc-yollu-vana', 'plakali-esanjor', 'elektronik-ana-kart'],
     related: ['kombi-nasil-calisir/kombinin-kalorifer-modunda-calismasi', 'kombi-nasil-calisir/kombinin-sicak-su-modunda-calismasi', 'kombi-nasil-calisir/kombinin-guvenlik-sistemleri', 'kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi'],
     body: `## Kombi ne yapar?
@@ -46,8 +46,9 @@ Temel çalışma iki tipte de aynıdır. Yoğuşmalı kombiler ayrıca baca gaz�
   {
     slug: 'kombinin-kalorifer-modunda-calismasi',
     title: 'Kombinin kalorifer modunda çalışması',
-    desc: 'Kombi kalorifer (ısıtma) modunda nasıl çalışır? Termostat talebi, kazan suyu sıcaklığı, pompa, üç yollu vana ve son sirkülasyon; animasyonlu devre şeması.',
-    mode: 'isitma',
+    desc: 'Kombi kalorifer (ısıtma) modunda nasıl çalışır? Termostat talebi, kazan suyu sıcaklığı, pompa, üç yollu vana ve son sirkülasyon; 3 boyutlu su yolu görseli.',
+    harita: true,
+    modes: ['isitma'],
     parts: ['sirkulasyon-pompasi', 'uc-yollu-vana', 'ana-esanjor', 'ntc-sensoru', 'genlesme-tanki'],
     faults: ['kombi-petekleri-isitmiyor', 'kombi-gec-isitiyor'],
     related: ['kombi-nasil-calisir/kombinin-sicak-su-modunda-calismasi', 'kombi-kullanimi/petek-sicakligi-nasil-ayarlanir', 'kombi-kullanimi/oda-termostati-nasil-kullanilir'],
@@ -80,8 +81,9 @@ Brülör söndükten sonra pompa kısa bir süre daha çalışır ve eşanjörde
   {
     slug: 'kombinin-sicak-su-modunda-calismasi',
     title: 'Kombinin sıcak su modunda çalışması',
-    desc: 'Kombi sıcak su modunda nasıl çalışır? Akış algılama, sıcak su önceliği, plakalı eşanjör ve debiye göre güç ayarı; animasyonlu sıcak su devresi şeması.',
-    mode: 'sicak-su',
+    desc: 'Kombi sıcak su modunda nasıl çalışır? Akış algılama, sıcak su önceliği, plakalı eşanjör ve debiye göre güç ayarı; 3 boyutlu sıcak su yolu görseli.',
+    harita: true,
+    modes: ['sicak-su'],
     parts: ['akis-turbini', 'debi-sensoru', 'uc-yollu-vana', 'plakali-esanjor', 'ntc-sensoru'],
     faults: ['kombi-sicak-su-vermiyor', 'kombi-sicak-su-dalgali'],
     related: ['kombi-nasil-calisir/uc-yollu-vananin-calisma-prensibi', 'kombi-kullanimi/kombi-sicak-su-ayari-nasil-yapilir', 'kombi-arizalari/kombi-sicak-suya-gecmiyor'],
@@ -111,7 +113,7 @@ Akış durunca kart sıcak su talebini sonlandırır. Isıtma talebi varsa üç 
     slug: 'yanma-sisteminin-calisma-prensibi',
     title: 'Yanma sisteminin çalışma prensibi',
     desc: 'Kombide yanma nasıl olur? Doğal gaz ve hava karışımı, brülör, kapalı yanma odası, yanma ürünleri ve iyi yanmanın koşulları. Kombi yanma sistemi anlatımı.',
-    highlight: ['yanma'],
+    harita: true,
     parts: ['bruler', 'gaz-valfi', 'fan-motoru', 'gaz-dagitim-sistemi', 'baca-sistemi'],
     faults: ['kombi-alevi-kesiyor', 'kombi-atesleme-yapmiyor'],
     related: ['kombi-nasil-calisir/gaz-ve-hava-sisteminin-gorevi', 'kombi-nasil-calisir/kombinin-alev-olusturma-sureci', 'kombi-nasil-calisir/kombinin-baca-ve-atik-gaz-sistemi'],
@@ -143,7 +145,7 @@ Kombi her zaman tam güçte yanmaz. Kart; gaz valfi ve (yoğuşmalılarda) fan d
     slug: 'gaz-ve-hava-sisteminin-gorevi',
     title: 'Kombide gaz ve hava sisteminin görevi',
     desc: 'Kombide gaz ve hava nasıl ayarlanır? Gaz valfi, fan, venturi karıştırıcı ve hava prosestatının birlikte çalışması; gaz-hava oranının önemi.',
-    highlight: ['gaz-valfi', 'gaz-dagitim-sistemi', 'fan-motoru', 'hava-prosestati'],
+    harita: true,
     parts: ['gaz-valfi', 'fan-motoru', 'hava-prosestati', 'gaz-dagitim-sistemi'],
     related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'kombi-nasil-calisir/kombinin-baca-ve-atik-gaz-sistemi'],
     body: `## İki besleme hattı
@@ -176,7 +178,7 @@ Oran bozulursa yanma ya eksik kalır (CO artışı, kurumlanma) ya da fazla hava
     slug: 'isi-esanjorunun-calisma-prensibi',
     title: 'Isı eşanjörünün çalışma prensibi',
     desc: 'Kombide ısı eşanjörü nasıl çalışır? Ana eşanjör ile plakalı eşanjörün görev farkı, ısı geçişi, malzemeler ve kireç ile kurumun verime etkisi.',
-    highlight: ['ana-esanjor', 'plakali-esanjor'],
+    harita: true,
     parts: ['ana-esanjor', 'plakali-esanjor'],
     related: ['kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi', 'kombi-bakimi/kombi-bakimi-nasil-yapilir'],
     body: `## Eşanjör ne demektir?
@@ -209,8 +211,8 @@ Konvansiyonel kombilerde bakır veya alüminyum alaşımlı eşanjörler yaygın
     slug: 'sirkulasyon-sisteminin-gorevi',
     title: 'Sirkülasyon sisteminin görevi',
     desc: 'Kalorifer sirkülasyon sistemi nasıl çalışır? Kapalı devre, pompa, gidiş-dönüş, by-pass, hava ve çamurun dolaşıma etkisi. Sirkülasyonun ısınmadaki rolü.',
-    highlight: ['kalorifer-devresi'],
-    mode: 'isitma',
+    harita: true,
+    modes: ['isitma'],
     parts: ['sirkulasyon-pompasi', 'otomatik-hava-purjoru', 'tesisat-filtresi', 'genlesme-tanki'],
     faults: ['kombi-peteklerin-tamamini-isitmiyor', 'kombi-pompa-sesi'],
     related: ['kombi-nasil-calisir/pompanin-calisma-prensibi', 'petek-ve-kalorifer-tesisati/kalorifer-tesisati-nasil-calisir'],
@@ -243,7 +245,7 @@ Kalorifer tesisatı **kapalı bir devredir**: aynı su yıllarca kombi ile petek
     slug: 'elektronik-kontrol-kartinin-calisma-prensibi',
     title: 'Elektronik kontrol kartının çalışma prensibi',
     desc: 'Kombi kartı nasıl çalışır? Girişler (sensörler, termostat), çıkışlar (pompa, fan, vana, gaz valfi), güvenlik zinciri, parametreler ve hata kodlarının üretilmesi.',
-    highlight: ['kontrol'],
+    harita: true,
     parts: ['elektronik-ana-kart', 'sigorta', 'ntc-sensoru', 'su-basinc-sensoru'],
     faults: ['kombi-ekranda-hata-gosteriyor', 'kombi-elektrik-almiyor'],
     related: ['kombi-nasil-calisir/sensorlerin-calisma-sistemi', 'kombi-nasil-calisir/kombinin-guvenlik-sistemleri'],
@@ -283,7 +285,7 @@ Kart, bir koşulun sağlanmadığını belirlediğinde bunu bir koda dönüştü
     slug: 'sensorlerin-calisma-sistemi',
     title: 'Kombide sensörlerin çalışma sistemi',
     desc: 'Kombide hangi sensörler vardır ve nasıl çalışır? Sıcaklık, basınç, akış ve alev sensörleri; analog ve dijital sinyaller, güvenlik amaçlı çift kontrol.',
-    highlight: ['ntc-sensoru', 'ntc-sicak-su', 'ntc-donus', 'su-basinc-sensoru', 'debi-sensoru', 'iyonizasyon-elektrodu'],
+    harita: true,
     parts: ['ntc-sensoru', 'sicaklik-sensorleri', 'su-basinc-sensoru', 'debi-sensoru', 'iyonizasyon-elektrodu', 'limit-termostat'],
     related: ['kombi-nasil-calisir/elektronik-kontrol-kartinin-calisma-prensibi', 'kombi-nasil-calisir/kombi-sicakligi-nasil-kontrol-eder'],
     body: `## Kombinin duyu organları
@@ -319,7 +321,7 @@ Kart sensör değerlerini birbirleriyle karşılaştırır. Örneğin gidiş sı
     slug: 'genlesme-sisteminin-calisma-prensibi',
     title: 'Genleşme sisteminin çalışma prensibi',
     desc: 'Kalorifer tesisatında genleşme neden olur? Suyun ısınınca hacim artışı, membranlı genleşme tankı, ön basınç, emniyet ventili ve basınç dengesi.',
-    highlight: ['basinc'],
+    harita: true,
     parts: ['genlesme-tanki', 'emniyet-ventili', 'manometre', 'doldurma-muslugu'],
     faults: ['kombi-basinc-yukseltiyor', 'kombi-yuksek-basinca-cikiyor'],
     related: ['petek-ve-kalorifer-tesisati/tesisattaki-su-basinci-neden-onemlidir', 'kombi-kullanimi/kombi-su-basinci-ne-kadar-olmali'],
@@ -354,7 +356,7 @@ Genleşme tankı yetersiz kalırsa emniyet ventili (genellikle 3 bar) açılarak
     slug: 'pompanin-calisma-prensibi',
     title: 'Pompanın çalışma prensibi',
     desc: 'Kombi pompası nasıl çalışır? Santrifüj ıslak rotorlu pompa, debi ve basma yüksekliği, pompa kademeleri, modülasyonlu pompalar ve son sirkülasyon.',
-    highlight: ['sirkulasyon-pompasi'],
+    harita: true,
     parts: ['sirkulasyon-pompasi', 'otomatik-hava-purjoru'],
     faults: ['kombi-pompa-sesi', 'kombi-petekleri-isitmiyor'],
     related: ['kombi-nasil-calisir/sirkulasyon-sisteminin-gorevi', 'petek-ve-kalorifer-tesisati/kombi-pompasinin-gorevi-nedir'],
@@ -391,7 +393,7 @@ Eski kombilerde pompanın genellikle 3 sabit hız kademesi vardır. Yeni nesil k
     slug: 'uc-yollu-vananin-calisma-prensibi',
     title: 'Üç yollu vananın çalışma prensibi',
     desc: 'Kombide üç yollu vana nasıl çalışır? Sıcak su önceliği, motorlu ve hidrolik vanalar, konum değiştirme süresi ve vananın arızalandığında görülen belirtiler.',
-    highlight: ['uc-yollu-vana'],
+    harita: true,
     modes: ['isitma', 'sicak-su'],
     parts: ['uc-yollu-vana', 'plakali-esanjor', 'debi-sensoru'],
     faults: ['kombi-sicak-suya-gecmiyor', 'kombi-sicak-su-vermiyor'],
@@ -409,7 +411,7 @@ Kombili sistemlerde öncelik sıcak sudadır. Isıtma yapılırken bir musluk a�
 3. Brülör gücü sıcak su ihtiyacına göre ayarlanır.
 4. Musluk kapanınca vana yeniden **kalorifer** konumuna döner.
 
-Yukarıdaki iki şema, aynı kombinin ısıtma ve sıcak su modlarındaki su yolunu karşılaştırır.
+Yukarıdaki iki çizim, aynı kombinin ısıtma ve sıcak su modlarındaki su yolunu karşılaştırır.
 
 ## Vana tipleri
 
@@ -428,7 +430,7 @@ Piston kireç ve tortu nedeniyle tam hareket edemezse vana iki konum arasında k
     slug: 'kombinin-alev-olusturma-sureci',
     title: 'Kombinin alev oluşturma süreci',
     desc: 'Kombi nasıl ateşleme yapar? Ön havalandırma, gaz valfinin açılması, kıvılcım, alev algılama ve güvenlik süresi; ateşleme sırasının adım adım anlatımı.',
-    highlight: ['atesleme-elektrodu', 'iyonizasyon-elektrodu', 'gaz-valfi', 'fan-motoru', 'alev'],
+    harita: true,
     parts: ['atesleme-elektrodu', 'iyonizasyon-elektrodu', 'gaz-valfi', 'fan-motoru', 'alev-algilama-sistemi'],
     faults: ['kombi-atesleme-yapmiyor', 'kombi-alev-algilamiyor'],
     related: ['kombi-nasil-calisir/yanma-sisteminin-calisma-prensibi', 'kombi-nasil-calisir/kombinin-guvenlik-sistemleri'],
@@ -460,7 +462,7 @@ Yanmamış gazın yanma odasında birikmesi, bir sonraki kıvılcımda ani tutu�
     slug: 'kombi-sicakligi-nasil-kontrol-eder',
     title: 'Kombi sıcaklığı nasıl kontrol eder?',
     desc: 'Kombi sıcaklığı nasıl ayarlar? NTC ölçümü, modülasyon, aç-kapa çalışma, oda termostatı, dış hava kompanzasyonu ve histerezis. Sıcaklık kontrolünün mantığı.',
-    highlight: ['ntc-sensoru', 'ntc-sicak-su', 'gaz-valfi', 'elektronik-ana-kart'],
+    harita: true,
     parts: ['ntc-sensoru', 'sicaklik-sensorleri', 'gaz-valfi', 'elektronik-ana-kart'],
     related: ['kombi-kullanimi/kombi-sicakligi-nasil-ayarlanir', 'enerji-verimliligi/dis-hava-sensoru-ve-isitma-egrisi', 'kombi-kullanimi/oda-termostati-nasil-kullanilir'],
     body: `## İki aşamalı kontrol
@@ -495,7 +497,7 @@ Sıcak su modunda kontrol daha hızlıdır: debi aniden değişebildiği için k
     slug: 'kombinin-guvenlik-sistemleri',
     title: 'Kombinin güvenlik sistemleri',
     desc: 'Kombide hangi güvenlik sistemleri var? Alev denetimi, aşırı ısınma termostatı, basınç koruması, baca/hava doğrulama, emniyet ventili, donma ve pompa koruması.',
-    highlight: ['guvenlik'],
+    harita: true,
     parts: ['alev-algilama-sistemi', 'limit-termostat', 'emniyet-ventili', 'hava-prosestati', 'su-basinc-sensoru', 'gaz-valfi'],
     faults: ['kombi-reset-istiyor', 'kombi-surekli-kapaniyor'],
     related: ['kombi-nasil-calisir/kombinin-alev-olusturma-sureci', 'kombi-nasil-calisir/elektronik-kontrol-kartinin-calisma-prensibi'],
@@ -529,7 +531,7 @@ Bazı korumalar koşul düzelince kendiliğinden kalkar (ör. düşük basınç 
     slug: 'kombinin-baca-ve-atik-gaz-sistemi',
     title: 'Kombinin baca ve atık gaz sistemi',
     desc: 'Kombi bacası nasıl çalışır? Koaksiyel baca, hava emişi ve atık gaz atımı, yatay ve dikey baca, yoğuşmalı kombilerde baca eğimi ve güvenlik.',
-    highlight: ['baca-sistemi', 'fan-motoru', 'hava-prosestati'],
+    harita: true,
     image: 'baca-kontrol', imageAlt: 'Dış duvardaki kombi baca ucu',
     parts: ['baca-sistemi', 'fan-motoru', 'hava-prosestati', 'yogusma-gideri'],
     related: ['kombi-nasil-calisir/gaz-ve-hava-sisteminin-gorevi', 'kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi'],
@@ -565,7 +567,7 @@ Baca ucu pencere, balkon ve havalandırma açıklıklarına yönetmelik ve üret
     slug: 'yogusmali-kombinin-calisma-prensibi',
     title: 'Yoğuşmalı kombinin çalışma prensibi',
     desc: 'Yoğuşmalı kombi nasıl çalışır? Baca gazındaki su buharının yoğuşmasıyla gizli ısının geri kazanılması, düşük dönüş sıcaklığının önemi, yoğuşma suyu ve gider.',
-    highlight: ['yogusma'],
+    harita: true,
     image: 'kondens-borusu-donma', imageAlt: 'Yoğuşmalı kombinin dış duvardan geçen kondens borusu',
     parts: ['ana-esanjor', 'kondens-sifonu', 'yogusma-gideri', 'fan-motoru', 'baca-sistemi'],
     faults: ['kombi-donma-korumasina-geciyor'],
@@ -597,7 +599,7 @@ Yoğuşmalı bir kombiden en yüksek verimi almak için kazan suyu sıcaklığı
     slug: 'konvansiyonel-ve-yogusmali-kombi-farklari',
     title: 'Konvansiyonel ve yoğuşmalı kombi arasındaki farklar',
     desc: 'Konvansiyonel kombi ile yoğuşmalı kombi arasındaki farklar: verim, eşanjör, baca, yoğuşma gideri, ön karışımlı brülör, bakım ve kullanım farklılıkları.',
-    highlight: ['yogusma'],
+    harita: true,
     parts: ['ana-esanjor', 'bruler', 'fan-motoru', 'kondens-sifonu', 'baca-sistemi'],
     related: ['kombi-nasil-calisir/yogusmali-kombinin-calisma-prensibi', 'enerji-verimliligi/kombi-kapasitesi-nasil-secilir', 'kombi-bakimi/yogusmali-kombi-bakimi'],
     body: `## Temel fark: atık gazdaki ısı
