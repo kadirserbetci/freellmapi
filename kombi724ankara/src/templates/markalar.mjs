@@ -14,7 +14,7 @@ import { brandGuides } from '../../content/marka-rehberleri.mjs';
 import { kb, KB_ROOT } from '../../content/bilgi-merkezi.mjs';
 import { mahalleSayisi } from '../content/mahalleler.mjs';
 import { MODELLER_YOLU, markaModelListesi } from '../../content/modeller.mjs';
-import { modelListesiHtml } from './modeller.mjs';
+import { etiketBolumu, modelListesiHtml } from './modeller.mjs';
 
 const HUB = { name: 'Kombi Markaları', path: '/markalar/' };
 const guideOf = (slug) => brandGuides.find((g) => g.slug === slug);
@@ -62,6 +62,7 @@ export function brandHubPage() {
   })}
 ${independentBox()}
 ${hataKoduBolumu()}
+${etiketBolumu()}
 ${finalCta({ title: 'Kombinizin markası listede yok mu?', text: 'Kombinizin markasını ve modelini yazmanız yeterli; ona da bakıyoruz.' })}`;
   return page({
     path: HUB.path,

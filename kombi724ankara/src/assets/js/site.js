@@ -981,17 +981,32 @@
     requestAnimationFrame(update);
   })();
 
-  // Model kataloğu (/kombiler/): model adına göre süz
+  // Model kataloğu (/kombiler/): markaya dokununca yalnız o markanın modelleri; arama bütün markalarda süzer
   (function () {
     var f = $('[data-model-ara]'); if (!f) return;
-    var input = $('input', f); var bos = $('[data-model-bos]');
+    var input = $('input', f), bos = $('[data-model-bos]'), nav = $('[data-model-marka]'), gruplar = $$('.modelgrup'), secili = gruplar[0].id;
+    function goster(id) {
+      if (id !== undefined) secili = id;
+      gruplar.forEach(function (g) { g.hidden = !!secili && g.id !== secili; });
+      $$('a', nav).forEach(function (a) { var bu = a.hasAttribute('data-model-hepsi') ? '' : a.hash.slice(1); if (bu === secili) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    function adres() { var id = decodeURIComponent(location.hash.slice(1)); return id === 'tum-modeller' ? '' : gruplar.some(function (g) { return g.id === id; }) ? id : undefined; }
     f.addEventListener('submit', function (e) { e.preventDefault(); });
     input.addEventListener('input', function () {
-      var q = trNorm(input.value); var n = 0;
+      var q = trNorm(input.value), n = 0;
       $$('[data-model]').forEach(function (li) { var ok = !q || trNorm(li.getAttribute('data-model')).indexOf(q) > -1; li.hidden = !ok; if (ok) n++; });
-      $$('[data-model-alt], .modelgrup').forEach(function (g) { g.hidden = !$$('[data-model]', g).some(function (li) { return !li.hidden; }); });
+      $$('[data-model-alt]').concat(gruplar).forEach(function (g) { g.hidden = !$$('[data-model]', g).some(function (li) { return !li.hidden; }); });
       if (bos) bos.hidden = n > 0;
+      if (!q) goster(); else $$('[aria-current]', nav).forEach(function (a) { a.removeAttribute('aria-current'); });
     });
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return;
+      e.preventDefault(); history.replaceState(null, '', a.hash);
+      if (input.value) { input.value = ''; $$('[data-model], [data-model-alt]').forEach(function (x) { x.hidden = false; }); if (bos) bos.hidden = true; }
+      goster(adres()); nav.classList.add('is-secildi');
+    });
+    window.addEventListener('hashchange', function () { var id = adres(); if (id !== undefined) goster(id); });
+    goster(adres()); if (adres()) nav.scrollIntoView();
   })();
 
   // Arıza bulucu: belirti grubu seçilince yalnızca o grubun seçenekleri görünür.

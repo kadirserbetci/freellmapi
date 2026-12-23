@@ -143,6 +143,6 @@ ${finalCta({ title: 'Kombiniz İçin Profesyonel Teknik Destek Alın.', text: `S
     pageType: 'home',
     preload: '',
     extraCss: ['ana'],
-    extraScripts: ['bolumler', 'sahne3d'],
+    extraScripts: ['bolumler'],
   });
 }

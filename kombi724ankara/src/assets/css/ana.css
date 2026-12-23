@@ -73,59 +73,6 @@
 .quick select { -webkit-appearance: none; appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d5b70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; background-size: 20px; text-overflow: ellipsis; }
 .quick select:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(224, 52, 0, .2); }
 
-/* ---- uc.css'ten: yalnız ana sayfada kullanılan kurallar ---- */
-/* ---------------------------------------------------------------- sahne */
-.uc--sistem { aspect-ratio: .9; }
-@media (min-width: 700px) { .uc--sistem { aspect-ratio: 4 / 3; }
-}
-.uc--sistem.uc--hazir { cursor: grab; touch-action: pan-y; }
-
-/* İşaret noktaları: turuncu nokta + ad etiketi. Canlı modelde konumu betik verir, posterde derlemenin yazdığı yüzdeler geçerlidir. */
-.uc__etiketler { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
-/* JS yoksa her bileşenin metni görünür, denetimler gizlenir */
-@media (scripting: none) {
-  .sistem__kip { display: none; }
-  .sistem__adim[hidden] { display: block !important; }
-}
-
-/* ---------------------------------------------------------------- ısıtma sistemi */
-.sistem { padding-block: 0 var(--bosluk); overflow: clip; }
-.sistem__ic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-.sistem__sahne { min-width: 0; margin-inline: calc(var(--gutter) * -1) calc(var(--gutter-r) * -1); }
-.sistem__kip { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-.sistem__kip button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: 700 1rem/1 var(--font); cursor: pointer; transition: background-color .2s, color .2s; }
-.sistem__kip button:hover { background: var(--porcelain); }
-.sistem__kip button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.sistem__kip .ico { width: 21px; height: 21px; color: var(--ember); }
-.sistem__kip button[aria-pressed="true"] .ico { color: var(--ember-on-dark); }
-.sistem__adim { list-style: none; counter-reset: adim; margin: 0; padding: 0; }
-.sistem__adim[hidden] { display: none; }
-.sistem__adim li { counter-increment: adim; position: relative; padding: 14px 0 14px 46px; }
-.sistem__adim li + li { border-top: 1px solid var(--line); }
-.sistem__adim li::before { content: counter(adim); position: absolute; left: 0; top: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ember); color: #fff; font-size: .9375rem; font-weight: 800; line-height: 1; }
-.sistem__adim strong { display: block; font-size: 1.0625rem; font-weight: 750; font-stretch: 104%; line-height: 1.3; color: var(--ink); }
-.sistem__adim span { display: block; margin-top: 4px; color: var(--muted); font-size: .9688rem; line-height: 1.5; }
-.sistem__not { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; color: var(--muted); font-size: .875rem; }
-.sistem__renk { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; }
-.sistem__renk::before { content: ""; width: 22px; height: 6px; border-radius: 3px; background: var(--ember); }
-.sistem__renk--soguk::before { background: var(--cold); }
-.etk { position: absolute; left: 0; top: 0; color: var(--ink); }
-.uc:not(.uc--hazir) .uc__etiketler { visibility: hidden; }
-.etk > span { position: absolute; translate: -50% -50%; padding: 6px 11px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(11, 37, 69, .14), 0 8px 18px -10px rgba(11, 37, 69, .5); font-size: .75rem; font-weight: 700; line-height: 1.15; white-space: nowrap; }
-.etk b { font-weight: 800; font-variant-numeric: tabular-nums; }
-.etk--r-sicak b { color: var(--ember-strong); }
-.etk--r-soguk b { color: var(--cold); }
-.etk { transition: opacity .3s; }
-@media (max-width: 699px) { .etk--kombi { display: none; } .etk > span { font-size: .6875rem; padding: 4px 8px; }
-}
-@media (min-width: 1000px) {
-  .sistem__ic { grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; }
-  .sistem__sahne { margin-inline: -90px 0; }
-  .sistem__kip { display: grid; margin-bottom: 14px; }
-}
-@media (prefers-reduced-motion: reduce) { .etk { transition: none !important; }
-}
-
 /* ---- bolumler.css'ten: yalnız ana sayfada kullanılan kurallar ---- */
 /* Telefonda yana kaydırılan raf: ortadaki kart düz, yandakiler 3D açılı durur (bolumler.js) */
 @media (max-width: 699px) {
@@ -244,7 +191,6 @@
 /* marka sayfası: logo levhası */
 .markaana .indep { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
 @keyframes pulse-ring-dot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
-
 
 /* ---------------------------------------------------------------- ana ekran: zemin ve sahne
    --u: 10 cm'nin ekrandaki karşılığı. --bx, --by: kombinin orta noktası. Bütün katmanların yeri bu noktaya göre verilir;

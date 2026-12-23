@@ -1,5 +1,5 @@
 import { aiImages } from '../content/ai-hedefler.mjs';
-import { coverArt } from './kapak.mjs';
+import { yaziKartGorseli } from './yazi-gorseli.mjs';
 // Sayfa şablonları.
 import { site } from '../config.mjs';
 import { services, serviceBySlug } from '../content/services.mjs';
@@ -31,7 +31,7 @@ import { blogCategoryBySlug } from '../../content/blog-kategorileri.mjs';
 export const postCard = (p, { headingLevel = 3, eager = false } = {}) => {
   const cat = blogCategoryBySlug[p.category];
   return html`<li><article class="post-card">
-    <a class="post-card__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${p.cover ? img(p.cover, '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw', loading: eager ? 'eager' : 'lazy' }) + (p.cover.startsWith('ai-') ? '<span class="post-card__not">Temsilî görsel</span>' : '') : coverArt(p)}</a>
+    <a class="post-card__media" href="/blog/${p.slug}/" tabindex="-1" aria-hidden="true">${p.cover ? img(p.cover, '', { sizes: '(min-width: 1100px) 380px, (min-width: 700px) 45vw, 92vw', loading: eager ? 'eager' : 'lazy' }) + (p.cover.startsWith('ai-') ? '<span class="post-card__not">Temsilî görsel</span>' : '') : yaziKartGorseli(p, { loading: eager ? 'eager' : 'lazy' })}</a>
     <div class="post-card__body">
       ${cat ? html`<p class="post-card__cat"><a href="/blog/kategori/${cat.slug}/">${esc(cat.name)}</a></p>` : ''}
       <h${headingLevel} class="post-card__title"><a href="/blog/${p.slug}/">${esc(p.title)}</a></h${headingLevel}>
@@ -281,7 +281,6 @@ ${finalCta({ waMsg, formHref, title: `${s.name} için servis talebi oluşturun` 
     waMsg,
     pageType: 'service',
     pageKey: s.slug,
-    extraScripts: ['sahne3d'],
     schema: [
       {
         '@type': 'Service',
@@ -306,7 +305,7 @@ const ilceKart = (d) => {
   return html`<li><a class="ilkart" href="/bolgeler/${d.path}/"><span class="ilkart__maket">${img(`maket-${d.slug}`, '', { sizes: '(min-width: 1240px) 400px, (min-width: 700px) 31vw, 46vw' })}</span>
       <h3>${d.name}<span class="sr-only"> kombi servisi</span></h3>
       <p>${d.neighborhoods.slice(0, 4).join(', ')}</p>
-      <span class="ilkart__alt">${[d.slug === 'kecioren' ? 'Merkezimiz' : '', n ? `${n} mahalle` : '', semt ? `${semt} semt sayfası` : ''].filter(Boolean).join(', ')}</span></a></li>`;
+      <span class="ilkart__alt">${[d.slug === 'kecioren' ? 'Merkezimiz' : '', n ? `${n}\u00a0mahalle` : '', semt ? `${semt}\u00a0semt\u00a0sayfası` : ''].filter(Boolean).join(', ')}</span></a></li>`;
 };
 export function districtsHub() {
   const crumbs = [HOME, { name: 'Hizmet Bölgeleri', path: '/bolgeler/' }];

@@ -33,12 +33,12 @@ fieldset.sgrup + fieldset.sgrup, .sek + fieldset.sgrup { margin-top: 28px; paddi
 .field > label { color: var(--ink); font-size: .9688rem; font-weight: 600; line-height: 1.35; }
 .field > label small { margin-left: 4px; color: var(--muted); font-size: .8438rem; font-weight: 450; }
 .field :is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) { width: 100%; min-height: 54px; padding: 13px 15px; border: 1.5px solid var(--cizgi-alan); border-radius: 12px; background-color: #fff; color: var(--text); font: 450 1.0625rem/1.4 var(--font); -webkit-appearance: none; appearance: none; transition: border-color .15s, box-shadow .15s; }
-.field select, .kodcta__field select { -webkit-appearance: none; appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d5b70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; background-size: 20px; text-overflow: ellipsis; }
+:is(.field, .kodcta__field, .hatirlat__alan) select { -webkit-appearance: none; appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d5b70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; background-size: 20px; text-overflow: ellipsis; }
 .field textarea { min-height: 128px; resize: vertical; }
 .field textarea[rows="2"] { min-height: 88px; }
 .field ::placeholder { color: var(--steel); opacity: 1; }
 .field :is(input, select, textarea):hover { border-color: var(--ink); }
-.field :is(input, select, textarea):focus, .kodcta__field select:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(224, 52, 0, .2); }
+.field :is(input, select, textarea):focus, :is(.kodcta__field, .hatirlat__alan) select:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(224, 52, 0, .2); }
 .field select:disabled { background-color: var(--porcelain); border-color: var(--line-strong); color: var(--muted); opacity: 1; }
 .field [aria-invalid="true"] { border-color: var(--danger) !important; background-color: #fff8f7; }
 .field__hint { color: var(--muted); font-size: .875rem; line-height: 1.5; }
@@ -94,6 +94,7 @@ fieldset.sgrup + fieldset.sgrup, .sek + fieldset.sgrup { margin-top: 28px; paddi
 .sform__note .ico { flex: none; margin-top: 2px; color: var(--ok); }
 .sform__onizleme summary { width: fit-content; padding: 6px 0; color: var(--ink); font-weight: 600; font-size: .9688rem; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 5px; cursor: pointer; list-style: none; }
 .sform__onizleme summary::-webkit-details-marker { display: none; }
+.sform__etiket div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; } .sform__etiket img { display: block; width: min(100%, 320px); height: auto; margin: 0 auto 8px; } .sform__etiket p { font-size: .9375rem; line-height: 1.55; }
 .sform__onizleme pre { max-height: 340px; margin: 8px 0 0; padding: 16px 18px; border-radius: 4px 16px 16px 16px; background: #e4f6e9; color: #12331f; font: 450 .9688rem/1.55 var(--font); white-space: pre-wrap; overflow: auto; }
 
 .sform__done { margin-top: 22px; padding: 22px; border-radius: var(--radius); background: var(--ok-soft); }
@@ -160,6 +161,7 @@ fieldset.sgrup + fieldset.sgrup, .sek + fieldset.sgrup { margin-top: 28px; paddi
 @media (max-width: 999px) {
   .form-card--adimli { scroll-margin-top: calc(var(--header-h) + 34px); }
   .form-card--adimli .form-card__head { display: block; padding-right: 132px; }
+  .ucret__baslik, .ucret__alt-not { padding-right: 124px; }
   .form-card__gorsel { display: block; position: absolute; right: -6px; top: -38px; width: 164px; pointer-events: none; }
   .form-card__gorsel img { display: block; width: 100%; height: auto; }
 }

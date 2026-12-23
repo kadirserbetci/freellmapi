@@ -6,7 +6,8 @@ import { BRANDS, brandPath } from '../content/markalar.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page } from './layout.mjs';
-import { HOME, finalCta, pageHero } from './ic.mjs';
+import { img, waHref } from './components.mjs';
+import { HOME, finalCta, ikiBas, pageHero } from './ic.mjs';
 import { independentBox, brandLogo, brandNameHtml } from './markalar.mjs';
 
 const HUB = { name: 'Kombi Modelleri', path: MODELLER_YOLU };
@@ -27,9 +28,24 @@ export const modelListesiHtml = (b, { sofbensiz = false, altsiz = false } = {}) 
   </a></li>`)}</ul>
   ${!sofbensiz && markaSofbenleri(b.slug).length ? html`<h3 class="serilist__baslik" id="${b.slug}-sofben">${esc(b.name)} şofben modelleri</h3>
   ${sofbenListesiHtml(b)}` : ''}
-  ${altsiz ? '' : html`<div class="serilist__alt"><p>Modelinizi listede bulamadınız mı? Kombinin etiketindeki model adını servis kaydına yazmanız yeterli.</p><a class="btn btn--ember btn--wrap" href="/servis-kaydi/?marka=${encodeURIComponent(b.name)}#servis-formu" data-track="form_cta_click" data-loc="model-listesi-alt">${icon('form', 'ico ico--sm')}<span>Servis kaydı aç<span class="sr-only"> (${esc(b.name)})</span></span></a></div>`}
+  ${altsiz ? '' : html`<div class="serilist__alt">${img('uc-etiket', '', { sizes: '180px' })}<p>Modelinizi listede bulamadınız mı? Kombinin etiketindeki model adını servis kaydına yazmanız yeterli.</p><a class="btn btn--ember btn--wrap" href="/servis-kaydi/?marka=${encodeURIComponent(b.name)}#servis-formu" data-track="form_cta_click" data-loc="model-listesi-alt">${icon('form', 'ico ico--sm')}<span>Servis kaydı aç<span class="sr-only"> (${esc(b.name)})</span></span></a></div>`}
 </div>`;
 };
+
+/** "Modelinizi nereden öğrenirsiniz?": kombinin bilgi etiketi, yeri ve etiketi çeken telefon (3D çizim) */
+export const etiketBolumu = () => html`<section class="section" aria-labelledby="etiket-baslik"><div class="wrap etiket">
+  ${img('uc-etiket', 'Kombinin ön yüzündeki bilgi etiketi ve etiketin fotoğrafını çeken telefon (3D çizim)', { sizes: '(min-width: 1240px) 580px, (min-width: 900px) 47vw, 92vw' })}
+  <div>
+    ${ikiBas('etiket-baslik', 'Modelinizi nereden öğrenirsiniz?', 'Model adı ve seri numarası, kombinin bilgi etiketinde yazar. Etiketi şu yerlerde bulabilirsiniz:')}
+    <ul class="checklist">
+      <li>Kombinin ön yüzünde</li>
+      <li>Kombinin alt kısmında</li>
+      <li>Ön kapağın iç tarafında (kapağı kendiniz sökmeyin; ekibimiz geldiğinde bakar)</li>
+    </ul>
+    <p>Fotoğrafını çekip gönderin, modeli etiketten biz okuyalım.</p>
+    <a class="btn btn--wa" href="${waHref('Merhaba, Kombi 7/24 Ankara. Kombimin bilgi etiketinin fotoğrafını gönderiyorum. Modeli belirler misiniz?')}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="etiket">${icon('whatsapp')}<span>Etiketi gönderin</span></a>
+  </div>
+</div></section>`;
 
 /** Şofben listesi: kombi listesinden ayrı; servis kaydını marka ve şofben modeliyle hazır açar */
 export const sofbenListesiHtml = (b) => html`<ul class="serigrid serigrid--sofben">${markaSofbenleri(b.slug).map((ad) => html`<li data-model="${esc(ad.toLocaleLowerCase('tr'))}"><a class="seri" href="${modelServisHref(b.name, ad)}" data-track="form_cta_click" data-loc="sofben-listesi">
@@ -51,8 +67,8 @@ export function modelHubPage() {
     extra: html`<form class="search" role="search" data-model-ara><label class="sr-only" for="model-ara">Model ara</label><span class="search__ico">${icon('search')}</span><input id="model-ara" type="search" placeholder="Model adı yazın (örn. vintomiX, Duotec)" autocomplete="off"></form>`,
   })}
 ${independentBox()}
-<div class="wrap section modeller">
-  <nav class="modelnav" aria-label="Markalar">${BRANDS.map((b) => html`<a href="#${b.slug}">${brandNameHtml(b)}</a>`)}<a href="#sofbenler">Şofbenler</a></nav>
+<div class="wrap section modeller" id="tum-modeller">
+  <nav class="modelnav" aria-label="Markanızı seçin" data-model-marka>${BRANDS.filter((b) => markaModelListesi(b.slug).length).map((b) => html`<a href="#${b.slug}">${brandLogo(b, { eager: true })}</a>`)}<a href="#sofbenler">Şofbenler</a><a href="#tum-modeller" data-model-hepsi>Tüm markalar</a></nav>
   ${BRANDS.map((b) => {
     if (!markaModelListesi(b.slug).length) return '';
     return html`<section class="modelgrup" id="${b.slug}" aria-labelledby="mg-${b.slug}">
@@ -71,6 +87,7 @@ ${independentBox()}
   </section>
   <p class="muted" data-model-bos hidden>Aradığınız model listede yok. Listede olmayan modellere de hizmet veriyoruz; modeli servis kaydında yazmanız yeterli.</p>
 </div>
+${etiketBolumu()}
 ${finalCta({ waMsg, formHref: '/servis-kaydi/', title: 'Modeliniz listede yok mu?', text: 'Listede olmayan marka ve modellere de hizmet veriyoruz. Servis kaydında marka ve modeli yazmanız yeterli.' })}`;
   return page({
     path,

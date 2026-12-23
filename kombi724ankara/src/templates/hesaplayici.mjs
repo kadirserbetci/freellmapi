@@ -10,7 +10,7 @@ import { site } from '../config.mjs';
 import { esc, html } from '../lib/html.mjs';
 import { icon } from './icons.mjs';
 import { page, faqSchema } from './layout.mjs';
-import { callBtn, waHref } from './components.mjs';
+import { callBtn, img, waHref } from './components.mjs';
 import { HOME, finalCta, pageHero, sssBolumu, yanEsya } from './ic.mjs';
 import { BRANDS } from '../content/markalar.mjs';
 import { districts } from '../content/districts.mjs';
@@ -22,16 +22,16 @@ export const UCRET_YOLU = TEKLIF_YOLU; // eski ad; diğer şablonlar bu adı kul
 const etkenler = JSON.parse(readFileSync(new URL('../../content/fiyatlar.json', import.meta.url), 'utf8')).etkenler || [];
 
 const MARKA_SATIRI = 'Kombi markam: \nİlçem: ';
-// Ana bölümler, işletmenin belirlediği sırayla. "form": servis kaydı formundaki talep türü.
+// Ana bölümler, işletmenin belirlediği sırayla. "form": servis kaydı formundaki talep türü, "uc": bu sayfadaki karttaki 3D görsel.
 export const ANA_HIZMETLER = [
-  { id: 'servis', ad: 'Servis ücreti', alt: 'Adrese geliş, kombinin incelenmesi ve arıza tespiti için ziyaret ücreti', ikon: 'search', form: 'Kombi Arıza Tespiti', sayfa: '/hizmetler/kombi-ariza-tespiti/',
+  { id: 'servis', ad: 'Servis ücreti', alt: 'Adrese geliş, kombinin incelenmesi ve arıza tespiti için ziyaret ücreti', ikon: 'search', uc: 'uc-multimetre', form: 'Kombi Arıza Tespiti', sayfa: '/hizmetler/kombi-ariza-tespiti/',
     wa: `Merhaba, Kombi 7/24 Ankara. Kombim için servis ücretini ve yaklaşık ücret tahmini almak istiyorum.\nKombideki sorun: \n${MARKA_SATIRI}` },
-  { id: 'bakim', ad: 'Kombi bakımı', alt: 'Yıllık bakım, temizlik ve güvenlik kontrolleri', ikon: 'wrench', form: 'Kombi Yıllık Bakımı', sayfa: '/hizmetler/kombi-bakimi/' },
-  { id: 'petek', ad: 'Petek temizliği', alt: 'Makineyle kalorifer tesisatı ve petek temizliği', ikon: 'radiator', form: 'Petek Temizliği', sayfa: '/hizmetler/petek-temizligi/' },
-  { id: 'bakim-petek', ad: 'Kombi bakımı + petek temizliği', alt: 'İkisi aynı ziyarette', ikon: 'heat', form: 'Kombi Yıllık Bakımı' },
-  { id: 'revizyon', ad: 'Kombi revizyonu', alt: 'Eskiyen kombinin kapsamlı elden geçirilmesi', ikon: 'cycle', form: 'Kombi Revizyonu', sayfa: '/hizmetler/kombi-revizyonu/' },
-  { id: 'anakart', ad: 'Anakart tamiri', alt: 'Elektronik kartın onarımı', ikon: 'code', form: 'Kombi Anakart Tamiri', sayfa: '/hizmetler/kombi-anakart-tamiri/' },
-  { id: 'parca', ad: 'Parça değişimi', alt: 'Sorunu ya da değişecek parçayı yazın', ikon: 'gear', form: 'Parça Değişimi', sayfa: '#parca-degisimi',
+  { id: 'bakim', ad: 'Kombi bakımı', alt: 'Yıllık bakım, temizlik ve güvenlik kontrolleri', ikon: 'wrench', uc: 'is-bakim', form: 'Kombi Yıllık Bakımı', sayfa: '/hizmetler/kombi-bakimi/' },
+  { id: 'petek', ad: 'Petek temizliği', alt: 'Makineyle kalorifer tesisatı ve petek temizliği', ikon: 'radiator', uc: 'is-petek', form: 'Petek Temizliği', sayfa: '/hizmetler/petek-temizligi/' },
+  { id: 'bakim-petek', ad: 'Kombi bakımı + petek temizliği', alt: 'İkisi aynı ziyarette', ikon: 'heat', uc: 'adim-teslim', form: 'Kombi Yıllık Bakımı' },
+  { id: 'revizyon', ad: 'Kombi revizyonu', alt: 'Eskiyen kombinin kapsamlı elden geçirilmesi', ikon: 'cycle', uc: 'uc-ayrik', form: 'Kombi Revizyonu', sayfa: '/hizmetler/kombi-revizyonu/' },
+  { id: 'anakart', ad: 'Anakart tamiri', alt: 'Elektronik kartın onarımı', ikon: 'code', uc: 'uc-parca-anakart', form: 'Kombi Anakart Tamiri', sayfa: '/hizmetler/kombi-anakart-tamiri/' },
+  { id: 'parca', ad: 'Parça değişimi', alt: 'Sorunu ya da değişecek parçayı yazın', ikon: 'gear', uc: 'uc-parca-pompa', form: 'Parça Değişimi', sayfa: '#parca-degisimi',
     wa: `Merhaba, Kombi 7/24 Ankara. Kombim için parça değişimi teklifi almak istiyorum.\nSorun: \nDeğişecek parça (biliyorsam): \n${MARKA_SATIRI}` },
 ].map((h) => ({ wa: `Merhaba, Kombi 7/24 Ankara. ${h.ad} için fiyat teklifi almak istiyorum.\n${MARKA_SATIRI}`, ...h }));
 export const HIZMETLER = ANA_HIZMETLER; // ana sayfadaki kısa liste
@@ -72,7 +72,8 @@ const veri = () => ({ wa: site.whatsapp.number, markalar: Object.fromEntries(BRA
 function sihirbaz() {
   const sec = (ad, ust, liste) => html`<optgroup label="${ust}">${liste.map((x) => html`<option>${x}</option>`)}</optgroup>`;
   return html`<form class="ucret teklif teklif--tek" id="teklif-sihirbazi" data-teklif novalidate aria-labelledby="teklif-form-baslik">
-  <h2 class="ucret__baslik" id="teklif-form-baslik"><span class="ucret__no">${icon('whatsapp', 'ico ico--sm')}</span>Fiyat teklifi formu</h2>
+  <span class="form-card__gorsel" aria-hidden="true">${img('is-teklif', '', { sizes: '170px' })}</span>
+  <h2 class="ucret__baslik" id="teklif-form-baslik">Fiyat teklifi formu</h2>
   <p class="ucret__alt-not">Yıldızlı alanlar gerekli. Gönder düğmesi mesajınızı WhatsApp’ta hazır açar.</p>
   <div class="ucret__izgara">
     <label class="field field--full"><span class="field__label">Arıza / talep türü *</span>
@@ -129,22 +130,20 @@ function hizmetBolumu() {
   const ana = ANA_HIZMETLER.filter((h) => h.id !== 'parca');
   const parca = ANA_HIZMETLER.find((h) => h.id === 'parca');
   return html`<ul class="hizmet-ana">${ana.map((h) => html`<li class="hizmet-ana__oge hizmet-ana__oge--${h.id}">
-    <span class="hizmet-ana__ikon">${icon(h.ikon, 'ico')}</span>
+    <span class="hizmet-ana__uc">${img(h.uc, '', { sizes: '120px' })}</span>
     <div class="hizmet-ana__metin">
       <h3>${h.sayfa ? html`<a href="${h.sayfa}">${h.ad}</a>` : h.ad}</h3>
       <p>${h.alt}</p>
     </div>
     ${eylem(h, `teklif-${h.id}`)}
   </li>`)}</ul>
-  <div class="parca-panel" id="parca-degisimi">
-    <div class="parca-panel__bas">
-      <span class="hizmet-ana__ikon">${icon(parca.ikon, 'ico')}</span>
-      <div class="hizmet-ana__metin">
-        <h3>Parça değişimi</h3>
-        <p>Kombinizdeki sorunu yazın. Hangi parçanın değişeceğini biliyorsanız parçayı yazın; ikisinden biri yeterli. Parça, kombi görüldükten ve onayınız alındıktan sonra değiştirilir.</p>
-      </div>
-      ${eylem(parca, 'teklif-parca')}
+  <div class="hizmet-ana__oge hizmet-ana__oge--parca" id="parca-degisimi">
+    <span class="hizmet-ana__uc">${[parca.uc, 'uc-parca-plaka', 'uc-parca-fan'].map((ad) => img(ad, '', { sizes: '96px' }))}</span>
+    <div class="hizmet-ana__metin">
+      <h3>Parça değişimi</h3>
+      <p>Kombinizdeki sorunu yazın. Hangi parçanın değişeceğini biliyorsanız parçayı yazın; ikisinden biri yeterli. Parça, kombi görüldükten ve onayınız alındıktan sonra değiştirilir.</p>
     </div>
+    ${eylem(parca, 'teklif-parca')}
   </div>`;
 }
 
@@ -181,9 +180,9 @@ export function ucretPage() {
     </aside>`,
   })}
 <section class="section" aria-labelledby="sorun-baslik">
-  <div class="wrap">
+  <div class="wrap teklif-sorun">
     <div class="section__head"><h2 id="sorun-baslik">Kombiniz ne yapıyor?</h2>
-      <p class="section__intro">Sorununuzu seçin; o sorun yazılı hazır bir WhatsApp mesajıyla fiyat teklifi isteyin.</p></div>
+      <p class="section__intro">Sorununuzu seçin; o sorun yazılı hazır bir WhatsApp mesajıyla fiyat teklifi isteyin.</p>${img('is-ariza', '', { sizes: '(min-width: 1100px) 380px, 1px' })}</div>
     ${sorunBolumu()}
   </div>
 </section>

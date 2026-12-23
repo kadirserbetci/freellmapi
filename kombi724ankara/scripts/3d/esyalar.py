@@ -25,6 +25,7 @@ RENK = {  # ad: (renk, metal, pürüz, vernik, vernik pürüzü)
     'yesil': ((0.012, 0.25, 0.075), 0.0, 0.34, 0.5, 0.12), 'ak': ((0.87, 0.875, 0.87), 0.0, 0.36, 0.45, 0.12), 'mese': ((0.42, 0.20, 0.075), 0.0, 0.46, 0.35, 0.2),
     'lastik': ((0.016, 0.017, 0.019), 0.0, 0.7, 0.0, 0.1), 'koyu': ((0.03, 0.036, 0.045), 0.0, 0.42, 0.2, 0.2), 'gri': ((0.32, 0.35, 0.39), 0.0, 0.4, 0.2, 0.2),
     'ekran_kapali': ((0.003, 0.004, 0.006), 0.0, 0.2, 0.4, 0.05), 'su': ((0.012, 0.16, 0.52), 0.0, 0.12, 1.0, 0.04), 'lcdyuz': ((0.52, 0.60, 0.52), 0.0, 0.5, 0.3, 0.1), 'gumus': ((0.42, 0.45, 0.49), 0.55, 0.32, 0.5, 0.1),
+    'turuncu': ((0.88, 0.16, 0.012), 0.0, 0.36, 0.5, 0.12), 'sari': ((0.93, 0.47, 0.03), 0.0, 0.36, 0.5, 0.12), 'filiz': ((0.22, 0.46, 0.05), 0.0, 0.36, 0.5, 0.12), 'sayfa': ((0.80, 0.80, 0.77), 0.0, 0.6, 0.0, 0.2),
     'kirmizi': ((0.62, 0.012, 0.008), 0.0, 0.38, 0.4, 0.15), 'krom': ((0.72, 0.73, 0.74), 1.0, 0.16, 0.0, 0.1), 'far': ((0.95, 0.96, 1.0), 0.0, 0.1, 1.0, 0.03),
 }
 
@@ -432,6 +433,67 @@ def etiket(mlz):
     g = nesneye(p, mlz); t = yazi3d(mlz, '₺', 1.15, 0.05, 'ak', 0.012, 'archivo-ext'); t.matrix_world = T(0.36, -0.12, -0.41, 90); t.parent = g; return g
 
 
+def termostat(mlz, r=1.12):
+    """Yuvarlak oda termostatı; tabanı z = 0, küçük bir ayağın üstünde durur."""
+    dokulu(mlz, 'termostat', 'termostat', 0.12, 0.55, 0.8); p = Parca('termostat'); y = 0.02
+    p.ekle('ak', torna([(0, -0.26), (r * 0.86, -0.26), (r * 0.97, -0.20), (r, -0.08), (r, 0.10), (r * 0.975, 0.20), (r * 0.93, 0.235), (r * 0.90, 0.215), (r * 0.895, 0.17), (0, 0.17)], 112, kapat=False), T(0, y, r + 0.05, ON))
+    p.ekle('cam', silindir(r * 0.892, 0.03, 112, 0.008, 2), T(0, y - 0.18, r + 0.05, ON)); p.ekle('termostat', yuz(r * 1.74, r * 1.74, r * 0.8699, 24), T(0, y - 0.1965, r + 0.05))
+    p.ekle('ak', levha(r * 1.15, 0.24, 0.66, 0.10, 0.04, 4), T(0, y + 0.04, 0.12))
+    return nesneye(p, mlz)
+
+
+def sutunlar(mlz, boylar=(2.55, 2.08, 1.62, 1.22, 0.86), w=0.56, ara=0.70):
+    """Soldan sağa alçalan beş sütun ve üstlerinden inen ok: azalan tüketim. Rakam taşımaz."""
+    p = Parca('sutunlar'); x0 = -ara * 2
+    for i, (h, renk) in enumerate(zip(boylar, ('kor', 'turuncu', 'sari', 'filiz', 'yesil'))):
+        p.ekle(renk, kutu(w, w, h, 0.09, 5), T(x0 + ara * i, 0, h / 2))
+    yol = [(x0 - 0.05, 0, boylar[0] + 0.62), (x0 + ara * 1.1, 0, boylar[1] + 0.86), (x0 + ara * 2.4, 0, boylar[2] + 0.70), (x0 + ara * 3.4, 0, boylar[3] + 0.62), (x0 + ara * 4.02, 0, boylar[4] + 0.62)]
+    p.ekle('laci', supur(yuvarla(yol, 0.6, 9), 0.085, 18)); a, b = Vector(yol[-2]), Vector(yol[-1]); aci = math.degrees(math.atan2(b.x - a.x, b.z - a.z))
+    p.ekle('laci', silindir(0.24, 0.46, 40, 0.03, 3, r2=0.035), T(b.x, 0, b.z, 0, aci) @ T(0, 0, 0.12))
+    return nesneye(p, mlz)
+
+
+def para(mlz, r=0.78):
+    """Pirinç renkli para; yüzünde ₺. Tabanı z = 0."""
+    p = Parca('para'); p.ekle('pirinc', silindir(r, 0.2, 96, 0.05, 4), T(0, 0, r, ON)); p.ekle('pirinc', silindir(r * 0.9, 0.05, 96, 0.018, 2, delik=r * 0.80), T(0, -0.11, r, ON))
+    g = nesneye(p, mlz); t = yazi3d(mlz, '₺', r * 1.55, 0.06, 'laci', 0.012, 'archivo-ext'); t.matrix_world = T(-r * 0.02, -0.13, r - r * 0.545, 90); t.parent = g; return g
+
+
+def kitap(mlz, w=1.72, h=2.5):
+    """Açık duran teknik sözlük: lacivert kapak, kıvrımlı sayfalar, turuncu ayraç. Tabanı z = 0, sırtı x = 0."""
+    p = Parca('kitap')
+    for yon, ad in ((-1, 'kitap-sol'), (1, 'kitap-sag')):
+        dokulu(mlz, ad, ad, 0.55); M = T(0, 0, 0, 0, 0, -yon * 13)
+        p.ekle('laci', levha(w + 0.12, h + 0.16, 0.07, 0.06, 0.02, 2), M @ T(yon * (w + 0.12) / 2, 0.05, h / 2 + 0.08))
+        egri = [(w * t, -(0.21 * (1 - math.exp(-9 * t)) + 0.045 * math.sin(math.pi * t))) for t in [i / 26 for i in range(27)]]
+        p.ekle('sayfa', kalip([(yon * x, y) for x, y in egri] + [(yon * (w + 0.015), 0.0), (0, 0.0)], h, 0), M @ T(0, 0, h / 2 + 0.08))
+        bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap')
+        for (x0, y0), (x1, y1) in zip(egri, egri[1:]):
+            k = [(x0, y0, 0), (x1, y1, 0), (x1, y1, h), (x0, y0, h)]; f = bm.faces.new([bm.verts.new((yon * x, y - 0.004, z)) for x, y, z in k]); f.normal_update()
+            for lp in f.loops:
+                u = abs(lp.vert.co.x) / w; lp[uv].uv = (u if yon > 0 else 1 - u, lp.vert.co.z / h)
+            if f.normal.y > 0:
+                f.normal_flip()
+        p.ekle(ad, bm, M @ T(0, 0, 0.08))
+    p.ekle('laci', silindir(0.10, h + 0.16, 24, 0.02, 2), T(0, 0.07, h / 2 + 0.08))
+    p.ekle('kor', kutu(0.13, 0.022, h * 0.2, 0.008, 1), T(0.30, -0.275, h * 0.9 + 0.08, 0, 0, -12)); p.ekle('kor', kutu(0.13, 0.30, 0.022, 0.008, 1), T(0.27, -0.14, h + 0.085, 0, 0, -12))
+    return nesneye(p, mlz)
+
+
+def musluk(mlz, k=1.42):
+    """Krom batarya ve altında beyaz çanak; akan su mavidir (soğuk). Tabanı z = 0."""
+    p = Parca('musluk')
+    p.ekle('krom', torna([(0, 0), (0.42, 0), (0.42, 0.05), (0.37, 0.10), (0.30, 0.13), (0.285, 0.20), (0.285, 1.12), (0.25, 1.20), (0.19, 1.24), (0, 1.24)], 72, kapat=False))
+    p.ekle('krom', boru([(0, 0, 1.0), (0, 0, 3.35), (-k, 0, 3.35), (-k, 0, 2.30)], 0.165, 0.70, 36, 16))
+    p.ekle('krom', silindir(0.205, 0.32, 48, 0.04, 3), T(-k, 0, 2.28)); p.ekle('koyu', silindir(0.15, 0.02, 32, 0.004, 1), T(-k, 0, 2.115))
+    p.ekle('krom', silindir(0.20, 0.44, 48, 0.05, 3), T(0.42, 0, 0.78, 0, 90)); p.ekle('krom', boru([(0.50, 0, 0.78), (0.66, 0, 0.98), (1.02, 0, 1.78)], 0.066, 0.2, 24, 8))
+    p.ekle('su', silindir(0.105, 0.05, 40, 0.012, 2), T(0, -0.285, 0.80, ON))
+    p.ekle('su', torna([(0, 0), (0.16, 0.0), (0.105, 0.10), (0.095, 0.70), (0.115, 1.35), (0.125, 1.46), (0, 1.46)], 36, kapat=False), T(-k, 0, 0.655))
+    p.ekle('su', silindir(1.055, 0.03, 96, 0.01, 1), T(-k, 0, 0.64))
+    p.ekle('ak', torna([(0, 0), (0.60, 0), (0.70, 0.03), (0.98, 0.28), (1.16, 0.60), (1.205, 0.80), (1.175, 0.835), (1.125, 0.81), (1.06, 0.60), (0.88, 0.34), (0.55, 0.16), (0, 0.13)], 112, kapat=False), T(-k, 0, 0))
+    return nesneye(p, mlz)
+
+
 def kombi_kopya(n, renk=None, mlz=None, ad='k'):
     """Kapağı kapalı kombinin aynı ağları paylaşan kopyası. renk: dış emaye için başka malzeme."""
     out = []
@@ -508,6 +570,17 @@ def is_model(mlz, n):
     return IS_KAMERA
 
 
+def etiketli(mlz, n):
+    """Kombinin üzerindeki bilgi etiketi ve onu çeken telefon."""
+    M = T(-1.12, 0.85, ZEMIN + 0.02, 0, 0, 14, 0.452); _kombiler(n, mlz, [(None, M)])
+    dokulu(mlz, 'bilgi', 'bilgi-etiketi', 0.3, 0, 0.3); x, z, w, h = -0.78, 2.72, 1.72, 1.07; y = -1.60 - kombi.bombe(x)
+    p = Parca('bilgi_etiketi'); p.ekle('gumus', levha(w + 0.05, h + 0.05, 0.03, 0.06, 0.008, 1), T(x, y, z)); p.ekle('bilgi', yuz(w, h, 0.05, 4), T(x, y - 0.017, z))
+    b = cerceve(yuvarlak_dortgen(w + 0.66, h + 0.66, 0.26, 8), yuvarlak_dortgen(w + 0.42, h + 0.42, 0.18, 8), 0.10, 0.03, 2); b.transform(T(rx=ON)); p.ekle('kor', b, T(x, y - 0.02, z))
+    nesneye(p, mlz).matrix_world = M
+    yerlestir(telefon(mlz, 'kamera'), 1.26, -1.05, 0.02, -7, 0, -11, 1.12)
+    return (-0.02, 0, ZEMIN + 1.96), 18.5, -10, 8, 14.0
+
+
 def is_basinc(mlz, n):
     for o in manometre(mlz, 1.42):
         o.matrix_world = T(0.25, 0.1, ZEMIN + 2.62, 0, 0, 0, 0.86) @ (Matrix.Rotation(math.radians(-118), 4, 'Y') if o.name.startswith('ibre') else Matrix.Identity(4))
@@ -525,6 +598,26 @@ def is_teklif(mlz, n):
     bpy.context.view_layer.update()
     h = hesap(mlz); h.matrix_world = T(-0.95, 0.25, ZEMIN + 0.02, -9, 0, 16, 1.0)
     e = etiket(mlz); e.matrix_world = T(1.30, -0.75, ZEMIN + 1.06, -4, -14, -12, 1.0)
+    return IS_KAMERA
+
+
+def is_kullanim(mlz, n):
+    _kombiler(n, mlz, [(None, T(-0.86, 0.7, ZEMIN + 0.02, 0, 0, 12, 0.445))]); yerlestir(termostat(mlz), 1.36, -1.0, 0.0, -7, 0, -13, 1.02)
+    return IS_KAMERA
+
+
+def is_verim(mlz, n):
+    yerlestir(sutunlar(mlz), -0.30, 0.35, 0.0, 0, 0, 14, 1.10); yerlestir(para(mlz), 1.72, -1.15, 0.0, -9, 0, -14, 1.0)
+    return IS_KAMERA
+
+
+def is_sozluk(mlz, n):
+    yerlestir(kitap(mlz), 0.0, 0.1, 0.03, -15, 0, 6, 1.18)
+    return IS_KAMERA
+
+
+def is_su(mlz, n):
+    yerlestir(musluk(mlz), 0.66, 0.30, 0.0, 0, 0, -7, 1.06); yerlestir(kar(mlz), 1.78, -1.05, 0, -8, 0, -13, 0.98)
     return IS_KAMERA
 
 
@@ -580,12 +673,13 @@ def gece_arac(mlz):
     return (0.12, 0, ZEMIN + 1.72), 24, 27, 9, 13.6
 
 
-ISLER = {'is-ariza': is_ariza, 'is-bakim': is_bakim, 'is-petek': is_petek, 'is-model': is_model, 'is-basinc': is_basinc, 'is-teklif': is_teklif}
+ISLER = {'is-ariza': is_ariza, 'is-bakim': is_bakim, 'is-petek': is_petek, 'is-model': is_model, 'is-basinc': is_basinc, 'is-teklif': is_teklif,
+         'is-kullanim': is_kullanim, 'is-verim': is_verim, 'is-sozluk': is_sozluk, 'is-su': is_su}
 SAHNE = {  # ad: (kurucu, en, boy)
     **{a: (None, 800, 600) for a in ISLER},
     'adim-talep': (talep, 960, 680), 'adim-randevu': (randevu, 960, 680), 'adim-teshis': (teshis, 960, 680), 'adim-teslim': (None, 960, 680), 'uc-kayit': (kayit, 1100, 720), 'uc-soru': (soru, 960, 640),
     'uc-arac': (aracta, 1200, 640), 'gece-arac': (gece_arac, 1400, 766), 'uc-multimetre': (None, 1000, 960), 'uc-manometre': (None, 1000, 1180), 'uc-ibre': (None, 1000, 1000), 'uc-canta': (None, 1000, 760),
-    'uc-ekran': (None, 1200, 880), 'uc-igne': (None, 600, 900),
+    'uc-ekran': (None, 1200, 880), 'uc-igne': (None, 600, 900), 'uc-etiket': (None, 1100, 820),
 }
 
 
@@ -601,8 +695,8 @@ def main():
     golge = True
     if kur:
         g = kur(mlz)
-    elif ad in ISLER:
-        g = ISLER[ad](mlz, n)
+    elif ad in ISLER or ad == 'uc-etiket':
+        g = etiketli(mlz, n) if ad == 'uc-etiket' else ISLER[ad](mlz, n)
     elif ad == 'adim-teslim':
         r = teslim(mlz, n)
         bpy.context.view_layer.update()  # düğüm yerleri dünya matrisine işlensin

@@ -25,7 +25,7 @@ export const kahramanSahne = (sizes) => sahne('kahraman', {
 
 const parcaMesaj = (p) => `Merhaba, kombimin ${p.ile} ilgili bir sorun olduğunu düşünüyorum. Kontrol için servis desteği almak istiyorum.`;
 
-const parcaPanel = (p, { ilk, H, sayfa }) => {
+const parcaPanel = (p, { ilk, H, sayfa, kb }) => {
   const h = serviceBySlug[p.hizmet];
   return html`<article class="pkart" id="parca-${p.ad}" data-parca-panel="${p.ad}"${ilk ? '' : ' hidden'}>
         <div class="pkart__bas">
@@ -39,20 +39,20 @@ const parcaPanel = (p, { ilk, H, sayfa }) => {
         <div class="pkart__yol">
           <a class="btn btn--wa btn--sm" href="${waHref(parcaMesaj(p))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="anatomi-${p.ad}">${icon('whatsapp')}<span>Bu parça için yazın</span></a>
           ${h.slug === sayfa ? '' : html`<a class="link-strong" href="/hizmetler/${h.slug}/">${h.name}${icon('chev-r', 'ico ico--sm')}</a>`}
-          <a class="link-strong" href="${KB}kombi-parcalari/${p.kb}/">Ayrıntılı bilgi${icon('chev-r', 'ico ico--sm')}</a>
+          ${p.kb === kb ? '' : html`<a class="link-strong" href="${KB}kombi-parcalari/${p.kb}/">Ayrıntılı bilgi${icon('chev-r', 'ico ico--sm')}</a>`}
         </div>
       </article>`;
 };
 
 /**
  * Etkileşimli anatomi. parcalar verilirse yalnız o bileşenler listelenir (hizmet ve parça sayfaları).
- * sayfa: bulunulan hizmet sayfası; parça kartı o sayfaya yeniden bağlanmaz.
+ * sayfa / kb: bulunulan hizmet ya da parça sayfası; parça kartı o sayfaya yeniden bağlanmaz. İlk sıradaki parça açılışta seçilir.
  * tur: 'gece' → işletmenin sitesindeki gibi lacivert pano (hizmet sayfalarında üst bölümün hemen altında).
  * JS yoksa bütün bileşen metinleri alt alta görünür (@media (scripting: none)).
  */
 export const anatomiBolumu = ({
   id = 'kombinin-ici', baslik = 'Kombinizin İçinde Neler Var?', metin = 'Kombinizin çalışma prensibini ve temel bileşenlerini keşfedin.',
-  parcalar = UC_PARCALAR.map((p) => p.ad), seviye = 2, ozet = '', tur = '', sayfa = '',
+  parcalar = UC_PARCALAR.map((p) => p.ad), seviye = 2, ozet = '', tur = '', sayfa = '', kb = '',
 } = {}) => {
   const liste = parcalar.map((a) => ucParca[a]);
   const H = `h${seviye + 1}`;
@@ -78,7 +78,7 @@ export const anatomiBolumu = ({
       </div>
       <div class="anatomi__yan">
         <ul class="psec" aria-label="Kombi parçaları" data-parca-sec>${liste.map((p, i) => html`<li><button class="psec__b" type="button" id="sec-${p.ad}" data-parca="${p.ad}" aria-controls="parca-${p.ad}" aria-pressed="${i ? 'false' : 'true'}">${img(`uc-parca-${p.ad}`, '', { sizes: '44px', cls: 'psec__r' })}<span>${p.isim.replace(' (kontrol kartı)', '')}</span></button></li>`)}</ul>
-        <div class="pkutu" data-parca-kutu>${liste.map((p, i) => parcaPanel(p, { ilk: !i, H, sayfa }))}</div>
+        <div class="pkutu" data-parca-kutu>${liste.map((p, i) => parcaPanel(p, { ilk: !i, H, sayfa, kb }))}</div>
       </div>
     </div>
     <p class="anatomi__not">Kavramsal teknik çizimdir; belirli bir marka ya da modelin iç yerleşimini göstermez. Yanma odası kapağı, alevi göstermek için saydam çizilmiştir. <button class="anatomi__liste" type="button" aria-pressed="false" data-parca-liste>Tüm parçaları metin olarak göster</button></p>

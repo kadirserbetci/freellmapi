@@ -122,7 +122,8 @@ export function page({
 }) {
   const title = seoTitle(hamBaslik);
   const description = seoDescription(hamAciklama);
-  const betikler = String(body).includes('data-adimli') ? ['adimlar', ...extraScripts] : extraScripts;
+  const icerik = String(body);
+  const betikler = [...(icerik.includes('data-adimli') ? ['adimlar'] : []), ...extraScripts, ...(icerik.includes(' data-uc="') ? ['sahne3d'] : [])];
   const canonical = abs(path);
   const graph = [
     ...(path === '/' ? [businessSchema(), websiteSchema()] : []),

@@ -73,10 +73,11 @@ const minCss = (s) =>
 let css = ['site', 'kabuk', 'form', 'uc', 'bolumler', 'ic'].map((n) => minCss(readFileSync(join(SRC, `assets/css/${n}.css`), 'utf8'))).join('');
 css += ucNoktaCss(); // 3D poster üzerindeki parça işaretleri (CSP: satır içi stil yok)
 const js = readFileSync(join(SRC, 'assets/js/site.js'), 'utf8');
-// Yalnızca ihtiyaç duyan sayfada yüklenen stiller (page({ extraCss })): ana sayfa
-const EK_STIL = ['ana'];
+// Yalnızca ihtiyaç duyan sayfada yüklenen stiller (page({ extraCss })): ana sayfa ve ısıtma sistemi bölümü.
+// Ana sayfanın dosyası ısıtma sistemini de içerir (tek istek); hizmet bölgesi haritasının pin konumları sona eklenir (CSP: satır içi stil yok).
+const EK_STIL = ['ana', 'sistem'];
 const ekCss = Object.fromEntries(EK_STIL.map((n) => [n, minCss(readFileSync(join(SRC, `assets/css/${n}.css`), 'utf8'))]));
-ekCss.ana += areaMapCss(); // hizmet bölgesi haritası pin konumları (CSP: satır içi stil yok)
+ekCss.ana = ekCss.sistem + ekCss.ana + areaMapCss();
 // Yalnızca ihtiyaç duyan sayfada yüklenen betikler (page({ extraScripts })): fiyat teklifi, ana sayfa bölümleri, 3D yükleyici
 const EK_BETIK = ['ucret', 'adimlar', 'bolumler', 'sahne3d'];
 // 3D çalışma zamanı ve model: ilgili bölüm yaklaşınca sahne3d.js tarafından istenir (scripts/3d ile üretilir)

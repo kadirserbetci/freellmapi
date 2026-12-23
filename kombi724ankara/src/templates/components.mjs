@@ -436,6 +436,7 @@ export const serviceForm = ({ id = 'servis-formu', presetService = '', headingLe
           <option value="">Önce markanızı seçin</option>
         </select>
         <p class="field__hint" id="${id}-model-hint">Listede yoksa “Modelim listede yok”u seçip yazabilirsiniz.</p>
+        <details class="sform__onizleme sform__etiket"><summary>Modelimi nereden öğrenirim?</summary><div>${img('uc-etiket', '', { sizes: '(min-width: 700px) 320px, 82vw' })}<p>Model adı, kombinin ön yüzünde, alt kısmında ya da ön kapağın iç tarafındaki bilgi etiketinde yazar. Bulamazsanız bu alanı boş bırakın; ekibimiz geldiğinde bakar.</p></div></details>
       </div>
       <div class="field" hidden data-model-diger-alan>
         <label for="${id}-model-diger">Kombi modelinin adı <small>isteğe bağlı</small></label>

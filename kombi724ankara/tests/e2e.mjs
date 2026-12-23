@@ -412,12 +412,17 @@ test('form', 'fiyat teklifi: eksik alan uyarır; seçimler WhatsApp mesajına ya
 // ================================================================= akis: ana sayfa ve sayfalar arası akışlar
 test('akis', 'modeller ve şofbenler: seçilen model servis kaydını marka ve modelle hazır açar', sayfada(TELEFON, {}, async ({ page }) => {
   await page.goto(BASE + '/kombiler/');
+  assert.deepEqual(await page.$$eval('.modelgrup:not([hidden])', (g) => g.map((x) => x.id)), ['vaillant'], 'önce tek marka açık durur');
+  await page.fill('#model-ara', 'hgw'); assert.deepEqual(await page.$$eval('.modelgrup:not([hidden])', (g) => g.map((x) => x.id)), ['sofbenler'], 'arama bütün markalarda süzer');
+  await page.click('.modelnav a[href="#tum-modeller"]'); assert.equal(await page.locator('.modelgrup:visible').count(), await page.locator('.modelgrup').count());
+  await page.click('.modelnav a[href="#baymak"]'); assert.equal(await page.locator('.modelgrup:visible').count(), 1);
   await page.click('#baymak .seri >> nth=0');
   await page.waitForURL(/\/servis-kaydi\//);
   await page.waitForFunction((s) => document.querySelector(s).value === 'Duotec', alan('model'));
   assert.equal(await deger(page, alan('marka')), 'Baymak');
   await page.goto(BASE + '/kombiler/');
   assert.equal(await page.$$eval('#sofbenler a.seri', (a) => a.length), 7);
+  await page.click('.modelnav a[href="#sofbenler"]');
   await page.click('#sofbenler a.seri:has-text("E.C.A. HGW 11 Şofben")');
   await page.waitForURL(/\/servis-kaydi\//);
   await page.waitForFunction((s) => document.querySelector(s).value === 'E.C.A. HGW 11 Şofben', alan('model'));
