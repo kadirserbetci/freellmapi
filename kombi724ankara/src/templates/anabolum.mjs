@@ -125,7 +125,7 @@ export const ucretAna = () => html`<section class="section ucretana" id="ucret" 
     </div>
     <div class="ucretana__kart">
       <h3>${icon('whatsapp')}Hangi hizmet için teklif istiyorsunuz?</h3>
-      <ul class="ucretana__sec">${HIZMETLER.map((h) => html`<li><a href="${UCRET_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="ucret-${h.id}">${icon(h.ikon)}<span><strong>${h.ad}</strong><small>${h.alt}</small></span></a></li>`)}</ul>
+      <ul class="ucretana__sec">${HIZMETLER.map((h) => html`<li><a href="${UCRET_YOLU}?hizmet=${h.id}" data-track="ucret_click" data-loc="ucret-${h.id}">${img(h.uc, '', { sizes: '64px' })}<span><strong>${h.ad}</strong><small>${h.alt}</small></span></a></li>`)}</ul>
       <p class="ucretana__not">Seçiminizle teklif formu açılır; markanızı, ilçenizi ve notunuzu yazarsınız. Talebiniz WhatsApp’ta hazır mesaj olarak açılır.</p>
       <a class="btn btn--wa" href="${waHref(UCRET_MESAJ)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-loc="ucret">${icon('whatsapp')}<span>WhatsApp’tan teklif iste</span></a>
     </div>

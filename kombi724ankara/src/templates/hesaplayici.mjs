@@ -24,14 +24,14 @@ const etkenler = JSON.parse(readFileSync(new URL('../../content/fiyatlar.json', 
 const MARKA_SATIRI = 'Kombi markam: \nİlçem: ';
 // Ana bölümler, işletmenin belirlediği sırayla. "form": servis kaydı formundaki talep türü, "uc": bu sayfadaki karttaki 3D görsel.
 export const ANA_HIZMETLER = [
-  { id: 'servis', ad: 'Servis ücreti', alt: 'Adrese geliş, kombinin incelenmesi ve arıza tespiti için ziyaret ücreti', ikon: 'search', uc: 'uc-multimetre', form: 'Kombi Arıza Tespiti', sayfa: '/hizmetler/kombi-ariza-tespiti/',
+  { id: 'servis', ad: 'Servis ücreti', alt: 'Adrese geliş, kombinin incelenmesi ve arıza tespiti için ziyaret ücreti', uc: 'uc-multimetre', form: 'Kombi Arıza Tespiti', sayfa: '/hizmetler/kombi-ariza-tespiti/',
     wa: `Merhaba, Kombi 7/24 Ankara. Kombim için servis ücretini ve yaklaşık ücret tahmini almak istiyorum.\nKombideki sorun: \n${MARKA_SATIRI}` },
-  { id: 'bakim', ad: 'Kombi bakımı', alt: 'Yıllık bakım, temizlik ve güvenlik kontrolleri', ikon: 'wrench', uc: 'is-bakim', form: 'Kombi Yıllık Bakımı', sayfa: '/hizmetler/kombi-bakimi/' },
-  { id: 'petek', ad: 'Petek temizliği', alt: 'Makineyle kalorifer tesisatı ve petek temizliği', ikon: 'radiator', uc: 'is-petek', form: 'Petek Temizliği', sayfa: '/hizmetler/petek-temizligi/' },
-  { id: 'bakim-petek', ad: 'Kombi bakımı + petek temizliği', alt: 'İkisi aynı ziyarette', ikon: 'heat', uc: 'adim-teslim', form: 'Kombi Yıllık Bakımı' },
-  { id: 'revizyon', ad: 'Kombi revizyonu', alt: 'Eskiyen kombinin kapsamlı elden geçirilmesi', ikon: 'cycle', uc: 'uc-ayrik', form: 'Kombi Revizyonu', sayfa: '/hizmetler/kombi-revizyonu/' },
-  { id: 'anakart', ad: 'Anakart tamiri', alt: 'Elektronik kartın onarımı', ikon: 'code', uc: 'uc-parca-anakart', form: 'Kombi Anakart Tamiri', sayfa: '/hizmetler/kombi-anakart-tamiri/' },
-  { id: 'parca', ad: 'Parça değişimi', alt: 'Sorunu ya da değişecek parçayı yazın', ikon: 'gear', uc: 'uc-parca-pompa', form: 'Parça Değişimi', sayfa: '#parca-degisimi',
+  { id: 'bakim', ad: 'Kombi bakımı', alt: 'Yıllık bakım, temizlik ve güvenlik kontrolleri', uc: 'is-bakim', form: 'Kombi Yıllık Bakımı', sayfa: '/hizmetler/kombi-bakimi/' },
+  { id: 'petek', ad: 'Petek temizliği', alt: 'Makineyle kalorifer tesisatı ve petek temizliği', uc: 'is-petek', form: 'Petek Temizliği', sayfa: '/hizmetler/petek-temizligi/' },
+  { id: 'bakim-petek', ad: 'Kombi bakımı + petek temizliği', alt: 'İkisi aynı ziyarette', uc: 'adim-teslim', form: 'Kombi Yıllık Bakımı' },
+  { id: 'revizyon', ad: 'Kombi revizyonu', alt: 'Eskiyen kombinin kapsamlı elden geçirilmesi', uc: 'uc-ayrik', form: 'Kombi Revizyonu', sayfa: '/hizmetler/kombi-revizyonu/' },
+  { id: 'anakart', ad: 'Anakart tamiri', alt: 'Elektronik kartın onarımı', uc: 'uc-parca-anakart', form: 'Kombi Anakart Tamiri', sayfa: '/hizmetler/kombi-anakart-tamiri/' },
+  { id: 'parca', ad: 'Parça değişimi', alt: 'Sorunu ya da değişecek parçayı yazın', uc: 'uc-parca-pompa', form: 'Parça Değişimi', sayfa: '#parca-degisimi',
     wa: `Merhaba, Kombi 7/24 Ankara. Kombim için parça değişimi teklifi almak istiyorum.\nSorun: \nDeğişecek parça (biliyorsam): \n${MARKA_SATIRI}` },
 ].map((h) => ({ wa: `Merhaba, Kombi 7/24 Ankara. ${h.ad} için fiyat teklifi almak istiyorum.\n${MARKA_SATIRI}`, ...h }));
 export const HIZMETLER = ANA_HIZMETLER; // ana sayfadaki kısa liste

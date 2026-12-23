@@ -119,7 +119,7 @@ for (const [ad, profil, yollar] of profiller) {
 
 // ================================================================= menu: üst menü ve hızlı iletişim
 test('menu', 'mobil menü: açılır, alt menü çalışır, Esc ile kapanır; bütün ana öğeler var', sayfada(TELEFON, {}, async ({ page }) => {
-  await page.goto(BASE + '/');
+  await git(page, '/');
   await page.click('[data-menu-btn]');
   await page.waitForSelector('[data-nav][data-open]');
   await page.click('#mega-hizmet >> xpath=..//button');
@@ -131,7 +131,7 @@ test('menu', 'mobil menü: açılır, alt menü çalışır, Esc ile kapanır; b
   }
 }));
 test('menu', 'mobil menü: kaydırılmış sayfada da tam ekran açılır', sayfada(TELEFON, {}, async ({ page }) => {
-  await page.goto(BASE + '/');
+  await git(page, '/');
   await page.waitForFunction(() => document.querySelector('[data-header]'));
   await page.evaluate(() => scrollTo(0, 1500));
   await page.waitForFunction(() => document.querySelector('[data-header]').classList.contains('is-scrolled'));
@@ -141,7 +141,7 @@ test('menu', 'mobil menü: kaydırılmış sayfada da tam ekran açılır', sayf
   assert.ok(h > 400, `menü sıkışıyor: ${Math.round(h)}px`);
 }));
 test('menu', 'masaüstü başlık: mega menü açılır; telefon, WhatsApp ve servis kaydı görünür', sayfada(MASAUSTU, {}, async ({ page }) => {
-  await page.goto(BASE + '/');
+  await git(page, '/');
   await page.hover('button[aria-controls="mega-bilgi"]');
   await page.waitForSelector('#mega-bilgi a[href="/kombi-teknik-bilgi-merkezi/kombi-arizalari/"]', { state: 'visible' });
   assert.equal(await page.locator('a[href*="hata-kodlari"]').count(), 0);
@@ -152,7 +152,7 @@ test('menu', 'masaüstü başlık: mega menü açılır; telefon, WhatsApp ve se
 }));
 test('menu', 'sabit mobil çubuk: ARA telefonu, WHATSAPP sohbeti açar ve kaydırınca yerinde kalır', sayfada(TELEFON, {}, async ({ page }) => {
   for (const yol of ['/', '/hizmetler/petek-temizligi/', '/blog/']) {
-    await page.goto(BASE + yol);
+    await git(page, yol);
     for (const y of [0, 1800]) {
       await page.evaluate((v) => scrollTo(0, v), y);
       const k = await page.$$eval('.action-bar a', (a) => a.map((x) => { const r = x.getBoundingClientRect(); return [x.getAttribute('href').split('?')[0], r.height, r.bottom <= innerHeight + 1 && r.top > innerHeight - 120]; }));
@@ -162,7 +162,7 @@ test('menu', 'sabit mobil çubuk: ARA telefonu, WHATSAPP sohbeti açar ve kaydı
   }
 }));
 test('menu', 'üst menü Hizmet Bölgeleri: ilçe → mahalle → servis kaydı formu dolu açılır', sayfada({ viewport: { width: 1280, height: 900 } }, {}, async ({ page }) => {
-  await page.goto(BASE + '/blog/');
+  await git(page, '/blog/');
   await page.click('.nav__item--bolge .nav__toggle');
   await page.click('[data-mbolge-ilce="golbasi"] summary');
   await page.click('[data-mbolge-ilce="golbasi"] .mbolge__ul a >> text=İncek');
@@ -195,7 +195,7 @@ async function adimaGel(page, n) {
 const hatalar = (page) => page.$$eval(`${f} [aria-invalid=true]`, (a) => a.map((x) => x.name));
 for (const [cihaz, profil] of [['telefon', TELEFON], ['masaüstü', MASAUSTU]]) {
   test('form', `servis formu (${cihaz}): her adım kendi alanlarını denetler, tam bilgi doğru WhatsApp mesajını açar`, sayfada(profil, { sahteAc: true }, async ({ page }) => {
-    await page.goto(BASE + '/servis-kaydi/');
+    await git(page, '/servis-kaydi/');
     await adimda(page, 1);
     await devam(page);
     assert.deepEqual(await hatalar(page), ['ad', 'telefon']);
@@ -254,7 +254,7 @@ for (const [cihaz, profil] of [['telefon', TELEFON], ['masaüstü', MASAUSTU]]) 
   }));
 }
 test('form', 'servis formu adımları: geri dönülür, özetten adım açılır, bilgiler korunur, Enter sonraki adıma geçer', sayfada(TELEFON, { sahteAc: true }, async ({ page }) => {
-  await page.goto(BASE + '/servis-kaydi/');
+  await git(page, '/servis-kaydi/');
   await adimda(page, 1);
   assert.deepEqual(await page.$$eval(`${f} [data-sadim-git]`, (b) => b.map((x) => x.disabled)), [false, true, true, true]);
   await adimlar[0](page);
@@ -310,7 +310,7 @@ test('form', 'servis formu: WhatsApp yeni sekmede açılır; sayfa yerinde kalı
   const { ctx, page, sorun } = await ac(TELEFON);
   try {
     await ctx.route('https://wa.me/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'WhatsApp' }));
-    await page.goto(BASE + '/servis-kaydi/');
+    await git(page, '/servis-kaydi/');
     await adimaGel(page, 4);
     await page.check(alan('kvkk'));
     const [yeni] = await Promise.all([ctx.waitForEvent('page'), page.click(`${f} button[type=submit]`)]);
@@ -323,7 +323,7 @@ test('form', 'servis formu: WhatsApp yeni sekmede açılır; sayfa yerinde kalı
   } finally { await ctx.close(); }
 });
 test('form', 'servis formu: gizli alanı dolduran bot hiçbir şey gönderemez', sayfada(TELEFON, { sahteAc: true }, async ({ page }) => {
-  await page.goto(BASE + '/servis-kaydi/');
+  await git(page, '/servis-kaydi/');
   await adimaGel(page, 4);
   await page.check(alan('kvkk'));
   await page.$eval(alan('web'), (e) => { e.value = 'x'; });
@@ -331,18 +331,18 @@ test('form', 'servis formu: gizli alanı dolduran bot hiçbir şey gönderemez',
   assert.deepEqual(await page.evaluate(() => window.__opened), []);
 }));
 test('form', '?hizmet=, ?konu= ve ?kod= bağlantıları talep türünü, notu ve kodu hazır getirir', sayfada(TELEFON, {}, async ({ page }) => {
-  await page.goto(BASE + '/servis-kaydi/?hizmet=' + encodeURIComponent('Petek Temizliği') + '&konu=' + encodeURIComponent('Petek neden ısınmaz?'));
+  await git(page, '/servis-kaydi/?hizmet=' + encodeURIComponent('Petek Temizliği') + '&konu=' + encodeURIComponent('Petek neden ısınmaz?'));
   await page.waitForFunction((s) => document.querySelector(s).value === 'Petek Temizliği', alan('ariza'));
   assert.match(await deger(page, alan('aciklama')), /Konu: Petek neden ısınmaz\?/);
   await adimlar[0](page); await devam(page); await adimda(page, 2);
   await adimlar[1](page); await devam(page); await adimda(page, 3);
   assert.equal(await page.isVisible(alan('aciklama')), true, 'hazır not kapalı bölümde gizli kalmamalı');
-  await page.goto(BASE + '/servis-kaydi/?kod=F.28&marka=Vaillant');
+  await git(page, '/servis-kaydi/?kod=F.28&marka=Vaillant');
   await page.waitForFunction((s) => document.querySelector(s).value === 'F.28', alan('kod'));
   assert.equal(await deger(page, alan('marka')), 'Vaillant');
 }));
 test('form', 'model listesi: marka seçilince dolar, listede olmayan model elle yazılır', sayfada(TELEFON, {}, async ({ page }) => {
-  await page.goto(BASE + '/servis-kaydi/');
+  await git(page, '/servis-kaydi/');
   await adimaGel(page, 3);
   assert.equal(await page.$eval(alan('model'), (e) => e.disabled), true);
   await page.selectOption(alan('marka'), 'Baymak');
@@ -357,12 +357,12 @@ test('form', 'model listesi: marka seçilince dolar, listede olmayan model elle 
   assert.equal(await page.isVisible(alan('model_diger')), true);
   await page.fill(alan('model_diger'), 'Eski Model 2009');
   assert.match(await page.textContent(`${f} [data-wa-onizleme]`), /Model: Eski Model 2009/);
-  await page.goto(BASE + '/servis-kaydi/?marka=Baymak&model=' + encodeURIComponent('Bilinmeyen X'));
+  await git(page, '/servis-kaydi/?marka=Baymak&model=' + encodeURIComponent('Bilinmeyen X'));
   await page.waitForFunction((s) => document.querySelector(s).value === '__diger', alan('model'));
   assert.equal(await deger(page, alan('model_diger')), 'Bilinmeyen X');
 }));
 test('form', 'mahalle listesi: ilçeye göre dolar; “listede yok” ile elle yazılır', sayfada(MASAUSTU, {}, async ({ page }) => {
-  await page.goto(BASE + '/servis-kaydi/');
+  await git(page, '/servis-kaydi/');
   const sec = alan('mahalle');
   await adimaGel(page, 2);
   await page.waitForFunction((s) => document.querySelectorAll(`${s} option`).length === 1, sec);
@@ -375,11 +375,11 @@ test('form', 'mahalle listesi: ilçeye göre dolar; “listede yok” ile elle y
   await page.waitForSelector(alan('mahalle_diger'), { state: 'visible' });
   await page.fill(alan('mahalle_diger'), 'Yeni Mahalle');
   assert.match(await page.textContent('[data-wa-onizleme]'), /Mahalle: Yeni Mahalle/);
-  await page.goto(BASE + '/servis-kaydi/?ilce=Mamak&mahalle=Bilinmeyen');
+  await git(page, '/servis-kaydi/?ilce=Mamak&mahalle=Bilinmeyen');
   await page.waitForFunction(() => document.getElementById('servis-formu').elements.mahalle_diger.value === 'Bilinmeyen');
 }));
 test('form', 'iletişim formu doğrular ve WhatsApp mesajı açar; servis kayıt formu da sayfada', sayfada(TELEFON, { sahteAc: true }, async ({ page }) => {
-  await page.goto(BASE + '/iletisim/');
+  await git(page, '/iletisim/');
   const i = '#iletisim-formu';
   await page.click(`${i} button[type=submit]`);
   assert.equal(await page.locator(`${i} [data-error-summary] li`).count(), 4);
@@ -394,7 +394,7 @@ test('form', 'iletişim formu doğrular ve WhatsApp mesajı açar; servis kayıt
   assert.ok(await page.locator(f).count());
 }));
 test('form', 'fiyat teklifi: eksik alan uyarır; seçimler WhatsApp mesajına yazılır, tutar gösterilmez', sayfada(TELEFON, {}, async ({ page }) => {
-  await page.goto(BASE + '/fiyat-teklifi/');
+  await git(page, '/fiyat-teklifi/');
   const t = '#teklif-sihirbazi';
   await page.waitForFunction(() => document.querySelector('[data-mesaj]').value.includes('Arıza / talep'));
   await page.click(`${t} [data-wa-git]`);
@@ -411,7 +411,7 @@ test('form', 'fiyat teklifi: eksik alan uyarır; seçimler WhatsApp mesajına ya
 
 // ================================================================= akis: ana sayfa ve sayfalar arası akışlar
 test('akis', 'modeller ve şofbenler: seçilen model servis kaydını marka ve modelle hazır açar', sayfada(TELEFON, {}, async ({ page }) => {
-  await page.goto(BASE + '/kombiler/');
+  await git(page, '/kombiler/');
   assert.deepEqual(await page.$$eval('.modelgrup:not([hidden])', (g) => g.map((x) => x.id)), ['vaillant'], 'önce tek marka açık durur');
   await page.fill('#model-ara', 'hgw'); assert.deepEqual(await page.$$eval('.modelgrup:not([hidden])', (g) => g.map((x) => x.id)), ['sofbenler'], 'arama bütün markalarda süzer');
   await page.click('.modelnav a[href="#tum-modeller"]'); assert.equal(await page.locator('.modelgrup:visible').count(), await page.locator('.modelgrup').count());
@@ -420,7 +420,7 @@ test('akis', 'modeller ve şofbenler: seçilen model servis kaydını marka ve m
   await page.waitForURL(/\/servis-kaydi\//);
   await page.waitForFunction((s) => document.querySelector(s).value === 'Duotec', alan('model'));
   assert.equal(await deger(page, alan('marka')), 'Baymak');
-  await page.goto(BASE + '/kombiler/');
+  await git(page, '/kombiler/');
   assert.equal(await page.$$eval('#sofbenler a.seri', (a) => a.length), 7);
   await page.click('.modelnav a[href="#sofbenler"]');
   await page.click('#sofbenler a.seri:has-text("E.C.A. HGW 11 Şofben")');
@@ -431,14 +431,14 @@ test('akis', 'modeller ve şofbenler: seçilen model servis kaydını marka ve m
   assert.match(await page.textContent(`${f} [data-wa-onizleme]`), /Model: E\.C\.A\. HGW 11 Şofben/);
 }));
 test('akis', 'markalar: markaya dokununca modeller açılır, model servis kaydını hazır açar', sayfada(TELEFON, {}, async ({ page }) => {
-  await page.goto(BASE + '/markalar/');
+  await git(page, '/markalar/');
   await page.click('.mizgara a[href="/markalar/vaillant-kombi-servisi/#modeller"]');
   await page.waitForURL(/\/markalar\/vaillant-kombi-servisi\/#modeller$/);
   const ilk = (await page.textContent('#modeller .seri__ad >> nth=0')).trim();
   await page.click('#modeller .seri >> nth=0');
   await page.waitForURL(/\/servis-kaydi\//);
+  await page.waitForFunction((s) => document.querySelector(s)?.value, alan('model'));
   assert.equal(await deger(page, alan('marka')), 'Vaillant');
-  await page.waitForFunction((s) => document.querySelector(s).value, alan('model'));
   const v = await deger(page, alan('model'));
   assert.equal(v === '__diger' ? await deger(page, alan('model_diger')) : v, ilk);
 }));
@@ -549,7 +549,7 @@ test('akis', 'ana sayfa: yazılan hata kodu cihazın ekranında yanar; sayaç ve
 }));
 test('akis', 'mahalle arama ve mahalle dizini: ilçe ve mahalle servis formuna yazılır', sayfada({ viewport: { width: 1280, height: 900 } }, {}, async ({ page }) => {
   const mahalle = (m) => page.waitForFunction((v) => document.getElementById('servis-formu')?.elements.mahalle.value === v, m);
-  await page.goto(BASE + '/');
+  await git(page, '/');
   await page.fill('[data-mfind-input]', 'etlik');
   await page.waitForSelector('.mfind__go');
   assert.match(await page.textContent('.mfind__go'), /Etlik.*Keçiören/s);
@@ -558,7 +558,7 @@ test('akis', 'mahalle arama ve mahalle dizini: ilçe ve mahalle servis formuna y
   assert.equal(await deger(page, alan('ilce')), 'Keçiören');
   await page.fill('[data-mfind-input]', 'qqzz');
   assert.match(await page.textContent('[data-mfind-status]'), /bulamadık/);
-  await page.goto(BASE + '/bolgeler/');
+  await git(page, '/bolgeler/');
   assert.equal(await page.locator('.mdizin__ul a').count(), 500);
   await page.click('.mdizin__ilce:has-text("Sincan") summary');
   await page.click('.mdizin__ilce[open] .mdizin__ul a >> text=Tatlar');
@@ -566,33 +566,33 @@ test('akis', 'mahalle arama ve mahalle dizini: ilçe ve mahalle servis formuna y
   await mahalle('Tatlar');
   assert.equal(await deger(page, alan('ilce')), 'Sincan');
   // Sorgu düşse bile (gömülü önizleme) saklanan seçimle dolar
-  await page.goto(BASE + '/bolgeler/');
+  await git(page, '/bolgeler/');
   await page.click('.mdizin__ilce:has-text("Mamak") summary');
   await page.evaluate(() => { const a = document.querySelector('.mdizin__ilce[open] .mdizin__ul a'); a.addEventListener('click', (e) => e.preventDefault()); a.click(); });
-  await page.goto(BASE + '/servis-kaydi/');
+  await git(page, '/servis-kaydi/');
   await page.waitForFunction(() => document.getElementById('servis-formu').elements.ilce.value === 'Mamak');
 }));
 
 // ================================================================= arama
 test('arama', 'bilgi merkezi, blog, sözlük ve soru aramaları sonuç verir', sayfada({ viewport: { width: 1280, height: 900 } }, {}, async ({ page }) => {
-  await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/');
+  await git(page, '/kombi-teknik-bilgi-merkezi/');
   await page.fill('#kb-ara-hero', 'genleşme');
   await page.waitForSelector('#kb-ara-hero-sonuc a');
   assert.match(await page.textContent('#kb-ara-hero-sonuc'), /Genleşme tankı/);
-  await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/arama/?q=bas%C4%B1n%C3%A7');
+  await git(page, '/kombi-teknik-bilgi-merkezi/arama/?q=bas%C4%B1n%C3%A7');
   await page.waitForSelector('[data-search-list] li');
   assert.ok((await page.locator('[data-search-list] li').count()) > 5);
   assert.equal(await page.isVisible('[data-search-bos]'), false);
-  await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/arama/');
+  await git(page, '/kombi-teknik-bilgi-merkezi/arama/');
   assert.equal(await page.isVisible('[data-search-bos]'), true);
-  await page.goto(BASE + '/kombi-teknik-bilgi-merkezi/teknik-sozluk/');
+  await git(page, '/kombi-teknik-bilgi-merkezi/teknik-sozluk/');
   await page.fill('#sozluk-ara', 'by-pass');
   await page.waitForFunction(() => [...document.querySelectorAll('[data-term]')].filter((e) => e.offsetParent).length === 1);
-  await page.goto(BASE + '/blog/');
+  await git(page, '/blog/');
   await page.fill('#blog-ara', 'fatura');
   await page.waitForSelector('#blog-ara-sonuc a');
   assert.match(await page.textContent('#blog-ara-sonuc'), /Doğal Gaz Faturası/);
-  await page.goto(BASE + '/sss/');
+  await git(page, '/sss/');
   const once = await page.locator('.faq__item:visible').count();
   await page.fill('[data-faq-input]', 'petek');
   await page.waitForFunction((n) => { const v = [...document.querySelectorAll('.faq__item')].filter((e) => e.offsetParent).length; return v > 0 && v < n; }, once);
@@ -710,7 +710,7 @@ test('gecis', '“hareketi azalt” açıkken geçiş ve kendiliğinden dönen 3
   assert.equal(await page.locator('.is-bekler').count(), 0, 'sayaçlar bitmiş hâlde durmalı');
   assert.deepEqual(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity).map((a) => a.animationName)), [], 'sürekli dönen animasyon');
   // Form adımı 3D dönmeden, anında değişir
-  await page.goto(BASE + '/servis-kaydi/');
+  await git(page, '/servis-kaydi/');
   await page.waitForSelector(`${f}.is-adimli`);
   await adimlar[0](page);
   await devam(page);

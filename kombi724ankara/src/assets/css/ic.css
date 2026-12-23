@@ -138,7 +138,7 @@ main > .section + .section, main > .content-grid + .section { padding-top: 0; }
   .sgaleri { columns: 2; column-gap: 10px; }
   .sgaleri__oge { margin-bottom: 14px; }
   .sgaleri__oge figcaption { font-size: .8438rem; line-height: 1.4; }
-  .ucret__eylemler .btn { padding-inline: 12px; font-size: .9rem; letter-spacing: 0; }
+  .ucret__eylemler .btn { padding-inline: 12px; font-size: min(.9rem, 3.55vw); letter-spacing: 0; }
   .crumbs [aria-current] { display: block; max-width: calc(100vw - 2 * var(--gutter)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 /* yazı ve bilgi sayfalarında çağrı kutusu metnin içinde de var: dar ekranda yan kart yinelenmez */

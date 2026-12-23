@@ -180,11 +180,12 @@
 
 /* ---------------------------------------------------------------- bilgi merkezi */
 .konular { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.konular a { display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 8px 16px 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); font-size: 1rem; font-weight: 700; font-stretch: 104%; line-height: 1.25; text-decoration: none; transition: border-color .2s, transform .3s var(--ease-out), box-shadow .3s; }
+.konular a { display: flex; align-items: center; height: 100%; gap: 13px; min-height: 60px; padding: 8px 16px 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); font-size: 1rem; font-weight: 700; font-stretch: 104%; line-height: 1.25; text-decoration: none; transition: border-color .2s, transform .3s var(--ease-out), box-shadow .3s; }
 .konular a:hover { border-color: var(--ember); transform: translateY(-2px); box-shadow: 0 14px 24px -16px rgba(11, 37, 69, .45); }
-.konular .ico { flex: none; width: 24px; height: 24px; color: var(--ember); }
+.konular picture { flex: none; }
+.konular img { display: block; width: 54px; height: 44px; object-fit: contain; }
 .konular em { margin-left: auto; padding: 3px 9px; border-radius: 999px; background: var(--porcelain); color: var(--muted); font: 600 .8125rem/1.2 var(--font); font-variant-numeric: tabular-nums; }
-@media (max-width: 559px) { .konular a { gap: 10px; min-height: 58px; padding: 8px 10px; font-size: .9063rem; } .konular em { display: none; } }
+@media (max-width: 559px) { .konular a { gap: 8px; min-height: 58px; padding: 8px; font-size: .875rem; } .konular img { width: 40px; height: 36px; } .konular em { display: none; } }
 
 /* ---------------------------------------------------------------- SSS */
 .sssana { padding-block: 0 var(--bosluk); }

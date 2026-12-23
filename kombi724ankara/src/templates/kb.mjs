@@ -75,7 +75,7 @@ export const kbCard = (a, { headingLevel = 3, showCat = false } = {}) => html`<l
 const SIK_ARANAN = html`<p class="ust__sik">Sık arananlar <a href="${KB_ROOT}kombi-arizalari/kombi-basinc-dusuruyor/">Basınç düşüyor</a> <a href="${KB_ROOT}kombi-arizalari/kombi-sicak-su-vermiyor/">Sıcak su yok</a> <a href="${KB_ROOT}petek-ve-kalorifer-tesisati/petek-neden-isinmaz/">Petek ısınmıyor</a></p>`;
 
 /** Konu listesi: simge, ad ve içerik sayısı (ana sayfa ve arama sayfası) */
-export const konuListesi = () => html`<ul class="konular">${kb.categories.map((c) => html`<li><a href="${c.path}">${icon(c.icon)}<span>${esc(c.name)}</span><em>${c.count}</em></a></li>`)}</ul>`;
+export const konuListesi = () => html`<ul class="konular">${kb.categories.map((c) => html`<li><a href="${c.path}">${img(KATEGORI_UC[c.slug][0], '', { sizes: '54px' })}<span>${esc(c.name)}</span><em>${c.count}</em></a></li>`)}</ul>`;
 
 export const searchBox = ({ id = 'kb-ara', scope = 'tum', placeholder = 'Örn. basınç düşüyor' } = {}) => html`<form class="search" role="search" action="${KB_ROOT}arama/" data-search="${scope}">
   <label class="sr-only" for="${id}">Bilgi merkezinde ara</label>
